@@ -22,6 +22,9 @@ module Extension_item_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> tld:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Extension entry with metadata and JSON Schema documents for registration and transfer operations. *)
@@ -36,6 +39,14 @@ module Extension_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    metadata:Extension_item_metadata.t ->
+    registration_schema:Jsont.json ->
+    transfer_schema:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [direction] parameter of {!val-list}. *)

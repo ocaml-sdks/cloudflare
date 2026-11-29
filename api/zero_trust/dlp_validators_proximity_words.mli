@@ -40,6 +40,9 @@ module Attached_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> type_:Entry_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** What currently uses a validator. Deleting a validator that is still in use returns [409], so check this first.
@@ -57,6 +60,9 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : entries:Attached_entry.t list -> entry_count:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How much a word contributes to a match's confidence when it is found nearby.
@@ -94,6 +100,9 @@ Example: [social security number]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : weight:Proximity_weight.t -> word:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A reusable list of weighted words. Attaching it to a detection entry raises the confidence of that entry's matches when one of the words appears nearby, and lowers it when none do. *)
@@ -116,6 +125,17 @@ Read-only. A validator is attached or detached by updating the detection entry t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:string ->
+    name:string ->
+    referenced_by:Validator_references.t ->
+    updated_at:string ->
+    words:Proximity_word.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The attributes of a proximity word validator.
@@ -141,6 +161,9 @@ Example: [HIPAA context words]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> words:Proximity_word.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

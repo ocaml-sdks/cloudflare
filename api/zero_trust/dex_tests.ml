@@ -38,6 +38,8 @@ module Device_dex_test_schemas_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.method_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~host ~kind ?method_ () = { host; kind; method_ }
 end
 
 module Dex_target_policy = struct
@@ -55,6 +57,8 @@ module Dex_target_policy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ~id ?name () = { default; id; name }
 end
 
 module Device_dex_test_schemas_http = struct
@@ -125,6 +129,21 @@ module Device_dex_test_schemas_http = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ~data ?description ~enabled ~interval ~name ?target_policies
+      ?targeted ?test_id ?updated () =
+    {
+      created;
+      data;
+      description;
+      enabled;
+      interval;
+      name;
+      target_policies;
+      targeted;
+      test_id;
+      updated;
+    }
 end
 
 module List_kind = struct
@@ -154,6 +173,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dex_tests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dex_tests () = { dex_tests }
 end
 
 let list ~account_id ?page ?per_page ?test_name ?kind () =

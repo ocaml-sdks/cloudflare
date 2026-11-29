@@ -42,6 +42,17 @@ Example: [full]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?deleted_at:string ->
+    indicator_write_mode:List_response_item_indicator_write_mode.t ->
+    is_analytics:bool ->
+    is_public:bool ->
+    name:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -55,6 +66,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : is_public:bool -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -68,7 +82,31 @@ module Create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    is_analytics:bool ->
+    is_public:bool ->
+    name:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_response = Create_response
+(** Response of {!val-get}. *)
+
+module Replace_body = Create_body
+(** Request body of {!val-replace}. *)
+
+module Replace_response = Create_response
+(** Response of {!val-replace}. *)
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
+
+module Update_response = Create_response
+(** Response of {!val-update}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_response : sig
@@ -79,6 +117,9 @@ module Delete_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> uuid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [datasetId] member of {!Populate_response_properties_datasets_items_properties.t}. *)
@@ -87,6 +128,9 @@ module Populate_response_properties_account_id : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [created] member of {!Populate_response_properties_datasets_items_properties_attackers_properties.t}. *)
@@ -96,6 +140,9 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [items] member of {!Populate_response_properties_datasets_items_properties_attackers_properties_errors.t}. *)
@@ -105,6 +152,9 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Populate_response_properties_datasets_items_properties_attackers_properties.t}. *)
@@ -119,6 +169,15 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    items:
+      Populate_response_properties_datasets_items_properties_attackers_properties_errors_items
+      .t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!Populate_response_properties_datasets_items_properties_attackers.t}. *)
@@ -138,6 +197,20 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:
+      Populate_response_properties_datasets_items_properties_attackers_properties_created
+      .t ->
+    errors:
+      Populate_response_properties_datasets_items_properties_attackers_properties_errors
+      .t ->
+    found:
+      Populate_response_properties_datasets_items_properties_attackers_properties_errors
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [attackers] member of {!Populate_response_properties_datasets_items_properties.t}. *)
@@ -151,6 +224,15 @@ module Populate_response_properties_datasets_items_properties_attackers : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    properties:
+      Populate_response_properties_datasets_items_properties_attackers_properties
+      .t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!Populate_response_properties_datasets_items.t}. *)
@@ -175,6 +257,25 @@ module Populate_response_properties_datasets_items_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attackers:Populate_response_properties_datasets_items_properties_attackers.t ->
+    categories:
+      Populate_response_properties_datasets_items_properties_attackers.t ->
+    dataset_id:Populate_response_properties_account_id.t ->
+    indicator_types:
+      Populate_response_properties_datasets_items_properties_attackers.t ->
+    processing_time_ms:
+      Populate_response_properties_datasets_items_properties_attackers_properties_created
+      .t ->
+    target_industries:
+      Populate_response_properties_datasets_items_properties_attackers.t ->
+    total_processed:
+      Populate_response_properties_datasets_items_properties_attackers_properties_created
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [items] member of {!Populate_response_properties_datasets.t}. *)
@@ -186,6 +287,13 @@ module Populate_response_properties_datasets_items : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    properties:Populate_response_properties_datasets_items_properties.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [datasets] member of {!Populate_response_properties.t}. *)
@@ -197,6 +305,13 @@ module Populate_response_properties_datasets : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    items:Populate_response_properties_datasets_items.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!Populate_response_properties_summary.t}. *)
@@ -221,6 +336,26 @@ module Populate_response_properties_summary_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    failed_datasets:
+      Populate_response_properties_datasets_items_properties_attackers_properties_created
+      .t ->
+    successful_datasets:
+      Populate_response_properties_datasets_items_properties_attackers_properties_created
+      .t ->
+    total_datasets:
+      Populate_response_properties_datasets_items_properties_attackers_properties_created
+      .t ->
+    total_indicator_types:
+      Populate_response_properties_datasets_items_properties_attackers_properties_created
+      .t ->
+    total_processing_time_ms:
+      Populate_response_properties_datasets_items_properties_attackers_properties_created
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [summary] member of {!Populate_response_properties.t}. *)
@@ -232,6 +367,13 @@ module Populate_response_properties_summary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    properties:Populate_response_properties_summary_properties.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!Populate_response.t}. *)
@@ -247,6 +389,17 @@ module Populate_response_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:Populate_response_properties_account_id.t ->
+    datasets:Populate_response_properties_datasets.t ->
+    errors:
+      Populate_response_properties_datasets_items_properties_attackers_properties_errors
+      .t ->
+    summary:Populate_response_properties_summary.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-populate}. *)
@@ -258,6 +411,10 @@ module Populate_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    properties:Populate_response_properties.t -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -300,7 +457,7 @@ val get :
   account_id:string ->
   dataset_id:string ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Get_response.t Cloudflare_runtime.op
 (** Get a dataset.
 
 Returns a dataset by its ID.
@@ -316,9 +473,9 @@ Returns a dataset by its ID.
 val replace :
   account_id:string ->
   dataset_id:string ->
-  body:Create_body.t ->
+  body:Replace_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Replace_response.t Cloudflare_runtime.op
 (** Update a dataset.
 
 Updates a dataset's [name] and [isPublic] setting. Both fields are required.
@@ -334,9 +491,9 @@ Updates a dataset's [name] and [isPublic] setting. Both fields are required.
 val update :
   account_id:string ->
   dataset_id:string ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update a dataset.
 
 Updates a dataset's [name] and [isPublic] setting. Both fields are required.

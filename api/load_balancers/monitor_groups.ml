@@ -48,6 +48,17 @@ module Monitor_group_member = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~enabled ~monitor_id ~monitoring_only ~must_be_healthy
+      ?updated_at () =
+    {
+      created_at;
+      enabled;
+      monitor_id;
+      monitoring_only;
+      must_be_healthy;
+      updated_at;
+    }
 end
 
 module Monitor_group = struct
@@ -79,6 +90,9 @@ module Monitor_group = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ~description ?(id = "") ~members ?modified_on () =
+    { created_on; description; id; members; modified_on }
 end
 
 let list ~account_id () =
@@ -116,7 +130,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Monitor_group.jsont))
     ()
 
-let get ~monitor_group_id ~account_id () =
+let get ~account_id ~monitor_group_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -131,7 +145,7 @@ let get ~monitor_group_id ~account_id () =
          (Cloudflare_runtime.result_jsont Monitor_group.jsont))
     ()
 
-let update ~monitor_group_id ~account_id ~body () =
+let update ~account_id ~monitor_group_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -147,7 +161,7 @@ let update ~monitor_group_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Monitor_group.jsont))
     ()
 
-let edit ~monitor_group_id ~account_id ~body () =
+let edit ~account_id ~monitor_group_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -163,7 +177,7 @@ let edit ~monitor_group_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Monitor_group.jsont))
     ()
 
-let delete ~monitor_group_id ~account_id () =
+let delete ~account_id ~monitor_group_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

@@ -20,6 +20,15 @@ module Basic_auth_credential : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    username:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to order results by (default: created_at) *)
@@ -66,6 +75,9 @@ module Create_basic_auth_credential_input_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : username:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -74,6 +86,9 @@ module Deleted_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

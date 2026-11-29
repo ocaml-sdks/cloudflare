@@ -15,9 +15,11 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expiration ?metadata () = { expiration; metadata }
 end
 
-let list ~user_id ~account_id () =
+let list ~account_id ~user_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

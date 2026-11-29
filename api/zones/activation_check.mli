@@ -19,6 +19,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

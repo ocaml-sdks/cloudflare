@@ -17,6 +17,9 @@ module Get_commands_quota_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.reset_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~quota ~quota_usage ~reset_time () =
+    { quota; quota_usage; reset_time }
 end
 
 let get ~account_id () =

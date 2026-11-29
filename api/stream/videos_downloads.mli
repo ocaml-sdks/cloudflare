@@ -40,6 +40,14 @@ Example: [https://customer-m033z5x00ks6nunl.cloudflarestream.com/ea95132c1573241
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    percent_complete:float ->
+    status:Download_status.t ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An object with download type keys. Each key is optional and only present if that download type has been created. *)
@@ -53,6 +61,9 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?audio:Downloads.t -> ?default:Downloads.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The type of downloads available are: [default], [audio]. *)
@@ -77,8 +88,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val create :
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
   download_type:Download_type.t ->
   unit ->
   Create_result.t Cloudflare_runtime.op
@@ -88,15 +99,15 @@ Creates a download for a video of specified type. For backwards-compatibility, P
 
 {b Request:} [POST /accounts/{account_id}/stream/{identifier}/downloads/{download_type}]
 
-@param identifier A Cloudflare-generated unique identifier for a media item.
-
 @param account_id Identifier.
+
+@param identifier A Cloudflare-generated unique identifier for a media item.
 
 @param download_type The type of downloads available are: [default], [audio]. *)
 
 val delete :
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
   download_type:Download_type.t ->
   unit ->
   string Cloudflare_runtime.op
@@ -108,8 +119,8 @@ Delete specific type of download. For backwards-compatibility, DELETE requests t
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
-@param identifier A Cloudflare-generated unique identifier for a media item.
-
 @param account_id Identifier.
+
+@param identifier A Cloudflare-generated unique identifier for a media item.
 
 @param download_type The type of downloads available are: [default], [audio]. *)

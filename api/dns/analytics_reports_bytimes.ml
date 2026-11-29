@@ -13,6 +13,8 @@ module Report_bytime_data_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.metrics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~metrics () = { metrics }
 end
 
 module Time_delta = struct
@@ -99,6 +101,10 @@ module Report_bytime_query = struct
     |> Jsont.Object.mem "time_delta" Time_delta.jsont ~enc:(fun (r : t) ->
         r.time_delta)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dimensions ?filters ~limit ~metrics ~since ?sort ~until ~time_delta
+      () =
+    { dimensions; filters; limit; metrics; since; sort; until; time_delta }
 end
 
 module Report_bytime = struct
@@ -136,6 +142,9 @@ module Report_bytime = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.time_intervals)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~data_lag ~max ~min ~query ~rows ~totals ~time_intervals () =
+    { data; data_lag; max; min; query; rows; totals; time_intervals }
 end
 
 let get ~zone_id ?metrics ?dimensions ?since ?until ?limit ?sort ?filters

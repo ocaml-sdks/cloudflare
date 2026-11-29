@@ -25,16 +25,19 @@ module Allocation_type = struct
     Jsont.map ~kind:"Allocation_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Allocation_value_5 = struct
+module Allocation_value_with_max = struct
   type t = { max : int; min : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Allocation_value_5" (fun max min -> { max; min })
+    Jsont.Object.map ~kind:"Allocation_value_with_max" (fun max min ->
+        { max; min })
     |> Jsont.Object.mem "max" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.max)
     |> Jsont.Object.mem "min" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.min)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~max ~min () = { max; min }
 end
 
 module Allocation_value = struct
@@ -53,6 +56,8 @@ module Allocation = struct
     |> Jsont.Object.mem "value" Allocation_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ~value () = { type_; value }
 end
 
 module Feature = struct
@@ -71,6 +76,8 @@ module Feature = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~feature_set ~id ~key ~name () = { feature_set; id; key; name }
 end
 
 module Entitlement = struct
@@ -102,6 +109,10 @@ module Entitlement = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~allocation ~created_date ~deleted_date ~edited_date ~feature ~id ()
+      =
+    { allocation; created_date; deleted_date; edited_date; feature; id }
 end
 
 module Get_account_or_zone = struct

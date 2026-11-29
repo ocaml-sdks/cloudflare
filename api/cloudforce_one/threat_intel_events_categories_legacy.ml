@@ -34,6 +34,9 @@ module Get_response = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kill_chain ?mitre_attack ?mitre_capec ~name ?shortname ~uuid () =
+    { kill_chain; mitre_attack; mitre_capec; name; shortname; uuid }
 end
 
 module Replace_body = struct
@@ -67,7 +70,14 @@ module Replace_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.shortname)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?kill_chain ?mitre_attack ?mitre_capec ?name ?shortname () =
+    { kill_chain; mitre_attack; mitre_capec; name; shortname }
 end
+
+module Replace_response = Get_response
+module Update_body = Replace_body
+module Update_response = Get_response
 
 module Delete_response = struct
   type t = { uuid : string }
@@ -77,6 +87,8 @@ module Delete_response = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~uuid () = { uuid }
 end
 
 let get ~account_id ~category_id () =
@@ -102,7 +114,7 @@ let replace ~account_id ~category_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id category_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Replace_response.jsont) ()
 
 let update ~account_id ~category_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
@@ -114,8 +126,8 @@ let update ~account_id ~category_id ~body () =
            "/cloudforce-one/events/categories/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id category_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
 
 let delete ~account_id ~category_id () =
   Cloudflare_runtime.make ~meth:`DELETE

@@ -9,7 +9,7 @@
 (** {1 Types} *)
 
 (** An alternative of {!Automatic_platform_optimization_value.t}. *)
-module Automatic_platform_optimization_value_2 : sig
+module Automatic_platform_optimization_value_with_cf : sig
   type t = {
     cache_by_device_type : bool option;
         (** Whether to cache by device type.
@@ -42,13 +42,24 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cache_by_device_type:bool ->
+    cf:bool ->
+    enabled:bool ->
+    ?hostnames:string list ->
+    ?recheck:bool ->
+    wordpress:bool ->
+    wp_plugin:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Automatic_platform_optimization_value : sig
   type t =
     | String of string  (** Disable Automatic Platform Optimization. *)
-    | Automatic_platform_optimization_value_2 of
-        Automatic_platform_optimization_value_2.t
+    | With_cf of Automatic_platform_optimization_value_with_cf.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -80,10 +91,19 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?value:Automatic_platform_optimization_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Automatic_platform_optimization_patch_value.t}. *)
-module Automatic_platform_optimization_patch_value_2 : sig
+module Automatic_platform_optimization_patch_value_with_cache_by_device_type : sig
   type t = {
     cache_by_device_type : bool option;
         (** Whether to cache by device type.
@@ -116,14 +136,26 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cache_by_device_type:bool ->
+    ?cf:bool ->
+    ?enabled:bool ->
+    ?hostnames:string list ->
+    ?recheck:bool ->
+    ?wordpress:bool ->
+    ?wp_plugin:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Automatic_platform_optimization_patch_value : sig
   type t =
     | String of string
         (** Disable Automatic Platform Optimization. On a zone with no APO configuration this is a no-op. *)
-    | Automatic_platform_optimization_patch_value_2 of
-        Automatic_platform_optimization_patch_value_2.t
+    | With_cache_by_device_type of
+        Automatic_platform_optimization_patch_value_with_cache_by_device_type.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -158,6 +190,9 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Automatic_platform_optimization_patch_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

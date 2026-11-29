@@ -39,6 +39,9 @@ Example: [198.51.100.4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An IPv6 address configuration. *)
@@ -52,6 +55,9 @@ Example: [2001:DB8:100::CF]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An IP address range configuration. *)
@@ -65,6 +71,9 @@ Example: [198.51.100.4/16]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An ASN configuration. *)
@@ -77,6 +86,9 @@ Example: [AS12345]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A country configuration. *)
@@ -90,6 +102,9 @@ Example: [US]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The rule configuration. *)
@@ -108,6 +123,9 @@ module Configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : target:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the scope of the rule. *)
@@ -146,6 +164,10 @@ Example: [user]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?email:string -> ?id:string -> ?type_:Schemas_rule_scope_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -183,6 +205,19 @@ Example: [This rule is enabled because of an event that occurred on date X.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_modes:Schemas_mode.t list ->
+    configuration:Configuration.t ->
+    ?created_on:string ->
+    ?id:string ->
+    mode:Schemas_mode.t ->
+    ?modified_on:string ->
+    ?notes:string ->
+    scope:Schemas_rule_scope.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)
@@ -286,6 +321,14 @@ Example: [challenge]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    configuration:Configuration.t ->
+    mode:Schemas_mode.t ->
+    ?notes:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -299,6 +342,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -371,8 +417,8 @@ Note: To create an IP Access rule that applies to a single zone, refer to the {{
 
 val get :
   account_or_zone:List_account_or_zone.t ->
-  rule_id:string ->
   account_or_zone_id:string ->
+  rule_id:string ->
   unit ->
   Schemas_rule.t Cloudflare_runtime.op
 (** Get an IP Access rule.
@@ -385,14 +431,14 @@ Fetches the details of an IP Access rule defined.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param rule_id Unique identifier for a rule.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param rule_id Unique identifier for a rule. *)
 
 val edit :
   account_or_zone:List_account_or_zone.t ->
-  rule_id:string ->
   account_or_zone_id:string ->
+  rule_id:string ->
   body:Schemas_rule.t ->
   unit ->
   Schemas_rule.t Cloudflare_runtime.op
@@ -408,14 +454,14 @@ Note: This operation will affect all zones in the account or zone.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param rule_id Unique identifier for a rule.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param rule_id Unique identifier for a rule. *)
 
 val delete :
   account_or_zone:List_account_or_zone.t ->
-  rule_id:string ->
   account_or_zone_id:string ->
+  rule_id:string ->
   unit ->
   Delete_result.t option Cloudflare_runtime.op
 (** Delete an IP Access rule.
@@ -430,6 +476,6 @@ Note: This operation will affect all zones in the account or zone.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param rule_id Unique identifier for a rule.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param rule_id Unique identifier for a rule. *)

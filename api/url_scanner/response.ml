@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-let get ~response_id ~account_id () =
+let get ~account_id ~response_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

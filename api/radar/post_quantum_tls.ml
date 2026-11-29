@@ -23,6 +23,9 @@ module Support_result_bugs = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.unknown_keyshare)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hrr_failure ~split_client_hello ~unknown_keyshare () =
+    { hrr_failure; split_client_hello; unknown_keyshare }
 end
 
 module Support_result = struct
@@ -48,6 +51,8 @@ module Support_result = struct
     |> Jsont.Object.mem "pq" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.pq)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bugs ~host ~kex ~kex_name ~pq () = { bugs; host; kex; kex_name; pq }
 end
 
 let support ~host () =

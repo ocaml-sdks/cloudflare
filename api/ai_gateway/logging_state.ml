@@ -39,7 +39,12 @@ module Get_result = struct
     |> Jsont.Object.mem "platform" Get_result_platform.jsont
          ~enc:(fun (r : t) -> r.platform)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?migrated_at ~migration_available ~platform () =
+    { migrated_at; migration_available; platform }
 end
+
+module Update_result = Get_result
 
 let get ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -66,5 +71,5 @@ let update ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()

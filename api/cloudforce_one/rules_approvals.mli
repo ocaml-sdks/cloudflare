@@ -43,6 +43,21 @@ module Approval_proposed_changes_Create : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    created_at:float ->
+    created_by:string ->
+    description:string ->
+    enabled:bool ->
+    id:string ->
+    is_public:bool ->
+    namespaces:string list ->
+    path:string ->
+    ?structured_source:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"create\"] in {!Approval_proposed_changes.t}."]
@@ -60,6 +75,18 @@ module Approval_proposed_changes_Update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?is_public:bool ->
+    ?namespaces:string list ->
+    ?path:string ->
+    ?structured_source:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"update\"] in {!Approval_proposed_changes.t}."]
@@ -69,6 +96,9 @@ module Approval_proposed_changes_Delete : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"delete\"] in {!Approval_proposed_changes.t}."]
@@ -92,6 +122,15 @@ module Approval_proposed_changes : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    ?sync_message:string ->
+    ?sync_source:string ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Review policy: general Nomos approvers for default; general approvers or Phishguard for email. *)
@@ -189,6 +228,31 @@ Example: [12344]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    audit_log_id:float ->
+    can_review:bool ->
+    ?cancelled_at:float ->
+    ?cancelled_by:string ->
+    change_description:string ->
+    change_type:Rule_approvals_list_response_approvals_item_change_type.t ->
+    ?commit_message:string ->
+    id:float ->
+    ?proposed_changes:Approval_proposed_changes.t ->
+    ?rejection_reason:string ->
+    requested_at:float ->
+    requested_by:string ->
+    ?reviewed_at:float ->
+    reviewer_scope:Rule_approvals_list_response_approvals_item_reviewer_scope.t ->
+    revision_number:int ->
+    rule_id:string ->
+    rule_name:string ->
+    status:Rule_approvals_list_response_approvals_item_status.t ->
+    ?superseded_by_approval_id:float ->
+    ?supersedes_approval_id:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -200,6 +264,13 @@ module Rule_approvals_list_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    approvals:Rule_approvals_list_response_approvals_item.t list ->
+    total:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_status.t}. *)
@@ -326,6 +397,14 @@ module Rule_meta_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    type_:Rule_meta_entry_type.t ->
+    value:Rule_meta_entry_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Pending_rule_change.t}. *)
@@ -356,6 +435,15 @@ module Pending_rule_change : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    approval_id:float ->
+    requested_at:float ->
+    requested_by:string ->
+    type_:Pending_rule_change_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Rule_approval_detail_response_approval_base_rule.t}. *)
@@ -392,6 +480,27 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    created_at:float ->
+    created_by:string ->
+    description:string ->
+    enabled:bool ->
+    id:string ->
+    is_public:bool ->
+    ?meta:Rule_meta_entry.t list ->
+    name:string ->
+    namespaces:string list ->
+    path:string ->
+    ?pending_approval_id:float ->
+    ?pending_change:Pending_rule_change.t ->
+    ?structured_source:string ->
+    updated_at:float ->
+    updated_by:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Rule state captured when the approval was requested. Null for creates, when no prior state was recorded, or when the stored snapshot cannot be parsed. *)
@@ -410,6 +519,9 @@ module Compiler_warning_footers_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : level:string -> text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [span] member of {!Compiler_warning_labels_item.t}. *)
@@ -418,6 +530,9 @@ module Compiler_warning_labels_item_span : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_:int -> start:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [labels] member of {!Compiler_warning.t}. *)
@@ -433,6 +548,17 @@ module Compiler_warning_labels_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?code_origin:string ->
+    column:int ->
+    level:string ->
+    line:int ->
+    span:Compiler_warning_labels_item_span.t ->
+    text:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [compiler_warnings] member of {!Rule_approval_detail_response_approval.t}. *)
@@ -449,6 +575,18 @@ module Compiler_warning : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    code:string ->
+    ?column:int ->
+    ?footers:Compiler_warning_footers_item.t list ->
+    ?labels:Compiler_warning_labels_item.t list ->
+    ?line:int ->
+    text:string ->
+    title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [current_rule] member of {!Rule_approval_detail_response_approval.t}. *)
@@ -523,6 +661,34 @@ Example: [12344]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    audit_log_id:float ->
+    ?base_rule:Rule_approval_detail_response_approval_base_rule.t ->
+    can_review:bool ->
+    ?cancelled_at:float ->
+    ?cancelled_by:string ->
+    change_description:string ->
+    change_type:Rule_approvals_list_response_approvals_item_change_type.t ->
+    ?commit_message:string ->
+    ?compiler_warnings:Compiler_warning.t list ->
+    ?current_rule:Rule_approval_detail_response_approval_current_rule.t ->
+    id:float ->
+    ?proposed_changes:Approval_proposed_changes.t ->
+    ?rejection_reason:string ->
+    requested_at:float ->
+    requested_by:string ->
+    ?reviewed_at:float ->
+    reviewer_scope:Rule_approvals_list_response_approvals_item_reviewer_scope.t ->
+    revision_number:int ->
+    rule_id:string ->
+    rule_name:string ->
+    status:Rule_approvals_list_response_approvals_item_status.t ->
+    ?superseded_by_approval_id:float ->
+    ?supersedes_approval_id:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -531,6 +697,9 @@ module Rule_approval_detail_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : approval:Rule_approval_detail_response_approval.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-resubmit}. *)
@@ -546,6 +715,17 @@ module Resubmit_approval_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?commit_message:string ->
+    ?content:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?name:string ->
+    ?namespaces:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-resubmit}. *)
@@ -560,6 +740,16 @@ module Resubmit_approval_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    approval_id:float ->
+    message:string ->
+    requires_approval:bool ->
+    revision_number:int ->
+    supersedes_approval_id:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

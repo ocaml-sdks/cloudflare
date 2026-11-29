@@ -14,6 +14,9 @@ module Detailed_deploy_hook_response_latest_build : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?created_on:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -38,6 +41,18 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?branch:string ->
+    ?created_on:string ->
+    ?deploy_hook_name:string ->
+    ?deploy_hook_uuid:string ->
+    ?external_script_id:string ->
+    ?latest_build:Detailed_deploy_hook_response_latest_build.t ->
+    ?modified_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -54,6 +69,9 @@ Example: [Production Deploy Hook]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : branch:string -> deploy_hook_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -77,6 +95,17 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?branch:string ->
+    ?created_on:string ->
+    ?deploy_hook_name:string ->
+    ?deploy_hook_uuid:string ->
+    ?external_script_id:string ->
+    ?modified_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Trigger_deploy_hook_response.t}. *)
@@ -112,6 +141,15 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?already_exists:bool ->
+    ?build_uuid:string ->
+    ?created_on:string ->
+    ?status:Build_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

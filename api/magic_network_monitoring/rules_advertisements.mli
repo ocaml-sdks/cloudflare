@@ -19,6 +19,9 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?automatic_advertisement:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -26,8 +29,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val edit :
-  rule_id:string ->
   account_id:string ->
+  rule_id:string ->
   unit ->
   Mnm_rule_advertisable_response.t option Cloudflare_runtime.op
 (** Update advertisement for rule.

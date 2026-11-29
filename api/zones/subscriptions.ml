@@ -12,6 +12,8 @@ module Subscription_response_app = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.install_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?install_id () = { install_id }
 end
 
 module Component_value_kind = struct
@@ -67,6 +69,9 @@ module Component_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ?display_name ?kind ?name ?price ?value () =
+    { default; display_name; kind; name; price; value }
 end
 
 module Frequency_response = struct
@@ -137,6 +142,10 @@ module Rate_plan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?currency ?externally_managed ?id ?is_contract ?public_name ?scope
+      ?sets () =
+    { currency; externally_managed; id; is_contract; public_name; scope; sets }
 end
 
 module State = struct
@@ -185,6 +194,8 @@ module Zone = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name () = { id; name }
 end
 
 module Subscription_response = struct
@@ -265,6 +276,22 @@ module Subscription_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?app ?component_values ?currency ?current_period_end
+      ?current_period_start ?frequency ?id ?price ?rate_plan ?state ?zone () =
+    {
+      app;
+      component_values;
+      currency;
+      current_period_end;
+      current_period_start;
+      frequency;
+      id;
+      price;
+      rate_plan;
+      state;
+      zone;
+    }
 end
 
 module Frequency = struct
@@ -366,6 +393,22 @@ module Subscription_v2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?app ?component_values ?currency ?current_period_end
+      ?current_period_start ?frequency ?id ?price ?rate_plan ?state ?zone () =
+    {
+      app;
+      component_values;
+      currency;
+      current_period_end;
+      current_period_start;
+      frequency;
+      id;
+      price;
+      rate_plan;
+      state;
+      zone;
+    }
 end
 
 module Delete_result = struct
@@ -378,7 +421,11 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscription_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?subscription_id () = { subscription_id }
 end
+
+module Delete_bulk_result = Delete_result
 
 let get ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -464,5 +511,5 @@ let delete_bulk ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Delete_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_bulk_result.jsont))
     ()

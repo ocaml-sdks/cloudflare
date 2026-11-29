@@ -13,6 +13,8 @@ module Pages_assets_check_missing_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.hashes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hashes () = { hashes }
 end
 
 module Pages_assets_upsert_hashes_request = struct
@@ -26,6 +28,8 @@ module Pages_assets_upsert_hashes_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.hashes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hashes () = { hashes }
 end
 
 let check ~body () =

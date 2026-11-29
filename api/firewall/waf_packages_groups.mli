@@ -62,6 +62,19 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?id:string ->
+    ?modified_rules_count:float ->
+    ?name:string ->
+    ?package_id:string ->
+    ?rules_count:float ->
+    ?allowed_modes:Mode.t list ->
+    mode:Mode.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the field used to sort returned rule groups. *)
@@ -124,6 +137,9 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mode:Mode.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -131,8 +147,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  package_id:string ->
   zone_id:string ->
+  package_id:string ->
   ?mode:Mode.t ->
   ?page:float ->
   ?per_page:float ->
@@ -157,9 +173,9 @@ Fetches the WAF rule groups in a WAF package.
 
 @deprecated
 
-@param package_id Defines the unique identifier of a WAF package.
-
 @param zone_id Defines an identifier of a schema.
+
+@param package_id Defines the unique identifier of a WAF package.
 
 @param mode Defines the state of the rules contained in the rule group. When [on], the rules in the group are configurable/usable.
 
@@ -178,9 +194,9 @@ Fetches the WAF rule groups in a WAF package.
 @param rules_count Defines the number of rules in the current rule group. *)
 
 val get :
-  group_id:string ->
-  package_id:string ->
   zone_id:string ->
+  package_id:string ->
+  group_id:string ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Get a WAF rule group.
@@ -197,16 +213,16 @@ Fetches the details of a WAF rule group.
 
 @deprecated
 
-@param group_id Defines the unique identifier of a WAF package.
+@param zone_id Defines an identifier of a schema.
 
 @param package_id Defines the unique identifier of a WAF package.
 
-@param zone_id Defines an identifier of a schema. *)
+@param group_id Defines the unique identifier of a WAF package. *)
 
 val edit :
-  group_id:string ->
-  package_id:string ->
   zone_id:string ->
+  package_id:string ->
+  group_id:string ->
   body:Edit_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
@@ -224,8 +240,8 @@ Updates a WAF rule group. You can update the state ([mode] parameter) of a rule 
 
 @deprecated
 
-@param group_id Defines the unique identifier of a WAF package.
+@param zone_id Defines an identifier of a schema.
 
 @param package_id Defines the unique identifier of a WAF package.
 
-@param zone_id Defines an identifier of a schema. *)
+@param group_id Defines the unique identifier of a WAF package. *)

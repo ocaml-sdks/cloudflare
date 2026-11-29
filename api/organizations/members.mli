@@ -14,6 +14,9 @@ module Member_policy_role : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [scopes] member of {!Member_policy.t}. *)
@@ -27,6 +30,9 @@ module Member_policy_scope : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> ?subset_of:t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [policies] member of {!Member.t}. *)
@@ -40,6 +46,14 @@ module Member_policy : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    roles:Member_policy_role.t list ->
+    scopes:Member_policy_scope.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Member.t}. *)
@@ -72,6 +86,15 @@ module Member_subject_user : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    email:string ->
+    id:string ->
+    name:string ->
+    two_factor_authentication_enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -92,6 +115,18 @@ Example: [a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    create_time:string ->
+    id:string ->
+    meta:Jsont.json Cloudflare_runtime.String_map.t ->
+    ?policies:Member_policy.t list ->
+    status:Member_status.t ->
+    update_time:string ->
+    user:Member_subject_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] parameter of {!val-list}. *)
@@ -119,6 +154,9 @@ module Create_single_member_user : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [member] member of {!Create_member_request.t}. *)
@@ -127,6 +165,9 @@ module Create_single_member : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : user:Create_single_member_user.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -135,6 +176,9 @@ module Create_member_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : member:Create_single_member.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -143,6 +187,9 @@ module Delete_organization_member_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_create}. *)
@@ -154,6 +201,9 @@ module Batch_create_members_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?members:Create_single_member.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

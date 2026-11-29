@@ -36,6 +36,8 @@ module Worker_validator_status = struct
     |> Jsont.Object.mem "status" Worker_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status () = { status }
 end
 
 let get ~account_id ~validator_id () =

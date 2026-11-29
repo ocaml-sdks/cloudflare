@@ -20,6 +20,9 @@ module Get_account_limit_response = struct
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.has_reached_build_minutes_limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?build_minutes_refresh_on ?has_reached_build_minutes_limit () =
+    { build_minutes_refresh_on; has_reached_build_minutes_limit }
 end
 
 let get ~account_id () =

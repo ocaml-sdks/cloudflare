@@ -17,6 +17,9 @@ module Seat = struct
     |> Jsont.Object.mem "seat_uid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.seat_uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~access_seat ~gateway_seat ~seat_uid () =
+    { access_seat; gateway_seat; seat_uid }
 end
 
 module Seats = struct
@@ -48,6 +51,9 @@ module Seats = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_seat ?created_at ?gateway_seat ?seat_uid ?updated_at () =
+    { access_seat; created_at; gateway_seat; seat_uid; updated_at }
 end
 
 let edit ~account_id ~body () =

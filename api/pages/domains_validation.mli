@@ -95,6 +95,16 @@ module Domain_validation_data : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error_message:string ->
+    method_:Domain_validation_data_method.t ->
+    status:Domain_validation_data_status.t ->
+    ?txt_name:string ->
+    ?txt_value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Domain_verification_data.t}. *)
@@ -126,6 +136,13 @@ module Domain_verification_data : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error_message:string ->
+    status:Domain_verification_data_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-retry}. *)
@@ -148,6 +165,20 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    certificate_authority:Domain_certificate_authority.t ->
+    ?created_on:string ->
+    ?domain_id:string ->
+    ?id:string ->
+    name:string ->
+    status:Domain_status.t ->
+    validation_data:Domain_validation_data.t ->
+    verification_data:Domain_verification_data.t ->
+    ?zone_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -155,9 +186,9 @@ end
     Each function describes a request; run it with a transport. *)
 
 val retry :
-  domain_name:string ->
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
+  domain_name:string ->
   unit ->
   Domain.t Cloudflare_runtime.op
 (** Retry custom domain validation.
@@ -168,8 +199,8 @@ Retry validation for a custom domain attached to a Cloudflare Pages project.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param domain_name Fully qualified domain name for the Pages project, such as [example.com].
+@param account_id Identifier.
 
 @param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
-@param account_id Identifier. *)
+@param domain_name Fully qualified domain name for the Pages project, such as [example.com]. *)

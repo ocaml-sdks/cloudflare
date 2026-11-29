@@ -19,6 +19,9 @@ module Percentiles : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?p50:float -> ?p90:float -> ?p95:float -> ?p99:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -31,6 +34,14 @@ module Http_details_percentiles_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dns_response_time_ms:Percentiles.t ->
+    ?resource_fetch_time_ms:Percentiles.t ->
+    ?server_response_time_ms:Percentiles.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

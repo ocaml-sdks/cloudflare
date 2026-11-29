@@ -22,6 +22,8 @@ module Post_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sig_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?domain ?hash ?sig_ () = { domain; hash; sig_ }
 end
 
 module Http_status = struct
@@ -33,6 +35,8 @@ module Http_status = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?status () = { status }
 end
 
 module Template_spec = struct
@@ -56,6 +60,8 @@ module Template_spec = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_tags ?proxied ?status () = { account_tags; proxied; status }
 end
 
 module Needed_by_stratus = struct
@@ -78,6 +84,8 @@ module Needed_by_stratus = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.template_spec)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?logo ?template ?template_spec () = { logo; template; template_spec }
 end
 
 let post_verify ~body () =

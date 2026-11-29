@@ -51,6 +51,15 @@ module Create_token_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    plaintext:string ->
+    scope:Create_token_result_scope.t ->
+    expires_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Token_info_state : sig
@@ -85,6 +94,16 @@ module Token_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    scope:Create_token_result_scope.t ->
+    state:Token_info_state.t ->
+    created_at:string ->
+    expires_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Paginated list of tokens for a repository. *)
@@ -96,6 +115,9 @@ module Token_list_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : tokens:Token_info.t list -> total:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Information about a repository. *)
@@ -120,6 +142,21 @@ module Repo_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    name:string ->
+    ?description:string ->
+    default_branch:string ->
+    created_at:string ->
+    updated_at:string ->
+    ?last_push_at:string ->
+    ?source:string ->
+    read_only:bool ->
+    remote:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Classification of a Git tree entry derived from its mode.
@@ -159,6 +196,15 @@ module Tree_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    mode:string ->
+    hash:string ->
+    type_:Tree_entry_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Author identity from the commit. *)
@@ -170,6 +216,9 @@ module Commit_metadata_author : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> email:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Committer identity from the commit. *)
@@ -181,6 +230,9 @@ module Commit_metadata_committer : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> email:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Decoded metadata returned by [ArtifactsRepo.readCommit] and
@@ -203,6 +255,19 @@ module Commit_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    hash:string ->
+    tree_hash:string ->
+    message:string ->
+    author:Commit_metadata_author.t ->
+    committer:Commit_metadata_committer.t ->
+    parents:string list ->
+    authored_at:float ->
+    committed_at:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Read_file_args : sig
@@ -210,6 +275,9 @@ module Read_file_args : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ref:string -> path:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Log_opts : sig
@@ -217,6 +285,9 @@ module Log_opts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ref:string -> ?limit:float -> ?offset:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Fork_opts : sig
@@ -228,6 +299,14 @@ module Fork_opts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?read_only:bool ->
+    ?default_branch_only:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Result of creating a repository — includes the initial access token. *)
@@ -245,6 +324,17 @@ module Create_repo_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    name:string ->
+    ?description:string ->
+    default_branch:string ->
+    remote:string ->
+    token:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_opts : sig
@@ -256,6 +346,14 @@ module Create_opts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?read_only:bool ->
+    ?description:string ->
+    ?set_default_branch:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Import_params_source : sig
@@ -263,6 +361,9 @@ module Import_params_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : url:string -> ?branch:string -> ?depth:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Import_params_target_opts : sig
@@ -270,6 +371,9 @@ module Import_params_target_opts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> ?read_only:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Import_params_target : sig
@@ -277,6 +381,9 @@ module Import_params_target : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> ?opts:Import_params_target_opts.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Import_params : sig
@@ -284,6 +391,10 @@ module Import_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    source:Import_params_source.t -> target:Import_params_target.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module List_opts : sig
@@ -291,6 +402,9 @@ module List_opts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?limit:float -> ?cursor:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Repo_list_result_repos_item : sig
@@ -313,6 +427,20 @@ module Repo_list_result_repos_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    name:string ->
+    ?description:string ->
+    default_branch:string ->
+    created_at:string ->
+    updated_at:string ->
+    ?last_push_at:string ->
+    ?source:string ->
+    read_only:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Paginated list of repositories. *)
@@ -327,6 +455,14 @@ module Repo_list_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    repos:Repo_list_result_repos_item.t list ->
+    total:float ->
+    ?cursor:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [ArtifactsRepo]. *)

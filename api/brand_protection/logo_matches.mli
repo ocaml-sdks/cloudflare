@@ -17,6 +17,13 @@ module Logo_match : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?matches:Jsont.json Cloudflare_runtime.String_map.t list ->
+    ?total:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [matches] member of {!Get_response.t}. *)
@@ -39,6 +46,20 @@ module Get_response_matches_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content_type:string ->
+    ?domain:string ->
+    id:int ->
+    ?image_data:string ->
+    ?matched_at:string ->
+    query_id:int ->
+    ?registrar:string ->
+    similarity_score:float ->
+    ?url_scan_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_account_3}. *)
@@ -47,6 +68,9 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : matches:Get_response_matches_item.t list -> total:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to sort by: [matchedAt], [domain], [similarityScore], or [registrar]. Defaults to [matchedAt]. *)

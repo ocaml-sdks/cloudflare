@@ -15,6 +15,8 @@ module Participant_token_validity = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.not_before)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expires_on ?not_before () = { expires_on; not_before }
 end
 
 module Revoke_body = struct
@@ -25,6 +27,8 @@ module Revoke_body = struct
     |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~token () = { token }
 end
 
 let refresh ~account_id ~app_id ~meeting_id ~participant_id ~body () =

@@ -70,6 +70,9 @@ module Create_body_item_instance_retention = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error_retention ?success_retention () =
+    { error_retention; success_retention }
 end
 
 module Create_body_item_location_hint = struct
@@ -147,6 +150,9 @@ module Create_body_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.params)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?instance_id ?instance_retention ?location_hint ?params () =
+    { instance_id; instance_retention; location_hint; params }
 end
 
 module Create_item_status = struct
@@ -243,6 +249,9 @@ module Create_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.workflow_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~status ?trigger_source ~version_id ~workflow_id () =
+    { id; status; trigger_source; version_id; workflow_id }
 end
 
 module Delete_body = struct
@@ -255,6 +264,8 @@ module Delete_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.instances)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~instances () = { instances }
 end
 
 module Delete_result_deleted_item = struct
@@ -265,6 +276,8 @@ module Delete_result_deleted_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Delete_result_errors_item = struct
@@ -280,6 +293,8 @@ module Delete_result_errors_item = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ~id ~message () = { code; id; message }
 end
 
 module Delete_result = struct
@@ -302,6 +317,8 @@ module Delete_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deleted ~errors () = { deleted; errors }
 end
 
 module Terminate_result_status = struct
@@ -334,6 +351,8 @@ module Terminate_result = struct
     |> Jsont.Object.mem "status" Terminate_result_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~instances_terminated ~status () = { instances_terminated; status }
 end
 
 module Termination_status_result_status = struct
@@ -363,9 +382,11 @@ module Termination_status_result = struct
     |> Jsont.Object.mem "status" Termination_status_result_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status () = { status }
 end
 
-let create ~workflow_name ~account_id ~body () =
+let create ~account_id ~workflow_name ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -388,7 +409,7 @@ let create ~workflow_name ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Create_item.jsont))
     ()
 
-let delete ~workflow_name ~account_id ~body () =
+let delete ~account_id ~workflow_name ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -405,7 +426,7 @@ let delete ~workflow_name ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
-let terminate ~workflow_name ~account_id ~body () =
+let terminate ~account_id ~workflow_name ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -422,7 +443,7 @@ let terminate ~workflow_name ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Terminate_result.jsont))
     ()
 
-let termination_status ~workflow_name ~account_id () =
+let termination_status ~account_id ~workflow_name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

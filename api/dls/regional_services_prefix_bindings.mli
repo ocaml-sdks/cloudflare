@@ -19,6 +19,15 @@ module Prefix_binding : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cidr:string ->
+    id:string ->
+    prefix_id:string ->
+    region_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -40,6 +49,9 @@ Example: [a1b2c3d4-e5f6-7890-abcd-ef1234567890]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : cidr:string -> prefix_id:string -> region_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -53,6 +65,9 @@ module Update_prefix_binding_input : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : region_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

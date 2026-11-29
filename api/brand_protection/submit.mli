@@ -17,6 +17,13 @@ module Url_submit : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?skipped_urls:Jsont.json Cloudflare_runtime.String_map.t list ->
+    ?submitted_urls:Jsont.json Cloudflare_runtime.String_map.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

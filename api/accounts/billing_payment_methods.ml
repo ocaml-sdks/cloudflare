@@ -196,6 +196,39 @@ module Payment_method = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zipcode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?address ?address2 ?bank_account_type ?bank_code ?bank_country
+      ?bank_name ?bank_routing_number ?cashapp_cash_tag ?city ?country ?default
+      ?device_data ?expiration_date ?first_name ?id ?last_four ?last_name
+      ?nick_name ?payment_account_email ?payment_email ?payment_gateway
+      ?payment_nonce ?state ?type_ ?zipcode () =
+    {
+      address;
+      address2;
+      bank_account_type;
+      bank_code;
+      bank_country;
+      bank_name;
+      bank_routing_number;
+      cashapp_cash_tag;
+      city;
+      country;
+      default;
+      device_data;
+      expiration_date;
+      first_name;
+      id;
+      last_four;
+      last_name;
+      nick_name;
+      payment_account_email;
+      payment_email;
+      payment_gateway;
+      payment_nonce;
+      state;
+      type_;
+      zipcode;
+    }
 end
 
 module Delete_result = struct
@@ -219,6 +252,8 @@ module Delete_result = struct
     in
     Jsont.map ~kind:"Delete_result" ~dec ~enc Jsont.json
 end
+
+module Set_default_result = Delete_result
 
 let list ~account_id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
@@ -320,5 +355,5 @@ let set_default ~account_id ~payment_method_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Delete_result.jsont))
+         (Cloudflare_runtime.result_jsont Set_default_result.jsont))
     ()

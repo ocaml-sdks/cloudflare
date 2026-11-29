@@ -15,6 +15,8 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~indicator_type () = { description; indicator_type }
 end
 
 module Create_response = struct
@@ -37,6 +39,9 @@ module Create_response = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~durable_object_id ~indicator_type ~message () =
+    { durable_object_id; indicator_type; message }
 end
 
 module List_response_items = struct
@@ -47,6 +52,8 @@ module List_response_items = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module List_response = struct
@@ -59,6 +66,8 @@ module List_response = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~items ~type_ () = { items; type_ }
 end
 
 let create ~account_id ~dataset_id ~body () =

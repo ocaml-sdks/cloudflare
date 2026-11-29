@@ -10,6 +10,8 @@ module Ingress_create_params = struct
     |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cidr () = { cidr }
 end
 
 module Ingress_item = struct
@@ -45,6 +47,9 @@ module Ingress_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cidr ?created_on ?id ?modified_on ?sinkhole_id ?zone_tag () =
+    { cidr; created_on; id; modified_on; sinkhole_id; zone_tag }
 end
 
 module List_account_or_zone = struct

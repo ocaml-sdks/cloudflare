@@ -134,6 +134,31 @@ Example: [pending]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_id:string ->
+    ?advertised:bool ->
+    ?advertised_modified_at:string ->
+    ?approved:string ->
+    ?asn:int ->
+    ?asn_ownership_validation_state:Asn_ownership_validation_state.t ->
+    ?aspa_validation_state:Aspa_validation_state.t ->
+    ?cidr:string ->
+    ?created_at:string ->
+    ?delegate_loa_creation:bool ->
+    ?description:string ->
+    ?id:string ->
+    ?irr_validation_state:string ->
+    ?loa_document_id:string ->
+    ?modified_at:string ->
+    ?on_demand_enabled:bool ->
+    ?on_demand_locked:bool ->
+    ?ownership_validation_state:string ->
+    ?ownership_validation_token:string ->
+    ?rpki_validation_state:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -163,6 +188,16 @@ Example: [d933b1530bc56c9953cf8ce166da8004]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:int ->
+    cidr:string ->
+    ?delegate_loa_creation:bool ->
+    ?description:string ->
+    ?loa_document_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -176,6 +211,9 @@ Example: [Internal test prefix]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -210,8 +248,8 @@ Add a new prefix under the account.
 @param account_id Identifier of a Cloudflare account. *)
 
 val get :
-  prefix_id:string ->
   account_id:string ->
+  prefix_id:string ->
   unit ->
   Ipam_prefixes.t Cloudflare_runtime.op
 (** Prefix Details.
@@ -222,13 +260,13 @@ List a particular prefix owned by the account.
 
 {b Accepted API token permissions} (at least one required){b :} Magic Transit Read, Magic Transit Write, IP Prefixes: Write, IP Prefixes: Read, IP Prefixes: BGP On Demand Write, IP Prefixes: BGP On Demand Read.
 
-@param prefix_id Identifier of an IP Prefix.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param prefix_id Identifier of an IP Prefix. *)
 
 val edit :
-  prefix_id:string ->
   account_id:string ->
+  prefix_id:string ->
   body:Edit_body.t ->
   unit ->
   Ipam_prefixes.t Cloudflare_runtime.op
@@ -240,12 +278,12 @@ Modify the description for a prefix owned by the account.
 
 {b Accepted API token permissions} (at least one required){b :} Magic Transit Write, IP Prefixes: Write.
 
-@param prefix_id Identifier of an IP Prefix.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param prefix_id Identifier of an IP Prefix. *)
 
 val delete :
-  prefix_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> prefix_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete Prefix.
 
 Delete an unapproved prefix owned by the account.
@@ -254,9 +292,9 @@ Delete an unapproved prefix owned by the account.
 
 {b Accepted API token permissions} (at least one required){b :} Magic Transit Write, IP Prefixes: Write.
 
-@param prefix_id Identifier of an IP Prefix.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param prefix_id Identifier of an IP Prefix. *)
 
 (** {1 Subgroups} *)
 

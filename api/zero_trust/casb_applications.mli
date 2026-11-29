@@ -17,6 +17,9 @@ module Auth_method_summary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : display_name:string -> id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Vendor identifier (e.g. microsoft_internal, google_workspace).
@@ -110,6 +113,14 @@ module Permission : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    display_name:string ->
+    scope:string ->
+    severity:Permission_severity.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Lightweight use case for list endpoint. *)
@@ -121,6 +132,9 @@ module Use_case_summary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : display_name:string -> id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Application item in list response. *)
@@ -160,6 +174,21 @@ module Application_list : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    auth_methods:Auth_method_summary.t list ->
+    category:string ->
+    description:string ->
+    display_name:string ->
+    dlp_enabled:bool ->
+    id:Application_list_id.t ->
+    ?logo:string ->
+    permissions:Permission.t list ->
+    supported_environments:string list ->
+    use_cases:Use_case_summary.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [environment] parameter of {!val-list}. *)
@@ -191,6 +220,15 @@ module Auth_method : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    display_name:string ->
+    id:string ->
+    is_default:bool ->
+    supported_environments:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Vendor identifier.
@@ -254,6 +292,15 @@ module Feature_scope : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    display_name:string ->
+    id:string ->
+    scopes:Permission.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Full use case with scopes and features for detail endpoint. *)
@@ -270,6 +317,16 @@ module Use_case_detail : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    base_scopes:Permission.t list ->
+    description:string ->
+    display_name:string ->
+    features:Feature_scope.t list ->
+    id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Full application detail for onboarding UI. *)
@@ -308,6 +365,20 @@ module Application_detail : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    auth_methods:Auth_method.t list ->
+    category:string ->
+    description:string ->
+    display_name:string ->
+    dlp_enabled:bool ->
+    id:Application_detail_id.t ->
+    ?instructions:string ->
+    ?logo:string ->
+    use_cases:Use_case_detail.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [application_id] parameter of {!val-get}. *)

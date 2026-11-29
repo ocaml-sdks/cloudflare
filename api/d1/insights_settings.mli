@@ -19,6 +19,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ai_enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -30,7 +33,13 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ai_enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -55,7 +64,7 @@ val update :
   account_id:string ->
   body:Update_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update D1 Insights Settings.
 
 Turn AI use for D1 Insights on or off for every database in this account.

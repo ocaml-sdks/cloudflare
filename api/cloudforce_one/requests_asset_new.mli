@@ -30,6 +30,16 @@ Example: [example.docx]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?description:string ->
+    ?file_type:string ->
+    id:int ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}.
@@ -45,6 +55,9 @@ Asset file to upload. *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make : ?source:Cloudflare_runtime.Multipart.file -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -43,6 +43,17 @@ module Enabled_publisher : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domains:string list ->
+    ?license_expires_at:string ->
+    license_status:Enabled_publisher_license_status.t ->
+    price_usd_microcents:int64 ->
+    publisher_id:string ->
+    publisher_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -55,6 +66,9 @@ module Enabled_publishers_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cursor:string -> publishers:Enabled_publisher.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -21,6 +21,9 @@ module List_response_indicators_item_related_events_item = struct
     |> Jsont.Object.mem "eventId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_id ?event_date ~event_id () =
+    { dataset_id; event_date; event_id }
 end
 
 module List_response_indicators_item_sources_item = struct
@@ -46,6 +49,9 @@ module List_response_indicators_item_sources_item = struct
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~resource_id ~resource_type ~system ?title () =
+    { resource_id; resource_type; system; title }
 end
 
 module List_response_indicators_item_tags_item = struct
@@ -73,6 +79,9 @@ module List_response_indicators_item_tags_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category_id ?category_name ?uuid ?value () =
+    { category_id; category_name; uuid; value }
 end
 
 module List_response_indicators_item = struct
@@ -155,6 +164,22 @@ module List_response_indicators_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?dataset_id ~indicator_type ?related_events
+      ?related_events_has_more ~sources ?tags ?tlp ~updated_at ~uuid ~value () =
+    {
+      created_at;
+      dataset_id;
+      indicator_type;
+      related_events;
+      related_events_has_more;
+      sources;
+      tags;
+      tlp;
+      updated_at;
+      uuid;
+      value;
+    }
 end
 
 module List_response_pagination = struct
@@ -180,6 +205,9 @@ module List_response_pagination = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.total_pages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~page ~page_size ~total_count ~total_pages () =
+    { page; page_size; total_count; total_pages }
 end
 
 module List_response = struct
@@ -199,6 +227,8 @@ module List_response = struct
     |> Jsont.Object.mem "pagination" List_response_pagination.jsont
          ~enc:(fun (r : t) -> r.pagination)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~indicators ~pagination () = { indicators; pagination }
 end
 
 let list ~account_id ~dataset_id ?page ?page_size ?name ?indicator_type

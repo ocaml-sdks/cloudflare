@@ -13,6 +13,8 @@ module Get_result_error = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message ~name () = { message; name }
 end
 
 module Get_result_status = struct
@@ -79,6 +81,9 @@ module Get_result = struct
     |> Jsont.Object.mem "status" Get_result_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error ?event_type ?output ~status () =
+    { error; event_type; output; status }
 end
 
 module Get_type = struct
@@ -98,7 +103,7 @@ module Get_type = struct
     Jsont.map ~kind:"Get_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-let get ~workflow_name ~instance_id ~account_id ~name ~type_ ?attempt () =
+let get ~account_id ~workflow_name ~instance_id ~name ~type_ ?attempt () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

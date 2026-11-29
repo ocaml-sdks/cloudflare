@@ -69,6 +69,20 @@ Example: [0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?can_subscribe:bool ->
+    ?currency:string ->
+    ?externally_managed:bool ->
+    ?frequency:Schemas_frequency.t ->
+    ?id:string ->
+    ?is_subscribed:bool ->
+    ?legacy_id:string ->
+    ?name:string ->
+    ?price:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -92,8 +106,8 @@ Lists available plans the zone can subscribe to.
 @param zone_id Identifier *)
 
 val get :
-  plan_identifier:string ->
   zone_id:string ->
+  plan_identifier:string ->
   unit ->
   Available_rate_plan.t Cloudflare_runtime.op
 (** Available Plan Details.
@@ -106,6 +120,6 @@ Details of the available plan that the zone can subscribe to.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param plan_identifier Identifier
+@param zone_id Identifier
 
-@param zone_id Identifier *)
+@param plan_identifier Identifier *)

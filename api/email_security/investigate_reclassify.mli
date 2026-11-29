@@ -41,6 +41,14 @@ module Reclassify_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?eml_content:string ->
+    ?escalated_submission_id:string ->
+    expected_disposition:Reclassify_request_expected_disposition.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

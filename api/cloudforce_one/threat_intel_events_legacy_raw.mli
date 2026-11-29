@@ -21,6 +21,17 @@ module Get_by_path_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:float ->
+    created:string ->
+    data:string ->
+    id:float ->
+    source:string ->
+    tlp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -36,6 +47,17 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:float ->
+    created:string ->
+    data:Jsont.json ->
+    id:string ->
+    source:string ->
+    tlp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-replace}. *)
@@ -48,6 +70,9 @@ module Replace_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?data:Jsont.json -> ?source:string -> ?tlp:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-replace}. *)
@@ -56,7 +81,16 @@ module Replace_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:Jsont.json -> id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Replace_body
+(** Request body of {!val-update}. *)
+
+module Update_response = Replace_response
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -64,8 +98,8 @@ end
 
 val get_by_path :
   account_id:string ->
-  event_id:string ->
   dataset_id:string ->
+  event_id:string ->
   unit ->
   Get_by_path_response.t Cloudflare_runtime.op
 (** Get raw data for an event (legacy).
@@ -80,9 +114,9 @@ Legacy. Use [threat-intel events raw get] ([GET /events/datasets/{dataset_id}/ev
 
 @param account_id Account ID.
 
-@param event_id Event ID.
+@param dataset_id Dataset ID.
 
-@param dataset_id Dataset ID. *)
+@param event_id Event ID. *)
 
 val get :
   account_id:string ->
@@ -129,9 +163,9 @@ val update :
   account_id:string ->
   event_id:string ->
   raw_id:string ->
-  body:Replace_body.t ->
+  body:Update_body.t ->
   unit ->
-  Replace_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update raw event data by raw ID (legacy).
 
 Legacy. Updates raw data stored under a [raw_id], which new events don't use. There is no direct replacement.

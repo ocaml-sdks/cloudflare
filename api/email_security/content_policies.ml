@@ -86,6 +86,20 @@ module Content_policy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?enabled ?expires_at ?id ?modified_at ?name ?notes
+      ?pattern ?targets () =
+    {
+      created_at;
+      enabled;
+      expires_at;
+      id;
+      modified_at;
+      name;
+      notes;
+      pattern;
+      targets;
+    }
 end
 
 module List_order = struct
@@ -181,6 +195,20 @@ module Create_content_policy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?enabled ?expires_at ?id ?modified_at ?name ?notes
+      ?pattern ?targets () =
+    {
+      created_at;
+      enabled;
+      expires_at;
+      id;
+      modified_at;
+      name;
+      notes;
+      pattern;
+      targets;
+    }
 end
 
 module Bulk_apply_body_deletes_item = struct
@@ -191,6 +219,8 @@ module Bulk_apply_body_deletes_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Bulk_apply_body_patches_item = struct
@@ -258,6 +288,20 @@ module Bulk_apply_body_patches_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?enabled ?expires_at ~id ?modified_at ?name ?notes
+      ?pattern ?targets () =
+    {
+      created_at;
+      enabled;
+      expires_at;
+      id;
+      modified_at;
+      name;
+      notes;
+      pattern;
+      targets;
+    }
 end
 
 module Bulk_apply_body_puts_item = struct
@@ -325,6 +369,20 @@ module Bulk_apply_body_puts_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?enabled ?expires_at ~id ?modified_at ?name ?notes
+      ?pattern ?targets () =
+    {
+      created_at;
+      enabled;
+      expires_at;
+      id;
+      modified_at;
+      name;
+      notes;
+      pattern;
+      targets;
+    }
 end
 
 module Bulk_apply_body = struct
@@ -359,6 +417,8 @@ module Bulk_apply_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.puts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deletes ~patches ~posts ~puts () = { deletes; patches; posts; puts }
 end
 
 module Deleted_content_policy = struct
@@ -369,6 +429,8 @@ module Deleted_content_policy = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Bulk_apply_result = struct
@@ -399,6 +461,8 @@ module Bulk_apply_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.puts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deletes ?patches ?posts ?puts () = { deletes; patches; posts; puts }
 end
 
 module Update_content_policy = struct
@@ -467,6 +531,20 @@ module Update_content_policy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?enabled ?expires_at ?id ?modified_at ?name ?notes
+      ?pattern ?targets () =
+    {
+      created_at;
+      enabled;
+      expires_at;
+      id;
+      modified_at;
+      name;
+      notes;
+      pattern;
+      targets;
+    }
 end
 
 let list ~account_id ?page ?per_page ?search ?order ?direction ?enabled ?name

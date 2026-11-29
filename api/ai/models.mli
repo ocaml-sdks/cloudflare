@@ -9,7 +9,7 @@
 (** {1 Types} *)
 
 (** An alternative of {!List_response.t}. *)
-module List_response_1 : sig
+module List_response_with_errors : sig
   type t = {
     errors : Jsont.json list;
     messages : string list;
@@ -19,21 +19,33 @@ module List_response_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Jsont.json list ->
+    messages:string list ->
+    result:Jsont.json list ->
+    success:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Marketplace-format response. See https://openrouter.ai/docs/guides/get-started/for-providers. *)
-module List_response_2 : sig
+module List_response_with_data : sig
   type t = { data : Jsont.json list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
 module List_response : sig
   type t =
-    | List_response_1 of List_response_1.t
-    | List_response_2 of List_response_2.t
+    | With_errors of List_response_with_errors.t
+    | With_data of List_response_with_data.t
         (** Marketplace-format response. See https://openrouter.ai/docs/guides/get-started/for-providers. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 

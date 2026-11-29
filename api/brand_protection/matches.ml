@@ -19,6 +19,8 @@ module Query_match = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?matches ?total () = { matches; total }
 end
 
 module Get_response_matches_item_ai_verdict = struct
@@ -108,6 +110,19 @@ module Get_response_matches_item_match_details_item = struct
     |> Jsont.Object.mem "query_tag" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_verdict ~dismissed ?edit_distance ?match_category ~match_id
+      ~quality ~query_id ?query_tag () =
+    {
+      ai_verdict;
+      dismissed;
+      edit_distance;
+      match_category;
+      match_id;
+      quality;
+      query_id;
+      query_tag;
+    }
 end
 
 module Get_response_matches_item_public_scans = struct
@@ -120,6 +135,8 @@ module Get_response_matches_item_public_scans = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.submission_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~submission_id () = { submission_id }
 end
 
 module Get_response_matches_item = struct
@@ -214,6 +231,26 @@ module Get_response_matches_item = struct
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_verdict ?dismissed ~domain ?domain_id ?edit_distance ~first_seen
+      ?match_category ?match_details ?public_scans ~quality ?registrar
+      ~scan_status ?scan_submission_id ?source () =
+    {
+      ai_verdict;
+      dismissed;
+      domain;
+      domain_id;
+      edit_distance;
+      first_seen;
+      match_category;
+      match_details;
+      public_scans;
+      quality;
+      registrar;
+      scan_status;
+      scan_submission_id;
+      source;
+    }
 end
 
 module Get_response = struct
@@ -230,6 +267,8 @@ module Get_response = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~matches ~total () = { matches; total }
 end
 
 module Get_quality = struct
@@ -300,6 +339,8 @@ module Bulk_dismiss_body_matches_item = struct
     |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain_id ~query_id () = { domain_id; query_id }
 end
 
 module Bulk_dismiss_body = struct
@@ -323,6 +364,8 @@ module Bulk_dismiss_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.matches)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ?match_ids ?matches () = { action; match_ids; matches }
 end
 
 module Bulk_dismiss_response_1_result_results_item = struct
@@ -347,6 +390,9 @@ module Bulk_dismiss_response_1_result_results_item = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain_id ?error ~query_id ~success () =
+    { domain_id; error; query_id; success }
 end
 
 module Bulk_dismiss_response_1_result = struct
@@ -361,6 +407,8 @@ module Bulk_dismiss_response_1_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~results () = { results }
 end
 
 module Bulk_dismiss_response_1 = struct
@@ -374,6 +422,8 @@ module Bulk_dismiss_response_1 = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~result ~success () = { result; success }
 end
 
 module Bulk_dismiss_response_2_result_results_item = struct
@@ -390,6 +440,8 @@ module Bulk_dismiss_response_2_result_results_item = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error ~match_id ~success () = { error; match_id; success }
 end
 
 module Bulk_dismiss_response_2_result = struct
@@ -404,6 +456,8 @@ module Bulk_dismiss_response_2_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~results () = { results }
 end
 
 module Bulk_dismiss_response_2 = struct
@@ -417,6 +471,8 @@ module Bulk_dismiss_response_2 = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~result ~success () = { result; success }
 end
 
 module Bulk_dismiss_response = struct

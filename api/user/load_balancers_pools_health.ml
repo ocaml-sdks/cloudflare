@@ -27,6 +27,9 @@ module Origin_health_ip = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rtt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?failure_reason ?healthy ?response_code ?rtt () =
+    { failure_reason; healthy; response_code; rtt }
 end
 
 module Origin_health = struct
@@ -38,6 +41,8 @@ module Origin_health = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ip () = { ip }
 end
 
 module Get_result_pop_health = struct
@@ -54,6 +59,8 @@ module Get_result_pop_health = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?healthy ?origins () = { healthy; origins }
 end
 
 module Get_result = struct
@@ -72,6 +79,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pop_health)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?pool_id ?pop_health () = { pool_id; pop_health }
 end
 
 let get ~pool_id () =

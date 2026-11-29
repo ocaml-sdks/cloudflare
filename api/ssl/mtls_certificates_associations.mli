@@ -23,6 +23,9 @@ Example: [pending_deployment]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?service:string -> ?status:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -30,8 +33,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  mtls_certificate_id:string ->
   account_id:string ->
+  mtls_certificate_id:string ->
   unit ->
   Association_object.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List mTLS certificate associations.
@@ -44,6 +47,6 @@ Lists all active associations between the certificate and Cloudflare services.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param mtls_certificate_id Certificate identifier tag.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param mtls_certificate_id Certificate identifier tag. *)

@@ -24,6 +24,9 @@ Example: [a79de439-0e7f-4ebb-8a02-222222222222]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : created_at:string -> ?id:string -> idp_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -37,6 +40,9 @@ Example: [a79de439-0e7f-4ebb-8a02-222222222222]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : idp_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -50,6 +56,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

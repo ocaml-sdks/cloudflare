@@ -14,6 +14,8 @@ module Accessibility_tree_body_1 = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?html ~url () = { html; url }
 end
 
 module Accessibility_tree_body_2 = struct
@@ -28,6 +30,8 @@ module Accessibility_tree_body_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~html ?url () = { html; url }
 end
 
 module Accessibility_tree_body = struct
@@ -281,6 +285,39 @@ module Serialized_ax_node = struct
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
   let jsont = Lazy.force self
+
+  let make ?autocomplete ?checked ?children ?description ?disabled ?expanded
+      ?focused ?haspopup ?invalid ?keyshortcuts ?level ?modal ?multiline
+      ?multiselectable ?name ?orientation ?pressed ?readonly ?required ~role
+      ?roledescription ?selected ?value ?valuemax ?valuemin ?valuetext () =
+    {
+      autocomplete;
+      checked;
+      children;
+      description;
+      disabled;
+      expanded;
+      focused;
+      haspopup;
+      invalid;
+      keyshortcuts;
+      level;
+      modal;
+      multiline;
+      multiselectable;
+      name;
+      orientation;
+      pressed;
+      readonly;
+      required;
+      role;
+      roledescription;
+      selected;
+      value;
+      valuemax;
+      valuemin;
+      valuetext;
+    }
 end
 
 module Accessibility_tree_result_accessibility_tree = struct
@@ -454,6 +491,39 @@ module Accessibility_tree_result_accessibility_tree = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.valuetext)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?autocomplete ?checked ?children ?description ?disabled ?expanded
+      ?focused ?haspopup ?invalid ?keyshortcuts ?level ?modal ?multiline
+      ?multiselectable ?name ?orientation ?pressed ?readonly ?required ~role
+      ?roledescription ?selected ?value ?valuemax ?valuemin ?valuetext () =
+    {
+      autocomplete;
+      checked;
+      children;
+      description;
+      disabled;
+      expanded;
+      focused;
+      haspopup;
+      invalid;
+      keyshortcuts;
+      level;
+      modal;
+      multiline;
+      multiselectable;
+      name;
+      orientation;
+      pressed;
+      readonly;
+      required;
+      role;
+      roledescription;
+      selected;
+      value;
+      valuemax;
+      valuemin;
+      valuetext;
+    }
 end
 
 module Accessibility_tree_result = struct
@@ -468,6 +538,8 @@ module Accessibility_tree_result = struct
          Accessibility_tree_result_accessibility_tree.jsont ~enc:(fun (r : t) ->
            r.accessibility_tree)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~accessibility_tree () = { accessibility_tree }
 end
 
 module Content_body = struct
@@ -563,6 +635,8 @@ module Links_body = struct
     Jsont.map ~kind:"Links_body" ~dec ~enc Jsont.json
 end
 
+module Markdown_body = Content_body
+
 module Pdf_body = struct
   type t =
     | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
@@ -636,6 +710,8 @@ module Scrape_result_item_results_attributes_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Scrape_result_item_results = struct
@@ -671,6 +747,9 @@ module Scrape_result_item_results = struct
     |> Jsont.Object.mem "width" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attributes ~height ~html ~left ~text ~top ~width () =
+    { attributes; height; html; left; text; top; width }
 end
 
 module Scrape_result_item = struct
@@ -684,6 +763,8 @@ module Scrape_result_item = struct
     |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~results ~selector () = { results; selector }
 end
 
 module Screenshot_body = struct
@@ -766,6 +847,8 @@ module Snapshot_result_scrape_item_results_item_attributes_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Snapshot_result_scrape_item_results_item = struct
@@ -806,6 +889,9 @@ module Snapshot_result_scrape_item_results_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attributes ?height ~html ~left ?text ~top ?width () =
+    { attributes; height; html; left; text; top; width }
 end
 
 module Snapshot_result_scrape_item = struct
@@ -825,6 +911,8 @@ module Snapshot_result_scrape_item = struct
     |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~results ~selector () = { results; selector }
 end
 
 module Snapshot_result = struct
@@ -881,6 +969,19 @@ module Snapshot_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.screenshot)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?accessibility_tree ?content ?json ?links ?markdown ?pdf ?scrape
+      ?screenshot () =
+    {
+      accessibility_tree;
+      content;
+      json;
+      links;
+      markdown;
+      pdf;
+      scrape;
+      screenshot;
+    }
 end
 
 let accessibility_tree ~account_id ?cache_ttl ?browser ~body () =
@@ -989,7 +1090,7 @@ let markdown ~account_id ?cache_ttl ?browser ~body () =
              Cloudflare_runtime.Query.float cache_ttl;
            Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
          ])
-    ~body:(Cloudflare_runtime.Json_body (Content_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Markdown_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))

@@ -31,6 +31,16 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_time:string ->
+    ?modified_time:string ->
+    name:string ->
+    zones:string list ->
+    id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether to match all search requirements or at least one (any). If set to [all], acts like a logical AND between filters. If set to [any], acts like a logical OR instead. *)
@@ -104,6 +114,15 @@ Example: [my view]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_time:string ->
+    ?modified_time:string ->
+    ?name:string ->
+    ?zones:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -125,6 +144,15 @@ Example: [my view]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_time:string ->
+    ?modified_time:string ->
+    ?name:string ->
+    ?zones:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result] member of {!Delete_response.t}. *)
@@ -138,6 +166,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -146,6 +177,9 @@ module Delete_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?result:Delete_response_result.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

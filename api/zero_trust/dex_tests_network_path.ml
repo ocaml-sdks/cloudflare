@@ -14,6 +14,8 @@ module Traceroute_test_network_path_response_network_path_sampling = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~unit ~value () = { unit; value }
 end
 
 module Traceroute_test_network_path_response_network_path_slots_item = struct
@@ -62,6 +64,17 @@ module Traceroute_test_network_path_response_network_path_slots_item = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_to_app_rtt_ms ?client_to_cf_egress_rtt_ms
+      ?client_to_cf_ingress_rtt_ms ?client_to_isp_rtt_ms ~id ~timestamp () =
+    {
+      client_to_app_rtt_ms;
+      client_to_cf_egress_rtt_ms;
+      client_to_cf_ingress_rtt_ms;
+      client_to_isp_rtt_ms;
+      id;
+      timestamp;
+    }
 end
 
 module Traceroute_test_network_path_response_network_path = struct
@@ -87,6 +100,8 @@ module Traceroute_test_network_path_response_network_path = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.slots)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?sampling ~slots () = { sampling; slots }
 end
 
 module Traceroute_test_network_path_response = struct
@@ -126,6 +141,9 @@ module Traceroute_test_network_path_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?device_name ~id ?interval ?kind ?name ?network_path ?url () =
+    { device_name; id; interval; kind; name; network_path; url }
 end
 
 module Get_interval = struct

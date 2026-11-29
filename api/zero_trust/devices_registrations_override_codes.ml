@@ -13,6 +13,8 @@ module Override_codes = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disable_for_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disable_for_time () = { disable_for_time }
 end
 
 let get ~account_id ~registration_id () =

@@ -50,6 +50,19 @@ module List_result_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~created_by ~id ~item_count ?metadata ~name ~status
+      ~updated_at () =
+    {
+      created_at;
+      created_by;
+      id;
+      item_count;
+      metadata;
+      name;
+      status;
+      updated_at;
+    }
 end
 
 module Create_body_1_columns_item_type = struct
@@ -96,6 +109,9 @@ module Create_body_1_columns_item = struct
     |> Jsont.Object.mem "type" Create_body_1_columns_item_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ~name ?required ~type_ () =
+    { default; name; required; type_ }
 end
 
 module Create_body_1 = struct
@@ -133,6 +149,9 @@ module Create_body_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~columns ?description ?metadata ~name ?project_id ?tags () =
+    { columns; description; metadata; name; project_id; tags }
 end
 
 module Create_body_2 = struct
@@ -169,6 +188,9 @@ module Create_body_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?metadata ~name ?project_id ~rows ?tags () =
+    { description; metadata; name; project_id; rows; tags }
 end
 
 module Create_body_3 = struct
@@ -211,6 +233,9 @@ module Create_body_3 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~columns ?description ?metadata ~name ?project_id ~rows ?tags () =
+    { columns; description; metadata; name; project_id; rows; tags }
 end
 
 module Create_body = struct
@@ -306,6 +331,9 @@ module Create_result_columns_item = struct
     |> Jsont.Object.mem "type" Create_body_1_columns_item_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_value ~id ~name ~position ~required ~type_ () =
+    { default_value; id; name; position; required; type_ }
 end
 
 module Create_result_status = struct
@@ -404,6 +432,22 @@ module Create_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~columns ~created_at ~created_by ?description ~id ~item_count ~name
+      ?project_id ~status ?tags ~updated_at () =
+    {
+      columns;
+      created_at;
+      created_by;
+      description;
+      id;
+      item_count;
+      name;
+      project_id;
+      status;
+      tags;
+      updated_at;
+    }
 end
 
 module Get_result_columns_item = struct
@@ -434,6 +478,9 @@ module Get_result_columns_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ~id ~name ~position ~required ~type_ () =
+    { default; id; name; position; required; type_ }
 end
 
 module Get_result = struct
@@ -500,6 +547,20 @@ module Get_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~columns ~created_at ~created_by ~id ~item_count ?metadata ~name
+      ~status ~updated_at () =
+    {
+      columns;
+      created_at;
+      created_by;
+      id;
+      item_count;
+      metadata;
+      name;
+      status;
+      updated_at;
+    }
 end
 
 module Update_body_metadata = struct
@@ -523,6 +584,8 @@ module Update_body_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?project_id ?tags () = { description; project_id; tags }
 end
 
 module Update_body = struct
@@ -538,6 +601,8 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?metadata ?name () = { metadata; name }
 end
 
 module Update_result = struct
@@ -588,6 +653,19 @@ module Update_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~created_by ~id ~item_count ?metadata ~name ~status
+      ~updated_at () =
+    {
+      created_at;
+      created_by;
+      id;
+      item_count;
+      metadata;
+      name;
+      status;
+      updated_at;
+    }
 end
 
 module Create_multipart_body = struct
@@ -618,6 +696,9 @@ module Create_multipart_body = struct
         | None -> []);
         [ ("file", r.file) ];
       ]
+
+  let make ?description ~file ?metadata ~name ?project_id ?tags () =
+    { description; file; metadata; name; project_id; tags }
 end
 
 let list ~account_id ?page ?limit () =

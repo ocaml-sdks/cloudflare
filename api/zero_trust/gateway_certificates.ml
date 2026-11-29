@@ -133,6 +133,25 @@ module Certificates = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?binding_status ?certificate ?created_at ?expires_on ?fingerprint ?id
+      ?in_use ?issuer_org ?issuer_raw ?region ?type_ ?updated_at ?uploaded_on ()
+      =
+    {
+      binding_status;
+      certificate;
+      created_at;
+      expires_on;
+      fingerprint;
+      id;
+      in_use;
+      issuer_org;
+      issuer_raw;
+      region;
+      type_;
+      updated_at;
+      uploaded_on;
+    }
 end
 
 module Generate_cert_request = struct
@@ -148,6 +167,8 @@ module Generate_cert_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validity_period_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?region ?validity_period_days () = { region; validity_period_days }
 end
 
 let list ~account_id () =
@@ -185,7 +206,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Certificates.jsont))
     ()
 
-let get ~certificate_id ~account_id () =
+let get ~account_id ~certificate_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -200,7 +221,7 @@ let get ~certificate_id ~account_id () =
          (Cloudflare_runtime.result_jsont Certificates.jsont))
     ()
 
-let delete ~certificate_id ~account_id () =
+let delete ~account_id ~certificate_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -215,7 +236,7 @@ let delete ~certificate_id ~account_id () =
          (Cloudflare_runtime.result_jsont Certificates.jsont))
     ()
 
-let activate ~certificate_id ~account_id () =
+let activate ~account_id ~certificate_id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -231,7 +252,7 @@ let activate ~certificate_id ~account_id () =
          (Cloudflare_runtime.result_jsont Certificates.jsont))
     ()
 
-let deactivate ~certificate_id ~account_id () =
+let deactivate ~account_id ~certificate_id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

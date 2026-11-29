@@ -71,6 +71,25 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?domain_attribute:string ->
+    ?expires_attribute:string ->
+    first_seen_at:string ->
+    host:string ->
+    ?http_only_attribute:bool ->
+    ?id:string ->
+    last_seen_at:string ->
+    ?max_age_attribute:int ->
+    name:string ->
+    ?page_urls:string list ->
+    ?path_attribute:string ->
+    ?same_site_attribute:Cookie_same_site_attribute.t ->
+    ?secure_attribute:bool ->
+    type_:Cookie_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The field used to sort returned cookies. *)

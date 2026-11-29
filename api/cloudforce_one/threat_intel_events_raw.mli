@@ -21,6 +21,17 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:float ->
+    created:string ->
+    data:string ->
+    id:float ->
+    source:string ->
+    tlp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -29,8 +40,8 @@ end
 
 val get :
   account_id:string ->
-  event_id:string ->
   dataset_id:string ->
+  event_id:string ->
   unit ->
   Get_response.t Cloudflare_runtime.op
 (** Get raw data for an event.
@@ -43,6 +54,6 @@ Returns the raw source data stored with an event.
 
 @param account_id Account ID.
 
-@param event_id Event ID.
+@param dataset_id Dataset ID.
 
-@param dataset_id Dataset ID. *)
+@param event_id Event ID. *)

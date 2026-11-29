@@ -36,6 +36,15 @@ module Get_zone_settings_response = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.use_connection_url_path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ~updated_at ~use_cloudflare_reporting_endpoint
+      ~use_connection_url_path () =
+    {
+      enabled;
+      updated_at;
+      use_cloudflare_reporting_endpoint;
+      use_connection_url_path;
+    }
 end
 
 module Update_body = struct
@@ -60,6 +69,10 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.use_connection_url_path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?use_cloudflare_reporting_endpoint ?use_connection_url_path
+      () =
+    { enabled; use_cloudflare_reporting_endpoint; use_connection_url_path }
 end
 
 module Update_zone_settings_response = struct
@@ -96,6 +109,15 @@ module Update_zone_settings_response = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.use_connection_url_path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ~updated_at ~use_cloudflare_reporting_endpoint
+      ~use_connection_url_path () =
+    {
+      enabled;
+      updated_at;
+      use_cloudflare_reporting_endpoint;
+      use_connection_url_path;
+    }
 end
 
 let get ~zone_id () =

@@ -26,6 +26,18 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    alpha2:string ->
+    continent:string ->
+    latitude:string ->
+    longitude:string ->
+    name:string ->
+    region:string ->
+    subregion:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -34,6 +46,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : locations:List_result_locations_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filters results by continent code. *)
@@ -93,6 +108,19 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    alpha2:string ->
+    confidence_level:int ->
+    continent:string ->
+    latitude:string ->
+    longitude:string ->
+    name:string ->
+    region:string ->
+    subregion:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -101,6 +129,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : location:Get_result_location.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

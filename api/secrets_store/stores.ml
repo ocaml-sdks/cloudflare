@@ -27,6 +27,9 @@ module Store_object = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?(created = "") ?(id = "") ?(modified = "") ~name () =
+    { account_id; created; id; modified; name }
 end
 
 module List_direction = struct
@@ -66,6 +69,8 @@ module Create_store_object = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
 end
 
 let list ~account_id ?direction ?page ?per_page ?order () =

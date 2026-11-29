@@ -14,6 +14,9 @@ module Messages_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:int -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result_info] member of {!Api_response_collection.t}. *)
@@ -39,6 +42,15 @@ Example: [2000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?count:float ->
+    ?page:float ->
+    ?per_page:float ->
+    ?total_count:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Package_response_collection.t}. *)
@@ -56,6 +68,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Messages_item.t list ->
+    messages:Messages_item.t list ->
+    ?result:Jsont.json list ->
+    success:bool ->
+    ?result_info:Result_info.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The mode that defines how rules within the package are evaluated during the course of a request. When a package uses anomaly detection mode ([anomaly] value), each rule is given a score when triggered. If the total score of all triggered rules exceeds the sensitivity defined in the WAF package, the action configured in the package will be performed. Traditional detection mode ([traditional] value) will decide the action to take when it is triggered by the request. If multiple rules are triggered, the action providing the highest protection will be applied (for example, a 'block' action will win over a 'challenge' action). *)
@@ -103,6 +125,17 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    detection_mode:Detection_mode.t ->
+    ?id:string ->
+    ?name:string ->
+    ?status:string ->
+    ?zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The default action performed by the rules in the WAF package. *)
@@ -174,6 +207,19 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?detection_mode:string ->
+    ?id:string ->
+    ?name:string ->
+    ?status:string ->
+    ?zone_id:string ->
+    action_mode:Action_mode.t ->
+    sensitivity:Sensitivity.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result] member of {!Package_response_collection_2.t}. *)
@@ -194,6 +240,9 @@ module Package_response_collection_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?result:Package.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -252,6 +301,10 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_mode:Action_mode.t -> ?sensitivity:Sensitivity.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -297,8 +350,8 @@ Fetches WAF packages for a zone.
 @param name The name of the WAF package. *)
 
 val get :
-  package_id:string ->
   zone_id:string ->
+  package_id:string ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Get a WAF package.
@@ -315,13 +368,13 @@ Fetches the details of a WAF package.
 
 @deprecated
 
-@param package_id Defines a package identifier.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param package_id Defines a package identifier. *)
 
 val edit :
-  package_id:string ->
   zone_id:string ->
+  package_id:string ->
   body:Edit_body.t ->
   unit ->
   Anomaly_package.t Cloudflare_runtime.op
@@ -339,9 +392,9 @@ Updates a WAF package. You can update the sensitivity and the action of an anoma
 
 @deprecated
 
-@param package_id Defines a package identifier.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param package_id Defines a package identifier. *)
 
 (** {1 Subgroups} *)
 

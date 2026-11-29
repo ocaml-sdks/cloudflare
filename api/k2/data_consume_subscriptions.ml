@@ -28,6 +28,8 @@ module K2_subscription_start_at = struct
     |> Jsont.Object.mem "type" K2_subscription_start_at_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module K2_subscription = struct
@@ -56,6 +58,9 @@ module K2_subscription = struct
     |> Jsont.Object.mem "start_at" K2_subscription_start_at.jsont
          ~enc:(fun (r : t) -> r.start_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~id ~modified_at ~name ~start_at () =
+    { created_at; id; modified_at; name; start_at }
 end
 
 module Create_k2_subscription_request_start_at_type = struct
@@ -86,6 +91,8 @@ module Create_k2_subscription_request_start_at = struct
          Create_k2_subscription_request_start_at_type.jsont ~enc:(fun (r : t) ->
            r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Create_k2_subscription_request = struct
@@ -102,6 +109,8 @@ module Create_k2_subscription_request = struct
     |> Jsont.Object.mem "start_at" Create_k2_subscription_request_start_at.jsont
          ~enc:(fun (r : t) -> r.start_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~start_at () = { name; start_at }
 end
 
 module Create_result = struct
@@ -112,7 +121,11 @@ module Create_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
+
+module Delete_result = Create_result
 
 let list ?name () =
   Cloudflare_runtime.make ~meth:`GET
@@ -159,5 +172,5 @@ let delete ~subscription_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

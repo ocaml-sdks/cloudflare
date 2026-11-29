@@ -16,6 +16,8 @@ module Get_result_details_0_categories_item = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~super_category_id () = { id; name; super_category_id }
 end
 
 module Get_result_details_0_top_locations_item = struct
@@ -34,6 +36,9 @@ module Get_result_details_0_top_locations_item = struct
     |> Jsont.Object.mem "rank" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.rank)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~location_code ~location_name ~rank () =
+    { location_code; location_name; rank }
 end
 
 module Get_result_details_0 = struct
@@ -65,6 +70,9 @@ module Get_result_details_0 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.top_locations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bucket ~categories ?rank ?top_locations () =
+    { bucket; categories; rank; top_locations }
 end
 
 module Get_result_meta_date_range_item = struct
@@ -78,6 +86,8 @@ module Get_result_meta_date_range_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~start_time () = { end_time; start_time }
 end
 
 module Get_result_meta = struct
@@ -91,6 +101,8 @@ module Get_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~date_range () = { date_range }
 end
 
 module Get_result = struct
@@ -104,6 +116,8 @@ module Get_result = struct
     |> Jsont.Object.mem "meta" Get_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~details_0 ~meta () = { details_0; meta }
 end
 
 module Get_ranking_type = struct

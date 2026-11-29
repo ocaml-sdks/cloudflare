@@ -85,6 +85,15 @@ Example: [enabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?next_eligible_at:string ->
+    ?next_eligible_reason:Next_eligible_reason.t ->
+    state:Catalog_maintenance_state.t ->
+    target_size_mb:Catalog_target_file_size.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [snapshot_expiration] member of {!Table_maintenance_config.t}. *)
@@ -110,6 +119,16 @@ Example: [enabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    max_snapshot_age:string ->
+    min_snapshots_to_keep:int64 ->
+    ?next_eligible_at:string ->
+    ?next_eligible_reason:Next_eligible_reason.t ->
+    state:Catalog_maintenance_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configures maintenance for the table. *)
@@ -126,6 +145,14 @@ Example: [1h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?compaction:Table_compaction_config.t ->
+    ?interval:string ->
+    ?snapshot_expiration:Table_snapshot_expiration_config.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains table maintenance configuration. *)
@@ -137,6 +164,9 @@ module Table_maintenance_config_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : maintenance_config:Table_maintenance_config.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Updates table compaction configuration; all fields are optional. *)
@@ -155,6 +185,13 @@ Example: [enabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?state:Catalog_maintenance_state.t ->
+    ?target_size_mb:Catalog_target_file_size.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Updates snapshot expiration configuration (all fields optional). *)
@@ -172,6 +209,14 @@ Example: [enabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?max_snapshot_age:string ->
+    ?min_snapshots_to_keep:int64 ->
+    ?state:Catalog_maintenance_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains request to update table maintenance configuration. *)
@@ -185,6 +230,13 @@ module Table_maintenance_update_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?compaction:Table_compaction_update_params.t ->
+    ?snapshot_expiration:Snapshot_expiration_update_params.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-queue}. *)
@@ -193,6 +245,9 @@ module Queue_maintenance_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?request_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-queue}. *)
@@ -201,6 +256,9 @@ module Queue_maintenance_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : message:string -> queued:bool -> ?request_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [configuration_type] parameter of {!val-queue}. *)

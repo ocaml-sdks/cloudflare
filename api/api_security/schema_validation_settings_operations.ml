@@ -39,6 +39,9 @@ module Per_operation_setting = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.operation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~mitigation_action ~operation_id () =
+    { mitigation_action; operation_id }
 end
 
 module Bulk_edit_body_value_mitigation_action = struct
@@ -74,6 +77,8 @@ module Bulk_edit_body_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mitigation_action () = { mitigation_action }
 end
 
 module Per_operation_setting_change_base_mitigation_action = struct
@@ -110,6 +115,8 @@ module Per_operation_setting_change_base = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mitigation_action () = { mitigation_action }
 end
 
 module Update_body = struct
@@ -126,6 +133,8 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mitigation_action () = { mitigation_action }
 end
 
 module Delete_result = struct
@@ -138,6 +147,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.operation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?operation_id () = { operation_id }
 end
 
 let list ~zone_id ?page ?per_page () =

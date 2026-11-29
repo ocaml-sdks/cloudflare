@@ -66,6 +66,19 @@ Example: [api-tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?created_at:string ->
+    ?deleted_at:string ->
+    ?hostname:string ->
+    ?id:string ->
+    ?tun_type:Hostname_route_tun_type.t ->
+    ?tunnel_id:string ->
+    ?tunnel_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -87,7 +100,14 @@ Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string -> ?hostname:string -> ?tunnel_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_body = Create_body
+(** Request body of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -166,7 +186,7 @@ Get a hostname route.
 val edit :
   account_id:string ->
   hostname_route_id:string ->
-  body:Create_body.t ->
+  body:Edit_body.t ->
   unit ->
   Hostname_route.t Cloudflare_runtime.op
 (** Update hostname route.

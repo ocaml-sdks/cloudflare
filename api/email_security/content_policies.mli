@@ -62,6 +62,20 @@ Example: [urgent.*verify.*account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?enabled:bool ->
+    ?expires_at:string ->
+    ?id:string ->
+    ?modified_at:string ->
+    ?name:string ->
+    ?notes:string ->
+    ?pattern:string ->
+    ?targets:Content_policy_target.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)
@@ -135,6 +149,20 @@ Example: [urgent.*verify.*account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?enabled:bool ->
+    ?expires_at:string ->
+    ?id:string ->
+    ?modified_at:string ->
+    ?name:string ->
+    ?notes:string ->
+    ?pattern:string ->
+    ?targets:Content_policy_target.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [deletes] member of {!Bulk_apply_body.t}. *)
@@ -148,6 +176,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A content policy pattern that matches against the subject or body of an email. *)
@@ -187,6 +218,20 @@ Example: [urgent.*verify.*account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?enabled:bool ->
+    ?expires_at:string ->
+    id:string ->
+    ?modified_at:string ->
+    ?name:string ->
+    ?notes:string ->
+    ?pattern:string ->
+    ?targets:Content_policy_target.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A content policy pattern that matches against the subject or body of an email. *)
@@ -226,6 +271,20 @@ Example: [urgent.*verify.*account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?enabled:bool ->
+    ?expires_at:string ->
+    id:string ->
+    ?modified_at:string ->
+    ?name:string ->
+    ?notes:string ->
+    ?pattern:string ->
+    ?targets:Content_policy_target.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_apply}. *)
@@ -242,6 +301,15 @@ module Bulk_apply_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deletes:Bulk_apply_body_deletes_item.t list ->
+    patches:Bulk_apply_body_patches_item.t list ->
+    posts:Create_content_policy.t list ->
+    puts:Bulk_apply_body_puts_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -255,6 +323,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_apply}. *)
@@ -268,6 +339,15 @@ module Bulk_apply_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?deletes:Deleted_content_policy.t list ->
+    ?patches:Content_policy.t list ->
+    ?posts:Content_policy.t list ->
+    ?puts:Content_policy.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A content policy pattern that matches against the subject or body of an email. *)
@@ -307,6 +387,20 @@ Example: [urgent.*verify.*account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?enabled:bool ->
+    ?expires_at:string ->
+    ?id:string ->
+    ?modified_at:string ->
+    ?name:string ->
+    ?notes:string ->
+    ?pattern:string ->
+    ?targets:Content_policy_target.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

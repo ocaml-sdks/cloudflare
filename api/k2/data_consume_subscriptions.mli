@@ -31,6 +31,9 @@ module K2_subscription_start_at : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:K2_subscription_start_at_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -48,6 +51,16 @@ Example: [7c1e9b2a4d6f4e8a9b0c1d2e3f4a5b6c]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    start_at:K2_subscription_start_at.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Starts at the oldest retained record or at the end of the stream. *)
@@ -76,6 +89,9 @@ module Create_k2_subscription_request_start_at : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:Create_k2_subscription_request_start_at_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -90,6 +106,13 @@ Example: [orders_processor]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    start_at:Create_k2_subscription_request_start_at.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -103,7 +126,13 @@ Example: [7c1e9b2a4d6f4e8a9b0c1d2e3f4a5b6c]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -145,7 +174,7 @@ Send to the stream's [endpoint], [https://<stream_id>.k2.cloudflarestorage.com].
 @param subscription_id Specifies the ID of the subscription. *)
 
 val delete :
-  subscription_id:string -> unit -> Create_result.t Cloudflare_runtime.op
+  subscription_id:string -> unit -> Delete_result.t Cloudflare_runtime.op
 (** Delete subscription.
 
 Send to the stream's [endpoint], [https://<stream_id>.k2.cloudflarestorage.com]. Delete a subscription and its position in the stream. Requires an API token with K2 consume permission.

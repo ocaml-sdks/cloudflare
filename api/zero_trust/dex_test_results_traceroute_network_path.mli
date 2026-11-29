@@ -32,6 +32,9 @@ module Traceroute_test_result_network_path_response_hops_item_location : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?city:string -> ?state:string -> ?zip:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [mile] member of {!Traceroute_test_result_network_path_response_hops_item.t}. *)
@@ -70,6 +73,20 @@ module Traceroute_test_result_network_path_response_hops_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?asn:int ->
+    ?aso:string ->
+    ?ip_address:string ->
+    ?location:Traceroute_test_result_network_path_response_hops_item_location.t ->
+    ?mile:Traceroute_test_result_network_path_response_hops_item_mile.t ->
+    ?name:string ->
+    ?packet_loss_pct:float ->
+    ?rtt_ms:int ->
+    ttl:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -102,6 +119,20 @@ Example: [2023-07-16 15:00:00+00]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?colo:string ->
+    ?device_name:string ->
+    ?execution_context:Execution_context.t ->
+    hops:Traceroute_test_result_network_path_response_hops_item.t list ->
+    result_id:string ->
+    ?test_id:string ->
+    ?test_name:string ->
+    ?time_start:string ->
+    ?tunnel_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

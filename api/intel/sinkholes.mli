@@ -26,6 +26,18 @@ module Sinkhole_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_tag:string ->
+    ?created_on:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?r2_bucket:string ->
+    ?r2_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -42,6 +54,15 @@ module Sinkhole_create_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?r2_bucket:string ->
+    ?r2_id:string ->
+    ?r2_secret:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

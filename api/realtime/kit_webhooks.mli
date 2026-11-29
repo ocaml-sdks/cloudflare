@@ -50,6 +50,15 @@ Example: [https://webhook.site/b23a5bbd-c7b0-4ced-a9e2-78ae7889897e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    events:Webhook_request_events_item.t list ->
+    name:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [events] member of {!Patch_webhook_request.t}. *)
@@ -91,6 +100,15 @@ Example: [https://webhook.site/b23a5bbd-c7b0-4ced-a9e2-78ae7889897e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?events:Patch_webhook_request_events_item.t list ->
+    ?name:string ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

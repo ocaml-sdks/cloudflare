@@ -13,6 +13,8 @@ module Request_expression_templates_fallthrough = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.hosts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hosts () = { hosts }
 end
 
 module Response_expression_templates_fallthrough = struct
@@ -27,6 +29,8 @@ module Response_expression_templates_fallthrough = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~expression ~title () = { expression; title }
 end
 
 let create ~zone_id ~body () =

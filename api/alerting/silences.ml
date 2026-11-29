@@ -35,6 +35,9 @@ module Silence = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?end_time ?id ?policy_id ?start_time ?updated_at () =
+    { created_at; end_time; id; policy_id; start_time; updated_at }
 end
 
 module Silence_create_request = struct
@@ -57,6 +60,9 @@ module Silence_create_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?end_time ?policy_id ?start_time () =
+    { end_time; policy_id; start_time }
 end
 
 module Silence_update_request = struct
@@ -79,6 +85,8 @@ module Silence_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?end_time ?id ?start_time () = { end_time; id; start_time }
 end
 
 let list ~account_id () =

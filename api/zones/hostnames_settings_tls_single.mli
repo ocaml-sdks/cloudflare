@@ -105,6 +105,16 @@ Example: [2023-07-10T20:01:50.219171Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?hostname:string ->
+    ?status:string ->
+    ?updated_at:string ->
+    ?value:Value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Setting_id : sig

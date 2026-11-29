@@ -27,6 +27,9 @@ module List_response_item = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~description ~name ~updated_at ~uuid () =
+    { created_at; description; name; updated_at; uuid }
 end
 
 module Create_body = struct
@@ -41,6 +44,8 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~name () = { description; name }
 end
 
 module Create_response = struct
@@ -68,6 +73,9 @@ module Create_response = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~description ~name ~updated_at ~uuid () =
+    { created_at; description; name; updated_at; uuid }
 end
 
 module Get_response_members_item = struct
@@ -97,6 +105,9 @@ module Get_response_members_item = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ?account_tag ?created_at ?updated_at ~uuid () =
+    { account_id; account_tag; created_at; updated_at; uuid }
 end
 
 module Get_response = struct
@@ -130,7 +141,13 @@ module Get_response = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~description ~members ~name ~updated_at ~uuid () =
+    { created_at; description; members; name; updated_at; uuid }
 end
+
+module Update_body = Create_body
+module Update_response = Create_response
 
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -178,8 +195,8 @@ let update ~account_id ~group_id ~body () =
            "/cloudforce-one/events/dataset/-/groups/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id group_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
 
 let delete ~account_id ~group_id () =
   Cloudflare_runtime.make ~meth:`DELETE

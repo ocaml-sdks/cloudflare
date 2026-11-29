@@ -25,6 +25,15 @@ Example: [creator-id_abcde12345]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?creator:string ->
+    ?total_storage_minutes:float ->
+    ?total_storage_minutes_limit:int ->
+    ?video_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -16,6 +16,9 @@ module Stripe_connection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stripe_account_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?connect_status ?stripe_account_id () =
+    { connect_status; stripe_account_id }
 end
 
 module Stripe_connect_resp = struct
@@ -27,6 +30,8 @@ module Stripe_connect_resp = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?url () = { url }
 end
 
 let get ~account_id () =

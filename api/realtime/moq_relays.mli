@@ -19,6 +19,10 @@ module Relay_list_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string -> modified:string -> name:string -> uid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -32,6 +36,9 @@ Example: [Production Live Stream]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single upstream MOQT server publisher. *)
@@ -43,6 +50,9 @@ module Upstream : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Upstreams are external MOQT server publishers that a relay falls back to when it has no local publisher for a requested namespace/track. *)
@@ -55,6 +65,9 @@ module Upstreams : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> ?upstreams:Upstream.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Relay configuration. All sub-objects use whole-object replacement when present; omitted sub-objects preserve the existing value. *)
@@ -66,6 +79,9 @@ module Relay_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?upstreams:Upstreams.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [operations] member of {!Cloudflare_jwt_token.t}. *)
@@ -112,6 +128,17 @@ Example: [eyJhbGciOiJFZDI1NTE5...]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string ->
+    expires:string ->
+    jti:string ->
+    ?label:string ->
+    operations:Cloudflare_jwt_token_operations_item.t list ->
+    ?secret:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** One arm of the discriminated-union token collection. *)
@@ -131,6 +158,14 @@ module Issuer : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cloudflare_tokens:Cloudflare_jwt_token.t list ->
+    type_:string ->
+    issuer:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Relay with its auto-created default token pair (one full-access \[publish, subscribe\] and one \[subscribe\]-only), each with its one-time secret, wrapped in the issuers envelope. *)
@@ -151,6 +186,17 @@ Example: [a1b2c3d4e5f67890a1b2c3d4e5f67890]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Relay_config.t ->
+    created:string ->
+    issuers:Issuer.t list ->
+    modified:string ->
+    name:string ->
+    uid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Full relay details (no tokens). *)
@@ -168,6 +214,17 @@ module Relay : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Relay_config.t ->
+    created:string ->
+    modified:string ->
+    name:string ->
+    ?status:string ->
+    uid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -180,6 +237,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?config:Relay_config.t -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

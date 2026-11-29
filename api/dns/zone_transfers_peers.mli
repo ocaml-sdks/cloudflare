@@ -35,6 +35,17 @@ Example: [69cd1e104af3e6ed3cb344f263fd0d5a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?ip:string ->
+    ?ixfr_enable:bool ->
+    name:string ->
+    ?port:float ->
+    ?tsig_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -47,6 +58,9 @@ Example: [my-peer-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -57,6 +71,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -93,7 +110,7 @@ Create Peer.
 {b Plans:} enterprise. *)
 
 val get :
-  peer_id:string -> account_id:string -> unit -> Peer.t Cloudflare_runtime.op
+  account_id:string -> peer_id:string -> unit -> Peer.t Cloudflare_runtime.op
 (** Peer Details.
 
 Get Peer.
@@ -105,8 +122,8 @@ Get Peer.
 {b Plans:} enterprise. *)
 
 val update :
-  peer_id:string ->
   account_id:string ->
+  peer_id:string ->
   body:Peer.t ->
   unit ->
   Peer.t Cloudflare_runtime.op
@@ -121,8 +138,8 @@ Modify Peer.
 {b Plans:} enterprise. *)
 
 val delete :
-  peer_id:string ->
   account_id:string ->
+  peer_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Peer.

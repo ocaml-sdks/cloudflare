@@ -27,6 +27,9 @@ module Create_body = struct
     |> Jsont.Object.mem "question" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.question)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?anonymous ?hide_votes ~options ~question () =
+    { anonymous; hide_votes; options; question }
 end
 
 let create ~account_id ~app_id ~meeting_id ~body () =

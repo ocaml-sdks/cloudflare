@@ -19,6 +19,9 @@ Example: [198.51.100.4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An IP address range configuration. *)
@@ -32,6 +35,9 @@ Example: [198.51.100.4/16]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [configurations] member of {!Zonelockdown.t}. *)
@@ -47,6 +53,9 @@ module Configurations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : target:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -80,6 +89,18 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    configurations:Configurations_item.t list ->
+    ?created_on:string ->
+    description:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    paused:bool ->
+    urls:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -105,6 +126,16 @@ Example: [5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    configurations:Configurations_item.t list ->
+    ?description:string ->
+    ?paused:bool ->
+    ?priority:float ->
+    urls:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -118,6 +149,10 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    configurations:Configurations_item.t list -> urls:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result] member of {!Delete_response.t}. *)
@@ -131,6 +166,9 @@ Example: [372e67954025e0ba6aaa6d586b9e0b59]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -139,6 +177,9 @@ module Delete_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?result:Delete_response_result.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -212,8 +253,8 @@ Creates a new Zone Lockdown rule.
 @param zone_id Defines an identifier. *)
 
 val get :
-  lock_downs_id:string ->
   zone_id:string ->
+  lock_downs_id:string ->
   unit ->
   Zonelockdown.t Cloudflare_runtime.op
 (** Get a Zone Lockdown rule.
@@ -226,13 +267,13 @@ Fetches the details of a Zone Lockdown rule.
 
 {b Plans:} business, enterprise, pro.
 
-@param lock_downs_id The unique identifier of the Zone Lockdown rule.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param lock_downs_id The unique identifier of the Zone Lockdown rule. *)
 
 val update :
-  lock_downs_id:string ->
   zone_id:string ->
+  lock_downs_id:string ->
   body:Update_body.t ->
   unit ->
   Zonelockdown.t Cloudflare_runtime.op
@@ -246,13 +287,13 @@ Updates an existing Zone Lockdown rule.
 
 {b Plans:} business, enterprise, pro.
 
-@param lock_downs_id The unique identifier of the Zone Lockdown rule.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param lock_downs_id The unique identifier of the Zone Lockdown rule. *)
 
 val delete :
-  lock_downs_id:string ->
   zone_id:string ->
+  lock_downs_id:string ->
   unit ->
   Delete_response.t Cloudflare_runtime.op
 (** Delete a Zone Lockdown rule.
@@ -265,6 +306,6 @@ Deletes an existing Zone Lockdown rule.
 
 {b Plans:} business, enterprise, pro.
 
-@param lock_downs_id The unique identifier of the Zone Lockdown rule.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param lock_downs_id The unique identifier of the Zone Lockdown rule. *)

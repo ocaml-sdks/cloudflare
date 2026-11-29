@@ -19,6 +19,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A zone-scoped NEL configuration setting. *)
@@ -40,6 +43,15 @@ Example: [2024-01-15T10:30:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?id:string ->
+    ?modified_on:string ->
+    value:Nel_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for updating the NEL setting. *)
@@ -48,6 +60,9 @@ module Nel_setting_patch : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Nel_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

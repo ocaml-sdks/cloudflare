@@ -64,6 +64,20 @@ module List_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cf_api_id ?(created_at = "") ?created_by ?enabled ~id ?legacy
+      ?(modified_at = "") ?modified_by ~name () =
+    {
+      cf_api_id;
+      created_at;
+      created_by;
+      enabled;
+      id;
+      legacy;
+      modified_at;
+      modified_by;
+      name;
+    }
 end
 
 module Create_body = struct
@@ -89,6 +103,9 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cf_api_id ~cf_api_key ?legacy ~name () =
+    { cf_api_id; cf_api_key; legacy; name }
 end
 
 module Create_result = struct
@@ -153,7 +170,25 @@ module Create_result = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cf_api_id ?(created_at = "") ?created_by ?enabled ~id ?legacy
+      ?(modified_at = "") ?modified_by ~name () =
+    {
+      cf_api_id;
+      created_at;
+      created_by;
+      enabled;
+      id;
+      legacy;
+      modified_at;
+      modified_by;
+      name;
+    }
 end
+
+module Get_result = Create_result
+module Update_body = Create_body
+module Update_result = Create_result
 
 let list ~account_id ?page ?per_page ?search () =
   Cloudflare_runtime.make ~meth:`GET
@@ -208,7 +243,7 @@ let get ~account_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let update ~account_id ~id ~body () =
@@ -221,10 +256,10 @@ let update ~account_id ~id ~body () =
            "/ai-search/tokens/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~id () =

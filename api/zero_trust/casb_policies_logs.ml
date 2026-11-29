@@ -15,6 +15,8 @@ module Policy_log_remediation_response = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~type_ ~url () = { id; type_; url }
 end
 
 module Policy_log_webhook_response = struct
@@ -28,6 +30,8 @@ module Policy_log_webhook_response = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~nickname ~url () = { nickname; url }
 end
 
 module Policy_log_actions_response = struct
@@ -50,6 +54,8 @@ module Policy_log_actions_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.webhooks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~remediations ~webhooks () = { remediations; webhooks }
 end
 
 module Policy_log_policy_response = struct
@@ -63,6 +69,8 @@ module Policy_log_policy_response = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~url () = { name; url }
 end
 
 module Policy_log_trigger_response = struct
@@ -112,6 +120,17 @@ module Policy_log_trigger_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.integration_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~date_detected ?fields_of_interest ~finding_type_name ~instance_asset
+      ~integration_name ~integration_url () =
+    {
+      date_detected;
+      fields_of_interest;
+      finding_type_name;
+      instance_asset;
+      integration_name;
+      integration_url;
+    }
 end
 
 module Policy_log_response = struct
@@ -135,6 +154,9 @@ module Policy_log_response = struct
     |> Jsont.Object.mem "trigger" Policy_log_trigger_response.jsont
          ~enc:(fun (r : t) -> r.trigger)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ~policy ~timestamp ~trigger () =
+    { actions; policy; timestamp; trigger }
 end
 
 let list ~account_id ?since ?until ?integration_id ?policy_name ?page ?per_page

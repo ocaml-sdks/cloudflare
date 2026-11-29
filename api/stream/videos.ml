@@ -31,6 +31,8 @@ module Input = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?height ?width () = { height; width }
 end
 
 module Playback = struct
@@ -45,6 +47,8 @@ module Playback = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dash ?hls () = { dash; hls }
 end
 
 module Preview_status = struct
@@ -123,6 +127,9 @@ module Videos_public_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?channel_link ?logo ?media_id ?share_link ?title () =
+    { channel_link; logo; media_id; share_link; title }
 end
 
 module Media_state = struct
@@ -185,6 +192,9 @@ module Media_status = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error_reason_code ?error_reason_text ?pct_complete ?state () =
+    { error_reason_code; error_reason_text; pct_complete; state }
 end
 
 module Watermarks = struct
@@ -264,6 +274,22 @@ module Watermarks = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?downloaded_from ?height ?name ?opacity ?padding ?position
+      ?scale ?size ?uid ?width () =
+    {
+      created;
+      downloaded_from;
+      height;
+      name;
+      opacity;
+      padding;
+      position;
+      scale;
+      size;
+      uid;
+      width;
+    }
 end
 
 module Videos = struct
@@ -447,6 +473,43 @@ module Videos = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.watermark)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_origins ?clipped_from ?created ?creator ?duration
+      ?encoding_mode ?input ?live_input ?max_duration_seconds ?max_size_bytes
+      ?meta ?modified ?playback ?preview ?preview_status ?public_details
+      ?ready_to_stream ?ready_to_stream_at ?require_signed_ur_ls
+      ?scheduled_deletion ?size ?status ?thumbnail ?thumbnail_timestamp_pct ?uid
+      ?upload_expiry ?uploaded ?watermark () =
+    {
+      allowed_origins;
+      clipped_from;
+      created;
+      creator;
+      duration;
+      encoding_mode;
+      input;
+      live_input;
+      max_duration_seconds;
+      max_size_bytes;
+      meta;
+      modified;
+      playback;
+      preview;
+      preview_status;
+      public_details;
+      ready_to_stream;
+      ready_to_stream_at;
+      require_signed_ur_ls;
+      scheduled_deletion;
+      size;
+      status;
+      thumbnail;
+      thumbnail_timestamp_pct;
+      uid;
+      upload_expiry;
+      uploaded;
+      watermark;
+    }
 end
 
 module Watermark_at_upload = struct
@@ -458,6 +521,8 @@ module Watermark_at_upload = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?uid () = { uid }
 end
 
 module Video_clip_standard = struct
@@ -550,6 +615,25 @@ module Video_clip_standard = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.watermark)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_origins ~clipped_from_video_uid ?creator ~end_time_seconds
+      ?input ?meta ?name ?require_signed_ur_ls ?scheduled_deletion
+      ~start_time_seconds ?thumbnail_timestamp_pct ?url ?watermark () =
+    {
+      allowed_origins;
+      clipped_from_video_uid;
+      creator;
+      end_time_seconds;
+      input;
+      meta;
+      name;
+      require_signed_ur_ls;
+      scheduled_deletion;
+      start_time_seconds;
+      thumbnail_timestamp_pct;
+      url;
+      watermark;
+    }
 end
 
 module Video_copy_request = struct
@@ -583,6 +667,9 @@ module Video_update_public_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?channel_link ?logo ?share_link ?title () =
+    { channel_link; logo; share_link; title }
 end
 
 module Video_update = struct
@@ -658,6 +745,22 @@ module Video_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upload_expiry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_origins ?creator ?max_duration_seconds ?meta ?public_details
+      ?require_signed_ur_ls ?scheduled_deletion ?thumbnail_timestamp_pct ?uid
+      ?upload_expiry () =
+    {
+      allowed_origins;
+      creator;
+      max_duration_seconds;
+      meta;
+      public_details;
+      require_signed_ur_ls;
+      scheduled_deletion;
+      thumbnail_timestamp_pct;
+      uid;
+      upload_expiry;
+    }
 end
 
 let list ~account_id ?status ?creator ?type_ ?asc ?video_name ?search ?start
@@ -758,7 +861,7 @@ let copy ~account_id ?upload_creator ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Videos.jsont))
     ()
 
-let get ~identifier ~account_id () =
+let get ~account_id ~identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -772,7 +875,7 @@ let get ~identifier ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Videos.jsont))
     ()
 
-let edit ~identifier ~account_id ~body () =
+let edit ~account_id ~identifier ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -787,7 +890,7 @@ let edit ~identifier ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Videos.jsont))
     ()
 
-let delete ~identifier ~account_id () =
+let delete ~account_id ~identifier () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -799,7 +902,7 @@ let delete ~identifier ~account_id () =
          ])
     ~response:Cloudflare_runtime.Empty ()
 
-let embed ~identifier ~account_id () =
+let embed ~account_id ~identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

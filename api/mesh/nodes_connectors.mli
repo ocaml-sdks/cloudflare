@@ -39,6 +39,17 @@ Example: [10.1.0.137]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_version:string ->
+    ?colo_name:string ->
+    ?id:string ->
+    ?opened_at:string ->
+    ?origin_ip:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The HA status of a Mesh node connector. *)
@@ -88,6 +99,18 @@ Example: [2022.7.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?arch:string ->
+    ?conns:Schemas_warp_connector_connection.t list ->
+    ?features:string list ->
+    ?ha_status:Ha_status.t ->
+    ?id:string ->
+    ?run_at:string ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

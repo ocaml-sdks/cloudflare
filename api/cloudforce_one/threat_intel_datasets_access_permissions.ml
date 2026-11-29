@@ -84,6 +84,19 @@ module List_response_item = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?resource_id ~resource_type ~role ~subject_id
+      ~subject_type ~updated_at ~uuid () =
+    {
+      created_at;
+      resource_id;
+      resource_type;
+      role;
+      subject_id;
+      subject_type;
+      updated_at;
+      uuid;
+    }
 end
 
 module Create_body = struct
@@ -103,6 +116,9 @@ module Create_body = struct
     |> Jsont.Object.mem "subjectType" List_response_item_subject_type.jsont
          ~enc:(fun (r : t) -> r.subject_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~role ~subject_id ~subject_type () =
+    { role; subject_id; subject_type }
 end
 
 module Create_response = struct
@@ -158,6 +174,19 @@ module Create_response = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?resource_id ~resource_type ~role ~subject_id
+      ~subject_type ~updated_at ~uuid () =
+    {
+      created_at;
+      resource_id;
+      resource_type;
+      role;
+      subject_id;
+      subject_type;
+      updated_at;
+      uuid;
+    }
 end
 
 module Update_body = struct
@@ -168,6 +197,8 @@ module Update_body = struct
     |> Jsont.Object.mem "role" List_response_item_role.jsont
          ~enc:(fun (r : t) -> r.role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~role () = { role }
 end
 
 let list ~account_id ~dataset_id () =

@@ -21,6 +21,9 @@ module List_response_indicators_item_related_events_item = struct
     |> Jsont.Object.mem "eventId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_id ?event_date ~event_id () =
+    { dataset_id; event_date; event_id }
 end
 
 module List_response_indicators_item_tags_item = struct
@@ -48,6 +51,9 @@ module List_response_indicators_item_tags_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category_id ?category_name ?uuid ?value () =
+    { category_id; category_name; uuid; value }
 end
 
 module List_response_indicators_item = struct
@@ -122,6 +128,21 @@ module List_response_indicators_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?dataset_id ~indicator_type ?related_events
+      ?related_events_has_more ?tags ?tlp ~updated_at ~uuid ~value () =
+    {
+      created_at;
+      dataset_id;
+      indicator_type;
+      related_events;
+      related_events_has_more;
+      tags;
+      tlp;
+      updated_at;
+      uuid;
+      value;
+    }
 end
 
 module List_response_pagination = struct
@@ -147,6 +168,9 @@ module List_response_pagination = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.total_pages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~page ~page_size ~total_count ~total_pages () =
+    { page; page_size; total_count; total_pages }
 end
 
 module List_response = struct
@@ -175,6 +199,9 @@ module List_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.partial_results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?failed_shard_count ~indicators ~pagination ?partial_results () =
+    { failed_shard_count; indicators; pagination; partial_results }
 end
 
 module List_search_item_field = struct
@@ -287,9 +314,11 @@ module List_search_item = struct
     |> Jsont.Object.mem "value" List_search_item_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
-let list ~account_id ~tag_uuid ~dataset_id ?page ?page_size ?indicator_type
+let list ~account_id ~dataset_id ~tag_uuid ?page ?page_size ?indicator_type
     ?related_event ?search () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:

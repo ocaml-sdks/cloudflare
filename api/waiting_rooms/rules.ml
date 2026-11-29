@@ -39,6 +39,10 @@ module Rule_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action ?description ?enabled ?expression ?id ?last_updated ?version
+      () =
+    { action; description; enabled; expression; id; last_updated; version }
 end
 
 module Create_rule = struct
@@ -65,46 +69,56 @@ module Create_rule = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.expression)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ?description ?enabled ~expression () =
+    { action; description; enabled; expression }
 end
 
-module Rule_position_1 = struct
+module Rule_position_with_index = struct
   type t = { index : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_position_1" (fun index -> { index })
+    Jsont.Object.map ~kind:"Rule_position_with_index" (fun index -> { index })
     |> Jsont.Object.mem "index" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.index)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?index () = { index }
 end
 
-module Rule_position_2 = struct
+module Rule_position_with_before = struct
   type t = { before : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_position_2" (fun before -> { before })
+    Jsont.Object.map ~kind:"Rule_position_with_before" (fun before ->
+        { before })
     |> Jsont.Object.mem "before" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.before)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?before () = { before }
 end
 
-module Rule_position_3 = struct
+module Rule_position_with_after = struct
   type t = { after : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rule_position_3" (fun after -> { after })
+    Jsont.Object.map ~kind:"Rule_position_with_after" (fun after -> { after })
     |> Jsont.Object.mem "after" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.after)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?after () = { after }
 end
 
 module Rule_position = struct
   type t =
-    | Rule_position_1 of Rule_position_1.t
-    | Rule_position_2 of Rule_position_2.t
-    | Rule_position_3 of Rule_position_3.t
+    | With_index of Rule_position_with_index.t
+    | With_before of Rule_position_with_before.t
+    | With_after of Rule_position_with_after.t
     | Other of Jsont.json
 
   let jsont =
@@ -114,25 +128,25 @@ module Rule_position = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "index" ], []))
-            Rule_position_1.jsont
-            (fun x -> Rule_position_1 x);
+            Rule_position_with_index.jsont
+            (fun x -> With_index x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "before" ], []))
-            Rule_position_2.jsont
-            (fun x -> Rule_position_2 x);
+            Rule_position_with_before.jsont
+            (fun x -> With_before x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "after" ], []))
-            Rule_position_3.jsont
-            (fun x -> Rule_position_3 x);
+            Rule_position_with_after.jsont
+            (fun x -> With_after x);
         ]
     in
     let enc = function
-      | Rule_position_1 x ->
-          Cloudflare_runtime.Untagged.encode Rule_position_1.jsont x
-      | Rule_position_2 x ->
-          Cloudflare_runtime.Untagged.encode Rule_position_2.jsont x
-      | Rule_position_3 x ->
-          Cloudflare_runtime.Untagged.encode Rule_position_3.jsont x
+      | With_index x ->
+          Cloudflare_runtime.Untagged.encode Rule_position_with_index.jsont x
+      | With_before x ->
+          Cloudflare_runtime.Untagged.encode Rule_position_with_before.jsont x
+      | With_after x ->
+          Cloudflare_runtime.Untagged.encode Rule_position_with_after.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Rule_position" ~dec ~enc Jsont.json
@@ -166,9 +180,12 @@ module Patch_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ?description ?enabled ~expression ?position () =
+    { action; description; enabled; expression; position }
 end
 
-let list ~waiting_room_id ~zone_id () =
+let list ~zone_id ~waiting_room_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -189,7 +206,7 @@ let list ~waiting_room_id ~zone_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Rule_result.jsont))
     ()
 
-let create ~waiting_room_id ~zone_id ~body () =
+let create ~zone_id ~waiting_room_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -211,7 +228,7 @@ let create ~waiting_room_id ~zone_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Rule_result.jsont))
     ()
 
-let update ~waiting_room_id ~zone_id ~body () =
+let update ~zone_id ~waiting_room_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -233,7 +250,7 @@ let update ~waiting_room_id ~zone_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Rule_result.jsont))
     ()
 
-let edit ~rule_id ~waiting_room_id ~zone_id ~body () =
+let edit ~zone_id ~waiting_room_id ~rule_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -256,7 +273,7 @@ let edit ~rule_id ~waiting_room_id ~zone_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Rule_result.jsont))
     ()
 
-let delete ~rule_id ~waiting_room_id ~zone_id () =
+let delete ~zone_id ~waiting_room_id ~rule_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

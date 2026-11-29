@@ -55,6 +55,9 @@ Example: [us-central1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?label:string -> ?value:Region.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The frequency of the test. *)
@@ -130,6 +133,14 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?code:Lighthouse_error_code.t ->
+    ?detail:string ->
+    ?final_displayed_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The state of the Lighthouse report. *)
@@ -193,6 +204,23 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cls:float ->
+    ?device_type:Device_type.t ->
+    ?error:Lighthouse_report_error.t ->
+    ?fcp:float ->
+    ?json_report_url:string ->
+    ?lcp:float ->
+    ?performance_score:float ->
+    ?si:float ->
+    ?state:Lighthouse_state.t ->
+    ?tbt:float ->
+    ?ttfb:float ->
+    ?tti:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tests] member of {!List_result_item.t}. *)
@@ -217,6 +245,18 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?date:string ->
+    ?desktop_report:Lighthouse_report.t ->
+    ?id:string ->
+    ?mobile_report:Lighthouse_report.t ->
+    ?region:Labeled_region.t ->
+    ?schedule_frequency:Schedule_frequency.t ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -235,6 +275,15 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?region:Labeled_region.t ->
+    ?schedule_frequency:Schedule_frequency.t ->
+    ?tests:Page_test.t list ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-trend}. *)
@@ -252,6 +301,19 @@ module Trend : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cls:float list ->
+    ?fcp:float list ->
+    ?lcp:float list ->
+    ?performance_score:float list ->
+    ?si:float list ->
+    ?tbt:float list ->
+    ?ttfb:float list ->
+    ?tti:float list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

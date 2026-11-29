@@ -30,6 +30,9 @@ module Preview_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : act:string -> target:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -41,6 +44,9 @@ module Preview_token : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : cep_jwt:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-create}. *)

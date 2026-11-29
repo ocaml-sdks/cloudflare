@@ -21,6 +21,9 @@ module Index_delete_vectors_by_id_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -36,6 +39,9 @@ Example: [42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?count:int -> ?ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

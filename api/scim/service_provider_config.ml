@@ -33,6 +33,9 @@ module Scim_authentication_scheme = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ?documentation_uri ~name ?primary ?spec_uri ~type_ () =
+    { description; documentation_uri; name; primary; spec_uri; type_ }
 end
 
 module Scim_bulk_feature = struct
@@ -51,6 +54,9 @@ module Scim_bulk_feature = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.supported)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~max_operations ~max_payload_size ~supported () =
+    { max_operations; max_payload_size; supported }
 end
 
 module Scim_feature = struct
@@ -62,6 +68,8 @@ module Scim_feature = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.supported)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~supported () = { supported }
 end
 
 module Scim_filter_feature = struct
@@ -76,6 +84,8 @@ module Scim_filter_feature = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.supported)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~max_results ~supported () = { max_results; supported }
 end
 
 module Scim_service_provider_config = struct
@@ -137,6 +147,20 @@ module Scim_service_provider_config = struct
          ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.mem "sort" Scim_feature.jsont ~enc:(fun (r : t) -> r.sort)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~authentication_schemes ~bulk ~change_password ?documentation_uri
+      ~etag ~filter ~patch ~schemas ~sort () =
+    {
+      authentication_schemes;
+      bulk;
+      change_password;
+      documentation_uri;
+      etag;
+      filter;
+      patch;
+      schemas;
+      sort;
+    }
 end
 
 let get ~account_id () =

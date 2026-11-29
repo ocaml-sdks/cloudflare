@@ -21,6 +21,14 @@ module Support_result_bugs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    hrr_failure:bool ->
+    split_client_hello:bool ->
+    unknown_keyshare:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-support}. *)
@@ -36,6 +44,16 @@ module Support_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bugs:Support_result_bugs.t ->
+    host:string ->
+    kex:float ->
+    kex_name:string ->
+    pq:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

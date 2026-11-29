@@ -31,6 +31,17 @@ Example: [20]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?asn:int ->
+    ?count:float ->
+    ?ip_count_total:int ->
+    ?page:float ->
+    ?per_page:float ->
+    ?subnets:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -38,7 +49,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  asn:int -> account_id:string -> unit -> List_response.t Cloudflare_runtime.op
+  account_id:string -> asn:int -> unit -> List_response.t Cloudflare_runtime.op
 (** Get ASN Subnets.
 
 Get ASN Subnets.

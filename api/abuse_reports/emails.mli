@@ -23,6 +23,16 @@ Example: [2009-11-10T23:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    body:string ->
+    id:string ->
+    recipient:string ->
+    sent_at:string ->
+    subject:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list_submitted}. *)
@@ -31,7 +41,13 @@ module List_submitted_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : emails:Email_list_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module List_result = List_submitted_result
+(** Response of {!val-list}. *)
 
 (** {1 Operations}
 
@@ -66,7 +82,7 @@ val list :
   ?page:int ->
   ?per_page:int ->
   unit ->
-  List_submitted_result.t Cloudflare_runtime.op
+  List_result.t Cloudflare_runtime.op
 (** List abuse report emails.
 
 List emails sent to the customer for an abuse report. Returns all successful customer emails sent for the specified abuse report. Does not include emails sent to hosts or submitters.

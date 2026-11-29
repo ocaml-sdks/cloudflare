@@ -14,15 +14,21 @@ module Bulk_create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ips:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Bulk_delete_body = Bulk_create_body
+(** Request body of {!val-bulk_delete}. *)
 
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val bulk_create :
-  address_map_id:string ->
   account_id:string ->
+  address_map_id:string ->
   body:Bulk_create_body.t ->
   unit ->
   unit Cloudflare_runtime.op
@@ -32,14 +38,14 @@ Add multiple IPs to a particular address map.
 
 {b Request:} [POST /accounts/{account_id}/addressing/address_maps/{address_map_id}/ips]
 
-@param address_map_id Identifier of an Address Map.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param address_map_id Identifier of an Address Map. *)
 
 val bulk_delete :
-  address_map_id:string ->
   account_id:string ->
-  body:Bulk_create_body.t ->
+  address_map_id:string ->
+  body:Bulk_delete_body.t ->
   unit ->
   unit Cloudflare_runtime.op
 (** Remove Multiple IPs from an Address Map.
@@ -50,14 +56,14 @@ Remove multiple IPs from a particular address map.
 
 {b Accepted API token permissions} (at least one required){b :} Address Maps Write.
 
-@param address_map_id Identifier of an Address Map.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param address_map_id Identifier of an Address Map. *)
 
 val create :
-  ip_address:string ->
-  address_map_id:string ->
   account_id:string ->
+  address_map_id:string ->
+  ip_address:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Add an IP to an Address Map.
@@ -68,16 +74,16 @@ Add an IP from a prefix owned by the account to a particular address map.
 
 {b Accepted API token permissions} (at least one required){b :} Address Maps Write.
 
-@param ip_address An IPv4 or IPv6 address.
+@param account_id Identifier of a Cloudflare account.
 
 @param address_map_id Identifier of an Address Map.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param ip_address An IPv4 or IPv6 address. *)
 
 val delete :
-  ip_address:string ->
-  address_map_id:string ->
   account_id:string ->
+  address_map_id:string ->
+  ip_address:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Remove an IP from an Address Map.
@@ -88,8 +94,8 @@ Remove an IP from a particular address map.
 
 {b Accepted API token permissions} (at least one required){b :} Address Maps Write.
 
-@param ip_address An IPv4 or IPv6 address.
+@param account_id Identifier of a Cloudflare account.
 
 @param address_map_id Identifier of an Address Map.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param ip_address An IPv4 or IPv6 address. *)

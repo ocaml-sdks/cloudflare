@@ -23,6 +23,9 @@ Example: [Include testing domains in the tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_include.t}. *)
@@ -40,6 +43,9 @@ Example: [*.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -68,6 +74,9 @@ Example: [Include testing domains in the tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_include_request.t}. *)
@@ -85,6 +94,9 @@ Example: [*.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)

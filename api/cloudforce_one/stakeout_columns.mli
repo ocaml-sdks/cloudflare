@@ -38,6 +38,15 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default:Jsont.json ->
+    name:string ->
+    ?required:bool ->
+    type_:Create_body_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -52,6 +61,16 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    name:string ->
+    position:float ->
+    required:bool ->
+    type_:Create_body_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Column type: text, number, boolean, or date *)
@@ -85,6 +104,15 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    ?position:float ->
+    ?required:bool ->
+    ?type_:Update_body_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result] member of {!Update_response.t}. *)
@@ -99,6 +127,16 @@ module Update_response_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    name:string ->
+    position:float ->
+    required:bool ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -107,7 +145,13 @@ module Update_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : result:Update_response_result.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Delete_response = Update_response
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -153,7 +197,7 @@ val delete :
   collection_id:string ->
   column_id:string ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Delete_response.t Cloudflare_runtime.op
 (** Delete column.
 
 Delete a column from the collection schema. Data is preserved as orphaned UUID keys (forensic safety) and filtered from API responses.

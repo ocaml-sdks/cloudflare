@@ -156,6 +156,22 @@ Example: [bits]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?automatic_advertisement:bool ->
+    ?bandwidth_threshold:float ->
+    ?duration:Mnm_rule_duration.t ->
+    id:string ->
+    name:string ->
+    ?packet_threshold:float ->
+    ?prefix_match:Mnm_rule_prefix_match.t ->
+    prefixes:string list ->
+    type_:Mnm_rule_type.t ->
+    ?zscore_sensitivity:Mnm_rule_zscore_sensitivity.t ->
+    ?zscore_target:Mnm_rule_zscore_target.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -204,6 +220,21 @@ Example: [bits]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?automatic_advertisement:bool ->
+    ?bandwidth_threshold:float ->
+    ?duration:Mnm_rule_duration.t ->
+    name:string ->
+    ?packet_threshold:float ->
+    ?prefix_match:Mnm_rule_prefix_match.t ->
+    prefixes:string list ->
+    type_:Mnm_rule_type.t ->
+    ?zscore_sensitivity:Mnm_rule_zscore_sensitivity.t ->
+    ?zscore_target:Mnm_rule_zscore_target.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -249,8 +280,8 @@ Update network monitoring rules for account.
 {b Accepted API token permissions} (at least one required){b :} Magic Network Monitoring Admin, Magic Network Monitoring Config Write. *)
 
 val get :
-  rule_id:string ->
   account_id:string ->
+  rule_id:string ->
   unit ->
   Mnm_rule.t option Cloudflare_runtime.op
 (** Get rule.
@@ -264,8 +295,8 @@ List a single network monitoring rule for account.
 @param rule_id The id of the rule. Must be unique. *)
 
 val edit :
-  rule_id:string ->
   account_id:string ->
+  rule_id:string ->
   body:Mnm_rule_create.t ->
   unit ->
   Mnm_rule.t option Cloudflare_runtime.op
@@ -280,8 +311,8 @@ Update a network monitoring rule for account.
 @param rule_id The id of the rule. Must be unique. *)
 
 val delete :
-  rule_id:string ->
   account_id:string ->
+  rule_id:string ->
   unit ->
   Mnm_rule.t option Cloudflare_runtime.op
 (** Delete rule.

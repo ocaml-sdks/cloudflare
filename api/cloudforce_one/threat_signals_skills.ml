@@ -83,6 +83,21 @@ module List_result_skills_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ~created_at ~id ~is_active ~name ?output_schema ~prompt
+      ~source ~type_ ~updated_at () =
+    {
+      config;
+      created_at;
+      id;
+      is_active;
+      name;
+      output_schema;
+      prompt;
+      source;
+      type_;
+      updated_at;
+    }
 end
 
 module List_result = struct
@@ -116,6 +131,10 @@ module List_result = struct
     |> Jsont.Object.mem "total_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~custom_skills_available ~page ~per_page ~skills ~total_count
+      () =
+    { count; custom_skills_available; page; per_page; skills; total_count }
 end
 
 module Create_body_type = struct
@@ -158,6 +177,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~output_schema ~prompt ?type_ () =
+    { name; output_schema; prompt; type_ }
 end
 
 module Create_result = struct
@@ -223,7 +245,24 @@ module Create_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ~created_at ~id ~is_active ~name ?output_schema ~prompt
+      ~source ~type_ ~updated_at () =
+    {
+      config;
+      created_at;
+      id;
+      is_active;
+      name;
+      output_schema;
+      prompt;
+      source;
+      type_;
+      updated_at;
+    }
 end
+
+module Get_result = Create_result
 
 module Update_body = struct
   type t = {
@@ -254,7 +293,13 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.prompt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ?is_active ?name ?output_schema ?prompt () =
+    { config; is_active; name; output_schema; prompt }
 end
+
+module Update_result = Create_result
+module Delete_result = Create_result
 
 let list ~account_id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
@@ -303,7 +348,7 @@ let get ~account_id ~skill_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let update ~account_id ~skill_id ~body () =
@@ -319,7 +364,7 @@ let update ~account_id ~skill_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~skill_id () =
@@ -334,7 +379,7 @@ let delete ~account_id ~skill_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
 (** {1 Subgroups} *)

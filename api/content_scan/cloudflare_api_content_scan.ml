@@ -31,6 +31,8 @@ module Disable_result = struct
     Jsont.map ~kind:"Disable_result" ~dec ~enc Jsont.json
 end
 
+module Enable_result = Disable_result
+
 module Status_2 = struct
   type t = { modified : string option; value : string option }
 
@@ -44,6 +46,8 @@ module Status_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified ?value () = { modified; value }
 end
 
 module Update_body_value = struct
@@ -72,6 +76,8 @@ module Update_body = struct
     |> Jsont.Object.mem "value" Update_body_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 let disable ~zone_id () =
@@ -99,7 +105,7 @@ let enable ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Disable_result.jsont))
+         (Cloudflare_runtime.result_jsont Enable_result.jsont))
     ()
 
 let get ~zone_id () =

@@ -23,6 +23,9 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> ?only_when_upstream_unhealthy:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -89,6 +92,24 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attack_mitigation:Attack_mitigation.t ->
+    deprecate_any_requests:bool ->
+    ecs_fallback:bool ->
+    maximum_cache_ttl:float ->
+    minimum_cache_ttl:float ->
+    name:string ->
+    ?negative_cache_ttl:float ->
+    ?ratelimit:float ->
+    retries:float ->
+    upstream_ips:string list ->
+    dns_firewall_ips:string list ->
+    id:string ->
+    modified_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -147,6 +168,22 @@ Example: [2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attack_mitigation:Attack_mitigation.t ->
+    ?deprecate_any_requests:bool ->
+    ?ecs_fallback:bool ->
+    ?maximum_cache_ttl:float ->
+    ?minimum_cache_ttl:float ->
+    name:string ->
+    ?negative_cache_ttl:float ->
+    ?ratelimit:float ->
+    ?retries:float ->
+    upstream_ips:string list ->
+    ?dns_firewall_ip_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -201,6 +238,21 @@ Example: [2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attack_mitigation:Attack_mitigation.t ->
+    ?deprecate_any_requests:bool ->
+    ?ecs_fallback:bool ->
+    ?maximum_cache_ttl:float ->
+    ?minimum_cache_ttl:float ->
+    ?name:string ->
+    ?negative_cache_ttl:float ->
+    ?ratelimit:float ->
+    ?retries:float ->
+    ?upstream_ips:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -214,6 +266,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -260,8 +315,8 @@ Create a DNS Firewall cluster
 @param account_id Identifier. *)
 
 val get :
-  dns_firewall_id:string ->
   account_id:string ->
+  dns_firewall_id:string ->
   unit ->
   Dns_firewall_cluster_response.t Cloudflare_runtime.op
 (** DNS Firewall Cluster Details.
@@ -274,13 +329,13 @@ Show a single DNS Firewall cluster for an account
 
 {b Plans:} enterprise.
 
-@param dns_firewall_id Identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param dns_firewall_id Identifier. *)
 
 val edit :
-  dns_firewall_id:string ->
   account_id:string ->
+  dns_firewall_id:string ->
   body:Dns_firewall_cluster_patch.t ->
   unit ->
   Dns_firewall_cluster_response.t Cloudflare_runtime.op
@@ -294,13 +349,13 @@ Modify the configuration of a DNS Firewall cluster
 
 {b Plans:} enterprise.
 
-@param dns_firewall_id Identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param dns_firewall_id Identifier. *)
 
 val delete :
-  dns_firewall_id:string ->
   account_id:string ->
+  dns_firewall_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete DNS Firewall Cluster.
@@ -313,9 +368,9 @@ Delete a DNS Firewall cluster
 
 {b Plans:} enterprise.
 
-@param dns_firewall_id Identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param dns_firewall_id Identifier. *)
 
 (** {1 Subgroups} *)
 

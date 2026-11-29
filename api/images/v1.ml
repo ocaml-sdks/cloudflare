@@ -48,6 +48,10 @@ module Image = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.variants)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?creator ?filename ?id ?meta ?require_signed_ur_ls ?uploaded
+      ?variants () =
+    { creator; filename; id; meta; require_signed_ur_ls; uploaded; variants }
 end
 
 module List_result = struct
@@ -60,6 +64,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.images)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?images () = { images }
 end
 
 let list ~account_id ?page ?per_page ?creator () =

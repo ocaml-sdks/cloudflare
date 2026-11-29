@@ -15,6 +15,8 @@ module Legacy_tenant_tenant_contacts = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.website)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?email ?website () = { email; website }
 end
 
 module Legacy_tenant_tenant_metadata_dns_ns_pool = struct
@@ -28,6 +30,8 @@ module Legacy_tenant_tenant_metadata_dns_ns_pool = struct
     |> Jsont.Object.mem "secondary" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.secondary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?primary ?secondary () = { primary; secondary }
 end
 
 module Legacy_tenant_tenant_metadata_dns = struct
@@ -40,6 +44,8 @@ module Legacy_tenant_tenant_metadata_dns = struct
          Legacy_tenant_tenant_metadata_dns_ns_pool.jsont ~enc:(fun (r : t) ->
            r.ns_pool)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ns_pool () = { ns_pool }
 end
 
 module User_tenant_allocation_value = struct
@@ -59,6 +65,8 @@ module User_tenant_allocation = struct
     |> Jsont.Object.mem "value" User_tenant_allocation_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ~value () = { type_; value }
 end
 
 module Feature = struct
@@ -69,6 +77,8 @@ module Feature = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key () = { key }
 end
 
 module User_tenant_entitlement = struct
@@ -81,6 +91,8 @@ module User_tenant_entitlement = struct
          ~enc:(fun (r : t) -> r.allocation)
     |> Jsont.Object.mem "feature" Feature.jsont ~enc:(fun (r : t) -> r.feature)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~allocation ~feature () = { allocation; feature }
 end
 
 module Legacy_tenant_tenant_metadata = struct
@@ -140,6 +152,18 @@ module Legacy_tenant_tenant_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tenant_entitlements)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?billing_account_type ?configuration_account ?created_by ?dns ?flags
+      ?innate_account_entitlements ?tenant_entitlements () =
+    {
+      billing_account_type;
+      configuration_account;
+      created_by;
+      dns;
+      flags;
+      innate_account_entitlements;
+      tenant_entitlements;
+    }
 end
 
 module Legacy_tenant_tenant_network = struct
@@ -153,6 +177,8 @@ module Legacy_tenant_tenant_network = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.choices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?choices () = { choices }
 end
 
 module Tenant_unit_membership = struct
@@ -175,6 +201,9 @@ module Tenant_unit_membership = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.member_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~member_metadata ~member_status ~member_tag () =
+    { member_metadata; member_status; member_tag }
 end
 
 module Tenant_unit = struct
@@ -204,6 +233,10 @@ module Tenant_unit = struct
     |> Jsont.Object.mem "unit_tag" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?unit_memberships ~unit_metadata ~unit_name ~unit_status ~unit_tag ()
+      =
+    { unit_memberships; unit_metadata; unit_name; unit_status; unit_tag }
 end
 
 module Legacy_tenant_ui_flags = struct
@@ -219,6 +252,8 @@ module Legacy_tenant_ui_flags = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.show_tenants_ui)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~show_orgs_ui ~show_tenants_ui () = { show_orgs_ui; show_tenants_ui }
 end
 
 module Legacy_tenant = struct
@@ -305,6 +340,25 @@ module Legacy_tenant = struct
     |> Jsont.Object.mem "ui_flags" Legacy_tenant_ui_flags.jsont
          ~enc:(fun (r : t) -> r.ui_flags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cdate ?customer_id ~edate ~tenant_contacts ?tenant_labels
+      ~tenant_metadata ~tenant_name ~tenant_network ~tenant_status ~tenant_tag
+      ~tenant_type ?tenant_units ~ui_flags () =
+    {
+      cdate;
+      customer_id;
+      edate;
+      tenant_contacts;
+      tenant_labels;
+      tenant_metadata;
+      tenant_name;
+      tenant_network;
+      tenant_status;
+      tenant_tag;
+      tenant_type;
+      tenant_units;
+      ui_flags;
+    }
 end
 
 let list () =

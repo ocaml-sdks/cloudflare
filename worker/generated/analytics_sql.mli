@@ -11,6 +11,9 @@ module Query : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : query:string -> ?params:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Execution statistics returned by Analytics SQL. *)
@@ -19,6 +22,10 @@ module Statistics : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    elapsed_ms:float -> rows_read:float -> bytes_read:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Query_result : sig
@@ -31,6 +38,10 @@ module Query_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Jsont.json list -> rows:float -> statistics:Statistics.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 [AnalyticsSQLBinding]} *)

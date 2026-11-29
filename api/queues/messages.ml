@@ -11,6 +11,8 @@ module Queue_message_text = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.body)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?body () = { body }
 end
 
 module Queue_message_json = struct
@@ -22,6 +24,8 @@ module Queue_message_json = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.body)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?body () = { body }
 end
 
 module Queue_message = struct
@@ -68,6 +72,8 @@ module Queue_message = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Text; make case_Json; make case_other ]
     |> Jsont.Object.finish
+
+  let make ?delay_seconds ~content_type () = { delay_seconds; content_type }
 end
 
 module Queue_metrics = struct
@@ -91,6 +97,9 @@ module Queue_metrics = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.oldest_message_timestamp_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~backlog_bytes ~backlog_count ~oldest_message_timestamp_ms () =
+    { backlog_bytes; backlog_count; oldest_message_timestamp_ms }
 end
 
 module Push_result_metadata = struct
@@ -102,6 +111,8 @@ module Push_result_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metrics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?metrics () = { metrics }
 end
 
 module Push_result = struct
@@ -113,6 +124,8 @@ module Push_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?metadata () = { metadata }
 end
 
 module Ack_body_acks_item = struct
@@ -124,6 +137,8 @@ module Ack_body_acks_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.lease_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?lease_id () = { lease_id }
 end
 
 module Ack_body_retries_item = struct
@@ -139,6 +154,8 @@ module Ack_body_retries_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.lease_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?delay_seconds ?lease_id () = { delay_seconds; lease_id }
 end
 
 module Ack_body = struct
@@ -158,6 +175,8 @@ module Ack_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?acks ?retries () = { acks; retries }
 end
 
 module Ack_result = struct
@@ -181,6 +200,9 @@ module Ack_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ack_count ?retry_count ?warnings () =
+    { ack_count; retry_count; warnings }
 end
 
 module Queue_batch = struct
@@ -200,7 +222,11 @@ module Queue_batch = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?delay_seconds ?messages () = { delay_seconds; messages }
 end
+
+module Bulk_push_result = Push_result
 
 module Extend_leases_body = struct
   type t = {
@@ -219,6 +245,8 @@ module Extend_leases_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility_timeout_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?extend ?visibility_timeout_ms () = { extend; visibility_timeout_ms }
 end
 
 module Extend_leases_result = struct
@@ -238,6 +266,8 @@ module Extend_leases_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?extend_count ?warnings () = { extend_count; warnings }
 end
 
 module Peek_body = struct
@@ -249,6 +279,8 @@ module Peek_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.batch_size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?batch_size () = { batch_size }
 end
 
 module Queue_peek_batch_item = struct
@@ -284,6 +316,9 @@ module Queue_peek_batch_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attempts ?body ?id ?metadata ?ref ?timestamp_ms () =
+    { attempts; body; id; metadata; ref; timestamp_ms }
 end
 
 module Peek_result = struct
@@ -296,7 +331,11 @@ module Peek_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?messages () = { messages }
 end
+
+module Preview_body = Peek_body
 
 module Queue_pull_batch_item = struct
   type t = {
@@ -331,6 +370,9 @@ module Queue_pull_batch_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attempts ?body ?id ?lease_id ?metadata ?timestamp_ms () =
+    { attempts; body; id; lease_id; metadata; timestamp_ms }
 end
 
 module Preview_result = struct
@@ -343,7 +385,11 @@ module Preview_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?messages () = { messages }
 end
+
+module Ack_preview_body = Ack_body
 
 module Ack_preview_result = struct
   type t = { warnings : string Cloudflare_runtime.String_map.t option }
@@ -355,6 +401,8 @@ module Ack_preview_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?warnings () = { warnings }
 end
 
 module Pull_body = struct
@@ -370,6 +418,9 @@ module Pull_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility_timeout_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?batch_size ?visibility_timeout_ms () =
+    { batch_size; visibility_timeout_ms }
 end
 
 module Pull_result = struct
@@ -394,6 +445,9 @@ module Pull_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?message_backlog_count ?messages ?metadata () =
+    { message_backlog_count; messages; metadata }
 end
 
 module Purge_body_refs_item = struct
@@ -404,6 +458,8 @@ module Purge_body_refs_item = struct
     |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ref () = { ref }
 end
 
 module Purge_body = struct
@@ -416,6 +472,8 @@ module Purge_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.refs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~refs () = { refs }
 end
 
 module Purge_result_errors_item = struct
@@ -428,6 +486,8 @@ module Purge_result_errors_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?message () = { message }
 end
 
 module Purge_result = struct
@@ -448,9 +508,11 @@ module Purge_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?errors ?warnings () = { errors; warnings }
 end
 
-let push ~queue_id ~account_id ~body () =
+let push ~account_id ~queue_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -467,7 +529,7 @@ let push ~queue_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Push_result.jsont))
     ()
 
-let ack ~queue_id ~account_id ~body () =
+let ack ~account_id ~queue_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -484,7 +546,7 @@ let ack ~queue_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Ack_result.jsont))
     ()
 
-let bulk_push ~queue_id ~account_id ~body () =
+let bulk_push ~account_id ~queue_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -498,10 +560,10 @@ let bulk_push ~queue_id ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Queue_batch.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Push_result.jsont))
+         (Cloudflare_runtime.result_jsont Bulk_push_result.jsont))
     ()
 
-let extend_leases ~queue_id ~account_id ~body () =
+let extend_leases ~account_id ~queue_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -518,7 +580,7 @@ let extend_leases ~queue_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Extend_leases_result.jsont))
     ()
 
-let peek ~queue_id ~account_id ~body () =
+let peek ~account_id ~queue_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -535,7 +597,7 @@ let peek ~queue_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Peek_result.jsont))
     ()
 
-let preview ~queue_id ~account_id ~body () =
+let preview ~account_id ~queue_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -546,13 +608,13 @@ let preview ~queue_id ~account_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id queue_id);
            "/messages/preview";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Peek_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Preview_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Preview_result.jsont))
     ()
 
-let ack_preview ~queue_id ~account_id ~body () =
+let ack_preview ~account_id ~queue_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -563,13 +625,13 @@ let ack_preview ~queue_id ~account_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id queue_id);
            "/messages/preview/ack";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Ack_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Ack_preview_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Ack_preview_result.jsont))
     ()
 
-let pull ~queue_id ~account_id ~body () =
+let pull ~account_id ~queue_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -586,7 +648,7 @@ let pull ~queue_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Pull_result.jsont))
     ()
 
-let purge ~queue_id ~account_id ~body () =
+let purge ~account_id ~queue_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

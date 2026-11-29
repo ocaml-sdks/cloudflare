@@ -31,6 +31,9 @@ module Custom_asset = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?last_updated ?name ?size_bytes ?url () =
+    { description; last_updated; name; size_bytes; url }
 end
 
 module List_account_or_zone = struct
@@ -65,6 +68,8 @@ module Create_body = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~name ~url () = { description; name; url }
 end
 
 module Update_body = struct
@@ -79,6 +84,8 @@ module Update_body = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~url () = { description; url }
 end
 
 let list ~account_or_zone ~account_or_zone_id ?page ?per_page () =
@@ -128,7 +135,7 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
          (Cloudflare_runtime.result_jsont Custom_asset.jsont))
     ()
 
-let get ~account_or_zone ~asset_name ~account_or_zone_id () =
+let get ~account_or_zone ~account_or_zone_id ~asset_name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -146,7 +153,7 @@ let get ~account_or_zone ~asset_name ~account_or_zone_id () =
          (Cloudflare_runtime.result_jsont Custom_asset.jsont))
     ()
 
-let update ~account_or_zone ~asset_name ~account_or_zone_id ~body () =
+let update ~account_or_zone ~account_or_zone_id ~asset_name ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -165,7 +172,7 @@ let update ~account_or_zone ~asset_name ~account_or_zone_id ~body () =
          (Cloudflare_runtime.result_jsont Custom_asset.jsont))
     ()
 
-let delete ~account_or_zone ~asset_name ~account_or_zone_id () =
+let delete ~account_or_zone ~account_or_zone_id ~asset_name () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

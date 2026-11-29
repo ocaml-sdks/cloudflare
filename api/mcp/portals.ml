@@ -53,6 +53,8 @@ module Tool_call_analytics_result_series_item = struct
     |> Jsont.Object.mem "day" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.day)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~day () = { count; day }
 end
 
 module Tool_call_analytics_result = struct
@@ -103,6 +105,10 @@ module Tool_call_analytics_result = struct
     |> Jsont.Object.mem "tz" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tz)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~aggregate ~end_ ~granularity ~response_status ~series ~start ~total
+      ~tz () =
+    { aggregate; end_; granularity; response_status; series; start; total; tz }
 end
 
 module Tool_call_analytics_granularity = struct
@@ -155,6 +161,8 @@ module Tool_call_analytics_response_status = struct
     Jsont.map ~kind:"Tool_call_analytics_response_status" ~dec:of_string
       ~enc:to_string Jsont.string
 end
+
+module Account_tool_call_analytics_result = Tool_call_analytics_result
 
 module List_result_item_code_mode = struct
   type t = Off | Opt_in | Default_on | Enforced | Other of string
@@ -232,6 +240,16 @@ module List_result_item_servers_item_auth_config_summary_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorization_endpoint ?issuer ?resource ?revocation_endpoint
+      ?token_endpoint () =
+    {
+      authorization_endpoint;
+      issuer;
+      resource;
+      revocation_endpoint;
+      token_endpoint;
+    }
 end
 
 module List_result_item_servers_item_auth_config_summary_registration_info =
@@ -263,6 +281,9 @@ struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_endpoint_auth_method)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?redirect_uris ?scope ?token_endpoint_auth_method () =
+    { client_id; redirect_uris; scope; token_endpoint_auth_method }
 end
 
 module List_result_item_servers_item_auth_config_summary = struct
@@ -316,6 +337,16 @@ module List_result_item_servers_item_auth_config_summary = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.registration_info)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_mode ?client_secret_version ?config ?has_client_secret
+      ?registration_info () =
+    {
+      auth_mode;
+      client_secret_version;
+      config;
+      has_client_secret;
+      registration_info;
+    }
 end
 
 module List_result_item_servers_item_auth_type = struct
@@ -397,6 +428,9 @@ module List_result_item_servers_item_error_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status_code)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cause ?is_upstream ?mcp_code ?retryable ?status_code () =
+    { cause; is_upstream; mcp_code; retryable; status_code }
 end
 
 module List_result_item_servers_item_status = struct
@@ -479,6 +513,19 @@ module List_result_item_servers_item_updated_prompts_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.server_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ~name ?portal_alias ?portal_description ?portal_enabled
+      ?server_alias ?server_description ?server_enabled () =
+    {
+      enabled;
+      name;
+      portal_alias;
+      portal_description;
+      portal_enabled;
+      server_alias;
+      server_description;
+      server_enabled;
+    }
 end
 
 module List_result_item_servers_item = struct
@@ -659,6 +706,41 @@ module List_result_item_servers_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_config_summary ~auth_type ?authentication_status ?created_at
+      ?created_by ?default_disabled ?description ?error ?error_details ~hostname
+      ~id ?is_shared_oauth_callback_enabled ?last_successful_sync ?last_synced
+      ?modified_at ?modified_by ~name ?on_behalf ?(prompts = []) ?registered_at
+      ?secure_web_gateway ~server_id ?status ?(tools = []) ?updated_prompts
+      ?updated_tools () =
+    {
+      auth_config_summary;
+      auth_type;
+      authentication_status;
+      created_at;
+      created_by;
+      default_disabled;
+      description;
+      error;
+      error_details;
+      hostname;
+      id;
+      is_shared_oauth_callback_enabled;
+      last_successful_sync;
+      last_synced;
+      modified_at;
+      modified_by;
+      name;
+      on_behalf;
+      prompts;
+      registered_at;
+      secure_web_gateway;
+      server_id;
+      status;
+      tools;
+      updated_prompts;
+      updated_tools;
+    }
 end
 
 module List_result_item = struct
@@ -744,6 +826,24 @@ module List_result_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.servers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_code_mode ?code_mode ?created_at ?created_by ?description
+      ~hostname ~id ?modified_at ?modified_by ~name ?secure_web_gateway ~servers
+      () =
+    {
+      allow_code_mode;
+      code_mode;
+      created_at;
+      created_by;
+      description;
+      hostname;
+      id;
+      modified_at;
+      modified_by;
+      name;
+      secure_web_gateway;
+      servers;
+    }
 end
 
 module Create_body_servers_item_updated_prompts_item = struct
@@ -770,6 +870,9 @@ module Create_body_servers_item_updated_prompts_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alias ?description ?enabled ~name () =
+    { alias; description; enabled; name }
 end
 
 module Create_body_servers_item = struct
@@ -811,6 +914,10 @@ module Create_body_servers_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_disabled ?on_behalf ~server_id ?updated_prompts
+      ?updated_tools () =
+    { default_disabled; on_behalf; server_id; updated_prompts; updated_tools }
 end
 
 module Create_body = struct
@@ -871,6 +978,19 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.servers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_code_mode ?code_mode ?description ~hostname ~id ~name
+      ?secure_web_gateway ?servers () =
+    {
+      allow_code_mode;
+      code_mode;
+      description;
+      hostname;
+      id;
+      name;
+      secure_web_gateway;
+      servers;
+    }
 end
 
 module Create_result = struct
@@ -956,7 +1076,27 @@ module Create_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.servers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_code_mode ?code_mode ?created_at ?created_by ?description
+      ~hostname ~id ?modified_at ?modified_by ~name ?secure_web_gateway ~servers
+      () =
+    {
+      allow_code_mode;
+      code_mode;
+      created_at;
+      created_by;
+      description;
+      hostname;
+      id;
+      modified_at;
+      modified_by;
+      name;
+      secure_web_gateway;
+      servers;
+    }
 end
+
+module Read_result = Create_result
 
 module Update_body = struct
   type t = {
@@ -1013,7 +1153,21 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.servers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_code_mode ?code_mode ?description ?hostname ?name
+      ?secure_web_gateway ?servers () =
+    {
+      allow_code_mode;
+      code_mode;
+      description;
+      hostname;
+      name;
+      secure_web_gateway;
+      servers;
+    }
 end
+
+module Update_result = Create_result
 
 module Delete_result = struct
   type t = {
@@ -1090,6 +1244,22 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secure_web_gateway)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_code_mode ?code_mode ?created_at ?created_by ?description
+      ~hostname ~id ?modified_at ?modified_by ~name ?secure_web_gateway () =
+    {
+      allow_code_mode;
+      code_mode;
+      created_at;
+      created_by;
+      description;
+      hostname;
+      id;
+      modified_at;
+      modified_by;
+      name;
+      secure_web_gateway;
+    }
 end
 
 module Resolve_oauth_redirect_uri_result_source = struct
@@ -1125,6 +1295,8 @@ module Resolve_oauth_redirect_uri_result = struct
     |> Jsont.Object.mem "source" Resolve_oauth_redirect_uri_result_source.jsont
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~redirect_uri ~source () = { redirect_uri; source }
 end
 
 let tool_call_analytics ~account_id ~portal_id ?granularity ?aggregate ?tz ?days
@@ -1180,7 +1352,8 @@ let account_tool_call_analytics ~account_id ?granularity ?aggregate ?tz ?days
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Tool_call_analytics_result.jsont))
+         (Cloudflare_runtime.result_jsont
+            Account_tool_call_analytics_result.jsont))
     ()
 
 let list ~account_id ?page ?per_page ?search () =
@@ -1220,7 +1393,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let read ~id ~account_id () =
+let read ~account_id ~id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1232,10 +1405,10 @@ let read ~id ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Read_result.jsont))
     ()
 
-let update ~id ~account_id ~body () =
+let update ~account_id ~id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -1248,7 +1421,7 @@ let update ~id ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~id () =
@@ -1266,7 +1439,7 @@ let delete ~account_id ~id () =
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
-let resolve_oauth_redirect_uri ~portal_id ~server_id ~account_id () =
+let resolve_oauth_redirect_uri ~account_id ~portal_id ~server_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

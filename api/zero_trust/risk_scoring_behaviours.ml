@@ -48,6 +48,9 @@ module Behavior = struct
     |> Jsont.Object.mem "risk_level" Risk_level.jsont ~enc:(fun (r : t) ->
         r.risk_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~enabled ~name ~points ~risk_level () =
+    { description; enabled; name; points; risk_level }
 end
 
 module Behaviors = struct
@@ -61,6 +64,8 @@ module Behaviors = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.behaviors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~behaviors () = { behaviors }
 end
 
 module Update_behavior = struct
@@ -82,6 +87,8 @@ module Update_behavior = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risk_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ?points ?risk_level () = { enabled; points; risk_level }
 end
 
 module Update_behaviors = struct
@@ -95,6 +102,8 @@ module Update_behaviors = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.behaviors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~behaviors () = { behaviors }
 end
 
 let get ~account_id () =

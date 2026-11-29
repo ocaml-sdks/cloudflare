@@ -67,6 +67,10 @@ module List_result_item = struct
     |> Jsont.Object.mem "status" List_result_item_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~gateway_id ~hostname ~modified_at ?ssl_hostname_id
+      ~status () =
+    { created_at; gateway_id; hostname; modified_at; ssl_hostname_id; status }
 end
 
 module Create_body_min_tls = struct
@@ -109,6 +113,8 @@ module Create_body = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain ?min_tls ~zone_id () = { domain; min_tls; zone_id }
 end
 
 module Create_result_status = struct
@@ -170,6 +176,10 @@ module Create_result = struct
     |> Jsont.Object.mem "status" Create_result_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cname_target ~created_at ~gateway_id ~hostname ~modified_at ~status
+      () =
+    { cname_target; created_at; gateway_id; hostname; modified_at; status }
 end
 
 module Get_result = struct
@@ -207,7 +217,13 @@ module Get_result = struct
     |> Jsont.Object.mem "status" List_result_item_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~gateway_id ~hostname ~modified_at ?ssl_hostname_id
+      ~status () =
+    { created_at; gateway_id; hostname; modified_at; ssl_hostname_id; status }
 end
+
+module Delete_result = Get_result
 
 let list ~account_id ~gateway_id ?page ?per_page ?status ?search () =
   Cloudflare_runtime.make ~meth:`GET
@@ -283,5 +299,5 @@ let delete ~account_id ~gateway_id ~hostname () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

@@ -21,6 +21,9 @@ module Create_body_guardrails = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_domains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_domain_sets ?allowed_domains () =
+    { allowed_domain_sets; allowed_domains }
 end
 
 module Create_body = struct
@@ -32,6 +35,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.guardrails)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?guardrails () = { guardrails }
 end
 
 module Create_response = struct
@@ -47,6 +52,9 @@ module Create_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_socket_debugger_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~session_id ?web_socket_debugger_url () =
+    { session_id; web_socket_debugger_url }
 end
 
 module Delete_response_status = struct
@@ -75,6 +83,8 @@ module Delete_response = struct
     |> Jsont.Object.mem "status" Delete_response_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status () = { status }
 end
 
 module Protocol_response_domains_item = struct
@@ -113,6 +123,9 @@ module Protocol_response_domains_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.types)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?commands ?dependencies ~domain ?events ?experimental ?types () =
+    { commands; dependencies; domain; events; experimental; types }
 end
 
 module Protocol_response_version = struct
@@ -126,6 +139,8 @@ module Protocol_response_version = struct
     |> Jsont.Object.mem "minor" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.minor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~major ~minor () = { major; minor }
 end
 
 module Protocol_response = struct
@@ -146,6 +161,8 @@ module Protocol_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domains ?version () = { domains; version }
 end
 
 module Version_response = struct
@@ -194,6 +211,17 @@ module Version_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.web_socket_debugger_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~browser ~protocol_version ~user_agent ~v8_version ~web_kit_version
+      ~web_socket_debugger_url () =
+    {
+      browser;
+      protocol_version;
+      user_agent;
+      v8_version;
+      web_kit_version;
+      web_socket_debugger_url;
+    }
 end
 
 let create ~account_id ?keep_alive ?lab ?targets ?live_view_url_expires_in_ms

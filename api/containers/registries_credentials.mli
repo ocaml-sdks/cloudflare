@@ -37,6 +37,13 @@ module Image_registry_credentials_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?expiration_minutes:int ->
+    ?permissions:Image_registry_permissions.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Credentials returned for an authenticated registry configured on a Containers account. *)
@@ -53,6 +60,15 @@ module Containers_account_registry_token : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    password:string ->
+    registry_host:string ->
+    username:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -14,6 +14,9 @@ module Metric_requests : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : metric:string -> requests:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of feedback report. *)
@@ -59,6 +62,22 @@ Example: [false_positive]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    description:string ->
+    expression:string ->
+    first_request_seen_at:string ->
+    last_request_seen_at:string ->
+    requests:int64 ->
+    requests_by_attribute:Metric_requests.t list Cloudflare_runtime.String_map.t ->
+    requests_by_score:int64 Cloudflare_runtime.String_map.t ->
+    requests_by_score_src:int64 Cloudflare_runtime.String_map.t ->
+    ?subtype:string ->
+    type_:Feedback_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

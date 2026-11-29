@@ -14,6 +14,9 @@ module Device_posture_check : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?exists:bool -> ?path:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [devicePosture] member of {!Get_result.t}. *)
@@ -32,6 +35,20 @@ module Device_posture_rule_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?check:Device_posture_check.t ->
+    ?data:Jsont.json ->
+    ?description:string ->
+    ?error:string ->
+    ?id:string ->
+    ?rule_name:string ->
+    ?success:bool ->
+    ?timestamp:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [device_sessions] member of {!Get_result.t}. *)
@@ -40,6 +57,9 @@ module Device_session : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?last_authenticated:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [geo] member of {!Get_result.t}. *)
@@ -48,6 +68,9 @@ module Geo : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?country:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [idp] member of {!Get_result.t}. *)
@@ -56,6 +79,9 @@ module Get_result_idp : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [mtls_auth] member of {!Get_result.t}. *)
@@ -70,6 +96,16 @@ module Get_result_mtls_auth : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_status:string ->
+    ?cert_issuer_dn:string ->
+    ?cert_issuer_ski:string ->
+    ?cert_presented:bool ->
+    ?cert_serial:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [passkeys] member of {!Get_result.t}. *)
@@ -83,6 +119,15 @@ module Get_result_passkeys_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?id:string ->
+    ?last_used_at:string ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -114,6 +159,30 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_id:string ->
+    ?auth_status:string ->
+    ?common_name:string ->
+    ?device_posture:Device_posture_rule_2.t Cloudflare_runtime.String_map.t ->
+    ?device_id:string ->
+    ?device_sessions:Device_session.t Cloudflare_runtime.String_map.t ->
+    ?email:string ->
+    ?geo:Geo.t ->
+    ?iat:float ->
+    ?idp:Get_result_idp.t ->
+    ?ip:string ->
+    ?is_gateway:bool ->
+    ?is_warp:bool ->
+    ?mtls_auth:Get_result_mtls_auth.t ->
+    ?service_token_id:string ->
+    ?service_token_status:bool ->
+    ?user_uuid:string ->
+    ?version:float ->
+    ?passkeys:Get_result_passkeys_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -121,8 +190,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  user_id:string ->
   account_id:string ->
+  user_id:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get last seen identity.
@@ -133,6 +202,6 @@ Get last seen identity for a single user.
 
 {b Accepted API token permissions} (at least one required){b :} Access: Users Write, Access: Users Read, Access: Audit Logs Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
 
-@param user_id UUID.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param user_id UUID. *)

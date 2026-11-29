@@ -49,6 +49,9 @@ Example: [block]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mitigation_action:Old_operation_mitigation_action.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -69,6 +72,13 @@ Example: [block]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?mitigation_action:Old_operation_mitigation_action.t ->
+    ?operation_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -88,6 +98,9 @@ Example: [block]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mitigation_action:Old_operation_mitigation_action.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

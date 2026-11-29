@@ -36,6 +36,14 @@ module Daric_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bot_overrides:Bot_access_mode.t Cloudflare_runtime.String_map.t ->
+    ?enabled:bool ->
+    ?price_usd_microcents:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -49,6 +57,14 @@ module Daric_config_create : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bot_overrides:Bot_access_mode.t Cloudflare_runtime.String_map.t ->
+    enabled:bool ->
+    price_usd_microcents:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

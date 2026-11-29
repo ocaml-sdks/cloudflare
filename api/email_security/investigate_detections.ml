@@ -102,6 +102,20 @@ module Attachment = struct
     |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content_type ?detection ?encrypted ?filename ?md5 ?name ?sha1
+      ?sha256 ~size () =
+    {
+      content_type;
+      detection;
+      encrypted;
+      filename;
+      md5;
+      name;
+      sha1;
+      sha256;
+      size;
+    }
 end
 
 module Finding = struct
@@ -159,6 +173,20 @@ module Finding = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attachment ?detail ?detection ?field ?name ?portion ?reason ?score
+      ?value () =
+    {
+      attachment;
+      detail;
+      detection;
+      field;
+      name;
+      portion;
+      reason;
+      score;
+      value;
+    }
 end
 
 module Message_header = struct
@@ -171,6 +199,8 @@ module Message_header = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Link = struct
@@ -184,6 +214,8 @@ module Link = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~href ?text () = { href; text }
 end
 
 module Message_detection_details_sender_info = struct
@@ -214,6 +246,9 @@ module Message_detection_details_sender_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pld)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?as_name ?as_number ?geo ?ip ?pld () =
+    { as_name; as_number; geo; ip; pld }
 end
 
 module Threat_category = struct
@@ -236,6 +271,8 @@ module Threat_category = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?id ?name () = { description; id; name }
 end
 
 module Validation_status = struct
@@ -286,6 +323,8 @@ module Validation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spf)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?dkim ?dmarc ?spf () = { comment; dkim; dmarc; spf }
 end
 
 module Message_detection_details = struct
@@ -357,6 +396,20 @@ module Message_detection_details = struct
     |> Jsont.Object.mem "validation" Validation.jsont ~enc:(fun (r : t) ->
         r.validation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~attachments ?final_disposition ?findings ~headers ~links
+      ~sender_info ~threat_categories ~validation () =
+    {
+      action;
+      attachments;
+      final_disposition;
+      findings;
+      headers;
+      links;
+      sender_info;
+      threat_categories;
+      validation;
+    }
 end
 
 let get ~account_id ~investigate_id () =

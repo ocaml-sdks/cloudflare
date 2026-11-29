@@ -14,6 +14,8 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name () = { id; name }
 end
 
 let list ~account_id () =

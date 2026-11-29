@@ -27,6 +27,13 @@ module Evaluate_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?context:Json_value.t Cloudflare_runtime.String_map.t ->
+    flag_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [metadata] member of {!Evaluation_result.t}. *)
@@ -77,6 +84,16 @@ module Evaluation_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    flag_key:string ->
+    ?metadata:Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t ->
+    reason:Evaluation_result_reason.t ->
+    ?value:Json_value.t ->
+    variant:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [operator] member of {!Base_condition.t}. *)
@@ -117,6 +134,14 @@ module Base_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attribute:string ->
+    operator:Base_condition_operator.t ->
+    value:Json_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [logical_operator] member of {!Logical_condition4.t}. *)
@@ -145,6 +170,13 @@ module Logical_condition4 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Base_condition.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Logical_condition3.t}. *)
@@ -167,6 +199,13 @@ module Logical_condition3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Condition4.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Logical_condition2.t}. *)
@@ -189,6 +228,13 @@ module Logical_condition2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Condition3.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Logical_condition1.t}. *)
@@ -211,6 +257,13 @@ module Logical_condition1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Condition2.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Logical_condition.t}. *)
@@ -233,6 +286,13 @@ module Logical_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Condition1.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [conditions] member of {!Rule.t}. *)
@@ -257,6 +317,9 @@ module Rule_rollout : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?attribute:string -> percentage:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Flag.t}. *)
@@ -273,6 +336,15 @@ module Rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    conditions:Condition.t list ->
+    priority:int ->
+    ?rollout:Rule_rollout.t ->
+    serve_variation:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Server-inferred value type shared by all of the flag's variations. *)
@@ -320,6 +392,21 @@ module Flag : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_variation:string ->
+    ?description:string ->
+    enabled:bool ->
+    key:string ->
+    ?metadata:Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t ->
+    rules:Rule.t list ->
+    type_:Flag_type.t ->
+    ?updated_at:string ->
+    ?updated_by:string ->
+    variations:Json_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. *)
@@ -367,7 +454,23 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_variation:string ->
+    ?description:string ->
+    enabled:bool ->
+    key:string ->
+    ?metadata:Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t ->
+    rules:Rule.t list ->
+    ?type_:Create_body_type.t ->
+    variations:Json_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
 
 (** Request body of {!val-patch}. *)
 module Patch_body : sig
@@ -385,6 +488,15 @@ module Patch_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_variation:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?metadata:Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -393,6 +505,9 @@ module Delete_flag_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -490,7 +605,7 @@ val update :
   account_id:string ->
   app_id:string ->
   flag_key:string ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
   Flag.t Cloudflare_runtime.op
 (** Update flag.

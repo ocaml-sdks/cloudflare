@@ -21,6 +21,17 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kill_chain:float ->
+    ?mitre_attack:string list ->
+    ?mitre_capec:string list ->
+    name:string ->
+    ?shortname:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-replace}. *)
@@ -35,7 +46,26 @@ module Replace_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?kill_chain:float ->
+    ?mitre_attack:string list ->
+    ?mitre_capec:string list ->
+    ?name:string ->
+    ?shortname:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Replace_response = Get_response
+(** Response of {!val-replace}. *)
+
+module Update_body = Replace_body
+(** Request body of {!val-update}. *)
+
+module Update_response = Get_response
+(** Response of {!val-update}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_response : sig
@@ -45,6 +75,9 @@ module Delete_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : uuid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -75,7 +108,7 @@ val replace :
   category_id:string ->
   body:Replace_body.t ->
   unit ->
-  Get_response.t Cloudflare_runtime.op
+  Replace_response.t Cloudflare_runtime.op
 (** Update an event category (legacy).
 
 Legacy. Use [threat-intel events categories update] ([POST /events/event-categories/by-id/{category_id}]) instead. Available through 2026-11-28.
@@ -93,9 +126,9 @@ Legacy. Use [threat-intel events categories update] ([POST /events/event-categor
 val update :
   account_id:string ->
   category_id:string ->
-  body:Replace_body.t ->
+  body:Update_body.t ->
   unit ->
-  Get_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update an event category (legacy).
 
 Legacy. Use [threat-intel events categories update] ([PATCH /events/event-categories/by-id/{category_id}]) instead. Available through 2026-11-28.

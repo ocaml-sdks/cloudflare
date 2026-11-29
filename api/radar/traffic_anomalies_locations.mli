@@ -20,6 +20,14 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    client_country_alpha2:string ->
+    client_country_name:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -28,6 +36,10 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    traffic_anomalies:Get_result_traffic_anomalies_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] parameter of {!val-get}. *)

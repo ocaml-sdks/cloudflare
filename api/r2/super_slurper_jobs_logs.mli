@@ -50,6 +50,16 @@ module Job_log_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?job:string ->
+    ?log_type:Job_log_response_log_type.t ->
+    ?message:string ->
+    ?object_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

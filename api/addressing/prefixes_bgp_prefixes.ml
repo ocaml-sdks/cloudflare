@@ -15,6 +15,8 @@ module Bgp_signal_opts = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?modified_at () = { enabled; modified_at }
 end
 
 module Bgp_on_demand = struct
@@ -48,6 +50,10 @@ module Bgp_on_demand = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.on_demand_locked)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?advertised ?advertised_modified_at ?on_demand_enabled
+      ?on_demand_locked () =
+    { advertised; advertised_modified_at; on_demand_enabled; on_demand_locked }
 end
 
 module Ipam_bgp_prefixes = struct
@@ -115,6 +121,20 @@ module Ipam_bgp_prefixes = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.on_demand)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?asn ?asn_prepend_count ?auto_advertise_withdraw ?bgp_signal_opts
+      ?cidr ?created_at ?id ?modified_at ?on_demand () =
+    {
+      asn;
+      asn_prepend_count;
+      auto_advertise_withdraw;
+      bgp_signal_opts;
+      cidr;
+      created_at;
+      id;
+      modified_at;
+      on_demand;
+    }
 end
 
 module Bgp_prefix_create = struct
@@ -125,6 +145,8 @@ module Bgp_prefix_create = struct
     |> Jsont.Object.mem "cidr" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.cidr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cidr () = { cidr }
 end
 
 module Bgp_prefix_update_advertisement_on_demand = struct
@@ -137,6 +159,8 @@ module Bgp_prefix_update_advertisement_on_demand = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advertised)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?advertised () = { advertised }
 end
 
 module Bgp_prefix_update_advertisement = struct
@@ -161,6 +185,9 @@ module Bgp_prefix_update_advertisement = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.on_demand)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?asn_prepend_count ?auto_advertise_withdraw ?on_demand () =
+    { asn_prepend_count; auto_advertise_withdraw; on_demand }
 end
 
 let list ~account_id ~prefix_id () =

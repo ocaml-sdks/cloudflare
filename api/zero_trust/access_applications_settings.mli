@@ -23,6 +23,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?allow_iframe:bool -> ?skip_interstitial:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -40,6 +43,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?allow_iframe:bool -> ?skip_interstitial:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-update}. *)
@@ -65,8 +71,8 @@ end
 
 val update :
   account_or_zone:Update_account_or_zone.t ->
-  app_id:string ->
   account_or_zone_id:string ->
+  app_id:string ->
   body:App_settings_request.t ->
   unit ->
   App_settings_response.t Cloudflare_runtime.op
@@ -82,8 +88,8 @@ Updates Access application settings.
 
 val edit :
   account_or_zone:Update_account_or_zone.t ->
-  app_id:string ->
   account_or_zone_id:string ->
+  app_id:string ->
   body:App_settings_request.t ->
   unit ->
   App_settings_response.t Cloudflare_runtime.op

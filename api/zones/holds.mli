@@ -18,6 +18,10 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?hold:bool -> ?hold_after:string -> ?include_subdomains:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -30,6 +34,10 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?hold:bool -> ?hold_after:string -> ?include_subdomains:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -47,6 +55,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?hold_after:string -> ?include_subdomains:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-edit}. *)
@@ -59,7 +70,14 @@ module Edit_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?hold:bool -> ?hold_after:string -> ?include_subdomains:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Delete_result = Edit_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -112,7 +130,7 @@ val delete :
   zone_id:string ->
   ?hold_after:string ->
   unit ->
-  Edit_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Remove Zone Hold.
 
 Stop enforcement of a zone hold on the zone, permanently or temporarily, allowing the creation and activation of zones with this zone's hostname. Existing zone holds can be removed from CDN-only zones when [hold_after] is not provided. Active holds are automatically disabled when a zone transitions to CDN-only mode.

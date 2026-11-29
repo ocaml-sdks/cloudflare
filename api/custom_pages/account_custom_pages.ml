@@ -78,6 +78,19 @@ module Custom_page = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?description ?id ?modified_on ?preview_target
+      ?required_tokens ?state ?url () =
+    {
+      created_on;
+      description;
+      id;
+      modified_on;
+      preview_target;
+      required_tokens;
+      state;
+      url;
+    }
 end
 
 module List_account_or_zone = struct
@@ -151,6 +164,8 @@ module Update_body = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~state ~url () = { state; url }
 end
 
 let list ~account_or_zone ~account_or_zone_id () =
@@ -175,7 +190,7 @@ let list ~account_or_zone ~account_or_zone_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Custom_page.jsont))
     ()
 
-let get ~account_or_zone ~identifier ~account_or_zone_id () =
+let get ~account_or_zone ~account_or_zone_id ~identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -194,7 +209,7 @@ let get ~account_or_zone ~identifier ~account_or_zone_id () =
          (Cloudflare_runtime.result_jsont Custom_page.jsont))
     ()
 
-let update ~account_or_zone ~identifier ~account_or_zone_id ~body () =
+let update ~account_or_zone ~account_or_zone_id ~identifier ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""

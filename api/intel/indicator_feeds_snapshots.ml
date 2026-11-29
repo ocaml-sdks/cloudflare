@@ -31,6 +31,9 @@ module Update_feed = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upload_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?file_id ?filename ?poll_url ?status ?upload_id () =
+    { file_id; filename; poll_url; status; upload_id }
 end
 
 module Update_body = struct
@@ -39,6 +42,8 @@ module Update_body = struct
   let to_parts (r : t) =
     Stdlib.List.concat
       [ (match r.source with Some v -> [ ("source", v) ] | None -> []) ]
+
+  let make ?source () = { source }
 end
 
 let update ~account_id ~feed_id ?cf_async_upload ~body () =

@@ -115,6 +115,21 @@ module Request_list = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completed_after ?completed_before ?created_after ?created_before
+      ~page ~per_page ?request_type ?sort_by ?sort_order ?status () =
+    {
+      completed_after;
+      completed_before;
+      created_after;
+      created_before;
+      page;
+      per_page;
+      request_type;
+      sort_by;
+      sort_order;
+      status;
+    }
 end
 
 module Priority = struct
@@ -233,6 +248,23 @@ module Request_list_item = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completed ~created ~id ?message_tokens ~priority ?readable_id
+      ~request ?status ~summary ~tlp ?tokens ~updated () =
+    {
+      completed;
+      created;
+      id;
+      message_tokens;
+      priority;
+      readable_id;
+      request;
+      status;
+      summary;
+      tlp;
+      tokens;
+      updated;
+    }
 end
 
 module Request_constants = struct
@@ -258,6 +290,8 @@ module Request_constants = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?priority ?status ?tlp () = { priority; status; tlp }
 end
 
 module Request_edit = struct
@@ -289,6 +323,9 @@ module Request_edit = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?priority ?request_type ?summary ?tlp () =
+    { content; priority; request_type; summary; tlp }
 end
 
 module Request_item = struct
@@ -371,6 +408,24 @@ module Request_item = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completed ~content ~created ~id ?message_tokens ~priority
+      ?readable_id ~request ?status ~summary ~tlp ?tokens ~updated () =
+    {
+      completed;
+      content;
+      created;
+      id;
+      message_tokens;
+      priority;
+      readable_id;
+      request;
+      status;
+      summary;
+      tlp;
+      tokens;
+      updated;
+    }
 end
 
 module Quota = struct
@@ -398,6 +453,9 @@ module Quota = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.remaining)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?anniversary_date ?quarter_anniversary_date ?quota ?remaining () =
+    { anniversary_date; quarter_anniversary_date; quota; remaining }
 end
 
 module List_result_item = struct
@@ -464,6 +522,21 @@ module List_result_item = struct
     |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~created_at ~created_by ~description ~id ?priority_id
+      ~project_type ~status ~title ~updated_at () =
+    {
+      account_id;
+      created_at;
+      created_by;
+      description;
+      id;
+      priority_id;
+      project_type;
+      status;
+      title;
+      updated_at;
+    }
 end
 
 module List_project_type = struct
@@ -650,6 +723,19 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?event_id ?metadata ?priority ?request_type ?subtype_id
+      ?title ?tlp () =
+    {
+      description;
+      event_id;
+      metadata;
+      priority;
+      request_type;
+      subtype_id;
+      title;
+      tlp;
+    }
 end
 
 module Create_response_account = struct
@@ -666,6 +752,8 @@ module Create_response_account = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~anniversary ~id ~name () = { anniversary; id; name }
 end
 
 module Create_response_priority = struct
@@ -753,6 +841,18 @@ module Create_response_request = struct
     |> Jsont.Object.mem "source" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~category ~message_tokens ~name ~request_tokens ~response_tokens
+      ~result ~source () =
+    {
+      category;
+      message_tokens;
+      name;
+      request_tokens;
+      response_tokens;
+      result;
+      source;
+    }
 end
 
 module Create_response_status = struct
@@ -930,7 +1030,35 @@ module Create_response = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account ?assignee ?completed ~created ~id ?investigation_id
+      ~is_free_request ~message_tokens ~priority ?priority_id ~readable_id
+      ?release_entitlements ~report_id ~request ~status ~summary ~tlp ~tokens
+      ~updated () =
+    {
+      account;
+      assignee;
+      completed;
+      created;
+      id;
+      investigation_id;
+      is_free_request;
+      message_tokens;
+      priority;
+      priority_id;
+      readable_id;
+      release_entitlements;
+      report_id;
+      request;
+      status;
+      summary;
+      tlp;
+      tokens;
+      updated;
+    }
 end
+
+module Get_response = Create_response
 
 module Get_project_type = struct
   type t =
@@ -1116,7 +1244,22 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?event_id ?priority ?request_type ?subtype_id ?summary
+      ?title ?tlp () =
+    {
+      description;
+      event_id;
+      priority;
+      request_type;
+      subtype_id;
+      summary;
+      title;
+      tlp;
+    }
 end
+
+module Update_response = Create_response
 
 let list_account ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -1302,7 +1445,7 @@ let get_account_2 ~account_id ~project_type ~request_id () =
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id request_id);
          ])
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
 let update_account_2 ~account_id ~project_type ~request_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
@@ -1318,7 +1461,7 @@ let update_account_2 ~account_id ~project_type ~request_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id request_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
 
 (** {1 Subgroups} *)
 

@@ -60,6 +60,16 @@ module List_result_skills_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?output_saved_at:string ->
+    output_status:List_result_skills_item_output_status.t ->
+    ?output_validation_status:List_result_skills_item_output_validation_status.t ->
+    skill_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -71,6 +81,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:int -> skills:List_result_skills_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Get_output_result_custom_output_6_item : sig
@@ -151,20 +164,37 @@ module Get_output_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    article_id:string ->
+    custom_output:Get_output_result_custom_output.t ->
+    custom_output_parse_status:Get_output_result_custom_output_parse_status.t ->
+    custom_output_validation_status:
+      Get_output_result_custom_output_validation_status.t ->
+    ?custom_skill_version:string ->
+    ?output_schema:string ->
+    skill_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [bullet_points] member of {!Run_result_1.t}. *)
-module Run_result_1_bullet_points : sig
+(** Type of the [bullet_points] member of {!Run_result_with_bullet_points.t}. *)
+module Run_result_with_bullet_points_bullet_points : sig
   type t = { impact : string; what_happened : string; who_affected : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    impact:string -> what_happened:string -> who_affected:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_result.t}. *)
-module Run_result_1 : sig
+module Run_result_with_bullet_points : sig
   type t = {
-    bullet_points : Run_result_1_bullet_points.t option;
+    bullet_points : Run_result_with_bullet_points_bullet_points.t option;
     persisted : bool;
     skill_id : string;
     skill_version : string;
@@ -173,10 +203,20 @@ module Run_result_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bullet_points:Run_result_with_bullet_points_bullet_points.t ->
+    persisted:bool ->
+    skill_id:string ->
+    skill_version:string ->
+    summary:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [applied_by] member of {!Run_result_2_tags_item.t}. *)
-module Run_result_2_tags_item_applied_by : sig
+(** Type of the [applied_by] member of {!Run_result_with_tag_skill_version_tags_item.t}. *)
+module Run_result_with_tag_skill_version_tags_item_applied_by : sig
   type t =
     | Ai
     | Analyst
@@ -193,10 +233,10 @@ module Run_result_2_tags_item_applied_by : sig
   (** JSON codec. *)
 end
 
-(** Type of the [tags] member of {!Run_result_2.t}. *)
-module Run_result_2_tags_item : sig
+(** Type of the [tags] member of {!Run_result_with_tag_skill_version.t}. *)
+module Run_result_with_tag_skill_version_tags_item : sig
   type t = {
-    applied_by : Run_result_2_tags_item_applied_by.t;
+    applied_by : Run_result_with_tag_skill_version_tags_item_applied_by.t;
     category_id : string option;
     uuid : string;
     value : string;
@@ -204,20 +244,38 @@ module Run_result_2_tags_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    applied_by:Run_result_with_tag_skill_version_tags_item_applied_by.t ->
+    ?category_id:string ->
+    uuid:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_result.t}. *)
-module Run_result_2 : sig
+module Run_result_with_tag_skill_version : sig
   type t = {
     persisted : bool;
     skill_id : string;
     tag_skill_version : string;
-    tags : Run_result_2_tags_item.t list;
+    tags : Run_result_with_tag_skill_version_tags_item.t list;
         (** Final hydrated assignment set; may be empty when no applicable tags are selected. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    persisted:bool ->
+    skill_id:string ->
+    tag_skill_version:string ->
+    tags:Run_result_with_tag_skill_version_tags_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [context] member of {!Run_result_3_custom_output_enrichments_item.t}. *)
@@ -235,6 +293,19 @@ module Run_result_3_custom_output_enrichments_item_context : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    context_snippet:string ->
+    fetched_at:string ->
+    published_at:string ->
+    source_article_id:string ->
+    ?source_feed_category:string ->
+    source_feed_id:string ->
+    source_feed_name:string ->
+    source_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [granularity] member of {!Run_result_3_custom_output_enrichments_item_infrastructure_assessment.t}. *)
@@ -294,6 +365,20 @@ module Run_result_3_custom_output_enrichments_item_infrastructure_assessment : s
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    affected_scope:string ->
+    explanation:string ->
+    granularity:
+      Run_result_3_custom_output_enrichments_item_infrastructure_assessment_granularity
+      .t ->
+    ownership:
+      Run_result_3_custom_output_enrichments_item_infrastructure_assessment_ownership
+      .t ->
+    ?parent_domain_legitimate:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [alternative_roles] member of {!Run_result_3_custom_output_enrichments_item_role_classification.t}. *)
@@ -379,6 +464,22 @@ module Run_result_3_custom_output_enrichments_item_role_classification : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alternative_roles:
+      Run_result_3_custom_output_enrichments_item_role_classification_alternative_roles_item
+      .t
+      list ->
+    confidence:
+      Run_result_3_custom_output_enrichments_item_role_classification_confidence
+      .t ->
+    evidence_snippet:string ->
+    primary_role:
+      Run_result_3_custom_output_enrichments_item_role_classification_primary_role
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [skill_metadata] member of {!Run_result_3_custom_output_enrichments_item.t}. *)
@@ -391,6 +492,14 @@ module Run_result_3_custom_output_enrichments_item_skill_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    processing_method:string ->
+    skill_name:string ->
+    skill_version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [enrichments] member of {!Run_result_3_custom_output.t}. *)
@@ -410,6 +519,20 @@ module Run_result_3_custom_output_enrichments_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    context:Run_result_3_custom_output_enrichments_item_context.t ->
+    infrastructure_assessment:
+      Run_result_3_custom_output_enrichments_item_infrastructure_assessment.t ->
+    role_classification:
+      Run_result_3_custom_output_enrichments_item_role_classification.t ->
+    skill_metadata:Run_result_3_custom_output_enrichments_item_skill_metadata.t ->
+    target_indicator_id:string ->
+    target_indicator_type:string ->
+    target_indicator_value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [custom_output] member of {!Run_result_3.t}. *)
@@ -423,6 +546,15 @@ module Run_result_3_custom_output : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    enrichments:Run_result_3_custom_output_enrichments_item.t list ->
+    generated_at:string ->
+    schema_version:string ->
+    source_article_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_result.t}. *)
@@ -438,10 +570,21 @@ module Run_result_3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    article_id:string ->
+    custom_output:Run_result_3_custom_output.t ->
+    custom_skill_version:string ->
+    output_schema:string ->
+    persisted:bool ->
+    skill_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_result.t}. *)
-module Run_result_4 : sig
+module Run_result_with_custom_output_parse_status : sig
   type t = {
     article_id : string;  (** Article UUID that received the skill output. *)
     custom_output : Get_output_result_custom_output.t;
@@ -459,15 +602,30 @@ module Run_result_4 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    article_id:string ->
+    custom_output:Get_output_result_custom_output.t ->
+    custom_output_parse_status:Get_output_result_custom_output_parse_status.t ->
+    custom_output_validation_status:
+      Get_output_result_custom_output_validation_status.t ->
+    custom_skill_version:string ->
+    output_schema:string ->
+    persisted:bool ->
+    skill_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-run}. *)
 module Run_result : sig
   type t =
-    | Run_result_1 of Run_result_1.t
-    | Run_result_2 of Run_result_2.t
+    | With_bullet_points of Run_result_with_bullet_points.t
+    | With_tag_skill_version of Run_result_with_tag_skill_version.t
     | Run_result_3 of Run_result_3.t
-    | Run_result_4 of Run_result_4.t
+    | With_custom_output_parse_status of
+        Run_result_with_custom_output_parse_status.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

@@ -103,6 +103,27 @@ module Account_billing_history = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action ?amount ?amount_to_pay ?currency ?description
+      ?external_invoice_id ?hosted_invoice_url ?id ?invoice_id ?occurred_at
+      ?receipt_id ?source ?source_invoice_id ?status ?type_ () =
+    {
+      action;
+      amount;
+      amount_to_pay;
+      currency;
+      description;
+      external_invoice_id;
+      hosted_invoice_url;
+      id;
+      invoice_id;
+      occurred_at;
+      receipt_id;
+      source;
+      source_invoice_id;
+      status;
+      type_;
+    }
 end
 
 let list ~account_id ?page ?per_page ?status () =

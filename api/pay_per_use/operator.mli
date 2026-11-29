@@ -21,6 +21,15 @@ module Ppu_operator_configuration_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_price_usd_microcents:int64 ->
+    enabled:bool ->
+    name:string ->
+    ?non_billable_since:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-set_configuration}. *)
@@ -34,6 +43,14 @@ module Ppu_operator_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_price_usd_microcents:int64 ->
+    enabled:bool ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update_configuration}. *)
@@ -47,6 +64,14 @@ module Ppu_operator_configuration_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_price_usd_microcents:int64 ->
+    ?enabled:bool ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

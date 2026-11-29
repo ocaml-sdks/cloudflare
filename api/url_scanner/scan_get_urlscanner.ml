@@ -47,6 +47,9 @@ module Scans_result_tasks_item = struct
     |> Jsont.Object.mem "visibility" Scans_result_tasks_item_visibility.jsont
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~country ~success ~time ~url ~uuid ~visibility () =
+    { country; success; time; url; uuid; visibility }
 end
 
 module Scans_result = struct
@@ -60,6 +63,8 @@ module Scans_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tasks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~tasks () = { tasks }
 end
 
 module Scan_result_scan_asns_asn = struct
@@ -88,6 +93,9 @@ module Scan_result_scan_asns_asn = struct
     |> Jsont.Object.mem "org_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.org_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~description ~location_alpha2 ~name ~org_name () =
+    { asn; description; location_alpha2; name; org_name }
 end
 
 module Scan_result_scan_asns = struct
@@ -99,6 +107,8 @@ module Scan_result_scan_asns = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?asn () = { asn }
 end
 
 module Scan_result_scan_certificates_item = struct
@@ -123,6 +133,9 @@ module Scan_result_scan_certificates_item = struct
     |> Jsont.Object.mem "validTo" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.valid_to)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~issuer ~subject_name ~valid_from ~valid_to () =
+    { issuer; subject_name; valid_from; valid_to }
 end
 
 module Scan_result_scan_domains_example_com_categories_content_item = struct
@@ -140,6 +153,8 @@ module Scan_result_scan_domains_example_com_categories_content_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ?super_category_id () = { id; name; super_category_id }
 end
 
 module Scan_result_scan_domains_example_com_categories_inherited = struct
@@ -173,6 +188,8 @@ module Scan_result_scan_domains_example_com_categories_inherited = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?from ?risks () = { content; from; risks }
 end
 
 module Scan_result_scan_domains_example_com_categories = struct
@@ -205,6 +222,8 @@ module Scan_result_scan_domains_example_com_categories = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ~inherited ?risks () = { content; inherited; risks }
 end
 
 module Scan_result_scan_domains_example_com_dns_item = struct
@@ -229,6 +248,9 @@ module Scan_result_scan_domains_example_com_dns_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ~dnssec_valid ~name ~type_ () =
+    { address; dnssec_valid; name; type_ }
 end
 
 module Scan_result_scan_domains_example_com_rank = struct
@@ -245,6 +267,8 @@ module Scan_result_scan_domains_example_com_rank = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rank)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bucket ~name ?rank () = { bucket; name; rank }
 end
 
 module Scan_result_scan_domains_example_com = struct
@@ -275,6 +299,9 @@ module Scan_result_scan_domains_example_com = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~categories ~dns ~name ~rank ~type_ () =
+    { categories; dns; name; rank; type_ }
 end
 
 module Scan_result_scan_domains = struct
@@ -288,6 +315,8 @@ module Scan_result_scan_domains = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.example_com)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?example_com () = { example_com }
 end
 
 module Scan_result_scan_geo = struct
@@ -305,6 +334,8 @@ module Scan_result_scan_geo = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.locations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~continents ~locations () = { continents; locations }
 end
 
 module Scan_result_scan_ips_ip = struct
@@ -400,6 +431,27 @@ module Scan_result_scan_ips_ip = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.subdivision2_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~asn_description ~asn_location_alpha2 ~asn_name ~asn_org_name
+      ~continent ~geoname_id ~ip ~ip_version ~latitude ~location_alpha2
+      ~location_name ~longitude ~subdivision1_name ~subdivision2_name () =
+    {
+      asn;
+      asn_description;
+      asn_location_alpha2;
+      asn_name;
+      asn_org_name;
+      continent;
+      geoname_id;
+      ip;
+      ip_version;
+      latitude;
+      location_alpha2;
+      location_name;
+      longitude;
+      subdivision1_name;
+      subdivision2_name;
+    }
 end
 
 module Scan_result_scan_ips = struct
@@ -411,6 +463,8 @@ module Scan_result_scan_ips = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ip () = { ip }
 end
 
 module Scan_result_scan_links_link = struct
@@ -424,6 +478,8 @@ module Scan_result_scan_links_link = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~href ~text () = { href; text }
 end
 
 module Scan_result_scan_links = struct
@@ -435,6 +491,8 @@ module Scan_result_scan_links = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.link)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?link () = { link }
 end
 
 module Scan_result_scan_meta_processors_categories_content_item = struct
@@ -452,6 +510,8 @@ module Scan_result_scan_meta_processors_categories_content_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ?super_category_id () = { id; name; super_category_id }
 end
 
 module Scan_result_scan_meta_processors_categories_risks_item = struct
@@ -469,6 +529,8 @@ module Scan_result_scan_meta_processors_categories_risks_item = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~super_category_id () = { id; name; super_category_id }
 end
 
 module Scan_result_scan_meta_processors_categories = struct
@@ -493,6 +555,8 @@ module Scan_result_scan_meta_processors_categories = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.risks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ~risks () = { content; risks }
 end
 
 module Scan_result_scan_meta_processors_tech_item_categories_item = struct
@@ -521,6 +585,9 @@ module Scan_result_scan_meta_processors_tech_item_categories_item = struct
     |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~groups ~id ~name ~priority ~slug () =
+    { groups; id; name; priority; slug }
 end
 
 module Scan_result_scan_meta_processors_tech_item_evidence_patterns_item =
@@ -575,6 +642,20 @@ struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~confidence ~excludes ~implies ~match_ ~name ~regex ~type_ ~value
+      ~version () =
+    {
+      confidence;
+      excludes;
+      implies;
+      match_;
+      name;
+      regex;
+      type_;
+      value;
+      version;
+    }
 end
 
 module Scan_result_scan_meta_processors_tech_item_evidence = struct
@@ -599,6 +680,8 @@ module Scan_result_scan_meta_processors_tech_item_evidence = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.patterns)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~implied_by ~patterns () = { implied_by; patterns }
 end
 
 module Scan_result_scan_meta_processors_tech_item = struct
@@ -650,6 +733,10 @@ module Scan_result_scan_meta_processors_tech_item = struct
     |> Jsont.Object.mem "website" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.website)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~categories ~confidence ?description ~evidence ~icon ~name ~slug
+      ~website () =
+    { categories; confidence; description; evidence; icon; name; slug; website }
 end
 
 module Scan_result_scan_meta_processors = struct
@@ -679,6 +766,9 @@ module Scan_result_scan_meta_processors = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tech)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~categories ~phishing ~rank ~tech () =
+    { categories; phishing; rank; tech }
 end
 
 module Scan_result_scan_meta = struct
@@ -690,6 +780,8 @@ module Scan_result_scan_meta = struct
     |> Jsont.Object.mem "processors" Scan_result_scan_meta_processors.jsont
          ~enc:(fun (r : t) -> r.processors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~processors () = { processors }
 end
 
 module Scan_result_scan_page_console_item = struct
@@ -713,6 +805,8 @@ module Scan_result_scan_page_console_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~category ~text ~type_ ?url () = { category; text; type_; url }
 end
 
 module Scan_result_scan_page_cookies_item = struct
@@ -795,6 +889,24 @@ module Scan_result_scan_page_cookies_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain ~expires ~http_only ~name ~path ?priority ~same_party ~secure
+      ~session ~size ~source_port ~source_scheme ~value () =
+    {
+      domain;
+      expires;
+      http_only;
+      name;
+      path;
+      priority;
+      same_party;
+      secure;
+      session;
+      size;
+      source_port;
+      source_scheme;
+      value;
+    }
 end
 
 module Scan_result_scan_page_headers_item = struct
@@ -808,6 +920,8 @@ module Scan_result_scan_page_headers_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Scan_result_scan_page_js_variables_item = struct
@@ -821,6 +935,8 @@ module Scan_result_scan_page_js_variables_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~type_ () = { name; type_ }
 end
 
 module Scan_result_scan_page_js = struct
@@ -835,6 +951,8 @@ module Scan_result_scan_page_js = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.variables)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~variables () = { variables }
 end
 
 module Scan_result_scan_page_security_violations_item = struct
@@ -850,6 +968,8 @@ module Scan_result_scan_page_security_violations_item = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~category ~text ~url () = { category; text; url }
 end
 
 module Scan_result_scan_page = struct
@@ -959,6 +1079,28 @@ module Scan_result_scan_page = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~asn_location_alpha2 ~asnname ~console ~cookies ~country
+      ~country_location_alpha2 ~domain ~headers ~ip ~js ~security_violations
+      ~status ~subdivision1_name ~subdivision2name ~url () =
+    {
+      asn;
+      asn_location_alpha2;
+      asnname;
+      console;
+      cookies;
+      country;
+      country_location_alpha2;
+      domain;
+      headers;
+      ip;
+      js;
+      security_violations;
+      status;
+      subdivision1_name;
+      subdivision2name;
+      url;
+    }
 end
 
 module Scan_result_scan_performance_item = struct
@@ -1153,6 +1295,48 @@ module Scan_result_scan_performance_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.worker_start)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~connect_end ~connect_start ~decoded_body_size ~dom_complete
+      ~dom_content_loaded_event_end ~dom_content_loaded_event_start
+      ~dom_interactive ~domain_lookup_end ~domain_lookup_start ~duration
+      ~encoded_body_size ~entry_type ~fetch_start ~initiator_type
+      ~load_event_end ~load_event_start ~name ~next_hop_protocol ~redirect_count
+      ~redirect_end ~redirect_start ~request_start ~response_end ~response_start
+      ~secure_connection_start ~start_time ~transfer_size ~type_
+      ~unload_event_end ~unload_event_start ~worker_start () =
+    {
+      connect_end;
+      connect_start;
+      decoded_body_size;
+      dom_complete;
+      dom_content_loaded_event_end;
+      dom_content_loaded_event_start;
+      dom_interactive;
+      domain_lookup_end;
+      domain_lookup_start;
+      duration;
+      encoded_body_size;
+      entry_type;
+      fetch_start;
+      initiator_type;
+      load_event_end;
+      load_event_start;
+      name;
+      next_hop_protocol;
+      redirect_count;
+      redirect_end;
+      redirect_start;
+      request_start;
+      response_end;
+      response_start;
+      secure_connection_start;
+      start_time;
+      transfer_size;
+      type_;
+      unload_event_end;
+      unload_event_start;
+      worker_start;
+    }
 end
 
 module Scan_result_scan_task_client_type = struct
@@ -1184,6 +1368,8 @@ module Scan_result_scan_task_errors_item = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
 end
 
 module Scan_result_scan_task_scanned_from = struct
@@ -1195,6 +1381,8 @@ module Scan_result_scan_task_scanned_from = struct
     |> Jsont.Object.mem "colo" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.colo)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~colo () = { colo }
 end
 
 module Scan_result_scan_task_status = struct
@@ -1318,6 +1506,23 @@ module Scan_result_scan_task = struct
     |> Jsont.Object.mem "visibility" Scan_result_scan_task_visibility.jsont
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~client_location ~client_type ~effective_url ~errors ~scanned_from
+      ~status ~success ~time ~time_end ~url ~uuid ~visibility () =
+    {
+      client_location;
+      client_type;
+      effective_url;
+      errors;
+      scanned_from;
+      status;
+      success;
+      time;
+      time_end;
+      url;
+      uuid;
+      visibility;
+    }
 end
 
 module Scan_result_scan_verdicts_overall_categories_item = struct
@@ -1334,6 +1539,8 @@ module Scan_result_scan_verdicts_overall_categories_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~super_category_id () = { id; name; super_category_id }
 end
 
 module Scan_result_scan_verdicts_overall = struct
@@ -1359,6 +1566,9 @@ module Scan_result_scan_verdicts_overall = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.phishing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~categories ~malicious ~phishing () =
+    { categories; malicious; phishing }
 end
 
 module Scan_result_scan_verdicts = struct
@@ -1370,6 +1580,8 @@ module Scan_result_scan_verdicts = struct
     |> Jsont.Object.mem "overall" Scan_result_scan_verdicts_overall.jsont
          ~enc:(fun (r : t) -> r.overall)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~overall () = { overall }
 end
 
 module Scan_result_scan = struct
@@ -1448,6 +1660,22 @@ module Scan_result_scan = struct
     |> Jsont.Object.mem "verdicts" Scan_result_scan_verdicts.jsont
          ~enc:(fun (r : t) -> r.verdicts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?asns ~certificates ?domains ~geo ?ips ?links ~meta ~page
+      ~performance ~task ~verdicts () =
+    {
+      asns;
+      certificates;
+      domains;
+      geo;
+      ips;
+      links;
+      meta;
+      page;
+      performance;
+      task;
+      verdicts;
+    }
 end
 
 module Scan_result = struct
@@ -1458,6 +1686,8 @@ module Scan_result = struct
     |> Jsont.Object.mem "scan" Scan_result_scan.jsont ~enc:(fun (r : t) ->
         r.scan)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~scan () = { scan }
 end
 
 let scans ~account_id ?scan_id ?limit ?next_cursor ?date_start ?date_end ?url
@@ -1500,7 +1730,7 @@ let scans ~account_id ?scan_id ?limit ?next_cursor ?date_start ?date_end ?url
          (Cloudflare_runtime.result_jsont Scans_result.jsont))
     ()
 
-let scan ~scan_id ~account_id ?full () =
+let scan ~account_id ~scan_id ?full () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

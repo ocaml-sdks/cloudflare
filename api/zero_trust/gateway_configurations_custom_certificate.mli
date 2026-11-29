@@ -28,6 +28,15 @@ Example: [d1b364c5-1311-466e-a194-f0e943e0799f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?binding_status:string ->
+    ?enabled:bool ->
+    ?id:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

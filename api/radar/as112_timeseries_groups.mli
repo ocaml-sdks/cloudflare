@@ -108,6 +108,20 @@ module Dnssec_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:
+      Dnssec_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:Dnssec_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Dnssec_result_meta.t}. *)
@@ -120,6 +134,13 @@ module Dnssec_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Dnssec_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Dnssec_result_meta.t}. *)
@@ -137,6 +158,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -171,6 +195,9 @@ module Dnssec_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -189,6 +216,17 @@ module Dnssec_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    agg_interval:Dnssec_result_meta_agg_interval.t ->
+    confidence_info:Dnssec_result_meta_confidence_info.t ->
+    date_range:Dnssec_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Dnssec_result_meta_normalization.t ->
+    units:Dnssec_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Dnssec_result.t}. *)
@@ -197,6 +235,9 @@ module Dnssec_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : not_supported:string list -> supported:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-dnssec}. *)
@@ -208,6 +249,10 @@ module Dnssec_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Dnssec_result_meta.t -> serie_0:Dnssec_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
@@ -402,12 +447,18 @@ module Dnssec_format : sig
   (** JSON codec. *)
 end
 
+module Edns_result = Dnssec_result
+(** Response of {!val-edns}. *)
+
 (** Type of the [serie_0] member of {!Ip_version_result.t}. *)
 module Ip_version_result_serie_0 : sig
   type t = { i_pv4 : string list; i_pv6 : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : i_pv4:string list -> i_pv6:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ip_version}. *)
@@ -419,6 +470,13 @@ module Ip_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Dnssec_result_meta.t ->
+    serie_0:Ip_version_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Protocol_result.t}. *)
@@ -432,6 +490,15 @@ module Protocol_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    https:string list ->
+    tcp:string list ->
+    tls:string list ->
+    udp:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-protocol}. *)
@@ -443,6 +510,10 @@ module Protocol_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Dnssec_result_meta.t -> serie_0:Protocol_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Query_type_result.t}. *)
@@ -451,6 +522,9 @@ module Query_type_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-query_type}. *)
@@ -465,6 +539,13 @@ module Query_type_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Dnssec_result_meta.t ->
+    serie_0:Query_type_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Response_codes_result.t}. *)
@@ -473,6 +554,9 @@ module Response_codes_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-response_codes}. *)
@@ -484,6 +568,13 @@ module Response_codes_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Dnssec_result_meta.t ->
+    serie_0:Response_codes_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -551,7 +642,7 @@ val edns :
   ?response_code:Dnssec_response_code_item.t list ->
   ?format:Dnssec_format.t ->
   unit ->
-  Dnssec_result.t Cloudflare_runtime.op
+  Edns_result.t Cloudflare_runtime.op
 (** Get AS112 DNS queries by EDNS support summary.
 
 Retrieves the distribution of AS112 DNS queries by EDNS (Extension Mechanisms for DNS) support over time.

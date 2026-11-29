@@ -45,6 +45,9 @@ module Notification_outcome = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~duration_ms ~registration_id ~status ~timestamp () =
+    { duration_ms; registration_id; status; timestamp }
 end
 
 module Get_notification_outcomes_response = struct
@@ -58,6 +61,8 @@ module Get_notification_outcomes_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.outcomes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~outcomes () = { outcomes }
 end
 
 module List_outcome = struct

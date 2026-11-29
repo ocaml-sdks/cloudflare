@@ -36,6 +36,9 @@ module Redundancy_member_data : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:Jsont.json -> type_:Redundancy_member_data_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -59,6 +62,17 @@ Example: [primary-group]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?description:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?member_data:Redundancy_member_data.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -67,6 +81,10 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?redundancy_groups:Redundancy_group_with_members.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Tunnel type: gre, ipsec, or cni *)
@@ -100,6 +118,9 @@ Example: [a1b2c3d4e5f647890a1b2c3d4e5f6789]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> type_:Redundancy_member_request_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -116,6 +137,14 @@ Example: [primary-group]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?members:Redundancy_member_request.t list ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -138,6 +167,16 @@ Example: [primary-group]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?description:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -146,6 +185,10 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deleted:bool -> deleted_redundancy_group:Redundancy_group.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

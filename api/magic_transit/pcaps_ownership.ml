@@ -51,6 +51,9 @@ module Pcaps_ownership_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destination_conf ~filename ~id ~status ~submitted ?validated () =
+    { destination_conf; filename; id; status; submitted; validated }
 end
 
 module Pcaps_ownership_request = struct
@@ -63,6 +66,8 @@ module Pcaps_ownership_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.destination_conf)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destination_conf () = { destination_conf }
 end
 
 module Pcaps_ownership_validate_request = struct
@@ -79,6 +84,9 @@ module Pcaps_ownership_validate_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.ownership_challenge)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destination_conf ~ownership_challenge () =
+    { destination_conf; ownership_challenge }
 end
 
 let get ~account_id () =
@@ -133,7 +141,7 @@ let validate ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Pcaps_ownership_response.jsont))
     ()
 
-let delete ~ownership_id ~account_id () =
+let delete ~account_id ~ownership_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

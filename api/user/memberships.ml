@@ -11,6 +11,8 @@ module Messages_item_source = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pointer)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?pointer () = { pointer }
 end
 
 module Messages_item = struct
@@ -36,6 +38,9 @@ module Messages_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ?documentation_url ~message ?source () =
+    { code; documentation_url; message; source }
 end
 
 module Result_info = struct
@@ -62,6 +67,9 @@ module Result_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count ?page ?per_page ?total_count () =
+    { count; page; per_page; total_count }
 end
 
 module Schemas_account_legacy_flags_enterprise_zone_quota = struct
@@ -84,6 +92,8 @@ module Schemas_account_legacy_flags_enterprise_zone_quota = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.maximum)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?available ?current ?maximum () = { available; current; maximum }
 end
 
 module Schemas_account_legacy_flags = struct
@@ -100,6 +110,8 @@ module Schemas_account_legacy_flags = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enterprise_zone_quota)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enterprise_zone_quota () = { enterprise_zone_quota }
 end
 
 module Schemas_account_managed_by = struct
@@ -133,6 +145,10 @@ module Schemas_account_managed_by = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.should_display_parent_orgs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?parent_org_id ?parent_org_name ?root_org_id
+      ?should_display_parent_orgs () =
+    { parent_org_id; parent_org_name; root_org_id; should_display_parent_orgs }
 end
 
 module Schemas_account_settings = struct
@@ -152,6 +168,9 @@ module Schemas_account_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enforce_twofactor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?abuse_contact_email ?enforce_twofactor () =
+    { abuse_contact_email; enforce_twofactor }
 end
 
 module Account_type = struct
@@ -206,6 +225,9 @@ module Schemas_account = struct
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ~id ?legacy_flags ?managed_by ~name ?settings ~type_ () =
+    { created_on; id; legacy_flags; managed_by; name; settings; type_ }
 end
 
 module Grants = struct
@@ -220,6 +242,8 @@ module Grants = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?read ?write () = { read; write }
 end
 
 module Permissions = struct
@@ -305,6 +329,23 @@ module Permissions = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?analytics ?billing ?cache_purge ?dns ?dns_records ?lb ?logs
+      ?organization ?ssl ?waf ?zone_settings ?zones () =
+    {
+      analytics;
+      billing;
+      cache_purge;
+      dns;
+      dns_records;
+      lb;
+      logs;
+      organization;
+      ssl;
+      waf;
+      zone_settings;
+      zones;
+    }
 end
 
 module Schemas_status = struct
@@ -360,6 +401,9 @@ module Membership = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account ?api_access_enabled ?id ?permissions ?roles ?status () =
+    { account; api_access_enabled; id; permissions; roles; status }
 end
 
 module Collection_membership_response = struct
@@ -393,6 +437,9 @@ module Collection_membership_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~messages ~success ?result_info ?result () =
+    { errors; messages; success; result_info; result }
 end
 
 module Access = struct
@@ -464,6 +511,19 @@ module Permission_group_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category ?deprecated ?description ?editable ?eol_at ?label ?scopes
+      ?visibility () =
+    {
+      category;
+      deprecated;
+      description;
+      editable;
+      eol_at;
+      label;
+      scopes;
+      visibility;
+    }
 end
 
 module Permission_group = struct
@@ -485,6 +545,8 @@ module Permission_group = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?meta ?name () = { id; meta; name }
 end
 
 module Resource_group_meta = struct
@@ -500,6 +562,8 @@ module Resource_group_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?key ?value () = { key; value }
 end
 
 module Scope_object = struct
@@ -510,6 +574,8 @@ module Scope_object = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(key = "") () = { key }
 end
 
 module Scope = struct
@@ -524,6 +590,8 @@ module Scope = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.objects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(key = "") ~objects () = { key; objects }
 end
 
 module Resource_group = struct
@@ -547,6 +615,8 @@ module Resource_group = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scope" Scope.jsont ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ?meta ?name ~scope () = { id; meta; name; scope }
 end
 
 module List_member_policy = struct
@@ -576,6 +646,9 @@ module List_member_policy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_groups)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access ?id ?permission_groups ?resource_groups () =
+    { access; id; permission_groups; resource_groups }
 end
 
 module Membership_with_policies = struct
@@ -625,6 +698,10 @@ module Membership_with_policies = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account ?api_access_enabled ?id ?permissions ?policies ?roles
+      ?status () =
+    { account; api_access_enabled; id; permissions; policies; roles; status }
 end
 
 module Collection_membership_response_with_policies = struct
@@ -658,6 +735,9 @@ module Collection_membership_response_with_policies = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~messages ~success ?result_info ?result () =
+    { errors; messages; success; result_info; result }
 end
 
 module List_response = struct
@@ -772,6 +852,8 @@ module Update_body = struct
     |> Jsont.Object.mem "status" Update_body_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status () = { status }
 end
 
 module Delete_result = struct
@@ -783,6 +865,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ?account_name ?page ?per_page ?order ?direction ?name ?status () =

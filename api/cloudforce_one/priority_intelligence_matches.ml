@@ -15,6 +15,9 @@ module Aggregate_all_response_combined_fields_attacker = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.distinct_values_truncated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?distinct_values ~distinct_values_truncated () =
+    { distinct_values; distinct_values_truncated }
 end
 
 module Aggregate_all_response_combined_fields = struct
@@ -70,6 +73,17 @@ module Aggregate_all_response_combined_fields = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attacker ?attacker_country ?indicator ?indicator_type ?tags
+      ?target_industry () =
+    {
+      attacker;
+      attacker_country;
+      indicator;
+      indicator_type;
+      tags;
+      target_industry;
+    }
 end
 
 module Aggregate_all_response_combined = struct
@@ -83,6 +97,8 @@ module Aggregate_all_response_combined = struct
     |> Jsont.Object.mem "partial" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.partial)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~fields ~partial () = { fields; partial }
 end
 
 module Aggregate_all_response_priorities_item_fields_attacker_buckets_item =
@@ -99,6 +115,8 @@ struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~value () = { count; value }
 end
 
 module Aggregate_all_response_priorities_item_fields_attacker = struct
@@ -127,6 +145,9 @@ module Aggregate_all_response_priorities_item_fields_attacker = struct
     |> Jsont.Object.mem "without_value" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.without_value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~buckets ~distinct_values ~without_value () =
+    { buckets; distinct_values; without_value }
 end
 
 module Aggregate_all_response_priorities_item_fields = struct
@@ -191,6 +212,17 @@ module Aggregate_all_response_priorities_item_fields = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attacker ?attacker_country ?indicator ?indicator_type ?tags
+      ?target_industry () =
+    {
+      attacker;
+      attacker_country;
+      indicator;
+      indicator_type;
+      tags;
+      target_industry;
+    }
 end
 
 module Aggregate_all_response_priorities_item_matches = struct
@@ -209,6 +241,9 @@ module Aggregate_all_response_priorities_item_matches = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~counted ~missing ~pending ~total () =
+    { counted; missing; pending; total }
 end
 
 module Aggregate_all_response_priorities_item = struct
@@ -243,6 +278,9 @@ module Aggregate_all_response_priorities_item = struct
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error ?fields ~id ?matches ?pause_reason ?title () =
+    { error; fields; id; matches; pause_reason; title }
 end
 
 module Aggregate_all_response = struct
@@ -262,6 +300,8 @@ module Aggregate_all_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.priorities)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~combined ~priorities () = { combined; priorities }
 end
 
 module Aggregate_all_triage_state = struct
@@ -307,6 +347,8 @@ module Update_body_matches_item = struct
     |> Jsont.Object.mem "event_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_id ~event_id () = { dataset_id; event_id }
 end
 
 module Update_body_triage_state = struct
@@ -346,6 +388,8 @@ module Update_body = struct
     |> Jsont.Object.mem "triage_state" Update_body_triage_state.jsont
          ~enc:(fun (r : t) -> r.triage_state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~matches ~triage_state () = { matches; triage_state }
 end
 
 module Aggregate_response_fields = struct
@@ -410,6 +454,17 @@ module Aggregate_response_fields = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attacker ?attacker_country ?indicator ?indicator_type ?tags
+      ?target_industry () =
+    {
+      attacker;
+      attacker_country;
+      indicator;
+      indicator_type;
+      tags;
+      target_industry;
+    }
 end
 
 module Aggregate_response = struct
@@ -427,6 +482,8 @@ module Aggregate_response = struct
          Aggregate_all_response_priorities_item_matches.jsont
          ~enc:(fun (r : t) -> r.matches)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~fields ~matches () = { fields; matches }
 end
 
 module Series_response_days_item = struct
@@ -440,6 +497,8 @@ module Series_response_days_item = struct
     |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~date () = { count; date }
 end
 
 module Series_response = struct
@@ -473,6 +532,9 @@ module Series_response = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.without_created_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~days ~interval ~since ~total ~until ~without_created_at () =
+    { days; interval; since; total; until; without_created_at }
 end
 
 let aggregate_all ~account_id ~aggregate_by ?limit ?since ?triage_state

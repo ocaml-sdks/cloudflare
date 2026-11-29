@@ -14,6 +14,9 @@ module Account_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?default_usage_model:string -> ?green_compute:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

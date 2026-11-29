@@ -14,6 +14,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : brand:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [matches] member of {!Create_response.t}. *)
@@ -28,6 +31,16 @@ module Create_response_matches_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    confidence:float ->
+    domain:string ->
+    domain_id:int ->
+    first_seen:string ->
+    reason:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -41,6 +54,15 @@ module Create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    matches:Create_response_matches_item.t list ->
+    total_analyzed:float ->
+    total_matches:float ->
+    truncated:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

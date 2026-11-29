@@ -28,6 +28,15 @@ Example: [https://example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?modified:string ->
+    ?notification_url:string ->
+    ?notification_url_2:string ->
+    ?secret:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -38,6 +47,9 @@ module Webhook_request : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -58,7 +70,7 @@ val update :
   account_id:string ->
   body:Webhook_request.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Create VOD webhooks.
 
 Create a webhook for notifications about on-demand video uploads.

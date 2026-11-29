@@ -12,6 +12,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?keys () = { keys }
 end
 
 let get ~account_id ~start ~end_ ~bucket ?prefix ?limit ~r2_access_key_id

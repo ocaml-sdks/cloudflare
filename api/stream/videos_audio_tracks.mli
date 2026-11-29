@@ -45,6 +45,15 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default:bool ->
+    ?label:string ->
+    ?status:Audio_state.t ->
+    ?uid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -56,6 +65,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?audio:Additional_audio.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-copy}. *)
@@ -73,6 +85,9 @@ Example: [https://www.examplestorage.com/audio_file.mp3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : label:string -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -88,6 +103,9 @@ Example: [director commentary]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?default:bool -> ?label:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

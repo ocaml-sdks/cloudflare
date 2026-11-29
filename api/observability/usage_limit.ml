@@ -31,6 +31,8 @@ module Usage_limit_limit = struct
     |> Jsont.Object.mem "unit" Usage_limit_limit_unit.jsont ~enc:(fun (r : t) ->
         r.unit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~daily ~unit () = { daily; unit }
 end
 
 module Usage_limit_plan = struct
@@ -89,6 +91,9 @@ module Usage_limit = struct
     |> Jsont.Object.mem "status" Usage_limit_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~limit ~plan ?resets_at ~sample_rate ~status () =
+    { limit; plan; resets_at; sample_rate; status }
 end
 
 let get ~account_id () =

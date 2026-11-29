@@ -100,6 +100,9 @@ module Filter = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ref)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?expression ?id ?paused ?ref () =
+    { description; expression; id; paused; ref }
 end
 
 module Deleted_filter = struct
@@ -112,6 +115,8 @@ module Deleted_filter = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deleted ?(id = "") () = { deleted; id }
 end
 
 module Filter_rule_response_filter = struct
@@ -189,6 +194,10 @@ module Filter_rule_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action ?description ?id ?paused ?priority ?products ?ref ?filter ()
+      =
+    { action; description; id; paused; priority; products; ref; filter }
 end
 
 module Mode = struct
@@ -219,11 +228,11 @@ module Mode = struct
   let jsont = Jsont.map ~kind:"Mode" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Custom_response_1 = struct
+module Custom_response_with_body = struct
   type t = { body : string option; content_type : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_response_1" (fun body content_type ->
+    Jsont.Object.map ~kind:"Custom_response_with_body" (fun body content_type ->
         { body; content_type })
     |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -232,10 +241,12 @@ module Custom_response_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?body ?content_type () = { body; content_type }
 end
 
 module Custom_response = struct
-  type t = Custom_response_1 of Custom_response_1.t | Other of Jsont.json
+  type t = With_body of Custom_response_with_body.t | Other of Jsont.json
 
   let jsont =
     let dec =
@@ -244,19 +255,19 @@ module Custom_response = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "body"; "content_type" ], []))
-            Custom_response_1.jsont
-            (fun x -> Custom_response_1 x);
+            Custom_response_with_body.jsont
+            (fun x -> With_body x);
         ]
     in
     let enc = function
-      | Custom_response_1 x ->
-          Cloudflare_runtime.Untagged.encode Custom_response_1.jsont x
+      | With_body x ->
+          Cloudflare_runtime.Untagged.encode Custom_response_with_body.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Custom_response" ~dec ~enc Jsont.json
 end
 
-module Action_1 = struct
+module Action_with_mode = struct
   type t = {
     mode : Mode.t option;
     response : Custom_response.t option;
@@ -264,7 +275,7 @@ module Action_1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Action_1" (fun mode response timeout ->
+    Jsont.Object.map ~kind:"Action_with_mode" (fun mode response timeout ->
         { mode; response; timeout })
     |> Jsont.Object.mem "mode" (Jsont.option Mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -276,10 +287,12 @@ module Action_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mode ?response ?timeout () = { mode; response; timeout }
 end
 
 module Action = struct
-  type t = Action_1 of Action_1.t | Other of Jsont.json
+  type t = With_mode of Action_with_mode.t | Other of Jsont.json
 
   let jsont =
     let dec =
@@ -289,12 +302,13 @@ module Action = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "mode"; "response"; "timeout" ], []))
-            Action_1.jsont
-            (fun x -> Action_1 x);
+            Action_with_mode.jsont
+            (fun x -> With_mode x);
         ]
     in
     let enc = function
-      | Action_1 x -> Cloudflare_runtime.Untagged.encode Action_1.jsont x
+      | With_mode x ->
+          Cloudflare_runtime.Untagged.encode Action_with_mode.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Action" ~dec ~enc Jsont.json
@@ -309,6 +323,8 @@ module Create_body = struct
     |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.mem "filter" Filter.jsont ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~filter () = { action; filter }
 end
 
 module Bulk_update_body = struct
@@ -319,7 +335,11 @@ module Bulk_update_body = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
+
+module Bulk_edit_body = Bulk_update_body
 
 module Bulk_delete_body = struct
   type t = { id : string }
@@ -329,6 +349,8 @@ module Bulk_delete_body = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") () = { id }
 end
 
 module Update_body = struct
@@ -342,6 +364,8 @@ module Update_body = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~filter ?(id = "") () = { action; filter; id }
 end
 
 module Edit_body = struct
@@ -352,6 +376,8 @@ module Edit_body = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") () = { id }
 end
 
 module Delete_body = struct
@@ -364,6 +390,8 @@ module Delete_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_filter_if_unused)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?delete_filter_if_unused () = { delete_filter_if_unused }
 end
 
 let list ~zone_id ?description ?action ?page ?per_page ?id ?paused () =
@@ -449,7 +477,7 @@ let bulk_edit ~zone_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/firewall/rules";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Bulk_update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Bulk_edit_body.jsont, body))
     ~paging:
       {
         Cloudflare_runtime.cursor_param = Stdlib.Option.None;
@@ -482,7 +510,7 @@ let bulk_delete ~zone_id ~body () =
          (Cloudflare_runtime.page_jsont Filter_rule_response.jsont))
     ()
 
-let get ~rule_id ~zone_id ?id () =
+let get ~zone_id ~rule_id ?id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -500,7 +528,7 @@ let get ~rule_id ~zone_id ?id () =
          (Cloudflare_runtime.result_jsont Filter_rule_response.jsont))
     ()
 
-let update ~rule_id ~zone_id ~body () =
+let update ~zone_id ~rule_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -516,7 +544,7 @@ let update ~rule_id ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Filter_rule_response.jsont))
     ()
 
-let edit ~rule_id ~zone_id ~body () =
+let edit ~zone_id ~rule_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -538,7 +566,7 @@ let edit ~rule_id ~zone_id ~body () =
          (Cloudflare_runtime.page_jsont Filter_rule_response.jsont))
     ()
 
-let delete ~rule_id ~zone_id ~body () =
+let delete ~zone_id ~rule_id ~body () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

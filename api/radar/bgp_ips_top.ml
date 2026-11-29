@@ -15,6 +15,8 @@ module Ases_result_asns_item = struct
     |> Jsont.Object.mem "v6_48s" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.v6_48s)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~v4_24s ~v6_48s () = { asn; v4_24s; v6_48s }
 end
 
 module Ases_result = struct
@@ -40,6 +42,9 @@ module Ases_result = struct
     |> Jsont.Object.mem "metric" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.metric)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~anchor_ts ~asns ?country ~metric () =
+    { anchor_ts; asns; country; metric }
 end
 
 module Ases_metric = struct

@@ -23,6 +23,9 @@ Example: [00000000000000000000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : destination_conf:string -> ownership_challenge:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -31,6 +34,9 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?valid:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-create}. *)

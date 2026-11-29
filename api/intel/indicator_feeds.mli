@@ -28,6 +28,19 @@ module Indicator_feed_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?description:string ->
+    ?id:int ->
+    ?is_attributable:bool ->
+    ?is_downloadable:bool ->
+    ?is_public:bool ->
+    ?modified_on:string ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -39,6 +52,9 @@ module Create_feed : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Net delta applied to feed indicators by this upload. Snapshot uploads emit both *_added and *_removed; delta-add emits only *_added; delta-remove emits only *_removed. *)
@@ -54,6 +70,17 @@ module Last_upload_summary_persisted : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?domains_added:int ->
+    ?domains_removed:int ->
+    ?ips_added:int ->
+    ?ips_removed:int ->
+    ?urls_added:int ->
+    ?urls_removed:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Counts of indicators that were uploaded but did not reach QuickSilver, broken down by reason. *)
@@ -69,6 +96,14 @@ module Last_upload_summary_skipped : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowlisted_domains:int ->
+    ?expired_indicators:int ->
+    ?invalid_indicators:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Indicator counts from the unified file the loader received *)
@@ -81,6 +116,9 @@ module Last_upload_summary_uploaded : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?domains:int -> ?ips:int -> ?urls:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Summary of indicator counts from the last successful upload to this feed. Populated by the custom-threat-feeds loader at the end of each successful load. Absent (omitted) when no upload has completed successfully or the upload errored before the summary write. Surfaces silent-failure paths so operators can see when their indicators were dropped (popularity allowlist, expired valid_until, etc.) without reading loader logs. *)
@@ -96,6 +134,14 @@ module Last_upload_summary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?persisted:Last_upload_summary_persisted.t ->
+    ?skipped:Last_upload_summary_skipped.t ->
+    ?uploaded:Last_upload_summary_uploaded.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of the latest snapshot uploaded *)
@@ -151,6 +197,24 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?description:string ->
+    ?id:int ->
+    ?is_attributable:bool ->
+    ?is_downloadable:bool ->
+    ?is_public:bool ->
+    ?last_upload_summary:Last_upload_summary.t ->
+    ?latest_upload_error:string ->
+    ?latest_upload_status:Indicator_feed_metadata_latest_upload_status.t ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?provider_id:int ->
+    ?provider_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -180,6 +244,16 @@ Example: [indicator_list]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?is_attributable:bool ->
+    ?is_downloadable:bool ->
+    ?is_public:bool ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -52,6 +52,9 @@ module Cloudflare_jwt_token = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~expires ~jti ?label ~operations ?secret () =
+    { created; expires; jti; label; operations; secret }
 end
 
 module Issuer = struct
@@ -99,6 +102,9 @@ module Issuer = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Cloudflare; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~cloudflare_tokens ~type_ ~issuer () =
+    { cloudflare_tokens; type_; issuer }
 end
 
 module Tokens_envelope = struct
@@ -111,6 +117,8 @@ module Tokens_envelope = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.issuers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~issuers () = { issuers }
 end
 
 module Create_body = struct
@@ -135,6 +143,8 @@ module Create_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.operations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expires ?label ~operations () = { expires; label; operations }
 end
 
 let list ~account_id ~relay_id () =

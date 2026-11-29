@@ -128,6 +128,8 @@ module List_result_item_filters_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~operator ~value () = { key; operator; value }
 end
 
 module List_result_item = struct
@@ -166,6 +168,9 @@ module List_result_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~enable ~filters ~gateway_id ~id ~modified_at ~name () =
+    { created_at; enable; filters; gateway_id; id; modified_at; name }
 end
 
 module Create_body = struct
@@ -188,6 +193,8 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enable ~filters ~name () = { enable; filters; name }
 end
 
 module Create_result = struct
@@ -226,7 +233,15 @@ module Create_result = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~enable ~filters ~gateway_id ~id ~modified_at ~name () =
+    { created_at; enable; filters; gateway_id; id; modified_at; name }
 end
+
+module Get_result = Create_result
+module Update_body = Create_body
+module Update_result = Create_result
+module Delete_result = Create_result
 
 let list ~account_id ~gateway_id ?page ?per_page ?name ?enable ?search () =
   Cloudflare_runtime.make ~meth:`GET
@@ -254,7 +269,7 @@ let list ~account_id ~gateway_id ?page ?per_page ?name ?enable ?search () =
             (Jsont.list List_result_item.jsont)))
     ()
 
-let create ~gateway_id ~account_id ~body () =
+let create ~account_id ~gateway_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -285,7 +300,7 @@ let get ~account_id ~gateway_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let update ~account_id ~gateway_id ~id ~body () =
@@ -300,10 +315,10 @@ let update ~account_id ~gateway_id ~id ~body () =
            "/datasets/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~gateway_id ~id () =
@@ -320,5 +335,5 @@ let delete ~account_id ~gateway_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

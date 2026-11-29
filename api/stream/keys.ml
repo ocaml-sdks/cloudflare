@@ -22,6 +22,8 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?id ?key_id () = { created; id; key_id }
 end
 
 module Keys = struct
@@ -48,6 +50,8 @@ module Keys = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pem)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?id ?jwk ?pem () = { created; id; jwk; pem }
 end
 
 let list ~account_id () =
@@ -78,7 +82,7 @@ let create ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Keys.jsont))
     ()
 
-let delete ~identifier ~account_id () =
+let delete ~account_id ~identifier () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

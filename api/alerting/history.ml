@@ -86,6 +86,20 @@ module History = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alert_body ?alert_type ?description ?id ?mechanism ?mechanism_type
+      ?name ?policy_id ?sent () =
+    {
+      alert_body;
+      alert_type;
+      description;
+      id;
+      mechanism;
+      mechanism_type;
+      name;
+      policy_id;
+      sent;
+    }
 end
 
 let list ~account_id ?per_page ?before ?page ?since () =

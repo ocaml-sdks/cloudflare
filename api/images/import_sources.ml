@@ -50,6 +50,9 @@ module Sourcingkit_source = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bucket ?created_at ?id ?name ?region ?updated_at ?vendor () =
+    { bucket; created_at; id; name; region; updated_at; vendor }
 end
 
 module List_result = struct
@@ -62,6 +65,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?sources () = { sources }
 end
 
 module Sourcingkit_source_create_request = struct
@@ -88,6 +93,9 @@ module Sourcingkit_source_create_request = struct
     |> Jsont.Object.mem "vendor" Sourcingkit_vendor.jsont ~enc:(fun (r : t) ->
         r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account ~bucket ~name ~secret ~vendor () =
+    { account; bucket; name; secret; vendor }
 end
 
 module Sourcingkit_connectivity_precheck_request = struct
@@ -115,6 +123,9 @@ module Sourcingkit_connectivity_precheck_request = struct
     |> Jsont.Object.mem "vendor" Sourcingkit_vendor.jsont ~enc:(fun (r : t) ->
         r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account ~bucket ?region ~secret ~vendor () =
+    { account; bucket; region; secret; vendor }
 end
 
 module Pre_check_result_connectivity_status = struct
@@ -150,6 +161,9 @@ module Pre_check_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code ?connectivity_status ?reason () =
+    { code; connectivity_status; reason }
 end
 
 module Sourcingkit_source_update_request = struct
@@ -161,7 +175,11 @@ module Sourcingkit_source_update_request = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
 end
+
+module Check_result = Pre_check_result
 
 let list ~account_id ?offset ?limit ?name () =
   Cloudflare_runtime.make ~meth:`GET
@@ -276,5 +294,5 @@ let check ~account_id ~source_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Pre_check_result.jsont))
+         (Cloudflare_runtime.result_jsont Check_result.jsont))
     ()

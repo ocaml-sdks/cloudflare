@@ -89,6 +89,25 @@ module Create_trigger_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.trigger_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~branch_excludes ~branch_includes ?build_caching_enabled
+      ~build_command ~build_token_uuid ~deploy_command ~external_script_id
+      ~path_excludes ~path_includes ~repo_connection_uuid ~root_directory
+      ~trigger_name () =
+    {
+      branch_excludes;
+      branch_includes;
+      build_caching_enabled;
+      build_command;
+      build_token_uuid;
+      deploy_command;
+      external_script_id;
+      path_excludes;
+      path_includes;
+      repo_connection_uuid;
+      root_directory;
+      trigger_name;
+    }
 end
 
 module Scm_provider_type = struct
@@ -178,6 +197,21 @@ module Upsert_repo_connection_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repo_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?deleted_on ?modified_on ?provider_account_id
+      ?provider_account_name ?provider_type ?repo_connection_uuid ?repo_id
+      ?repo_name () =
+    {
+      created_on;
+      deleted_on;
+      modified_on;
+      provider_account_id;
+      provider_account_name;
+      provider_type;
+      repo_connection_uuid;
+      repo_id;
+      repo_name;
+    }
 end
 
 module Trigger_response = struct
@@ -298,6 +332,31 @@ module Trigger_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trigger_uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?branch_excludes ?branch_includes ?build_caching_enabled
+      ?build_command ?build_token_name ?build_token_uuid ?created_on ?deleted_on
+      ?deploy_command ?external_script_id ?modified_on ?path_excludes
+      ?path_includes ?repo_connection ?root_directory ?trigger_name
+      ?trigger_uuid () =
+    {
+      branch_excludes;
+      branch_includes;
+      build_caching_enabled;
+      build_command;
+      build_token_name;
+      build_token_uuid;
+      created_on;
+      deleted_on;
+      deploy_command;
+      external_script_id;
+      modified_on;
+      path_excludes;
+      path_includes;
+      repo_connection;
+      root_directory;
+      trigger_name;
+      trigger_uuid;
+    }
 end
 
 module Update_trigger_request = struct
@@ -375,6 +434,22 @@ module Update_trigger_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trigger_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?branch_excludes ?branch_includes ?build_caching_enabled
+      ?build_command ?build_token_uuid ?deploy_command ?path_excludes
+      ?path_includes ?root_directory ?trigger_name () =
+    {
+      branch_excludes;
+      branch_includes;
+      build_caching_enabled;
+      build_command;
+      build_token_uuid;
+      deploy_command;
+      path_excludes;
+      path_includes;
+      root_directory;
+      trigger_name;
+    }
 end
 
 module Delete_result = struct
@@ -406,6 +481,9 @@ module Build_seed_repo_input_file = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.replace)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ~filename ?is_base64 ?replace () =
+    { content; filename; is_base64; replace }
 end
 
 module Build_seed_repo_input_provider = struct
@@ -458,6 +536,9 @@ module Build_seed_repo_input = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?branch ?files ~owner ?path ~provider ~repository () =
+    { branch; files; owner; path; provider; repository }
 end
 
 module Create_build_request = struct
@@ -480,6 +561,9 @@ module Create_build_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.seed_repo)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?branch ?commit_hash ?seed_repo () =
+    { branch; commit_hash; seed_repo }
 end
 
 module Build_outcome = struct
@@ -624,6 +708,27 @@ module Build_trigger_metadata_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.root_directory)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?author ?branch ?build_command ?build_token_name ?build_token_uuid
+      ?build_trigger_source ?commit_hash ?commit_message ?deploy_command
+      ?environment_variables ?provider_account_name ?provider_type ?repo_name
+      ?root_directory () =
+    {
+      author;
+      branch;
+      build_command;
+      build_token_name;
+      build_token_uuid;
+      build_trigger_source;
+      commit_hash;
+      commit_message;
+      deploy_command;
+      environment_variables;
+      provider_account_name;
+      provider_type;
+      repo_name;
+      root_directory;
+    }
 end
 
 module Build_response_deploy_hook = struct
@@ -636,6 +741,8 @@ module Build_response_deploy_hook = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deploy_hook_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deploy_hook_name () = { deploy_hook_name }
 end
 
 module Build_response_pull_request = struct
@@ -659,6 +766,9 @@ module Build_response_pull_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?closed_on ?created_on ?pull_request_url () =
+    { closed_on; created_on; pull_request_url }
 end
 
 module Build_status = struct
@@ -788,6 +898,28 @@ module Build_response_trigger = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trigger_uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?branch_excludes ?branch_includes ?build_caching_enabled
+      ?build_command ?created_on ?deleted_on ?deploy_command ?external_script_id
+      ?modified_on ?path_excludes ?path_includes ?repo_connection
+      ?root_directory ?trigger_name ?trigger_uuid () =
+    {
+      branch_excludes;
+      branch_includes;
+      build_caching_enabled;
+      build_command;
+      created_on;
+      deleted_on;
+      deploy_command;
+      external_script_id;
+      modified_on;
+      path_excludes;
+      path_includes;
+      repo_connection;
+      root_directory;
+      trigger_name;
+      trigger_uuid;
+    }
 end
 
 module Build_response = struct
@@ -882,6 +1014,25 @@ module Build_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trigger)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?build_outcome ?build_trigger_metadata ?build_uuid ?created_on
+      ?deploy_hook ?initializing_on ?modified_on ?preview_url ?pull_request
+      ?running_on ?status ?stopped_on ?trigger () =
+    {
+      build_outcome;
+      build_trigger_metadata;
+      build_uuid;
+      created_on;
+      deploy_hook;
+      initializing_on;
+      modified_on;
+      preview_url;
+      pull_request;
+      running_on;
+      status;
+      stopped_on;
+      trigger;
+    }
 end
 
 let create ~account_id ~body () =

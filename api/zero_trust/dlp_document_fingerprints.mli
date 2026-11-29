@@ -46,6 +46,21 @@ module Document_fingerprint : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    description:string ->
+    entry_id:string ->
+    ?file_name:string ->
+    id:string ->
+    match_percent:int ->
+    name:string ->
+    status:Dataset_upload_status.t ->
+    updated_at:string ->
+    ?version:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -54,6 +69,10 @@ module New_document_fingerprint : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string -> match_percent:int -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -66,6 +85,10 @@ module Update_document_fingerprint : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string -> ?match_percent:int -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-upload}. *)
@@ -85,6 +108,21 @@ module Document_fingerprint_upload : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    description:string ->
+    entry_id:string ->
+    file_name:string ->
+    id:string ->
+    match_percent:int ->
+    name:string ->
+    status:Dataset_upload_status.t ->
+    updated_at:string ->
+    version:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-upload}.
@@ -97,6 +135,9 @@ module Upload_body : sig
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make : file:Cloudflare_runtime.Multipart.file -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

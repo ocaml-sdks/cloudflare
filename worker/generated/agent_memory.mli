@@ -38,6 +38,18 @@ module Memory : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    type_:Memory_type.t ->
+    summary:string ->
+    content:string ->
+    ?session_id:string ->
+    created_at:Jsont.json ->
+    updated_at:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Raw memory content passed to remember(). *)
@@ -52,6 +64,9 @@ module Incoming_memory : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : content:string -> ?session_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options for the ingest() method. *)
@@ -64,6 +79,9 @@ module Ingest_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?session_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options for the getSummary() method. *)
@@ -75,6 +93,9 @@ module Get_summary_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?session_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response from the getSummary() method. *)
@@ -83,6 +104,9 @@ module Get_summary_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : summary:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Search intensity for recall. *)
@@ -135,6 +159,14 @@ module Recall_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?thinking_level:Thinking_level.t ->
+    ?response_length:Response_length.t ->
+    ?reference_date:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Options for the recall() method.\n\n\
@@ -157,6 +189,15 @@ module Scored_candidate : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    summary:string ->
+    ?session_id:string ->
+    score:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response from the recall() method. *)
@@ -171,6 +212,14 @@ module Recall_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float ->
+    answer:string ->
+    candidates:Scored_candidate.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options for the list() method.
@@ -189,6 +238,15 @@ module List_memories_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?limit:float ->
+    ?cursor:string ->
+    ?session_id:string ->
+    ?type_:Memory_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Single entry in a list() response. Same shape as Memory minus full content.
@@ -205,6 +263,17 @@ module Memory_list_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    type_:Memory_type.t ->
+    summary:string ->
+    ?session_id:string ->
+    created_at:Jsont.json ->
+    updated_at:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response from the list() method. *)
@@ -218,6 +287,9 @@ module List_memories_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : memories:Memory_list_entry.t list -> ?cursor:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [AgentMemoryProfile]. *)

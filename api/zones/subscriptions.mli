@@ -18,6 +18,9 @@ module Subscription_response_app : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?install_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Component_value_kind : sig
@@ -74,6 +77,17 @@ Example: [20]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default:float ->
+    ?display_name:string ->
+    ?kind:Component_value_kind.t ->
+    ?name:string ->
+    ?price:float ->
+    ?value:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How often the subscription is renewed automatically (computed field). *)
@@ -129,6 +143,18 @@ Example: [[]]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?currency:string ->
+    ?externally_managed:bool ->
+    ?id:string ->
+    ?is_contract:bool ->
+    ?public_name:string ->
+    ?scope:string ->
+    ?sets:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The state that the subscription is in. *)
@@ -167,6 +193,9 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -212,6 +241,22 @@ Example: [Paid]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app:Subscription_response_app.t ->
+    ?component_values:Component_value.t list ->
+    ?currency:string ->
+    ?current_period_end:string ->
+    ?current_period_start:string ->
+    ?frequency:Frequency_response.t ->
+    ?id:string ->
+    ?price:float ->
+    ?rate_plan:Rate_plan.t ->
+    ?state:State.t ->
+    ?zone:Zone.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How often the subscription is renewed automatically. *)
@@ -278,6 +323,22 @@ Example: [Paid]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app:Subscription_response_app.t ->
+    ?component_values:Component_value.t list ->
+    ?currency:string ->
+    ?current_period_end:string ->
+    ?current_period_start:string ->
+    ?frequency:Frequency.t ->
+    ?id:string ->
+    ?price:float ->
+    ?rate_plan:Rate_plan.t ->
+    ?state:State.t ->
+    ?zone:Zone.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -291,7 +352,13 @@ Example: [506e3185e9c882d175a2d0cb0093d9f2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?subscription_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Delete_bulk_result = Delete_result
+(** Response of {!val-delete_bulk}. *)
 
 (** {1 Operations}
 
@@ -376,7 +443,7 @@ Updates zone subscriptions, either plan or add-ons. Retained for audit-log cover
 @param zone_id Identifier *)
 
 val delete_bulk :
-  zone_id:string -> unit -> Delete_result.t Cloudflare_runtime.op
+  zone_id:string -> unit -> Delete_bulk_result.t Cloudflare_runtime.op
 (** Delete Zone Subscription.
 
 Deletes a zone's subscription. Retained for audit-log coverage. Use the singular [/zones/{zone_id}/subscription] path instead.

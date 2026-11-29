@@ -24,6 +24,14 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    approvals_needed:float ->
+    ?email_addresses:string list ->
+    ?email_list_uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Clipboard format for RDP connections. *)
@@ -62,6 +70,13 @@ module Connection_rules_rdp : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_clipboard_local_to_remote_formats:Rdp_clipboard_format.t list ->
+    ?allowed_clipboard_remote_to_local_formats:Rdp_clipboard_format.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The rules that define how users may connect to targets secured by your application. *)
@@ -73,6 +88,9 @@ module Connection_rules : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rdp:Connection_rules_rdp.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [allowed_authenticators] member of {!Mfa_config.t}. *)
@@ -113,6 +131,14 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_authenticators:Mfa_config_allowed_authenticators_item.t list ->
+    ?mfa_disabled:bool ->
+    ?session_duration:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action. *)
@@ -145,6 +171,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an Access group. *)
@@ -153,6 +182,9 @@ module Access_group_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : group:Access_group_rule_group.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches any valid Access Service Token *)
@@ -166,6 +198,9 @@ Example: [{}]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : any_valid_service_token:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [auth_context] member of {!Auth_context_rule.t}. *)
@@ -187,6 +222,10 @@ Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ac_id:string -> id:string -> identity_provider_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an Azure Authentication Context. Requires an Azure identity provider. *)
@@ -195,6 +234,9 @@ module Auth_context_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : auth_context:Auth_context_rule_auth_context.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [auth_method] member of {!Authentication_method_rule.t}. *)
@@ -208,6 +250,9 @@ Example: [mfa]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : auth_method:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Enforce different MFA options *)
@@ -216,6 +261,9 @@ module Authentication_method_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : auth_method:Authentication_method_rule_auth_method.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [azureAD] member of {!Azure_group_rule.t}. *)
@@ -233,6 +281,9 @@ Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> identity_provider_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an Azure group. Requires an Azure identity provider. *)
@@ -241,6 +292,9 @@ module Azure_group_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : azure_ad:Azure_group_rule_azure_ad.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches any valid client certificate. *)
@@ -249,6 +303,9 @@ module Certificate_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificate:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [common_name] member of {!Common_name_rule.t}. *)
@@ -262,6 +319,9 @@ Example: [james@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : common_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a specific common name. *)
@@ -270,6 +330,9 @@ module Common_name_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : common_name:Common_name_rule_common_name.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [geo] member of {!Country_rule.t}. *)
@@ -283,6 +346,9 @@ Example: [US]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : country_code:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a specific country *)
@@ -291,6 +357,9 @@ module Country_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : geo:Country_rule_geo.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [device_posture] member of {!Device_posture_rule.t}. *)
@@ -308,6 +377,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?account_id:string -> integration_uid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Enforces a device posture rule has run successfully *)
@@ -316,6 +388,9 @@ module Device_posture_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : device_posture:Device_posture_rule_device_posture.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [email_domain] member of {!Domain_rule.t}. *)
@@ -328,6 +403,9 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domain:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Match an entire email domain. *)
@@ -336,6 +414,9 @@ module Domain_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email_domain:Domain_rule_email_domain.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [email_list] member of {!Email_list_rule.t}. *)
@@ -349,6 +430,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an email address from a list. *)
@@ -357,6 +441,9 @@ module Email_list_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email_list:Email_list_rule_email_list.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [email] member of {!Email_rule.t}. *)
@@ -369,6 +456,9 @@ Example: [test@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a specific email. *)
@@ -377,6 +467,9 @@ module Email_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email:Email_rule_email.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches everyone. *)
@@ -390,6 +483,9 @@ Example: [{}]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : everyone:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [external_evaluation] member of {!External_evaluation_rule.t}. *)
@@ -407,6 +503,9 @@ Example: [https://eval.example.com/keys]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : evaluate_url:string -> keys_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Create Allow or Block policies which evaluate the user based on custom criteria. *)
@@ -417,6 +516,12 @@ module External_evaluation_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    external_evaluation:External_evaluation_rule_external_evaluation.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [github-organization] member of {!Github_organization_rule.t}. *)
@@ -436,6 +541,10 @@ Example: [api-team]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    identity_provider_id:string -> name:string -> ?team:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a Github organization. Requires a Github identity provider. *)
@@ -446,6 +555,12 @@ module Github_organization_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    github_organization:Github_organization_rule_github_organization.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [gsuite] member of {!Gsuite_group_rule.t}. *)
@@ -463,6 +578,9 @@ Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email:string -> identity_provider_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a group in Google Workspace. Requires a Google Workspace identity provider. *)
@@ -471,6 +589,9 @@ module Gsuite_group_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : gsuite:Gsuite_group_rule_gsuite.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [login_method] member of {!Login_method_rule.t}. *)
@@ -484,6 +605,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a specific identity provider id. *)
@@ -492,6 +616,9 @@ module Login_method_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : login_method:Login_method_rule_login_method.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ip_list] member of {!Ip_list_rule.t}. *)
@@ -505,6 +632,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an IP address from a list. *)
@@ -513,6 +643,9 @@ module Ip_list_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ip_list:Ip_list_rule_ip_list.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ip] member of {!Ip_rule.t}. *)
@@ -526,6 +659,9 @@ Example: [2400:cb00:21:10a::/64]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ip:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an IP address block. *)
@@ -534,6 +670,9 @@ module Ip_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ip:Ip_rule_ip.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [okta] member of {!Okta_group_rule.t}. *)
@@ -550,6 +689,9 @@ Example: [devs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : identity_provider_id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an Okta group. Requires an Okta identity provider. *)
@@ -558,6 +700,9 @@ module Okta_group_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : okta:Okta_group_rule_okta.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [saml] member of {!Saml_group_rule.t}. *)
@@ -579,6 +724,14 @@ Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attribute_name:string ->
+    attribute_value:string ->
+    identity_provider_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a SAML group. Requires a SAML identity provider. *)
@@ -587,6 +740,9 @@ module Saml_group_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : saml:Saml_group_rule_saml.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [oidc] member of {!Oidc_claim_rule.t}. *)
@@ -607,6 +763,14 @@ Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    claim_name:string ->
+    claim_value:string ->
+    identity_provider_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an OIDC claim. Requires an OIDC identity provider. *)
@@ -615,6 +779,9 @@ module Oidc_claim_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : oidc:Oidc_claim_rule_oidc.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [service_token] member of {!Service_token_rule.t}. *)
@@ -628,6 +795,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : token_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a specific Access Service Token *)
@@ -636,6 +806,9 @@ module Service_token_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : service_token:Service_token_rule_service_token.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [service_token_tag] member of {!Service_token_tag_rule.t}. *)
@@ -653,6 +826,9 @@ Example: [production]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an Access service token with the specified tag key and value. Only compatible with non_identity decisions. *)
@@ -661,6 +837,10 @@ module Service_token_tag_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    service_token_tag:Service_token_tag_rule_service_token_tag.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [linked_app_token] member of {!Linked_app_token_rule.t}. *)
@@ -674,6 +854,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : app_uid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches OAuth 2.0 access tokens issued by the specified Access OIDC SaaS application. Only compatible with non_identity and bypass decisions. *)
@@ -682,6 +865,10 @@ module Linked_app_token_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    linked_app_token:Linked_app_token_rule_linked_app_token.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [user_risk_score] member of {!User_risk_score_rule_user_risk_score.t}. *)
@@ -716,6 +903,13 @@ module User_risk_score_rule_user_risk_score : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    user_risk_score:
+      User_risk_score_rule_user_risk_score_user_risk_score_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a user's risk score. *)
@@ -724,6 +918,9 @@ module User_risk_score_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : user_risk_score:User_risk_score_rule_user_risk_score.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cloudflare_account_member] member of {!Cloudflare_account_member_rule.t}. *)
@@ -737,6 +934,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?account_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches users who are members of a specific Cloudflare account. Requires a Cloudflare identity provider. *)
@@ -748,6 +948,13 @@ module Cloudflare_account_member_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cloudflare_account_member:
+      Cloudflare_account_member_rule_cloudflare_account_member.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [exclude] member of {!App_policy_response.t}. *)
@@ -867,6 +1074,30 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?approval_groups:Approval_group.t list ->
+    ?approval_required:bool ->
+    ?connection_rules:Connection_rules.t ->
+    ?isolation_required:bool ->
+    ?mfa_config:Mfa_config.t ->
+    ?purpose_justification_prompt:string ->
+    ?purpose_justification_required:bool ->
+    ?session_duration:string ->
+    ?created_at:string ->
+    ?decision:Decision.t ->
+    ?exclude:Rule.t list ->
+    ?id:string ->
+    ?include_:Rule.t list ->
+    ?name:string ->
+    ?policy_resolution_account_id:string ->
+    ?require:Rule.t list ->
+    ?updated_at:string ->
+    ?account_id:string ->
+    ?precedence:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The SSH-specific rules that define how users may connect to the targets secured by your application. *)
@@ -883,6 +1114,9 @@ module Connection_rules_ssh : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?allow_email_alias:bool -> usernames:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The rules that define how users may connect to the targets secured by your application. *)
@@ -894,6 +1128,9 @@ module Connection_rules_infra : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ssh:Connection_rules_ssh.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [allowed_authenticators] member of {!Infra_mfa_config.t}. *)
@@ -935,6 +1172,14 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_authenticators:Infra_mfa_config_allowed_authenticators_item.t list ->
+    ?mfa_disabled:bool ->
+    ?session_duration:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_policy_result.t}. *)
@@ -970,6 +1215,22 @@ Example: [Allow devs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?connection_rules:Connection_rules_infra.t ->
+    ?mfa_config:Infra_mfa_config.t ->
+    ?created_at:string ->
+    ?decision:Decision.t ->
+    ?exclude:Rule.t list ->
+    ?id:string ->
+    ?include_:Rule.t list ->
+    ?name:string ->
+    ?policy_resolution_account_id:string ->
+    ?require:Rule.t list ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-make_reusable}. *)
@@ -1051,6 +1312,26 @@ Example: [Allow devs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?precedence:int ->
+    ?approval_groups:Approval_group.t list ->
+    ?approval_required:bool ->
+    ?connection_rules:Connection_rules.t ->
+    ?isolation_required:bool ->
+    ?mfa_config:Mfa_config.t ->
+    ?purpose_justification_prompt:string ->
+    ?purpose_justification_required:bool ->
+    ?session_duration:string ->
+    decision:Decision.t ->
+    ?exclude:Rule.t list ->
+    include_:Rule.t list ->
+    name:string ->
+    ?policy_resolution_account_id:string ->
+    ?require:Rule.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_policy_write_request.t}. *)
@@ -1080,6 +1361,19 @@ Example: [Allow devs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?connection_rules:Connection_rules_infra.t ->
+    ?mfa_config:Infra_mfa_config.t ->
+    decision:Decision.t ->
+    ?exclude:Rule.t list ->
+    include_:Rule.t list ->
+    name:string ->
+    ?policy_resolution_account_id:string ->
+    ?require:Rule.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -1104,6 +1398,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -1111,9 +1408,9 @@ end
     Each function describes a request; run it with a transport. *)
 
 val make_reusable :
+  account_id:string ->
   app_id:string ->
   policy_id:string ->
-  account_id:string ->
   unit ->
   App_policy_result.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Convert an Access application policy to a reusable policy.
@@ -1124,16 +1421,16 @@ Converts an application-scoped policy to a reusable policy. The policy will no l
 
 {b Accepted API token permissions} (at least one required){b :} Individual Access Policy Admin, Access: Policies Write, Zero Trust Write, Access: Apps and Policies Write.
 
+@param account_id Identifier.
+
 @param app_id The application ID.
 
-@param policy_id The policy ID.
-
-@param account_id Identifier. *)
+@param policy_id The policy ID. *)
 
 val list :
   account_or_zone:List_account_or_zone.t ->
-  app_id:string ->
   account_or_zone_id:string ->
+  app_id:string ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -1146,9 +1443,9 @@ Lists Access policies configured for an application. Returns both exclusively sc
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param app_id The application ID.
-
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
+
+@param app_id The application ID.
 
 @param page Page number of results.
 
@@ -1156,8 +1453,8 @@ Lists Access policies configured for an application. Returns both exclusively sc
 
 val create :
   account_or_zone:List_account_or_zone.t ->
-  app_id:string ->
   account_or_zone_id:string ->
+  app_id:string ->
   body:App_policy_write_request.t ->
   unit ->
   App_policy_result.t Cloudflare_runtime.op
@@ -1169,15 +1466,15 @@ Creates a policy applying exclusive to a single application that defines the use
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param app_id The application ID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param app_id The application ID. *)
 
 val get :
   account_or_zone:List_account_or_zone.t ->
+  account_or_zone_id:string ->
   app_id:string ->
   policy_id:string ->
-  account_or_zone_id:string ->
   unit ->
   App_policy_result.t Cloudflare_runtime.op
 (** Get an Access application policy.
@@ -1188,17 +1485,17 @@ Fetches a single Access policy configured for an application. Returns both exclu
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
+
 @param app_id The application ID.
 
-@param policy_id The policy ID.
-
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param policy_id The policy ID. *)
 
 val update :
   account_or_zone:List_account_or_zone.t ->
+  account_or_zone_id:string ->
   app_id:string ->
   policy_id:string ->
-  account_or_zone_id:string ->
   body:App_policy_write_request.t ->
   unit ->
   App_policy_result.t Cloudflare_runtime.op
@@ -1210,17 +1507,17 @@ Updates an Access policy specific to an application. To update a reusable policy
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
+
 @param app_id The application ID.
 
-@param policy_id The policy ID.
-
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param policy_id The policy ID. *)
 
 val delete :
   account_or_zone:List_account_or_zone.t ->
+  account_or_zone_id:string ->
   app_id:string ->
   policy_id:string ->
-  account_or_zone_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete an Access application policy.
@@ -1231,8 +1528,8 @@ Deletes an Access policy specific to an application. To delete a reusable policy
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
+
 @param app_id The application ID.
 
-@param policy_id The policy ID.
-
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param policy_id The policy ID. *)

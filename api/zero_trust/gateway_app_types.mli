@@ -24,6 +24,15 @@ Example: [Facebook]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?application_type_id:int ->
+    ?created_at:string ->
+    ?id:int ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_types.t}. *)
@@ -44,6 +53,15 @@ Example: [Facebook]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?description:string ->
+    ?id:int ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)

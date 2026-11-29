@@ -24,6 +24,20 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cf_api_id:string ->
+    ?created_at:string ->
+    ?created_by:string ->
+    ?enabled:bool ->
+    id:string ->
+    ?legacy:bool ->
+    ?modified_at:string ->
+    ?modified_by:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -37,6 +51,15 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cf_api_id:string ->
+    cf_api_key:string ->
+    ?legacy:bool ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -55,7 +78,30 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cf_api_id:string ->
+    ?created_at:string ->
+    ?created_by:string ->
+    ?enabled:bool ->
+    id:string ->
+    ?legacy:bool ->
+    ?modified_at:string ->
+    ?modified_by:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -100,10 +146,7 @@ Create a stored Cloudflare credential for an AI Search instance to access its da
 {b Plans:} business, enterprise, free, pro. *)
 
 val get :
-  account_id:string ->
-  id:string ->
-  unit ->
-  Create_result.t Cloudflare_runtime.op
+  account_id:string -> id:string -> unit -> Get_result.t Cloudflare_runtime.op
 (** Get a token.
 
 Retrieve a stored AI Search credential without exposing its secret.
@@ -117,9 +160,9 @@ Retrieve a stored AI Search credential without exposing its secret.
 val update :
   account_id:string ->
   id:string ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update a token.
 
 Replace a stored AI Search credential and invalidate cached credentials for instances that use it.

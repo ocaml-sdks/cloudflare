@@ -21,6 +21,15 @@ module Referencing_data_class : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    current_expression:string ->
+    id:string ->
+    name:string ->
+    ?resulting_expression:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A data class that references an entry. *)
@@ -32,6 +41,9 @@ module Data_class_ref : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Computed entry field for a profile that an entry is shared into. *)
@@ -40,6 +52,9 @@ module Entry_profile : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An entry owned by an integration profile, along with the profiles and data classes that reference it. *)
@@ -55,6 +70,15 @@ module Referenced_integration_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    name:string ->
+    referenced_by_data_classes:Data_class_ref.t list ->
+    referenced_by_profiles:Entry_profile.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The profiles and data classes that reference the entries of an integration profile, and how they will change if the profile is deleted with [recursive=1]. *)
@@ -70,6 +94,14 @@ module Integration_profile_references : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_classes:Referencing_data_class.t list ->
+    entries:Referenced_integration_entry.t list ->
+    integration_exists:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

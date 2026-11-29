@@ -16,6 +16,8 @@ module Registration_device_details = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_version ~id ~name () = { client_version; id; name }
 end
 
 module Policy_summary = struct
@@ -43,6 +45,9 @@ module Policy_summary = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default ~deleted ~id ~name ~updated_at () =
+    { default; deleted; id; name; updated_at }
 end
 
 module Registration_type = struct
@@ -78,6 +83,8 @@ module User = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?email ?id ?name () = { email; id; name }
 end
 
 module Registration = struct
@@ -177,6 +184,27 @@ module Registration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_ipv6)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?deleted_at ~device ~id ~key ?key_type ~last_seen_at
+      ?policy ~registration_type ?revoked_at ?tunnel_type ~updated_at ?user
+      ?virtual_ipv4 ?virtual_ipv6 () =
+    {
+      created_at;
+      deleted_at;
+      device;
+      id;
+      key;
+      key_type;
+      last_seen_at;
+      policy;
+      registration_type;
+      revoked_at;
+      tunnel_type;
+      updated_at;
+      user;
+      virtual_ipv4;
+      virtual_ipv6;
+    }
 end
 
 module List_status = struct
@@ -330,7 +358,7 @@ let unrevoke ~account_id ~id () =
             (Jsont.option Jsont.json)))
     ()
 
-let get ~registration_id ~account_id ?include_ () =
+let get ~account_id ~registration_id ?include_ () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -348,7 +376,7 @@ let get ~registration_id ~account_id ?include_ () =
          (Cloudflare_runtime.result_jsont Registration.jsont))
     ()
 
-let delete ~registration_id ~account_id () =
+let delete ~account_id ~registration_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

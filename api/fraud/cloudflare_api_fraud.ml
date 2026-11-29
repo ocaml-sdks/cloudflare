@@ -15,6 +15,8 @@ module Auth_criteria = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status_codes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kind ?status_codes () = { kind; status_codes }
 end
 
 module Authentication_settings = struct
@@ -34,6 +36,9 @@ module Authentication_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success_criteria)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?failure_criteria ?success_criteria () =
+    { failure_criteria; success_criteria }
 end
 
 module User_profiles_status = struct
@@ -78,6 +83,9 @@ module Fraud_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.username_expressions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authentication_settings ?user_profiles ?username_expressions () =
+    { authentication_settings; user_profiles; username_expressions }
 end
 
 let get ~zone_id () =

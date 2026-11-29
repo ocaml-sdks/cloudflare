@@ -23,6 +23,19 @@ module Custom_prompt_topic : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?description:string ->
+    enabled:bool ->
+    id:string ->
+    name:string ->
+    ?profile_id:string ->
+    topic:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -37,6 +50,16 @@ module New_custom_prompt_topic : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    enabled:bool ->
+    name:string ->
+    ?profile_id:string ->
+    topic:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -50,6 +73,15 @@ module Custom_prompt_topic_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    enabled:bool ->
+    name:string ->
+    topic:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

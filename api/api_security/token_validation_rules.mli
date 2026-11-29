@@ -37,6 +37,9 @@ module Selector_exclude : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?operation_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [include] member of {!Selector.t}. *)
@@ -50,6 +53,9 @@ module Selector_include : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?host:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Select operations covered by this rule.
@@ -65,6 +71,13 @@ module Selector : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?exclude:Selector_exclude.t list ->
+    ?include_:Selector_include.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A Token Validation rule that can enforce security policies using JWT Tokens. *)
@@ -105,6 +118,20 @@ Example: [Example Token Validation Rule]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Action.t ->
+    ?created_at:string ->
+    description:string ->
+    enabled:bool ->
+    expression:string ->
+    ?id:string ->
+    ?last_updated:string ->
+    selector:Selector.t ->
+    title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A Token Validation rule that can enforce security policies using JWT Tokens. *)
@@ -142,6 +169,17 @@ Example: [Example Token Validation Rule]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Action.t ->
+    description:string ->
+    enabled:bool ->
+    expression:string ->
+    selector:Selector.t ->
+    title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Position.t}. *)
@@ -152,6 +190,9 @@ Example: [2]. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : index:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Move rule to after rule with ID. *)
@@ -165,6 +206,9 @@ Example: [0d9bf70c-92e1-4bb3-9411-34a3bcc59003]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?before:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Move rule to before rule with ID. *)
@@ -178,6 +222,9 @@ Example: [0d9bf70c-92e1-4bb3-9411-34a3bcc59003]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?after:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Update rule order among zone rules. *)
@@ -232,6 +279,19 @@ Example: [Example Token Validation Rule]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?action:Action.t ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?expression:string ->
+    ?selector:Selector.t ->
+    ?title:string ->
+    ?position:Position.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The HTTP method used to access the endpoint. *)
@@ -311,6 +371,17 @@ Example: [included]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?endpoint:string ->
+    ?host:string ->
+    ?last_updated:string ->
+    ?method_:Method.t ->
+    ?operation_id:string ->
+    ?state:Selector_operation_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-preview}. *)
@@ -340,6 +411,18 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?available_hosts:string list ->
+    ?excluded:int ->
+    ?ignored:int ->
+    ?included:int ->
+    ?operations:Preview_result_operations_item.t list ->
+    ?selected_hosts:string list ->
+    ?total:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -378,6 +461,18 @@ Example: [Example Token Validation Rule]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:Action.t ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?expression:string ->
+    ?selector:Selector.t ->
+    ?title:string ->
+    ?position:Position.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

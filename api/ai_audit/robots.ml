@@ -55,6 +55,8 @@ module Content_signal = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_input ?ai_train ?search () = { ai_input; ai_train; search }
 end
 
 module User_agent_rules = struct
@@ -84,6 +86,9 @@ module User_agent_rules = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.disallow)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~allow ?content_signals ?crawl_delay ~disallow () =
+    { allow; content_signals; crawl_delay; disallow }
 end
 
 module Robots_rules = struct
@@ -109,6 +114,8 @@ module Robots_rules = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.user_agents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?sitemaps ?status ~user_agents () = { sitemaps; status; user_agents }
 end
 
 let get ~zone_id ?subdomain () =

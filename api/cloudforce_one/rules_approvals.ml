@@ -93,6 +93,21 @@ module Approval_proposed_changes_Create = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.structured_source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ~created_at ~created_by ~description ~enabled ~id ~is_public
+      ~namespaces ~path ?structured_source () =
+    {
+      content;
+      created_at;
+      created_by;
+      description;
+      enabled;
+      id;
+      is_public;
+      namespaces;
+      path;
+      structured_source;
+    }
 end
 
 module Approval_proposed_changes_Update = struct
@@ -149,6 +164,18 @@ module Approval_proposed_changes_Update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.structured_source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?description ?enabled ?is_public ?namespaces ?path
+      ?structured_source () =
+    {
+      content;
+      description;
+      enabled;
+      is_public;
+      namespaces;
+      path;
+      structured_source;
+    }
 end
 
 module Approval_proposed_changes_Delete = struct
@@ -159,6 +186,8 @@ module Approval_proposed_changes_Delete = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Approval_proposed_changes = struct
@@ -229,6 +258,9 @@ module Approval_proposed_changes = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ?name ?sync_message ?sync_source ~type_ () =
+    { name; sync_message; sync_source; type_ }
 end
 
 module Rule_approvals_list_response_approvals_item_reviewer_scope = struct
@@ -397,6 +429,34 @@ module Rule_approvals_list_response_approvals_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.supersedes_approval_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~audit_log_id ~can_review ?cancelled_at ?cancelled_by
+      ~change_description ~change_type ?commit_message ~id ?proposed_changes
+      ?rejection_reason ~requested_at ~requested_by ?reviewed_at ~reviewer_scope
+      ~revision_number ~rule_id ~rule_name ~status ?superseded_by_approval_id
+      ?supersedes_approval_id () =
+    {
+      audit_log_id;
+      can_review;
+      cancelled_at;
+      cancelled_by;
+      change_description;
+      change_type;
+      commit_message;
+      id;
+      proposed_changes;
+      rejection_reason;
+      requested_at;
+      requested_by;
+      reviewed_at;
+      reviewer_scope;
+      revision_number;
+      rule_id;
+      rule_name;
+      status;
+      superseded_by_approval_id;
+      supersedes_approval_id;
+    }
 end
 
 module Rule_approvals_list_response = struct
@@ -416,6 +476,8 @@ module Rule_approvals_list_response = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~approvals ~total () = { approvals; total }
 end
 
 module List_status_1 = struct
@@ -588,6 +650,8 @@ module Rule_meta_entry = struct
     |> Jsont.Object.mem "value" Rule_meta_entry_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~type_ ~value () = { key; type_; value }
 end
 
 module Pending_rule_change_type = struct
@@ -632,6 +696,9 @@ module Pending_rule_change = struct
     |> Jsont.Object.mem "type" Pending_rule_change_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~approval_id ~requested_at ~requested_by ~type_ () =
+    { approval_id; requested_at; requested_by; type_ }
 end
 
 module Rule_preview = struct
@@ -739,6 +806,28 @@ module Rule_preview = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ~created_at ~created_by ~description ~enabled ~id ~is_public
+      ?meta ~name ~namespaces ~path ?pending_approval_id ?pending_change
+      ?structured_source ~updated_at ~updated_by () =
+    {
+      content;
+      created_at;
+      created_by;
+      description;
+      enabled;
+      id;
+      is_public;
+      meta;
+      name;
+      namespaces;
+      path;
+      pending_approval_id;
+      pending_change;
+      structured_source;
+      updated_at;
+      updated_by;
+    }
 end
 
 module Rule_approval_detail_response_approval_base_rule = struct
@@ -808,6 +897,8 @@ module Compiler_warning_footers_item = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~level ~text () = { level; text }
 end
 
 module Compiler_warning_labels_item_span = struct
@@ -821,6 +912,8 @@ module Compiler_warning_labels_item_span = struct
     |> Jsont.Object.mem "start" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_ ~start () = { end_; start }
 end
 
 module Compiler_warning_labels_item = struct
@@ -850,6 +943,9 @@ module Compiler_warning_labels_item = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code_origin ~column ~level ~line ~span ~text () =
+    { code_origin; column; level; line; span; text }
 end
 
 module Compiler_warning = struct
@@ -888,6 +984,9 @@ module Compiler_warning = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ?column ?footers ?labels ?line ~text ~title () =
+    { code; column; footers; labels; line; text; title }
 end
 
 module Rule_approval_detail_response_approval_current_rule = struct
@@ -1090,6 +1189,37 @@ module Rule_approval_detail_response_approval = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.supersedes_approval_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~audit_log_id ?base_rule ~can_review ?cancelled_at ?cancelled_by
+      ~change_description ~change_type ?commit_message ?compiler_warnings
+      ?current_rule ~id ?proposed_changes ?rejection_reason ~requested_at
+      ~requested_by ?reviewed_at ~reviewer_scope ~revision_number ~rule_id
+      ~rule_name ~status ?superseded_by_approval_id ?supersedes_approval_id () =
+    {
+      audit_log_id;
+      base_rule;
+      can_review;
+      cancelled_at;
+      cancelled_by;
+      change_description;
+      change_type;
+      commit_message;
+      compiler_warnings;
+      current_rule;
+      id;
+      proposed_changes;
+      rejection_reason;
+      requested_at;
+      requested_by;
+      reviewed_at;
+      reviewer_scope;
+      revision_number;
+      rule_id;
+      rule_name;
+      status;
+      superseded_by_approval_id;
+      supersedes_approval_id;
+    }
 end
 
 module Rule_approval_detail_response = struct
@@ -1101,6 +1231,8 @@ module Rule_approval_detail_response = struct
     |> Jsont.Object.mem "approval" Rule_approval_detail_response_approval.jsont
          ~enc:(fun (r : t) -> r.approval)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~approval () = { approval }
 end
 
 module Resubmit_approval_request = struct
@@ -1137,6 +1269,9 @@ module Resubmit_approval_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.namespaces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?commit_message ?content ?description ?enabled ?name ?namespaces () =
+    { commit_message; content; description; enabled; name; namespaces }
 end
 
 module Resubmit_approval_response = struct
@@ -1179,6 +1314,16 @@ module Resubmit_approval_response = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.supersedes_approval_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~approval_id ~message ~requires_approval ~revision_number
+      ~supersedes_approval_id () =
+    {
+      approval_id;
+      message;
+      requires_approval;
+      revision_number;
+      supersedes_approval_id;
+    }
 end
 
 let list ~account_id ?status ?latest_only ?limit ?offset ?reviewer_scope

@@ -29,6 +29,9 @@ module Google_tag_gateway_config_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.set_up_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ~endpoint ~hide_original_ip ~measurement_id ?set_up_tag () =
+    { enabled; endpoint; hide_original_ip; measurement_id; set_up_tag }
 end
 
 module Google_tag_gateway_config = struct
@@ -58,6 +61,9 @@ module Google_tag_gateway_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.set_up_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ~endpoint ?hide_original_ip ~measurement_id ?set_up_tag () =
+    { enabled; endpoint; hide_original_ip; measurement_id; set_up_tag }
 end
 
 let get ~zone_id () =

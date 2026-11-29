@@ -11,6 +11,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> ?ms:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 [HelloWorldBinding]} *)

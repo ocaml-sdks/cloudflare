@@ -17,6 +17,9 @@ module Gateway_account_egress_cidr_geolocation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?city:string -> ?country:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -33,6 +36,15 @@ module Gateway_account_egress_cidr : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    geolocation:Gateway_account_egress_cidr_geolocation.t ->
+    ipv4:string ->
+    ipv4_colo_name:string ->
+    ipv6_cidr:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

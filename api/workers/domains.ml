@@ -60,6 +60,20 @@ module Domain = struct
     |> Jsont.Object.mem "zone_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(cert_id = "") ~enabled ?(environment = "") ~hostname ?(id = "")
+      ~previews_enabled ~service ~zone_id ~zone_name () =
+    {
+      cert_id;
+      enabled;
+      environment;
+      hostname;
+      id;
+      previews_enabled;
+      service;
+      zone_id;
+      zone_name;
+    }
 end
 
 module Update_body = struct
@@ -120,6 +134,20 @@ module Update_body = struct
     |> Jsont.Object.mem "zone_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(cert_id = "") ~enabled ?(environment = "") ~hostname ?(id = "")
+      ~previews_enabled ~service ~zone_id ~zone_name () =
+    {
+      cert_id;
+      enabled;
+      environment;
+      hostname;
+      id;
+      previews_enabled;
+      service;
+      zone_id;
+      zone_name;
+    }
 end
 
 let list ~account_id ?zone_id ?zone_name ?service ?hostname ?environment

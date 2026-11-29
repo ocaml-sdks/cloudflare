@@ -12,6 +12,8 @@ module Report_data_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.metrics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~metrics () = { metrics }
 end
 
 module Query = struct
@@ -51,6 +53,9 @@ module Query = struct
     |> Jsont.Object.mem "until" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dimensions ?filters ~limit ~metrics ~since ?sort ~until () =
+    { dimensions; filters; limit; metrics; since; sort; until }
 end
 
 module Report = struct
@@ -81,9 +86,12 @@ module Report = struct
          ~dec_absent:0. ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.mem "totals" Jsont.json ~enc:(fun (r : t) -> r.totals)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~data_lag ~max ~min ~query ~rows ~totals () =
+    { data; data_lag; max; min; query; rows; totals }
 end
 
-let get ~dns_firewall_id ~account_id ?metrics ?dimensions ?since ?until ?limit
+let get ~account_id ~dns_firewall_id ?metrics ?dimensions ?since ?until ?limit
     ?sort ?filters () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:

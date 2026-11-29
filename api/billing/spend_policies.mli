@@ -73,6 +73,16 @@ module Policy_current_state_enforcement : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    applied_generation:int64 ->
+    delivery_status:Policy_current_state_enforcement_delivery_status.t ->
+    desired_generation:int64 ->
+    desired_state:Policy_current_state_enforcement_desired_state.t ->
+    ?expires_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Threshold evaluation, not proof of an edge cap. No current active period yields no_current_period for enabled policies; failed aggregate reads yield unavailable for enabled policies. Disabled policies report disabled. Neither no_current_period nor unavailable implies a zero balance or below-limit state. Operators may disable current-state reads, in which case current_state is omitted. *)
@@ -111,6 +121,17 @@ module Policy_current_state : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?balance_cents:int64 ->
+    ?billing_period_end:string ->
+    ?billing_period_start:string ->
+    ?enforcement:Policy_current_state_enforcement.t ->
+    evaluated_at:string ->
+    status:Policy_current_state_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The product the policy applies to: [workers] or [durable_objects]. Each product's balance and policies are separate. Both products support [notification] and [usage_block] policies on create and update. *)
@@ -173,6 +194,21 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:int64 ->
+    action:Policy_action.t ->
+    ?current_state:Policy_current_state.t ->
+    enabled:bool ->
+    id:string ->
+    name:string ->
+    notification_email:string ->
+    product_id:Product_id.t ->
+    threshold_cents:int64 ->
+    version:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A spend policy as sent on create and on full replacement. Unknown fields and trailing JSON are rejected. Only the first 1 MiB of the body is read. *)
@@ -205,6 +241,17 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Policy_action.t ->
+    enabled:bool ->
+    name:string ->
+    ?notification_email:string ->
+    product_id:Product_id.t ->
+    threshold_cents:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -218,6 +265,9 @@ Example: [6f1c2b8e-3d4a-4f5b-9c6d-7e8f9a0b1c2d]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

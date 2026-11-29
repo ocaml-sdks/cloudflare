@@ -22,6 +22,10 @@ Example: [1000000000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bytes:int64 -> eyeball_id:string -> ?source_ips:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -30,6 +34,9 @@ module Token_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : token:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

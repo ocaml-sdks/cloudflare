@@ -44,6 +44,24 @@ module List_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:int ->
+    alert_enabled:bool ->
+    alert_rollup_enabled:bool ->
+    created_at:string ->
+    ?custom_threat_feed_id:int ->
+    id:int ->
+    name:string ->
+    query_json:string ->
+    rule_enabled:bool ->
+    ?rule_list_id:string ->
+    ?rule_scope:string ->
+    updated_at:string ->
+    user_email:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -69,6 +87,17 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alert_enabled:bool ->
+    ?alert_rollup_enabled:bool ->
+    name:string ->
+    query_json:string ->
+    ?rule_enabled:bool ->
+    ?rule_scope:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -107,7 +136,28 @@ module Create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:int ->
+    alert_enabled:bool ->
+    alert_rollup_enabled:bool ->
+    created_at:string ->
+    ?custom_threat_feed_id:int ->
+    id:int ->
+    name:string ->
+    query_json:string ->
+    rule_enabled:bool ->
+    ?rule_list_id:string ->
+    ?rule_scope:string ->
+    updated_at:string ->
+    user_email:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_response = Create_response
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-replace}. *)
 module Replace_body : sig
@@ -133,7 +183,27 @@ module Replace_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alert_enabled:bool ->
+    ?alert_rollup_enabled:bool ->
+    ?name:string ->
+    ?query_json:string ->
+    ?rule_enabled:bool ->
+    ?rule_scope:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Replace_response = Create_response
+(** Response of {!val-replace}. *)
+
+module Update_body = Replace_body
+(** Request body of {!val-update}. *)
+
+module Update_response = Create_response
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -170,7 +240,7 @@ val get :
   account_id:string ->
   query_id:int ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Get_response.t Cloudflare_runtime.op
 (** Get a saved event query.
 
 Returns a saved event query by its ID.
@@ -188,7 +258,7 @@ val replace :
   query_id:int ->
   body:Replace_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Replace_response.t Cloudflare_runtime.op
 (** Update a saved event query.
 
 Updates the given fields of a saved event query.
@@ -204,9 +274,9 @@ Updates the given fields of a saved event query.
 val update :
   account_id:string ->
   query_id:int ->
-  body:Replace_body.t ->
+  body:Update_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update a saved event query.
 
 Updates the given fields of a saved event query.

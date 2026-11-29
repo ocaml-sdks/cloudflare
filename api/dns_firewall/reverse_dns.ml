@@ -13,6 +13,8 @@ module Dns_firewall_reverse_dns_response_with_ptr = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ptr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ptr () = { ptr }
 end
 
 module Dns_firewall_reverse_dns_patch = struct
@@ -25,9 +27,11 @@ module Dns_firewall_reverse_dns_patch = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ptr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ptr () = { ptr }
 end
 
-let get ~dns_firewall_id ~account_id () =
+let get ~account_id ~dns_firewall_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -44,7 +48,7 @@ let get ~dns_firewall_id ~account_id () =
             Dns_firewall_reverse_dns_response_with_ptr.jsont))
     ()
 
-let edit ~dns_firewall_id ~account_id ~body () =
+let edit ~account_id ~dns_firewall_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""

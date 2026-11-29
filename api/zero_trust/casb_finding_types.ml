@@ -130,6 +130,8 @@ module Base_finding_type_category = struct
     |> Jsont.Object.mem "type" Finding_category_type_enum.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~observation ~product ~type_ () = { observation; product; type_ }
 end
 
 module Base_finding_type_origin = struct
@@ -282,6 +284,30 @@ module Base_finding_type = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?applies_to_all_integrations ?asset_class ?asset_vendor ~category
+      ?created_at ?description ?expression ?(id = "") ?integration_ids
+      ?match_count ~name ?origin ?quarantined ~severity ?updated_at
+      ?(vendor = "") ?version () =
+    {
+      applies_to_all_integrations;
+      asset_class;
+      asset_vendor;
+      category;
+      created_at;
+      description;
+      expression;
+      id;
+      integration_ids;
+      match_count;
+      name;
+      origin;
+      quarantined;
+      severity;
+      updated_at;
+      vendor;
+      version;
+    }
 end
 
 module Finding_type_vendors_enum = struct
@@ -556,6 +582,19 @@ module Create_finding_type_request = struct
     |> Jsont.Object.mem "severity" Base_finding_type_severity.jsont
          ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~applies_to_all_integrations ~asset_class ~asset_vendor ~description
+      ~expression ?integration_ids ~name ~severity () =
+    {
+      applies_to_all_integrations;
+      asset_class;
+      asset_vendor;
+      description;
+      expression;
+      integration_ids;
+      name;
+      severity;
+    }
 end
 
 module Custom_finding_type_response = struct
@@ -663,6 +702,30 @@ module Custom_finding_type_response = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~applies_to_all_integrations ~asset_class ~asset_vendor ~category
+      ?(created_at = "") ?description ~expression ?(id = "") ?integration_ids
+      ?match_count ~name ~origin ?quarantined ~severity ?(updated_at = "")
+      ?(vendor = "") ?(version = 0) () =
+    {
+      applies_to_all_integrations;
+      asset_class;
+      asset_vendor;
+      category;
+      created_at;
+      description;
+      expression;
+      id;
+      integration_ids;
+      match_count;
+      name;
+      origin;
+      quarantined;
+      severity;
+      updated_at;
+      vendor;
+      version;
+    }
 end
 
 module Finding_type_validation_error = struct
@@ -696,6 +759,9 @@ module Finding_type_validation_error = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code ?column ~detail ?field ?line ~message () =
+    { code; column; detail; field; line; message }
 end
 
 module Validate_finding_type_result = struct
@@ -712,6 +778,8 @@ module Validate_finding_type_result = struct
     |> Jsont.Object.mem "valid" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.valid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~valid () = { errors; valid }
 end
 
 module Update_finding_type_request_severity = struct
@@ -774,6 +842,16 @@ module Update_finding_type_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~applies_to_all_integrations ?description ?integration_ids ?name
+      ?severity () =
+    {
+      applies_to_all_integrations;
+      description;
+      integration_ids;
+      name;
+      severity;
+    }
 end
 
 let list ~account_id ?page ?per_page ?vendors ?types ?origins ?severities

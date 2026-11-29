@@ -18,6 +18,9 @@ module Ases_result_asns_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : asn:int -> v4_24s:int -> v6_48s:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ases}. *)
@@ -31,6 +34,15 @@ module Ases_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    anchor_ts:string ->
+    asns:Ases_result_asns_item.t list ->
+    ?country:string ->
+    metric:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Ranking metric: IPv4 /24 count or IPv6 /48 count. *)

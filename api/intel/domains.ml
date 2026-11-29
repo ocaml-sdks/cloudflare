@@ -12,6 +12,8 @@ module Additional_information = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suspected_malware_family)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?suspected_malware_family () = { suspected_malware_family }
 end
 
 module Application = struct
@@ -26,6 +28,8 @@ module Application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name () = { id; name }
 end
 
 module Content_categories_item = struct
@@ -48,6 +52,8 @@ module Content_categories_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name ?super_category_id () = { id; name; super_category_id }
 end
 
 module Category_with_super_category_id = struct
@@ -70,6 +76,8 @@ module Category_with_super_category_id = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name ?super_category_id () = { id; name; super_category_id }
 end
 
 module Resolves_to_ref = struct
@@ -84,6 +92,8 @@ module Resolves_to_ref = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?value () = { id; value }
 end
 
 module Domain = struct
@@ -170,6 +180,23 @@ module Domain = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risk_types)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?additional_information ?application ?content_categories ?domain
+      ?inherited_content_categories ?inherited_from ?inherited_risk_types
+      ?popularity_rank ?resolves_to_refs ?risk_score ?risk_types () =
+    {
+      additional_information;
+      application;
+      content_categories;
+      domain;
+      inherited_content_categories;
+      inherited_from;
+      inherited_risk_types;
+      popularity_rank;
+      resolves_to_refs;
+      risk_score;
+      risk_types;
+    }
 end
 
 let get ~account_id ?domain ?skip_dns ?skip_ranking () =

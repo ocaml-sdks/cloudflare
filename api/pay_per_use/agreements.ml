@@ -36,6 +36,10 @@ module Ppu_agreement = struct
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?price_usd_microcents ~publisher_id ~publisher_name
+      ~status () =
+    { created_at; price_usd_microcents; publisher_id; publisher_name; status }
 end
 
 module Ppu_agreements = struct
@@ -48,6 +52,8 @@ module Ppu_agreements = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.agreements)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~agreements () = { agreements }
 end
 
 module Ppu_agreement_request = struct
@@ -64,6 +70,9 @@ module Ppu_agreement_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.publisher_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?price_usd_microcents ~publisher_id () =
+    { price_usd_microcents; publisher_id }
 end
 
 let list ~account_id ?page ?per_page () =

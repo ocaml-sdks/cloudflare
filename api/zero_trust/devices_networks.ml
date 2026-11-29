@@ -15,6 +15,8 @@ module Tls_config_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.tls_sockaddr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?sha256 ~tls_sockaddr () = { sha256; tls_sockaddr }
 end
 
 module Schemas_config_response = struct
@@ -64,6 +66,9 @@ module Device_managed_networks = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ?name ?network_id ?type_ () =
+    { config; name; network_id; type_ }
 end
 
 module Tls_config_request = struct
@@ -79,6 +84,8 @@ module Tls_config_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.tls_sockaddr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?sha256 ~tls_sockaddr () = { sha256; tls_sockaddr }
 end
 
 module Schemas_config_request = struct
@@ -117,6 +124,8 @@ module Create_body = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config ~name ~type_ () = { config; name; type_ }
 end
 
 module Update_body = struct
@@ -139,6 +148,8 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ?name ?type_ () = { config; name; type_ }
 end
 
 let list ~account_id () =
@@ -176,7 +187,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Device_managed_networks.jsont))
     ()
 
-let get ~network_id ~account_id () =
+let get ~account_id ~network_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -191,7 +202,7 @@ let get ~network_id ~account_id () =
          (Cloudflare_runtime.result_jsont Device_managed_networks.jsont))
     ()
 
-let update ~network_id ~account_id ~body () =
+let update ~account_id ~network_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -207,7 +218,7 @@ let update ~network_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Device_managed_networks.jsont))
     ()
 
-let delete ~network_id ~account_id () =
+let delete ~account_id ~network_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

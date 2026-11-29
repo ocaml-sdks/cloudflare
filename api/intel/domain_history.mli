@@ -17,6 +17,9 @@ module Domain_history_categorizations_item_categories_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:int -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [categorizations] member of {!Domain_history.t}. *)
@@ -31,6 +34,14 @@ module Domain_history_categorizations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?categories:Domain_history_categorizations_item_categories_item.t list ->
+    ?end_:string ->
+    ?start:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -42,6 +53,13 @@ module Domain_history : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?categorizations:Domain_history_categorizations_item.t list ->
+    ?domain:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

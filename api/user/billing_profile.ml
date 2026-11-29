@@ -241,6 +241,56 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zipcode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_type ?address ?address2 ?balance ?card_expiry_month
+      ?card_expiry_year ?card_number ?city ?company ?country ?created_on
+      ?device_data ?edited_on ?enterprise_billing_email
+      ?enterprise_primary_email ?first_name ?id ?is_partner ?last_name
+      ?next_bill_date ?payment_address ?payment_address2 ?payment_city
+      ?payment_country ?payment_email ?payment_first_name ?payment_gateway
+      ?payment_last_name ?payment_nonce ?payment_state ?payment_zipcode
+      ?primary_email ?state ?tax_id_type ?telephone ?validation_code ?vat
+      ?zipcode () =
+    {
+      account_type;
+      address;
+      address2;
+      balance;
+      card_expiry_month;
+      card_expiry_year;
+      card_number;
+      city;
+      company;
+      country;
+      created_on;
+      device_data;
+      edited_on;
+      enterprise_billing_email;
+      enterprise_primary_email;
+      first_name;
+      id;
+      is_partner;
+      last_name;
+      next_bill_date;
+      payment_address;
+      payment_address2;
+      payment_city;
+      payment_country;
+      payment_email;
+      payment_first_name;
+      payment_gateway;
+      payment_last_name;
+      payment_nonce;
+      payment_state;
+      payment_zipcode;
+      primary_email;
+      state;
+      tax_id_type;
+      telephone;
+      validation_code;
+      vat;
+      zipcode;
+    }
 end
 
 let get () =

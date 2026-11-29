@@ -27,6 +27,10 @@ module List_tokens_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.owner_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?build_token_name ?build_token_uuid ?cloudflare_token_id ?owner_type
+      () =
+    { build_token_name; build_token_uuid; cloudflare_token_id; owner_type }
 end
 
 module Create_build_token_request = struct
@@ -50,6 +54,9 @@ module Create_build_token_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.cloudflare_token_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~build_token_name ~build_token_secret ~cloudflare_token_id () =
+    { build_token_name; build_token_secret; cloudflare_token_id }
 end
 
 module Create_build_token_response = struct
@@ -77,6 +84,10 @@ module Create_build_token_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.owner_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?build_token_name ?build_token_uuid ?cloudflare_token_id ?owner_type
+      () =
+    { build_token_name; build_token_uuid; cloudflare_token_id; owner_type }
 end
 
 module Delete_result = struct

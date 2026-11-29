@@ -11,6 +11,8 @@ module Activity_log_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Notification_settings = struct
@@ -38,6 +40,9 @@ module Notification_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.support_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?include_context ?msg ?support_url () =
+    { enabled; include_context; msg; support_url }
 end
 
 module Anti_virus_settings = struct
@@ -76,6 +81,15 @@ module Anti_virus_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notification_settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled_download_phase ?enabled_upload_phase ?fail_closed
+      ?notification_settings () =
+    {
+      enabled_download_phase;
+      enabled_upload_phase;
+      fail_closed;
+      notification_settings;
+    }
 end
 
 module Block_page_settings_mode = struct
@@ -199,6 +213,27 @@ module Block_page_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?background_color ?enabled ?footer_text ?header_text ?include_context
+      ?logo_path ?mailto_address ?mailto_subject ?mode ?name ?read_only
+      ?source_account ?suppress_footer ?target_uri ?version () =
+    {
+      background_color;
+      enabled;
+      footer_text;
+      header_text;
+      include_context;
+      logo_path;
+      mailto_address;
+      mailto_subject;
+      mode;
+      name;
+      read_only;
+      source_account;
+      suppress_footer;
+      target_uri;
+      version;
+    }
 end
 
 module Body_scanning_settings_inspection_mode = struct
@@ -230,6 +265,8 @@ module Body_scanning_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.inspection_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?inspection_mode () = { inspection_mode }
 end
 
 module Browser_isolation_settings = struct
@@ -250,6 +287,9 @@ module Browser_isolation_settings = struct
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.url_browser_isolation_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?non_identity_enabled ?url_browser_isolation_enabled () =
+    { non_identity_enabled; url_browser_isolation_enabled }
 end
 
 module Certificate_settings = struct
@@ -260,6 +300,8 @@ module Certificate_settings = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Custom_certificate_settings = struct
@@ -286,6 +328,9 @@ module Custom_certificate_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?binding_status ?enabled ?id ?updated_at () =
+    { binding_status; enabled; id; updated_at }
 end
 
 module Extended_email_matching = struct
@@ -313,6 +358,9 @@ module Extended_email_matching = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?read_only ?source_account ?version () =
+    { enabled; read_only; source_account; version }
 end
 
 module Fips_settings = struct
@@ -324,6 +372,8 @@ module Fips_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?tls () = { tls }
 end
 
 module Host_selector_settings = struct
@@ -335,6 +385,8 @@ module Host_selector_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Inspection_settings_mode = struct
@@ -364,6 +416,8 @@ module Inspection_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mode () = { mode }
 end
 
 module Protocol_detection = struct
@@ -375,6 +429,8 @@ module Protocol_detection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Tls_settings = struct
@@ -386,6 +442,8 @@ module Tls_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Region_setting = struct
@@ -403,6 +461,8 @@ module Region_setting = struct
     |> Jsont.Object.mem "tls_decrypt" (Jsont.option Tls_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tls_decrypt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?certificate ?tls_decrypt () = { certificate; tls_decrypt }
 end
 
 module Sandbox_fallback_action = struct
@@ -433,6 +493,8 @@ module Sandbox = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fallback_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?fallback_action () = { enabled; fallback_action }
 end
 
 module Get_result_settings = struct
@@ -550,6 +612,29 @@ module Get_result_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tls_decrypt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?activity_log ?antivirus ?block_page ?body_scanning
+      ?browser_isolation ?certificate ?custom_certificate
+      ?extended_email_matching ?fips ?host_selector ?inspection ?max_ttl_secs
+      ?protocol_detection ?regions ?sandbox ?tls_decrypt () =
+    {
+      activity_log;
+      antivirus;
+      block_page;
+      body_scanning;
+      browser_isolation;
+      certificate;
+      custom_certificate;
+      extended_email_matching;
+      fips;
+      host_selector;
+      inspection;
+      max_ttl_secs;
+      protocol_detection;
+      regions;
+      sandbox;
+      tls_decrypt;
+    }
 end
 
 module Get_result = struct
@@ -572,6 +657,9 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?created_at ?updated_at () =
+    { settings; created_at; updated_at }
 end
 
 module Gateway_account_settings = struct
@@ -584,7 +672,12 @@ module Gateway_account_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings () = { settings }
 end
+
+module Update_result = Get_result
+module Edit_result = Get_result
 
 let get ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -612,7 +705,7 @@ let update ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Gateway_account_settings.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let edit ~account_id ~body () =
@@ -627,7 +720,7 @@ let edit ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Gateway_account_settings.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()
 
 (** {1 Subgroups} *)

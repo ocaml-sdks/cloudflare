@@ -35,6 +35,8 @@ module Rule_catchall_action = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ?value () = { type_; value }
 end
 
 module Rule_catchall_matcher = struct
@@ -45,6 +47,8 @@ module Rule_catchall_matcher = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Rule_source = struct
@@ -103,6 +107,9 @@ module Catch_all_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?actions ?enabled ?id ?matchers ?name ?source ?tag () =
+    { actions; enabled; id; matchers; name; source; tag }
 end
 
 module Update_catch_all_rule_properties = struct
@@ -141,6 +148,9 @@ module Update_catch_all_rule_properties = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ?enabled ~matchers ?name ?owner_worker_tag ?source () =
+    { actions; enabled; matchers; name; owner_worker_tag; source }
 end
 
 let get ~zone_id () =

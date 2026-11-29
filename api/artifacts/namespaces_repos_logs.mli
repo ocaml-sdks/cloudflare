@@ -14,6 +14,9 @@ module Get_item_author : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -31,6 +34,19 @@ module Get_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    author:Get_item_author.t ->
+    authored_at:int64 ->
+    committed_at:int64 ->
+    committer:Get_item_author.t ->
+    hash:string ->
+    message:string ->
+    parents:string list ->
+    tree_hash:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

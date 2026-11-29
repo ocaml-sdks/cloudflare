@@ -13,6 +13,8 @@ module Query = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.params)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~query ?params () = { query; params }
 end
 
 module Statistics = struct
@@ -30,6 +32,9 @@ module Statistics = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.bytes_read)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~elapsed_ms ~rows_read ~bytes_read () =
+    { elapsed_ms; rows_read; bytes_read }
 end
 
 module Query_result = struct
@@ -47,6 +52,8 @@ module Query_result = struct
     |> Jsont.Object.mem "statistics" Statistics.jsont ~enc:(fun (r : t) ->
         r.statistics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~rows ~statistics () = { data; rows; statistics }
 end
 
 type t = Js_of_ocaml.Js.Unsafe.any

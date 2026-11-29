@@ -27,6 +27,9 @@ module Audit_log_action = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?result ?time ?type_ () =
+    { description; result; time; type_ }
 end
 
 module Audit_logs_v2_org_actor_context = struct
@@ -120,6 +123,9 @@ module Audit_logs_v2_org_actor = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?context ?email ?id ?ip_address ?token_id ?token_name ?type_ () =
+    { context; email; id; ip_address; token_id; token_name; type_ }
 end
 
 module Audit_logs_v2_org_organization = struct
@@ -131,6 +137,8 @@ module Audit_logs_v2_org_organization = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Audit_log_raw = struct
@@ -162,6 +170,9 @@ module Audit_log_raw = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_agent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cf_ray_id ?method_ ?status_code ?uri ?user_agent () =
+    { cf_ray_id; method_; status_code; uri; user_agent }
 end
 
 module Audit_logs_v2_org_resource = struct
@@ -197,6 +208,9 @@ module Audit_logs_v2_org_resource = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?product ?request ?response ?scope ?type_ () =
+    { id; product; request; response; scope; type_ }
 end
 
 module Audit_logs_v2_org = struct
@@ -234,6 +248,9 @@ module Audit_logs_v2_org = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action ?actor ?id ?organization ?raw ?resource () =
+    { action; actor; id; organization; raw; resource }
 end
 
 module Get_action_result_item = struct

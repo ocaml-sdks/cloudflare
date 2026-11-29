@@ -16,6 +16,9 @@ module App_settings_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.skip_interstitial)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_iframe ?skip_interstitial () =
+    { allow_iframe; skip_interstitial }
 end
 
 module App_settings_response = struct
@@ -32,6 +35,9 @@ module App_settings_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.skip_interstitial)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_iframe ?skip_interstitial () =
+    { allow_iframe; skip_interstitial }
 end
 
 module Update_account_or_zone = struct
@@ -52,7 +58,7 @@ module Update_account_or_zone = struct
       Jsont.string
 end
 
-let update ~account_or_zone ~app_id ~account_or_zone_id ~body () =
+let update ~account_or_zone ~account_or_zone_id ~app_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -72,7 +78,7 @@ let update ~account_or_zone ~app_id ~account_or_zone_id ~body () =
          (Cloudflare_runtime.result_jsont App_settings_response.jsont))
     ()
 
-let edit ~account_or_zone ~app_id ~account_or_zone_id ~body () =
+let edit ~account_or_zone ~account_or_zone_id ~app_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""

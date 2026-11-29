@@ -14,6 +14,9 @@ module Data_tag_template : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -27,6 +30,15 @@ module Data_tag_category_template : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    id:string ->
+    name:string ->
+    tags:Data_tag_template.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

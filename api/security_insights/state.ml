@@ -16,6 +16,9 @@ module Account_state_response = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.scans_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~recent_dormant_reactivation ~scans_enabled () =
+    { recent_dormant_reactivation; scans_enabled }
 end
 
 module Update_account_state_request = struct
@@ -28,6 +31,8 @@ module Update_account_state_request = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.scans_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~scans_enabled () = { scans_enabled }
 end
 
 let get ~account_id () =

@@ -107,6 +107,8 @@ module Base_condition = struct
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.mem "value" Json_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attribute ~operator ~value () = { attribute; operator; value }
 end
 
 module Logical_condition4_logical_operator = struct
@@ -137,6 +139,8 @@ module Logical_condition4 = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition4 = struct
@@ -191,6 +195,8 @@ module Logical_condition3 = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition3 = struct
@@ -245,6 +251,8 @@ module Logical_condition2 = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition2 = struct
@@ -299,6 +307,8 @@ module Logical_condition1 = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition1 = struct
@@ -353,6 +363,8 @@ module Logical_condition = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition = struct
@@ -403,6 +415,8 @@ module Rule_rollout = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.percentage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attribute ~percentage () = { attribute; percentage }
 end
 
 module Rule = struct
@@ -430,6 +444,9 @@ module Rule = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.serve_variation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~conditions ~priority ?rollout ~serve_variation () =
+    { conditions; priority; rollout; serve_variation }
 end
 
 module Flag_type = struct
@@ -524,6 +541,21 @@ module Flag = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.variations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default_variation ?description ~enabled ~key ?metadata ~rules ~type_
+      ?updated_at ?updated_by ~variations () =
+    {
+      default_variation;
+      description;
+      enabled;
+      key;
+      metadata;
+      rules;
+      type_;
+      updated_at;
+      updated_by;
+      variations;
+    }
 end
 
 module Changelog_entry_Update_diff_value = struct
@@ -539,6 +571,8 @@ module Changelog_entry_Update_diff_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?from ?to_ () = { from; to_ }
 end
 
 module Changelog_entry_Update = struct
@@ -554,6 +588,8 @@ module Changelog_entry_Update = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.diff)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~diff () = { diff }
 end
 
 module Changelog_entry = struct
@@ -616,6 +652,8 @@ module Changelog_entry = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~after ~flag_key ~event () = { after; flag_key; event }
 end
 
 let list ~account_id ~app_id ~flag_key ?limit ?cursor () =

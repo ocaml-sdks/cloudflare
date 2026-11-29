@@ -61,6 +61,19 @@ module Address_maps = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_delete ?can_modify_ips ?created_at ?default_sni ?description
+      ?enabled ?id ?modified_at () =
+    {
+      can_delete;
+      can_modify_ips;
+      created_at;
+      default_sni;
+      description;
+      enabled;
+      id;
+      modified_at;
+    }
 end
 
 module Kind = struct
@@ -92,6 +105,8 @@ module Address_maps_membership_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?identifier ?kind () = { identifier; kind }
 end
 
 module Create_body = struct
@@ -121,6 +136,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.memberships)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?enabled ?ips ?memberships () =
+    { description; enabled; ips; memberships }
 end
 
 module Address_maps_ip = struct
@@ -136,6 +154,8 @@ module Address_maps_ip = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?ip () = { created_at; ip }
 end
 
 module Address_maps_membership = struct
@@ -163,6 +183,9 @@ module Address_maps_membership = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_delete ?created_at ?identifier ?kind () =
+    { can_delete; created_at; identifier; kind }
 end
 
 module Create_result = struct
@@ -238,7 +261,24 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.memberships)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_delete ?can_modify_ips ?created_at ?default_sni ?description
+      ?enabled ?id ?modified_at ?ips ?memberships () =
+    {
+      can_delete;
+      can_modify_ips;
+      created_at;
+      default_sni;
+      description;
+      enabled;
+      id;
+      modified_at;
+      ips;
+      memberships;
+    }
 end
+
+module Get_result = Create_result
 
 module Edit_body = struct
   type t = {
@@ -260,6 +300,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_sni ?description ?enabled () =
+    { default_sni; description; enabled }
 end
 
 let list ~account_id () =
@@ -297,7 +340,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let get ~address_map_id ~account_id () =
+let get ~account_id ~address_map_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -309,10 +352,10 @@ let get ~address_map_id ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let edit ~address_map_id ~account_id ~body () =
+let edit ~account_id ~address_map_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -328,7 +371,7 @@ let edit ~address_map_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Address_maps.jsont))
     ()
 
-let delete ~address_map_id ~account_id () =
+let delete ~account_id ~address_map_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

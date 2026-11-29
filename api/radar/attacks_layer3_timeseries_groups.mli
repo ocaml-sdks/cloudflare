@@ -108,6 +108,20 @@ module Bitrate_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:
+      Bitrate_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:Bitrate_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Bitrate_result_meta.t}. *)
@@ -120,6 +134,13 @@ module Bitrate_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Bitrate_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Bitrate_result_meta.t}. *)
@@ -137,6 +158,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -171,6 +195,9 @@ module Bitrate_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -189,6 +216,17 @@ module Bitrate_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    agg_interval:Bitrate_result_meta_agg_interval.t ->
+    confidence_info:Bitrate_result_meta_confidence_info.t ->
+    date_range:Bitrate_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Bitrate_result_meta_normalization.t ->
+    units:Bitrate_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Bitrate_result.t}. *)
@@ -204,6 +242,17 @@ module Bitrate_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    over_100_gbps:string list ->
+    under_500_mbps:string list ->
+    v10_gbps_to_100_gbps:string list ->
+    v1_gbps_to_10_gbps:string list ->
+    v500_mbps_to_1_gbps:string list ->
+    timestamps:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bitrate}. *)
@@ -215,6 +264,10 @@ module Bitrate_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bitrate_result_meta.t -> serie_0:Bitrate_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
@@ -337,6 +390,18 @@ module Duration_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    over_3_hours:string list ->
+    under_10_mins:string list ->
+    v10_mins_to_20_mins:string list ->
+    v1_hour_to_3_hours:string list ->
+    v20_mins_to_40_mins:string list ->
+    v40_mins_to_1_hour:string list ->
+    timestamps:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-duration}. *)
@@ -348,6 +413,10 @@ module Duration_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bitrate_result_meta.t -> serie_0:Duration_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Industry_result.t}. *)
@@ -356,6 +425,9 @@ module Industry_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-industry}. *)
@@ -370,6 +442,10 @@ module Industry_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bitrate_result_meta.t -> serie_0:Industry_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Ip_version_result.t}. *)
@@ -382,6 +458,14 @@ module Ip_version_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    i_pv4:string list ->
+    i_pv6:string list ->
+    timestamps:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ip_version}. *)
@@ -393,6 +477,13 @@ module Ip_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bitrate_result_meta.t ->
+    serie_0:Ip_version_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Protocol_result.t}. *)
@@ -407,6 +498,16 @@ module Protocol_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    gre:string list ->
+    icmp:string list ->
+    tcp:string list ->
+    udp:string list ->
+    timestamps:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-protocol}. *)
@@ -418,6 +519,10 @@ module Protocol_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bitrate_result_meta.t -> serie_0:Protocol_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Vector_result.t}. *)
@@ -426,6 +531,9 @@ module Vector_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-vector}. *)
@@ -440,6 +548,10 @@ module Vector_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bitrate_result_meta.t -> serie_0:Vector_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Vertical_result.t}. *)
@@ -448,6 +560,9 @@ module Vertical_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-vertical}. *)
@@ -462,6 +577,10 @@ module Vertical_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bitrate_result_meta.t -> serie_0:Vertical_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

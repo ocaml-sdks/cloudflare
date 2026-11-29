@@ -21,6 +21,9 @@ module New_predefined_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> entry_id:string -> ?profile_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -36,6 +39,17 @@ module Integration_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    enabled:bool ->
+    id:string ->
+    name:string ->
+    ?profile_id:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -44,6 +58,9 @@ module Predefined_entry_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

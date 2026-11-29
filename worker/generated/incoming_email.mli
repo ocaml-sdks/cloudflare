@@ -12,6 +12,9 @@ module Send_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : message_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An Email Address *)
@@ -20,6 +23,9 @@ module Address : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> email:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Reply_message_builder_from : sig
@@ -47,6 +53,9 @@ module Attachment_Attachment : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?content_id:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Attachment_Inline : sig
@@ -54,6 +63,9 @@ module Attachment_Inline : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : content_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A file attachment for an email message *)
@@ -75,6 +87,15 @@ module Attachment : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    filename:string ->
+    type_:string ->
+    content:Attachment_content.t ->
+    disposition:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Fields shared by all composed emails (no recipients). Used directly by
@@ -93,6 +114,18 @@ module Reply_message_builder : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    from:Reply_message_builder_from.t ->
+    subject:string ->
+    ?reply_to:Reply_message_builder_from.t ->
+    ?headers:string Cloudflare_runtime.String_map.t ->
+    ?text:string ->
+    ?html:string ->
+    ?attachments:Attachment.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 [ForwardableEmailMessage]} *)

@@ -18,6 +18,9 @@ module Send_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : instance_id:string -> timestamp:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -25,10 +28,10 @@ end
     Each function describes a request; run it with a transport. *)
 
 val send :
+  account_id:string ->
   workflow_name:string ->
   instance_id:string ->
   event_type:string ->
-  account_id:string ->
   body:Jsont.json ->
   unit ->
   Send_result.t Cloudflare_runtime.op

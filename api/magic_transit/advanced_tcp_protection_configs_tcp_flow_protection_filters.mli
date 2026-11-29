@@ -26,6 +26,16 @@ Example: [ip.dst in { 192.0.2.0/24 198.51.100.0/24 } and tcp.srcport in { 80 443
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_on:string ->
+    expression:string ->
+    id:string ->
+    mode:string ->
+    modified_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -41,6 +51,9 @@ Example: [ip.dst in { 192.0.2.0/24 198.51.100.0/24 } and tcp.srcport in { 80 443
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : expression:string -> mode:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -56,6 +69,9 @@ Example: [ip.dst in { 192.0.2.0/24 198.51.100.0/24 } and tcp.srcport in { 80 443
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?expression:string -> ?mode:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

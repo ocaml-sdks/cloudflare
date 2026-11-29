@@ -83,6 +83,16 @@ Example: [example-bucket]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?creation_date:string ->
+    ?jurisdiction:Jurisdiction.t ->
+    ?location:Bucket_location.t ->
+    ?name:string ->
+    ?storage_class:Storage_class.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -91,6 +101,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : buckets:Bucket.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Direction to order buckets. *)
@@ -143,6 +156,14 @@ Example: [example-bucket]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?location_hint:Bucket_location.t ->
+    name:string ->
+    ?storage_class:Storage_class.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -265,8 +286,8 @@ Changes the default storage class for newly uploaded objects in an existing R2 b
 @param cf_r2_storage_class Storage class for newly uploaded objects, unless specified otherwise. *)
 
 val delete :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
   unit ->
   unit Cloudflare_runtime.op
@@ -278,9 +299,9 @@ Deletes an empty R2 bucket and its configuration. The bucket must have no object
 
 {b Accepted API token permissions} (at least one required){b :} Auto Rag Write Run Engine, Workers R2 Storage Write.
 
-@param bucket_name Name of the bucket.
-
 @param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 

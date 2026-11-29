@@ -64,8 +64,8 @@ List all region mappings.
 @param country_code_a2 Two-letter alpha-2 country code followed in ISO 3166-1. *)
 
 val get :
-  region_id:Region_code.t ->
   account_id:string ->
+  region_id:Region_code.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Get Region.
@@ -76,6 +76,6 @@ Get a single region mapping.
 
 {b Accepted API token permissions} (at least one required){b :} Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read.
 
-@param region_id A list of Cloudflare regions. WNAM: Western North America, ENAM: Eastern North America, WEU: Western Europe, EEU: Eastern Europe, NSAM: Northern South America, SSAM: Southern South America, OC: Oceania, ME: Middle East, NAF: North Africa, SAF: South Africa, SAS: Southern Asia, SEAS: South East Asia, NEAS: North East Asia).
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param region_id A list of Cloudflare regions. WNAM: Western North America, ENAM: Eastern North America, WEU: Western Europe, EEU: Eastern Europe, NSAM: Northern South America, SSAM: Southern South America, OC: Oceania, ME: Middle East, NAF: North Africa, SAF: South Africa, SAS: Southern Asia, SEAS: South East Asia, NEAS: North East Asia). *)

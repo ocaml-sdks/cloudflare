@@ -30,6 +30,19 @@ module Permission_group_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category:string ->
+    ?deprecated:string ->
+    ?description:string ->
+    ?editable:string ->
+    ?eol_at:string ->
+    ?label:string ->
+    ?scopes:string ->
+    ?visibility:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A named group of permissions that map to a group of operations against resources. *)
@@ -52,6 +65,10 @@ Example: [Load Balancer]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string -> ?meta:Permission_group_meta.t -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

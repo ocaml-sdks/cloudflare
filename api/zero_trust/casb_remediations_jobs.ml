@@ -85,6 +85,8 @@ module Remediation_job_asset_category = struct
     |> Jsont.Object.mem "vendor" Vendors_display_name_enum.jsont
          ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~service ~type_ ~vendor () = { service; type_; vendor }
 end
 
 module Remediation_job_asset_field_value = struct
@@ -134,6 +136,8 @@ module Remediation_job_asset_field = struct
     |> Jsont.Object.mem "value" Remediation_job_asset_field_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?link ~name ~value () = { link; name; value }
 end
 
 module Remediation_job_asset = struct
@@ -168,6 +172,9 @@ module Remediation_job_asset = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~category ~external_id ~fields ~id ?link ~name () =
+    { category; external_id; fields; id; link; name }
 end
 
 module Remediation_job_status_enum = struct
@@ -311,6 +318,26 @@ module Remediation_job = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.triggered_by_user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asset ~created_at ~finding_id ~finding_instance_id ~finding_type_id
+      ~finding_type_name ~id ~integration_name ~last_updated ~remediation_type
+      ~status ?triggered_by_actor ?triggered_by_id ~triggered_by_user () =
+    {
+      asset;
+      created_at;
+      finding_id;
+      finding_instance_id;
+      finding_type_id;
+      finding_type_name;
+      id;
+      integration_name;
+      last_updated;
+      remediation_type;
+      status;
+      triggered_by_actor;
+      triggered_by_id;
+      triggered_by_user;
+    }
 end
 
 module Remediation_job_actor_type_enum = struct
@@ -391,6 +418,9 @@ module Remediation_jobs_create_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.remediation_type_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~finding_instance_ids ~remediation_type_id () =
+    { finding_instance_ids; remediation_type_id }
 end
 
 module Remediation_job_failure = struct
@@ -405,6 +435,8 @@ module Remediation_job_failure = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.finding_instance_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~error ~finding_instance_id () = { error; finding_instance_id }
 end
 
 module Create_result = struct
@@ -426,6 +458,8 @@ module Create_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.failed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~failed () = { created; failed }
 end
 
 module Direction_enum = struct
@@ -486,6 +520,8 @@ module Remediation_jobs_export_order_filter_request = struct
          Remediation_jobs_export_order_filter_request_name.jsont
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~direction ~name () = { direction; name }
 end
 
 module Remediation_jobs_export_filter_request = struct
@@ -532,6 +568,10 @@ module Remediation_jobs_export_filter_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?integration_id ?max_updated_at ?min_updated_at ?orders ?search
+      ?status () =
+    { integration_id; max_updated_at; min_updated_at; orders; search; status }
 end
 
 module Status_enum = struct
@@ -636,6 +676,10 @@ module Export_job = struct
     |> Jsont.Object.mem "user_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?download_url ?errors ?file_name ?file_path ~id ~status ~type_
+      ~user_id () =
+    { download_url; errors; file_name; file_path; id; status; type_; user_id }
 end
 
 let list ~account_id ?cursor ?page ?per_page ?search ?min_updated_at

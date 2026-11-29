@@ -76,6 +76,23 @@ module List_result_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.secret_preview)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~alias ~default_config ~gateway_id ~id ?last_used_at ~modified_at
+      ~provider_slug ?rate_limit ?rate_limit_period ~secret_id ~secret_preview
+      () =
+    {
+      alias;
+      default_config;
+      gateway_id;
+      id;
+      last_used_at;
+      modified_at;
+      provider_slug;
+      rate_limit;
+      rate_limit_period;
+      secret_id;
+      secret_preview;
+    }
 end
 
 module Create_body = struct
@@ -130,6 +147,18 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~alias ~default_config ~provider_slug ?rate_limit ?rate_limit_period
+      ?secret ?secret_id () =
+    {
+      alias;
+      default_config;
+      provider_slug;
+      rate_limit;
+      rate_limit_period;
+      secret;
+      secret_id;
+    }
 end
 
 module Create_result = struct
@@ -206,7 +235,26 @@ module Create_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.secret_preview)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~alias ~default_config ~gateway_id ~id ?last_used_at ~modified_at
+      ~provider_slug ?rate_limit ?rate_limit_period ~secret_id ~secret_preview
+      () =
+    {
+      alias;
+      default_config;
+      gateway_id;
+      id;
+      last_used_at;
+      modified_at;
+      provider_slug;
+      rate_limit;
+      rate_limit_period;
+      secret_id;
+      secret_preview;
+    }
 end
+
+module Get_result = Create_result
 
 module Update_body = struct
   type t = { secret : string }
@@ -216,7 +264,12 @@ module Update_body = struct
     |> Jsont.Object.mem "secret" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~secret () = { secret }
 end
+
+module Update_result = Create_result
+module Delete_result = Create_result
 
 module Test_result_reason = struct
   type t =
@@ -291,6 +344,9 @@ module Test_result = struct
     |> Jsont.Object.mem "status" Test_result_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?http_status ~provider_slug ?reason ~status () =
+    { http_status; provider_slug; reason; status }
 end
 
 let list ~account_id ~gateway_id ?page ?per_page () =
@@ -347,7 +403,7 @@ let get ~account_id ~gateway_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let update ~account_id ~gateway_id ~id ~body () =
@@ -365,7 +421,7 @@ let update ~account_id ~gateway_id ~id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~gateway_id ~id () =
@@ -382,7 +438,7 @@ let delete ~account_id ~gateway_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
 let test ~account_id ~gateway_id ~id ~body () =

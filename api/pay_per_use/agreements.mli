@@ -22,6 +22,16 @@ module Ppu_agreement : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?price_usd_microcents:int64 ->
+    publisher_id:string ->
+    publisher_name:string ->
+    status:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -30,6 +40,9 @@ module Ppu_agreements : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : agreements:Ppu_agreement.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -43,6 +56,9 @@ module Ppu_agreement_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?price_usd_microcents:int64 -> publisher_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

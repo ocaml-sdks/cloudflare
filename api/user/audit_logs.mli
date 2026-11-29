@@ -8,12 +8,15 @@
 
 (** {1 Types} *)
 
-(** Type of the [errors] member of {!Audit_logs_response_collection_1.t}. *)
+(** Type of the [errors] member of {!Audit_logs_response_collection_with_result.t}. *)
 module Messages_item : sig
   type t = { code : int; message : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:int -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action] member of {!Audit_logs.t}. *)
@@ -31,6 +34,9 @@ Example: [change_setting]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?result:bool -> ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The type of actor, whether a User, Cloudflare Admin, or an Automated System. *)
@@ -74,6 +80,15 @@ Example: [user]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?email:string ->
+    ?id:string ->
+    ?ip:string ->
+    ?type_:Audit_logs_actor_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [owner] member of {!Audit_logs.t}. *)
@@ -87,6 +102,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [resource] member of {!Audit_logs.t}. *)
@@ -104,9 +122,12 @@ Example: [zone]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [result] member of {!Audit_logs_response_collection_1.t}. *)
+(** Type of the [result] member of {!Audit_logs_response_collection_with_result.t}. *)
 module Audit_logs : sig
   type t = {
     action : Audit_logs_action.t option;
@@ -142,10 +163,25 @@ Example: [2017-04-26T17:31:07Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:Audit_logs_action.t ->
+    ?actor:Audit_logs_actor.t ->
+    ?id:string ->
+    ?interface:string ->
+    ?metadata:Jsont.json ->
+    ?new_value:string ->
+    ?old_value:string ->
+    ?owner:Audit_logs_owner.t ->
+    ?resource:Audit_logs_resource.t ->
+    ?when_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Audit_logs_response_collection.t}. *)
-module Audit_logs_response_collection_1 : sig
+module Audit_logs_response_collection_with_result : sig
   type t = {
     errors : Messages_item.t list option;  (** Example: [[]]. *)
     messages : Messages_item.t list option;  (** Example: [[]]. *)
@@ -155,6 +191,15 @@ module Audit_logs_response_collection_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?errors:Messages_item.t list ->
+    ?messages:Messages_item.t list ->
+    ?result:Audit_logs.t list ->
+    ?success:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Audit_logs_response_collection.t}. *)
@@ -169,12 +214,20 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Messages_item.t list ->
+    messages:Messages_item.t list ->
+    success:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
 module Audit_logs_response_collection : sig
   type t =
-    | Audit_logs_response_collection_1 of Audit_logs_response_collection_1.t
+    | With_result of Audit_logs_response_collection_with_result.t
     | Api_response_common of Api_response_common.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 

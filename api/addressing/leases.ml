@@ -40,6 +40,10 @@ module Lease = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.purpose)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?active_from ?cidrs ?created_at ?id ?modified_at ?owner_id ?purpose
+      () =
+    { active_from; cidrs; created_at; id; modified_at; owner_id; purpose }
 end
 
 let list ~account_id () =

@@ -66,6 +66,9 @@ module Variants_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.webp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?avif ?bmp ?gif ?jp2 ?jpeg ?jpg ?jpg2 ?png ?tif ?tiff ?webp () =
+    { avif; bmp; gif; jp2; jpeg; jpg; jpg2; png; tif; tiff; webp }
 end
 
 module Get_result = struct
@@ -89,6 +92,9 @@ module Get_result = struct
     |> Jsont.Object.mem "value" Variants_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on ~value () =
+    { editable; id; modified_on; value }
 end
 
 module Edit_body = struct
@@ -99,7 +105,11 @@ module Edit_body = struct
     |> Jsont.Object.mem "value" Variants_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
+
+module Edit_result = Get_result
 
 module Delete_result = struct
   type t = { editable : bool; id : string; modified_on : string option }
@@ -115,6 +125,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on () = { editable; id; modified_on }
 end
 
 let get ~zone_id () =
@@ -143,7 +155,7 @@ let edit ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()
 
 let delete ~zone_id () =

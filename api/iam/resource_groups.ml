@@ -15,6 +15,8 @@ module Resource_group_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?key ?value () = { key; value }
 end
 
 module Scope_object = struct
@@ -25,6 +27,8 @@ module Scope_object = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(key = "") () = { key }
 end
 
 module Scope = struct
@@ -39,6 +43,8 @@ module Scope = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.objects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(key = "") ~objects () = { key; objects }
 end
 
 module Resource_group = struct
@@ -62,6 +68,8 @@ module Resource_group = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scope" Scope.jsont ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ?meta ?name ~scope () = { id; meta; name; scope }
 end
 
 module Create_resource_group_scope_scope_object = struct
@@ -73,6 +81,8 @@ module Create_resource_group_scope_scope_object = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key () = { key }
 end
 
 module Create_scope = struct
@@ -91,6 +101,8 @@ module Create_scope = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.objects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~objects () = { key; objects }
 end
 
 module Request_create_resource_group = struct
@@ -103,6 +115,8 @@ module Request_create_resource_group = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scope" Create_scope.jsont ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~scope () = { name; scope }
 end
 
 module Request_update_resource_group = struct
@@ -118,6 +132,8 @@ module Request_update_resource_group = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?scope () = { name; scope }
 end
 
 module Delete_result = struct
@@ -128,6 +144,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?id ?name () =

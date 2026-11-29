@@ -13,6 +13,8 @@ module Authenticator_device_aaguid = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~aaguid ~name () = { aaguid; name }
 end
 
 let list ~account_id () =

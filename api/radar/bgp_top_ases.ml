@@ -13,6 +13,8 @@ module Get_result_meta_date_range_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~start_time () = { end_time; start_time }
 end
 
 module Get_result_meta = struct
@@ -26,6 +28,8 @@ module Get_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~date_range () = { date_range }
 end
 
 module Get_result_top_0_item = struct
@@ -41,6 +45,8 @@ module Get_result_top_0_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~as_name ~asn ~value () = { as_name; asn; value }
 end
 
 module Get_result = struct
@@ -56,6 +62,8 @@ module Get_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.top_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~top_0 () = { meta; top_0 }
 end
 
 module Get_update_type_item = struct
@@ -101,6 +109,9 @@ module Prefixes_result_asns_item = struct
     |> Jsont.Object.mem "pfxs_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.pfxs_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~country ~name ~pfxs_count () =
+    { asn; country; name; pfxs_count }
 end
 
 module Prefixes_result_meta = struct
@@ -118,6 +129,9 @@ module Prefixes_result_meta = struct
     |> Jsont.Object.mem "total_peers" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_peers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_time ~query_time ~total_peers () =
+    { data_time; query_time; total_peers }
 end
 
 module Prefixes_result = struct
@@ -136,6 +150,8 @@ module Prefixes_result = struct
     |> Jsont.Object.mem "meta" Prefixes_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asns ~meta () = { asns; meta }
 end
 
 let get ?limit ?name ?date_range ?date_start ?date_end ?asn ?prefix ?update_type

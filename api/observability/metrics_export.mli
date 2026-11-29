@@ -39,6 +39,16 @@ module List_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    destinations:string list ->
+    resource_id:string ->
+    resource_type:List_result_item_resource_type.t ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [requester] member of {!Upsert_body.t}. *)
@@ -47,6 +57,9 @@ module Upsert_body_requester : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : requester_id:string -> requester_type:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [resources] member of {!Upsert_body.t}. *)
@@ -59,6 +72,14 @@ module Upsert_body_resources_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    destinations:string list ->
+    resource_id:string ->
+    resource_type:List_result_item_resource_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-upsert}. *)
@@ -70,6 +91,13 @@ module Upsert_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    requester:Upsert_body_requester.t ->
+    resources:Upsert_body_resources_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -15,6 +15,8 @@ module Get_credit_balance_result_payment_method = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last4)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?brand ?last4 () = { brand; last4 }
 end
 
 module Get_credit_balance_result_topup_config = struct
@@ -44,6 +46,9 @@ module Get_credit_balance_result_topup_config = struct
     |> Jsont.Object.mem "threshold" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?amount ?disabled_reason ?error ?last_failed_at ?threshold () =
+    { amount; disabled_reason; error; last_failed_at; threshold }
 end
 
 module Get_credit_balance_result = struct
@@ -86,6 +91,16 @@ module Get_credit_balance_result = struct
          Get_credit_balance_result_topup_config.jsont ~enc:(fun (r : t) ->
            r.topup_config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~balance ?first_topup_success ~has_default_payment_method
+      ?payment_method ~topup_config () =
+    {
+      balance;
+      first_topup_success;
+      has_default_payment_method;
+      payment_method;
+      topup_config;
+    }
 end
 
 module Get_invoice_history_result_invoices_item = struct
@@ -182,6 +197,26 @@ module Get_invoice_history_result_invoices_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount_due ~amount_paid ~amount_remaining ?attempt_count ?attempted
+      ?auto_advance ?created ?created_by ~currency ?description ?id
+      ?invoice_origin ?invoice_pdf ?status () =
+    {
+      amount_due;
+      amount_paid;
+      amount_remaining;
+      attempt_count;
+      attempted;
+      auto_advance;
+      created;
+      created_by;
+      currency;
+      description;
+      id;
+      invoice_origin;
+      invoice_pdf;
+      status;
+    }
 end
 
 module Get_invoice_history_result_pagination = struct
@@ -206,6 +241,9 @@ module Get_invoice_history_result_pagination = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~has_more ~page ~per_page ~total_count () =
+    { has_more; page; per_page; total_count }
 end
 
 module Get_invoice_history_result = struct
@@ -225,6 +263,8 @@ module Get_invoice_history_result = struct
     |> Jsont.Object.mem "pagination" Get_invoice_history_result_pagination.jsont
          ~enc:(fun (r : t) -> r.pagination)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~invoices ~pagination () = { invoices; pagination }
 end
 
 module Invoice_history_type = struct
@@ -259,6 +299,8 @@ module Get_invoice_preview_result_invoice_lines_item_period = struct
     |> Jsont.Object.mem "start" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_ ~start () = { end_; start }
 end
 
 module Get_invoice_preview_result_invoice_lines_item_pretax_credit_amounts_item =
@@ -287,6 +329,9 @@ struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount ?credit_balance_transaction ?discount ~type_ () =
+    { amount; credit_balance_transaction; discount; type_ }
 end
 
 module Get_invoice_preview_result_invoice_lines_item_pricing = struct
@@ -300,6 +345,8 @@ module Get_invoice_preview_result_invoice_lines_item_pricing = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.unit_amount_decimal)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?unit_amount_decimal () = { unit_amount_decimal }
 end
 
 module Get_invoice_preview_result_invoice_lines_item = struct
@@ -358,6 +405,18 @@ module Get_invoice_preview_result_invoice_lines_item = struct
     |> Jsont.Object.mem "quantity" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.quantity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount ~currency ?description ~period ?pretax_credit_amounts
+      ~pricing ~quantity () =
+    {
+      amount;
+      currency;
+      description;
+      period;
+      pretax_credit_amounts;
+      pricing;
+      quantity;
+    }
 end
 
 module Get_invoice_preview_result_status = struct
@@ -448,6 +507,20 @@ module Get_invoice_preview_result = struct
     |> Jsont.Object.mem "status" Get_invoice_preview_result_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount_due ~amount_paid ~amount_remaining ~currency ~id
+      ~invoice_lines ~period_end ~period_start ~status () =
+    {
+      amount_due;
+      amount_paid;
+      amount_remaining;
+      currency;
+      id;
+      invoice_lines;
+      period_end;
+      period_start;
+      status;
+    }
 end
 
 module Get_usage_history_result_history_item = struct
@@ -473,6 +546,9 @@ module Get_usage_history_result_history_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~aggregated_value ~end_time ~id ~start_time () =
+    { aggregated_value; end_time; id; start_time }
 end
 
 module Get_usage_history_result = struct
@@ -487,6 +563,8 @@ module Get_usage_history_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.history)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~history () = { history }
 end
 
 module Usage_history_value_grouping_window = struct

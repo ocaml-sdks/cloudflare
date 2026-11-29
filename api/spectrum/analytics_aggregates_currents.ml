@@ -30,6 +30,9 @@ module Get_result_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.duration_avg)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~app_id ~bytes_egress ~bytes_ingress ~connections ~duration_avg () =
+    { app_id; bytes_egress; bytes_ingress; connections; duration_avg }
 end
 
 let get ~zone_id ?app_id ?colo_name () =

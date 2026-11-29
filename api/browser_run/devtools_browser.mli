@@ -19,6 +19,13 @@ module Create_body_guardrails : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_domain_sets:string list ->
+    ?allowed_domains:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -27,6 +34,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?guardrails:Create_body_guardrails.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -39,6 +49,9 @@ module Create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : session_id:string -> ?web_socket_debugger_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Delete_response.t}. *)
@@ -64,6 +77,9 @@ module Delete_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:Delete_response_status.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [domains] member of {!Protocol_response.t}. *)
@@ -82,6 +98,17 @@ module Protocol_response_domains_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?commands:Jsont.json Cloudflare_runtime.String_map.t list ->
+    ?dependencies:string list ->
+    domain:string ->
+    ?events:Jsont.json Cloudflare_runtime.String_map.t list ->
+    ?experimental:bool ->
+    ?types:Jsont.json Cloudflare_runtime.String_map.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Protocol version. *)
@@ -93,6 +120,9 @@ module Protocol_response_version : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : major:string -> minor:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-protocol}. *)
@@ -105,6 +135,13 @@ module Protocol_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domains:Protocol_response_domains_item.t list ->
+    ?version:Protocol_response_version.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-version}. *)
@@ -121,6 +158,17 @@ module Version_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    browser:string ->
+    protocol_version:string ->
+    user_agent:string ->
+    v8_version:string ->
+    web_kit_version:string ->
+    web_socket_debugger_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-let get ~language ~identifier ~account_id () =
+let get ~account_id ~identifier ~language () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

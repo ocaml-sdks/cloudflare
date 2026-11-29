@@ -26,6 +26,9 @@ Example: [203.0.113.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> router_ip:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -43,6 +46,15 @@ Example: [cloudflare user's account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_sampling:float ->
+    name:string ->
+    router_ips:string list ->
+    warp_devices:Mnm_config_warp_device.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

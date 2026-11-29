@@ -42,6 +42,15 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    editable:bool ->
+    id:string ->
+    ?modified_on:string ->
+    value:Origin_max_http_version_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare \
@@ -60,7 +69,13 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Origin_max_http_version_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -85,7 +100,7 @@ val edit :
   zone_id:string ->
   body:Edit_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 [@@ocaml.doc
   "Change Origin Max HTTP Version Setting.\n\n\
    Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare \

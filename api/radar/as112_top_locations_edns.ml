@@ -182,6 +182,19 @@ module Get_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_source ~description ~end_date ~event_type ~is_instantaneous
+      ~linked_url ~start_date ?tags () =
+    {
+      data_source;
+      description;
+      end_date;
+      event_type;
+      is_instantaneous;
+      linked_url;
+      start_date;
+      tags;
+    }
 end
 
 module Get_result_meta_confidence_info = struct
@@ -201,6 +214,8 @@ module Get_result_meta_confidence_info = struct
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~annotations ~level () = { annotations; level }
 end
 
 module Get_result_meta_date_range_item = struct
@@ -214,6 +229,8 @@ module Get_result_meta_date_range_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~start_time () = { end_time; start_time }
 end
 
 module Get_result_meta_normalization = struct
@@ -266,6 +283,8 @@ module Get_result_meta_units_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Get_result_meta = struct
@@ -300,6 +319,9 @@ module Get_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?confidence_info ~date_range ~last_updated ~normalization ~units () =
+    { confidence_info; date_range; last_updated; normalization; units }
 end
 
 module Get_result_top_0_item = struct
@@ -322,6 +344,9 @@ module Get_result_top_0_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~client_country_alpha2 ~client_country_name ~value () =
+    { client_country_alpha2; client_country_name; value }
 end
 
 module Get_result = struct
@@ -337,6 +362,8 @@ module Get_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.top_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~top_0 () = { meta; top_0 }
 end
 
 module Get_edns = struct

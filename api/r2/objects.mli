@@ -39,6 +39,17 @@ Example: [image/jpeg]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cache_control:string ->
+    ?cache_expiry:string ->
+    ?content_disposition:string ->
+    ?content_encoding:string ->
+    ?content_language:string ->
+    ?content_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Storage class for newly uploaded objects, unless specified otherwise. *)
@@ -93,6 +104,19 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?custom_metadata:string Cloudflare_runtime.String_map.t ->
+    ?etag:string ->
+    ?http_metadata:R2_object_http_metadata.t ->
+    ?key:string ->
+    ?last_modified:string ->
+    ?size:float ->
+    ?ssec:bool ->
+    ?storage_class:Storage_class.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cf-r2-jurisdiction] parameter of {!val-list}. *)
@@ -121,6 +145,9 @@ module Errors_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:int -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Result of a successful object deletion. *)
@@ -134,6 +161,9 @@ Example: [path/to/my-object.txt]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Bulk_delete_response.t}. *)
@@ -147,6 +177,15 @@ module Bulk_delete_response_all_keys_deleted : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Errors_item.t list ->
+    messages:string list ->
+    result:R2_delete_object_result.t list ->
+    success:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Bulk_delete_response.t}. *)
@@ -163,6 +202,15 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Errors_item.t list ->
+    messages:string list ->
+    ?result:Jsont.json ->
+    success:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Details specific to the prefix-delete job. *)
@@ -182,6 +230,10 @@ Example: [path/to/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deleted_objects:int -> ?is_bucket_clear:bool -> prefix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Lifecycle status of a bucket background job. *)
@@ -220,6 +272,17 @@ module Prefix_delete_job : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?end_time:string ->
+    id:string ->
+    job_type:string ->
+    prefix_delete:Prefix_delete_job_prefix_delete.t ->
+    start_time:string ->
+    status:R2_bucket_job_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Bulk_delete_response.t}. *)
@@ -234,15 +297,24 @@ module Bulk_delete_response_prefix_delete_job_created_deprecated : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Errors_item.t list ->
+    messages:string list ->
+    result:Prefix_delete_job.t ->
+    success:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_delete}. *)
 module Bulk_delete_response : sig
   type t =
-    | Bulk_delete_response_all_keys_deleted of
-        Bulk_delete_response_all_keys_deleted.t  (** All keys deleted *)
+    | All_keys_deleted of Bulk_delete_response_all_keys_deleted.t
+        (** All keys deleted *)
     | V4_response_failure of V4_response_failure.t
-    | Bulk_delete_response_prefix_delete_job_created_deprecated of
+    | Prefix_delete_job_created_deprecated of
         Bulk_delete_response_prefix_delete_job_created_deprecated.t
         (** Prefix-delete job created (deprecated) *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
@@ -280,6 +352,17 @@ Example: [3fd5b4a8-1234-5678-abcd-ef0123456789]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    ?key:string ->
+    ?size:string ->
+    ?storage_class:Storage_class.t ->
+    ?uploaded:string ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

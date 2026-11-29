@@ -15,6 +15,8 @@ module Traceroute_details_response_target_policies_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default ~id ~name () = { default; id; name }
 end
 
 module Test_stat_pct_over_time_slots_item = struct
@@ -28,6 +30,8 @@ module Test_stat_pct_over_time_slots_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~value () = { timestamp; value }
 end
 
 module Test_stat_pct_over_time = struct
@@ -56,6 +60,8 @@ module Test_stat_pct_over_time = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.slots)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?avg ?max ?min ~slots () = { avg; max; min; slots }
 end
 
 module Test_stat_over_time_slots_item = struct
@@ -69,6 +75,8 @@ module Test_stat_over_time_slots_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~value () = { timestamp; value }
 end
 
 module Test_stat_over_time = struct
@@ -97,6 +105,8 @@ module Test_stat_over_time = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.slots)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?avg ?max ?min ~slots () = { avg; max; min; slots }
 end
 
 module Traceroute_details_response_traceroute_stats = struct
@@ -136,6 +146,16 @@ module Traceroute_details_response_traceroute_stats = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.unique_devices_total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~availability_pct ~hops_count ~packet_loss_pct ~round_trip_time_ms
+      ~unique_devices_total () =
+    {
+      availability_pct;
+      hops_count;
+      packet_loss_pct;
+      round_trip_time_ms;
+      unique_devices_total;
+    }
 end
 
 module Traceroute_details_response_traceroute_stats_by_colo_item = struct
@@ -181,6 +201,17 @@ module Traceroute_details_response_traceroute_stats_by_colo_item = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.unique_devices_total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~availability_pct ~colo ~hops_count ~packet_loss_pct
+      ~round_trip_time_ms ~unique_devices_total () =
+    {
+      availability_pct;
+      colo;
+      hops_count;
+      packet_loss_pct;
+      round_trip_time_ms;
+      unique_devices_total;
+    }
 end
 
 module Traceroute_details_response = struct
@@ -246,6 +277,19 @@ module Traceroute_details_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traceroute_stats_by_colo)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~host ~interval ~kind ~name ?target_policies ?targeted
+      ?traceroute_stats ?traceroute_stats_by_colo () =
+    {
+      host;
+      interval;
+      kind;
+      name;
+      target_policies;
+      targeted;
+      traceroute_stats;
+      traceroute_stats_by_colo;
+    }
 end
 
 module Get_interval = struct

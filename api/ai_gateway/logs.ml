@@ -124,6 +124,33 @@ module List_item = struct
     |> Jsont.Object.mem "tokens_out" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tokens_out)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cached ?collect_log_payload ?cost ~created_at ?custom_cost ~duration
+      ~id ?metadata ~model ?model_type ~path ~provider ?request_content_type
+      ?request_type ?response_content_type ?status_code ?step ~success
+      ?tokens_in ?tokens_out () =
+    {
+      cached;
+      collect_log_payload;
+      cost;
+      created_at;
+      custom_cost;
+      duration;
+      id;
+      metadata;
+      model;
+      model_type;
+      path;
+      provider;
+      request_content_type;
+      request_type;
+      response_content_type;
+      status_code;
+      step;
+      success;
+      tokens_in;
+      tokens_out;
+    }
 end
 
 module List_order_by = struct
@@ -329,6 +356,8 @@ module List_filters_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~operator ~value () = { key; operator; value }
 end
 
 module List_direction = struct
@@ -557,6 +586,40 @@ module Get_result = struct
     |> Jsont.Object.mem "tokens_out" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tokens_out)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cached ?collect_log_payload ?cost ~created_at ?custom_cost ~duration
+      ~id ?metadata ~model ?model_type ~path ~provider ?request_content_type
+      ?request_head ?request_head_complete ?request_size ?request_type
+      ?response_content_type ?response_head ?response_head_complete
+      ?response_size ?status_code ?step ~success ?tokens_in ?tokens_out () =
+    {
+      cached;
+      collect_log_payload;
+      cost;
+      created_at;
+      custom_cost;
+      duration;
+      id;
+      metadata;
+      model;
+      model_type;
+      path;
+      provider;
+      request_content_type;
+      request_head;
+      request_head_complete;
+      request_size;
+      request_type;
+      response_content_type;
+      response_head;
+      response_head_complete;
+      response_size;
+      status_code;
+      step;
+      success;
+      tokens_in;
+      tokens_out;
+    }
 end
 
 module Update_body_metadata_value = struct
@@ -611,6 +674,8 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?feedback ?metadata ?score () = { feedback; metadata; score }
 end
 
 let list ~account_id ~gateway_id ?search ?page ?per_page ?order_by
@@ -716,7 +781,7 @@ let delete ~account_id ~gateway_id ?order_by ?order_by_direction ?filters ?limit
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let get ~id ~gateway_id ~account_id () =
+let get ~account_id ~gateway_id ~id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -733,7 +798,7 @@ let get ~id ~gateway_id ~account_id () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~id ~gateway_id ~account_id ~body () =
+let update ~account_id ~gateway_id ~id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -750,7 +815,7 @@ let update ~id ~gateway_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
 
-let get_request ~id ~gateway_id ~account_id () =
+let get_request ~account_id ~gateway_id ~id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -765,7 +830,7 @@ let get_request ~id ~gateway_id ~account_id () =
          ])
     ~response:(Cloudflare_runtime.Json Jsont.json) ()
 
-let get_response ~id ~gateway_id ~account_id () =
+let get_response ~account_id ~gateway_id ~id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

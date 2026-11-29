@@ -16,6 +16,9 @@ module Create_body_based_on = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.topic_fingerprint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~profile_revision ?topic_fingerprint () =
+    { profile_revision; topic_fingerprint }
 end
 
 module Create_body_dataset_scope_Datasets = struct
@@ -29,6 +32,8 @@ module Create_body_dataset_scope_Datasets = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.dataset_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_ids () = { dataset_ids }
 end
 
 module Create_body_dataset_scope = struct
@@ -74,6 +79,8 @@ module Create_body_dataset_scope = struct
          Jsont.Object.Case.
            [ make case_Default; make case_Datasets; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Pir_selections_actor_types_Replace_value_item = struct
@@ -136,6 +143,8 @@ module Pir_selections_actor_types_Replace = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Pir_selections_actor_types = struct
@@ -181,6 +190,8 @@ module Pir_selections_actor_types = struct
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Pir_selections_actors = struct
@@ -198,6 +209,8 @@ module Pir_selections_actors = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.remove)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?add ?remove () = { add; remove }
 end
 
 module Pir_selections_countries_Replace = struct
@@ -211,6 +224,8 @@ module Pir_selections_countries_Replace = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Pir_selections_countries = struct
@@ -256,6 +271,8 @@ module Pir_selections_countries = struct
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Pir_organization_reference = struct
@@ -271,6 +288,8 @@ module Pir_organization_reference = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?domains ~name () = { domains; name }
 end
 
 module Pir_selections_key_suppliers_Replace = struct
@@ -285,6 +304,8 @@ module Pir_selections_key_suppliers_Replace = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Pir_selections_key_suppliers = struct
@@ -330,6 +351,8 @@ module Pir_selections_key_suppliers = struct
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Pir_selections_motivations_Replace_value_item = struct
@@ -380,6 +403,8 @@ module Pir_selections_motivations_Replace = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Pir_selections_motivations = struct
@@ -425,6 +450,8 @@ module Pir_selections_motivations = struct
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Pir_selections_sectors_Replace_value_item = struct
@@ -544,6 +571,8 @@ module Pir_selections_sectors_Replace = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Pir_selections_sectors = struct
@@ -589,6 +618,8 @@ module Pir_selections_sectors = struct
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Pir_selections_targets_Replace_value_item = struct
@@ -639,6 +670,8 @@ module Pir_selections_targets_Replace = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Pir_selections_targets = struct
@@ -684,6 +717,8 @@ module Pir_selections_targets = struct
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Pir_selections_technologies_Replace = struct
@@ -697,6 +732,8 @@ module Pir_selections_technologies_Replace = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Pir_selections_technologies = struct
@@ -742,6 +779,8 @@ module Pir_selections_technologies = struct
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Pir_selections = struct
@@ -856,6 +895,27 @@ module Pir_selections = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.technologies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?actor_notes ?actor_types ?actors ?attributed_countries ?countries
+      ?cves ?excluded_actors ?key_suppliers ?malware_tools ?motivations ?peers
+      ?sectors ?targets ?technique_ids ?technologies () =
+    {
+      actor_notes;
+      actor_types;
+      actors;
+      attributed_countries;
+      countries;
+      cves;
+      excluded_actors;
+      key_suppliers;
+      malware_tools;
+      motivations;
+      peers;
+      sectors;
+      targets;
+      technique_ids;
+      technologies;
+    }
 end
 
 module Pir_relevance_criterion_band = struct
@@ -891,6 +951,8 @@ module Pir_relevance_criterion = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~band ~id ~text () = { band; id; text }
 end
 
 module Pir_definition_Managed_criterion_selections = struct
@@ -908,6 +970,8 @@ module Pir_definition_Managed_criterion_selections = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.remove)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?add ?remove () = { add; remove }
 end
 
 module Pir_definition_Managed_question_Replace = struct
@@ -919,6 +983,8 @@ module Pir_definition_Managed_question_Replace = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Pir_definition_Managed_question = struct
@@ -965,6 +1031,8 @@ module Pir_definition_Managed_question = struct
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Pir_definition_Managed_title_Replace = struct
@@ -976,6 +1044,8 @@ module Pir_definition_Managed_title_Replace = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Pir_definition_Managed_title = struct
@@ -1021,6 +1091,8 @@ module Pir_definition_Managed_title = struct
          Jsont.Object.Case.
            [ make case_Inherit; make case_Replace; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Pir_definition_Managed = struct
@@ -1055,6 +1127,10 @@ module Pir_definition_Managed = struct
     |> Jsont.Object.mem "topic_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.topic_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?additional_criteria ?criterion_selections ?question ?title ~topic_id
+      () =
+    { additional_criteria; criterion_selections; question; title; topic_id }
 end
 
 module Pir_definition_Custom = struct
@@ -1078,6 +1154,9 @@ module Pir_definition_Custom = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~question ~relevance_criteria ~title () =
+    { question; relevance_criteria; title }
 end
 
 module Pir_definition = struct
@@ -1133,6 +1212,9 @@ module Pir_definition = struct
          Jsont.Object.Case.
            [ make case_Managed; make case_Custom; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~schema_version ?selections ~mode () =
+    { schema_version; selections; mode }
 end
 
 module Create_body_intent_clauses_item = struct
@@ -1202,6 +1284,19 @@ module Create_body_intent_clauses_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.techniques)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actors ~attacker_countries ~categories ~cves ~keywords
+      ~target_countries ~target_industries ~techniques () =
+    {
+      actors;
+      attacker_countries;
+      categories;
+      cves;
+      keywords;
+      target_countries;
+      target_industries;
+      techniques;
+    }
 end
 
 module Create_body_intent_exclusions = struct
@@ -1271,6 +1366,19 @@ module Create_body_intent_exclusions = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.techniques)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actors ~attacker_countries ~categories ~cves ~keywords
+      ~target_countries ~target_industries ~techniques () =
+    {
+      actors;
+      attacker_countries;
+      categories;
+      cves;
+      keywords;
+      target_countries;
+      target_industries;
+      techniques;
+    }
 end
 
 module Create_body_intent = struct
@@ -1303,6 +1411,9 @@ module Create_body_intent = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.unsupported_terms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ?exclusions ~indicators ~unsupported_terms () =
+    { clauses; exclusions; indicators; unsupported_terms }
 end
 
 module Create_body_notification_mode = struct
@@ -1454,6 +1565,8 @@ module Create_body_query_branches_item_item_1 = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Create_body_query_branches_item_item_2_op = struct
@@ -1487,6 +1600,8 @@ module Create_body_query_branches_item_item_2 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Create_body_query_branches_item_item_3_field = struct
@@ -1563,6 +1678,8 @@ module Create_body_query_branches_item_item_3 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Create_body_query_branches_item_item_4_op = struct
@@ -1632,6 +1749,8 @@ module Create_body_query_branches_item_item_4 = struct
          Create_body_query_branches_item_item_4_value.jsont ~enc:(fun (r : t) ->
            r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Create_body_query_branches_item_item_5 = struct
@@ -1654,6 +1773,8 @@ module Create_body_query_branches_item_item_5 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Create_body_query_branches_item_item_6_value = struct
@@ -1724,6 +1845,8 @@ module Create_body_query_branches_item_item_6 = struct
          Create_body_query_branches_item_item_6_value.jsont ~enc:(fun (r : t) ->
            r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Create_body_query_branches_item_item_7 = struct
@@ -1746,6 +1869,8 @@ module Create_body_query_branches_item_item_7 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Create_body_query_branches_item_item = struct
@@ -1853,6 +1978,8 @@ module Create_body_query = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~branches ?version () = { branches; version }
 end
 
 module Create_body_query_source = struct
@@ -1996,6 +2123,27 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?based_on ?dataset_scope ?definition ?digest_interval_hours ?intent
+      ?labels ?model ?notification_mode ?priority ?query ?query_source
+      ?requirement ?status ?title ?tlp () =
+    {
+      based_on;
+      dataset_scope;
+      definition;
+      digest_interval_hours;
+      intent;
+      labels;
+      model;
+      notification_mode;
+      priority;
+      query;
+      query_source;
+      requirement;
+      status;
+      title;
+      tlp;
+    }
 end
 
 module Resolve_body = struct
@@ -2006,6 +2154,8 @@ module Resolve_body = struct
     |> Jsont.Object.mem "definition" Pir_definition.jsont ~enc:(fun (r : t) ->
         r.definition)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~definition () = { definition }
 end
 
 module Update_body_intent = struct
@@ -2038,6 +2188,9 @@ module Update_body_intent = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.unsupported_terms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ?exclusions ~indicators ~unsupported_terms () =
+    { clauses; exclusions; indicators; unsupported_terms }
 end
 
 module Update_body_notification_mode = struct
@@ -2078,6 +2231,8 @@ module Update_body_query = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~branches ?version () = { branches; version }
 end
 
 module Update_body_query_source = struct
@@ -2233,6 +2388,29 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?based_on ?confirm_query ?dataset_scope ?definition
+      ?digest_interval_hours ?intent ?labels ?model ?notification_mode ?priority
+      ?query ?query_source ?requirement ?revision ?status ?title ?tlp () =
+    {
+      based_on;
+      confirm_query;
+      dataset_scope;
+      definition;
+      digest_interval_hours;
+      intent;
+      labels;
+      model;
+      notification_mode;
+      priority;
+      query;
+      query_source;
+      requirement;
+      revision;
+      status;
+      title;
+      tlp;
+    }
 end
 
 let list ~account_id ?page ?per_page () =

@@ -14,6 +14,9 @@ module Delete_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : events:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -22,7 +25,16 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Create_body = Delete_body
+(** Request body of {!val-create}. *)
+
+module Create_result = Delete_result
+(** Response of {!val-create}. *)
 
 (** {1 Operations}
 
@@ -49,9 +61,9 @@ Legacy. Removes references created with [threat-intel events legacy references c
 val create :
   account_id:string ->
   event_id:string ->
-  body:Delete_body.t ->
+  body:Create_body.t ->
   unit ->
-  Delete_result.t Cloudflare_runtime.op
+  Create_result.t Cloudflare_runtime.op
 (** Add event references (legacy).
 
 Legacy. Use [threat-intel events relationships create] ([POST /events/relationships/create]) instead.

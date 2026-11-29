@@ -23,6 +23,9 @@ module Object_size_metrics = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payload_size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?metadata_size ?objects ?payload_size () =
+    { metadata_size; objects; payload_size }
 end
 
 module Class_based_metrics = struct
@@ -41,6 +44,8 @@ module Class_based_metrics = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?published ?uploaded () = { published; uploaded }
 end
 
 module Account_level_metrics = struct
@@ -60,6 +65,8 @@ module Account_level_metrics = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.standard)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?infrequent_access ?standard () = { infrequent_access; standard }
 end
 
 let list ~account_id () =

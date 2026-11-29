@@ -10,9 +10,11 @@ module Pages_upload_token_response = struct
     |> Jsont.Object.mem "jwt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.jwt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~jwt () = { jwt }
 end
 
-let get ~project_name ~account_id () =
+let get ~account_id ~project_name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

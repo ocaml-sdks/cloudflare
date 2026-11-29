@@ -47,6 +47,15 @@ Example: [zone]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:int ->
+    ?name:string ->
+    ?object_tag:string ->
+    ?object_type:Transformer_job_ref_object_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -81,6 +90,18 @@ Example: [2026-08-10T15:30:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?associated_jobs:Transformer_job_ref.t list ->
+    ?created_at:string ->
+    ?dataset:string ->
+    ?description:string ->
+    ?id:int ->
+    ?name:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -102,6 +123,9 @@ Example: [redact-pii]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:string -> ?description:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-preview}. *)
@@ -116,6 +140,9 @@ Example: [SELECT ClientIP, RayID FROM http_requests]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : input:Jsont.json -> sql:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -137,6 +164,9 @@ Example: [redact-pii]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?code:string -> ?description:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -149,6 +179,9 @@ Example: [42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

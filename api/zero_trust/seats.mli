@@ -27,6 +27,10 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    access_seat:bool -> gateway_seat:bool -> seat_uid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-edit}. *)
@@ -50,6 +54,16 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_seat:bool ->
+    ?created_at:string ->
+    ?gateway_seat:bool ->
+    ?seat_uid:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

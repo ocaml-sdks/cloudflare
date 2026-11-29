@@ -48,6 +48,9 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?reference_type ?resource_id ?resource_name ?resource_type () =
+    { reference_type; resource_id; resource_name; resource_type }
 end
 
 let list ~monitor_id () =

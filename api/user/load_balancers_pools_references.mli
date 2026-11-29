@@ -37,6 +37,15 @@ module List_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?reference_type:List_result_item_reference_type.t ->
+    ?resource_id:string ->
+    ?resource_name:string ->
+    ?resource_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

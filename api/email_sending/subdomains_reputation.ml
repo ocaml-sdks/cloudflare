@@ -11,9 +11,11 @@ module Sending_subdomain_reputation_complaints = struct
     |> Jsont.Object.mem "complaints" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.complaints)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~complaints () = { complaints }
 end
 
-let get_complaints ~subdomain_id ~zone_id ~start_at ~end_at () =
+let get_complaints ~zone_id ~subdomain_id ~start_at ~end_at () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

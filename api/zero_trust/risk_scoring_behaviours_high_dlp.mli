@@ -23,6 +23,9 @@ Example: [15]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : duration_secs:int64 -> hits:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Risk level of a behavior or an event. *)
@@ -63,6 +66,17 @@ Example: [85]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Dlp_behavior_config.t ->
+    description:string ->
+    enabled:bool ->
+    name:string ->
+    points:int ->
+    risk_level:Risk_level.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supply both, points must be in the range of risk_level. An omitted or null config keeps the stored configuration. *)
@@ -79,6 +93,15 @@ module Update_high_dlp_behavior : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:Dlp_behavior_config.t ->
+    enabled:bool ->
+    ?points:int ->
+    ?risk_level:Risk_level.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

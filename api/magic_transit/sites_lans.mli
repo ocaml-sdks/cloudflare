@@ -19,6 +19,9 @@ Example: [192.0.2.0/24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?static_prefix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A remote subnet reachable through Cloudflare that is addressed from this LAN by a local alias prefix of the same size. The local alias prefix must not overlap other subnets on the LAN, and the remote prefix must not overlap other remote prefixes on the LAN. *)
@@ -36,6 +39,9 @@ Example: [192.0.2.0/24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : local_alias_prefix:string -> remote_prefix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [routed_subnets] member of {!Lan.t}. *)
@@ -53,6 +59,9 @@ Example: [192.0.2.0/24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?nat:Nat.t -> next_hop:string -> prefix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dhcp_relay] member of {!Lan_static_addressing.t}. *)
@@ -63,6 +72,9 @@ module Lan_dhcp_relay : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?server_addresses:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Dhcp_option_type : sig
@@ -109,6 +121,9 @@ module Dhcp_option : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:int -> type_:Dhcp_option_type.t -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dhcp_server] member of {!Lan_static_addressing.t}. *)
@@ -140,6 +155,17 @@ Example: [192.0.2.1].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dhcp_options:Dhcp_option.t list ->
+    ?dhcp_pool_end:string ->
+    ?dhcp_pool_start:string ->
+    ?dns_server:string ->
+    ?dns_servers:string list ->
+    ?reservations:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. *)
@@ -163,6 +189,16 @@ Example: [192.0.2.0/24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    address:string ->
+    ?dhcp_relay:Lan_dhcp_relay.t ->
+    ?dhcp_server:Lan_dhcp_server.t ->
+    ?secondary_address:string ->
+    ?virtual_address:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -198,6 +234,24 @@ Example: [42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bond_id:int ->
+    ?ha_link:bool ->
+    ?id:string ->
+    ?is_breakout:bool ->
+    ?is_prioritized:bool ->
+    ?name:string ->
+    ?nat:Nat.t ->
+    ?physport:int ->
+    ?remote_subnets:Remote_subnet.t list ->
+    ?routed_subnets:Routed_subnet.t list ->
+    ?site_id:string ->
+    ?static_addressing:Lan_static_addressing.t ->
+    ?vlan_tag:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -225,6 +279,22 @@ Example: [42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bond_id:int ->
+    ?ha_link:bool ->
+    ?is_breakout:bool ->
+    ?is_prioritized:bool ->
+    ?name:string ->
+    ?nat:Nat.t ->
+    ?physport:int ->
+    ?remote_subnets:Remote_subnet.t list ->
+    ?routed_subnets:Routed_subnet.t list ->
+    ?static_addressing:Lan_static_addressing.t ->
+    ?vlan_tag:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -252,6 +322,22 @@ Example: [42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bond_id:int ->
+    ?ha_link:bool ->
+    ?is_breakout:bool ->
+    ?is_prioritized:bool ->
+    ?name:string ->
+    ?nat:Nat.t ->
+    ?physport:int ->
+    ?remote_subnets:Remote_subnet.t list ->
+    ?routed_subnets:Routed_subnet.t list ->
+    ?static_addressing:Lan_static_addressing.t ->
+    ?vlan_tag:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -298,8 +384,8 @@ Creates a new Site LAN. If the site is in high availability mode, static_address
 @param site_id Identifier *)
 
 val get :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   lan_id:string ->
   unit ->
   Lan.t Cloudflare_runtime.op
@@ -313,15 +399,15 @@ Get a specific Site LAN.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param lan_id Identifier *)
 
 val update :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   lan_id:string ->
   body:Lan_update_request.t ->
   unit ->
@@ -336,15 +422,15 @@ Update a specific Site LAN.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param lan_id Identifier *)
 
 val edit :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   lan_id:string ->
   body:Lan_update_request.t ->
   unit ->
@@ -359,15 +445,15 @@ Patch a specific Site LAN.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param lan_id Identifier *)
 
 val delete :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   lan_id:string ->
   unit ->
   Lan.t Cloudflare_runtime.op
@@ -381,8 +467,8 @@ Remove a specific Site LAN.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param lan_id Identifier *)

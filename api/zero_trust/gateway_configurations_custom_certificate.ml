@@ -26,6 +26,9 @@ module Custom_certificate_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?binding_status ?enabled ?id ?updated_at () =
+    { binding_status; enabled; id; updated_at }
 end
 
 let get ~account_id () =

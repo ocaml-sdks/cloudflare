@@ -29,6 +29,10 @@ Example: [Slack]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string -> ?service:string -> type_:string -> ?vendor:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Additional field information for an asset. *)
@@ -49,6 +53,9 @@ Example: [sensitive-document.xlsx]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?link:string -> name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Asset information including metadata and categorization. *)
@@ -84,6 +91,18 @@ Example: [2026-09-10T20:15:30.123456Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    category:Asset_category.t ->
+    external_id:string ->
+    ?fields:Asset_field.t list ->
+    ?id:string ->
+    ?link:string ->
+    name:string ->
+    ?updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** DLP context information for a finding. *)
@@ -130,6 +149,20 @@ Example: [2025-03-18T17:25:38.695977Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?deleted:string ->
+    entry_ids:string list ->
+    ?id:string ->
+    ?match_context_max_extent:int64 ->
+    ?match_context_min_extent:int64 ->
+    ?match_context_payload:Jsont.json ->
+    profile_id:string ->
+    ?updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of a remediation job. *)
@@ -175,6 +208,15 @@ Example: [pending]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:string ->
+    stale:bool ->
+    status:Remediation_job_status_enum.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Current status of the webhook job. *)
@@ -218,6 +260,15 @@ Example: [pending]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:string ->
+    stale:bool ->
+    status:Webhook_invocation_summary_latest_job_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Summary of the most recent webhook job invocation for a specific webhook configuration. *)
@@ -237,6 +288,14 @@ Example: [Send to Gmail]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    latest_job:Webhook_invocation_summary_latest_job.t ->
+    webhook_id:string ->
+    webhook_label:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A specific instance of a security finding. In the API interface, we refer to the 'finding' table in our DB as finding instances, optimized for the p99 use case. *)
@@ -266,6 +325,18 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    affliction_date:string ->
+    asset:Asset.t ->
+    ?dlp_contexts:Dlp_context.t list ->
+    ?id:string ->
+    ?is_archived:bool ->
+    remediations:Remediation_job_summary.t list ->
+    webhooks:Webhook_invocation_summary.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [direction] parameter of {!val-list}. *)
@@ -335,6 +406,9 @@ module Finding_instance_bulk_action_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : check_instances:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sort direction. *)
@@ -385,6 +459,13 @@ Example: [asset.name]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    direction:Direction_enum.t ->
+    name:Finding_instance_export_order_filter_request_name.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filter specification for finding instance exports. *)
@@ -411,6 +492,16 @@ Example: [sensitive data]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?archived:bool ->
+    ?max_affliction_date:string ->
+    ?min_affliction_date:string ->
+    ?orders:Finding_instance_export_order_filter_request.t list ->
+    ?search:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of an export job. *)
@@ -489,6 +580,19 @@ Example: [e7712d506b1ee4c5ede0802815f55a75]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?download_url:string ->
+    ?errors:string ->
+    ?file_name:string ->
+    ?file_path:string ->
+    id:string ->
+    status:Status_enum.t ->
+    type_:Export_job_type_enum.t ->
+    user_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -522,9 +626,9 @@ Lists all security finding instances for a given security finding.
 
 @param account_id Cloudflare account ID for the user making the request.
 
-@param archived Archived
-
 @param finding_id The [id] of a finding, as returned in each item of the List posture findings response. It is a base64-encoded identifier.
+
+@param archived Archived
 
 @param cursor A cursor for pagination. Obtained from the [result_info.cursor] field of a previous response.
 

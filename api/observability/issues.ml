@@ -184,6 +184,30 @@ module List_item_activity_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automation_id ?automation_name ?automation_revision ~created ~id
+      ?inactivity_seconds ~initiated_by ~issue_count ~issue_id ?last_error
+      ~policy_id ?scope ~status ?terminal_at ?threshold ?trigger_type ~type_ ()
+      =
+    {
+      automation_id;
+      automation_name;
+      automation_revision;
+      created;
+      id;
+      inactivity_seconds;
+      initiated_by;
+      issue_count;
+      issue_id;
+      last_error;
+      policy_id;
+      scope;
+      status;
+      terminal_at;
+      threshold;
+      trigger_type;
+      type_;
+    }
 end
 
 module List_item_members_item = struct
@@ -200,6 +224,8 @@ module List_item_members_item = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~fingerprint ~issue_id ~title () = { fingerprint; issue_id; title }
 end
 
 module List_item_status = struct
@@ -313,6 +339,26 @@ module List_item = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~activity ~count ~created ?fingerprint ~first_observed ~id
+      ~last_observed ?members ~service ~status ~status_updated ~title ?type_
+      ~updated () =
+    {
+      activity;
+      count;
+      created;
+      fingerprint;
+      first_observed;
+      id;
+      last_observed;
+      members;
+      service;
+      status;
+      status_updated;
+      title;
+      type_;
+      updated;
+    }
 end
 
 module List_order = struct
@@ -385,6 +431,8 @@ module Group_body = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~issue_ids ~title () = { issue_ids; title }
 end
 
 module Group_result = struct
@@ -470,6 +518,24 @@ module Group_result = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~created ?fingerprint ~first_observed ~id ~last_observed
+      ?members ~service ~status ~status_updated ~title ?type_ ~updated () =
+    {
+      count;
+      created;
+      fingerprint;
+      first_observed;
+      id;
+      last_observed;
+      members;
+      service;
+      status;
+      status_updated;
+      title;
+      type_;
+      updated;
+    }
 end
 
 module Ungroup_result = struct
@@ -480,6 +546,8 @@ module Ungroup_result = struct
     |> Jsont.Object.mem "deleted" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.deleted)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deleted () = { deleted }
 end
 
 module Add_body = struct
@@ -492,7 +560,11 @@ module Add_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.issue_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~issue_ids () = { issue_ids }
 end
+
+module Add_result = Group_result
 
 module Remove_result = struct
   type t = {
@@ -577,6 +649,24 @@ module Remove_result = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~created ?fingerprint ~first_observed ~id ~last_observed
+      ?members ~service ~status ~status_updated ~title ?type_ ~updated () =
+    {
+      count;
+      created;
+      fingerprint;
+      first_observed;
+      id;
+      last_observed;
+      members;
+      service;
+      status;
+      status_updated;
+      title;
+      type_;
+      updated;
+    }
 end
 
 module Summary_result = struct
@@ -603,6 +693,9 @@ module Summary_result = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.resolved_issues)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~active_issues ~active_occurrences ?last_issue ~resolved_issues () =
+    { active_issues; active_occurrences; last_issue; resolved_issues }
 end
 
 module Get_result_issue = struct
@@ -696,6 +789,26 @@ module Get_result_issue = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~activity ~count ~created ?fingerprint ~first_observed ~id
+      ~last_observed ?members ~service ~status ~status_updated ~title ?type_
+      ~updated () =
+    {
+      activity;
+      count;
+      created;
+      fingerprint;
+      first_observed;
+      id;
+      last_observed;
+      members;
+      service;
+      status;
+      status_updated;
+      title;
+      type_;
+      updated;
+    }
 end
 
 module Get_result = struct
@@ -706,6 +819,8 @@ module Get_result = struct
     |> Jsont.Object.mem "issue" Get_result_issue.jsont ~enc:(fun (r : t) ->
         r.issue)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~issue () = { issue }
 end
 
 module Update_body = struct
@@ -720,7 +835,11 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?status ?title () = { status; title }
 end
+
+module Update_result = Group_result
 
 module Notify_body = struct
   type t = { policy_id : string option }
@@ -731,6 +850,8 @@ module Notify_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policy_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?policy_id () = { policy_id }
 end
 
 module Notify_result_run = struct
@@ -833,6 +954,28 @@ module Notify_result_run = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trigger_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automation_id ?automation_name ?automation_revision ~created ~id
+      ?inactivity_seconds ~initiated_by ~issue_count ~issue_id ?last_error
+      ~policy_id ?scope ~status ?terminal_at ?threshold ?trigger_type () =
+    {
+      automation_id;
+      automation_name;
+      automation_revision;
+      created;
+      id;
+      inactivity_seconds;
+      initiated_by;
+      issue_count;
+      issue_id;
+      last_error;
+      policy_id;
+      scope;
+      status;
+      terminal_at;
+      threshold;
+      trigger_type;
+    }
 end
 
 module Notify_result = struct
@@ -843,6 +986,8 @@ module Notify_result = struct
     |> Jsont.Object.mem "run" Notify_result_run.jsont ~enc:(fun (r : t) ->
         r.run)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~run () = { run }
 end
 
 module Issue_occurrence_context = struct
@@ -865,6 +1010,8 @@ module Issue_occurrence_context = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account ?session ?user () = { account; session; user }
 end
 
 module Issue_occurrence_error_mechanism = struct
@@ -928,6 +1075,9 @@ module Issue_occurrence_error = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stack)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~handled ~mechanism ~message ~name ~signature ?stack () =
+    { handled; mechanism; message; name; signature; stack }
 end
 
 module Issue_occurrence_invocation = struct
@@ -1052,6 +1202,31 @@ module Issue_occurrence_invocation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.websocket_event)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?batch_size ?cron ~id ?jsrpc_method ?mail_from ?method_ ?path ?queue
+      ?raw_size ?ray_id ?rcpt_to ?scheduled_time ?span_id ?status_code ~trace_id
+      ~type_ ?url ?websocket_close_code ?websocket_event () =
+    {
+      batch_size;
+      cron;
+      id;
+      jsrpc_method;
+      mail_from;
+      method_;
+      path;
+      queue;
+      raw_size;
+      ray_id;
+      rcpt_to;
+      scheduled_time;
+      span_id;
+      status_code;
+      trace_id;
+      type_;
+      url;
+      websocket_close_code;
+      websocket_event;
+    }
 end
 
 module Issue_occurrence_request = struct
@@ -1066,6 +1241,8 @@ module Issue_occurrence_request = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~headers () = { headers }
 end
 
 module Issue_occurrence_trail_item_Log = struct
@@ -1079,6 +1256,8 @@ module Issue_occurrence_trail_item_Log = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~level ~message () = { level; message }
 end
 
 module Issue_occurrence_trail_item_Span = struct
@@ -1103,6 +1282,9 @@ module Issue_occurrence_trail_item_Span = struct
     |> Jsont.Object.mem "spanId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.span_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~ongoing ?parent_span_id ~span_id () =
+    { name; ongoing; parent_span_id; span_id }
 end
 
 module Issue_occurrence_trail_item = struct
@@ -1148,6 +1330,8 @@ module Issue_occurrence_trail_item = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Log; make case_Span; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~timestamp ~type_ () = { timestamp; type_ }
 end
 
 module Issue_occurrence_worker_script_version = struct
@@ -1162,6 +1346,8 @@ module Issue_occurrence_worker_script_version = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?tag () = { id; tag }
 end
 
 module Issue_occurrence_worker = struct
@@ -1213,6 +1399,17 @@ module Issue_occurrence_worker = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.script_version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dispatch_namespace ?entrypoint ~execution_model ~script_name
+      ~script_tags ?script_version () =
+    {
+      dispatch_namespace;
+      entrypoint;
+      execution_model;
+      script_name;
+      script_tags;
+      script_version;
+    }
 end
 
 module Issue_occurrence = struct
@@ -1253,6 +1450,10 @@ module Issue_occurrence = struct
     |> Jsont.Object.mem "worker" Issue_occurrence_worker.jsont
          ~enc:(fun (r : t) -> r.worker)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?context ~error ~id ~invocation ?request ~timestamp ~trail ~worker ()
+      =
+    { context; error; id; invocation; request; timestamp; trail; worker }
 end
 
 let list ~account_id ?page ?per_page ?order ?order_by ?search ?service ?type_
@@ -1333,7 +1534,7 @@ let add ~account_id ~group_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Add_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Group_result.jsont))
+         (Cloudflare_runtime.result_jsont Add_result.jsont))
     ()
 
 let remove ~account_id ~group_id ~issue_id () =
@@ -1399,7 +1600,7 @@ let update ~account_id ~issue_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Group_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let notify ~account_id ~issue_id ~body () =

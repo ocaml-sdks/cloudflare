@@ -21,6 +21,17 @@ module List_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kill_chain:float ->
+    ?mitre_attack:string list ->
+    ?mitre_capec:string list ->
+    name:string ->
+    ?shortname:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -35,6 +46,16 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kill_chain:float ->
+    ?mitre_attack:string list ->
+    ?mitre_capec:string list ->
+    name:string ->
+    ?shortname:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -50,7 +71,21 @@ module Create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kill_chain:float ->
+    ?mitre_attack:string list ->
+    ?mitre_capec:string list ->
+    name:string ->
+    ?shortname:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_response = Create_response
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-replace}. *)
 module Replace_body : sig
@@ -64,7 +99,26 @@ module Replace_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?kill_chain:float ->
+    ?mitre_attack:string list ->
+    ?mitre_capec:string list ->
+    ?name:string ->
+    ?shortname:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Replace_response = Create_response
+(** Response of {!val-replace}. *)
+
+module Update_body = Replace_body
+(** Request body of {!val-update}. *)
+
+module Update_response = Create_response
+(** Response of {!val-update}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_response : sig
@@ -74,6 +128,9 @@ module Delete_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : uuid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -116,7 +173,7 @@ val get :
   account_id:string ->
   category_id:string ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Get_response.t Cloudflare_runtime.op
 (** Get an event category.
 
 Returns an event category by its ID.
@@ -134,7 +191,7 @@ val replace :
   category_id:string ->
   body:Replace_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Replace_response.t Cloudflare_runtime.op
 (** Update an event category.
 
 Updates the given fields of an event category and leaves the other fields unchanged.
@@ -150,9 +207,9 @@ Updates the given fields of an event category and leaves the other fields unchan
 val update :
   account_id:string ->
   category_id:string ->
-  body:Replace_body.t ->
+  body:Update_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update an event category.
 
 Updates the given fields of an event category and leaves the other fields unchanged.

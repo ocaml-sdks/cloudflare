@@ -14,6 +14,9 @@ module Field_definition_annotations : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?confidence:bool -> ?tlp:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [enforcement] member of {!Field_definition.t}. *)
@@ -80,6 +83,9 @@ module Field_definition_number_constraint : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?integer:bool -> ?max:float -> ?min:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [schema] member of {!Get_response.t}. *)
@@ -108,6 +114,25 @@ module Field_definition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_values:string list ->
+    ?annotations:Field_definition_annotations.t ->
+    ?deprecated:bool ->
+    ?deprecated_values:string list ->
+    ?element:t ->
+    ?enforcement:Field_definition_enforcement.t ->
+    ?format:Field_definition_format.t ->
+    key:string ->
+    kind:Field_definition_kind.t ->
+    ?label:string ->
+    ?max_length:int ->
+    ?number_constraint:Field_definition_number_constraint.t ->
+    ?properties:t Cloudflare_runtime.String_map.t ->
+    ?required:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -124,6 +149,17 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?description:string ->
+    name:string ->
+    ?schema:Field_definition.t list ->
+    ?updated_at:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -137,7 +173,18 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?name:string ->
+    ?schema:Field_definition.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_response = Get_response
+(** Response of {!val-update}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_response : sig
@@ -147,6 +194,9 @@ module Delete_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : uuid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -177,7 +227,7 @@ val update :
   category_uuid:string ->
   body:Update_body.t ->
   unit ->
-  Get_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update a tag category (legacy).
 
 Legacy. Use [threat-intel tags categories update] ([PATCH /events/tag-categories/{category_uuid}]) instead. Available through 2026-11-28.

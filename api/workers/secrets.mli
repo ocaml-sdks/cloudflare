@@ -17,6 +17,9 @@ Example: [My secret.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"secret_text\"] in {!Secret.t}."]
 
@@ -89,6 +92,16 @@ Example: [raw]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    algorithm:Jsont.json ->
+    format:Binding_kind_secret_key_format.t ->
+    ?key_base64:string ->
+    ?key_jwk:Jsont.json ->
+    usages:Binding_kind_secret_key_usages_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"secret_key\"] in {!Secret.t}."]
 
@@ -111,6 +124,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** JSON Merge Patch (RFC 7396) request body for bulk secret changes. *)
@@ -129,6 +145,13 @@ module Secret_patch_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?secrets:Secret.t Cloudflare_runtime.String_map.t ->
+    ?version_tags:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

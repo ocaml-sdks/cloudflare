@@ -61,6 +61,20 @@ module Organization_flags = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.sub_org_creation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_creation ~account_creation_applies_tenant_defaults
+      ~account_deletion ~account_migration ~account_mobility
+      ~enterprise_capability ~member_management ~sub_org_creation () =
+    {
+      account_creation;
+      account_creation_applies_tenant_defaults;
+      account_deletion;
+      account_migration;
+      account_mobility;
+      enterprise_capability;
+      member_management;
+      sub_org_creation;
+    }
 end
 
 module Organization_meta = struct
@@ -106,6 +120,16 @@ module Organization_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tenant_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?are_child_accounts_accessible_by_org_members ?hierarchy_tags
+      ?managed_by ?tenant_flags ?tenant_type () =
+    {
+      are_child_accounts_accessible_by_org_members;
+      hierarchy_tags;
+      managed_by;
+      tenant_flags;
+      tenant_type;
+    }
 end
 
 module Organization_parent = struct
@@ -118,6 +142,8 @@ module Organization_parent = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?(name = "") () = { id; name }
 end
 
 module Profile = struct
@@ -161,6 +187,16 @@ module Profile = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.external_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~business_address ~business_email ~business_name ~business_phone
+      ~external_metadata () =
+    {
+      business_address;
+      business_email;
+      business_name;
+      business_phone;
+      external_metadata;
+    }
 end
 
 module Organization = struct
@@ -193,6 +229,9 @@ module Organization = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.profile)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(create_time = "") ?(id = "") ~meta ~name ?parent ?profile () =
+    { create_time; id; meta; name; parent; profile }
 end
 
 module List_direction = struct
@@ -214,6 +253,8 @@ module Create_organization_request_parent = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Create_organization_profile_request = struct
@@ -257,6 +298,16 @@ module Create_organization_profile_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.external_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?business_address ?business_email ?business_name ?business_phone
+      ?external_metadata () =
+    {
+      business_address;
+      business_email;
+      business_name;
+      business_phone;
+      external_metadata;
+    }
 end
 
 module Create_organization_request = struct
@@ -280,6 +331,8 @@ module Create_organization_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.profile)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?parent ?profile () = { name; parent; profile }
 end
 
 module Modify_organization_request = struct
@@ -295,6 +348,8 @@ module Modify_organization_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parent_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?parent_id () = { name; parent_id }
 end
 
 module Delete_organization_result = struct
@@ -305,6 +360,8 @@ module Delete_organization_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ?id ?name ?name_starts_with ?name_ends_with ?name_contains

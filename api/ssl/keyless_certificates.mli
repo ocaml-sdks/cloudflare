@@ -40,6 +40,9 @@ Example: [7365377a-85a4-4390-9480-531ef7dc7a3c]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : private_ip:string -> vnet_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -86,6 +89,21 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?enabled:bool ->
+    host:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?permissions:string list ->
+    port:float ->
+    status:Status_2.t ->
+    ?tunnel:Keyless_tunnel.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. *)
@@ -132,6 +150,17 @@ Example: [24008]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bundle_method:Bundle_method.t ->
+    certificate:string ->
+    host:string ->
+    ?name:string ->
+    port:float ->
+    ?tunnel:Keyless_tunnel.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -178,6 +207,21 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?enabled:bool ->
+    host:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?permissions:string list ->
+    port:float ->
+    status:Status_2.t ->
+    ?tunnel:Keyless_tunnel.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -206,6 +250,16 @@ Example: [24008]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?host:string ->
+    ?name:string ->
+    ?port:float ->
+    ?tunnel:Keyless_tunnel.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -219,6 +273,9 @@ Example: [4d2844d2ce78891c34d0b6c0535a291e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -262,8 +319,8 @@ Creates a Keyless SSL configuration that allows SSL/TLS termination without expo
 @param zone_id Identifier. *)
 
 val get :
-  keyless_certificate_id:string ->
   zone_id:string ->
+  keyless_certificate_id:string ->
   unit ->
   Base.t Cloudflare_runtime.op
 (** Get Keyless SSL Configuration.
@@ -276,13 +333,13 @@ Get details for one Keyless SSL configuration.
 
 {b Plans:} enterprise.
 
-@param keyless_certificate_id Keyless certificate identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param keyless_certificate_id Keyless certificate identifier tag. *)
 
 val edit :
-  keyless_certificate_id:string ->
   zone_id:string ->
+  keyless_certificate_id:string ->
   body:Edit_body.t ->
   unit ->
   Base.t Cloudflare_runtime.op
@@ -296,13 +353,13 @@ This will update attributes of a Keyless SSL. Consists of one or more of the fol
 
 {b Plans:} enterprise.
 
-@param keyless_certificate_id Keyless certificate identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param keyless_certificate_id Keyless certificate identifier tag. *)
 
 val delete :
-  keyless_certificate_id:string ->
   zone_id:string ->
+  keyless_certificate_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Keyless SSL Configuration.
@@ -315,6 +372,6 @@ Removes a Keyless SSL configuration. SSL connections will no longer use the keyl
 
 {b Plans:} enterprise.
 
-@param keyless_certificate_id Keyless certificate identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param keyless_certificate_id Keyless certificate identifier tag. *)

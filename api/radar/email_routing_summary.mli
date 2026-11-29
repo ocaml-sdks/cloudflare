@@ -87,6 +87,19 @@ module Arc_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:Arc_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:Arc_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Arc_result_meta.t}. *)
@@ -99,6 +112,13 @@ module Arc_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Arc_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Arc_result_meta.t}. *)
@@ -116,6 +136,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -150,6 +173,9 @@ module Arc_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -166,6 +192,16 @@ module Arc_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    confidence_info:Arc_result_meta_confidence_info.t ->
+    date_range:Arc_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Arc_result_meta_normalization.t ->
+    units:Arc_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [summary_0] member of {!Arc_result.t}. *)
@@ -184,6 +220,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : fail:string -> none:string -> pass:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-arc}. *)
@@ -195,6 +234,10 @@ module Arc_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Arc_result_meta.t -> summary_0:Arc_result_summary_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dkim] parameter of {!val-arc}. *)
@@ -266,6 +309,12 @@ module Arc_format : sig
   (** JSON codec. *)
 end
 
+module Dkim_result = Arc_result
+(** Response of {!val-dkim}. *)
+
+module Dmarc_result = Arc_result
+(** Response of {!val-dmarc}. *)
+
 (** Type of the [summary_0] member of {!Encrypted_result.t}. *)
 module Encrypted_result_summary_0 : sig
   type t = {
@@ -279,6 +328,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : encrypted:string -> not_encrypted:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-encrypted}. *)
@@ -290,6 +342,13 @@ module Encrypted_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Arc_result_meta.t ->
+    summary_0:Encrypted_result_summary_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [summary_0] member of {!Ip_version_result.t}. *)
@@ -305,6 +364,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : i_pv4:string -> i_pv6:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ip_version}. *)
@@ -316,7 +378,17 @@ module Ip_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Arc_result_meta.t ->
+    summary_0:Ip_version_result_summary_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Spf_result = Arc_result
+(** Response of {!val-spf}. *)
 
 (** {1 Operations}
 
@@ -379,7 +451,7 @@ val dkim :
   ?encrypted:Arc_encrypted_item.t list ->
   ?format:Arc_format.t ->
   unit ->
-  Arc_result.t Cloudflare_runtime.op
+  Dkim_result.t Cloudflare_runtime.op
 (** Get email DKIM validation summary.
 
 Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation.
@@ -424,7 +496,7 @@ val dmarc :
   ?encrypted:Arc_encrypted_item.t list ->
   ?format:Arc_format.t ->
   unit ->
-  Arc_result.t Cloudflare_runtime.op
+  Dmarc_result.t Cloudflare_runtime.op
 (** Get email DMARC validation summary.
 
 Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation.
@@ -559,7 +631,7 @@ val spf :
   ?encrypted:Arc_encrypted_item.t list ->
   ?format:Arc_format.t ->
   unit ->
-  Arc_result.t Cloudflare_runtime.op
+  Spf_result.t Cloudflare_runtime.op
 (** Get email SPF validation summary.
 
 Retrieves the distribution of emails by SPF (Sender Policy Framework) validation.

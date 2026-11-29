@@ -108,6 +108,21 @@ module Cache_hit_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:
+      Cache_hit_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:
+      Cache_hit_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Cache_hit_result_meta.t}. *)
@@ -120,6 +135,13 @@ module Cache_hit_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Cache_hit_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Cache_hit_result_meta.t}. *)
@@ -137,6 +159,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -171,6 +196,9 @@ module Cache_hit_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -189,6 +217,17 @@ module Cache_hit_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    agg_interval:Cache_hit_result_meta_agg_interval.t ->
+    confidence_info:Cache_hit_result_meta_confidence_info.t ->
+    date_range:Cache_hit_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Cache_hit_result_meta_normalization.t ->
+    units:Cache_hit_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Cache_hit_result.t}. *)
@@ -197,6 +236,9 @@ module Cache_hit_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : negative:string list -> positive:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-cache_hit}. *)
@@ -208,6 +250,13 @@ module Cache_hit_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Cache_hit_result_meta.t ->
+    serie_0:Cache_hit_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
@@ -413,6 +462,15 @@ module Dnssec_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    insecure:string list ->
+    invalid:string list ->
+    other:string list ->
+    secure:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-dnssec}. *)
@@ -424,6 +482,10 @@ module Dnssec_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Cache_hit_result_meta.t -> serie_0:Dnssec_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Dnssec_aware_result.t}. *)
@@ -432,6 +494,9 @@ module Dnssec_aware_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : not_supported:string list -> supported:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-dnssec_aware}. *)
@@ -443,6 +508,13 @@ module Dnssec_aware_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Cache_hit_result_meta.t ->
+    serie_0:Dnssec_aware_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Dnssec_e2e_result.t}. *)
@@ -451,6 +523,9 @@ module Dnssec_e2e_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : negative:string list -> positive:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-dnssec_e2e}. *)
@@ -462,6 +537,13 @@ module Dnssec_e2e_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Cache_hit_result_meta.t ->
+    serie_0:Dnssec_e2e_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Ip_version_result.t}. *)
@@ -470,6 +552,9 @@ module Ip_version_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : i_pv4:string list -> i_pv6:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ip_version}. *)
@@ -481,7 +566,17 @@ module Ip_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Cache_hit_result_meta.t ->
+    serie_0:Ip_version_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Matching_answer_result = Cache_hit_result
+(** Response of {!val-matching_answer}. *)
 
 (** Type of the [serie_0] member of {!Protocol_result.t}. *)
 module Protocol_result_serie_0 : sig
@@ -494,6 +589,15 @@ module Protocol_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    https:string list ->
+    tcp:string list ->
+    tls:string list ->
+    udp:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-protocol}. *)
@@ -505,6 +609,13 @@ module Protocol_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Cache_hit_result_meta.t ->
+    serie_0:Protocol_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Query_type_result.t}. *)
@@ -513,6 +624,9 @@ module Query_type_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-query_type}. *)
@@ -527,6 +641,13 @@ module Query_type_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Cache_hit_result_meta.t ->
+    serie_0:Query_type_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Response_code_result.t}. *)
@@ -535,6 +656,9 @@ module Response_code_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-response_code}. *)
@@ -546,6 +670,13 @@ module Response_code_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Cache_hit_result_meta.t ->
+    serie_0:Response_code_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Response_ttl_result.t}. *)
@@ -562,6 +693,18 @@ module Response_ttl_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    gt_15m_lte_1h:string list ->
+    gt_1d_lte_1w:string list ->
+    gt_1h_lte_1d:string list ->
+    gt_1m_lte_5m:string list ->
+    gt_1w:string list ->
+    gt_5m_lte_15m:string list ->
+    lte_1m:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-response_ttl}. *)
@@ -573,6 +716,13 @@ module Response_ttl_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Cache_hit_result_meta.t ->
+    serie_0:Response_ttl_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -880,7 +1030,7 @@ val matching_answer :
   ?nodata:bool list ->
   ?format:Cache_hit_format.t ->
   unit ->
-  Cache_hit_result.t Cloudflare_runtime.op
+  Matching_answer_result.t Cloudflare_runtime.op
 (** Get DNS queries by matching answer time series.
 
 Retrieves the distribution of DNS queries by matching answers over time.

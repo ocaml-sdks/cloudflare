@@ -14,6 +14,8 @@ module Regex_validation_query = struct
     |> Jsont.Object.mem "regex" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.regex)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?max_match_bytes ~regex () = { max_match_bytes; regex }
 end
 
 module Regex_validation_result = struct
@@ -24,6 +26,8 @@ module Regex_validation_result = struct
     |> Jsont.Object.mem "valid" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.valid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~valid () = { valid }
 end
 
 let validate ~account_id ~body () =

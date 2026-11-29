@@ -11,6 +11,8 @@ module Create_body_string_matches_item = struct
     |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~pattern () = { pattern }
 end
 
 module Create_body = struct
@@ -67,7 +69,21 @@ module Create_body = struct
     |> Jsont.Object.mem "tag" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?max_time ?min_time ?scan ?scan_matches ?search_lookback
+      ~string_matches ~tag () =
+    {
+      max_time;
+      min_time;
+      scan;
+      scan_matches;
+      search_lookback;
+      string_matches;
+      tag;
+    }
 end
+
+module Update_body = Create_body
 
 let create ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -91,7 +107,7 @@ let update ~account_id ~query_id ~body () =
            "/cloudforce-one/v2/brand-protection/domain/queries/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id query_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let delete ~account_id ~query_id () =

@@ -46,6 +46,9 @@ module Create_body = struct
     |> Jsont.Object.mem "type" Create_body_type.jsont ~enc:(fun (r : t) ->
         r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ~name ?required ~type_ () =
+    { default; name; required; type_ }
 end
 
 module Create_result = struct
@@ -72,6 +75,9 @@ module Create_result = struct
     |> Jsont.Object.mem "type" Create_body_type.jsont ~enc:(fun (r : t) ->
         r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~position ~required ~type_ () =
+    { id; name; position; required; type_ }
 end
 
 module Update_body_type = struct
@@ -120,6 +126,9 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?position ?required ?type_ () =
+    { name; position; required; type_ }
 end
 
 module Update_response_result = struct
@@ -146,6 +155,9 @@ module Update_response_result = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~position ~required ~type_ () =
+    { id; name; position; required; type_ }
 end
 
 module Update_response = struct
@@ -156,7 +168,11 @@ module Update_response = struct
     |> Jsont.Object.mem "result" Update_response_result.jsont
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~result () = { result }
 end
+
+module Delete_response = Update_response
 
 let create ~account_id ~collection_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -202,4 +218,4 @@ let delete ~account_id ~collection_id ~column_id () =
            "/columns/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id column_id);
          ])
-    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Delete_response.jsont) ()

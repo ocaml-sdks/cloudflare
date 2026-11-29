@@ -21,6 +21,9 @@ module New_predefined_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> entry_id:string -> ?profile_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidence] member of {!Predefined_entry.t}. *)
@@ -34,6 +37,9 @@ module Entry_confidence : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ai_context_available:bool -> available:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [topic_type] member of {!Predefined_entry_variant_Prompt_topic.t}. *)
@@ -63,6 +69,9 @@ module Predefined_entry_variant_Prompt_topic : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> topic_type:Prompt_topic_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A general predefined entry. *)
@@ -74,6 +83,9 @@ module Predefined_entry_variant_General : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [variant] member of {!Predefined_entry.t}. *)
@@ -89,6 +101,9 @@ module Predefined_entry_variant : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -106,6 +121,18 @@ module Predefined_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    confidence:Entry_confidence.t ->
+    ?deprecated:bool ->
+    enabled:bool ->
+    id:string ->
+    name:string ->
+    ?profile_id:string ->
+    ?variant:Predefined_entry_variant.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -114,6 +141,9 @@ module Predefined_entry_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

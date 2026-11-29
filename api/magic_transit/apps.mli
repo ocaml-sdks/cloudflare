@@ -32,6 +32,17 @@ Example: [Development]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_app_id:string ->
+    ?hostnames:string list ->
+    ?ip_subnets:string list ->
+    ?name:string ->
+    ?source_subnets:string list ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Managed app defined by Cloudflare. *)
@@ -57,6 +68,17 @@ Example: [Development]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?hostnames:string list ->
+    ?ip_subnets:string list ->
+    managed_app_id:string ->
+    ?name:string ->
+    ?source_subnets:string list ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Collection of Hostnames and/or IP Subnets to associate with traffic decisions. *)

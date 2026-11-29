@@ -23,6 +23,9 @@ Example: [Example Account Name]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata about the zone. *)
@@ -57,6 +60,18 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cdn_only:bool ->
+    ?custom_certificate_quota:int ->
+    ?dns_only:bool ->
+    ?foundation_dns:bool ->
+    ?page_rule_quota:int ->
+    ?phishing_detected:bool ->
+    ?step:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The owner of the zone. *)
@@ -76,6 +91,9 @@ Example: [organization]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?name:string -> ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A Zones subscription information. *)
@@ -124,6 +142,21 @@ Example: [10.99]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?can_subscribe:bool ->
+    ?currency:string ->
+    ?externally_managed:bool ->
+    ?frequency:string ->
+    ?id:string ->
+    ?is_subscribed:bool ->
+    ?legacy_discount:bool ->
+    ?legacy_id:string ->
+    ?name:string ->
+    ?price:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The zone status on Cloudflare. *)
@@ -160,6 +193,9 @@ Example: [Example Account Name]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). *)
@@ -173,6 +209,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. *)
@@ -283,6 +322,34 @@ Example: [284344499-1084221259]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account:Zone_account.t ->
+    ?activated_on:string ->
+    ?cname_suffix:string ->
+    ?created_on:string ->
+    ?development_mode:float ->
+    id:string ->
+    meta:Zone_meta.t ->
+    ?modified_on:string ->
+    name:string ->
+    ?name_servers:string list ->
+    ?original_dnshost:string ->
+    ?original_name_servers:string list ->
+    ?original_registrar:string ->
+    owner:Zone_owner.t ->
+    ?paused:bool ->
+    ?permissions:string list ->
+    plan:Zone_plan.t ->
+    ?status:Zone_status.t ->
+    ?tenant:Zone_tenant.t ->
+    ?tenant_unit:Zone_tenant_unit.t ->
+    ?type_:Type.t ->
+    ?vanity_name_servers:string list ->
+    ?verification_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify a zone status to filter by. *)
@@ -388,6 +455,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -409,6 +479,10 @@ Example: [full]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account:Create_body_account.t -> name:string -> ?type_:Type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** (Deprecated) Please use the [/zones/{zone_id}/subscription] API to update a zone's plan. Changing this value will create/cancel associated subscriptions. To view available plans for this zone, see Zone Plans. *)
@@ -422,6 +496,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. This parameter is only available to Enterprise customers or if it has been explicitly enabled on a zone. *)
@@ -463,6 +540,15 @@ Example: [full]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?paused:bool ->
+    ?plan:Edit_body_plan.t ->
+    ?type_:Edit_body_type.t ->
+    ?vanity_name_servers:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -475,6 +561,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

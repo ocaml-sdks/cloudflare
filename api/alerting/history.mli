@@ -69,6 +69,20 @@ Example: [2021-10-08T17:52:17.571336Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alert_body:string ->
+    ?alert_type:string ->
+    ?description:string ->
+    ?id:string ->
+    ?mechanism:string ->
+    ?mechanism_type:Mechanism_type.t ->
+    ?name:string ->
+    ?policy_id:string ->
+    ?sent:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

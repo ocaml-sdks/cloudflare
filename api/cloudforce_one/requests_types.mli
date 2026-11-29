@@ -24,6 +24,20 @@ module List_result_request_types_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category:string ->
+    description:string ->
+    id:string ->
+    message_tokens:int ->
+    name:string ->
+    request_tokens:int ->
+    response_tokens:int ->
+    ?result:string ->
+    source:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -36,6 +50,14 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    project_type:string ->
+    request_types:List_result_request_types_item.t list ->
+    total:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

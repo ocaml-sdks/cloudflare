@@ -79,7 +79,7 @@ let list ~account_id ?subdivision_code ?subdivision_code_a2 ?country_code_a2 ()
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
 
-let get ~region_id ~account_id () =
+let get ~account_id ~region_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

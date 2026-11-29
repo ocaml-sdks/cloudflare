@@ -19,6 +19,13 @@ module Get_account_limit_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_minutes_refresh_on:string ->
+    ?has_reached_build_minutes_limit:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

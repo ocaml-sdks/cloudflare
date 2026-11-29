@@ -48,6 +48,19 @@ module Custom_prompt_topic = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~id ~name ?profile_id ~topic
+      ~updated_at () =
+    {
+      created_at;
+      description;
+      enabled;
+      id;
+      name;
+      profile_id;
+      topic;
+      updated_at;
+    }
 end
 
 module New_custom_prompt_topic = struct
@@ -76,6 +89,9 @@ module New_custom_prompt_topic = struct
     |> Jsont.Object.mem "topic" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.topic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~enabled ~name ?profile_id ~topic () =
+    { description; enabled; name; profile_id; topic }
 end
 
 module Custom_prompt_topic_update = struct
@@ -100,6 +116,9 @@ module Custom_prompt_topic_update = struct
     |> Jsont.Object.mem "topic" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.topic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~enabled ~name ~topic () =
+    { description; enabled; name; topic }
 end
 
 let list ~account_id () =

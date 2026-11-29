@@ -60,6 +60,20 @@ module Ip_profile = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~id ~match_ ~name ~precedence
+      ~subnet_id ~updated_at () =
+    {
+      created_at;
+      description;
+      enabled;
+      id;
+      match_;
+      name;
+      precedence;
+      subnet_id;
+      updated_at;
+    }
 end
 
 module Ip_profile_create_request = struct
@@ -91,6 +105,9 @@ module Ip_profile_create_request = struct
     |> Jsont.Object.mem "subnet_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subnet_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?enabled ~match_ ~name ~precedence ~subnet_id () =
+    { description; enabled; match_; name; precedence; subnet_id }
 end
 
 module Ip_profile_update_request = struct
@@ -126,6 +143,9 @@ module Ip_profile_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subnet_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?enabled ?match_ ?name ?precedence ?subnet_id () =
+    { description; enabled; match_; name; precedence; subnet_id }
 end
 
 module Delete_result = struct
@@ -137,6 +157,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_id ?page ?per_page () =

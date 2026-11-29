@@ -22,6 +22,9 @@ module Get_result_traffic_anomalies_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~client_country_alpha2 ~client_country_name ~value () =
+    { client_country_alpha2; client_country_name; value }
 end
 
 module Get_result = struct
@@ -36,6 +39,8 @@ module Get_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.traffic_anomalies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~traffic_anomalies () = { traffic_anomalies }
 end
 
 module Get_status = struct

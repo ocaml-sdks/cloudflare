@@ -23,6 +23,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : quota:float -> usage:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -31,6 +34,9 @@ module Secrets_usage_object : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : secrets:Usage_quota_object.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -35,6 +35,16 @@ Example: [uuid]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    frequency:float ->
+    id:string ->
+    ips:string list ->
+    ports:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -60,6 +70,10 @@ Example: [7]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?frequency:float -> ips:string list -> ?ports:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -85,6 +99,10 @@ Example: [7]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?frequency:float -> ?ips:string list -> ?ports:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

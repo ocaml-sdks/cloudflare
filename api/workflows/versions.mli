@@ -17,6 +17,9 @@ module List_item_concurrency : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?limit:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [default_retention] member of {!List_item.t}. *)
@@ -30,6 +33,9 @@ module List_item_default_retention : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?error_retention:int64 -> ?success_retention:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The programming language of the workflow implementation. *)
@@ -55,6 +61,9 @@ module List_item_limits : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?steps:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -75,6 +84,21 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    class_name:string ->
+    ?concurrency:List_item_concurrency.t ->
+    created_on:string ->
+    ?default_retention:List_item_default_retention.t ->
+    has_dag:bool ->
+    id:string ->
+    language:List_item_language.t ->
+    ?limits:List_item_limits.t ->
+    modified_on:string ->
+    workflow_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -95,6 +119,21 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    class_name:string ->
+    ?concurrency:List_item_concurrency.t ->
+    created_on:string ->
+    ?default_retention:List_item_default_retention.t ->
+    has_dag:bool ->
+    id:string ->
+    language:List_item_language.t ->
+    ?limits:List_item_limits.t ->
+    modified_on:string ->
+    workflow_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-dag}. *)
@@ -110,6 +149,17 @@ module Dag_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    class_name:string ->
+    created_on:string ->
+    ?dag:Jsont.json ->
+    id:string ->
+    modified_on:string ->
+    workflow_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [functions] member of {!Graph_result_graph_workflow_nodes_item_Start.t}. *)
@@ -122,6 +172,9 @@ module Graph_result_graph_workflow_functions_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> nodes:Jsont.json list -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Duration as milliseconds (number) or human-readable string. *)
@@ -146,6 +199,15 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    duration:Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t ->
+    name:string ->
+    ?resolves:float ->
+    ?starts:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"step_sleep\"] in \
@@ -182,6 +244,15 @@ module Graph_result_graph_workflow_nodes_item_Step_do_config_retries : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    backoff:
+      Graph_result_graph_workflow_nodes_item_Step_do_config_retries_backoff.t ->
+    delay:Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t ->
+    limit:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration for a step (retries and timeout). *)
@@ -195,6 +266,13 @@ module Graph_result_graph_workflow_nodes_item_Step_do_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    retries:Graph_result_graph_workflow_nodes_item_Step_do_config_retries.t ->
+    timeout:Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_do : sig
@@ -209,6 +287,16 @@ module Graph_result_graph_workflow_nodes_item_Step_do : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Graph_result_graph_workflow_nodes_item_Step_do_config.t ->
+    name:string ->
+    nodes:Jsont.json list ->
+    ?resolves:float ->
+    ?starts:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"step_do\"] in \
@@ -224,6 +312,13 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    event_type:string ->
+    timeout:Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload_Object : sig
@@ -234,6 +329,9 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload_Object
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : fields:Jsont.json Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"object\"] in \
@@ -254,6 +352,9 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_wait_for_event : sig
@@ -273,6 +374,18 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?options:
+      Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options.t ->
+    ?payload:
+      Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload.t ->
+    ?resolves:float ->
+    ?starts:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"step_wait_for_event\"] in \
@@ -288,6 +401,15 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep_until : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?resolves:float ->
+    ?starts:float ->
+    timestamp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"step_sleep_until\"] in \
@@ -305,6 +427,16 @@ module Graph_result_graph_workflow_nodes_item_Step_runner_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_failure:bool ->
+    ?command:string ->
+    ?image:string ->
+    ?instance_size:string ->
+    outputs:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A step.runner() call (managed CI): a shell command run in a container as one durable step. *)
@@ -321,6 +453,16 @@ module Graph_result_graph_workflow_nodes_item_Step_runner : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Graph_result_graph_workflow_nodes_item_Step_do_config.t ->
+    name:string ->
+    options:Graph_result_graph_workflow_nodes_item_Step_runner_options.t ->
+    ?resolves:float ->
+    ?starts:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A step.dynamic() call (managed CI): runs a workflow bundle in a dynamic Worker. The steps of the child workflow are not known statically, so nodes is empty. *)
@@ -336,6 +478,17 @@ module Graph_result_graph_workflow_nodes_item_Step_dynamic : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?entrypoint:string ->
+    ?isolation_key:string ->
+    name:string ->
+    nodes:Jsont.json list ->
+    ?resolves:float ->
+    ?starts:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Graph_result_graph_workflow_nodes_item_Loop : sig
@@ -343,6 +496,9 @@ module Graph_result_graph_workflow_nodes_item_Loop : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : nodes:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"loop\"] in \
@@ -376,6 +532,13 @@ module Graph_result_graph_workflow_nodes_item_Parallel : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kind:Graph_result_graph_workflow_nodes_item_Parallel_kind.t ->
+    nodes:Jsont.json list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"parallel\"] in \
@@ -390,6 +553,9 @@ module Graph_result_graph_workflow_nodes_item_Try_catch_block : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : nodes:Jsont.json list -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Graph_result_graph_workflow_nodes_item_Try : sig
@@ -403,6 +569,14 @@ module Graph_result_graph_workflow_nodes_item_Try : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?catch_block:Graph_result_graph_workflow_nodes_item_Try_catch_block.t ->
+    ?finally_block:Graph_result_graph_workflow_nodes_item_Try_catch_block.t ->
+    ?try_block:Graph_result_graph_workflow_nodes_item_Try_catch_block.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"try\"] in \
@@ -413,6 +587,9 @@ module Graph_result_graph_workflow_nodes_item_Block : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : nodes:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"block\"] in \
@@ -427,6 +604,9 @@ module Graph_result_graph_workflow_nodes_item_If_branches_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?condition:string -> nodes:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Graph_result_graph_workflow_nodes_item_If : sig
@@ -436,6 +616,12 @@ module Graph_result_graph_workflow_nodes_item_If : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    branches:Graph_result_graph_workflow_nodes_item_If_branches_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"if\"] in \
@@ -449,6 +635,13 @@ module Graph_result_graph_workflow_nodes_item_Switch : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    branches:Graph_result_graph_workflow_nodes_item_If_branches_item.t list ->
+    discriminant:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"switch\"] in \
@@ -469,6 +662,18 @@ module Graph_result_graph_workflow_nodes_item_Start : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    class_name:string ->
+    functions:
+      Graph_result_graph_workflow_functions_value.t
+      Cloudflare_runtime.String_map.t ->
+    nodes:Jsont.json list ->
+    ?payload:
+      Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"start\"] in \
@@ -479,6 +684,9 @@ module Graph_result_graph_workflow_nodes_item_Function_call : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> ?resolves:float -> ?starts:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"function_call\"] in \
@@ -492,6 +700,9 @@ module Graph_result_graph_workflow_nodes_item_Function_def : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> nodes:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"function_def\"] in \
@@ -522,6 +733,10 @@ module Graph_result_graph_workflow_nodes_item_Break : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kind:Graph_result_graph_workflow_nodes_item_Break_kind.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"break\"] in \
@@ -556,6 +771,9 @@ module Graph_result_graph_workflow_nodes_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A parsed workflow entrypoint with its step graph. *)
@@ -574,6 +792,18 @@ module Graph_result_graph_workflow : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    class_name:string ->
+    functions:
+      Graph_result_graph_workflow_functions_value.t
+      Cloudflare_runtime.String_map.t ->
+    nodes:Graph_result_graph_workflow_nodes_item.t list ->
+    ?payload:
+      Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Versioned workflow graph payload. *)
@@ -586,6 +816,10 @@ module Graph_result_graph : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    version:float -> workflow:Graph_result_graph_workflow.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-graph}. *)
@@ -602,6 +836,17 @@ module Graph_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    class_name:string ->
+    created_on:string ->
+    ?graph:Graph_result_graph.t ->
+    id:string ->
+    modified_on:string ->
+    workflow_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -609,8 +854,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  workflow_name:string ->
   account_id:string ->
+  workflow_name:string ->
   ?per_page:float ->
   ?page:float ->
   unit ->
@@ -626,9 +871,9 @@ Lists all deployed versions of a workflow.
 {b Plans:} business, enterprise, free, pro. *)
 
 val get :
+  account_id:string ->
   workflow_name:string ->
   version_id:string ->
-  account_id:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get Workflow version details.
@@ -642,9 +887,9 @@ Retrieves details for a specific deployed workflow version.
 {b Plans:} business, enterprise, free, pro. *)
 
 val dag :
+  account_id:string ->
   workflow_name:string ->
   version_id:string ->
-  account_id:string ->
   unit ->
   Dag_result.t Cloudflare_runtime.op
 (** Get Workflow version dag.
@@ -658,9 +903,9 @@ Retrieves the directed acyclic graph (DAG) representation of a workflow version.
 {b Plans:} business, enterprise, free, pro. *)
 
 val graph :
+  account_id:string ->
   workflow_name:string ->
   version_id:string ->
-  account_id:string ->
   unit ->
   Graph_result.t Cloudflare_runtime.op
 (** Get Workflow version graph.

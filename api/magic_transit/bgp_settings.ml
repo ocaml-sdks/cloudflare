@@ -12,6 +12,8 @@ module Bgp_redistribute_sources = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.static_wan)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~static_wan () = { static_wan }
 end
 
 module Bgp_settings = struct
@@ -34,6 +36,9 @@ module Bgp_settings = struct
     |> Jsont.Object.mem "redistribute" Bgp_redistribute_sources.jsont
          ~enc:(fun (r : t) -> r.redistribute)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cloudflare_asn ?modified_on ~redistribute () =
+    { cloudflare_asn; modified_on; redistribute }
 end
 
 module Update_bgp_settings_redistribute_sources = struct
@@ -46,6 +51,8 @@ module Update_bgp_settings_redistribute_sources = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.static_wan)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?static_wan () = { static_wan }
 end
 
 module Update_bgp_settings_request = struct
@@ -65,6 +72,8 @@ module Update_bgp_settings_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.redistribute)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cloudflare_asn ?redistribute () = { cloudflare_asn; redistribute }
 end
 
 let get ~account_id () =

@@ -13,6 +13,8 @@ module Account_industry_single_response = struct
     |> Jsont.Object.mem "unlock_time" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unlock_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~industry ?unlock_time () = { industry; unlock_time }
 end
 
 module Patch_account_industry_body = struct
@@ -24,6 +26,8 @@ module Patch_account_industry_body = struct
     |> Jsont.Object.mem "industry" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.industry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~industry () = { industry }
 end
 
 module Account_industry_patch_response = struct
@@ -47,6 +51,9 @@ module Account_industry_patch_response = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~industry ?unlock_time ?valid_from ~version () =
+    { industry; unlock_time; valid_from; version }
 end
 
 let get ~account_id () =

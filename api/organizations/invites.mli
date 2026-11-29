@@ -31,6 +31,9 @@ module Handle_organization_invite_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:Handle_organization_invite_request_status.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Organization_invite_member.t}. *)
@@ -63,6 +66,15 @@ module Member_subject_user : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    email:string ->
+    id:string ->
+    name:string ->
+    two_factor_authentication_enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Membership returned after handling an Organization invitation. Invite handling populates user ID and email; name, two-factor status, and timestamps contain placeholder values. *)
@@ -81,6 +93,17 @@ Example: [a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    create_time:string ->
+    id:string ->
+    ?meta:Jsont.json Cloudflare_runtime.String_map.t ->
+    status:Organization_invite_member_status.t ->
+    update_time:string ->
+    user:Member_subject_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

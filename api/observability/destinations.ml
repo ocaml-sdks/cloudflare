@@ -23,6 +23,9 @@ module List_result_item_configuration_job_status = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.last_error)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~error_message ~last_complete ~last_error () =
+    { error_message; last_complete; last_error }
 end
 
 module List_result_item_configuration = struct
@@ -54,6 +57,9 @@ module List_result_item_configuration = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~headers ~job_status ~logpush_dataset ~type_ ~url () =
+    { headers; job_status; logpush_dataset; type_; url }
 end
 
 module List_result_item = struct
@@ -82,6 +88,9 @@ module List_result_item = struct
     |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~configuration ~enabled ~name ~scripts ~slug () =
+    { configuration; enabled; name; scripts; slug }
 end
 
 module List_order = struct
@@ -136,6 +145,9 @@ module Create_body_configuration = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~headers ~logpush_dataset ~type_ ~url () =
+    { headers; logpush_dataset; type_; url }
 end
 
 module Create_body = struct
@@ -160,6 +172,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.skip_preflight_check)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~configuration ~enabled ~name ?skip_preflight_check () =
+    { configuration; enabled; name; skip_preflight_check }
 end
 
 module Create_result = struct
@@ -188,7 +203,12 @@ module Create_result = struct
     |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~configuration ~enabled ~name ~scripts ~slug () =
+    { configuration; enabled; name; scripts; slug }
 end
+
+module Get_result = Create_result
 
 module Update_body_configuration = struct
   type t = {
@@ -215,6 +235,9 @@ module Update_body_configuration = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~headers ?replace_headers ~type_ ~url () =
+    { headers; replace_headers; type_; url }
 end
 
 module Update_body = struct
@@ -233,7 +256,12 @@ module Update_body = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?configuration ~enabled () = { configuration; enabled }
 end
+
+module Update_result = Create_result
+module Delete_result = Create_result
 
 let list ~account_id ?page ?per_page ?order ?order_by () =
   Cloudflare_runtime.make ~meth:`GET
@@ -288,7 +316,7 @@ let get ~account_id ~slug () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let update ~account_id ~slug ~body () =
@@ -304,7 +332,7 @@ let update ~account_id ~slug ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~slug () =
@@ -319,5 +347,5 @@ let delete ~account_id ~slug () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

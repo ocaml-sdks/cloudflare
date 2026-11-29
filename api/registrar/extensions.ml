@@ -13,6 +13,8 @@ module Extension_item_metadata = struct
     |> Jsont.Object.mem "tld" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tld)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~tld () = { name; tld }
 end
 
 module Extension_item = struct
@@ -33,6 +35,9 @@ module Extension_item = struct
     |> Jsont.Object.mem "transfer_schema" Jsont.json ~enc:(fun (r : t) ->
         r.transfer_schema)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~metadata ~registration_schema ~transfer_schema () =
+    { metadata; registration_schema; transfer_schema }
 end
 
 module List_direction = struct

@@ -17,6 +17,9 @@ module Json_format_response_meta_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response structure when FORMAT JSON is specified in the query. Contains the query result rows, column metadata, and a row count. *)
@@ -31,6 +34,14 @@ module Json_format_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Jsont.json list ->
+    meta:Json_format_response_meta_item.t list ->
+    rows:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

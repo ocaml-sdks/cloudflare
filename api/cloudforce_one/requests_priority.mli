@@ -19,6 +19,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : page:int -> per_page:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The CISA defined Traffic Light Protocol (TLP). *)
@@ -69,6 +72,18 @@ Example: [2022-04-01T05:20:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string ->
+    id:string ->
+    labels:string list ->
+    priority:int ->
+    requirement:string ->
+    tlp:Tlp.t ->
+    updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -88,6 +103,15 @@ Example: [DoS attacks carried out by CVEs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    labels:string list ->
+    priority:int ->
+    requirement:string ->
+    tlp:Tlp.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-quota}. *)
@@ -112,6 +136,15 @@ Example: [64]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?anniversary_date:string ->
+    ?quarter_anniversary_date:string ->
+    ?quota:int ->
+    ?remaining:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request Status. *)
@@ -174,6 +207,24 @@ Example: [16]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?completed:string ->
+    content:string ->
+    created:string ->
+    id:string ->
+    ?message_tokens:int ->
+    priority:string ->
+    ?readable_id:string ->
+    request:string ->
+    ?status:Request_status.t ->
+    summary:string ->
+    tlp:Tlp.t ->
+    ?tokens:int ->
+    updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

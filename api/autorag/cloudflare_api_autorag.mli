@@ -8,8 +8,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [type] member of {!Ai_search_body_filters_1.t}. *)
-module Ai_search_body_filters_1_type : sig
+(** Type of the [type] member of {!Ai_search_body_filters_with_key.t}. *)
+module Ai_search_body_filters_with_key_type : sig
   type t =
     | Eq
     | Ne
@@ -29,8 +29,8 @@ module Ai_search_body_filters_1_type : sig
   (** JSON codec. *)
 end
 
-(** Type of the [value] member of {!Ai_search_body_filters_1.t}. *)
-module Ai_search_body_filters_1_value : sig
+(** Type of the [value] member of {!Ai_search_body_filters_with_key.t}. *)
+module Ai_search_body_filters_with_key_value : sig
   type t =
     | String of string
     | Number of float
@@ -41,20 +41,28 @@ module Ai_search_body_filters_1_value : sig
   (** JSON codec. *)
 end
 
-(** Type of the [filters] member of {!Ai_search_body_filters_2.t}. *)
-module Ai_search_body_filters_1 : sig
+(** Type of the [filters] member of {!Ai_search_body_filters_with_filters.t}. *)
+module Ai_search_body_filters_with_key : sig
   type t = {
     key : string;
-    type_ : Ai_search_body_filters_1_type.t;
-    value : Ai_search_body_filters_1_value.t;
+    type_ : Ai_search_body_filters_with_key_type.t;
+    value : Ai_search_body_filters_with_key_value.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    type_:Ai_search_body_filters_with_key_type.t ->
+    value:Ai_search_body_filters_with_key_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [type] member of {!Ai_search_body_filters_2.t}. *)
-module Ai_search_body_filters_2_type : sig
+(** Type of the [type] member of {!Ai_search_body_filters_with_filters.t}. *)
+module Ai_search_body_filters_with_filters_type : sig
   type t =
     | And
     | Or
@@ -71,21 +79,28 @@ module Ai_search_body_filters_2_type : sig
 end
 
 (** An alternative of {!Ai_search_body_filters.t}. *)
-module Ai_search_body_filters_2 : sig
+module Ai_search_body_filters_with_filters : sig
   type t = {
-    filters : Ai_search_body_filters_1.t list;
-    type_ : Ai_search_body_filters_2_type.t;
+    filters : Ai_search_body_filters_with_key.t list;
+    type_ : Ai_search_body_filters_with_filters_type.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    filters:Ai_search_body_filters_with_key.t list ->
+    type_:Ai_search_body_filters_with_filters_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [filters] member of {!Ai_search_body.t}. *)
 module Ai_search_body_filters : sig
   type t =
-    | Ai_search_body_filters_1 of Ai_search_body_filters_1.t
-    | Ai_search_body_filters_2 of Ai_search_body_filters_2.t
+    | With_key of Ai_search_body_filters_with_key.t
+    | With_filters of Ai_search_body_filters_with_filters.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -98,6 +113,9 @@ module Ai_search_body_ranking_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ranker:string -> ?score_threshold:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [reranking] member of {!Ai_search_body.t}. *)
@@ -106,6 +124,9 @@ module Ai_search_body_reranking : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> ?model:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-ai_search}. *)
@@ -124,6 +145,20 @@ module Ai_search_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?filters:Ai_search_body_filters.t ->
+    ?max_num_results:int ->
+    ?model:string ->
+    query:string ->
+    ?ranking_options:Ai_search_body_ranking_options.t ->
+    ?reranking:Ai_search_body_reranking.t ->
+    ?rewrite_query:bool ->
+    ?stream:bool ->
+    ?system_prompt:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [content] member of {!Ai_search_result_data_item.t}. *)
@@ -132,6 +167,9 @@ module Ai_search_result_data_item_content_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?text:string -> ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Ai_search_result.t}. *)
@@ -146,6 +184,16 @@ module Ai_search_result_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attributes:Jsont.json ->
+    ?content:Ai_search_result_data_item_content_item.t list ->
+    ?file_id:string ->
+    ?filename:string ->
+    score:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ai_search}. *)
@@ -161,6 +209,17 @@ module Ai_search_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?data:Ai_search_result_data_item.t list ->
+    ?has_more:bool ->
+    ?next_page:string ->
+    ?object_:string ->
+    response:string ->
+    search_query:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-files}. *)
@@ -169,6 +228,9 @@ module Files_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : error:string -> key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] parameter of {!val-files}. *)
@@ -203,6 +265,17 @@ module Search_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?filters:Ai_search_body_filters.t ->
+    ?max_num_results:int ->
+    query:string ->
+    ?ranking_options:Ai_search_body_ranking_options.t ->
+    ?reranking:Ai_search_body_reranking.t ->
+    ?rewrite_query:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-search}. *)
@@ -217,6 +290,16 @@ module Search_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?data:Ai_search_result_data_item.t list ->
+    ?has_more:bool ->
+    ?next_page:string ->
+    ?object_:string ->
+    search_query:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-sync}. *)
@@ -225,6 +308,9 @@ module Sync_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : job_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -232,8 +318,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val ai_search :
-  id:string ->
   account_id:string ->
+  id:string ->
   body:Ai_search_body.t ->
   unit ->
   Ai_search_result.t Cloudflare_runtime.op
@@ -250,8 +336,8 @@ Runs an AI Search query against an AutoRAG.
 @param id rag id *)
 
 val files :
-  id:string ->
   account_id:string ->
+  id:string ->
   ?page:int ->
   ?per_page:int ->
   ?search:string ->
@@ -271,8 +357,8 @@ Lists files indexed by an AutoRAG.
 @param id rag id *)
 
 val search :
-  id:string ->
   account_id:string ->
+  id:string ->
   body:Search_body.t ->
   unit ->
   Search_result.t Cloudflare_runtime.op
@@ -289,7 +375,7 @@ Searches an AutoRAG.
 @param id rag id *)
 
 val sync :
-  id:string -> account_id:string -> unit -> Sync_result.t Cloudflare_runtime.op
+  account_id:string -> id:string -> unit -> Sync_result.t Cloudflare_runtime.op
 (** Sync.
 
 Starts synchronization for an AutoRAG.

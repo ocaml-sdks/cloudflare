@@ -32,6 +32,19 @@ module Risk_score_integration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_tag:string ->
+    active:bool ->
+    created_at:string ->
+    id:string ->
+    integration_type:string ->
+    reference_id:string ->
+    tenant_url:string ->
+    well_known_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -20,7 +20,13 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trusting_accounts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~grant_trust_to_all_accounts_in_org ?trusting_accounts () =
+    { grant_trust_to_all_accounts_in_org; trusting_accounts }
 end
+
+module Replace_body = Get_result
+module Replace_result = Get_result
 
 module Update_body = struct
   type t = {
@@ -41,7 +47,13 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trusting_accounts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?grant_trust_to_all_accounts_in_org ?trusting_accounts () =
+    { grant_trust_to_all_accounts_in_org; trusting_accounts }
 end
+
+module Update_result = Get_result
+module Delete_result = Get_result
 
 let get ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -66,10 +78,10 @@ let replace ~account_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/access/organizations/trust_settings";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Get_result.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Replace_result.jsont))
     ()
 
 let update ~account_id ~body () =
@@ -84,7 +96,7 @@ let update ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id () =
@@ -98,5 +110,5 @@ let delete ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

@@ -25,6 +25,16 @@ module Lan_acl_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    lan_id:string ->
+    ?lan_name:string ->
+    ?port_ranges:string list ->
+    ?ports:int list ->
+    ?subnets:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. *)
@@ -79,6 +89,19 @@ Example: [PIN Pad - Cash Register]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?forward_locally:bool ->
+    ?id:string ->
+    ?lan_1:Lan_acl_configuration.t ->
+    ?lan_2:Lan_acl_configuration.t ->
+    ?name:string ->
+    ?protocols:Acl_protocols_item.t list ->
+    ?unidirectional:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Bidirectional ACL policy for local network traffic within a site. *)
@@ -111,6 +134,18 @@ Example: [PIN Pad - Cash Register]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?forward_locally:bool ->
+    lan_1:Lan_acl_configuration.t ->
+    lan_2:Lan_acl_configuration.t ->
+    name:string ->
+    ?protocols:Acl_protocols_item.t list ->
+    ?unidirectional:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -143,6 +178,18 @@ Example: [PIN Pad - Cash Register]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?forward_locally:bool ->
+    ?lan_1:Lan_acl_configuration.t ->
+    ?lan_2:Lan_acl_configuration.t ->
+    ?name:string ->
+    ?protocols:Acl_protocols_item.t list ->
+    ?unidirectional:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -189,8 +236,8 @@ Creates a new Site ACL.
 @param site_id Identifier *)
 
 val get :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   acl_id:string ->
   unit ->
   Acl.t Cloudflare_runtime.op
@@ -204,15 +251,15 @@ Get a specific Site ACL.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param acl_id Identifier *)
 
 val update :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   acl_id:string ->
   body:Acl_update_request.t ->
   unit ->
@@ -227,15 +274,15 @@ Update a specific Site ACL.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param acl_id Identifier *)
 
 val edit :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   acl_id:string ->
   body:Acl_update_request.t ->
   unit ->
@@ -250,15 +297,15 @@ Patch a specific Site ACL.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param acl_id Identifier *)
 
 val delete :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   acl_id:string ->
   unit ->
   Acl.t Cloudflare_runtime.op
@@ -272,8 +319,8 @@ Remove a specific Site ACL.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param acl_id Identifier *)

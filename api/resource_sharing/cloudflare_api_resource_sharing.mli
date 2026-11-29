@@ -96,6 +96,20 @@ Example: [0a679032-bbb2-4b7e-9acc-dd5c5cb27a17]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string ->
+    id:string ->
+    meta:Jsont.json ->
+    modified:string ->
+    resource_account_id:string ->
+    resource_id:string ->
+    resource_type:Resource_type.t ->
+    resource_version:int ->
+    status:Resource_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] parameter of {!val-list}. *)
@@ -191,6 +205,27 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    account_name:string ->
+    ?associated_recipient_count:int ->
+    ?associating_recipient_count:int ->
+    created:string ->
+    ?disassociated_recipient_count:int ->
+    ?disassociating_recipient_count:int ->
+    id:string ->
+    ?kind:Share_kind.t ->
+    modified:string ->
+    name:string ->
+    organization_id:string ->
+    ?resources:Share_resource_object.t list ->
+    status:Share_status.t ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    target_type:Share_target_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)
@@ -255,6 +290,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : account_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Optionally specify [recipient_account_id] to target a specific account, or [organization_id] to target the caller's whole organization. If neither is provided, the caller's organization is used. The legacy field [account_id] is accepted as a synonym for [recipient_account_id] during the deprecation period (see [x-sunset] on that field). *)
@@ -278,6 +316,14 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_id:string ->
+    ?organization_id:string ->
+    ?recipient_account_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [resources] member of {!Create_share_request.t}. *)
@@ -297,6 +343,15 @@ Example: [0a679032-bbb2-4b7e-9acc-dd5c5cb27a17]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Jsont.json ->
+    resource_account_id:string ->
+    resource_id:string ->
+    resource_type:Resource_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -316,6 +371,16 @@ Example: [My Shared WAF Managed Rule]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?excluded_recipients:Create_share_excluded_recipient_request.t list ->
+    name:string ->
+    ?recipients:Create_share_recipient_request.t list ->
+    ?resources:Create_share_resource_request.t list ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for [PUT /accounts/{account_id}/shares/{share_id}]. The share's display [name] and [tags] can be updated via this endpoint. To modify recipients, use the [/accounts/{account_id}/shares/{share_id}/recipients] subresource endpoints (POST, PUT, DELETE). *)
@@ -331,6 +396,10 @@ Example: [My Shared WAF Managed Rule]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string -> ?tags:string Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -22,7 +22,11 @@ module Day_report_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.offense_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cidr ?date ?offense_count () = { cidr; date; offense_count }
 end
+
+module Full_report_result = Day_report_result
 
 let day_report ~account_id ~asn_id ?date () =
   Cloudflare_runtime.make ~meth:`GET
@@ -56,5 +60,5 @@ let full_report ~account_id ~asn_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Day_report_result.jsont))
+         (Cloudflare_runtime.result_jsont Full_report_result.jsont))
     ()

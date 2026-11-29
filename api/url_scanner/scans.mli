@@ -61,6 +61,19 @@ module Bulk_create_body_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?agent_readiness:bool ->
+    ?custom_headers:string Cloudflare_runtime.String_map.t ->
+    ?customagent:string ->
+    ?referer:string ->
+    ?screenshots_resolutions:
+      Bulk_create_body_item_screenshots_resolutions_item.t list ->
+    url:string ->
+    ?visibility:Bulk_create_body_item_visibility.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [options] member of {!Bulk_create_response_item.t}. *)
@@ -69,6 +82,9 @@ module Bulk_create_response_item_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?useragent:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Submitted visibility status. *)
@@ -104,6 +120,17 @@ Example: [public]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    api:string ->
+    ?options:Bulk_create_response_item_options.t ->
+    result:string ->
+    url:string ->
+    uuid:string ->
+    visibility:Bulk_create_response_item_visibility.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [creator] member of {!Har_response_log.t}. *)
@@ -117,6 +144,9 @@ module Har_response_log_creator : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : comment:string -> name:string -> version:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [headers] member of {!Har_response_log_entries_item_request.t}. *)
@@ -128,6 +158,9 @@ module Har_response_log_entries_item_request_headers_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [request] member of {!Har_response_log_entries_item.t}. *)
@@ -143,6 +176,17 @@ module Har_response_log_entries_item_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    body_size:float ->
+    headers:Har_response_log_entries_item_request_headers_item.t list ->
+    headers_size:float ->
+    http_version:string ->
+    method_:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [content] member of {!Har_response_log_entries_item_response.t}. *)
@@ -155,6 +199,9 @@ module Har_response_log_entries_item_response_content : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?compression:int -> mime_type:string -> size:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [headers] member of {!Har_response_log_entries_item_response.t}. *)
@@ -166,6 +213,9 @@ module Har_response_log_entries_item_response_headers_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [response] member of {!Har_response_log_entries_item.t}. *)
@@ -184,6 +234,20 @@ module Har_response_log_entries_item_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    transfer_size:float ->
+    body_size:float ->
+    content:Har_response_log_entries_item_response_content.t ->
+    headers:Har_response_log_entries_item_response_headers_item.t list ->
+    headers_size:float ->
+    http_version:string ->
+    redirect_url:string ->
+    status:float ->
+    status_text:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [entries] member of {!Har_response_log.t}. *)
@@ -208,6 +272,25 @@ module Har_response_log_entries_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    initial_priority:string ->
+    initiator_type:string ->
+    priority:string ->
+    request_id:string ->
+    request_time:float ->
+    resource_type:string ->
+    cache:Jsont.json ->
+    connection:string ->
+    pageref:string ->
+    request:Har_response_log_entries_item_request.t ->
+    response:Har_response_log_entries_item_response.t ->
+    server_ip_address:string ->
+    started_date_time:string ->
+    time:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [pageTimings] member of {!Har_response_log_pages_item.t}. *)
@@ -219,6 +302,9 @@ module Har_response_log_pages_item_page_timings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : on_content_load:float -> on_load:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [pages] member of {!Har_response_log.t}. *)
@@ -232,6 +318,15 @@ module Har_response_log_pages_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    page_timings:Har_response_log_pages_item_page_timings.t ->
+    started_date_time:string ->
+    title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [log] member of {!Har_response.t}. *)
@@ -245,6 +340,15 @@ module Har_response_log : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    creator:Har_response_log_creator.t ->
+    entries:Har_response_log_entries_item.t list ->
+    pages:Har_response_log_pages_item.t list ->
+    version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-har}. *)
@@ -253,6 +357,9 @@ module Har_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : log:Har_response_log.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [message] member of {!Get_response_data_console_item.t}. *)
@@ -261,6 +368,10 @@ module Get_response_data_console_item_message : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    level:string -> source:string -> text:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [console] member of {!Get_response_data.t}. *)
@@ -269,6 +380,9 @@ module Get_response_data_console_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : message:Get_response_data_console_item_message.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cookies] member of {!Get_response_data.t}. *)
@@ -291,6 +405,24 @@ module Get_response_data_cookies_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domain:string ->
+    expires:float ->
+    http_only:bool ->
+    name:string ->
+    path:string ->
+    priority:string ->
+    same_party:bool ->
+    secure:bool ->
+    session:bool ->
+    size:float ->
+    source_port:float ->
+    source_scheme:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [globals] member of {!Get_response_data.t}. *)
@@ -299,6 +431,9 @@ module Get_response_data_globals_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : prop:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [links] member of {!Get_response_data.t}. *)
@@ -307,6 +442,9 @@ module Get_response_data_links_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : href:string -> text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [performance] member of {!Get_response_data.t}. *)
@@ -320,6 +458,15 @@ module Get_response_data_performance_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    duration:float ->
+    entry_type:string ->
+    name:string ->
+    start_time:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [initiator] member of {!Get_response_data_requests_item_request.t}. *)
@@ -328,6 +475,9 @@ module Get_response_data_requests_item_request_initiator : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : host:string -> type_:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [securityHeaders] member of {!Get_response_data_requests_item_request_redirect_response.t}. *)
@@ -337,6 +487,9 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [redirectResponse] member of {!Get_response_data_requests_item_request.t}. *)
@@ -360,6 +513,25 @@ module Get_response_data_requests_item_request_redirect_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    charset:string ->
+    ?headers:Jsont.json ->
+    mime_type:string ->
+    protocol:string ->
+    remote_ip_address:string ->
+    remote_port:float ->
+    security_headers:
+      Get_response_data_requests_item_request_redirect_response_security_headers_item
+      .t
+      list ->
+    security_state:string ->
+    status:float ->
+    status_text:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [request] member of {!Get_response_data_requests_item_request.t}. *)
@@ -376,6 +548,18 @@ module Get_response_data_requests_item_request_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?headers:Jsont.json ->
+    initial_priority:string ->
+    is_same_site:bool ->
+    method_:string ->
+    mixed_content_type:string ->
+    referrer_policy:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [request] member of {!Get_response_data_requests_item.t}. *)
@@ -398,6 +582,24 @@ module Get_response_data_requests_item_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    document_url:string ->
+    ?frame_id:string ->
+    has_user_gesture:bool ->
+    initiator:Get_response_data_requests_item_request_initiator.t ->
+    ?loader_id:string ->
+    ?primary_request:bool ->
+    redirect_has_extra_info:bool ->
+    ?redirect_response:
+      Get_response_data_requests_item_request_redirect_response.t ->
+    request:Get_response_data_requests_item_request_request.t ->
+    request_id:string ->
+    type_:string ->
+    wall_time:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [initiator] member of {!Get_response_data_requests_item_requests_item.t}. *)
@@ -406,6 +608,9 @@ module Get_response_data_requests_item_requests_item_initiator : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [headers] member of {!Get_response_data_requests_item_requests_item_request.t}. *)
@@ -414,6 +619,9 @@ module Get_response_data_requests_item_requests_item_request_headers : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [request] member of {!Get_response_data_requests_item_requests_item.t}. *)
@@ -430,6 +638,18 @@ module Get_response_data_requests_item_requests_item_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    headers:Get_response_data_requests_item_requests_item_request_headers.t ->
+    initial_priority:string ->
+    is_same_site:bool ->
+    method_:string ->
+    mixed_content_type:string ->
+    referrer_policy:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [requests] member of {!Get_response_data_requests_item.t}. *)
@@ -449,6 +669,21 @@ module Get_response_data_requests_item_requests_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    document_url:string ->
+    frame_id:string ->
+    has_user_gesture:bool ->
+    initiator:Get_response_data_requests_item_requests_item_initiator.t ->
+    loader_id:string ->
+    redirect_has_extra_info:bool ->
+    request:Get_response_data_requests_item_requests_item_request.t ->
+    request_id:string ->
+    type_:string ->
+    wall_time:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [asn] member of {!Get_response_data_requests_item_response.t}. *)
@@ -464,6 +699,17 @@ module Get_response_data_requests_item_response_asn : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:string ->
+    country:string ->
+    description:string ->
+    ip:string ->
+    name:string ->
+    org:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [geoip] member of {!Get_response_data_requests_item_response.t}. *)
@@ -479,6 +725,17 @@ module Get_response_data_requests_item_response_geoip : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    city:string ->
+    country:string ->
+    country_name:string ->
+    geoname_id:string ->
+    ll:float list ->
+    region:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [securityDetails] member of {!Get_response_data_requests_item_response_response.t}. *)
@@ -501,6 +758,24 @@ module Get_response_data_requests_item_response_response_security_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    certificate_id:float ->
+    certificate_transparency_compliance:string ->
+    cipher:string ->
+    encrypted_client_hello:bool ->
+    issuer:string ->
+    key_exchange:string ->
+    key_exchange_group:string ->
+    protocol:string ->
+    san_list:string list ->
+    server_signature_algorithm:float ->
+    subject_name:string ->
+    valid_from:float ->
+    valid_to:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [response] member of {!Get_response_data_requests_item_response.t}. *)
@@ -526,6 +801,27 @@ module Get_response_data_requests_item_response_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    charset:string ->
+    ?headers:Jsont.json ->
+    mime_type:string ->
+    protocol:string ->
+    remote_ip_address:string ->
+    remote_port:float ->
+    security_details:
+      Get_response_data_requests_item_response_response_security_details.t ->
+    security_headers:
+      Get_response_data_requests_item_request_redirect_response_security_headers_item
+      .t
+      list ->
+    security_state:string ->
+    status:float ->
+    status_text:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [response] member of {!Get_response_data_requests_item.t}. *)
@@ -546,6 +842,22 @@ module Get_response_data_requests_item_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:Get_response_data_requests_item_response_asn.t ->
+    ?content_available:bool ->
+    data_length:float ->
+    encoded_data_length:float ->
+    geoip:Get_response_data_requests_item_response_geoip.t ->
+    has_extra_info:bool ->
+    ?hash:string ->
+    request_id:string ->
+    response:Get_response_data_requests_item_response_response.t ->
+    size:float ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [requests] member of {!Get_response_data.t}. *)
@@ -558,6 +870,14 @@ module Get_response_data_requests_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    request:Get_response_data_requests_item_request.t ->
+    ?requests:Get_response_data_requests_item_requests_item.t list ->
+    response:Get_response_data_requests_item_response.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Get_response.t}. *)
@@ -573,6 +893,17 @@ module Get_response_data : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    console:Get_response_data_console_item.t list ->
+    cookies:Get_response_data_cookies_item.t list ->
+    globals:Get_response_data_globals_item.t list ->
+    links:Get_response_data_links_item.t list ->
+    performance:Get_response_data_performance_item.t list ->
+    requests:Get_response_data_requests_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [certificates] member of {!Get_response_lists.t}. *)
@@ -586,6 +917,15 @@ module Get_response_lists_certificates_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    issuer:string ->
+    subject_name:string ->
+    valid_from:float ->
+    valid_to:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [lists] member of {!Get_response.t}. *)
@@ -605,6 +945,21 @@ module Get_response_lists : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asns:string list ->
+    certificates:Get_response_lists_certificates_item.t list ->
+    continents:string list ->
+    countries:string list ->
+    domains:string list ->
+    hashes:string list ->
+    ips:string list ->
+    link_domains:string list ->
+    servers:string list ->
+    urls:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [finding] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item.t}. *)
@@ -617,6 +972,9 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : outcome:string -> summary:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [request] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item.t}. *)
@@ -630,6 +988,9 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?headers:Jsont.json -> method_:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [response] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item.t}. *)
@@ -646,6 +1007,17 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?body_preview:string ->
+    ?body_size:int ->
+    ?headers:Jsont.json ->
+    ?redirected_to:string ->
+    status:int ->
+    status_text:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [evidence] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals.t}. *)
@@ -670,6 +1042,22 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:string ->
+    ?finding:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_finding
+      .t ->
+    label:string ->
+    ?request:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_request
+      .t ->
+    ?response:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_response
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [messageRef] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals.t}. *)
@@ -685,6 +1073,9 @@ Example: [check.robotsTxt.valid]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:string -> ?params:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [contentSignals] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control.t}. *)
@@ -708,6 +1099,22 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?details:Jsont.json ->
+    ?duration_ms:float ->
+    ?evidence:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+      .t
+      list ->
+    ?message:string ->
+    ?message_ref:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+      .t ->
+    status:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [webBotAuth] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control.t}. *)
@@ -731,6 +1138,22 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?details:Jsont.json ->
+    ?duration_ms:float ->
+    ?evidence:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+      .t
+      list ->
+    ?message:string ->
+    ?message_ref:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+      .t ->
+    status:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [botAccessControl] member of {!Get_response_meta_processors_agent_readiness_checks.t}. *)
@@ -749,6 +1172,20 @@ module Get_response_meta_processors_agent_readiness_checks_bot_access_control : 
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content_signals:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      .t ->
+    robots_txt_ai_rules:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      .t ->
+    web_bot_auth:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [commerce] member of {!Get_response_meta_processors_agent_readiness_checks.t}. *)
@@ -773,6 +1210,26 @@ module Get_response_meta_processors_agent_readiness_checks_commerce : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    acp:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    ap2:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    mpp:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    ucp:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    x402:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [contentAccessibility] member of {!Get_response_meta_processors_agent_readiness_checks.t}. *)
@@ -785,6 +1242,14 @@ module Get_response_meta_processors_agent_readiness_checks_content_accessibility
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    markdown_negotiation:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [discoverability] member of {!Get_response_meta_processors_agent_readiness_checks.t}. *)
@@ -806,6 +1271,23 @@ module Get_response_meta_processors_agent_readiness_checks_discoverability : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dns_aid:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    link_headers:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    robots_txt:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      .t ->
+    sitemap:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [webMcp] member of {!Get_response_meta_processors_agent_readiness_checks_discovery.t}. *)
@@ -828,6 +1310,22 @@ module Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp : s
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?details:Jsont.json ->
+    ?duration_ms:float ->
+    ?evidence:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+      .t
+      list ->
+    ?message:string ->
+    ?message_ref:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+      .t ->
+    status:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [discovery] member of {!Get_response_meta_processors_agent_readiness_checks.t}. *)
@@ -866,6 +1364,40 @@ module Get_response_meta_processors_agent_readiness_checks_discovery : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    a2a_agent_card:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    agent_skills:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    api_catalog:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    ard:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    auth_md:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    mcp_server_card:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    oauth_discovery:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    oauth_protected_resource:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    personal_agent_protocol:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    web_mcp:
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [checks] member of {!Get_response_meta_processors_agent_readiness.t}. *)
@@ -884,6 +1416,20 @@ module Get_response_meta_processors_agent_readiness_checks : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bot_access_control:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control.t ->
+    commerce:Get_response_meta_processors_agent_readiness_checks_commerce.t ->
+    content_accessibility:
+      Get_response_meta_processors_agent_readiness_checks_content_accessibility
+      .t ->
+    discoverability:
+      Get_response_meta_processors_agent_readiness_checks_discoverability.t ->
+    discovery:Get_response_meta_processors_agent_readiness_checks_discovery.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [requirements] member of {!Get_response_meta_processors_agent_readiness_next_level.t}. *)
@@ -901,6 +1447,16 @@ module Get_response_meta_processors_agent_readiness_next_level_requirements_item
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    check:string ->
+    description:string ->
+    prompt:string ->
+    skill_url:string ->
+    spec_urls:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [nextLevel] member of {!Get_response_meta_processors_agent_readiness.t}. *)
@@ -916,6 +1472,17 @@ module Get_response_meta_processors_agent_readiness_next_level : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    requirements:
+      Get_response_meta_processors_agent_readiness_next_level_requirements_item
+      .t
+      list ->
+    target:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [agentReadiness] member of {!Get_response_meta_processors.t}. *)
@@ -932,6 +1499,17 @@ module Get_response_meta_processors_agent_readiness : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    checks:Get_response_meta_processors_agent_readiness_checks.t ->
+    ?commerce_signals:string list ->
+    ?is_commerce:bool ->
+    level:int ->
+    level_name:string ->
+    ?next_level:Get_response_meta_processors_agent_readiness_next_level.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Get_response_meta_processors_asn.t}. *)
@@ -946,6 +1524,16 @@ module Get_response_meta_processors_asn_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:string ->
+    country:string ->
+    description:string ->
+    ip:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [asn] member of {!Get_response_meta_processors.t}. *)
@@ -954,6 +1542,9 @@ module Get_response_meta_processors_asn : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:Get_response_meta_processors_asn_data_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Get_response_meta_processors_dns.t}. *)
@@ -967,6 +1558,15 @@ module Get_response_meta_processors_dns_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    address:string ->
+    dnssec_valid:bool ->
+    name:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dns] member of {!Get_response_meta_processors.t}. *)
@@ -975,6 +1575,9 @@ module Get_response_meta_processors_dns : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:Get_response_meta_processors_dns_data_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Get_response_meta_processors_domain_categories.t}. *)
@@ -983,6 +1586,9 @@ module Get_response_meta_processors_domain_categories_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : inherited:Jsont.json -> is_primary:bool -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [domainCategories] member of {!Get_response_meta_processors.t}. *)
@@ -993,6 +1599,12 @@ module Get_response_meta_processors_domain_categories : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Get_response_meta_processors_domain_categories_data_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [geoip] member of {!Get_response_meta_processors_geoip_data_item.t}. *)
@@ -1007,6 +1619,16 @@ module Get_response_meta_processors_geoip_data_item_geoip : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    city:string ->
+    country:string ->
+    country_name:string ->
+    ll:float list ->
+    region:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Get_response_meta_processors_geoip.t}. *)
@@ -1018,6 +1640,13 @@ module Get_response_meta_processors_geoip_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    geoip:Get_response_meta_processors_geoip_data_item_geoip.t ->
+    ip:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [geoip] member of {!Get_response_meta_processors.t}. *)
@@ -1026,6 +1655,10 @@ module Get_response_meta_processors_geoip : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Get_response_meta_processors_geoip_data_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [phishing] member of {!Get_response_meta_processors.t}. *)
@@ -1034,6 +1667,9 @@ module Get_response_meta_processors_phishing : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Get_response_meta_processors_radar_rank.t}. *)
@@ -1042,6 +1678,9 @@ module Get_response_meta_processors_radar_rank_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : bucket:string -> hostname:string -> ?rank:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [radarRank] member of {!Get_response_meta_processors.t}. *)
@@ -1050,6 +1689,10 @@ module Get_response_meta_processors_radar_rank : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Get_response_meta_processors_radar_rank_data_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [contentSignal] member of {!Get_response_meta_processors_robots_txt_data_item_rules_value.t}. *)
@@ -1063,6 +1706,9 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ai_input:string -> ?ai_train:string -> ?search:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Get_response_meta_processors_robots_txt_data_item.t}. *)
@@ -1079,6 +1725,17 @@ module Get_response_meta_processors_robots_txt_data_item_rules_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    allow:string list ->
+    ?content_signal:
+      Get_response_meta_processors_robots_txt_data_item_rules_value_content_signal
+      .t ->
+    ?crawl_delay:float ->
+    disallow:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Get_response_meta_processors_robots_txt.t}. *)
@@ -1093,6 +1750,16 @@ module Get_response_meta_processors_robots_txt_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?hash:string ->
+    rules:
+      Get_response_meta_processors_robots_txt_data_item_rules_value.t
+      Cloudflare_runtime.String_map.t ->
+    sitemaps:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [robotsTxt] member of {!Get_response_meta_processors.t}. *)
@@ -1101,6 +1768,10 @@ module Get_response_meta_processors_robots_txt : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Get_response_meta_processors_robots_txt_data_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [content] member of {!Get_response_meta_processors_url_categories_data_item_inherited.t}. *)
@@ -1109,6 +1780,9 @@ module Get_response_meta_processors_url_categories_data_item_content_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:float -> name:string -> super_category_id:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [inherited] member of {!Get_response_meta_processors_url_categories_data_item.t}. *)
@@ -1123,6 +1797,16 @@ module Get_response_meta_processors_url_categories_data_item_inherited : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:
+      Get_response_meta_processors_url_categories_data_item_content_item.t list ->
+    from:string ->
+    risks:
+      Get_response_meta_processors_url_categories_data_item_content_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Get_response_meta_processors_url_categories.t}. *)
@@ -1139,6 +1823,17 @@ module Get_response_meta_processors_url_categories_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:
+      Get_response_meta_processors_url_categories_data_item_content_item.t list ->
+    inherited:Get_response_meta_processors_url_categories_data_item_inherited.t ->
+    name:string ->
+    risks:
+      Get_response_meta_processors_url_categories_data_item_content_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [urlCategories] member of {!Get_response_meta_processors.t}. *)
@@ -1149,6 +1844,12 @@ module Get_response_meta_processors_url_categories : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Get_response_meta_processors_url_categories_data_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [categories] member of {!Get_response_meta_processors_wappa_data_item.t}. *)
@@ -1157,6 +1858,9 @@ module Get_response_meta_processors_wappa_data_item_categories_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> priority:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidence] member of {!Get_response_meta_processors_wappa_data_item.t}. *)
@@ -1170,6 +1874,15 @@ module Get_response_meta_processors_wappa_data_item_confidence_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    confidence:float ->
+    name:string ->
+    pattern:string ->
+    pattern_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Get_response_meta_processors_wappa.t}. *)
@@ -1187,6 +1900,19 @@ module Get_response_meta_processors_wappa_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    app:string ->
+    categories:
+      Get_response_meta_processors_wappa_data_item_categories_item.t list ->
+    confidence:
+      Get_response_meta_processors_wappa_data_item_confidence_item.t list ->
+    confidence_total:float ->
+    icon:string ->
+    website:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [wappa] member of {!Get_response_meta_processors.t}. *)
@@ -1195,6 +1921,10 @@ module Get_response_meta_processors_wappa : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Get_response_meta_processors_wappa_data_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [processors] member of {!Get_response_meta.t}. *)
@@ -1215,6 +1945,22 @@ module Get_response_meta_processors : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?agent_readiness:Get_response_meta_processors_agent_readiness.t ->
+    asn:Get_response_meta_processors_asn.t ->
+    dns:Get_response_meta_processors_dns.t ->
+    domain_categories:Get_response_meta_processors_domain_categories.t ->
+    geoip:Get_response_meta_processors_geoip.t ->
+    phishing:Get_response_meta_processors_phishing.t ->
+    ?phishing_v2:Get_response_meta_processors_phishing.t ->
+    radar_rank:Get_response_meta_processors_radar_rank.t ->
+    ?robots_txt:Get_response_meta_processors_robots_txt.t ->
+    ?url_categories:Get_response_meta_processors_url_categories.t ->
+    wappa:Get_response_meta_processors_wappa.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Get_response.t}. *)
@@ -1223,6 +1969,9 @@ module Get_response_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : processors:Get_response_meta_processors.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [screenshot] member of {!Get_response_page.t}. *)
@@ -1231,6 +1980,10 @@ module Get_response_page_screenshot : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dhash:string -> mm3_hash:float -> name:string -> phash:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [page] member of {!Get_response.t}. *)
@@ -1257,6 +2010,28 @@ module Get_response_page : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    apex_domain:string ->
+    asn:string ->
+    asnname:string ->
+    city:string ->
+    country:string ->
+    domain:string ->
+    ip:string ->
+    mime_type:string ->
+    ?screenshot:Get_response_page_screenshot.t ->
+    server:string ->
+    status:string ->
+    title:string ->
+    tls_age_days:float ->
+    tls_issuer:string ->
+    tls_valid_days:float ->
+    tls_valid_from:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [scanner] member of {!Get_response.t}. *)
@@ -1265,6 +2040,9 @@ module Get_response_scanner : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : colo:string -> country:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [domainStats] member of {!Get_response_stats.t}. *)
@@ -1283,6 +2061,20 @@ module Get_response_stats_domain_stats_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float ->
+    countries:string list ->
+    domain:string ->
+    encoded_size:float ->
+    index:float ->
+    initiators:string list ->
+    ips:string list ->
+    redirects:float ->
+    size:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ipStats] member of {!Get_response_stats.t}. *)
@@ -1304,6 +2096,23 @@ module Get_response_stats_ip_stats_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:Get_response_data_requests_item_response_asn.t ->
+    ?count:float ->
+    countries:string list ->
+    domains:string list ->
+    encoded_size:float ->
+    geoip:Get_response_meta_processors_geoip_data_item_geoip.t ->
+    index:float ->
+    ip:string ->
+    ipv6:bool ->
+    redirects:float ->
+    requests:float ->
+    size:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [protocolStats] member of {!Get_response_stats.t}. *)
@@ -1319,6 +2128,17 @@ module Get_response_stats_protocol_stats_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float ->
+    countries:string list ->
+    encoded_size:float ->
+    ips:string list ->
+    protocol:string ->
+    size:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [resourceStats] member of {!Get_response_stats.t}. *)
@@ -1336,6 +2156,19 @@ module Get_response_stats_resource_stats_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    compression:float ->
+    count:float ->
+    countries:string list ->
+    encoded_size:float ->
+    ips:string list ->
+    percentage:float ->
+    size:float ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serverStats] member of {!Get_response_stats.t}. *)
@@ -1351,6 +2184,17 @@ module Get_response_stats_server_stats_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float ->
+    countries:string list ->
+    encoded_size:float ->
+    ips:string list ->
+    server:string ->
+    size:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [protocols] member of {!Get_response_stats_tls_stats_item.t}. *)
@@ -1359,6 +2203,9 @@ module Get_response_stats_tls_stats_item_protocols : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : tls_1_3_aes_128_gcm:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tlsStats] member of {!Get_response_stats.t}. *)
@@ -1375,6 +2222,18 @@ module Get_response_stats_tls_stats_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float ->
+    countries:string list ->
+    encoded_size:float ->
+    ips:string list ->
+    protocols:Get_response_stats_tls_stats_item_protocols.t ->
+    security_state:string ->
+    size:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [stats] member of {!Get_response.t}. *)
@@ -1397,6 +2256,24 @@ module Get_response_stats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    i_pv6_percentage:float ->
+    domain_stats:Get_response_stats_domain_stats_item.t list ->
+    ip_stats:Get_response_stats_ip_stats_item.t list ->
+    malicious:float ->
+    protocol_stats:Get_response_stats_protocol_stats_item.t list ->
+    resource_stats:Get_response_stats_resource_stats_item.t list ->
+    secure_percentage:float ->
+    secure_requests:float ->
+    server_stats:Get_response_stats_server_stats_item.t list ->
+    tls_stats:Get_response_stats_tls_stats_item.t list ->
+    total_links:float ->
+    uniq_as_ns:float ->
+    uniq_countries:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [options] member of {!Get_response_task.t}. *)
@@ -1408,6 +2285,13 @@ module Get_response_task_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?custom_headers:Jsont.json ->
+    ?screenshots_resolutions:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [task] member of {!Get_response.t}. *)
@@ -1430,6 +2314,24 @@ module Get_response_task : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    apex_domain:string ->
+    dom_url:string ->
+    domain:string ->
+    method_:string ->
+    options:Get_response_task_options.t ->
+    report_url:string ->
+    screenshot_url:string ->
+    source:string ->
+    success:bool ->
+    time:string ->
+    url:string ->
+    uuid:string ->
+    visibility:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [overall] member of {!Get_response_verdicts.t}. *)
@@ -1443,6 +2345,15 @@ module Get_response_verdicts_overall : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    categories:string list ->
+    has_verdicts:bool ->
+    malicious:bool ->
+    tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [verdicts] member of {!Get_response.t}. *)
@@ -1451,6 +2362,9 @@ module Get_response_verdicts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : overall:Get_response_verdicts_overall.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -1468,6 +2382,19 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Get_response_data.t ->
+    lists:Get_response_lists.t ->
+    meta:Get_response_meta.t ->
+    page:Get_response_page.t ->
+    scanner:Get_response_scanner.t ->
+    stats:Get_response_stats.t ->
+    task:Get_response_task.t ->
+    verdicts:Get_response_verdicts.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Country to geo egress from *)
@@ -1633,6 +2560,20 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?agent_readiness:bool ->
+    ?country:Create_body_country.t ->
+    ?custom_headers:string Cloudflare_runtime.String_map.t ->
+    ?customagent:string ->
+    ?referer:string ->
+    ?screenshots_resolutions:
+      Bulk_create_body_item_screenshots_resolutions_item.t list ->
+    url:string ->
+    ?visibility:Bulk_create_body_item_visibility.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -1653,6 +2594,18 @@ Example: [public]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    api:string ->
+    message:string ->
+    ?options:Bulk_create_response_item_options.t ->
+    result:string ->
+    url:string ->
+    uuid:string ->
+    visibility:Bulk_create_response_item_visibility.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Target device type. *)
@@ -1684,6 +2637,10 @@ module List_response_results_item_page : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:string -> country:string -> ip:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [stats] member of {!List_response_results_item.t}. *)
@@ -1697,6 +2654,15 @@ module List_response_results_item_stats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_length:float ->
+    requests:float ->
+    uniq_countries:float ->
+    uniq_i_ps:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [task] member of {!List_response_results_item.t}. *)
@@ -1710,6 +2676,10 @@ module List_response_results_item_task : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    time:string -> url:string -> uuid:string -> visibility:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [verdicts] member of {!List_response_results_item.t}. *)
@@ -1718,6 +2688,9 @@ module List_response_results_item_verdicts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : malicious:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [results] member of {!List_response.t}. *)
@@ -1734,6 +2707,17 @@ module List_response_results_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    page:List_response_results_item_page.t ->
+    result:string ->
+    stats:List_response_results_item_stats.t ->
+    task:List_response_results_item_task.t ->
+    verdicts:List_response_results_item_verdicts.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -1742,6 +2726,9 @@ module List_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : results:List_response_results_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -1766,7 +2753,7 @@ Submit URLs to scan. Check limits at https://developers.cloudflare.com/security-
 @param account_id Account ID. *)
 
 val dom :
-  scan_id:string -> account_id:string -> unit -> string Cloudflare_runtime.op
+  account_id:string -> scan_id:string -> unit -> string Cloudflare_runtime.op
 (** Get URL scan's DOM.
 
 Returns a plain text response, with the scan's DOM content as rendered by Chrome.
@@ -1777,13 +2764,13 @@ Returns a plain text response, with the scan's DOM content as rendered by Chrome
 
 {b Plans:} business, enterprise, free, pro.
 
-@param scan_id Scan UUID.
+@param account_id Account ID.
 
-@param account_id Account ID. *)
+@param scan_id Scan UUID. *)
 
 val har :
-  scan_id:string ->
   account_id:string ->
+  scan_id:string ->
   unit ->
   Har_response.t Cloudflare_runtime.op
 (** Get URL scan's HAR.
@@ -1796,13 +2783,13 @@ Get a URL scan's HAR file. See HAR spec at http://www.softwareishard.com/blog/ha
 
 {b Plans:} business, enterprise, free, pro.
 
-@param scan_id Scan UUID.
+@param account_id Account ID.
 
-@param account_id Account ID. *)
+@param scan_id Scan UUID. *)
 
 val get :
-  scan_id:string ->
   account_id:string ->
+  scan_id:string ->
   unit ->
   Get_response.t Cloudflare_runtime.op
 (** Get URL scan.
@@ -1815,9 +2802,9 @@ Get URL scan by uuid
 
 {b Plans:} business, enterprise, free, pro.
 
-@param scan_id Scan UUID.
+@param account_id Account ID.
 
-@param account_id Account ID. *)
+@param scan_id Scan UUID. *)
 
 val create :
   account_id:string ->
@@ -1837,8 +2824,8 @@ Submit a URL to scan. Check limits at https://developers.cloudflare.com/security
 @param account_id Account ID. *)
 
 val screenshot :
-  scan_id:string ->
   account_id:string ->
+  scan_id:string ->
   ?resolution:Screenshot_resolution.t ->
   unit ->
   string Cloudflare_runtime.op
@@ -1852,9 +2839,9 @@ Get scan's screenshot by resolution (desktop/mobile/tablet).
 
 {b Plans:} business, enterprise, free, pro.
 
-@param scan_id Scan UUID.
-
 @param account_id Account ID.
+
+@param scan_id Scan UUID.
 
 @param resolution Target device type. *)
 

@@ -48,6 +48,9 @@ module Monetization_rule_input_fixed_price = struct
          Monetization_rule_input_fixed_price_scheme.jsont ~enc:(fun (r : t) ->
            r.scheme)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ?description ?enabled ~expression ?id ~price ~scheme () =
+    { address; description; enabled; expression; id; price; scheme }
 end
 
 module Monetization_rule_input_origin_controlled = struct
@@ -81,6 +84,9 @@ module Monetization_rule_input_origin_controlled = struct
     |> Jsont.Object.mem "scheme" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.scheme)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ?description ?enabled ~expression ?id ~scheme () =
+    { address; description; enabled; expression; id; scheme }
 end
 
 module Monetization_rule = struct
@@ -148,6 +154,8 @@ module Monetization_rule_collection = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~rules () = { rules }
 end
 
 module Monetization_rule_input = struct
@@ -215,6 +223,8 @@ module Monetization_ruleset_input = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~rules () = { rules }
 end
 
 module Monetization_scheme = struct
@@ -270,6 +280,9 @@ module Monetization_rule_patch = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheme)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?address ?description ?enabled ?expression ?price ?scheme () =
+    { address; description; enabled; expression; price; scheme }
 end
 
 let list ~zone_id () =

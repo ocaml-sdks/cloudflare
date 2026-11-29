@@ -177,6 +177,47 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?billed_cost:float ->
+    ?billing_account_id:string ->
+    ?billing_account_name:string ->
+    ?billing_currency:string ->
+    ?billing_period_end:string ->
+    ?billing_period_start:string ->
+    charge_category:string ->
+    ?charge_class:string ->
+    charge_description:string ->
+    charge_frequency:string ->
+    charge_period_end:string ->
+    charge_period_start:string ->
+    ?consumed_quantity:float ->
+    consumed_unit:string ->
+    ?contracted_cost:float ->
+    ?contracted_unit_price:float ->
+    ?effective_cost:float ->
+    host_provider_name:string ->
+    invoice_issuer_name:string ->
+    ?list_cost:float ->
+    ?list_unit_price:float ->
+    ?pricing_quantity:float ->
+    ?pricing_unit:string ->
+    ?region_id:string ->
+    ?region_name:string ->
+    service_provider_name:string ->
+    ?sub_account_id:string ->
+    ?sub_account_name:string ->
+    ?tags:Cost_and_usage_data_tags_value.t Cloudflare_runtime.String_map.t ->
+    x_billable_metric_id:string ->
+    ?x_billable_metric_name:string ->
+    ?x_product_category_name:string ->
+    ?x_product_family_id:string ->
+    ?x_product_family_name:string ->
+    ?x_zone_id:string ->
+    ?x_zone_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

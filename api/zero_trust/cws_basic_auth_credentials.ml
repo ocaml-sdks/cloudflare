@@ -25,6 +25,9 @@ module Basic_auth_credential = struct
     |> Jsont.Object.mem "username" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.username)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_at = "") ?(id = "") ?(updated_at = "") ~username () =
+    { created_at; id; updated_at; username }
 end
 
 module List_order = struct
@@ -65,6 +68,8 @@ module Create_basic_auth_credential_input_body = struct
     |> Jsont.Object.mem "username" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.username)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~username () = { username }
 end
 
 module Deleted_result = struct
@@ -75,6 +80,8 @@ module Deleted_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?cursor ?per_page ?order ?direction ?username

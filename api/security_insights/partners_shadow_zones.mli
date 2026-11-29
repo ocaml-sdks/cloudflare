@@ -44,6 +44,14 @@ Example: [4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    discovered_at:string ->
+    domain:string ->
+    shadow_host_count:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -67,6 +75,15 @@ Example: [30]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    collection_truncated:bool ->
+    entitlement:Partner_entitlement.t ->
+    items:Shadow_zone.t list ->
+    total_count:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

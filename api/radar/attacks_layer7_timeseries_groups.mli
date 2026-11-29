@@ -108,6 +108,21 @@ module Http_method_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:
+      Http_method_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:
+      Http_method_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Http_method_result_meta.t}. *)
@@ -121,6 +136,13 @@ module Http_method_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Http_method_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Http_method_result_meta.t}. *)
@@ -138,6 +160,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -172,6 +197,9 @@ module Http_method_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -190,6 +218,17 @@ module Http_method_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    agg_interval:Http_method_result_meta_agg_interval.t ->
+    confidence_info:Http_method_result_meta_confidence_info.t ->
+    date_range:Http_method_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Http_method_result_meta_normalization.t ->
+    units:Http_method_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Http_method_result.t}. *)
@@ -198,6 +237,9 @@ module Http_method_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-http_method}. *)
@@ -212,6 +254,13 @@ module Http_method_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Http_method_result_meta.t ->
+    serie_0:Http_method_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
@@ -335,6 +384,15 @@ module Http_version_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    http_1_x:string list ->
+    http_2:string list ->
+    http_3:string list ->
+    timestamps:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-http_version}. *)
@@ -349,6 +407,13 @@ module Http_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Http_method_result_meta.t ->
+    serie_0:Http_version_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [httpMethod] parameter of {!val-http_version}. *)
@@ -418,6 +483,9 @@ module Industry_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-industry}. *)
@@ -432,6 +500,13 @@ module Industry_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Http_method_result_meta.t ->
+    serie_0:Industry_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Ip_version_result.t}. *)
@@ -444,6 +519,14 @@ module Ip_version_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    i_pv4:string list ->
+    i_pv6:string list ->
+    timestamps:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ip_version}. *)
@@ -458,6 +541,13 @@ module Ip_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Http_method_result_meta.t ->
+    serie_0:Ip_version_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Managed_rules_result.t}. *)
@@ -466,6 +556,9 @@ module Managed_rules_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-managed_rules}. *)
@@ -480,6 +573,13 @@ module Managed_rules_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Http_method_result_meta.t ->
+    serie_0:Managed_rules_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Mitigation_product_result.t}. *)
@@ -488,6 +588,9 @@ module Mitigation_product_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-mitigation_product}. *)
@@ -502,6 +605,13 @@ module Mitigation_product_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Http_method_result_meta.t ->
+    serie_0:Mitigation_product_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Vertical_result.t}. *)
@@ -510,6 +620,9 @@ module Vertical_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-vertical}. *)
@@ -524,6 +637,13 @@ module Vertical_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Http_method_result_meta.t ->
+    serie_0:Vertical_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -26,6 +26,9 @@ Example: [203.0.113.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> router_ip:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -43,6 +46,15 @@ Example: [cloudflare user's account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_sampling:float ->
+    name:string ->
+    router_ips:string list ->
+    warp_devices:Mnm_config_warp_device.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -60,7 +72,19 @@ Example: [cloudflare user's account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_sampling:float ->
+    name:string ->
+    ?router_ips:string list ->
+    ?warp_devices:Mnm_config_warp_device.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
 
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
@@ -77,6 +101,15 @@ Example: [cloudflare user's account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_sampling:float ->
+    ?name:string ->
+    ?router_ips:string list ->
+    ?warp_devices:Mnm_config_warp_device.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -107,7 +140,7 @@ Create a new network monitoring configuration.
 
 val update :
   account_id:string ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
   Mnm_config.t Cloudflare_runtime.op
 (** Update an entire account configuration.

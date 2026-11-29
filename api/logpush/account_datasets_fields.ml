@@ -150,7 +150,7 @@ module Dataset = struct
     Jsont.map ~kind:"Dataset" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-let get ~account_or_zone ~dataset_id ~account_or_zone_id () =
+let get ~account_or_zone ~account_or_zone_id ~dataset_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

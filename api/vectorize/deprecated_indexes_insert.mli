@@ -21,6 +21,9 @@ Example: [768]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?count:int -> ?ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

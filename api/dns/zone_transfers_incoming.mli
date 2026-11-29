@@ -44,6 +44,19 @@ Example: [2019102400]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auto_refresh_seconds:float ->
+    ?checked_time:string ->
+    ?created_time:string ->
+    ?id:string ->
+    ?modified_time:string ->
+    ?name:string ->
+    ?peers:string list ->
+    ?soa_serial:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -66,7 +79,22 @@ Example: [www.example.com.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    auto_refresh_seconds:float ->
+    ?id:string ->
+    name:string ->
+    peers:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Create_result = Get_result
+(** Response of {!val-create}. *)
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
@@ -76,6 +104,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -97,7 +128,7 @@ val create :
   zone_id:string ->
   body:Dns_secondary_secondary_zone.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Create_result.t Cloudflare_runtime.op
 (** Create Secondary Zone Configuration.
 
 Create secondary zone configuration for incoming zone transfers.
@@ -112,7 +143,7 @@ val update :
   zone_id:string ->
   body:Dns_secondary_secondary_zone.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update Secondary Zone Configuration.
 
 Update secondary zone configuration for incoming zone transfers.

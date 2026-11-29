@@ -14,6 +14,9 @@ module Facility_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string list -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Interconnect.t}. *)
@@ -31,6 +34,19 @@ module Interconnect_physical_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    type_:string ->
+    ?ccr_device_name:string ->
+    facility:Facility_info.t ->
+    site:string ->
+    slot_id:string ->
+    speed:string ->
+    virtual_port_reservation_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Bandwidth structure as visible through the customer-facing API. *)
@@ -73,6 +89,16 @@ module Interconnect_gcp_partner_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    type_:string ->
+    region:string ->
+    ?speed:Api_bandwidth.t ->
+    virtual_port_reservation_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -94,6 +120,9 @@ module Interconnect_list : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : items:Interconnect.t list -> ?next:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Interconnect_create.t}. *)
@@ -107,6 +136,15 @@ module Interconnect_create_physical_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account:string ->
+    type_:string ->
+    slot_id:string ->
+    ?speed:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Interconnect_create.t}. *)
@@ -121,6 +159,15 @@ module Interconnect_create_gcp_partner_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account:string ->
+    type_:string ->
+    bandwidth:Api_bandwidth.t ->
+    pairing_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -145,6 +192,9 @@ module Default_name_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Status_info_Down : sig
@@ -154,6 +204,9 @@ module Status_info_Down : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?reason:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [state = \"Down\"] in {!Status_info.t}."]
 
@@ -164,6 +217,9 @@ module Status_info_Unhealthy : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?reason:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [state = \"Unhealthy\"] in {!Status_info.t}."]
 
@@ -182,6 +238,9 @@ module Status_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : state:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -204,11 +263,11 @@ Lists network interconnects of a single type configured for the account. The [ty
 
 {b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
 
+@param account_id Customer account tag
+
 @param site If specified, only show interconnects located at the given site
 
-@param type_ Type of interconnect to list, such as [direct] or [gcp_partner]. Defaults to [direct].
-
-@param account_id Customer account tag *)
+@param type_ Type of interconnect to list, such as [direct] or [gcp_partner]. Defaults to [direct]. *)
 
 val create :
   account_id:string ->
@@ -226,8 +285,8 @@ Creates a new network interconnect for connecting Cloudflare's network to extern
 @param account_id Customer account tag *)
 
 val get :
-  icon:string ->
   account_id:string ->
+  icon:string ->
   unit ->
   Interconnect.t Cloudflare_runtime.op
 (** Get information about an interconnect object.
@@ -238,12 +297,12 @@ Retrieves configuration and status details for a specific network interconnect.
 
 {b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
 
-@param icon Interconnect name to retrieve information about
+@param account_id Customer account tag
 
-@param account_id Customer account tag *)
+@param icon Interconnect name to retrieve information about *)
 
 val delete :
-  icon:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> icon:string -> unit -> unit Cloudflare_runtime.op
 (** Delete an interconnect object.
 
 Permanently removes a network interconnect configuration. The physical or virtual connection will be terminated.
@@ -252,13 +311,13 @@ Permanently removes a network interconnect configuration. The physical or virtua
 
 {b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic Transit Write.
 
-@param icon Interconnect name to retrieve information about
+@param account_id Customer account tag
 
-@param account_id Customer account tag *)
+@param icon Interconnect name to retrieve information about *)
 
 val loa :
-  icon:string ->
   account_id:string ->
+  icon:string ->
   ?name:string ->
   unit ->
   unit Cloudflare_runtime.op
@@ -270,15 +329,15 @@ Downloads the Letter of Authorization (LOA) for a network interconnect, required
 
 {b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
 
+@param account_id Customer account tag
+
 @param icon Interconnect name to retrieve information about
 
-@param name Custom name to use in the LOA instead of the account name (200 Character limit)
-
-@param account_id Customer account tag *)
+@param name Custom name to use in the LOA instead of the account name (200 Character limit) *)
 
 val loa_default_name :
-  icon:string ->
   account_id:string ->
+  icon:string ->
   unit ->
   Default_name_response.t Cloudflare_runtime.op
 (** Get the default customer name for LOA generation.
@@ -289,13 +348,13 @@ Retrieves the default customer name that will be used in the LOA if no name is p
 
 {b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
 
-@param icon Interconnect name to retrieve information about
+@param account_id Customer account tag
 
-@param account_id Customer account tag *)
+@param icon Interconnect name to retrieve information about *)
 
 val status :
-  icon:string ->
   account_id:string ->
+  icon:string ->
   unit ->
   Status_info.t Cloudflare_runtime.op
 (** Get the current status of an interconnect object.
@@ -306,6 +365,6 @@ Gets the current operational status of a network interconnect, including link st
 
 {b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
 
-@param icon Interconnect name to retrieve information about
+@param account_id Customer account tag
 
-@param account_id Customer account tag *)
+@param icon Interconnect name to retrieve information about *)

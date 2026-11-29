@@ -51,6 +51,24 @@ let print_records ~zone_name =
         }
       ()
   ```
+- **Building values:** every record type has a `make` constructor, with
+  optional arguments for the members that may be absent, so that only
+  what is set needs writing:
+
+  ```ocaml
+  module Dns = Cloudflare_api_dns.Records
+
+  let create_a ~zone_id ~name ip =
+    Dns.create ~zone_id
+      ~body:(Dns.Dns_record_post.make ~name ~ttl:300.
+               ~type_:(A (Dns.A_record.make ~content:ip ())) ())
+      ()
+  ```
+
+  Record literals work too (constructors and fields are found from the
+  expected type). An operation whose body or response is the same schema
+  as an earlier operation's has a module named after it, an alias
+  (`Cloudflare_api_r2.Buckets.Cors.Update_body`).
 - **Failures** are Lwt failures with `Cloudflare_lwt.Error` (`Api` for API
   errors with their codes, `Unexpected`, `Transport`, `Runtime`).
 - **Retries and timeouts:** as in Cloudflare's official SDKs, requests are

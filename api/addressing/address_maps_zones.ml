@@ -12,6 +12,8 @@ module Bulk_create_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zones () = { zones }
 end
 
 module Bulk_delete_body = struct
@@ -24,9 +26,11 @@ module Bulk_delete_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zones () = { zones }
 end
 
-let bulk_create ~address_map_id ~account_id ~body () =
+let bulk_create ~account_id ~address_map_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -40,7 +44,7 @@ let bulk_create ~address_map_id ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Bulk_create_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let bulk_delete ~address_map_id ~account_id ~body () =
+let bulk_delete ~account_id ~address_map_id ~body () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -54,7 +58,7 @@ let bulk_delete ~address_map_id ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Bulk_delete_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let create ~member_zone_id ~address_map_id ~account_id () =
+let create ~account_id ~address_map_id ~member_zone_id () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -68,7 +72,7 @@ let create ~member_zone_id ~address_map_id ~account_id () =
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let delete ~member_zone_id ~address_map_id ~account_id () =
+let delete ~account_id ~address_map_id ~member_zone_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

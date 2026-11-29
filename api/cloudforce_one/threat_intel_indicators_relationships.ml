@@ -79,6 +79,20 @@ module Relationship_edge = struct
     |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?confidence ~created_at ~dataset_id ~entity_id ~entity_type ?metadata
+      ~relationship_uuid ~type_ ~updated_at () =
+    {
+      confidence;
+      created_at;
+      dataset_id;
+      entity_id;
+      entity_type;
+      metadata;
+      relationship_uuid;
+      type_;
+      updated_at;
+    }
 end
 
 module List_result = struct
@@ -116,6 +130,10 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.relationships)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?counts ?cursor ?entities ?has_more ?hydration_errors ?relationships
+      () =
+    { counts; cursor; entities; has_more; hydration_errors; relationships }
 end
 
 module List_search_item_op = struct
@@ -248,6 +266,8 @@ module List_search_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ?value () = { field; op; value }
 end
 
 module Create_body_target_type = struct
@@ -287,6 +307,9 @@ module Create_body = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?confidence ?metadata ~target_id ~target_type ~type_ () =
+    { confidence; metadata; target_id; target_type; type_ }
 end
 
 module Update_body = struct
@@ -309,6 +332,8 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?confidence ?metadata ?type_ () = { confidence; metadata; type_ }
 end
 
 module Delete_result = struct
@@ -320,6 +345,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deleted () = { deleted }
 end
 
 let list ~account_id ~dataset_id ~indicator_id ?search ?expand ?cursor

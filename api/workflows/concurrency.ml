@@ -18,6 +18,8 @@ module List_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ~id ~limit ~name () = { created_on; id; limit; name }
 end
 
 module Create_body = struct
@@ -30,6 +32,8 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~limit ~name () = { limit; name }
 end
 
 module Create_result = struct
@@ -48,6 +52,8 @@ module Create_result = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ~id ~limit ~name () = { created_on; id; limit; name }
 end
 
 module Get_result_referencing_workflows_item = struct
@@ -63,6 +69,8 @@ module Get_result_referencing_workflows_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.workflow_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~version_id ~workflow_name () = { version_id; workflow_name }
 end
 
 module Get_result = struct
@@ -93,6 +101,9 @@ module Get_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.referencing_workflows)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ~id ~limit ~name ~referencing_workflows () =
+    { created_on; id; limit; name; referencing_workflows }
 end
 
 module Edit_body = struct
@@ -103,7 +114,11 @@ module Edit_body = struct
     |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~limit () = { limit }
 end
+
+module Edit_result = Create_result
 
 module Delete_result = struct
   type t = { status : string; success : bool option }
@@ -116,6 +131,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status ?success () = { status; success }
 end
 
 let list ~account_id ?per_page ?page () =
@@ -160,7 +177,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let get ~key_id ~account_id () =
+let get ~account_id ~key_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -175,7 +192,7 @@ let get ~key_id ~account_id () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let edit ~key_id ~account_id ~body () =
+let edit ~account_id ~key_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -188,10 +205,10 @@ let edit ~key_id ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()
 
-let delete ~key_id ~account_id () =
+let delete ~account_id ~key_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

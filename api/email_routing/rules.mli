@@ -39,6 +39,10 @@ Example: [forward]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    type_:Rule_catchall_action_type.t -> ?value:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matcher for catch-all routing rule. *)
@@ -51,6 +55,9 @@ Example: [all]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rule] member of {!Account_rules_plan_catch_all_entry.t}. *)
@@ -67,6 +74,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:Rule_catchall_action.t list ->
+    ?enabled:bool ->
+    matchers:Rule_catchall_matcher.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [catch_all_rules] member of {!Account_rules_plan_request.t}. *)
@@ -81,6 +96,10 @@ Example: [*@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    rule:Account_rules_plan_catch_all_rule.t -> target:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of supported action. *)
@@ -114,6 +133,9 @@ Example: [forward]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:Rule_action_type.t -> ?value:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of matcher. *)
@@ -151,6 +173,10 @@ Example: [test@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?field:string -> type_:Rule_matcher_type.t -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Account_rules_plan_request.t}. *)
@@ -166,6 +192,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:Rule_action.t list ->
+    ?enabled:bool ->
+    matchers:Rule_matcher.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-plan}. *)
@@ -183,6 +217,14 @@ Example: [a7e6fb77503c41d8a7f3113c6918f10c]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?catch_all_rules:Account_rules_plan_catch_all_entry.t list ->
+    owner_worker_tag:string ->
+    ?rules:Account_rules_plan_rule.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Who manages the rule. [api] covers dashboard, generic API, and Terraform; [wrangler] means the rule is managed by a Worker's wrangler.jsonc. Defaults to [api] when omitted on write. *)
@@ -227,6 +269,17 @@ Example: [api]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?actions:Rule_action.t list ->
+    ?enabled:bool ->
+    ?id:string ->
+    ?matchers:Rule_matcher.t list ->
+    ?owner_worker_name:string ->
+    ?source:Rule_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Planned change type. *)
@@ -264,6 +317,14 @@ Example: [added]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?remote:Account_rules_plan_remote_rule.t ->
+    ?target:string ->
+    ?type_:Account_rules_plan_change_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [zones] member of {!Account_rules_plan.t}. *)
@@ -282,6 +343,14 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?changes:Account_rules_plan_change.t list ->
+    ?zone_id:string ->
+    ?zone_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-plan}. *)
@@ -293,6 +362,9 @@ module Account_rules_plan : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?zones:Account_rules_plan_zone.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -321,6 +393,18 @@ Example: [api]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:Rule_action.t list ->
+    ?enabled:bool ->
+    matchers:Rule_matcher.t list ->
+    ?name:string ->
+    ?owner_worker_tag:string ->
+    ?priority:float ->
+    ?source:Rule_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -355,6 +439,19 @@ Example: [a7e6fb77503c41d8a7f3113c6918f10c].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?actions:Rule_action.t list ->
+    ?enabled:bool ->
+    ?id:string ->
+    ?matchers:Rule_matcher.t list ->
+    ?name:string ->
+    ?priority:float ->
+    ?source:Rule_source.t ->
+    ?tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -383,6 +480,18 @@ Example: [api]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:Rule_action.t list ->
+    ?enabled:bool ->
+    matchers:Rule_matcher.t list ->
+    ?name:string ->
+    ?owner_worker_tag:string ->
+    ?priority:float ->
+    ?source:Rule_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Zone information for the routing rule. *)
@@ -399,6 +508,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list_account}. *)
@@ -435,6 +547,20 @@ Example: [a7e6fb77503c41d8a7f3113c6918f10c].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?actions:Rule_action.t list ->
+    ?enabled:bool ->
+    ?id:string ->
+    ?matchers:Rule_matcher.t list ->
+    ?name:string ->
+    ?priority:float ->
+    ?source:Rule_source.t ->
+    ?tag:string ->
+    ?zone:Account_rule_zone.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list_account}. *)
@@ -493,8 +619,8 @@ Rules consist of a set of criteria for matching emails (such as an email being s
 @param zone_id Identifier. *)
 
 val get :
-  rule_identifier:string ->
   zone_id:string ->
+  rule_identifier:string ->
   unit ->
   Rules.t Cloudflare_runtime.op
 (** Get routing rule.
@@ -507,13 +633,13 @@ Get information for a specific routing rule already created.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param rule_identifier Routing rule identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param rule_identifier Routing rule identifier. *)
 
 val update :
-  rule_identifier:string ->
   zone_id:string ->
+  rule_identifier:string ->
   body:Update_rule_properties.t ->
   unit ->
   Rules.t Cloudflare_runtime.op
@@ -527,13 +653,13 @@ Update actions and matches, or enable/disable specific routing rules. Forward ac
 
 {b Plans:} business, enterprise, free, pro.
 
-@param rule_identifier Routing rule identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param rule_identifier Routing rule identifier. *)
 
 val delete :
-  rule_identifier:string ->
   zone_id:string ->
+  rule_identifier:string ->
   unit ->
   Rules.t Cloudflare_runtime.op
 (** Delete routing rule.
@@ -546,9 +672,9 @@ Deletes a routing rule so matching incoming messages are no longer forwarded by 
 
 {b Plans:} business, enterprise, free, pro.
 
-@param rule_identifier Routing rule identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param rule_identifier Routing rule identifier. *)
 
 val list_account :
   account_or_zone:List_account_account_or_zone.t ->

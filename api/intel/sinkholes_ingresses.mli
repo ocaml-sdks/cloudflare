@@ -17,6 +17,9 @@ module Ingress_create_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : cidr:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -36,6 +39,17 @@ module Ingress_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cidr:string ->
+    ?created_on:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?sinkhole_id:string ->
+    ?zone_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)

@@ -33,6 +33,9 @@ module Worker_validator_status : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:Worker_status.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

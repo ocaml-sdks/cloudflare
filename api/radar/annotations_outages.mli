@@ -17,6 +17,9 @@ module List_result_annotations_item_asns_details_item_location : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [asnsDetails] member of {!List_result_annotations_item.t}. *)
@@ -29,6 +32,14 @@ module List_result_annotations_item_asns_details_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:string ->
+    ?location:List_result_annotations_item_asns_details_item_location.t ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [entities] member of {!List_result_annotations_item.t}. *)
@@ -45,6 +56,15 @@ Example: [PT]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?entity_location:string ->
+    ?entity_name:string ->
+    entity_type:string ->
+    entity_value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [locationsDetails] member of {!List_result_annotations_item.t}. *)
@@ -56,6 +76,9 @@ module List_result_annotations_item_locations_details_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [originsDetails] member of {!List_result_annotations_item.t}. *)
@@ -67,6 +90,9 @@ module List_result_annotations_item_origins_details_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> origin:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [outage] member of {!List_result_annotations_item.t}. *)
@@ -78,6 +104,9 @@ module List_result_annotations_item_outage : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : outage_cause:string -> outage_type:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [annotations] member of {!List_result.t}. *)
@@ -106,6 +135,29 @@ module List_result_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asns:int list ->
+    asns_details:List_result_annotations_item_asns_details_item.t list ->
+    data_source:string ->
+    ?description:string ->
+    ?end_date:string ->
+    entities:List_result_annotations_item_entities_item.t list ->
+    event_type:string ->
+    geo_ids:string list ->
+    id:string ->
+    ?linked_url:string ->
+    locations:string list ->
+    locations_details:List_result_annotations_item_locations_details_item.t list ->
+    origins:string list ->
+    origins_details:List_result_annotations_item_origins_details_item.t list ->
+    ?outage:List_result_annotations_item_outage.t ->
+    ?scope:string ->
+    start_date:string ->
+    tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -114,6 +166,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : annotations:List_result_annotations_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filters results by data source. *)
@@ -347,6 +402,14 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    client_country_alpha2:string ->
+    client_country_name:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-locations}. *)
@@ -355,6 +418,9 @@ module Locations_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : annotations:Locations_result_annotations_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

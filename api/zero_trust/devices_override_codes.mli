@@ -39,6 +39,15 @@ module Override_code_create_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?device_id:string ->
+    duration_hours:int ->
+    scope:Override_code_create_request_scope.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -47,6 +56,9 @@ module Override_code : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [disable_for_time] member of {!List_result.t}. *)
@@ -76,6 +88,16 @@ Example: [2887634]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?v1:string ->
+    ?v3:string ->
+    ?v6:string ->
+    ?v12:string ->
+    ?v24:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -84,6 +106,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?disable_for_time:Disable_for_time.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -102,8 +127,8 @@ Generates an account-wide or device-specific uninstall protection override code.
 {b Request:} [POST /accounts/{account_id}/devices/override_codes] *)
 
 val list :
-  device_id:string ->
   account_id:string ->
+  device_id:string ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** Get override codes (deprecated).

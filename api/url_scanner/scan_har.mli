@@ -19,6 +19,9 @@ module Get_result_har_log_creator : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : comment:string -> name:string -> version:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [headers] member of {!Get_result_har_log_entries_item_request.t}. *)
@@ -30,6 +33,9 @@ module Get_result_har_log_entries_item_request_headers_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [request] member of {!Get_result_har_log_entries_item.t}. *)
@@ -45,6 +51,17 @@ module Get_result_har_log_entries_item_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    body_size:float ->
+    headers:Get_result_har_log_entries_item_request_headers_item.t list ->
+    headers_size:float ->
+    http_version:string ->
+    method_:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [content] member of {!Get_result_har_log_entries_item_response.t}. *)
@@ -57,6 +74,9 @@ module Get_result_har_log_entries_item_response_content : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?compression:int -> mime_type:string -> size:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [headers] member of {!Get_result_har_log_entries_item_response.t}. *)
@@ -68,6 +88,9 @@ module Get_result_har_log_entries_item_response_headers_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [response] member of {!Get_result_har_log_entries_item.t}. *)
@@ -86,6 +109,20 @@ module Get_result_har_log_entries_item_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    transfer_size:float ->
+    body_size:float ->
+    content:Get_result_har_log_entries_item_response_content.t ->
+    headers:Get_result_har_log_entries_item_response_headers_item.t list ->
+    headers_size:float ->
+    http_version:string ->
+    redirect_url:string ->
+    status:float ->
+    status_text:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [entries] member of {!Get_result_har_log.t}. *)
@@ -110,6 +147,25 @@ module Get_result_har_log_entries_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    initial_priority:string ->
+    initiator_type:string ->
+    priority:string ->
+    request_id:string ->
+    request_time:float ->
+    resource_type:string ->
+    cache:Jsont.json ->
+    connection:string ->
+    pageref:string ->
+    request:Get_result_har_log_entries_item_request.t ->
+    response:Get_result_har_log_entries_item_response.t ->
+    server_ip_address:string ->
+    started_date_time:string ->
+    time:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [pageTimings] member of {!Get_result_har_log_pages_item.t}. *)
@@ -121,6 +177,9 @@ module Get_result_har_log_pages_item_page_timings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : on_content_load:float -> on_load:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [pages] member of {!Get_result_har_log.t}. *)
@@ -134,6 +193,15 @@ module Get_result_har_log_pages_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    page_timings:Get_result_har_log_pages_item_page_timings.t ->
+    started_date_time:string ->
+    title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [log] member of {!Get_result_har.t}. *)
@@ -147,6 +215,15 @@ module Get_result_har_log : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    creator:Get_result_har_log_creator.t ->
+    entries:Get_result_har_log_entries_item.t list ->
+    pages:Get_result_har_log_pages_item.t list ->
+    version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [har] member of {!Get_result.t}. *)
@@ -155,6 +232,9 @@ module Get_result_har : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : log:Get_result_har_log.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -163,6 +243,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : har:Get_result_har.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -170,8 +253,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  scan_id:string ->
   account_id:string ->
+  scan_id:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get URL scan's HAR.
@@ -186,6 +269,6 @@ Get a URL scan's HAR file. See HAR spec at http://www.softwareishard.com/blog/ha
 
 @deprecated
 
-@param scan_id Scan UUID.
+@param account_id Account ID.
 
-@param account_id Account ID. *)
+@param scan_id Scan UUID. *)

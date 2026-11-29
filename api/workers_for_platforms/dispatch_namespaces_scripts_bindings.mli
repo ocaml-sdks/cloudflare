@@ -18,6 +18,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"ai\"] in {!Binding_item.t}."]
 
@@ -41,6 +44,10 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    instance_name:string -> name:string -> ?namespace:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"ai_search\"] in {!Binding_item.t}."]
 
@@ -62,6 +69,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> namespace:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"ai_search_namespace\"] in {!Binding_item.t}."]
@@ -80,6 +90,9 @@ Example: [production]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> namespace:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"messaging\"] in {!Binding_item.t}."]
 
@@ -97,6 +110,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dataset:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"analytics_engine\"] in {!Binding_item.t}."]
@@ -115,6 +131,9 @@ Example: [agent-workspace]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> namespace:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"artifacts\"] in {!Binding_item.t}."]
 
@@ -128,6 +147,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"assets\"] in {!Binding_item.t}."]
 
@@ -141,6 +163,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"browser\"] in {!Binding_item.t}."]
 
@@ -164,6 +189,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : database_id:string -> ?id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"d1\"] in {!Binding_item.t}."]
 
@@ -181,6 +209,9 @@ Example: [my-module.bin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> part:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"data_blob\"] in {!Binding_item.t}."]
 
@@ -194,6 +225,9 @@ Example: [customer_name]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Outbound worker. *)
@@ -207,6 +241,10 @@ module Binding_kind_dispatch_namespace_outbound_worker : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?entrypoint:string -> ?environment:string -> ?service:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Outbound worker. *)
@@ -220,6 +258,13 @@ module Binding_kind_dispatch_namespace_outbound : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?params:Binding_kind_dispatch_namespace_outbound_params_item.t list ->
+    ?worker:Binding_kind_dispatch_namespace_outbound_worker.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Binding_kind_dispatch_namespace : sig
@@ -238,6 +283,14 @@ Example: [my-namespace]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    namespace:string ->
+    ?outbound:Binding_kind_dispatch_namespace_outbound.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"dispatch_namespace\"] in {!Binding_item.t}."]
@@ -269,6 +322,17 @@ Example: [my-other-worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?class_name:string ->
+    ?dispatch_namespace:string ->
+    ?environment:string ->
+    name:string ->
+    ?namespace_id:string ->
+    ?script_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"durable_object_namespace\"] in \
@@ -288,6 +352,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"hyperdrive\"] in {!Binding_item.t}."]
@@ -317,6 +384,9 @@ Example: [MY_OLD_BINDING]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> ?old_name:string -> ?version_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"inherit\"] in {!Binding_item.t}."]
 
@@ -330,6 +400,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"images\"] in {!Binding_item.t}."]
 
@@ -344,6 +417,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : json:Jsont.json -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"json\"] in {!Binding_item.t}."]
 
@@ -361,6 +437,9 @@ Example: [0f2ac74b498b48028cb68387c421e279]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> namespace_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"kv_namespace\"] in {!Binding_item.t}."]
@@ -375,6 +454,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"media\"] in {!Binding_item.t}."]
 
@@ -392,6 +474,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificate_id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"mtls_certificate\"] in {!Binding_item.t}."]
@@ -409,6 +494,9 @@ Example: [Hello, world!]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"plain_text\"] in {!Binding_item.t}."]
@@ -427,6 +515,9 @@ Example: [my-pipeline]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> pipeline:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"pipelines\"] in {!Binding_item.t}."]
 
@@ -445,6 +536,9 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> stream:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Binding_kind_queue : sig
@@ -461,6 +555,9 @@ Example: [my-queue]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> queue_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"queue\"] in {!Binding_item.t}."]
 
@@ -481,6 +578,9 @@ Example: [60]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : limit:float -> ?mitigation_timeout:int -> period:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Binding_kind_ratelimit : sig
@@ -499,6 +599,14 @@ Example: [1234]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    namespace_id:string ->
+    simple:Binding_kind_ratelimit_simple.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"ratelimit\"] in {!Binding_item.t}."]
 
@@ -539,6 +647,14 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bucket_name:string ->
+    ?jurisdiction:Binding_kind_r2_bucket_jurisdiction.t ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"r2_bucket\"] in {!Binding_item.t}."]
 
@@ -555,6 +671,9 @@ Example: [My secret.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"secret_text\"] in {!Binding_item.t}."]
@@ -581,6 +700,15 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_destination_addresses:string list ->
+    ?allowed_sender_addresses:string list ->
+    ?destination_address:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"send_email\"] in {!Binding_item.t}."]
@@ -606,6 +734,15 @@ Example: [my-worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?entrypoint:string ->
+    ?environment:string ->
+    name:string ->
+    service:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"service\"] in {!Binding_item.t}."]
 
@@ -623,6 +760,9 @@ Example: [my-module.txt]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> part:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"text_blob\"] in {!Binding_item.t}."]
 
@@ -640,6 +780,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : index_name:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"vectorize\"] in {!Binding_item.t}."]
 
@@ -653,6 +796,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"version_metadata\"] in {!Binding_item.t}."]
@@ -675,6 +821,9 @@ Example: [8c8b1387108e49be85669169793e7bd2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> secret_name:string -> store_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"secrets_store_secret\"] in {!Binding_item.t}."]
@@ -693,6 +842,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : app_id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"flagship\"] in {!Binding_item.t}."]
 
@@ -769,6 +921,17 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    algorithm:Jsont.json ->
+    format:Binding_kind_secret_key_format.t ->
+    ?key_base64:string ->
+    ?key_jwk:Jsont.json ->
+    name:string ->
+    usages:Binding_kind_secret_key_usages_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"secret_key\"] in {!Binding_item.t}."]
@@ -795,6 +958,15 @@ Example: [my-workflow]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?class_name:string ->
+    name:string ->
+    ?script_name:string ->
+    workflow_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"workflow\"] in {!Binding_item.t}."]
 
@@ -812,6 +984,9 @@ Example: [my-module.wasm]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> part:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"wasm_module\"] in {!Binding_item.t}."]
@@ -830,6 +1005,9 @@ Example: [8c8b1387108e49be85669169793e7bd2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> service_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"vpc_service\"] in {!Binding_item.t}."]
@@ -860,6 +1038,15 @@ Example: [abcd1234-5678-90ef-ghij-klmnopqrstuv]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?identity:string ->
+    name:string ->
+    ?network_id:string ->
+    ?tunnel_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"vpc_network\"] in {!Binding_item.t}."]
@@ -874,6 +1061,9 @@ Example: [myBinding]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"worker_loader\"] in {!Binding_item.t}."]
@@ -928,6 +1118,9 @@ module Binding_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

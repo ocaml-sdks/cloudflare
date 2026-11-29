@@ -108,6 +108,21 @@ module Teamnet = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_network_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?created_at ?deleted_at ?id ?network ?tun_type ?tunnel_id
+      ?tunnel_name ?virtual_network_id ?virtual_network_name () =
+    {
+      comment;
+      created_at;
+      deleted_at;
+      id;
+      network;
+      tun_type;
+      tunnel_id;
+      tunnel_name;
+      virtual_network_id;
+      virtual_network_name;
+    }
 end
 
 module Create_body = struct
@@ -133,6 +148,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_network_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ~network ?(tunnel_id = "") ?virtual_network_id () =
+    { comment; network; tunnel_id; virtual_network_id }
 end
 
 module Route = struct
@@ -181,6 +199,18 @@ module Route = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_network_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?created_at ?deleted_at ?id ?network ?tunnel_id
+      ?virtual_network_id () =
+    {
+      comment;
+      created_at;
+      deleted_at;
+      id;
+      network;
+      tunnel_id;
+      virtual_network_id;
+    }
 end
 
 module Create_body_2 = struct
@@ -203,6 +233,9 @@ module Create_body_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_network_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?(tunnel_id = "") ?virtual_network_id () =
+    { comment; tunnel_id; virtual_network_id }
 end
 
 module Edit_body = struct
@@ -230,6 +263,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_network_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?network ?tunnel_id ?virtual_network_id () =
+    { comment; network; tunnel_id; virtual_network_id }
 end
 
 let list ~account_id ?comment ?is_deleted ?network_subset ?network_superset
@@ -289,7 +325,7 @@ let create_account ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Route.jsont))
     ()
 
-let create_account_2 ~ip_network_encoded ~account_id ~body () =
+let create_account_2 ~account_id ~ip_network_encoded ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -304,7 +340,7 @@ let create_account_2 ~ip_network_encoded ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Route.jsont))
     ()
 
-let edit_account ~ip_network_encoded ~account_id () =
+let edit_account ~account_id ~ip_network_encoded () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -318,7 +354,7 @@ let edit_account ~ip_network_encoded ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Route.jsont))
     ()
 
-let delete_account ~ip_network_encoded ~account_id ?virtual_network_id ?tun_type
+let delete_account ~account_id ~ip_network_encoded ?virtual_network_id ?tun_type
     ?tunnel_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
@@ -356,7 +392,7 @@ let get ~account_id ~route_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Route.jsont))
     ()
 
-let edit_account_2 ~route_id ~account_id ~body () =
+let edit_account_2 ~account_id ~route_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -371,7 +407,7 @@ let edit_account_2 ~route_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Route.jsont))
     ()
 
-let delete_account_2 ~route_id ~account_id () =
+let delete_account_2 ~account_id ~route_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

@@ -15,6 +15,8 @@ module Account_usage_maximum = struct
     |> Jsont.Object.mem "vcpus" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.vcpus)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~disk_mb ~memory_mib ~vcpus () = { disk_mb; memory_mib; vcpus }
 end
 
 module Account_usage_resources = struct
@@ -33,6 +35,9 @@ module Account_usage_resources = struct
     |> Jsont.Object.mem "vcpus" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.vcpus)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~disk_mb ~instances ~memory_mib ~vcpus () =
+    { disk_mb; instances; memory_mib; vcpus }
 end
 
 module Account_usage_utilization = struct
@@ -55,6 +60,8 @@ module Account_usage_utilization = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vcpus)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disk_mb ?memory_mib ?vcpus () = { disk_mb; memory_mib; vcpus }
 end
 
 module Account_usage_response = struct
@@ -74,6 +81,8 @@ module Account_usage_response = struct
     |> Jsont.Object.mem "utilization" Account_usage_utilization.jsont
          ~enc:(fun (r : t) -> r.utilization)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~maximum ~usage ~utilization () = { maximum; usage; utilization }
 end
 
 let usage ~account_id () =

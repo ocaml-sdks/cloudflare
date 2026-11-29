@@ -18,6 +18,9 @@ module List_item = struct
     |> Jsont.Object.mem "username" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.username)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain ~id ~matched_at ~username () =
+    { domain; id; matched_at; username }
 end
 
 let list ~account_id ?domain ?username ?page ?per_page () =

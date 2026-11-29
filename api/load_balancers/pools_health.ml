@@ -27,6 +27,9 @@ module Origin_health_ip = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rtt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?failure_reason ?healthy ?response_code ?rtt () =
+    { failure_reason; healthy; response_code; rtt }
 end
 
 module Origin_health = struct
@@ -38,6 +41,8 @@ module Origin_health = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ip () = { ip }
 end
 
 module Get_result_pop_health = struct
@@ -54,6 +59,8 @@ module Get_result_pop_health = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?healthy ?origins () = { healthy; origins }
 end
 
 module Get_result = struct
@@ -72,6 +79,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pop_health)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?pool_id ?pop_health () = { pool_id; pop_health }
 end
 
 module Type = struct
@@ -206,6 +215,28 @@ module Monitor_editable = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_insecure ?consecutive_down ?consecutive_up ?description
+      ?expected_body ?expected_codes ?follow_redirects ?header ?interval
+      ?method_ ?path ?port ?probe_zone ?retries ?timeout ?type_ () =
+    {
+      allow_insecure;
+      consecutive_down;
+      consecutive_up;
+      description;
+      expected_body;
+      expected_codes;
+      follow_redirects;
+      header;
+      interval;
+      method_;
+      path;
+      port;
+      probe_zone;
+      retries;
+      timeout;
+      type_;
+    }
 end
 
 module Create_result = struct
@@ -225,9 +256,11 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.preview_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?pools ?preview_id () = { pools; preview_id }
 end
 
-let get ~pool_id ~account_id () =
+let get ~account_id ~pool_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -243,7 +276,7 @@ let get ~pool_id ~account_id () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let create ~pool_id ~account_id ~body () =
+let create ~account_id ~pool_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

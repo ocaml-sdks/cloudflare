@@ -30,6 +30,15 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auto_build:bool ->
+    ?auto_delete:bool ->
+    ?branch:string ->
+    ?preview_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [environment_variables] member of {!Worker_build_settings.t}. *)
@@ -45,6 +54,9 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : created_on:string -> is_secret:bool -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Build and deploy settings for a Worker script environment *)
@@ -85,6 +97,21 @@ Example: [/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_caching_enabled:bool ->
+    ?build_command:string ->
+    ?build_token_uuid:string ->
+    ?deploy_command:string ->
+    ?environment_variables:
+      Environment_variables_response_value.t Cloudflare_runtime.String_map.t ->
+    ?path_excludes:string list ->
+    ?path_includes:string list ->
+    ?proposed_deploy_command:string ->
+    ?root_directory:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single Preview of a Worker, with the build settings it currently uses. *)
@@ -111,6 +138,16 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auto_build:bool ->
+    ?auto_delete:bool ->
+    ?branch:string ->
+    ?preview_id:string ->
+    ?settings:Worker_build_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [environment_variables] member of {!Update_worker_build_settings_input.t}. *)
@@ -126,6 +163,9 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : is_secret:bool -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Partial build settings for updating a Worker build configuration *)
@@ -164,6 +204,21 @@ Example: [/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_caching_enabled:bool ->
+    ?build_command:string ->
+    ?build_token_uuid:string ->
+    ?deploy_command:string ->
+    ?environment_variables:
+      Update_worker_build_settings_input_environment_variables_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?path_excludes:string list ->
+    ?path_includes:string list ->
+    ?root_directory:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for updating a Preview. At least one field must be provided, and omitted fields are left unchanged. *)
@@ -187,6 +242,15 @@ Example: [feature-branch]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auto_build:bool ->
+    ?auto_delete:bool ->
+    ?branch:string ->
+    ?settings:Update_worker_build_settings_input.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [build_outcome] member of {!Build_response.t}. *)
@@ -293,6 +357,25 @@ Example: [/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?author:string ->
+    ?branch:string ->
+    ?build_command:string ->
+    ?build_token_name:string ->
+    ?build_token_uuid:string ->
+    ?build_trigger_source:Build_trigger_source.t ->
+    ?commit_hash:string ->
+    ?commit_message:string ->
+    ?deploy_command:string ->
+    ?environment_variables:string Cloudflare_runtime.String_map.t ->
+    ?provider_account_name:string ->
+    ?provider_type:Scm_provider_type.t ->
+    ?repo_name:string ->
+    ?root_directory:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [deploy_hook] member of {!Build_response.t}. *)
@@ -306,6 +389,9 @@ Example: [Production Deploy Hook]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?deploy_hook_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [pull_request] member of {!Build_response.t}. *)
@@ -319,6 +405,14 @@ module Build_response_pull_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?closed_on:string ->
+    ?created_on:string ->
+    ?pull_request_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Build_response.t}. *)
@@ -371,6 +465,20 @@ Example: [workers-sdk]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?deleted_on:string ->
+    ?modified_on:string ->
+    ?provider_account_id:string ->
+    ?provider_account_name:string ->
+    ?provider_type:Scm_provider_type.t ->
+    ?repo_connection_uuid:string ->
+    ?repo_id:string ->
+    ?repo_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Trigger information without build_token_uuid *)
@@ -422,6 +530,26 @@ Example: [Production Deploy]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?branch_excludes:string list ->
+    ?branch_includes:string list ->
+    ?build_caching_enabled:bool ->
+    ?build_command:string ->
+    ?created_on:string ->
+    ?deleted_on:string ->
+    ?deploy_command:string ->
+    ?external_script_id:string ->
+    ?modified_on:string ->
+    ?path_excludes:string list ->
+    ?path_includes:string list ->
+    ?repo_connection:Upsert_repo_connection_response.t ->
+    ?root_directory:string ->
+    ?trigger_name:string ->
+    ?trigger_uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list_builds}. *)
@@ -448,6 +576,24 @@ Example: [https://abc123-my-worker.my-subdomain.workers.dev]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_outcome:Build_outcome.t ->
+    ?build_trigger_metadata:Build_trigger_metadata_response.t ->
+    ?build_uuid:string ->
+    ?created_on:string ->
+    ?deploy_hook:Build_response_deploy_hook.t ->
+    ?initializing_on:string ->
+    ?modified_on:string ->
+    ?preview_url:string ->
+    ?pull_request:Build_response_pull_request.t ->
+    ?running_on:string ->
+    ?status:Build_status.t ->
+    ?stopped_on:string ->
+    ?trigger:Build_response_trigger.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [files] member of {!Build_seed_repo_input.t}. *)
@@ -463,6 +609,15 @@ module Build_seed_repo_input_file : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:string ->
+    filename:string ->
+    ?is_base64:bool ->
+    ?replace:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Source control provider for the seed repository. *)
@@ -507,6 +662,17 @@ Example: [workers-sdk]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?branch:string ->
+    ?files:Build_seed_repo_input_file.t list ->
+    owner:string ->
+    ?path:string ->
+    provider:Build_seed_repo_input_provider.t ->
+    repository:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_build}. *)
@@ -526,6 +692,14 @@ Example: [abc123def456]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?branch:string ->
+    ?commit_hash:string ->
+    ?seed_repo:Build_seed_repo_input.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

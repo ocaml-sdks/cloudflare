@@ -15,6 +15,8 @@ module Facility_info = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ~name () = { address; name }
 end
 
 module Interconnect_physical_body = struct
@@ -70,6 +72,19 @@ module Interconnect_physical_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.virtual_port_reservation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~type_ ?ccr_device_name ~facility ~site ~slot_id ~speed
+      ~virtual_port_reservation_id () =
+    {
+      name;
+      type_;
+      ccr_device_name;
+      facility;
+      site;
+      slot_id;
+      speed;
+      virtual_port_reservation_id;
+    }
 end
 
 module Api_bandwidth = struct
@@ -148,6 +163,9 @@ module Interconnect_gcp_partner_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.virtual_port_reservation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~type_ ~region ?speed ~virtual_port_reservation_id () =
+    { name; type_; region; speed; virtual_port_reservation_id }
 end
 
 module Interconnect = struct
@@ -223,6 +241,8 @@ module Interconnect_list = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~items ?next () = { items; next }
 end
 
 module Interconnect_create_physical_body = struct
@@ -246,6 +266,9 @@ module Interconnect_create_physical_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.speed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account ~type_ ~slot_id ?speed () =
+    { account; type_; slot_id; speed }
 end
 
 module Interconnect_create_gcp_partner_body = struct
@@ -270,6 +293,9 @@ module Interconnect_create_gcp_partner_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.pairing_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account ~type_ ~bandwidth ~pairing_key () =
+    { account; type_; bandwidth; pairing_key }
 end
 
 module Interconnect_create = struct
@@ -318,6 +344,8 @@ module Default_name_response = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
 end
 
 module Status_info_Down = struct
@@ -329,6 +357,8 @@ module Status_info_Down = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?reason () = { reason }
 end
 
 module Status_info_Unhealthy = struct
@@ -340,6 +370,8 @@ module Status_info_Unhealthy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?reason () = { reason }
 end
 
 module Status_info = struct
@@ -405,6 +437,8 @@ module Status_info = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~state () = { state }
 end
 
 let list ~account_id ?site ?type_ ?cursor ?limit () =
@@ -438,7 +472,7 @@ let create ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Interconnect_create.jsont, body))
     ~response:(Cloudflare_runtime.Json Interconnect.jsont) ()
 
-let get ~icon ~account_id () =
+let get ~account_id ~icon () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -450,7 +484,7 @@ let get ~icon ~account_id () =
          ])
     ~response:(Cloudflare_runtime.Json Interconnect.jsont) ()
 
-let delete ~icon ~account_id () =
+let delete ~account_id ~icon () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -462,7 +496,7 @@ let delete ~icon ~account_id () =
          ])
     ~response:Cloudflare_runtime.Empty ()
 
-let loa ~icon ~account_id ?name () =
+let loa ~account_id ~icon ?name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -478,7 +512,7 @@ let loa ~icon ~account_id ?name () =
          [ Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name ])
     ~response:Cloudflare_runtime.Empty ()
 
-let loa_default_name ~icon ~account_id () =
+let loa_default_name ~account_id ~icon () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -491,7 +525,7 @@ let loa_default_name ~icon ~account_id () =
          ])
     ~response:(Cloudflare_runtime.Json Default_name_response.jsont) ()
 
-let status ~icon ~account_id () =
+let status ~account_id ~icon () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

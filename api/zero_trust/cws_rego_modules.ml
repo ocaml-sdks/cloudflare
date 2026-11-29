@@ -33,6 +33,10 @@ module Rego_module = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_at = "") ?(id = "") ~name ?(package_path = "") ~rego_source
+      ?(updated_at = "") () =
+    { created_at; id; name; package_path; rego_source; updated_at }
 end
 
 module List_order = struct
@@ -76,6 +80,8 @@ module Create_rego_module_input_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.rego_source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~rego_source () = { name; rego_source }
 end
 
 module Update_rego_module_input_body = struct
@@ -90,6 +96,8 @@ module Update_rego_module_input_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.rego_source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~rego_source () = { name; rego_source }
 end
 
 module Deleted_result = struct
@@ -100,6 +108,8 @@ module Deleted_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?cursor ?per_page ?order ?direction ?name ?package_path ()

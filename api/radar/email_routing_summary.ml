@@ -182,6 +182,19 @@ module Arc_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_source ~description ~end_date ~event_type ~is_instantaneous
+      ~linked_url ~start_date ?tags () =
+    {
+      data_source;
+      description;
+      end_date;
+      event_type;
+      is_instantaneous;
+      linked_url;
+      start_date;
+      tags;
+    }
 end
 
 module Arc_result_meta_confidence_info = struct
@@ -201,6 +214,8 @@ module Arc_result_meta_confidence_info = struct
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~annotations ~level () = { annotations; level }
 end
 
 module Arc_result_meta_date_range_item = struct
@@ -214,6 +229,8 @@ module Arc_result_meta_date_range_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~start_time () = { end_time; start_time }
 end
 
 module Arc_result_meta_normalization = struct
@@ -266,6 +283,8 @@ module Arc_result_meta_units_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Arc_result_meta = struct
@@ -299,6 +318,9 @@ module Arc_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~confidence_info ~date_range ~last_updated ~normalization ~units () =
+    { confidence_info; date_range; last_updated; normalization; units }
 end
 
 module Arc_result_summary_0 = struct
@@ -314,6 +336,8 @@ module Arc_result_summary_0 = struct
     |> Jsont.Object.mem "PASS" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pass)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~fail ~none ~pass () = { fail; none; pass }
 end
 
 module Arc_result = struct
@@ -327,6 +351,8 @@ module Arc_result = struct
     |> Jsont.Object.mem "summary_0" Arc_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 module Arc_dkim_item = struct
@@ -387,6 +413,9 @@ module Arc_format = struct
     Jsont.map ~kind:"Arc_format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
+module Dkim_result = Arc_result
+module Dmarc_result = Arc_result
+
 module Encrypted_result_summary_0 = struct
   type t = { encrypted : string; not_encrypted : string }
 
@@ -399,6 +428,8 @@ module Encrypted_result_summary_0 = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.not_encrypted)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~encrypted ~not_encrypted () = { encrypted; not_encrypted }
 end
 
 module Encrypted_result = struct
@@ -415,6 +446,8 @@ module Encrypted_result = struct
     |> Jsont.Object.mem "summary_0" Encrypted_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 module Ip_version_result_summary_0 = struct
@@ -428,6 +461,8 @@ module Ip_version_result_summary_0 = struct
     |> Jsont.Object.mem "IPv6" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.i_pv6)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~i_pv4 ~i_pv6 () = { i_pv4; i_pv6 }
 end
 
 module Ip_version_result = struct
@@ -444,7 +479,11 @@ module Ip_version_result = struct
     |> Jsont.Object.mem "summary_0" Ip_version_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
+
+module Spf_result = Arc_result
 
 let arc ?name ?date_range ?date_start ?date_end ?dkim ?dmarc ?spf ?ip_version
     ?encrypted ?format () =
@@ -499,7 +538,7 @@ let dkim ?name ?date_range ?date_start ?date_end ?arc ?dmarc ?spf ?ip_version
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Arc_result.jsont))
+         (Cloudflare_runtime.result_jsont Dkim_result.jsont))
     ()
 
 let dmarc ?name ?date_range ?date_start ?date_end ?arc ?dkim ?spf ?ip_version
@@ -526,7 +565,7 @@ let dmarc ?name ?date_range ?date_start ?date_end ?arc ?dkim ?spf ?ip_version
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Arc_result.jsont))
+         (Cloudflare_runtime.result_jsont Dmarc_result.jsont))
     ()
 
 let encrypted ?name ?date_range ?date_start ?date_end ?arc ?dkim ?dmarc ?spf
@@ -609,5 +648,5 @@ let spf ?name ?date_range ?date_start ?date_end ?arc ?dkim ?dmarc ?ip_version
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Arc_result.jsont))
+         (Cloudflare_runtime.result_jsont Spf_result.jsont))
     ()

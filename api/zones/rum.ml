@@ -18,6 +18,8 @@ module Rum_site = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?id ?value () = { editable; id; value }
 end
 
 module Toggle_rum_request = struct
@@ -29,6 +31,8 @@ module Toggle_rum_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 let get ~zone_id () =

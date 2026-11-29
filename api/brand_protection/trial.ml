@@ -10,6 +10,8 @@ module Create_body = struct
     |> Jsont.Object.mem "brand" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.brand)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~brand () = { brand }
 end
 
 module Create_response_matches_item = struct
@@ -38,6 +40,9 @@ module Create_response_matches_item = struct
     |> Jsont.Object.mem "reason" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~confidence ~domain ~domain_id ~first_seen ~reason () =
+    { confidence; domain; domain_id; first_seen; reason }
 end
 
 module Create_response = struct
@@ -67,6 +72,9 @@ module Create_response = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.truncated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~matches ~total_analyzed ~total_matches ~truncated () =
+    { matches; total_analyzed; total_matches; truncated }
 end
 
 let create ~account_id ~body () =

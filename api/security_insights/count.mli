@@ -14,6 +14,9 @@ module By_class_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?count:int -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-by_class}. *)
@@ -95,6 +98,9 @@ module By_partner_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

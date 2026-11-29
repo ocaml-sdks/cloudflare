@@ -33,6 +33,21 @@ Example: [1.21e24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:int ->
+    cone_size:int ->
+    country:string ->
+    ipv4_count:int ->
+    ipv6_count:string ->
+    name:string ->
+    pfxs_count:int ->
+    rpki_invalid:int ->
+    rpki_unknown:int ->
+    rpki_valid:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Ases_result.t}. *)
@@ -52,6 +67,10 @@ Example: [2024-06-03T14:00:00]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_time:string -> query_time:string -> total_peers:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ases}. *)
@@ -60,6 +79,10 @@ module Ases_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asns:Ases_result_asns_item.t list -> meta:Ases_result_meta.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sorts results by the specified field. *)
@@ -124,6 +147,10 @@ module Moas_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_time:string -> query_time:string -> total_peers:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [origins] member of {!Moas_result_moas_item.t}. *)
@@ -132,6 +159,9 @@ module Moas_result_moas_item_origins_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : origin:int -> peer_count:int -> rpki_validation:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [moas] member of {!Moas_result.t}. *)
@@ -143,6 +173,13 @@ module Moas_result_moas_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    origins:Moas_result_moas_item_origins_item.t list ->
+    prefix:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-moas}. *)
@@ -151,6 +188,10 @@ module Moas_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Moas_result_meta.t -> moas:Moas_result_moas_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [prefix_origins] member of {!Pfx2as_result.t}. *)
@@ -164,6 +205,15 @@ module Pfx2as_result_prefix_origins_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    origin:int ->
+    peer_count:int ->
+    prefix:string ->
+    rpki_validation:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-pfx2as}. *)
@@ -175,6 +225,13 @@ module Pfx2as_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Moas_result_meta.t ->
+    prefix_origins:Pfx2as_result_prefix_origins_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Return only results with matching rpki status: valid, invalid or unknown. *)
@@ -208,6 +265,16 @@ module Realtime_result_meta_asn_info_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    as_name:string ->
+    asn:int ->
+    country_code:string ->
+    org_id:string ->
+    org_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [collectors] member of {!Realtime_result_meta.t}. *)
@@ -230,6 +297,18 @@ module Realtime_result_meta_collectors_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    collector:string ->
+    latest_realtime_ts:string ->
+    latest_rib_ts:string ->
+    latest_updates_ts:string ->
+    peers_count:int ->
+    peers_v4_count:int ->
+    peers_v6_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [prefix_origins] member of {!Realtime_result_meta.t}. *)
@@ -247,6 +326,17 @@ module Realtime_result_meta_prefix_origins_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    origin:int ->
+    prefix:string ->
+    rpki_validation:string ->
+    total_peers:int ->
+    total_visible:int ->
+    visibility:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Realtime_result.t}. *)
@@ -262,6 +352,16 @@ module Realtime_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn_info:Realtime_result_meta_asn_info_item.t list ->
+    collectors:Realtime_result_meta_collectors_item.t list ->
+    data_time:string ->
+    prefix_origins:Realtime_result_meta_prefix_origins_item.t list ->
+    query_time:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [routes] member of {!Realtime_result.t}. *)
@@ -277,6 +377,16 @@ module Realtime_result_routes_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    as_path:int list ->
+    collector:string ->
+    communities:string list ->
+    prefix:string ->
+    timestamp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-realtime}. *)
@@ -288,6 +398,13 @@ module Realtime_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Realtime_result_meta.t ->
+    routes:Realtime_result_routes_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [stats] member of {!Stats_result.t}. *)
@@ -315,6 +432,29 @@ module Stats_result_stats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    distinct_origins:int ->
+    distinct_origins_ipv4:int ->
+    distinct_origins_ipv6:int ->
+    distinct_prefixes:int ->
+    distinct_prefixes_ipv4:int ->
+    distinct_prefixes_ipv6:int ->
+    routes_invalid:int ->
+    routes_invalid_ipv4:int ->
+    routes_invalid_ipv6:int ->
+    routes_total:int ->
+    routes_total_ipv4:int ->
+    routes_total_ipv6:int ->
+    routes_unknown:int ->
+    routes_unknown_ipv4:int ->
+    routes_unknown_ipv6:int ->
+    routes_valid:int ->
+    routes_valid_ipv4:int ->
+    routes_valid_ipv6:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-stats}. *)
@@ -323,6 +463,9 @@ module Stats_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : meta:Moas_result_meta.t -> stats:Stats_result_stats.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

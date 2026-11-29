@@ -19,6 +19,15 @@ module Timeseries_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?data_time:string ->
+    ?effective_collector:string ->
+    ?query_time:string ->
+    stale:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Timeseries_result.t}. *)
@@ -27,6 +36,9 @@ module Timeseries_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-timeseries}. *)
@@ -41,6 +53,13 @@ module Timeseries_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Timeseries_result_meta.t ->
+    serie_0:Timeseries_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Address family of the observed paths. Defaults to IPv4. *)

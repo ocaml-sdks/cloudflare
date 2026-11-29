@@ -45,6 +45,40 @@ module List_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attacker:string ->
+    attacker_country:string ->
+    attacker_country_alpha3:string ->
+    category:string ->
+    dataset_id:string ->
+    date:string ->
+    event:string ->
+    has_children:bool ->
+    indicator:string ->
+    indicator_type:string ->
+    indicator_type_id:float ->
+    ?insight:string ->
+    kill_chain:float ->
+    mitre_attack:string list ->
+    mitre_capec:string list ->
+    num_referenced:float ->
+    num_references:float ->
+    raw_id:string ->
+    referenced:string list ->
+    referenced_ids:float list ->
+    references:string list ->
+    references_ids:float list ->
+    ?releasability_id:string ->
+    tags:string list ->
+    target_country:string ->
+    target_country_alpha3:string ->
+    target_industry:string ->
+    tlp:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [field] member of {!List_search_item_1.t}. *)
@@ -114,6 +148,14 @@ module List_search_item_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:List_search_item_1_field.t ->
+    op:List_search_item_1_op.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [op] member of {!List_search_item_2.t}. *)
@@ -143,6 +185,14 @@ module List_search_item_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:List_search_item_1_field.t ->
+    op:List_search_item_2_op.t ->
+    value:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [field] member of {!List_search_item_3.t}. *)
@@ -183,6 +233,14 @@ module List_search_item_3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:List_search_item_3_field.t ->
+    op:string ->
+    value:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [op] member of {!List_search_item_4.t}. *)
@@ -227,6 +285,14 @@ module List_search_item_4 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:List_search_item_4_op.t ->
+    value:List_search_item_4_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_search_item.t}. *)
@@ -239,6 +305,14 @@ module List_search_item_5 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:List_search_item_2_op.t ->
+    value:List_search_item_4_value.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!List_search_item_6.t}. *)
@@ -267,6 +341,14 @@ module List_search_item_6 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:List_search_item_4_op.t ->
+    value:List_search_item_6_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_search_item.t}. *)
@@ -279,6 +361,14 @@ module List_search_item_7 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:List_search_item_2_op.t ->
+    value:List_search_item_6_value.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [search] parameter of {!val-list}. *)
@@ -362,6 +452,19 @@ Example: [eyJ2ZXJzaW9uIjoxLCJwb3NpdGlvbiI6eyJkYXRlIjoiMjAyNC0wMS0xMlQxMDowMDowMF
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cursor:string ->
+    ?dataset_id:string list ->
+    ?order:List_order.t ->
+    ?order_by:string ->
+    ?page:float ->
+    ?page_size:float ->
+    ?search:List_search_item.t list ->
+    ?search_branches:List_search_item.t list list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Output format for event data. 'json' returns the default format, 'stix2' returns STIX 2.1 Sighting SROs with linked Indicator SDOs, Observed Data SDOs, and SCOs, 'taxii' returns a TAXII 2.1 Envelope with Content-Type application/taxii+json;version=2.1. *)
@@ -391,6 +494,9 @@ module Aggregate_response_aggregations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:float -> ?date:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Date range used for filtering *)
@@ -399,6 +505,9 @@ module Aggregate_response_date_range : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?end_date:string -> ?start_date:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-aggregate}. *)
@@ -414,6 +523,15 @@ module Aggregate_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    aggregate_by:string ->
+    aggregations:Aggregate_response_aggregations_item.t list ->
+    ?date_range:Aggregate_response_date_range.t ->
+    total:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [indicators] member of {!Create_body.t}. *)
@@ -431,6 +549,9 @@ Example: [malicious.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : indicator_type:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [raw] member of {!Create_body.t}. *)
@@ -443,6 +564,9 @@ module Create_body_raw : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?data:Jsont.json -> ?source:string -> ?tlp:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controlled provenance for an event and its indicators derived from a Threat Signals article. *)
@@ -457,6 +581,15 @@ module Create_body_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    resource_id:string ->
+    resource_type:string ->
+    system:string ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -487,6 +620,28 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_id:float ->
+    ?attacker:string ->
+    ?attacker_country:string ->
+    category:string ->
+    ?dataset_id:string ->
+    date:string ->
+    event:string ->
+    ?indicator:string ->
+    ?indicator_type:string ->
+    ?indicators:Create_body_indicators_item.t list ->
+    ?insight:string ->
+    raw:Create_body_raw.t ->
+    ?source:Create_body_source.t ->
+    ?tags:string list ->
+    ?target_country:string ->
+    ?target_industry:string ->
+    tlp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -526,6 +681,40 @@ module Create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attacker:string ->
+    attacker_country:string ->
+    attacker_country_alpha3:string ->
+    category:string ->
+    dataset_id:string ->
+    date:string ->
+    event:string ->
+    has_children:bool ->
+    indicator:string ->
+    indicator_type:string ->
+    indicator_type_id:float ->
+    ?insight:string ->
+    kill_chain:float ->
+    mitre_attack:string list ->
+    mitre_capec:string list ->
+    num_referenced:float ->
+    num_references:float ->
+    raw_id:string ->
+    referenced:string list ->
+    referenced_ids:float list ->
+    references:string list ->
+    references_ids:float list ->
+    ?releasability_id:string ->
+    tags:string list ->
+    target_country:string ->
+    target_country_alpha3:string ->
+    target_industry:string ->
+    tlp:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Bulk_create_body.t}. *)
@@ -554,6 +743,27 @@ module Bulk_create_body_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_id:float ->
+    ?attacker:string ->
+    ?attacker_country:string ->
+    category:string ->
+    ?dataset_id:string ->
+    date:string ->
+    event:string ->
+    ?indicator:string ->
+    ?indicator_type:string ->
+    ?indicators:Create_body_indicators_item.t list ->
+    ?insight:string ->
+    raw:Create_body_raw.t ->
+    ?tags:string list ->
+    ?target_country:string ->
+    ?target_industry:string ->
+    tlp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_create}. *)
@@ -567,6 +777,14 @@ module Bulk_create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Bulk_create_body_data_item.t list ->
+    dataset_id:string ->
+    ?include_created_events:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [createdEvents] member of {!Bulk_create_response.t}. *)
@@ -580,6 +798,9 @@ module Bulk_create_response_created_events_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : event_index:float -> shard_id:string -> uuid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Bulk_create_response.t}. *)
@@ -591,6 +812,9 @@ module Bulk_create_response_errors_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : error:string -> event_index:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Detailed result of bulk event creation with auto-tag management *)
@@ -611,6 +835,18 @@ module Bulk_create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?create_bulk_events_request_id:string ->
+    ?created_events:Bulk_create_response_created_events_item.t list ->
+    created_events_count:float ->
+    created_tags_count:float ->
+    error_count:float ->
+    ?errors:Bulk_create_response_errors_item.t list ->
+    queued_indicators_count:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-copy}. *)
@@ -623,6 +859,9 @@ module Copy_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dest_dataset_id:string -> event_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [insertFailures] member of {!Copy_response.t}. *)
@@ -634,6 +873,9 @@ module Copy_response_insert_failures_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : index:float -> reason:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-copy}. *)
@@ -656,7 +898,22 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    copied:float ->
+    indicators_copied:float ->
+    ?insert_failures:Copy_response_insert_failures_item.t list ->
+    relationships_copied:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_response = Create_response
+(** Response of {!val-get}. *)
+
+module Move_body = Copy_body
+(** Request body of {!val-move}. *)
 
 (** Type of the [deletionFailures] member of {!Move_response.t}. *)
 module Move_response_deletion_failures_item : sig
@@ -667,6 +924,9 @@ module Move_response_deletion_failures_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dataset_id:string -> reason:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-move}. *)
@@ -691,6 +951,16 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?deletion_failures:Move_response_deletion_failures_item.t list ->
+    indicators_copied:float ->
+    ?insert_failures:Copy_response_insert_failures_item.t list ->
+    moved:float ->
+    relationships_copied:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-graphql}. *)
@@ -699,6 +969,9 @@ module Graphql_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?data:Jsont.json -> ?errors:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [raw] member of {!Bulk_update_body_updates.t}. *)
@@ -711,6 +984,9 @@ module Bulk_update_body_updates_raw : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?data:Jsont.json -> ?source:string -> ?tlp:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Fields to update on all specified events. All fields including 'insight' are supported, except 'date' which requires shard migration. *)
@@ -734,6 +1010,23 @@ module Bulk_update_body_updates : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attacker:string ->
+    ?attacker_country:string ->
+    ?category:string ->
+    ?created_at:string ->
+    ?event:string ->
+    ?indicator:string ->
+    ?indicator_type:string ->
+    ?insight:string ->
+    ?raw:Bulk_update_body_updates_raw.t ->
+    ?target_country:string ->
+    ?target_industry:string ->
+    ?tlp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_update}. *)
@@ -753,6 +1046,14 @@ Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset_id:string ->
+    event_ids:string list ->
+    updates:Bulk_update_body_updates.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [failures] member of {!Bulk_update_response.t}. *)
@@ -764,6 +1065,9 @@ module Bulk_update_response_failures_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : error:string -> event_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_update}. *)
@@ -777,6 +1081,14 @@ module Bulk_update_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    failed_count:float ->
+    ?failures:Bulk_update_response_failures_item.t list ->
+    updated_count:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-replace}. *)
@@ -804,7 +1116,35 @@ Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attacker:string ->
+    ?attacker_country:string ->
+    ?category:string ->
+    ?created_at:string ->
+    dataset_id:string ->
+    ?date:string ->
+    ?event:string ->
+    ?indicator:string ->
+    ?indicator_type:string ->
+    ?insight:string ->
+    ?raw:Bulk_update_body_updates_raw.t ->
+    ?target_country:string ->
+    ?target_industry:string ->
+    ?tlp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Replace_response = Create_response
+(** Response of {!val-replace}. *)
+
+module Update_body = Replace_body
+(** Request body of {!val-update}. *)
+
+module Update_response = Create_response
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -981,7 +1321,7 @@ val get :
   dataset_id:string ->
   event_id:string ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Get_response.t Cloudflare_runtime.op
 (** Get an event.
 
 Returns an event from a dataset by its UUID.
@@ -1000,7 +1340,7 @@ val move :
   account_id:string ->
   dataset_id:string ->
   ?keep_raw_data:bool ->
-  body:Copy_body.t ->
+  body:Move_body.t ->
   unit ->
   Move_response.t Cloudflare_runtime.op
 (** Move events to another dataset.
@@ -1069,7 +1409,7 @@ val replace :
   event_id:string ->
   body:Replace_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Replace_response.t Cloudflare_runtime.op
 (** Update an event.
 
 Updates the given fields of an event and leaves the other fields unchanged. [datasetId] is required.
@@ -1085,9 +1425,9 @@ Updates the given fields of an event and leaves the other fields unchanged. [dat
 val update :
   account_id:string ->
   event_id:string ->
-  body:Replace_body.t ->
+  body:Update_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update an event.
 
 Updates the given fields of an event and leaves the other fields unchanged. [datasetId] is required.

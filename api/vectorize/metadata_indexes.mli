@@ -39,6 +39,13 @@ Example: [random_metadata_property]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    index_type:Create_metadata_index_request_index_type.t ->
+    property_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -52,6 +59,9 @@ Example: [0000aaaa-11bb-22cc-33dd-444444eeeeee]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mutation_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-delete}. *)
@@ -65,6 +75,9 @@ Example: [random_metadata_property]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : property_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -78,6 +91,9 @@ Example: [0000aaaa-11bb-22cc-33dd-444444eeeeee]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mutation_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the type of indexed metadata property. *)
@@ -112,6 +128,13 @@ Example: [random_metadata_property]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?index_type:List_metadata_index_response_metadata_indexes_item_index_type.t ->
+    ?property_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -124,6 +147,12 @@ module List_metadata_index_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?metadata_indexes:List_metadata_index_response_metadata_indexes_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -17,6 +17,8 @@ module Exec_output = struct
     |> Jsont.Object.mem "exitCode" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.exit_code)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~stdout ~stderr ~exit_code () = { stdout; stderr; exit_code }
 end
 
 module Start_resources = struct
@@ -32,6 +34,8 @@ module Start_resources = struct
     |> Jsont.Object.mem "diskMb" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.disk_mb)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~vcpu ~memory_mib ~disk_mb () = { vcpu; memory_mib; disk_mb }
 end
 
 module Startup_options_instance_2 = struct
@@ -121,6 +125,8 @@ module Directory_snapshot_restore_params_1 = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.mount_point)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?snapshot ~mount_point () = { snapshot; mount_point }
 end
 
 module Directory_snapshot = struct
@@ -139,6 +145,8 @@ module Directory_snapshot = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~size ~dir ?name () = { id; size; dir; name }
 end
 
 module Directory_snapshot_restore_params_2 = struct
@@ -153,6 +161,8 @@ module Directory_snapshot_restore_params_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mount_point)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~snapshot ?mount_point () = { snapshot; mount_point }
 end
 
 module Directory_snapshot_restore_params = struct
@@ -255,6 +265,19 @@ module Startup_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.container_snapshot)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?entrypoint ?enable_internet ?env ?instance ?labels
+      ?directory_snapshots ?image ?container_snapshot () =
+    {
+      entrypoint;
+      enable_internet;
+      env;
+      instance;
+      labels;
+      directory_snapshots;
+      image;
+      container_snapshot;
+    }
 end
 
 module Snapshot_options = struct
@@ -266,6 +289,8 @@ module Snapshot_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name () = { name }
 end
 
 module Snapshot = struct
@@ -281,6 +306,8 @@ module Snapshot = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~size ?name () = { id; size; name }
 end
 
 module Exec_pty_options = struct
@@ -295,6 +322,8 @@ module Exec_pty_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cols ?rows () = { cols; rows }
 end
 
 module Exec_options_pty = struct
@@ -398,6 +427,9 @@ module Exec_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stderr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cwd ?env ?user ?signal ?pty ?stdin ?stdout ?stderr () =
+    { cwd; env; user; signal; pty; stdin; stdout; stderr }
 end
 
 module Info = struct
@@ -413,6 +445,8 @@ module Info = struct
     |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~labels ~image () = { labels; image }
 end
 
 module Exec_process = struct

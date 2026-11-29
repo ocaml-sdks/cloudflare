@@ -41,6 +41,16 @@ module Mitigation_summary = struct
     |> Jsont.Object.mem "pending_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.pending_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~accepted_url_count ~active_count ~external_host_notified
+      ~in_review_count ~pending_count () =
+    {
+      accepted_url_count;
+      active_count;
+      external_host_notified;
+      in_review_count;
+      pending_count;
+    }
 end
 
 module Report_status = struct
@@ -84,6 +94,9 @@ module Submitter_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.telephone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?company ?email ?name ?telephone () =
+    { company; email; name; telephone }
 end
 
 module Report_type = struct
@@ -198,6 +211,22 @@ module Abuse_report = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cdate ~domain ?has_pending_notice ~id ?justification
+      ~mitigation_summary ?original_work ~status ?submitter ~type_ ?urls () =
+    {
+      cdate;
+      domain;
+      has_pending_notice;
+      id;
+      justification;
+      mitigation_summary;
+      original_work;
+      status;
+      submitter;
+      type_;
+      urls;
+    }
 end
 
 module List_result = struct
@@ -210,6 +239,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.reports)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~reports () = { reports }
 end
 
 module Mitigation_status = struct
@@ -347,6 +378,9 @@ module Submitted_abuse_report_list_item = struct
          ~enc:(fun (r : t) -> r.submitter)
     |> Jsont.Object.mem "type" Report_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cdate ?denial_reason ~domain ~id ~status ?submitter ~type_ () =
+    { cdate; denial_reason; domain; id; status; submitter; type_ }
 end
 
 module List_submitted_result = struct
@@ -360,6 +394,8 @@ module List_submitted_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.reports)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~reports () = { reports }
 end
 
 module Registrar_who_is_fields_reg_who_request_type = struct
@@ -528,6 +564,20 @@ module Registrar_who_is_fields = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reg_who_requestor_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?reg_who_authorization_statement ~reg_who_good_faith_affirmation
+      ~reg_who_lawful_processing_agreement ~reg_who_legal_basis
+      ~reg_who_request_type ~reg_who_requested_data_elements
+      ?reg_who_requestor_type () =
+    {
+      reg_who_authorization_statement;
+      reg_who_good_faith_affirmation;
+      reg_who_lawful_processing_agreement;
+      reg_who_legal_basis;
+      reg_who_request_type;
+      reg_who_requested_data_elements;
+      reg_who_requestor_type;
+    }
 end
 
 module Submitted_abuse_report_detail = struct
@@ -709,6 +759,43 @@ module Submitted_abuse_report_detail = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.urs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cdate ?denial_reason ~domain ~id ~status ?submitter ~type_
+      ?agent_name ?comments ?court ?destination_ips ~dsa_attestation
+      ?host_notification ?justification ?ncmec_notification
+      ?ncsei_subject_representation ?original_work ?owner_notification
+      ?ports_protocols ?reg_who_request ?reported_country ?reported_user_agent
+      ?source_ips ?subtypes ?title ?udrp ~urls ?urs () =
+    {
+      cdate;
+      denial_reason;
+      domain;
+      id;
+      status;
+      submitter;
+      type_;
+      agent_name;
+      comments;
+      court;
+      destination_ips;
+      dsa_attestation;
+      host_notification;
+      justification;
+      ncmec_notification;
+      ncsei_subject_representation;
+      original_work;
+      owner_notification;
+      ports_protocols;
+      reg_who_request;
+      reported_country;
+      reported_user_agent;
+      source_ips;
+      subtypes;
+      title;
+      udrp;
+      urls;
+      urs;
+    }
 end
 
 module Dmca_report = struct
@@ -776,6 +863,21 @@ module Dmca_report = struct
     |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address1 ~agent_name ~agree ~city ~country ~host_notification
+      ~original_work ~owner_notification ~signature ~state () =
+    {
+      address1;
+      agent_name;
+      agree;
+      city;
+      country;
+      host_notification;
+      original_work;
+      owner_notification;
+      signature;
+      state;
+    }
 end
 
 module Trademark_report = struct
@@ -825,6 +927,17 @@ module Trademark_report = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.trademark_symbol)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~host_notification ~justification ~owner_notification
+      ~trademark_number ~trademark_office ~trademark_symbol () =
+    {
+      host_notification;
+      justification;
+      owner_notification;
+      trademark_number;
+      trademark_office;
+      trademark_symbol;
+    }
 end
 
 module General_report_host_notification = struct
@@ -892,6 +1005,17 @@ module General_report = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_ips)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destination_ips ~host_notification ~justification
+      ~owner_notification ?ports_protocols ?source_ips () =
+    {
+      destination_ips;
+      host_notification;
+      justification;
+      owner_notification;
+      ports_protocols;
+      source_ips;
+    }
 end
 
 module Phishing_report = struct
@@ -919,6 +1043,10 @@ module Phishing_report = struct
          General_report_host_notification.jsont ~enc:(fun (r : t) ->
            r.owner_notification)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~host_notification ~justification ?original_work ~owner_notification
+      () =
+    { host_notification; justification; original_work; owner_notification }
 end
 
 module Csam_report_ncmec_notification = struct
@@ -1000,6 +1128,16 @@ module Csam_report = struct
          Csam_report_owner_notification.jsont ~enc:(fun (r : t) ->
            r.owner_notification)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?country ~host_notification ~justification ~ncmec_notification
+      ~owner_notification () =
+    {
+      country;
+      host_notification;
+      justification;
+      ncmec_notification;
+      owner_notification;
+    }
 end
 
 module Threat_report = struct
@@ -1023,6 +1161,9 @@ module Threat_report = struct
          General_report_host_notification.jsont ~enc:(fun (r : t) ->
            r.owner_notification)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~host_notification ~justification ~owner_notification () =
+    { host_notification; justification; owner_notification }
 end
 
 module Registrar_whois_report = struct
@@ -1043,6 +1184,9 @@ module Registrar_whois_report = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reg_who_request)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~owner_notification ?reg_who_request () =
+    { owner_notification; reg_who_request }
 end
 
 module Ncsei_report = struct
@@ -1080,6 +1224,15 @@ module Ncsei_report = struct
          Csam_report_owner_notification.jsont ~enc:(fun (r : t) ->
            r.owner_notification)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?country ~host_notification ~ncsei_subject_representation
+      ~owner_notification () =
+    {
+      country;
+      host_notification;
+      ncsei_subject_representation;
+      owner_notification;
+    }
 end
 
 module Submit_report_request = struct
@@ -1245,6 +1398,22 @@ module Submit_report_request = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ?comments ?company ~email ~email2 ~name ?reported_country
+      ?reported_user_agent ?tele ?title ~urls ~act () =
+    {
+      comments;
+      company;
+      email;
+      email2;
+      name;
+      reported_country;
+      reported_user_agent;
+      tele;
+      title;
+      urls;
+      act;
+    }
 end
 
 module Submit_report_response_request = struct
@@ -1255,6 +1424,8 @@ module Submit_report_response_request = struct
     |> Jsont.Object.mem "act" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.act)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~act () = { act }
 end
 
 module Submit_report_response = struct
@@ -1275,6 +1446,8 @@ module Submit_report_response = struct
     |> Jsont.Object.mem "result" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~abuse_rand ~request ~result () = { abuse_rand; request; result }
 end
 
 let list ~account_id ?page ?per_page ?sort ?search ?domain ?created_before

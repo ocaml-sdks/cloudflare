@@ -39,6 +39,8 @@ module Email_rule_action = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Block; make case_other ]
     |> Jsont.Object.finish
+
+  let make ?message ~action () = { message; action }
 end
 
 module Email_rule_operator = struct
@@ -127,6 +129,8 @@ module Email_rule_condition = struct
     |> Jsont.Object.mem "value" Email_rule_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operator ~selector ~value () = { operator; selector; value }
 end
 
 module Email_rule = struct
@@ -190,6 +194,20 @@ module Email_rule = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~conditions ~created_at ?description ~enabled ~name ~priority
+      ~rule_id ~updated_at () =
+    {
+      action;
+      conditions;
+      created_at;
+      description;
+      enabled;
+      name;
+      priority;
+      rule_id;
+      updated_at;
+    }
 end
 
 module Create_email_rule = struct
@@ -219,6 +237,9 @@ module Create_email_rule = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~conditions ?description ~enabled ~name () =
+    { action; conditions; description; enabled; name }
 end
 
 module Update_email_rule_priorities = struct
@@ -233,6 +254,8 @@ module Update_email_rule_priorities = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.new_priorities)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~new_priorities () = { new_priorities }
 end
 
 let list ~account_id () =

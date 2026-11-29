@@ -46,6 +46,17 @@ module Account_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?abuse_contact_email:string ->
+    ?access_approval_expiry:string ->
+    ?api_access_enabled:bool ->
+    ?default_nameservers:string ->
+    ?enforce_twofactor:bool ->
+    ?use_account_custom_ns_by_default:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Account.t}. *)
@@ -82,6 +93,19 @@ module Account : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_on:string ->
+    ?enterprise_provisioning_status:Account_enterprise_provisioning_status.t ->
+    id:string ->
+    ?name:string ->
+    ?provisioning_mode:string ->
+    settings:Account_settings.t ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    type_:Account_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [settings] member of {!Legacy_account.t}. *)
@@ -95,6 +119,15 @@ module Legacy_account_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_approval_expiry:string ->
+    api_access_enabled:bool ->
+    enforce_two_factor:bool ->
+    use_account_custom_ns_by_default:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -109,6 +142,16 @@ module Legacy_account : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_pubname:string ->
+    account_tag:string ->
+    account_type:Account_type.t ->
+    created_on:string ->
+    settings:Legacy_account_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -186,9 +229,9 @@ Retrieve the accounts immediately attached to a specific organization. Accounts 
 
 {b Request:} [GET /organizations/{organization_id}/accounts]
 
-@param accept Request [application/json; legacy=true] for the LegacyAccount representation.
-
 @param organization_id The ID of the organization to retrieve a list of accounts for.
+
+@param accept Request [application/json; legacy=true] for the LegacyAccount representation.
 
 @param account_pubname (case-sensitive) Filter the list of accounts to where the account_pubname is equal to a particular string.
 

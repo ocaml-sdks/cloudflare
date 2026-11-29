@@ -14,6 +14,9 @@ module Logo : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:int -> ?tag:string -> ?upload_path:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_account_2}. *)
@@ -33,6 +36,18 @@ module Get_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content_type:string ->
+    id:int ->
+    ?image_data:string ->
+    r2_path:string ->
+    similarity_threshold:float ->
+    tag:string ->
+    ?uploaded_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -50,6 +65,15 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    image_data:string ->
+    ?search_lookback:bool ->
+    similarity_threshold:float ->
+    tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_from_images}.
@@ -60,6 +84,9 @@ module Create_from_images_body : sig
 
   val to_form : t -> (string * string) list
   (** The name/value pairs, in the order of the fields. *)
+
+  val make : ?image:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

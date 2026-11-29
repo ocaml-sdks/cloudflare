@@ -14,6 +14,9 @@ module Bulk_create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zones:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_delete}. *)
@@ -22,6 +25,9 @@ module Bulk_delete_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zones:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -29,8 +35,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val bulk_create :
-  address_map_id:string ->
   account_id:string ->
+  address_map_id:string ->
   body:Bulk_create_body.t ->
   unit ->
   unit Cloudflare_runtime.op
@@ -40,13 +46,13 @@ Add multiple zones as members of a particular address map.
 
 {b Request:} [POST /accounts/{account_id}/addressing/address_maps/{address_map_id}/zones]
 
-@param address_map_id Identifier of an Address Map.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param address_map_id Identifier of an Address Map. *)
 
 val bulk_delete :
-  address_map_id:string ->
   account_id:string ->
+  address_map_id:string ->
   body:Bulk_delete_body.t ->
   unit ->
   unit Cloudflare_runtime.op
@@ -58,14 +64,14 @@ Remove multiple zones as members of a particular address map.
 
 {b Accepted API token permissions} (at least one required){b :} Address Maps Write.
 
-@param address_map_id Identifier of an Address Map.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param address_map_id Identifier of an Address Map. *)
 
 val create :
-  member_zone_id:string ->
-  address_map_id:string ->
   account_id:string ->
+  address_map_id:string ->
+  member_zone_id:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Add a zone membership to an Address Map.
@@ -74,16 +80,16 @@ Add a zone as a member of a particular address map.
 
 {b Request:} [PUT /accounts/{account_id}/addressing/address_maps/{address_map_id}/zones/{member_zone_id}]
 
-@param member_zone_id Identifier of a zone.
+@param account_id Identifier of a Cloudflare account.
 
 @param address_map_id Identifier of an Address Map.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param member_zone_id Identifier of a zone. *)
 
 val delete :
-  member_zone_id:string ->
-  address_map_id:string ->
   account_id:string ->
+  address_map_id:string ->
+  member_zone_id:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Remove a zone membership from an Address Map.
@@ -94,8 +100,8 @@ Remove a zone as a member of a particular address map.
 
 {b Accepted API token permissions} (at least one required){b :} Address Maps Write.
 
-@param member_zone_id Identifier of a zone.
+@param account_id Identifier of a Cloudflare account.
 
 @param address_map_id Identifier of an Address Map.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param member_zone_id Identifier of a zone. *)

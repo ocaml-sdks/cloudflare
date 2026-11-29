@@ -107,6 +107,19 @@ module Arc_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:Arc_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:Arc_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Arc_result_meta.t}. *)
@@ -119,6 +132,13 @@ module Arc_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Arc_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Arc_result_meta.t}. *)
@@ -136,6 +156,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -170,6 +193,9 @@ module Arc_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -188,6 +214,17 @@ module Arc_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    agg_interval:Arc_result_meta_agg_interval.t ->
+    confidence_info:Arc_result_meta_confidence_info.t ->
+    date_range:Arc_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Arc_result_meta_normalization.t ->
+    units:Arc_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Arc_result.t}. *)
@@ -196,6 +233,10 @@ module Arc_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    fail:string list -> none:string list -> pass:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-arc}. *)
@@ -207,6 +248,9 @@ module Arc_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : meta:Arc_result_meta.t -> serie_0:Arc_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
@@ -282,12 +326,21 @@ module Arc_format : sig
   (** JSON codec. *)
 end
 
+module Dkim_result = Arc_result
+(** Response of {!val-dkim}. *)
+
+module Dmarc_result = Arc_result
+(** Response of {!val-dmarc}. *)
+
 (** Type of the [serie_0] member of {!Malicious_result.t}. *)
 module Malicious_result_serie_0 : sig
   type t = { malicious : string list; not_malicious : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : malicious:string list -> not_malicious:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-malicious}. *)
@@ -299,6 +352,10 @@ module Malicious_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Arc_result_meta.t -> serie_0:Malicious_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Spam_result.t}. *)
@@ -307,6 +364,9 @@ module Spam_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : not_spam:string list -> spam:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-spam}. *)
@@ -318,7 +378,14 @@ module Spam_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Arc_result_meta.t -> serie_0:Spam_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Spf_result = Arc_result
+(** Response of {!val-spf}. *)
 
 (** Type of the [serie_0] member of {!Spoof_result.t}. *)
 module Spoof_result_serie_0 : sig
@@ -326,6 +393,9 @@ module Spoof_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : not_spoof:string list -> spoof:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-spoof}. *)
@@ -337,6 +407,10 @@ module Spoof_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Arc_result_meta.t -> serie_0:Spoof_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Threat_category_result.t}. *)
@@ -350,6 +424,15 @@ module Threat_category_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    brand_impersonation:string list ->
+    credential_harvester:string list ->
+    identity_deception:string list ->
+    link:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-threat_category}. *)
@@ -361,6 +444,13 @@ module Threat_category_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Arc_result_meta.t ->
+    serie_0:Threat_category_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Tls_version_result.t}. *)
@@ -374,6 +464,15 @@ module Tls_version_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    tls_1_0:string list ->
+    tls_1_1:string list ->
+    tls_1_2:string list ->
+    tls_1_3:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-tls_version}. *)
@@ -385,6 +484,10 @@ module Tls_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Arc_result_meta.t -> serie_0:Tls_version_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -448,7 +551,7 @@ val dkim :
   ?tls_version:Arc_tls_version_item.t list ->
   ?format:Arc_format.t ->
   unit ->
-  Arc_result.t Cloudflare_runtime.op
+  Dkim_result.t Cloudflare_runtime.op
 (** Get email DKIM validation time series.
 
 Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation over time.
@@ -493,7 +596,7 @@ val dmarc :
   ?tls_version:Arc_tls_version_item.t list ->
   ?format:Arc_format.t ->
   unit ->
-  Arc_result.t Cloudflare_runtime.op
+  Dmarc_result.t Cloudflare_runtime.op
 (** Get email DMARC validation time series.
 
 Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation over time.
@@ -634,7 +737,7 @@ val spf :
   ?tls_version:Arc_tls_version_item.t list ->
   ?format:Arc_format.t ->
   unit ->
-  Arc_result.t Cloudflare_runtime.op
+  Spf_result.t Cloudflare_runtime.op
 (** Get email SPF validation time series.
 
 Retrieves the distribution of emails by SPF (Sender Policy Framework) validation over time.

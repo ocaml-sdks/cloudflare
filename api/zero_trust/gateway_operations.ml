@@ -83,6 +83,19 @@ module Operation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?data ?id ?operation_type ?processing_error ?result
+      ?status ?updated_at () =
+    {
+      created_at;
+      data;
+      id;
+      operation_type;
+      processing_error;
+      result;
+      status;
+      updated_at;
+    }
 end
 
 let list ~account_id () =
@@ -104,7 +117,7 @@ let list ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Operation.jsont))
     ()
 
-let get ~operation_id ~account_id () =
+let get ~account_id ~operation_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

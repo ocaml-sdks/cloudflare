@@ -54,6 +54,16 @@ Example: [workers-sdk]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    provider_account_id:string ->
+    provider_account_name:string ->
+    provider_type:Scm_provider_type.t ->
+    repo_id:string ->
+    repo_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-replace}. *)
@@ -87,6 +97,20 @@ Example: [workers-sdk]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?deleted_on:string ->
+    ?modified_on:string ->
+    ?provider_account_id:string ->
+    ?provider_account_name:string ->
+    ?provider_type:Scm_provider_type.t ->
+    ?repo_connection_uuid:string ->
+    ?repo_id:string ->
+    ?repo_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)

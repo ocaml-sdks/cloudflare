@@ -14,6 +14,9 @@ module List_response_items : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -25,6 +28,9 @@ module List_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : items:List_response_items.t -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

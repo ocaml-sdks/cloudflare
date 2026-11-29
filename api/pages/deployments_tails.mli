@@ -17,6 +17,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?filters:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A tail session for streaming logs from a Pages deployment. *)
@@ -34,6 +37,9 @@ Example: [wss://tail.developers.workers.dev/49a4dcf81a3940fab8453b2be3fb86ef]. *
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -41,9 +47,9 @@ end
     Each function describes a request; run it with a transport. *)
 
 val create :
-  deployment_id:string ->
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
+  deployment_id:string ->
   body:Create_body.t ->
   unit ->
   Tail.t Cloudflare_runtime.op
@@ -55,17 +61,17 @@ Start a tail that receives logs and exception data.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations.
+@param account_id Identifier.
 
 @param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
-@param account_id Identifier. *)
+@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations. *)
 
 val delete :
-  tail_id:string ->
-  deployment_id:string ->
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
+  deployment_id:string ->
+  tail_id:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete deployment tail.
@@ -76,10 +82,10 @@ Deletes a tail from a Pages deployment.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param tail_id Identifier.
-
-@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations.
+@param account_id Identifier.
 
 @param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
-@param account_id Identifier. *)
+@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations.
+
+@param tail_id Identifier. *)

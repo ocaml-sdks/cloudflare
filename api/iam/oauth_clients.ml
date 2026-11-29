@@ -99,6 +99,8 @@ module Oauth_client_uri_verification = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?status ?text () = { status; text }
 end
 
 module Oauth_client_visibility = struct
@@ -258,6 +260,34 @@ module Oauth_client = struct
     |> Jsont.Object.mem "visibility" Oauth_client_visibility.jsont
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_cors_origins ?client_name ?client_uri ?grant_types ?logo_uri
+      ?optional_scopes ?policy_uri ?post_logout_redirect_uris ?redirect_uris
+      ?response_types ?scopes ?token_endpoint_auth_method ?tos_uri
+      ?(client_id = "") ?client_uri_verification ?created_at ?has_rotated_secret
+      ?promoted_at ?updated_at ~visibility () =
+    {
+      allowed_cors_origins;
+      client_name;
+      client_uri;
+      grant_types;
+      logo_uri;
+      optional_scopes;
+      policy_uri;
+      post_logout_redirect_uris;
+      redirect_uris;
+      response_types;
+      scopes;
+      token_endpoint_auth_method;
+      tos_uri;
+      client_id;
+      client_uri_verification;
+      created_at;
+      has_rotated_secret;
+      promoted_at;
+      updated_at;
+      visibility;
+    }
 end
 
 module Oauth_client_create_request = struct
@@ -358,6 +388,25 @@ module Oauth_client_create_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tos_uri)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_cors_origins ~client_name ?client_uri ~grant_types ?logo_uri
+      ?optional_scopes ?policy_uri ?post_logout_redirect_uris ~redirect_uris
+      ~response_types ~scopes ~token_endpoint_auth_method ?tos_uri () =
+    {
+      allowed_cors_origins;
+      client_name;
+      client_uri;
+      grant_types;
+      logo_uri;
+      optional_scopes;
+      policy_uri;
+      post_logout_redirect_uris;
+      redirect_uris;
+      response_types;
+      scopes;
+      token_endpoint_auth_method;
+      tos_uri;
+    }
 end
 
 module Oauth_client_with_secret = struct
@@ -505,6 +554,35 @@ module Oauth_client_with_secret = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_cors_origins ?client_name ?client_uri ?grant_types ?logo_uri
+      ?optional_scopes ?policy_uri ?post_logout_redirect_uris ?redirect_uris
+      ?response_types ?scopes ?token_endpoint_auth_method ?tos_uri
+      ?(client_id = "") ?client_uri_verification ?created_at ?has_rotated_secret
+      ?promoted_at ?updated_at ~visibility ?client_secret () =
+    {
+      allowed_cors_origins;
+      client_name;
+      client_uri;
+      grant_types;
+      logo_uri;
+      optional_scopes;
+      policy_uri;
+      post_logout_redirect_uris;
+      redirect_uris;
+      response_types;
+      scopes;
+      token_endpoint_auth_method;
+      tos_uri;
+      client_id;
+      client_uri_verification;
+      created_at;
+      has_rotated_secret;
+      promoted_at;
+      updated_at;
+      visibility;
+      client_secret;
+    }
 end
 
 module Oauth_client_update_request = struct
@@ -611,6 +689,27 @@ module Oauth_client_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_cors_origins ?client_name ?client_uri ?grant_types ?logo_uri
+      ?optional_scopes ?policy_uri ?post_logout_redirect_uris ?redirect_uris
+      ?response_types ?scopes ?token_endpoint_auth_method ?tos_uri ?visibility
+      () =
+    {
+      allowed_cors_origins;
+      client_name;
+      client_uri;
+      grant_types;
+      logo_uri;
+      optional_scopes;
+      policy_uri;
+      post_logout_redirect_uris;
+      redirect_uris;
+      response_types;
+      scopes;
+      token_endpoint_auth_method;
+      tos_uri;
+      visibility;
+    }
 end
 
 module Delete_result = struct
@@ -621,6 +720,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Rotate_secret_result = struct
@@ -633,7 +734,11 @@ module Rotate_secret_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_secret () = { client_secret }
 end
+
+module Delete_rotated_secret_result = Delete_result
 
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -749,5 +854,5 @@ let delete_rotated_secret ~account_id ~oauth_client_id () =
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Delete_result.jsont)))
+            (Jsont.option Delete_rotated_secret_result.jsont)))
     ()

@@ -38,6 +38,10 @@ module Worker_consumer_response_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_delay)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?batch_size ?max_concurrency ?max_retries ?max_wait_time_ms
+      ?retry_delay () =
+    { batch_size; max_concurrency; max_retries; max_wait_time_ms; retry_delay }
 end
 
 module Worker_consumer_response = struct
@@ -57,6 +61,8 @@ module Worker_consumer_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?script_name ?settings () = { script_name; settings }
 end
 
 module Http_consumer_response_settings = struct
@@ -84,6 +90,9 @@ module Http_consumer_response_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility_timeout_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?batch_size ?max_retries ?retry_delay ?visibility_timeout_ms () =
+    { batch_size; max_retries; retry_delay; visibility_timeout_ms }
 end
 
 module Http_consumer_response = struct
@@ -97,6 +106,8 @@ module Http_consumer_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings () = { settings }
 end
 
 module Consumer_response = struct
@@ -160,6 +171,9 @@ module Consumer_response = struct
          Jsont.Object.Case.
            [ make case_Worker; make case_Http_pull; make case_other ]
     |> Jsont.Object.finish
+
+  let make ?consumer_id ?created_on ?dead_letter_queue ?queue_name ~type_ () =
+    { consumer_id; created_on; dead_letter_queue; queue_name; type_ }
 end
 
 module Jurisdiction = struct
@@ -190,6 +204,8 @@ module Worker_producer = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.script)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?script () = { script }
 end
 
 module R2_producer = struct
@@ -201,6 +217,8 @@ module R2_producer = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bucket_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bucket_name () = { bucket_name }
 end
 
 module Producer = struct
@@ -244,6 +262,8 @@ module Producer = struct
          Jsont.Object.Case.
            [ make case_Worker; make case_R2_bucket; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Queue_settings = struct
@@ -267,6 +287,9 @@ module Queue_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message_retention_period)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?delivery_delay ?delivery_paused ?message_retention_period () =
+    { delivery_delay; delivery_paused; message_retention_period }
 end
 
 module Queue = struct
@@ -342,6 +365,22 @@ module Queue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?consumers ?consumers_total_count ?created_on ?jurisdiction
+      ?modified_on ?producers ?producers_total_count ?queue_id ?queue_name
+      ?settings () =
+    {
+      consumers;
+      consumers_total_count;
+      created_on;
+      jurisdiction;
+      modified_on;
+      producers;
+      producers_total_count;
+      queue_id;
+      queue_name;
+      settings;
+    }
 end
 
 module Create_body = struct
@@ -357,6 +396,8 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.queue_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?jurisdiction ~queue_name () = { jurisdiction; queue_name }
 end
 
 let list ~account_id ?page ?per_page () =
@@ -398,7 +439,7 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Queue.jsont))
     ()
 
-let get ~queue_id ~account_id () =
+let get ~account_id ~queue_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -412,7 +453,7 @@ let get ~queue_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Queue.jsont))
     ()
 
-let update ~queue_id ~account_id ~body () =
+let update ~account_id ~queue_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -427,7 +468,7 @@ let update ~queue_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Queue.jsont))
     ()
 
-let edit ~queue_id ~account_id ~body () =
+let edit ~account_id ~queue_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -442,7 +483,7 @@ let edit ~queue_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Queue.jsont))
     ()
 
-let delete ~queue_id ~account_id () =
+let delete ~account_id ~queue_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

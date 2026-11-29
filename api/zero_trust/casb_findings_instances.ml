@@ -23,6 +23,9 @@ module Asset_category = struct
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?service ~type_ ?(vendor = "") () =
+    { id; service; type_; vendor }
 end
 
 module Asset_field = struct
@@ -39,6 +42,8 @@ module Asset_field = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?link ~name ~value () = { link; name; value }
 end
 
 module Asset = struct
@@ -77,6 +82,9 @@ module Asset = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~category ~external_id ?(fields = []) ?id ?link ~name ?updated () =
+    { category; external_id; fields; id; link; name; updated }
 end
 
 module Dlp_context = struct
@@ -143,6 +151,21 @@ module Dlp_context = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created = "") ?deleted ~entry_ids ?id ?match_context_max_extent
+      ?match_context_min_extent ?match_context_payload ~profile_id
+      ?(updated = "") () =
+    {
+      created;
+      deleted;
+      entry_ids;
+      id;
+      match_context_max_extent;
+      match_context_min_extent;
+      match_context_payload;
+      profile_id;
+      updated;
+    }
 end
 
 module Remediation_job_status_enum = struct
@@ -196,6 +219,8 @@ module Remediation_job_summary = struct
     |> Jsont.Object.mem "status" Remediation_job_status_enum.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~id ~stale ~status () = { created_at; id; stale; status }
 end
 
 module Webhook_invocation_summary_latest_job_status = struct
@@ -240,6 +265,8 @@ module Webhook_invocation_summary_latest_job = struct
          Webhook_invocation_summary_latest_job_status.jsont ~enc:(fun (r : t) ->
            r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~id ~stale ~status () = { created_at; id; stale; status }
 end
 
 module Webhook_invocation_summary = struct
@@ -262,6 +289,9 @@ module Webhook_invocation_summary = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.webhook_label)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~latest_job ~webhook_id ~webhook_label () =
+    { latest_job; webhook_id; webhook_label }
 end
 
 module Finding_instance = struct
@@ -320,6 +350,18 @@ module Finding_instance = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.webhooks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~affliction_date ~asset ?(dlp_contexts = []) ?id ?is_archived
+      ~remediations ~webhooks () =
+    {
+      affliction_date;
+      asset;
+      dlp_contexts;
+      id;
+      is_archived;
+      remediations;
+      webhooks;
+    }
 end
 
 module List_direction = struct
@@ -395,6 +437,8 @@ module Finding_instance_bulk_action_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.check_instances)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~check_instances () = { check_instances }
 end
 
 module Direction_enum = struct
@@ -440,6 +484,8 @@ module Finding_instance_export_order_filter_request = struct
          Finding_instance_export_order_filter_request_name.jsont
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~direction ~name () = { direction; name }
 end
 
 module Finding_instance_export_filter_request = struct
@@ -473,6 +519,10 @@ module Finding_instance_export_filter_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?archived ?max_affliction_date ?min_affliction_date ?orders ?search
+      () =
+    { archived; max_affliction_date; min_affliction_date; orders; search }
 end
 
 module Status_enum = struct
@@ -577,6 +627,10 @@ module Export_job = struct
     |> Jsont.Object.mem "user_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?download_url ?errors ?file_name ?file_path ~id ~status ~type_
+      ~user_id () =
+    { download_url; errors; file_name; file_path; id; status; type_; user_id }
 end
 
 let list ~account_id ~finding_id ?archived ?cursor ?direction

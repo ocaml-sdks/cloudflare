@@ -51,6 +51,8 @@ module Credentials_jwt_key_rsa = struct
     |> Jsont.Object.mem "n" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.n)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kid ~alg ~e ~kty ~n () = { kid; alg; e; kty; n }
 end
 
 module Credentials_jwt_key_ec_es256 = struct
@@ -79,6 +81,8 @@ module Credentials_jwt_key_ec_es256 = struct
     |> Jsont.Object.mem "crv" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.crv)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kid ~kty ~x ~y ~alg ~crv () = { kid; kty; x; y; alg; crv }
 end
 
 module Credentials_jwt_key_ec_es384 = struct
@@ -107,6 +111,8 @@ module Credentials_jwt_key_ec_es384 = struct
     |> Jsont.Object.mem "crv" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.crv)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kid ~kty ~x ~y ~alg ~crv () = { kid; kty; x; y; alg; crv }
 end
 
 module Credentials_jwt_key_oct_response_alg = struct
@@ -146,6 +152,8 @@ module Credentials_jwt_key_oct_response = struct
     |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kid ~alg ~kty () = { kid; alg; kty }
 end
 
 module Credentials_jwt_key_response = struct
@@ -214,6 +222,8 @@ module Credentials = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~keys () = { keys }
 end
 
 module Token_configuration = struct
@@ -273,6 +283,19 @@ module Token_configuration = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.token_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~credentials ~description ~id ~last_updated ~title
+      ~token_sources ~token_type () =
+    {
+      created_at;
+      credentials;
+      description;
+      id;
+      last_updated;
+      title;
+      token_sources;
+      token_type;
+    }
 end
 
 module Credentials_jwt_key_oct_request = struct
@@ -295,6 +318,8 @@ module Credentials_jwt_key_oct_request = struct
     |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kid ~alg ~k ~kty () = { kid; alg; k; kty }
 end
 
 module Credentials_jwt_key_request = struct
@@ -363,6 +388,8 @@ module Credentials_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~keys () = { keys }
 end
 
 module Create_body = struct
@@ -393,6 +420,9 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.token_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~credentials ~description ~title ~token_sources ~token_type () =
+    { credentials; description; title; token_sources; token_type }
 end
 
 module Edit_body = struct
@@ -416,6 +446,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_sources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?title ?token_sources () =
+    { description; title; token_sources }
 end
 
 module Edit_result = struct
@@ -444,6 +477,9 @@ module Edit_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_sources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?id ?title ?token_sources () =
+    { description; id; title; token_sources }
 end
 
 module Delete_result = struct
@@ -455,6 +491,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~zone_id ?page ?per_page () =

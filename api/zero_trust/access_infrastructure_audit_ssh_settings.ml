@@ -27,6 +27,9 @@ module Settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?public_key ?seed_id ?updated_at () =
+    { created_at; public_key; seed_id; updated_at }
 end
 
 module Update_body = struct
@@ -38,6 +41,8 @@ module Update_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~public_key () = { public_key }
 end
 
 let get ~account_id () =

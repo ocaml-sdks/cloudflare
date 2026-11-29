@@ -60,6 +60,19 @@ Example: [<your azure directory uuid>]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_secret:string ->
+    ?claims:string list ->
+    ?email_claim_name:string ->
+    ?conditional_access_enabled:bool ->
+    ?directory_id:string ->
+    ?prompt:Azure_ad_config_prompt.t ->
+    ?support_groups:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single SAML encryption certificate with metadata *)
@@ -83,6 +96,15 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    is_current:bool ->
+    not_after:string ->
+    public_certificate:string ->
+    uid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A SAML encryption certificate set containing current and optionally previous certificates for encryption key rotation. *)
@@ -108,6 +130,16 @@ Example: [2026-05-07T19:16:19.821162Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?current_certificate:Saml_certificate.t ->
+    ?previous_certificate:Jsont.json ->
+    uid:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Azure_ad_scim_config_identity_update_behavior : sig
@@ -165,6 +197,17 @@ module Azure_ad_scim_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?identity_update_behavior:Azure_ad_scim_config_identity_update_behavior.t ->
+    ?scim_base_url:string ->
+    ?seat_deprovision:bool ->
+    ?secret:string ->
+    ?user_deprovision:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}. *)
@@ -231,6 +274,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Azure_ad_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Centrify.t}. *)
@@ -265,6 +321,17 @@ Example: [exampleapp]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_secret:string ->
+    ?claims:string list ->
+    ?email_claim_name:string ->
+    ?centrify_account:string ->
+    ?centrify_app_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -299,6 +366,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Centrify_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Facebook.t}. *)
@@ -316,6 +396,9 @@ Example: [<your client secret>]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?client_id:string -> ?client_secret:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -350,6 +433,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Generic_oauth_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -384,6 +480,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Generic_oauth_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Google.t}. *)
@@ -410,6 +519,15 @@ Example: [custom_claim_name]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_secret:string ->
+    ?claims:string list ->
+    ?email_claim_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -444,6 +562,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Google_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configures the prompt behavior for Google authentication. *)
@@ -500,6 +631,18 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_secret:string ->
+    ?claims:string list ->
+    ?email_claim_name:string ->
+    ?apps_domain:string ->
+    ?prompt:Google_apps_config_prompt.t ->
+    ?use_login_hint:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -534,6 +677,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Google_apps_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -568,6 +724,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Generic_oauth_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Oidc.t}. *)
@@ -611,6 +780,20 @@ Example: [https://accounts.google.com/o/oauth2/token]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_secret:string ->
+    ?claims:string list ->
+    ?email_claim_name:string ->
+    ?auth_url:string ->
+    ?certs_url:string ->
+    ?pkce_enabled:bool ->
+    ?scopes:string list ->
+    ?token_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -645,6 +828,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Oidc_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Duo.t}. *)
@@ -666,6 +862,14 @@ Example: [https://sso-abc1def2.sso.duosecurity.com/oidc/DIABC123678901234567]. *
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_secret:string ->
+    ?issuer_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -697,6 +901,19 @@ Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Duo_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Okta.t}. *)
@@ -731,6 +948,17 @@ Example: [https://dev-abc123.oktapreview.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_secret:string ->
+    ?claims:string list ->
+    ?email_claim_name:string ->
+    ?authorization_server_id:string ->
+    ?okta_account:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -765,6 +993,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Okta_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Onelogin.t}. *)
@@ -795,6 +1036,16 @@ Example: [https://mycompany.onelogin.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_secret:string ->
+    ?claims:string list ->
+    ?email_claim_name:string ->
+    ?onelogin_account:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -829,6 +1080,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Onelogin_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Pingone.t}. *)
@@ -859,6 +1123,16 @@ Example: [342b5660-0c32-4936-a5a4-ce21fae57b0a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_secret:string ->
+    ?claims:string list ->
+    ?email_claim_name:string ->
+    ?ping_env_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -893,6 +1167,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Pingone_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [header_attributes] member of {!Saml_config.t}. *)
@@ -905,6 +1192,9 @@ module Saml_config_header_attributes_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?attribute_name:string -> ?header_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Saml.t}. *)
@@ -958,6 +1248,22 @@ Example: [https://edgeaccess.org/idp/saml/login]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attributes:string list ->
+    ?email_attribute_name:string ->
+    ?enable_encryption:bool ->
+    ?force_authn:bool ->
+    ?header_attributes:Saml_config_header_attributes_item.t list ->
+    ?idp_public_certs:string list ->
+    ?issuer_url:string ->
+    ?max_sso_url_length:int ->
+    ?metadata_url:string ->
+    ?sign_request:bool ->
+    ?sso_target_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -992,6 +1298,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Saml_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -1026,6 +1345,19 @@ Example: [onetimepin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Generic_oauth_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:Azure_ad_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Onetimepin.t}. *)
@@ -1034,6 +1366,9 @@ module Onetimepin_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?redirect_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -1065,6 +1400,19 @@ Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Onetimepin_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Cloudflare.t}. *)
@@ -1077,6 +1425,10 @@ module Cloudflare_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?redirect_url:string -> ?restrict_to_account_members:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -1108,6 +1460,19 @@ Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Cloudflare_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Passkeys.t}. *)
@@ -1120,6 +1485,9 @@ module Passkeys_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?login_page_auto_prompt:bool -> ?redirect_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -1151,6 +1519,19 @@ Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Passkeys_config.t ->
+    ?id:string ->
+    name:string ->
+    ?read_only:bool ->
+    ?saml_certificate_set:Saml_certificate_set.t ->
+    ?saml_certificate_set_id:string ->
+    ?scim_config:Azure_ad_scim_config.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -1233,6 +1614,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -1281,8 +1665,8 @@ Adds a new identity provider to Access.
 
 val get :
   account_or_zone:List_account_or_zone.t ->
-  identity_provider_id:string ->
   account_or_zone_id:string ->
+  identity_provider_id:string ->
   unit ->
   Identity_providers.t Cloudflare_runtime.op
 (** Get an Access identity provider.
@@ -1293,14 +1677,14 @@ Fetches a configured identity provider.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param identity_provider_id UUID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param identity_provider_id UUID. *)
 
 val update :
   account_or_zone:List_account_or_zone.t ->
-  identity_provider_id:string ->
   account_or_zone_id:string ->
+  identity_provider_id:string ->
   body:Identity_providers.t ->
   unit ->
   Identity_providers.t Cloudflare_runtime.op
@@ -1312,14 +1696,14 @@ Updates a configured identity provider.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param identity_provider_id UUID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param identity_provider_id UUID. *)
 
 val delete :
   account_or_zone:List_account_or_zone.t ->
-  identity_provider_id:string ->
   account_or_zone_id:string ->
+  identity_provider_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete an Access identity provider.
@@ -1330,9 +1714,9 @@ Deletes an identity provider from Access.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param identity_provider_id UUID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param identity_provider_id UUID. *)
 
 (** {1 Subgroups} *)
 

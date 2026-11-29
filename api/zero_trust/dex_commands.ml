@@ -67,6 +67,20 @@ module Get_commands_response_commands_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completed_date ?created_date ?device_id ?filename ?id
+      ?registration_id ?status ?type_ ?user_email () =
+    {
+      completed_date;
+      created_date;
+      device_id;
+      filename;
+      id;
+      registration_id;
+      status;
+      type_;
+      user_email;
+    }
 end
 
 module Get_commands_response = struct
@@ -80,6 +94,8 @@ module Get_commands_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.commands)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?commands () = { commands }
 end
 
 module List_command_type = struct
@@ -133,6 +149,8 @@ module Create_body_commands_item_args_warp_diag_args = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.test_all_routes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?test_all_routes () = { test_all_routes }
 end
 
 module Create_body_commands_item_args_pcap_args = struct
@@ -156,6 +174,9 @@ module Create_body_commands_item_args_pcap_args = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_limit_min)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?max_file_size_mb ?packet_size_bytes ?time_limit_min () =
+    { max_file_size_mb; packet_size_bytes; time_limit_min }
 end
 
 module Create_body_commands_item_args_speed_test_args_interfaces_item = struct
@@ -195,16 +216,15 @@ module Create_body_commands_item_args_speed_test_args = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.interfaces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?interfaces () = { interfaces }
 end
 
 module Create_body_commands_item_args = struct
   type t =
-    | Create_body_commands_item_args_warp_diag_args of
-        Create_body_commands_item_args_warp_diag_args.t
-    | Create_body_commands_item_args_pcap_args of
-        Create_body_commands_item_args_pcap_args.t
-    | Create_body_commands_item_args_speed_test_args of
-        Create_body_commands_item_args_speed_test_args.t
+    | Warp_diag_args of Create_body_commands_item_args_warp_diag_args.t
+    | Pcap_args of Create_body_commands_item_args_pcap_args.t
+    | Speed_test_args of Create_body_commands_item_args_speed_test_args.t
     | Other of Jsont.json
 
   let jsont =
@@ -215,27 +235,27 @@ module Create_body_commands_item_args = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "test-all-routes" ], []))
             Create_body_commands_item_args_warp_diag_args.jsont
-            (fun x -> Create_body_commands_item_args_warp_diag_args x);
+            (fun x -> Warp_diag_args x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ( [ "max-file-size-mb"; "packet-size-bytes"; "time-limit-min" ],
                  [] ))
             Create_body_commands_item_args_pcap_args.jsont
-            (fun x -> Create_body_commands_item_args_pcap_args x);
+            (fun x -> Pcap_args x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "interfaces" ], []))
             Create_body_commands_item_args_speed_test_args.jsont
-            (fun x -> Create_body_commands_item_args_speed_test_args x);
+            (fun x -> Speed_test_args x);
         ]
     in
     let enc = function
-      | Create_body_commands_item_args_warp_diag_args x ->
+      | Warp_diag_args x ->
           Cloudflare_runtime.Untagged.encode
             Create_body_commands_item_args_warp_diag_args.jsont x
-      | Create_body_commands_item_args_pcap_args x ->
+      | Pcap_args x ->
           Cloudflare_runtime.Untagged.encode
             Create_body_commands_item_args_pcap_args.jsont x
-      | Create_body_commands_item_args_speed_test_args x ->
+      | Speed_test_args x ->
           Cloudflare_runtime.Untagged.encode
             Create_body_commands_item_args_speed_test_args.jsont x
       | Other j -> j
@@ -291,6 +311,9 @@ module Create_body_commands_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.user_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?args ~device_id ?registration_id ~type_ ~user_email () =
+    { args; device_id; registration_id; type_; user_email }
 end
 
 module Create_body = struct
@@ -304,6 +327,8 @@ module Create_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.commands)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~commands () = { commands }
 end
 
 module Post_commands_response_commands_item_status = struct
@@ -363,6 +388,9 @@ module Post_commands_response_commands_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?args ?device_id ?id ?registration_id ?status ?type_ () =
+    { args; device_id; id; registration_id; status; type_ }
 end
 
 module Post_commands_response = struct
@@ -376,6 +404,8 @@ module Post_commands_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.commands)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?commands () = { commands }
 end
 
 let list ~account_id ~page ~per_page ?from ?to_ ?device_id ?user_email

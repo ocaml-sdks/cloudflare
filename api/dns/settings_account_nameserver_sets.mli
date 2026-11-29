@@ -21,6 +21,9 @@ Example: [ns1.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ipv4:string list -> ?ipv6:string list -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Nameserver_set_response.t}. *)
@@ -51,6 +54,17 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    id:string ->
+    ip_set:int64 ->
+    name:string ->
+    advanced:bool ->
+    nameservers:Nameserver_set_response_member.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ipv4_groups] member of {!Nameserver_set_advanced_response_member.t}. *)
@@ -88,6 +102,16 @@ Example: [ns1.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ipv4:string list ->
+    ?ipv4_groups:Nameserver_set_address_groups_item.t list ->
+    ?ipv6:string list ->
+    ?ipv6_groups:Nameserver_set_address_groups_item.t list ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Nameserver_set_response.t}. *)
@@ -118,6 +142,17 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    id:string ->
+    ip_set:int64 ->
+    name:string ->
+    advanced:bool ->
+    nameservers:Nameserver_set_advanced_response_member.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -146,6 +181,9 @@ Example: [ns1.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ip_count:int64 -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -169,6 +207,15 @@ Example: [Production nameservers]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?advanced:bool ->
+    ?ip_set:int64 ->
+    name:string ->
+    nameservers:Nameserver_set_create_member.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Updates only the customer-defined name. All other fields are rejected, even if unchanged. An empty object or the current name succeeds without changing the set. A null name is invalid. Requires the account-scoped creation entitlements, including eligibility for the set's current IP set and the Advanced entitlement for an Advanced set. *)
@@ -182,6 +229,9 @@ Example: [Production nameservers]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -195,6 +245,9 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

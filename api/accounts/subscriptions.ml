@@ -12,6 +12,8 @@ module Subscription_v2_app = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.install_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?install_id () = { install_id }
 end
 
 module Component_value_kind = struct
@@ -67,6 +69,9 @@ module Component_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ?display_name ?kind ?name ?price ?value () =
+    { default; display_name; kind; name; price; value }
 end
 
 module Frequency = struct
@@ -136,6 +141,10 @@ module Rate_plan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?currency ?externally_managed ?id ?is_contract ?public_name ?scope
+      ?sets () =
+    { currency; externally_managed; id; is_contract; public_name; scope; sets }
 end
 
 module State = struct
@@ -184,6 +193,8 @@ module Zone = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name () = { id; name }
 end
 
 module Subscription_v2 = struct
@@ -264,6 +275,22 @@ module Subscription_v2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?app ?component_values ?currency ?current_period_end
+      ?current_period_start ?frequency ?id ?price ?rate_plan ?state ?zone () =
+    {
+      app;
+      component_values;
+      currency;
+      current_period_end;
+      current_period_start;
+      frequency;
+      id;
+      price;
+      rate_plan;
+      state;
+      zone;
+    }
 end
 
 module Create_bulk_body = struct
@@ -292,6 +319,9 @@ module Create_bulk_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_is_on_session)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?coupon_code ?payment_hold_id ?subscriptions ?user_is_on_session () =
+    { coupon_code; payment_hold_id; subscriptions; user_is_on_session }
 end
 
 module Subscription = struct
@@ -372,6 +402,22 @@ module Subscription = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?app ?component_values ?currency ?current_period_end
+      ?current_period_start ?frequency ?id ?price ?rate_plan ?state ?zone () =
+    {
+      app;
+      component_values;
+      currency;
+      current_period_end;
+      current_period_start;
+      frequency;
+      id;
+      price;
+      rate_plan;
+      state;
+      zone;
+    }
 end
 
 module Create_bulk_result = struct
@@ -392,6 +438,8 @@ module Create_bulk_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_secrets ?subscriptions () = { client_secrets; subscriptions }
 end
 
 module Cancel_delayed_downgrade_body = struct
@@ -405,6 +453,8 @@ module Cancel_delayed_downgrade_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscription_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?subscription_ids () = { subscription_ids }
 end
 
 module Cancel_delayed_downgrade_result = struct
@@ -439,6 +489,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscription_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?subscription_id () = { subscription_id }
 end
 
 module Cancel_reason = struct
@@ -471,6 +523,9 @@ module Cancel_reason = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscription_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?other ?reason_code ?submitted ?subscription_id () =
+    { id; other; reason_code; submitted; subscription_id }
 end
 
 module Cancel_reason_request = struct
@@ -487,6 +542,8 @@ module Cancel_reason_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reason_code)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?other ?reason_code () = { other; reason_code }
 end
 
 module Get_account_or_zone = struct
@@ -541,7 +598,7 @@ let cancel_delayed_downgrade ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Cancel_delayed_downgrade_result.jsont))
     ()
 
-let get_by_identifier ~subscription_identifier ~account_id () =
+let get_by_identifier ~account_id ~subscription_identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -557,7 +614,7 @@ let get_by_identifier ~subscription_identifier ~account_id () =
          (Cloudflare_runtime.result_jsont Subscription.jsont))
     ()
 
-let update ~subscription_identifier ~account_id ~body () =
+let update ~account_id ~subscription_identifier ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -574,7 +631,7 @@ let update ~subscription_identifier ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Subscription.jsont))
     ()
 
-let delete ~subscription_identifier ~account_id () =
+let delete ~account_id ~subscription_identifier () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -590,7 +647,7 @@ let delete ~subscription_identifier ~account_id () =
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
-let append ~subscription_identifier ~account_id ~body () =
+let append ~account_id ~subscription_identifier ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -608,7 +665,7 @@ let append ~subscription_identifier ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Subscription.jsont))
     ()
 
-let get_cancel_reason ~subscription_identifier ~account_id () =
+let get_cancel_reason ~account_id ~subscription_identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -625,7 +682,7 @@ let get_cancel_reason ~subscription_identifier ~account_id () =
          (Cloudflare_runtime.result_jsont Cancel_reason.jsont))
     ()
 
-let create_cancel_reason ~subscription_identifier ~account_id ~body () =
+let create_cancel_reason ~account_id ~subscription_identifier ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

@@ -20,6 +20,10 @@ module Hyperdrive_caching_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    disabled:bool -> ?max_age:int -> ?stale_while_revalidate:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the URL scheme used to connect to your origin database. *)
@@ -60,6 +64,17 @@ Example: [planetscale]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?custom_database_name:string ->
+    database_branch_name:string ->
+    database_name:string ->
+    organization_name:string ->
+    provider:string ->
+    scheme:Hyperdrive_scheme.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service. *)
@@ -81,6 +96,14 @@ Example: [verify-full]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ca_certificate_id:string ->
+    ?mtls_certificate_id:string ->
+    ?sslmode:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Hyperdrive_origin_full.t}. *)
@@ -110,6 +133,17 @@ Example: [5432]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?database:string ->
+    ?password:string ->
+    ?scheme:Hyperdrive_scheme.t ->
+    ?user:string ->
+    host:string ->
+    port:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Hyperdrive_origin_full.t}. *)
@@ -143,6 +177,18 @@ Example: [database.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?database:string ->
+    ?password:string ->
+    ?scheme:Hyperdrive_scheme.t ->
+    ?user:string ->
+    access_client_id:string ->
+    access_client_secret:string ->
+    host:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Connect to a database through a Workers VPC Service. TLS settings (mTLS, sslmode) cannot be configured on the Hyperdrive when using a VPC Service origin; TLS must be managed on the VPC Service itself. *)
@@ -168,17 +214,27 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?database:string ->
+    ?password:string ->
+    ?scheme:Hyperdrive_scheme.t ->
+    ?user:string ->
+    service_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Combines database connection fields with exactly one supported network location. *)
 module Hyperdrive_origin_full : sig
   type t =
-    | Hyperdrive_origin_full_public_database of
-        Hyperdrive_origin_full_public_database.t  (** Public Database *)
-    | Hyperdrive_origin_full_access_protected_database_behind_cloudflare_tunnel of
+    | Public_database of Hyperdrive_origin_full_public_database.t
+        (** Public Database *)
+    | Access_protected_database_behind_cloudflare_tunnel of
         Hyperdrive_origin_full_access_protected_database_behind_cloudflare_tunnel
         .t  (** Access-protected Database behind Cloudflare Tunnel *)
-    | Hyperdrive_origin_full_database_reachable_through_a_workers_vpc of
+    | Database_reachable_through_a_workers_vpc of
         Hyperdrive_origin_full_database_reachable_through_a_workers_vpc.t
         (** Database reachable through a Workers VPC *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
@@ -227,6 +283,21 @@ Example: [2017-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    caching:Hyperdrive_caching_response.t ->
+    ?created_on:string ->
+    ?id:string ->
+    ?integration:Hyperdrive_planet_scale_integration.t ->
+    ?modified_on:string ->
+    ?mtls:Hyperdrive_mtls.t ->
+    name:string ->
+    origin:Hyperdrive_origin_full.t ->
+    ?origin_connection_limit:int ->
+    ?restarted_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Hyperdrive_caching_create.t}. *)
@@ -239,6 +310,10 @@ module Hyperdrive_caching_create_disabled : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    disabled:bool -> ?max_age:int -> ?stale_while_revalidate:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Hyperdrive_caching_create.t}. *)
@@ -257,6 +332,10 @@ Example: [15]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?disabled:bool -> ?max_age:int -> ?stale_while_revalidate:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [caching] member of {!Hyperdrive_config_create_with_origin.t}. *)
@@ -295,6 +374,17 @@ Example: [60]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?caching:Hyperdrive_caching_create.t ->
+    ?mtls:Hyperdrive_mtls.t ->
+    name:string ->
+    ?origin_connection_limit:int ->
+    ?integration:Jsont.json ->
+    origin:Hyperdrive_origin_full.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Hyperdrive_config_create.t}. *)
@@ -320,6 +410,17 @@ Example: [60]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?caching:Hyperdrive_caching_create.t ->
+    ?mtls:Hyperdrive_mtls.t ->
+    name:string ->
+    ?origin_connection_limit:int ->
+    integration:Hyperdrive_planet_scale_integration.t ->
+    ?origin:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A request to create a Hyperdrive configuration using exactly one of caller-supplied origin credentials or a managed integration. *)
@@ -346,6 +447,9 @@ module Hyperdrive_caching_disabled : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?disabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Hyperdrive_caching.t}. *)
@@ -365,6 +469,10 @@ Example: [15]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?disabled:bool -> ?max_age:int -> ?stale_while_revalidate:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [caching] member of {!Hyperdrive_config.t}. *)
@@ -417,6 +525,20 @@ Example: [2017-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?caching:Hyperdrive_caching.t ->
+    ?created_on:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?mtls:Hyperdrive_mtls.t ->
+    name:string ->
+    origin:Hyperdrive_origin_full.t ->
+    ?origin_connection_limit:int ->
+    ?restarted_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Hyperdrive_config_patch_origin.t}. *)
@@ -438,6 +560,15 @@ Example: [postgres]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?database:string ->
+    ?password:string ->
+    ?scheme:Hyperdrive_scheme.t ->
+    ?user:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Hyperdrive_config_patch_origin.t}. *)
@@ -455,6 +586,9 @@ Example: [5432]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : host:string -> port:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Hyperdrive_config_patch_origin.t}. *)
@@ -476,6 +610,14 @@ Example: [database.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    access_client_id:string ->
+    access_client_secret:string ->
+    host:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Connect to a database through a Workers VPC Service. TLS settings (mTLS, sslmode) cannot be configured on the Hyperdrive when using a VPC Service origin; TLS must be managed on the VPC Service itself. *)
@@ -489,6 +631,9 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : service_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [origin] member of {!Hyperdrive_config_patch.t}. *)
@@ -525,6 +670,16 @@ Example: [60]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?caching:Hyperdrive_caching.t ->
+    ?mtls:Hyperdrive_mtls.t ->
+    ?name:string ->
+    ?origin:Hyperdrive_config_patch_origin.t ->
+    ?origin_connection_limit:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create_database_signature}. *)
@@ -546,6 +701,10 @@ Example: [1700000000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string -> signature:string -> timestamp:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

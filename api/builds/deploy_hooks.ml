@@ -12,6 +12,8 @@ module Detailed_deploy_hook_response_latest_build = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on () = { created_on }
 end
 
 module Detailed_deploy_hook_response = struct
@@ -68,6 +70,18 @@ module Detailed_deploy_hook_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?branch ?created_on ?deploy_hook_name ?deploy_hook_uuid
+      ?external_script_id ?latest_build ?modified_on () =
+    {
+      branch;
+      created_on;
+      deploy_hook_name;
+      deploy_hook_uuid;
+      external_script_id;
+      latest_build;
+      modified_on;
+    }
 end
 
 module Create_deploy_hook_request = struct
@@ -82,6 +96,8 @@ module Create_deploy_hook_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.deploy_hook_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~branch ~deploy_hook_name () = { branch; deploy_hook_name }
 end
 
 module Deploy_hook_response = struct
@@ -131,6 +147,17 @@ module Deploy_hook_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?branch ?created_on ?deploy_hook_name ?deploy_hook_uuid
+      ?external_script_id ?modified_on () =
+    {
+      branch;
+      created_on;
+      deploy_hook_name;
+      deploy_hook_uuid;
+      external_script_id;
+      modified_on;
+    }
 end
 
 module Build_status = struct
@@ -179,6 +206,9 @@ module Trigger_deploy_hook_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?already_exists ?build_uuid ?created_on ?status () =
+    { already_exists; build_uuid; created_on; status }
 end
 
 let list ~account_id ~script_name () =

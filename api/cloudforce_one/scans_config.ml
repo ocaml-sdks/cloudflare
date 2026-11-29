@@ -31,6 +31,9 @@ module Scan_config = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.ports)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~frequency ~id ~ips ~ports () =
+    { account_id; frequency; id; ips; ports }
 end
 
 module Create_body = struct
@@ -55,6 +58,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ports)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?frequency ~ips ?ports () = { frequency; ips; ports }
 end
 
 module Edit_body = struct
@@ -79,6 +84,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ports)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?frequency ?ips ?ports () = { frequency; ips; ports }
 end
 
 let list ~account_id () =

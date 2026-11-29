@@ -49,6 +49,8 @@ module Plan_component_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unit_price)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ?name ?unit_price () = { default; name; unit_price }
 end
 
 module Schemas_frequency = struct
@@ -107,6 +109,9 @@ module Schemas_rate_plan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?components ?currency ?duration ?frequency ?id ?name () =
+    { components; currency; duration; frequency; id; name }
 end
 
 let list ~zone_id () =

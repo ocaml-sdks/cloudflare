@@ -94,6 +94,20 @@ module Settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?(enabled = false) ?(id = "") ?modified ~name ?skip_wizard
+      ?status ?support_subaddress ?tag () =
+    {
+      created;
+      enabled;
+      id;
+      modified;
+      name;
+      skip_wizard;
+      status;
+      support_subaddress;
+      tag;
+    }
 end
 
 module Update_email_routing_settings_properties = struct
@@ -117,6 +131,9 @@ module Update_email_routing_settings_properties = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.support_subaddress)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?skip_wizard ?support_subaddress () =
+    { enabled; skip_wizard; support_subaddress }
 end
 
 let get ~zone_id () =

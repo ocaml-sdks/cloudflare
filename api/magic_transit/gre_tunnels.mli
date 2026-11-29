@@ -43,6 +43,16 @@ Example: [a1b2c3d4e5f647890a1b2c3d4e5f6789]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    customer_asn:int ->
+    ?export_filter_id:string ->
+    ?extra_prefixes:string list ->
+    ?import_filter_id:string ->
+    ?md5_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [state] member of {!Bgp_status_with_state.t}. *)
@@ -78,6 +88,19 @@ module Bgp_status_with_state : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bgp_state:string ->
+    ?cf_speaker_ip:string ->
+    ?cf_speaker_port:int ->
+    ?customer_speaker_ip:string ->
+    ?customer_speaker_port:int ->
+    state:Bgp_status_with_state_state.t ->
+    tcp_established:bool ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How frequent the health check is run. The default value is [mid]. *)
@@ -113,6 +136,9 @@ Example: [203.0.113.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?effective:string -> ?saved:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to [customer_gre_endpoint address]. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. *)
@@ -186,6 +212,16 @@ Example: [bidirectional]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?rate:Tunnel_health_check_rate.t ->
+    ?target:Tunnel_health_check_target.t ->
+    ?type_:Tunnel_health_check_type.t ->
+    ?direction:Tunnel_health_check_direction.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -242,6 +278,26 @@ Example: [GRE_1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?automatic_return_routing:bool ->
+    ?bgp:Bgp_config.t ->
+    ?bgp_status:Bgp_status_with_state.t ->
+    cloudflare_gre_endpoint:string ->
+    ?created_on:string ->
+    customer_gre_endpoint:string ->
+    ?description:string ->
+    ?health_check:Tunnel_health_check.t ->
+    ?id:string ->
+    interface_address:string ->
+    ?interface_address6:string ->
+    ?modified_on:string ->
+    ?mtu:int ->
+    name:string ->
+    ?ttl:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -250,6 +306,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?gre_tunnels:Gre_tunnel.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -293,6 +352,22 @@ Example: [GRE_1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?automatic_return_routing:bool ->
+    ?bgp:Bgp_config.t ->
+    cloudflare_gre_endpoint:string ->
+    customer_gre_endpoint:string ->
+    ?description:string ->
+    ?health_check:Tunnel_health_check.t ->
+    interface_address:string ->
+    ?interface_address6:string ->
+    ?mtu:int ->
+    name:string ->
+    ?ttl:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_update}. *)
@@ -304,6 +379,10 @@ module Bulk_update_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?modified:bool -> ?modified_gre_tunnels:Gre_tunnel.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -312,6 +391,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?gre_tunnel:Gre_tunnel.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -354,6 +436,21 @@ Example: [GRE_1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?automatic_return_routing:bool ->
+    cloudflare_gre_endpoint:string ->
+    customer_gre_endpoint:string ->
+    ?description:string ->
+    ?health_check:Tunnel_health_check.t ->
+    interface_address:string ->
+    ?interface_address6:string ->
+    ?mtu:int ->
+    name:string ->
+    ?ttl:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -365,6 +462,9 @@ module Update_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?modified:bool -> ?modified_gre_tunnel:Gre_tunnel.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -376,6 +476,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?deleted:bool -> ?deleted_gre_tunnel:Gre_tunnel.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -442,8 +545,8 @@ Updates multiple GRE tunnels. Use [?validate_only=true] as an optional query par
 @param x_magic_new_hc_target If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. *)
 
 val get :
-  gre_tunnel_id:string ->
   account_id:string ->
+  gre_tunnel_id:string ->
   ?x_magic_new_hc_target:bool ->
   unit ->
   Get_result.t Cloudflare_runtime.op
@@ -457,15 +560,15 @@ Lists informtion for a specific GRE tunnel.
 
 {b Plans:} enterprise.
 
-@param gre_tunnel_id Identifier
-
 @param account_id Identifier
+
+@param gre_tunnel_id Identifier
 
 @param x_magic_new_hc_target If true, the health check target in the response body will be presented using the new object format. Defaults to false. *)
 
 val update :
-  gre_tunnel_id:string ->
   account_id:string ->
+  gre_tunnel_id:string ->
   ?x_magic_new_hc_target:bool ->
   body:Gre_tunnel_update_request.t ->
   unit ->
@@ -480,15 +583,15 @@ Updates a specific GRE tunnel. Use [?validate_only=true] as an optional query pa
 
 {b Plans:} enterprise.
 
-@param gre_tunnel_id Identifier
-
 @param account_id Identifier
+
+@param gre_tunnel_id Identifier
 
 @param x_magic_new_hc_target If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. *)
 
 val delete :
-  gre_tunnel_id:string ->
   account_id:string ->
+  gre_tunnel_id:string ->
   ?x_magic_new_hc_target:bool ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
@@ -502,8 +605,8 @@ Disables and removes a specific static GRE tunnel. Use [?validate_only=true] as 
 
 {b Plans:} enterprise.
 
-@param gre_tunnel_id Identifier
-
 @param account_id Identifier
+
+@param gre_tunnel_id Identifier
 
 @param x_magic_new_hc_target If true, the health check target in the response body will be presented using the new object format. Defaults to false. *)

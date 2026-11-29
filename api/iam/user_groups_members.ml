@@ -39,6 +39,8 @@ module User_group_member = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?email ?(id = "") ?status () = { email; id; status }
 end
 
 module List_direction = struct
@@ -59,6 +61,8 @@ module Create_body_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module User_group_member_detailed_user = struct
@@ -86,6 +90,9 @@ module User_group_member_detailed_user = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?email ?first_name ?id ?last_name () =
+    { email; first_name; id; last_name }
 end
 
 module User_group_member_detailed = struct
@@ -117,6 +124,9 @@ module User_group_member_detailed = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?email ?(id = "") ?status ?user () =
+    { created_at; email; id; status; user }
 end
 
 let list ~account_id ~user_group_id ?page ?per_page ?fuzzy_email ?direction () =

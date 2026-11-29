@@ -21,6 +21,9 @@ Example: [fields=RayID,ClientIP,EdgeStartTimestamp&timestamps=rfc3339].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?logpull_options:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -32,6 +35,9 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?message:string -> ?valid:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-create}. *)

@@ -41,7 +41,12 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~kind ~name () = { description; kind; name }
 end
+
+module Create_result = List_result
+module Get_result = List_result
 
 module Update_body = struct
   type t = { description : string option }
@@ -52,7 +57,12 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description () = { description }
 end
+
+module Update_result = List_result
+module Delete_result = List_result
 
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -80,10 +90,10 @@ let create ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_result.jsont))
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let get ~list_id ~account_id () =
+let get ~account_id ~list_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -95,10 +105,10 @@ let get ~list_id ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~list_id ~account_id ~body () =
+let update ~account_id ~list_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -111,10 +121,10 @@ let update ~list_id ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
-let delete ~list_id ~account_id () =
+let delete ~account_id ~list_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -126,7 +136,7 @@ let delete ~list_id ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
 (** {1 Subgroups} *)

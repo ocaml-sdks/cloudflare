@@ -52,7 +52,20 @@ Example: [In-progress]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?modified_on:string ->
+    ?end_ts:string ->
+    start_ts:string ->
+    state:Cache_reserve_clear_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Clear_result = Status_result
+(** Response of {!val-clear}. *)
 
 (** {1 Operations}
 
@@ -71,7 +84,7 @@ You can use Cache Reserve Clear to clear your Cache Reserve, but you must first 
 
 @param zone_id Identifier. *)
 
-val clear : zone_id:string -> unit -> Status_result.t Cloudflare_runtime.op
+val clear : zone_id:string -> unit -> Clear_result.t Cloudflare_runtime.op
 (** Start Cache Reserve Clear.
 
 You can use Cache Reserve Clear to clear your Cache Reserve, but you must first disable Cache Reserve. In most cases, this will be accomplished within 24 hours. You cannot re-enable Cache Reserve while this process is ongoing. Keep in mind that you cannot undo or cancel this operation.

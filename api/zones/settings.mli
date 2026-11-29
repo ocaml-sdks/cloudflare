@@ -39,6 +39,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:M0rtt_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. Notes: Defaults to on for Business+ plans *)
@@ -73,6 +77,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Advanced_ddos_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -87,6 +99,9 @@ Example: [pool-id]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> ?pool_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses. *)
@@ -101,6 +116,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?modified_on:string -> ?value:Cache_rules_aegis_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -134,6 +153,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Always_online_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -166,6 +193,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Always_use_https_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Reply to all requests for URLs that use \"http\" with a 301 redirect to the \
@@ -204,6 +239,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Automatic_https_rewrites_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -237,6 +280,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:Brotli_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Browser Cache TTL (in seconds) specifies how long Cloudflare-cached resources will remain on your visitors' computers. Cloudflare will honor any larger times specified by your server. (https://support.cloudflare.com/hc/en-us/articles/200168276). *)
@@ -260,6 +307,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?editable:bool -> ?modified_on:string -> value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -293,6 +343,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Browser_check_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -327,6 +385,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Cache_level_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify how long a visitor is allowed access to your site after successfully completing a challenge (such as a CAPTCHA). After the TTL has expired the visitor will have to complete a new challenge. We recommend a 15 - 45 minute setting and will attempt to honor any setting above 45 minutes. (https://support.cloudflare.com/hc/en-us/articles/200170136). *)
@@ -343,6 +409,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?editable:bool -> ?modified_on:string -> value:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. *)
@@ -362,6 +431,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -395,6 +468,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Content_converter_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the cname flattening setting. *)
@@ -431,6 +512,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Cname_flattening_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -468,6 +557,15 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Development_mode_value.t ->
+    ?time_remaining:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -501,6 +599,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Early_hints_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Time (in seconds) that a resource will be ensured to remain on Cloudflare's cache servers. *)
@@ -518,6 +624,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?editable:bool -> ?modified_on:string -> value:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -551,6 +660,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Email_obfuscation_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -585,6 +702,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:H2_prioritization_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -618,6 +743,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Hotlink_protection_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the HTTP2 setting. *)
@@ -651,6 +784,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:Http2_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the HTTP3 setting. *)
@@ -684,6 +821,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:Http3_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether the feature is enabled, disabled, or enabled in [open proxy] mode. *)
@@ -719,6 +860,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Image_resizing_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -752,6 +901,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Ip_geolocation_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -785,6 +942,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:Ipv6_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Maximum size of an allowable upload. *)
@@ -802,6 +963,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?editable:bool -> ?modified_on:string -> value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -837,6 +1001,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Min_tls_version_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -872,6 +1044,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:Mirage_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -880,6 +1056,9 @@ module Nel_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Enable Network Error Logging reporting on your zone. (Beta) *)
@@ -896,6 +1075,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:Nel_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. Notes: Default value depends on the zone's plan level. *)
@@ -930,6 +1113,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Opportunistic_encryption_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. Notes: Default value depends on the zone's plan level. *)
@@ -964,6 +1155,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Opportunistic_onion_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1000,6 +1199,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Orange_to_orange_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1034,6 +1241,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Origin_error_page_pass_thru_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Origin H2 Max Streams configures the max number of concurrent requests that Cloudflare will send within the same connection when communicating with the origin server, if the origin supports it. Note that if your origin does not support H2 multiplexing, 5xx errors may be observed, particularly 520s. Also note that the default value is [100] for all plan types except Enterprise where it is [1]. [1] means that H2 multiplexing is disabled. *)
@@ -1051,6 +1266,9 @@ Example: [50]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?modified_on:string -> ?value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the Origin Max HTTP Version Setting. *)
@@ -1082,6 +1300,13 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?modified_on:string ->
+    ?value:Cache_rules_origin_max_http_version_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare \
@@ -1123,6 +1348,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:Polish_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1156,6 +1385,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Prefetch_preload_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1189,6 +1426,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Pre_render_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the Privacy Pass v1 (deprecated) zone setting *)
@@ -1225,6 +1470,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Privacy_pass_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting, in seconds. Notes: Value must be between 1 and 6000 *)
@@ -1253,6 +1506,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Proxy_read_timeout_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the Pseudo IPv4 setting. *)
@@ -1287,6 +1548,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Pseudo_ipv4_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1320,6 +1589,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Redirects_for_ai_training_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1353,6 +1630,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Replace_insecure_js_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1386,6 +1671,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Response_buffering_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1419,6 +1712,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Rocket_loader_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Schemas_automatic_platform_optimization.t}. *)
@@ -1454,6 +1755,17 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cache_by_device_type:bool ->
+    cf:bool ->
+    enabled:bool ->
+    hostnames:string list ->
+    wordpress:bool ->
+    wp_plugin:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {{:https://developers.cloudflare.com/automatic-platform-optimization/} Automatic Platform Optimization for WordPress} serves your WordPress site from Cloudflare's edge network and caches third-party fonts. *)
@@ -1470,6 +1782,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Automatic_platform_optimization.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1503,6 +1823,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Search_for_agents_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Strict Transport Security. *)
@@ -1532,6 +1860,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?include_subdomains:bool ->
+    ?max_age:float ->
+    ?nosniff:bool ->
+    ?preload:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Security_header.t}. *)
@@ -1544,6 +1882,12 @@ module Security_header_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?strict_transport_security:Security_header_value_strict_transport_security.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Cloudflare security header for a zone. *)
@@ -1560,6 +1904,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Security_header_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1597,6 +1949,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Security_level_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1630,6 +1990,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Server_side_exclude_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1663,6 +2031,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Sha1_support_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1697,6 +2073,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Sort_query_string_for_cache_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. Notes: Depends on the zone's plan level *)
@@ -1733,6 +2117,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:Ssl_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Ssl_recommender : sig
@@ -1740,6 +2128,9 @@ module Ssl_recommender : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [id = \"ssl_recommender\"] in {!List_result_item.t}."]
@@ -1775,6 +2166,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Tls_1_2_only_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. Notes: Default value depends on the zone's plan level. *)
@@ -1810,6 +2209,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:Tls_1_3_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** value of the zone setting. *)
@@ -1843,6 +2246,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Tls_client_auth_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Media Transformations provides on-demand resizing, conversion and optimization for images and video served through Cloudflare's network. Refer to the {{:https://developers.cloudflare.com/images/} Image Transformations} and {{:https://developers.cloudflare.com/stream/transform-videos/#getting-started} Video Transformations} documentation for more information. *)
@@ -1860,6 +2271,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Image_resizing_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Media Transformations Allowed Origins restricts transformations for images and video served through Cloudflare's network. Refer to the {{:https://developers.cloudflare.com/images/} Image Transformations} and {{:https://developers.cloudflare.com/stream/transform-videos/#getting-started} Video Transformations} documentation for more information. *)
@@ -1877,6 +2296,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?editable:bool -> ?modified_on:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1910,6 +2332,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:True_client_ip_header_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1943,6 +2373,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:Waf_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -1976,6 +2410,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Webmcp_enabled_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Optional per-zone path of the site's own MCP server, used by the WebMCP mcp-server-client tool pack to list and call the site's MCP tools from the browser. The path is resolved against the page's origin, so it applies to every hostname in the zone. Only takes effect when webmcp_enabled is on and the mcp-server-client pack is active. Leave empty to use /mcp. This setting is currently in beta and its behavior may change. *)
@@ -2000,6 +2442,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?editable:bool -> ?modified_on:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Optional per-zone override of which bundled WebMCP tool packs the injected bridge.js activates. Only takes effect when webmcp_enabled is on. Leave empty to use the bridge's default pack set. Unknown pack names are ignored by the bridge. This setting is currently in beta and its behavior may change. *)
@@ -2021,6 +2466,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?editable:bool -> ?modified_on:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -2054,6 +2502,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:Webp_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -2087,6 +2539,10 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool -> ?modified_on:string -> value:Avif_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -2120,6 +2576,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:Websockets_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -2201,6 +2665,9 @@ module List_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Value of the zone setting. *)
@@ -2234,6 +2701,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?modified_on:string ->
+    value:China_network_enabled_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_edit}. *)
@@ -2313,6 +2788,9 @@ module Multiple_settings_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -2395,17 +2873,23 @@ module Setting : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Zone_settings_single_request.t}. *)
-module Zone_settings_single_request_1 : sig
+module Zone_settings_single_request_with_enabled : sig
   type t = { enabled : bool option  (** ssl-recommender enrollment setting. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [value] member of {!Zone_settings_single_request_2.t}. *)
+(** Type of the [value] member of {!Zone_settings_single_request_with_value.t}. *)
 module Setting_value : sig
   type t =
     | M0rtt_value of M0rtt_value.t  (** Value of the 0-RTT setting. *)
@@ -2544,18 +3028,21 @@ module Setting_value : sig
 end
 
 (** An alternative of {!Zone_settings_single_request.t}. *)
-module Zone_settings_single_request_2 : sig
+module Zone_settings_single_request_with_value : sig
   type t = { value : Setting_value.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Setting_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
 module Zone_settings_single_request : sig
   type t =
-    | Zone_settings_single_request_1 of Zone_settings_single_request_1.t
-    | Zone_settings_single_request_2 of Zone_settings_single_request_2.t
+    | With_enabled of Zone_settings_single_request_with_enabled.t
+    | With_value of Zone_settings_single_request_with_value.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

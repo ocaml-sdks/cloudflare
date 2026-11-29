@@ -59,6 +59,19 @@ module List_response_notices_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    domain:string ->
+    id:float ->
+    ?match_id:float ->
+    ?match_type:List_response_notices_item_match_type.t ->
+    ?query_id:float ->
+    status:List_response_notices_item_status.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -67,6 +80,9 @@ module List_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : notices:List_response_notices_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [matchType] member of {!Create_body.t}. *)
@@ -117,6 +133,16 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domain:string ->
+    ?match_id:int ->
+    ?match_type:Create_body_match_type.t ->
+    ?query_id:int ->
+    ?status:Create_body_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -134,6 +160,19 @@ module Create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    domain:string ->
+    id:float ->
+    ?match_id:float ->
+    ?match_type:List_response_notices_item_match_type.t ->
+    ?query_id:float ->
+    status:List_response_notices_item_status.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-lookup}. *)
@@ -146,6 +185,10 @@ module Lookup_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domains:string list -> ?query_id:int -> ?query_ids:int list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [notice] member of {!Lookup_response_notices_item.t}. *)
@@ -163,6 +206,19 @@ module Lookup_response_notices_item_notice : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    domain:string ->
+    id:float ->
+    ?match_id:float ->
+    ?match_type:List_response_notices_item_match_type.t ->
+    ?query_id:float ->
+    status:List_response_notices_item_status.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [notices] member of {!Lookup_response.t}. *)
@@ -175,6 +231,14 @@ module Lookup_response_notices_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domain:string ->
+    ?notice:Lookup_response_notices_item_notice.t ->
+    ?query_id:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-lookup}. *)
@@ -183,7 +247,13 @@ module Lookup_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : notices:Lookup_response_notices_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_response = Create_response
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -197,7 +267,20 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?domain:string ->
+    ?match_id:int ->
+    ?match_type:List_response_notices_item_match_type.t ->
+    ?query_id:int ->
+    ?status:List_response_notices_item_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_response = Create_response
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -242,7 +325,7 @@ val get :
   account_id:string ->
   notice_id:int ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Get_response.t Cloudflare_runtime.op
 (** Get takedown notice.
 
 Get a specific takedown notice by ID.
@@ -256,7 +339,7 @@ val update :
   notice_id:int ->
   body:Update_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update takedown notice.
 
 Update a takedown notice (e.g. change status to sent, resolved, etc.).

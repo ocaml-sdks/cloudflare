@@ -117,6 +117,8 @@ module Schedule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?frequency ?region ?url () = { frequency; region; url }
 end
 
 module Get_region = struct
@@ -264,6 +266,9 @@ module Lighthouse_report_error = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.final_displayed_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code ?detail ?final_displayed_url () =
+    { code; detail; final_displayed_url }
 end
 
 module Lighthouse_state = struct
@@ -369,6 +374,23 @@ module Lighthouse_report = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tti)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cls ?device_type ?error ?fcp ?json_report_url ?lcp
+      ?performance_score ?si ?state ?tbt ?ttfb ?tti () =
+    {
+      cls;
+      device_type;
+      error;
+      fcp;
+      json_report_url;
+      lcp;
+      performance_score;
+      si;
+      state;
+      tbt;
+      ttfb;
+      tti;
+    }
 end
 
 module Labeled_region = struct
@@ -384,6 +406,8 @@ module Labeled_region = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?label ?value () = { label; value }
 end
 
 module Page_test = struct
@@ -432,6 +456,10 @@ module Page_test = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?date ?desktop_report ?id ?mobile_report ?region ?schedule_frequency
+      ?url () =
+    { date; desktop_report; id; mobile_report; region; schedule_frequency; url }
 end
 
 module Create_result = struct
@@ -447,6 +475,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.test)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?schedule ?test () = { schedule; test }
 end
 
 module Delete_result = struct
@@ -458,6 +488,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count () = { count }
 end
 
 let get ~zone_id ~url ?region () =

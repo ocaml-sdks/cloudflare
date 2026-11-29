@@ -30,6 +30,9 @@ module Filter = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ref)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?expression ?id ?paused ?ref () =
+    { description; expression; id; paused; ref }
 end
 
 module Filter_rule_update_request = struct
@@ -61,6 +64,9 @@ module Filter_rule_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ref)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?expression ?id ?paused ?ref () =
+    { description; expression; id; paused; ref }
 end
 
 module Bulk_delete_item = struct
@@ -72,6 +78,8 @@ module Bulk_delete_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Delete_result = struct
@@ -82,6 +90,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") () = { id }
 end
 
 let list ~zone_id ?paused ?expression ?description ?ref ?page ?per_page ?id () =
@@ -181,7 +191,7 @@ let bulk_delete ~zone_id ~id () =
          (Cloudflare_runtime.page_jsont Bulk_delete_item.jsont))
     ()
 
-let get ~filter_id ~zone_id () =
+let get ~zone_id ~filter_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -195,7 +205,7 @@ let get ~filter_id ~zone_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Filter.jsont))
     ()
 
-let update ~filter_id ~zone_id ~body () =
+let update ~zone_id ~filter_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -210,7 +220,7 @@ let update ~filter_id ~zone_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Filter.jsont))
     ()
 
-let delete ~filter_id ~zone_id () =
+let delete ~zone_id ~filter_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

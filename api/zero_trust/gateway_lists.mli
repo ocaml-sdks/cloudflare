@@ -24,6 +24,10 @@ Example: [8GE8721REF]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string -> ?description:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify the list type. *)
@@ -79,6 +83,19 @@ Example: [SERIAL]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?count:float ->
+    ?created_at:string ->
+    ?description:string ->
+    ?id:string ->
+    ?items:Items_item.t list ->
+    ?name:string ->
+    ?type_:Type_2.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order_by] parameter of {!val-list}. *)
@@ -132,6 +149,9 @@ Example: [8GE8721REF]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -153,6 +173,15 @@ Example: [SERIAL]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?items:Items_input_item.t list ->
+    name:string ->
+    type_:Type_2.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -180,6 +209,18 @@ Example: [SERIAL]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?description:string ->
+    ?id:string ->
+    ?items:Items_item.t list ->
+    ?name:string ->
+    ?type_:Type_2.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Csv_operation.t}. *)
@@ -201,6 +242,10 @@ Example: [Admin Serial Numbers]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string -> ?list_type:Type_2.t -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of the operation. *)
@@ -248,6 +293,19 @@ Example: [pending]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?data:Csv_operation_data.t ->
+    ?id:string ->
+    ?operation_type:string ->
+    ?processing_error:string ->
+    ?result:string ->
+    ?status:Csv_operation_status.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -266,6 +324,14 @@ Example: [Admin Serial Numbers]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?items:Items_input_item.t list ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -277,6 +343,9 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?append:Items_input_item.t list -> ?remove:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-upload}.
@@ -292,6 +361,9 @@ The CSV file containing list items. Must be [text/csv] or [text/plain] and canno
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make : file:Cloudflare_runtime.Multipart.file -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -378,7 +450,7 @@ Create a new Zero Trust list by uploading a CSV file. The file must be [text/csv
 @param account_id Specify the Cloudflare account identifier. *)
 
 val get :
-  list_id:string -> account_id:string -> unit -> Lists.t Cloudflare_runtime.op
+  account_id:string -> list_id:string -> unit -> Lists.t Cloudflare_runtime.op
 (** Get Zero Trust list details.
 
 Fetch a single Zero Trust list.
@@ -387,13 +459,13 @@ Fetch a single Zero Trust list.
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write.
 
-@param list_id Identify the API resource with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param list_id Identify the API resource with a UUID. *)
 
 val update :
-  list_id:string ->
   account_id:string ->
+  list_id:string ->
   body:Update_body.t ->
   unit ->
   Lists.t Cloudflare_runtime.op
@@ -405,13 +477,13 @@ Updates a configured Zero Trust list. Skips updating list items if not included 
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
-@param list_id Identify the API resource with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param list_id Identify the API resource with a UUID. *)
 
 val edit :
-  list_id:string ->
   account_id:string ->
+  list_id:string ->
   body:Edit_body.t ->
   unit ->
   Lists.t Cloudflare_runtime.op
@@ -423,12 +495,12 @@ Appends or removes an item from a configured Zero Trust list.
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
-@param list_id Identify the API resource with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param list_id Identify the API resource with a UUID. *)
 
 val delete :
-  list_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> list_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete Zero Trust list.
 
 Deletes a Zero Trust list.
@@ -437,9 +509,9 @@ Deletes a Zero Trust list.
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
-@param list_id Identify the API resource with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param list_id Identify the API resource with a UUID. *)
 
 (** {1 Subgroups} *)
 

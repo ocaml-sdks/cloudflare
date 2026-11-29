@@ -18,6 +18,9 @@ module Account_usage_maximum : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : disk_mb:int -> memory_mib:int -> vcpus:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Lists current resource consumption for active and assigned instances. *)
@@ -26,6 +29,10 @@ module Account_usage_resources : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    disk_mb:int -> instances:int -> memory_mib:int -> vcpus:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Live resource utilization percentages. A value of 100 represents full utilization. Values can exceed 100 when usage exceeds quota. The API omits fields whose corresponding maximum is zero. *)
@@ -41,6 +48,9 @@ module Account_usage_utilization : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?disk_mb:float -> ?memory_mib:float -> ?vcpus:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Current live usage, maximum limits, and utilization percentages for your account. Usage includes active and assigned instances and is a current snapshot, not a historical or billable metric. *)
@@ -56,6 +66,14 @@ module Account_usage_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    maximum:Account_usage_maximum.t ->
+    usage:Account_usage_resources.t ->
+    utilization:Account_usage_utilization.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

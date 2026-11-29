@@ -51,6 +51,9 @@ module Risk_event = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?event_details ~id ~name ~points ~risk_level ~timestamp () =
+    { event_details; id; name; points; risk_level; timestamp }
 end
 
 module Risk_events = struct
@@ -80,6 +83,9 @@ module Risk_events = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risk_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ~events ?last_reset_time ~name ?risk_level () =
+    { email; events; last_reset_time; name; risk_level }
 end
 
 module Get_order_by = struct

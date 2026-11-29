@@ -15,6 +15,8 @@ module Container_instance_configuration = struct
     |> Jsont.Object.mem "vcpu" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.vcpu)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~disk ~memory ~vcpu () = { disk; memory; vcpu }
 end
 
 module Container_instance_location = struct
@@ -28,6 +30,8 @@ module Container_instance_location = struct
     |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~region () = { name; region }
 end
 
 module Container_instance_status_state = struct
@@ -88,6 +92,8 @@ module Container_instance_status = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?exit_code ~state ~updated_at () = { exit_code; state; updated_at }
 end
 
 module Container_instance = struct
@@ -140,6 +146,19 @@ module Container_instance = struct
     |> Jsont.Object.mem "status" Container_instance_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~application_id ?configuration ~id ~image ?location ?name ?started_at
+      ~status () =
+    {
+      application_id;
+      configuration;
+      id;
+      image;
+      location;
+      name;
+      started_at;
+      status;
+    }
 end
 
 module Containers_list_container_instances = struct
@@ -153,6 +172,8 @@ module Containers_list_container_instances = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.instances)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~instances () = { instances }
 end
 
 module List_v1_state = struct

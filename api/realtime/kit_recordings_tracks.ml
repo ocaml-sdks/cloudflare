@@ -15,6 +15,8 @@ module Track_config_layer = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.media_kind)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?file_name_prefix ?media_kind () = { file_name_prefix; media_kind }
 end
 
 module Start_body = struct
@@ -39,6 +41,8 @@ module Start_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?layers ~meeting_id ?user_ids () = { layers; meeting_id; user_ids }
 end
 
 let start ~account_id ~app_id ~body () =

@@ -52,6 +52,9 @@ module Memory = struct
     |> Jsont.Object.mem "updatedAt" Jsont.json ~enc:(fun (r : t) ->
         r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~type_ ~summary ~content ?session_id ~created_at ~updated_at () =
+    { id; type_; summary; content; session_id; created_at; updated_at }
 end
 
 module Incoming_memory = struct
@@ -66,6 +69,8 @@ module Incoming_memory = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ?session_id () = { content; session_id }
 end
 
 module Ingest_options = struct
@@ -77,6 +82,8 @@ module Ingest_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?session_id () = { session_id }
 end
 
 module Get_summary_options = struct
@@ -89,6 +96,8 @@ module Get_summary_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?session_id () = { session_id }
 end
 
 module Get_summary_response = struct
@@ -99,6 +108,8 @@ module Get_summary_response = struct
     |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~summary () = { summary }
 end
 
 module Thinking_level = struct
@@ -160,6 +171,9 @@ module Recall_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reference_date)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?thinking_level ?response_length ?reference_date () =
+    { thinking_level; response_length; reference_date }
 end
 
 module Scored_candidate = struct
@@ -182,6 +196,9 @@ module Scored_candidate = struct
     |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~summary ?session_id ~score () =
+    { id; summary; session_id; score }
 end
 
 module Recall_result = struct
@@ -203,6 +220,8 @@ module Recall_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.candidates)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~answer ~candidates () = { count; answer; candidates }
 end
 
 module List_memories_options = struct
@@ -230,6 +249,9 @@ module List_memories_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?limit ?cursor ?session_id ?type_ () =
+    { limit; cursor; session_id; type_ }
 end
 
 module Memory_list_entry = struct
@@ -258,6 +280,9 @@ module Memory_list_entry = struct
     |> Jsont.Object.mem "updatedAt" Jsont.json ~enc:(fun (r : t) ->
         r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~type_ ~summary ?session_id ~created_at ~updated_at () =
+    { id; type_; summary; session_id; created_at; updated_at }
 end
 
 module List_memories_result = struct
@@ -274,6 +299,8 @@ module List_memories_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cursor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~memories ?cursor () = { memories; cursor }
 end
 
 module Profile = struct

@@ -24,6 +24,17 @@ module Infra_prefix : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    comment:string ->
+    created_on:string ->
+    enabled:bool ->
+    id:string ->
+    modified_on:string ->
+    prefix:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -37,6 +48,9 @@ module Infra_prefix_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?comment:string -> ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

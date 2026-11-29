@@ -50,6 +50,9 @@ module Tool_call_analytics_result_series_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:int -> day:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-tool_call_analytics}. *)
@@ -67,6 +70,19 @@ module Tool_call_analytics_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    aggregate:bool ->
+    end_:int ->
+    granularity:Tool_call_analytics_result_granularity.t ->
+    response_status:Tool_call_analytics_result_response_status.t ->
+    series:Tool_call_analytics_result_series_item.t list ->
+    start:int ->
+    total:int ->
+    tz:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [granularity] parameter of {!val-tool_call_analytics}. *)
@@ -122,6 +138,9 @@ module Tool_call_analytics_response_status : sig
   (** JSON codec. *)
 end
 
+module Account_tool_call_analytics_result = Tool_call_analytics_result
+(** Response of {!val-account_tool_call_analytics}. *)
+
 (** Code Mode policy for this portal. [off]: Code Mode is unavailable; query parameters are ignored. [opt_in]: Code Mode is off by default; clients turn it on with [?codemode=search_and_execute]. [default_on]: Code Mode is on by default; clients can opt out with [?codemode=off]. [enforced]: Code Mode is always on; query parameters are ignored. Defaults to [opt_in] when omitted on create. If both [code_mode] and [allow_code_mode] are sent, they must be consistent or the request returns a 400. *)
 module List_result_item_code_mode : sig
   type t =
@@ -170,6 +189,16 @@ module List_result_item_servers_item_auth_config_summary_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorization_endpoint:string ->
+    ?issuer:string ->
+    ?resource:string ->
+    ?revocation_endpoint:string ->
+    ?token_endpoint:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [registration_info] member of {!List_result_item_servers_item_auth_config_summary.t}. *)
@@ -183,6 +212,15 @@ module List_result_item_servers_item_auth_config_summary_registration_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?redirect_uris:string list ->
+    ?scope:string ->
+    ?token_endpoint_auth_method:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. *)
@@ -200,6 +238,17 @@ module List_result_item_servers_item_auth_config_summary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_mode:List_result_item_servers_item_auth_config_summary_auth_mode.t ->
+    ?client_secret_version:float ->
+    ?config:List_result_item_servers_item_auth_config_summary_config.t ->
+    ?has_client_secret:bool ->
+    ?registration_info:
+      List_result_item_servers_item_auth_config_summary_registration_info.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Authentication method used to connect to the upstream MCP server. *)
@@ -254,6 +303,16 @@ module List_result_item_servers_item_error_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cause:string ->
+    ?is_upstream:bool ->
+    ?mcp_code:float ->
+    ?retryable:bool ->
+    ?status_code:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Current sync state of the server *)
@@ -295,6 +354,19 @@ module List_result_item_servers_item_updated_prompts_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    name:string ->
+    ?portal_alias:string ->
+    ?portal_description:string ->
+    ?portal_enabled:bool ->
+    ?server_alias:string ->
+    ?server_description:string ->
+    ?server_enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [servers] member of {!List_result_item.t}. *)
@@ -363,6 +435,37 @@ Example: [ready]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_config_summary:List_result_item_servers_item_auth_config_summary.t ->
+    auth_type:List_result_item_servers_item_auth_type.t ->
+    ?authentication_status:List_result_item_servers_item_authentication_status.t ->
+    ?created_at:string ->
+    ?created_by:string ->
+    ?default_disabled:bool ->
+    ?description:string ->
+    ?error:string ->
+    ?error_details:List_result_item_servers_item_error_details.t ->
+    hostname:string ->
+    id:string ->
+    ?is_shared_oauth_callback_enabled:bool ->
+    ?last_successful_sync:string ->
+    ?last_synced:string ->
+    ?modified_at:string ->
+    ?modified_by:string ->
+    name:string ->
+    ?on_behalf:bool ->
+    ?prompts:Jsont.json list ->
+    ?registered_at:string ->
+    ?secure_web_gateway:bool ->
+    server_id:string ->
+    ?status:List_result_item_servers_item_status.t ->
+    ?tools:Jsont.json list ->
+    ?updated_prompts:List_result_item_servers_item_updated_prompts_item.t list ->
+    ?updated_tools:List_result_item_servers_item_updated_prompts_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -407,6 +510,23 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_code_mode:bool ->
+    ?code_mode:List_result_item_code_mode.t ->
+    ?created_at:string ->
+    ?created_by:string ->
+    ?description:string ->
+    hostname:string ->
+    id:string ->
+    ?modified_at:string ->
+    ?modified_by:string ->
+    name:string ->
+    ?secure_web_gateway:bool ->
+    servers:List_result_item_servers_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [updated_prompts] member of {!Create_body_servers_item.t}. *)
@@ -425,6 +545,15 @@ Example: [my-custom-alias]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alias:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [servers] member of {!Create_body.t}. *)
@@ -447,6 +576,16 @@ Example: [my-mcp-server]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_disabled:bool ->
+    ?on_behalf:bool ->
+    server_id:string ->
+    ?updated_prompts:Create_body_servers_item_updated_prompts_item.t list ->
+    ?updated_tools:Create_body_servers_item_updated_prompts_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -488,6 +627,19 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_code_mode:bool ->
+    ?code_mode:List_result_item_code_mode.t ->
+    ?description:string ->
+    hostname:string ->
+    id:string ->
+    name:string ->
+    ?secure_web_gateway:bool ->
+    ?servers:Create_body_servers_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -532,7 +684,27 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_code_mode:bool ->
+    ?code_mode:List_result_item_code_mode.t ->
+    ?created_at:string ->
+    ?created_by:string ->
+    ?description:string ->
+    hostname:string ->
+    id:string ->
+    ?modified_at:string ->
+    ?modified_by:string ->
+    name:string ->
+    ?secure_web_gateway:bool ->
+    servers:List_result_item_servers_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Read_result = Create_result
+(** Response of {!val-read}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -569,7 +741,22 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_code_mode:bool ->
+    ?code_mode:List_result_item_code_mode.t ->
+    ?description:string ->
+    ?hostname:string ->
+    ?name:string ->
+    ?secure_web_gateway:bool ->
+    ?servers:Create_body_servers_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
@@ -612,6 +799,22 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_code_mode:bool ->
+    ?code_mode:List_result_item_code_mode.t ->
+    ?created_at:string ->
+    ?created_by:string ->
+    ?description:string ->
+    hostname:string ->
+    id:string ->
+    ?modified_at:string ->
+    ?modified_by:string ->
+    name:string ->
+    ?secure_web_gateway:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [source] member of {!Resolve_oauth_redirect_uri_result.t}. *)
@@ -640,6 +843,13 @@ module Resolve_oauth_redirect_uri_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    redirect_uri:string ->
+    source:Resolve_oauth_redirect_uri_result_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -678,7 +888,7 @@ val account_tool_call_analytics :
   ?days:int ->
   ?response_status:Tool_call_analytics_response_status.t ->
   unit ->
-  Tool_call_analytics_result.t Cloudflare_runtime.op
+  Account_tool_call_analytics_result.t Cloudflare_runtime.op
 (** Account-global MCP tool-call timeseries.
 
 Returns daily or monthly tool-call counts across the account.
@@ -728,10 +938,7 @@ Creates a new MCP portal. Each account supports up to 50 portals, including disa
 {b Plans:} business, enterprise, free, pro. *)
 
 val read :
-  id:string ->
-  account_id:string ->
-  unit ->
-  Create_result.t Cloudflare_runtime.op
+  account_id:string -> id:string -> unit -> Read_result.t Cloudflare_runtime.op
 (** Read details of an MCP Portal.
 
 Read the details of a single MCP Portal, including its configured servers.
@@ -745,11 +952,11 @@ Read the details of a single MCP Portal, including its configured servers.
 @param id Unique identifier for the MCP portal. *)
 
 val update :
-  id:string ->
   account_id:string ->
+  id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update an MCP Portal.
 
 Updates an MCP portal configuration.
@@ -780,9 +987,9 @@ Deletes an MCP portal from the account.
 @param id Unique identifier for the MCP portal. *)
 
 val resolve_oauth_redirect_uri :
+  account_id:string ->
   portal_id:string ->
   server_id:string ->
-  account_id:string ->
   unit ->
   Resolve_oauth_redirect_uri_result.t Cloudflare_runtime.op
 (** Resolve an MCP server OAuth redirect URI.

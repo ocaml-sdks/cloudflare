@@ -23,6 +23,9 @@ module Preview_observability_agents = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.persist)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?head_sampling_rate ?persist () =
+    { enabled; head_sampling_rate; persist }
 end
 
 module Preview_observability_issues = struct
@@ -35,6 +38,8 @@ module Preview_observability_issues = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Preview_observability_logs = struct
@@ -67,6 +72,10 @@ module Preview_observability_logs = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.persist)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destinations ?enabled ?head_sampling_rate ?invocation_logs ?persist
+      () =
+    { destinations; enabled; head_sampling_rate; invocation_logs; persist }
 end
 
 module Preview_observability_traces = struct
@@ -95,6 +104,9 @@ module Preview_observability_traces = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.persist)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destinations ?enabled ?head_sampling_rate ?persist () =
+    { destinations; enabled; head_sampling_rate; persist }
 end
 
 module Preview_observability = struct
@@ -153,6 +165,18 @@ module Preview_observability = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?agents ?enabled ?head_sampling_rate ?issues ?logs
+      ?redact_query_string ?traces () =
+    {
+      agents;
+      enabled;
+      head_sampling_rate;
+      issues;
+      logs;
+      redact_query_string;
+      traces;
+    }
 end
 
 module Preview_tail_consumers_item = struct
@@ -163,6 +187,8 @@ module Preview_tail_consumers_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
 end
 
 module Preview = struct
@@ -241,6 +267,23 @@ module Preview = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_on = "") ?deployed_on ?(id = "") ~logpush ~name
+      ~observability ?(slug = "") ~tags ~tail_consumers ?(updated_on = "")
+      ?(urls = []) () =
+    {
+      created_on;
+      deployed_on;
+      id;
+      logpush;
+      name;
+      observability;
+      slug;
+      tags;
+      tail_consumers;
+      updated_on;
+      urls;
+    }
 end
 
 module List_order_by = struct
@@ -358,7 +401,26 @@ module Create_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_on = "") ?deployed_on ?(id = "") ~logpush ~name
+      ~observability ?(slug = "") ~tags ~tail_consumers ?(updated_on = "")
+      ?(urls = []) () =
+    {
+      created_on;
+      deployed_on;
+      id;
+      logpush;
+      name;
+      observability;
+      slug;
+      tags;
+      tail_consumers;
+      updated_on;
+      urls;
+    }
 end
+
+module Update_body = Create_body
 
 module Edit_body = struct
   type t = {
@@ -436,6 +498,23 @@ module Edit_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_on = "") ?deployed_on ?(id = "") ~logpush ~name
+      ~observability ?(slug = "") ~tags ~tail_consumers ?(updated_on = "")
+      ?(urls = []) () =
+    {
+      created_on;
+      deployed_on;
+      id;
+      logpush;
+      name;
+      observability;
+      slug;
+      tags;
+      tail_consumers;
+      updated_on;
+      urls;
+    }
 end
 
 let list ~account_id ~worker_id ?page ?per_page ?order_by ?order ?slug ?name ()
@@ -527,7 +606,7 @@ let update ~account_id ~worker_id ~preview_id ?ignore_base_config ~body () =
            Cloudflare_runtime.Query.opt "ignore_base_config"
              Stdlib.string_of_bool ignore_base_config;
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Preview.jsont))
     ()

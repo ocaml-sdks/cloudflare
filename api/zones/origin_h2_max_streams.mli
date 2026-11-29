@@ -27,6 +27,9 @@ Example: [50]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> ?modified_on:string -> ?value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -40,6 +43,9 @@ Example: [50]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -19,6 +19,9 @@ module Track_config_layer : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?file_name_prefix:string -> ?media_kind:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-start}. *)
@@ -33,6 +36,14 @@ module Start_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?layers:Track_config_layer.t Cloudflare_runtime.String_map.t ->
+    meeting_id:string ->
+    ?user_ids:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

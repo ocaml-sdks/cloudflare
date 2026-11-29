@@ -10,6 +10,8 @@ module Access_check_result = struct
     |> Jsont.Object.mem "allowed" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.allowed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~allowed () = { allowed }
 end
 
 let access_check ~account_id () =

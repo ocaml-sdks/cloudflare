@@ -14,6 +14,9 @@ module Activate_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-close}. *)
@@ -22,6 +25,9 @@ module Close_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -39,6 +45,18 @@ module List_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?devtools_frontend_url:string ->
+    id:string ->
+    ?title:string ->
+    type_:string ->
+    url:string ->
+    ?web_socket_debugger_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -56,15 +74,30 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?devtools_frontend_url:string ->
+    id:string ->
+    ?title:string ->
+    type_:string ->
+    url:string ->
+    ?web_socket_debugger_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Create_response = Get_response
+(** Response of {!val-create}. *)
 
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val activate :
-  session_id:string ->
   account_id:string ->
+  session_id:string ->
   target_id:string ->
   unit ->
   Activate_response.t Cloudflare_runtime.op
@@ -78,15 +111,15 @@ Activates (brings to front) a specific browser target by its ID.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param session_id Browser session ID.
-
 @param account_id Account ID.
+
+@param session_id Browser session ID.
 
 @param target_id Target ID to activate. *)
 
 val close :
-  session_id:string ->
   account_id:string ->
+  session_id:string ->
   target_id:string ->
   unit ->
   Close_response.t Cloudflare_runtime.op
@@ -100,9 +133,9 @@ Closes a specific browser target (tab, page, etc.) by its ID. Returns 'Target is
 
 {b Plans:} business, enterprise, free, pro.
 
-@param session_id Browser session ID.
-
 @param account_id Account ID.
+
+@param session_id Browser session ID.
 
 @param target_id Target ID to close. *)
 
@@ -156,7 +189,7 @@ val create :
   ?url:string ->
   ?live_view_url_expires_in_ms:float ->
   unit ->
-  Get_response.t Cloudflare_runtime.op
+  Create_response.t Cloudflare_runtime.op
 (** Open a new browser tab.
 
 Opens a new tab in the browser. Optionally specify a URL to navigate to.

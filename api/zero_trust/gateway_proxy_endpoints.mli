@@ -16,6 +16,9 @@ module Proxy_endpoint_ip : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ips:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [kind = \"ip\"] in {!Proxy_endpoints.t}."]
 
@@ -45,6 +48,17 @@ Example: [oli3n9zkz5.proxy.cloudflare-gateway.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?id:string ->
+    name:string ->
+    ?subdomain:string ->
+    ?updated_at:string ->
+    kind:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order_by] parameter of {!val-list}. *)
@@ -101,6 +115,9 @@ Example: [Devops team]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> kind:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -116,6 +133,9 @@ Example: [Devops team]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ips:string list -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -182,8 +202,8 @@ Create a new Zero Trust Gateway proxy endpoint.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val get :
-  proxy_endpoint_id:string ->
   account_id:string ->
+  proxy_endpoint_id:string ->
   unit ->
   Proxy_endpoints.t Cloudflare_runtime.op
 (** Get a proxy endpoint.
@@ -197,8 +217,8 @@ Get a single Zero Trust Gateway proxy endpoint.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val edit :
-  proxy_endpoint_id:string ->
   account_id:string ->
+  proxy_endpoint_id:string ->
   body:Edit_body.t ->
   unit ->
   Proxy_endpoints.t Cloudflare_runtime.op
@@ -213,8 +233,8 @@ Update a configured Zero Trust Gateway proxy endpoint.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val delete :
-  proxy_endpoint_id:string ->
   account_id:string ->
+  proxy_endpoint_id:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete a proxy endpoint.

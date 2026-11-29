@@ -94,6 +94,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expected_disposition)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destination ?expected_disposition () =
+    { destination; expected_disposition }
 end
 
 module Move_response_item = struct
@@ -160,6 +163,20 @@ module Move_response_item = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completed_at ?completed_timestamp ?destination ?item_count
+      ?message_id ?operation ?recipient ?status ~success () =
+    {
+      completed_at;
+      completed_timestamp;
+      destination;
+      item_count;
+      message_id;
+      operation;
+      recipient;
+      status;
+      success;
+    }
 end
 
 let create ~account_id ~investigate_id ~body () =

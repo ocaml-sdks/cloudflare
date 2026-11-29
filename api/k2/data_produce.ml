@@ -18,6 +18,8 @@ module K2_produce_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ?headers () = { content; headers }
 end
 
 module K2_produce_request = struct
@@ -30,6 +32,8 @@ module K2_produce_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.records)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~records () = { records }
 end
 
 let records ~body () =

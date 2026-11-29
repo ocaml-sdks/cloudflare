@@ -14,6 +14,8 @@ module Sensitivity_level_template = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~name () = { description; name }
 end
 
 module Sensitivity_group_template = struct
@@ -40,6 +42,8 @@ module Sensitivity_group_template = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~id ~levels ~name () = { description; id; levels; name }
 end
 
 let list ~account_id () =

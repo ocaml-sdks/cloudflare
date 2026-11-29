@@ -44,6 +44,20 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?is_recent:bool ->
+    ?is_regex:bool ->
+    ?is_similarity:bool ->
+    ?last_modified:string ->
+    ?modified_at:string ->
+    ?pattern:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)
@@ -116,6 +130,20 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?is_recent:bool ->
+    ?is_regex:bool ->
+    ?is_similarity:bool ->
+    ?last_modified:string ->
+    ?modified_at:string ->
+    ?pattern:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [deletes] member of {!Bulk_apply_body.t}. *)
@@ -129,6 +157,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A trusted email domain. *)
@@ -167,6 +198,20 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?created_at:string ->
+    id:string ->
+    ?is_recent:bool ->
+    ?is_regex:bool ->
+    ?is_similarity:bool ->
+    ?last_modified:string ->
+    ?modified_at:string ->
+    ?pattern:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A trusted email domain. *)
@@ -205,6 +250,20 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?created_at:string ->
+    id:string ->
+    ?is_recent:bool ->
+    ?is_regex:bool ->
+    ?is_similarity:bool ->
+    ?last_modified:string ->
+    ?modified_at:string ->
+    ?pattern:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_apply}. *)
@@ -222,6 +281,15 @@ module Bulk_apply_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deletes:Bulk_apply_body_deletes_item.t list ->
+    patches:Bulk_apply_body_patches_item.t list ->
+    posts:Create_trusted_domain.t list ->
+    puts:Bulk_apply_body_puts_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -235,6 +303,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_apply}. *)
@@ -248,6 +319,15 @@ module Bulk_apply_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?deletes:Deleted_trusted_domain.t list ->
+    ?patches:Trusted_domain.t list ->
+    ?posts:Trusted_domain.t list ->
+    ?puts:Trusted_domain.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A trusted email domain. *)
@@ -286,6 +366,20 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?is_recent:bool ->
+    ?is_regex:bool ->
+    ?is_similarity:bool ->
+    ?last_modified:string ->
+    ?modified_at:string ->
+    ?pattern:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

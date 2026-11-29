@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module List_response_1 = struct
+module List_response_with_errors = struct
   type t = {
     errors : Jsont.json list;
     messages : string list;
@@ -11,7 +11,7 @@ module List_response_1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_1"
+    Jsont.Object.map ~kind:"List_response_with_errors"
       (fun errors messages result success ->
         { errors; messages; result; success })
     |> Jsont.Object.mem "errors"
@@ -29,24 +29,29 @@ module List_response_1 = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~messages ~result ~success () =
+    { errors; messages; result; success }
 end
 
-module List_response_2 = struct
+module List_response_with_data = struct
   type t = { data : Jsont.json list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_2" (fun data -> { data })
+    Jsont.Object.map ~kind:"List_response_with_data" (fun data -> { data })
     |> Jsont.Object.mem "data"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data () = { data }
 end
 
 module List_response = struct
   type t =
-    | List_response_1 of List_response_1.t
-    | List_response_2 of List_response_2.t
+    | With_errors of List_response_with_errors.t
+    | With_data of List_response_with_data.t
     | Other of Jsont.json
 
   let jsont =
@@ -58,19 +63,19 @@ module List_response = struct
             (Cloudflare_runtime.Untagged.Object
                ( [ "errors"; "messages"; "result"; "success" ],
                  [ "success"; "result"; "errors"; "messages" ] ))
-            List_response_1.jsont
-            (fun x -> List_response_1 x);
+            List_response_with_errors.jsont
+            (fun x -> With_errors x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "data" ], [ "data" ]))
-            List_response_2.jsont
-            (fun x -> List_response_2 x);
+            List_response_with_data.jsont
+            (fun x -> With_data x);
         ]
     in
     let enc = function
-      | List_response_1 x ->
-          Cloudflare_runtime.Untagged.encode List_response_1.jsont x
-      | List_response_2 x ->
-          Cloudflare_runtime.Untagged.encode List_response_2.jsont x
+      | With_errors x ->
+          Cloudflare_runtime.Untagged.encode List_response_with_errors.jsont x
+      | With_data x ->
+          Cloudflare_runtime.Untagged.encode List_response_with_data.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"List_response" ~dec ~enc Jsont.json

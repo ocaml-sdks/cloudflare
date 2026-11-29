@@ -95,6 +95,10 @@ Example: [cloudflare_oauth_client_publisher=example]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?status:Oauth_client_uri_verification_status.t -> ?text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Visibility of the OAuth client. *)
@@ -209,6 +213,31 @@ Example: [private]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_cors_origins:string list ->
+    ?client_name:string ->
+    ?client_uri:string ->
+    ?grant_types:Oauth_client_grant_types_item.t list ->
+    ?logo_uri:string ->
+    ?optional_scopes:string list ->
+    ?policy_uri:string ->
+    ?post_logout_redirect_uris:string list ->
+    ?redirect_uris:string list ->
+    ?response_types:Oauth_client_response_types_item.t list ->
+    ?scopes:string list ->
+    ?token_endpoint_auth_method:Oauth_client_token_endpoint_auth_method.t ->
+    ?tos_uri:string ->
+    ?client_id:string ->
+    ?client_uri_verification:Oauth_client_uri_verification.t ->
+    ?created_at:string ->
+    ?has_rotated_secret:bool ->
+    ?promoted_at:string ->
+    ?updated_at:string ->
+    visibility:Oauth_client_visibility.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Fields shared by OAuth client responses and create/update requests. *)
@@ -279,6 +308,24 @@ Example: [https://example.com/tos]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_cors_origins:string list ->
+    client_name:string ->
+    ?client_uri:string ->
+    grant_types:Oauth_client_grant_types_item.t list ->
+    ?logo_uri:string ->
+    ?optional_scopes:string list ->
+    ?policy_uri:string ->
+    ?post_logout_redirect_uris:string list ->
+    redirect_uris:string list ->
+    response_types:Oauth_client_response_types_item.t list ->
+    scopes:string list ->
+    token_endpoint_auth_method:Oauth_client_token_endpoint_auth_method.t ->
+    ?tos_uri:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An OAuth client response that includes the client secret. Only returned on client creation. *)
@@ -380,6 +427,32 @@ Example: [cf-oauth-secret-example]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_cors_origins:string list ->
+    ?client_name:string ->
+    ?client_uri:string ->
+    ?grant_types:Oauth_client_grant_types_item.t list ->
+    ?logo_uri:string ->
+    ?optional_scopes:string list ->
+    ?policy_uri:string ->
+    ?post_logout_redirect_uris:string list ->
+    ?redirect_uris:string list ->
+    ?response_types:Oauth_client_response_types_item.t list ->
+    ?scopes:string list ->
+    ?token_endpoint_auth_method:Oauth_client_token_endpoint_auth_method.t ->
+    ?tos_uri:string ->
+    ?client_id:string ->
+    ?client_uri_verification:Oauth_client_uri_verification.t ->
+    ?created_at:string ->
+    ?has_rotated_secret:bool ->
+    ?promoted_at:string ->
+    ?updated_at:string ->
+    visibility:Oauth_client_visibility.t ->
+    ?client_secret:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Partial update request for an OAuth client. Only include fields you want to update. *)
@@ -455,6 +528,25 @@ Example: [public]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_cors_origins:string list ->
+    ?client_name:string ->
+    ?client_uri:string ->
+    ?grant_types:Oauth_client_grant_types_item.t list ->
+    ?logo_uri:string ->
+    ?optional_scopes:string list ->
+    ?policy_uri:string ->
+    ?post_logout_redirect_uris:string list ->
+    ?redirect_uris:string list ->
+    ?response_types:Oauth_client_response_types_item.t list ->
+    ?scopes:string list ->
+    ?token_endpoint_auth_method:Oauth_client_token_endpoint_auth_method.t ->
+    ?tos_uri:string ->
+    ?visibility:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -467,6 +559,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-rotate_secret}. *)
@@ -480,7 +575,13 @@ Example: [cf-oauth-secret-new-example]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?client_secret:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Delete_rotated_secret_result = Delete_result
+(** Response of {!val-delete_rotated_secret}. *)
 
 (** {1 Operations}
 
@@ -600,7 +701,7 @@ val delete_rotated_secret :
   account_id:string ->
   oauth_client_id:string ->
   unit ->
-  Delete_result.t option Cloudflare_runtime.op
+  Delete_rotated_secret_result.t option Cloudflare_runtime.op
 (** Delete Rotated OAuth Client Secret.
 
 Removes the old client secret after a rotation, keeping only the new one. Use this after you have updated your client configuration to use the new secret. The [has_rotated_secret] field on the client indicates whether there is an old secret to delete.

@@ -11,6 +11,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content () = { content }
 end
 
 let get ~account_id ~transformer_id ?version_id () =

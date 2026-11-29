@@ -66,6 +66,19 @@ Example: [2019-10-28T18:11:23.37411Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?certificate:string ->
+    ?expires_on:string ->
+    ?id:string ->
+    ?issuer:string ->
+    ?serial_number:string ->
+    ?signature:string ->
+    ?status:Status_9.t ->
+    ?uploaded_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -77,6 +90,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificate:string -> private_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -129,8 +145,8 @@ Upload a certificate to be used for client authentication on a hostname. 10 host
 @param zone_id Identifier. *)
 
 val get :
-  certificate_id:string ->
   zone_id:string ->
+  certificate_id:string ->
   unit ->
   Certificate_object_2.t Cloudflare_runtime.op
 (** Get the Hostname Client Certificate.
@@ -143,13 +159,13 @@ Get the certificate by ID to be used for client authentication on a hostname.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param certificate_id Certificate identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param certificate_id Certificate identifier tag. *)
 
 val delete :
-  certificate_id:string ->
   zone_id:string ->
+  certificate_id:string ->
   unit ->
   Certificate_object_2.t Cloudflare_runtime.op
 (** Delete Hostname Client Certificate.
@@ -162,6 +178,6 @@ Removes a client certificate used for authenticated origin pulls on a specific h
 
 {b Plans:} business, enterprise, free, pro.
 
-@param certificate_id Certificate identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param certificate_id Certificate identifier tag. *)

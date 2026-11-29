@@ -93,6 +93,9 @@ module Maintenance_run_operation = struct
     |> Jsont.Object.mem "status" Maintenance_run_operation_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~duration_ms ?error_code ?metrics ~operation ~status () =
+    { duration_ms; error_code; metrics; operation; status }
 end
 
 module Maintenance_run_record_status = struct
@@ -205,6 +208,23 @@ module Maintenance_run_record = struct
     |> Jsont.Object.mem "status" Maintenance_run_record_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completed_at ~configuration_type ?customer_message ?duration_ms
+      ~operation_results ?outcome ?primary_error_code ?request_id ~run_id
+      ~started_at ~status () =
+    {
+      completed_at;
+      configuration_type;
+      customer_message;
+      duration_ms;
+      operation_results;
+      outcome;
+      primary_error_code;
+      request_id;
+      run_id;
+      started_at;
+      status;
+    }
 end
 
 module Maintenance_runs_response = struct
@@ -224,6 +244,8 @@ module Maintenance_runs_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.runs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?next_page_token ~runs () = { next_page_token; runs }
 end
 
 let list ~account_id ~bucket_name ~namespace ~table_name ?page_size ?page_token

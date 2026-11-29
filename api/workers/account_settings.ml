@@ -16,6 +16,9 @@ module Account_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.green_compute)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_usage_model ?green_compute () =
+    { default_usage_model; green_compute }
 end
 
 let get ~account_id () =

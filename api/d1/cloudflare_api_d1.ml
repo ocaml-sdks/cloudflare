@@ -82,6 +82,19 @@ module Database_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?file_size ?jurisdiction ?name ?num_tables
+      ?recommendation_count ?uuid ?version () =
+    {
+      created_at;
+      file_size;
+      jurisdiction;
+      name;
+      num_tables;
+      recommendation_count;
+      uuid;
+      version;
+    }
 end
 
 module List_fields_item = struct
@@ -195,6 +208,8 @@ module Read_replication_details_for_request = struct
     |> Jsont.Object.mem "mode" Read_replication_details_for_request_mode.jsont
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Create_body = struct
@@ -223,6 +238,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.read_replication)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?jurisdiction ~name ?primary_location_hint ?read_replication () =
+    { jurisdiction; name; primary_location_hint; read_replication }
 end
 
 module Read_replication_details_for_response_mode = struct
@@ -252,6 +270,8 @@ module Read_replication_details_for_response = struct
     |> Jsont.Object.mem "mode" Read_replication_details_for_response_mode.jsont
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Database_details_response = struct
@@ -315,6 +335,19 @@ module Database_details_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?file_size ?jurisdiction ?name ?num_tables
+      ?read_replication ?uuid ?version () =
+    {
+      created_at;
+      file_size;
+      jurisdiction;
+      name;
+      num_tables;
+      read_replication;
+      uuid;
+      version;
+    }
 end
 
 module Get_fields_item = struct
@@ -368,6 +401,8 @@ module Database_update_request_body = struct
          Read_replication_details_for_request.jsont ~enc:(fun (r : t) ->
            r.read_replication)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~read_replication () = { read_replication }
 end
 
 module Database_update_partial_request_body = struct
@@ -381,6 +416,8 @@ module Database_update_partial_request_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.read_replication)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?read_replication () = { read_replication }
 end
 
 module Export_body_dump_options_compatibility = struct
@@ -428,6 +465,9 @@ module Export_body_dump_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tables)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?compatibility ?no_data ?no_schema ?tables () =
+    { compatibility; no_data; no_schema; tables }
 end
 
 module Export_body = struct
@@ -452,6 +492,9 @@ module Export_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.output_format)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?current_bookmark ?dump_options ~output_format () =
+    { current_bookmark; dump_options; output_format }
 end
 
 module Export_result_result = struct
@@ -467,6 +510,8 @@ module Export_result_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.signed_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?filename ?signed_url () = { filename; signed_url }
 end
 
 module Export_result_status = struct
@@ -525,6 +570,9 @@ module Export_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?at_bookmark ?error ?messages ?result ?status ?success ?type_ () =
+    { at_bookmark; error; messages; result; status; success; type_ }
 end
 
 module Import_body_Init = struct
@@ -535,6 +583,8 @@ module Import_body_Init = struct
     |> Jsont.Object.mem "etag" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.etag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~etag () = { etag }
 end
 
 module Import_body_Ingest = struct
@@ -548,6 +598,8 @@ module Import_body_Ingest = struct
     |> Jsont.Object.mem "filename" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~etag ~filename () = { etag; filename }
 end
 
 module Import_body_Poll = struct
@@ -560,6 +612,8 @@ module Import_body_Poll = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.current_bookmark)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~current_bookmark () = { current_bookmark }
 end
 
 module Import_body = struct
@@ -609,6 +663,8 @@ module Import_body = struct
          Jsont.Object.Case.
            [ make case_Init; make case_Ingest; make case_Poll; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~action () = { action }
 end
 
 module Served_by_region = struct
@@ -647,6 +703,8 @@ module Query_meta_timings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sql_duration_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?sql_duration_ms () = { sql_duration_ms }
 end
 
 module Query_meta = struct
@@ -726,6 +784,23 @@ module Query_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?changed_db ?changes ?duration ?last_row_id ?rows_read ?rows_written
+      ?served_by_colo ?served_by_primary ?served_by_region ?size_after ?timings
+      () =
+    {
+      changed_db;
+      changes;
+      duration;
+      last_row_id;
+      rows_read;
+      rows_written;
+      served_by_colo;
+      served_by_primary;
+      served_by_region;
+      size_after;
+      timings;
+    }
 end
 
 module Import_result_result = struct
@@ -749,6 +824,9 @@ module Import_result_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.num_queries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?final_bookmark ?meta ?num_queries () =
+    { final_bookmark; meta; num_queries }
 end
 
 module Import_result = struct
@@ -817,6 +895,20 @@ module Import_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upload_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?at_bookmark ?error ?filename ?messages ?result ?status ?success
+      ?type_ ?upload_url () =
+    {
+      at_bookmark;
+      error;
+      filename;
+      messages;
+      result;
+      status;
+      success;
+      type_;
+      upload_url;
+    }
 end
 
 module Single_query = struct
@@ -831,6 +923,8 @@ module Single_query = struct
     |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?params ~sql () = { params; sql }
 end
 
 module Batch_query_multiple_queries = struct
@@ -844,12 +938,14 @@ module Batch_query_multiple_queries = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.batch)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~batch () = { batch }
 end
 
 module Batch_query = struct
   type t =
     | Single_query of Single_query.t
-    | Batch_query_multiple_queries of Batch_query_multiple_queries.t
+    | Multiple_queries of Batch_query_multiple_queries.t
     | Other of Jsont.json
 
   let jsont =
@@ -864,13 +960,13 @@ module Batch_query = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "batch" ], [ "batch" ]))
             Batch_query_multiple_queries.jsont
-            (fun x -> Batch_query_multiple_queries x);
+            (fun x -> Multiple_queries x);
         ]
     in
     let enc = function
       | Single_query x ->
           Cloudflare_runtime.Untagged.encode Single_query.jsont x
-      | Batch_query_multiple_queries x ->
+      | Multiple_queries x ->
           Cloudflare_runtime.Untagged.encode Batch_query_multiple_queries.jsont
             x
       | Other j -> j
@@ -899,6 +995,8 @@ module Query_result_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?meta ?results ?success () = { meta; results; success }
 end
 
 module Raw_result_response_results_rows_item_item = struct
@@ -951,6 +1049,8 @@ module Raw_result_response_results = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?columns ?rows () = { columns; rows }
 end
 
 module Raw_result_response = struct
@@ -974,6 +1074,8 @@ module Raw_result_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?meta ?results ?success () = { meta; results; success }
 end
 
 module Undelete_body = struct
@@ -985,6 +1087,8 @@ module Undelete_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.new_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?new_name () = { new_name }
 end
 
 let list ~account_id ?name ?page ?per_page ?fields () =

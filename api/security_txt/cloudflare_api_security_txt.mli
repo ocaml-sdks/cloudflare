@@ -52,6 +52,20 @@ Example: [en, es, fr]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?acknowledgments:string list ->
+    ?canonical:string list ->
+    contact:string list ->
+    ?enabled:bool ->
+    ?encryption:string list ->
+    expires:string ->
+    ?hiring:string list ->
+    ?policy:string list ->
+    ?preferred_languages:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

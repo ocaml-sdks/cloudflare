@@ -14,6 +14,9 @@ module S3_like_creds_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : access_key_id:string -> secret_access_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module S3_source_schema : sig
@@ -26,6 +29,14 @@ module S3_source_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?endpoint:string ->
+    ?region:string ->
+    secret:S3_like_creds_schema.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [vendor = \"s3\"] in {!Source_job_schema.t}."]
 
@@ -35,6 +46,9 @@ module Gcs_like_creds_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : client_email:string -> private_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Gcs_source_schema : sig
@@ -42,6 +56,9 @@ module Gcs_source_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : secret:Gcs_like_creds_schema.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [vendor = \"gcs\"] in {!Source_job_schema.t}."]
@@ -73,6 +90,10 @@ module R2_source_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?jurisdiction:Jurisdiction.t -> secret:S3_like_creds_schema.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [vendor = \"r2\"] in {!Source_job_schema.t}."]
 
@@ -95,6 +116,15 @@ module Source_job_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bucket:string ->
+    ?keys:string list ->
+    ?path_prefix:string ->
+    vendor:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [connectivityStatus] member of {!Connectivity_response.t}. *)
@@ -122,6 +152,12 @@ module Connectivity_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?connectivity_status:Connectivity_response_connectivity_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-target}. *)
@@ -135,6 +171,15 @@ module R2_target_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bucket:string ->
+    ?jurisdiction:Jurisdiction.t ->
+    secret:S3_like_creds_schema.t ->
+    vendor:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

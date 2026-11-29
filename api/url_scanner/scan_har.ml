@@ -15,6 +15,8 @@ module Get_result_har_log_creator = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~comment ~name ~version () = { comment; name; version }
 end
 
 module Get_result_har_log_entries_item_request_headers_item = struct
@@ -29,6 +31,8 @@ module Get_result_har_log_entries_item_request_headers_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Get_result_har_log_entries_item_request = struct
@@ -64,6 +68,9 @@ module Get_result_har_log_entries_item_request = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~body_size ~headers ~headers_size ~http_version ~method_ ~url () =
+    { body_size; headers; headers_size; http_version; method_; url }
 end
 
 module Get_result_har_log_entries_item_response_content = struct
@@ -80,6 +87,8 @@ module Get_result_har_log_entries_item_response_content = struct
     |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?compression ~mime_type ~size () = { compression; mime_type; size }
 end
 
 module Get_result_har_log_entries_item_response_headers_item = struct
@@ -94,6 +103,8 @@ module Get_result_har_log_entries_item_response_headers_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Get_result_har_log_entries_item_response = struct
@@ -162,6 +173,20 @@ module Get_result_har_log_entries_item_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.status_text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~transfer_size ~body_size ~content ~headers ~headers_size
+      ~http_version ~redirect_url ~status ~status_text () =
+    {
+      transfer_size;
+      body_size;
+      content;
+      headers;
+      headers_size;
+      http_version;
+      redirect_url;
+      status;
+      status_text;
+    }
 end
 
 module Get_result_har_log_entries_item = struct
@@ -253,6 +278,26 @@ module Get_result_har_log_entries_item = struct
     |> Jsont.Object.mem "time" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~initial_priority ~initiator_type ~priority ~request_id ~request_time
+      ~resource_type ~cache ~connection ~pageref ~request ~response
+      ~server_ip_address ~started_date_time ~time () =
+    {
+      initial_priority;
+      initiator_type;
+      priority;
+      request_id;
+      request_time;
+      resource_type;
+      cache;
+      connection;
+      pageref;
+      request;
+      response;
+      server_ip_address;
+      started_date_time;
+      time;
+    }
 end
 
 module Get_result_har_log_pages_item_page_timings = struct
@@ -267,6 +312,8 @@ module Get_result_har_log_pages_item_page_timings = struct
     |> Jsont.Object.mem "onLoad" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.on_load)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~on_content_load ~on_load () = { on_content_load; on_load }
 end
 
 module Get_result_har_log_pages_item = struct
@@ -292,6 +339,9 @@ module Get_result_har_log_pages_item = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~page_timings ~started_date_time ~title () =
+    { id; page_timings; started_date_time; title }
 end
 
 module Get_result_har_log = struct
@@ -321,6 +371,9 @@ module Get_result_har_log = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~creator ~entries ~pages ~version () =
+    { creator; entries; pages; version }
 end
 
 module Get_result_har = struct
@@ -331,6 +384,8 @@ module Get_result_har = struct
     |> Jsont.Object.mem "log" Get_result_har_log.jsont ~enc:(fun (r : t) ->
         r.log)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~log () = { log }
 end
 
 module Get_result = struct
@@ -340,9 +395,11 @@ module Get_result = struct
     Jsont.Object.map ~kind:"Get_result" (fun har -> { har })
     |> Jsont.Object.mem "har" Get_result_har.jsont ~enc:(fun (r : t) -> r.har)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~har () = { har }
 end
 
-let get ~scan_id ~account_id () =
+let get ~account_id ~scan_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

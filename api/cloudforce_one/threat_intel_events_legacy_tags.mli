@@ -14,6 +14,9 @@ module Delete_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : tags:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -22,6 +25,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -30,7 +36,13 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : tags:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Create_result = Delete_result
+(** Response of {!val-create}. *)
 
 (** {1 Operations}
 
@@ -59,7 +71,7 @@ val create :
   event_id:string ->
   body:Create_body.t ->
   unit ->
-  Delete_result.t Cloudflare_runtime.op
+  Create_result.t Cloudflare_runtime.op
 (** Add tags to an event (legacy).
 
 Legacy. Use [threat-intel tags relationships create] ([POST /events/tags/{tag_uuid}/relationships]) instead.

@@ -15,6 +15,8 @@ module Workspace_one_config_response = struct
     |> Jsont.Object.mem "client_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.client_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~api_url ~auth_url ~client_id () = { api_url; auth_url; client_id }
 end
 
 module Config_response = struct
@@ -111,6 +113,9 @@ module Device_posture_integrations = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ?id ?interval ?name ?type_ () =
+    { config; id; interval; name; type_ }
 end
 
 module Workspace_one_config_request = struct
@@ -135,6 +140,9 @@ module Workspace_one_config_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.client_secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~api_url ~auth_url ~client_id ~client_secret () =
+    { api_url; auth_url; client_id; client_secret }
 end
 
 module Crowdstrike_config_request = struct
@@ -160,6 +168,9 @@ module Crowdstrike_config_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.customer_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~api_url ~client_id ~client_secret ~customer_id () =
+    { api_url; client_id; client_secret; customer_id }
 end
 
 module Uptycs_config_request = struct
@@ -186,6 +197,9 @@ module Uptycs_config_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.customer_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~api_url ~client_key ~client_secret ~customer_id () =
+    { api_url; client_key; client_secret; customer_id }
 end
 
 module Intune_config_request = struct
@@ -204,6 +218,9 @@ module Intune_config_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.customer_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~client_id ~client_secret ~customer_id () =
+    { client_id; client_secret; customer_id }
 end
 
 module Kolide_config_request = struct
@@ -218,6 +235,8 @@ module Kolide_config_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.client_secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~client_id ~client_secret () = { client_id; client_secret }
 end
 
 module Tanium_config_request = struct
@@ -244,6 +263,9 @@ module Tanium_config_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.client_secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_client_id ?access_client_secret ~api_url ~client_secret () =
+    { access_client_id; access_client_secret; api_url; client_secret }
 end
 
 module Sentinelone_s2s_config_request = struct
@@ -258,6 +280,8 @@ module Sentinelone_s2s_config_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.client_secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~api_url ~client_secret () = { api_url; client_secret }
 end
 
 module Custom_s2s_config_request = struct
@@ -280,6 +304,9 @@ module Custom_s2s_config_request = struct
     |> Jsont.Object.mem "api_url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.api_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~access_client_id ~access_client_secret ~api_url () =
+    { access_client_id; access_client_secret; api_url }
 end
 
 module Config_request = struct
@@ -396,6 +423,8 @@ module Create_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "type" Schemas_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config ~interval ~name ~type_ () = { config; interval; name; type_ }
 end
 
 module Update_body = struct
@@ -422,6 +451,8 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ?interval ?name ?type_ () = { config; interval; name; type_ }
 end
 
 let list ~account_id () =
@@ -459,7 +490,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Device_posture_integrations.jsont))
     ()
 
-let get ~integration_id ~account_id () =
+let get ~account_id ~integration_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -474,7 +505,7 @@ let get ~integration_id ~account_id () =
          (Cloudflare_runtime.result_jsont Device_posture_integrations.jsont))
     ()
 
-let update ~integration_id ~account_id ~body () =
+let update ~account_id ~integration_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -490,7 +521,7 @@ let update ~integration_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Device_posture_integrations.jsont))
     ()
 
-let delete ~integration_id ~account_id () =
+let delete ~account_id ~integration_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

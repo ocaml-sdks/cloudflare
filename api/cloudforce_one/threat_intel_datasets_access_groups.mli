@@ -20,6 +20,16 @@ module List_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    description:string ->
+    name:string ->
+    updated_at:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -31,6 +41,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -45,6 +58,16 @@ module Create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    description:string ->
+    name:string ->
+    updated_at:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [members] member of {!Get_response.t}. *)
@@ -60,6 +83,16 @@ module Get_response_members_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    ?account_tag:string ->
+    ?created_at:string ->
+    ?updated_at:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -75,7 +108,24 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    description:string ->
+    members:Get_response_members_item.t list ->
+    name:string ->
+    updated_at:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
+
+module Update_response = Create_response
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -126,9 +176,9 @@ Returns an account group by its ID.
 val update :
   account_id:string ->
   group_id:string ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update an account group.
 
 Replaces an account group's [name] and [description].

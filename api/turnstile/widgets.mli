@@ -158,6 +158,24 @@ Example: [0x4AAF00AAAABn0R22HWm-YUc]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bot_fight_mode:bool ->
+    clearance_level:Clearance_level.t ->
+    ?created_on:string ->
+    ?deployed_via:Deployed_via.t ->
+    domains:string list ->
+    ephemeral_id:bool ->
+    ?last_modified_via:Last_modified_via.t ->
+    mode:Widget_mode.t ->
+    ?modified_on:string ->
+    name:string ->
+    offlabel:bool ->
+    region:Region.t ->
+    sitekey:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to order widgets by. *)
@@ -233,6 +251,19 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bot_fight_mode:bool ->
+    ?clearance_level:Clearance_level.t ->
+    domains:string list ->
+    ?ephemeral_id:bool ->
+    mode:Widget_mode.t ->
+    name:string ->
+    ?offlabel:bool ->
+    ?region:Region.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A Turnstile widget's detailed configuration *)
@@ -295,6 +326,25 @@ Example: [0x4AAF00AAAABn0R22HWm-YUc]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bot_fight_mode:bool ->
+    clearance_level:Clearance_level.t ->
+    ?created_on:string ->
+    ?deployed_via:Deployed_via.t ->
+    domains:string list ->
+    ephemeral_id:bool ->
+    ?last_modified_via:Last_modified_via.t ->
+    mode:Widget_mode.t ->
+    ?modified_on:string ->
+    name:string ->
+    offlabel:bool ->
+    region:Region.t ->
+    secret:string ->
+    sitekey:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -331,6 +381,18 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bot_fight_mode:bool ->
+    ?clearance_level:Clearance_level.t ->
+    domains:string list ->
+    ?ephemeral_id:bool ->
+    mode:Widget_mode.t ->
+    name:string ->
+    ?offlabel:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-rotate_secret}. *)
@@ -342,6 +404,9 @@ module Rotate_secret_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?invalidate_immediately:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

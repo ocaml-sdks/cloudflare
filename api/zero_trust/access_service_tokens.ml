@@ -92,6 +92,25 @@ module Service_tokens = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?created_at ?duration ?enabled ?expires_at ?id
+      ?last_seen_at ?leak_report_url ?leak_reported_at ?leak_reporter ?name
+      ?tags ?updated_at () =
+    {
+      client_id;
+      created_at;
+      duration;
+      enabled;
+      expires_at;
+      id;
+      last_seen_at;
+      leak_report_url;
+      leak_reported_at;
+      leak_reporter;
+      name;
+      tags;
+      updated_at;
+    }
 end
 
 module Rotate_body = struct
@@ -106,6 +125,9 @@ module Rotate_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.previous_client_secret_expires_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?previous_client_secret_expires_at () =
+    { previous_client_secret_expires_at }
 end
 
 module Rotate_result = struct
@@ -174,6 +196,20 @@ module Rotate_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?client_secret ?created_at ?duration ?enabled ?id ?name
+      ?tags ?updated_at () =
+    {
+      client_id;
+      client_secret;
+      created_at;
+      duration;
+      enabled;
+      id;
+      name;
+      tags;
+      updated_at;
+    }
 end
 
 module List_account_or_zone = struct
@@ -242,7 +278,20 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_secret_version ?duration ?enabled ~name
+      ?previous_client_secret_expires_at ?tags () =
+    {
+      client_secret_version;
+      duration;
+      enabled;
+      name;
+      previous_client_secret_expires_at;
+      tags;
+    }
 end
+
+module Create_result = Rotate_result
 
 module Update_body = struct
   type t = {
@@ -293,9 +342,20 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_secret_version ?duration ?enabled ?name
+      ?previous_client_secret_expires_at ?tags () =
+    {
+      client_secret_version;
+      duration;
+      enabled;
+      name;
+      previous_client_secret_expires_at;
+      tags;
+    }
 end
 
-let refresh ~service_token_id ~account_id () =
+let refresh ~account_id ~service_token_id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -311,7 +371,7 @@ let refresh ~service_token_id ~account_id () =
          (Cloudflare_runtime.result_jsont Service_tokens.jsont))
     ()
 
-let rotate ~service_token_id ~account_id ~body () =
+let rotate ~account_id ~service_token_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -374,10 +434,10 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Rotate_result.jsont))
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let get ~account_or_zone ~service_token_id ~account_or_zone_id () =
+let get ~account_or_zone ~account_or_zone_id ~service_token_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -395,7 +455,7 @@ let get ~account_or_zone ~service_token_id ~account_or_zone_id () =
          (Cloudflare_runtime.result_jsont Service_tokens.jsont))
     ()
 
-let update ~account_or_zone ~service_token_id ~account_or_zone_id ~body () =
+let update ~account_or_zone ~account_or_zone_id ~service_token_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -414,7 +474,7 @@ let update ~account_or_zone ~service_token_id ~account_or_zone_id ~body () =
          (Cloudflare_runtime.result_jsont Service_tokens.jsont))
     ()
 
-let delete ~account_or_zone ~service_token_id ~account_or_zone_id () =
+let delete ~account_or_zone ~account_or_zone_id ~service_token_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

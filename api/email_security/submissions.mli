@@ -102,6 +102,29 @@ module Submission : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?customer_status:Customer_status.t ->
+    ?escalated_as:Optional_submission_disposition.t ->
+    ?escalated_at:string ->
+    ?escalated_by:string ->
+    ?escalated_submission_id:string ->
+    ?original_disposition:Optional_submission_disposition.t ->
+    ?original_edf_hash:string ->
+    ?original_postfix_id:string ->
+    ?outcome:string ->
+    ?outcome_disposition:Optional_submission_disposition.t ->
+    requested_at:string ->
+    ?requested_by:string ->
+    ?requested_disposition:Optional_submission_disposition.t ->
+    ?requested_ts:string ->
+    ?status:string ->
+    ?subject:string ->
+    submission_id:string ->
+    ?type_:Submission_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] parameter of {!val-list}. *)
@@ -192,6 +215,14 @@ module Reclassification_submission : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    alert_id:string ->
+    ?escalated_submission_id:string ->
+    expected_disposition:Submission_disposition.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_body_Reclassification : sig
@@ -199,6 +230,9 @@ module Create_body_Reclassification : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : messages:Reclassification_submission.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"reclassification\"] in {!Create_body.t}."]
@@ -223,6 +257,17 @@ Example: [4Njp3P0STMz2c02Q]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?eml_content:string ->
+    ?escalated_submission_id:string ->
+    expected_disposition:Submission_disposition.t ->
+    message_id:string ->
+    postfix_id:string ->
+    recipient_emails:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_body_Missed_detection : sig
@@ -230,6 +275,9 @@ module Create_body_Missed_detection : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : messages:Missed_detection_submission.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"missed_detection\"] in {!Create_body.t}."]
@@ -247,6 +295,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [results] member of {!Create_result.t}. *)
@@ -255,6 +306,9 @@ module Submission_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : accepted:bool -> ?error:string -> id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -263,6 +317,9 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : results:Submission_result.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

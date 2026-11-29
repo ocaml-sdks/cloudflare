@@ -13,6 +13,8 @@ module Create_provider_request = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~name () = { account_id; name }
 end
 
 module Create_provider_result = struct
@@ -28,6 +30,8 @@ module Create_provider_result = struct
     |> Jsont.Object.mem "provider_id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.provider_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~name ~provider_id () = { account_id; name; provider_id }
 end
 
 let create ~account_id ~body () =

@@ -24,6 +24,10 @@ Example: [8GE8721REF]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string -> ?description:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -31,8 +35,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  list_id:string ->
   account_id:string ->
+  list_id:string ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -45,9 +49,9 @@ Fetch all items in a single Zero Trust list.
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write.
 
-@param list_id Identify the API resource with a UUID.
-
 @param account_id Specify the Cloudflare account identifier.
+
+@param list_id Identify the API resource with a UUID.
 
 @param page Page number of paginated results.
 

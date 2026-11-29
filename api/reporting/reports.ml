@@ -13,6 +13,8 @@ module List_result_item_report_settings_value_time_range = struct
     |> Jsont.Object.mem "start_time" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?end_time ?start_time () = { end_time; start_time }
 end
 
 module List_result_item_report_settings_value = struct
@@ -25,6 +27,8 @@ module List_result_item_report_settings_value = struct
          List_result_item_report_settings_value_time_range.jsont
          ~enc:(fun (r : t) -> r.time_range)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~time_range () = { time_range }
 end
 
 module List_result_item_report_settings = struct
@@ -66,6 +70,8 @@ module List_result_item_report_settings = struct
          Jsont.Object.Case.
            [ make case_Application_security_report_v1; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~value ~type_ () = { value; type_ }
 end
 
 module List_result_item = struct
@@ -136,6 +142,22 @@ module List_result_item = struct
     |> Jsont.Object.mem "scheduled_on" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.scheduled_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?generated_on ~generation_id ~policy_id ~policy_version ?reason
+      ~report_id ?report_settings ~report_status ?scheduled_for ?scheduled_on ()
+      =
+    {
+      generated_on;
+      generation_id;
+      policy_id;
+      policy_version;
+      reason;
+      report_id;
+      report_settings;
+      report_status;
+      scheduled_for;
+      scheduled_on;
+    }
 end
 
 module Application_security_report_v1_input_time_range = struct
@@ -149,6 +171,8 @@ module Application_security_report_v1_input_time_range = struct
     |> Jsont.Object.mem "start_time" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?end_time ?start_time () = { end_time; start_time }
 end
 
 module Application_security_report_v1_input = struct
@@ -161,6 +185,8 @@ module Application_security_report_v1_input = struct
          Application_security_report_v1_input_time_range.jsont
          ~enc:(fun (r : t) -> r.time_range)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~time_range () = { time_range }
 end
 
 module
@@ -179,6 +205,8 @@ struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.country_alpha2)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~country_alpha2 () = { count; country_alpha2 }
 end
 
 module
@@ -196,6 +224,8 @@ struct
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~hostname () = { count; hostname }
 end
 
 module Application_security_report_v1_data_top_rules_by_mitigated_requests_item =
@@ -230,6 +260,9 @@ struct
     |> Jsont.Object.mem "source" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~description ~kind ~rule_id ~ruleset_id ~source () =
+    { count; description; kind; rule_id; ruleset_id; source }
 end
 
 module Application_security_report_v1_data_total_requests = struct
@@ -244,6 +277,8 @@ module Application_security_report_v1_data_total_requests = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.percent_change)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ?percent_change () = { count; percent_change }
 end
 
 module Application_security_report_v1_data = struct
@@ -368,6 +403,28 @@ module Application_security_report_v1_data = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.total_zones_analyzed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~account_name ~industry ?industry_percentile ~time_range
+      ~top_countries_by_mitigated_requests ~top_countries_by_served_requests
+      ~top_hostnames_by_mitigated_requests ~top_rules_by_mitigated_requests
+      ~total_requests ~total_requests_mitigated ~total_requests_served
+      ~total_zones ~total_zones_analyzed () =
+    {
+      account_id;
+      account_name;
+      industry;
+      industry_percentile;
+      time_range;
+      top_countries_by_mitigated_requests;
+      top_countries_by_served_requests;
+      top_hostnames_by_mitigated_requests;
+      top_rules_by_mitigated_requests;
+      total_requests;
+      total_requests_mitigated;
+      total_requests_served;
+      total_zones;
+      total_zones_analyzed;
+    }
 end
 
 module Application_security_report_v1 = struct
@@ -384,6 +441,8 @@ module Application_security_report_v1 = struct
     |> Jsont.Object.mem "output" Application_security_report_v1_data.jsont
          ~enc:(fun (r : t) -> r.output)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~input ~output () = { input; output }
 end
 
 module Get_report_response_report = struct
@@ -425,6 +484,8 @@ module Get_report_response_report = struct
          Jsont.Object.Case.
            [ make case_Application_security_report_v1; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~value ~type_ () = { value; type_ }
 end
 
 module Get_report_response = struct
@@ -500,6 +561,23 @@ module Get_report_response = struct
     |> Jsont.Object.mem "scheduled_on" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.scheduled_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?generated_on ~generation_id ~policy_id ~policy_version ?reason
+      ~report ~report_id ?report_settings ~report_status ?scheduled_for
+      ?scheduled_on () =
+    {
+      generated_on;
+      generation_id;
+      policy_id;
+      policy_version;
+      reason;
+      report;
+      report_id;
+      report_settings;
+      report_status;
+      scheduled_for;
+      scheduled_on;
+    }
 end
 
 let list ~account_id () =

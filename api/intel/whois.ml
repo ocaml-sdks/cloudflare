@@ -532,6 +532,120 @@ module Whois = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.whois_server)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?administrative_city ?administrative_country ?administrative_email
+      ?administrative_fax ?administrative_fax_ext ?administrative_id
+      ?administrative_name ?administrative_org ?administrative_phone
+      ?administrative_phone_ext ?administrative_postal_code
+      ?administrative_province ?administrative_referral_url
+      ?administrative_street ?billing_city ?billing_country ?billing_email
+      ?billing_fax ?billing_fax_ext ?billing_id ?billing_name ?billing_org
+      ?billing_phone ?billing_phone_ext ?billing_postal_code ?billing_province
+      ?billing_referral_url ?billing_street ?created_date ?created_date_raw
+      ~dnssec ~domain ?expiration_date ?expiration_date_raw ~extension ~found
+      ?id ~nameservers ~punycode ~registrant ?registrant_city
+      ?registrant_country ?registrant_email ?registrant_fax ?registrant_fax_ext
+      ?registrant_id ?registrant_name ?registrant_org ?registrant_phone
+      ?registrant_phone_ext ?registrant_postal_code ?registrant_province
+      ?registrant_referral_url ?registrant_street ~registrar ?registrar_city
+      ?registrar_country ?registrar_email ?registrar_fax ?registrar_fax_ext
+      ?registrar_id ?registrar_name ?registrar_org ?registrar_phone
+      ?registrar_phone_ext ?registrar_postal_code ?registrar_province
+      ?registrar_referral_url ?registrar_street ?status ?technical_city
+      ?technical_country ?technical_email ?technical_fax ?technical_fax_ext
+      ?technical_id ?technical_name ?technical_org ?technical_phone
+      ?technical_phone_ext ?technical_postal_code ?technical_province
+      ?technical_referral_url ?technical_street ?updated_date ?updated_date_raw
+      ?whois_server () =
+    {
+      administrative_city;
+      administrative_country;
+      administrative_email;
+      administrative_fax;
+      administrative_fax_ext;
+      administrative_id;
+      administrative_name;
+      administrative_org;
+      administrative_phone;
+      administrative_phone_ext;
+      administrative_postal_code;
+      administrative_province;
+      administrative_referral_url;
+      administrative_street;
+      billing_city;
+      billing_country;
+      billing_email;
+      billing_fax;
+      billing_fax_ext;
+      billing_id;
+      billing_name;
+      billing_org;
+      billing_phone;
+      billing_phone_ext;
+      billing_postal_code;
+      billing_province;
+      billing_referral_url;
+      billing_street;
+      created_date;
+      created_date_raw;
+      dnssec;
+      domain;
+      expiration_date;
+      expiration_date_raw;
+      extension;
+      found;
+      id;
+      nameservers;
+      punycode;
+      registrant;
+      registrant_city;
+      registrant_country;
+      registrant_email;
+      registrant_fax;
+      registrant_fax_ext;
+      registrant_id;
+      registrant_name;
+      registrant_org;
+      registrant_phone;
+      registrant_phone_ext;
+      registrant_postal_code;
+      registrant_province;
+      registrant_referral_url;
+      registrant_street;
+      registrar;
+      registrar_city;
+      registrar_country;
+      registrar_email;
+      registrar_fax;
+      registrar_fax_ext;
+      registrar_id;
+      registrar_name;
+      registrar_org;
+      registrar_phone;
+      registrar_phone_ext;
+      registrar_postal_code;
+      registrar_province;
+      registrar_referral_url;
+      registrar_street;
+      status;
+      technical_city;
+      technical_country;
+      technical_email;
+      technical_fax;
+      technical_fax_ext;
+      technical_id;
+      technical_name;
+      technical_org;
+      technical_phone;
+      technical_phone_ext;
+      technical_postal_code;
+      technical_province;
+      technical_referral_url;
+      technical_street;
+      updated_date;
+      updated_date_raw;
+      whois_server;
+    }
 end
 
 let get ~account_id ?domain () =

@@ -41,6 +41,16 @@ module Ppu_price : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?effective_at:string ->
+    ?expires_at:string ->
+    price_usd_microcents:int ->
+    status:Ppu_price_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [operators] member of {!Ppu_operator_prices.t}. *)
@@ -59,6 +69,17 @@ module Ppu_operator_price : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?current_price:Ppu_price.t ->
+    default_price_usd_microcents:int ->
+    name:string ->
+    operator_id:string ->
+    ?proposed_price:Ppu_price.t ->
+    ?scheduled_price:Ppu_price.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list_operators}. *)
@@ -67,6 +88,9 @@ module Ppu_operator_prices : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : operators:Ppu_operator_price.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Ppu_publisher_price_propose_request : sig
@@ -77,6 +101,9 @@ module Ppu_publisher_price_propose_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : price_usd_microcents:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"propose\"] in \
@@ -97,6 +124,9 @@ module Ppu_publisher_price_action_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : action:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

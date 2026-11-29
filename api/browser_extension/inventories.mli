@@ -44,6 +44,18 @@ module Installed_extension : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    enabled:bool ->
+    host_permissions:string list ->
+    id:string ->
+    install_type:Installed_extension_install_type.t ->
+    name:string ->
+    permissions:string list ->
+    version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -62,6 +74,18 @@ module Device_state : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    created_at:string ->
+    installed_extensions:Installed_extension.t list ->
+    observed_at:string ->
+    ?physical_device_id:string ->
+    registration_id:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

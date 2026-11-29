@@ -34,6 +34,9 @@ module Get_result = struct
     |> Jsont.Object.mem "value" Tiered_cache_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on ~value () =
+    { editable; id; modified_on; value }
 end
 
 module Value = struct
@@ -51,7 +54,11 @@ module Patch = struct
     Jsont.Object.map ~kind:"Patch" (fun value -> { value })
     |> Jsont.Object.mem "value" Value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
+
+module Edit_result = Get_result
 
 let get ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -79,5 +86,5 @@ let edit ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Patch.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()

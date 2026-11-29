@@ -10,6 +10,8 @@ module Tag_patch = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Messages_item_source = struct
@@ -21,6 +23,8 @@ module Messages_item_source = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pointer)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?pointer () = { pointer }
 end
 
 module Messages_item = struct
@@ -46,6 +50,9 @@ module Messages_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ?documentation_url ~message ?source () =
+    { code; documentation_url; message; source }
 end
 
 module Tags_kv_response = struct
@@ -76,6 +83,9 @@ module Tags_kv_response = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~messages ~success ~result () =
+    { errors; messages; success; result }
 end
 
 module Api_response_null_result = struct
@@ -104,6 +114,9 @@ module Api_response_null_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~messages ~success ?result () =
+    { errors; messages; success; result }
 end
 
 module Delete_response = struct

@@ -108,6 +108,21 @@ module Timeseries_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:
+      Timeseries_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:
+      Timeseries_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Timeseries_result_meta.t}. *)
@@ -121,6 +136,13 @@ module Timeseries_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Timeseries_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Timeseries_result_meta.t}. *)
@@ -138,6 +160,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [latest] member of {!Timeseries_result_meta_delay_asn_data.t}. *)
@@ -146,6 +171,9 @@ module Timeseries_result_meta_delay_asn_data_latest : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : entries_count:float -> path:string -> timestamp:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [asn_data] member of {!Timeseries_result_meta_delay.t}. *)
@@ -159,6 +187,15 @@ module Timeseries_result_meta_delay_asn_data : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    delay_secs:float ->
+    delay_str:string ->
+    healthy:bool ->
+    latest:Timeseries_result_meta_delay_asn_data_latest.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [latest] member of {!Timeseries_result_meta_delay_country_data.t}. *)
@@ -167,6 +204,9 @@ module Timeseries_result_meta_delay_country_data_latest : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:float -> timestamp:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [country_data] member of {!Timeseries_result_meta_delay.t}. *)
@@ -180,6 +220,15 @@ module Timeseries_result_meta_delay_country_data : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    delay_secs:float ->
+    delay_str:string ->
+    healthy:bool ->
+    latest:Timeseries_result_meta_delay_country_data_latest.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [delay] member of {!Timeseries_result_meta.t}. *)
@@ -193,6 +242,15 @@ module Timeseries_result_meta_delay : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn_data:Timeseries_result_meta_delay_asn_data.t ->
+    country_data:Timeseries_result_meta_delay_country_data.t ->
+    healthy:bool ->
+    now_ts:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -227,6 +285,9 @@ module Timeseries_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -246,6 +307,18 @@ module Timeseries_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    agg_interval:Timeseries_result_meta_agg_interval.t ->
+    confidence_info:Timeseries_result_meta_confidence_info.t ->
+    date_range:Timeseries_result_meta_date_range_item.t list ->
+    ?delay:Timeseries_result_meta_delay.t ->
+    last_updated:string ->
+    normalization:Timeseries_result_meta_normalization.t ->
+    units:Timeseries_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Timeseries_result.t}. *)
@@ -254,6 +327,10 @@ module Timeseries_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ipv4:string list -> ipv6:string list -> timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-timeseries}. *)
@@ -265,6 +342,13 @@ module Timeseries_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Timeseries_result_meta.t ->
+    serie_0:Timeseries_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ipVersion] parameter of {!val-timeseries}. *)

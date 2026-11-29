@@ -95,6 +95,16 @@ module Domain_validation_data : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error_message:string ->
+    method_:Domain_validation_data_method.t ->
+    status:Domain_validation_data_status.t ->
+    ?txt_name:string ->
+    ?txt_value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Domain_verification_data.t}. *)
@@ -126,6 +136,13 @@ module Domain_verification_data : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error_message:string ->
+    status:Domain_verification_data_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -148,6 +165,20 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    certificate_authority:Domain_certificate_authority.t ->
+    ?created_on:string ->
+    ?domain_id:string ->
+    ?id:string ->
+    name:string ->
+    status:Domain_status.t ->
+    validation_data:Domain_validation_data.t ->
+    verification_data:Domain_verification_data.t ->
+    ?zone_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -161,6 +192,9 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -168,8 +202,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -182,17 +216,17 @@ List the custom domains associated with a Cloudflare Pages project.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Metadata Read, Pages Read, Pages Write.
 
-@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
-
 @param account_id Identifier.
+
+@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
 @param page Page number of custom domains, starting at 1.
 
 @param per_page Number of custom domains per page. *)
 
 val create :
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
   body:Create_body.t ->
   unit ->
   Domain.t Cloudflare_runtime.op
@@ -204,14 +238,14 @@ Attach a custom domain to a Cloudflare Pages project.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. *)
 
 val get :
-  domain_name:string ->
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
+  domain_name:string ->
   unit ->
   Domain.t Cloudflare_runtime.op
 (** Get a Pages custom domain.
@@ -222,16 +256,16 @@ Retrieve the configuration and validation status of a custom domain attached to 
 
 {b Accepted API token permissions} (at least one required){b :} Pages Metadata Read, Pages Read, Pages Write.
 
-@param domain_name Fully qualified domain name for the Pages project, such as [example.com].
+@param account_id Identifier.
 
 @param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
-@param account_id Identifier. *)
+@param domain_name Fully qualified domain name for the Pages project, such as [example.com]. *)
 
 val delete :
-  domain_name:string ->
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
+  domain_name:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete a Pages custom domain.
@@ -242,11 +276,11 @@ Remove a custom domain from a Cloudflare Pages project.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param domain_name Fully qualified domain name for the Pages project, such as [example.com].
+@param account_id Identifier.
 
 @param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
-@param account_id Identifier. *)
+@param domain_name Fully qualified domain name for the Pages project, such as [example.com]. *)
 
 (** {1 Subgroups} *)
 

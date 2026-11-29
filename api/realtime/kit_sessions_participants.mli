@@ -88,6 +88,8 @@ Returns a list of participants for the given session ID.
 
 @param app_id The app identifier tag.
 
+@param session_id ID of the session
+
 @param search The search query string. You can search using participant ID, custom participant ID, or display name.
 
 @param page_no The page number from which you want your page search results to be displayed.
@@ -96,15 +98,13 @@ Returns a list of participants for the given session ID.
 
 @param include_peer_events if true, response includes all the peer events of participants.
 
-@param view In breakout room sessions, the view parameter can be set to [raw] for session specific duration for participants or [consolidated] to accumulate breakout room durations.
-
-@param session_id ID of the session *)
+@param view In breakout room sessions, the view parameter can be set to [raw] for session specific duration for participants or [consolidated] to accumulate breakout room durations. *)
 
 val get :
   account_id:string ->
   app_id:string ->
-  participant_id:string ->
   session_id:string ->
+  participant_id:string ->
   ?include_peer_events:bool ->
   unit ->
   unit Cloudflare_runtime.op
@@ -120,8 +120,8 @@ Returns details of the given participant ID for the given session ID. Use the pe
 
 @param app_id The app identifier tag.
 
-@param include_peer_events if true, response includes all the peer events of participant.
+@param session_id ID of the session
 
 @param participant_id ID of the participant
 
-@param session_id ID of the session *)
+@param include_peer_events if true, response includes all the peer events of participant. *)

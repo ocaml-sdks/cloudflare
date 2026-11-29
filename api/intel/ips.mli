@@ -42,6 +42,16 @@ Example: [hosting_provider]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?country:string ->
+    ?description:string ->
+    ?id:string ->
+    ?type_:Schemas_ip_belongs_to_ref_type.t ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [risk_types] member of {!Schemas_ip.t}. *)
@@ -54,6 +64,9 @@ module Schemas_ip_risk_types_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:float -> ?name:string -> ?super_category_id:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -70,6 +83,14 @@ module Schemas_ip : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?belongs_to_ref:Schemas_ip_belongs_to_ref.t ->
+    ?ip:string ->
+    ?risk_types:Schemas_ip_risk_types_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

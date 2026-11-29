@@ -46,6 +46,16 @@ Example: [auto]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?next_scheduled_scan:string ->
+    value:Result_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controls enablement of Automatic SSL/TLS. *)
@@ -76,6 +86,9 @@ Example: [auto]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Schemas_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

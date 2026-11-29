@@ -47,6 +47,19 @@ module Permission_group_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category:string ->
+    ?deprecated:string ->
+    ?description:string ->
+    ?editable:string ->
+    ?eol_at:string ->
+    ?label:string ->
+    ?scopes:string ->
+    ?visibility:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A named group of permissions that map to a group of operations against resources. *)
@@ -69,6 +82,10 @@ Example: [Load Balancer]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string -> ?meta:Permission_group_meta.t -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Attributes associated to the resource group. *)
@@ -77,6 +94,9 @@ module Resource_group_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A scope object represents any resource that can have actions applied against invite. *)
@@ -90,6 +110,9 @@ Example: [com.cloudflare.api.account.zone.23f8d65290b24279ba6f44721b3eaad5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A scope is a combination of scope objects which provides additional context. *)
@@ -105,6 +128,9 @@ Example: [com.cloudflare.api.account.eb78d65290b24279ba6f44721b3ea3c4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> objects:Scope_object.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A group of scoped resources. *)
@@ -127,6 +153,15 @@ Example: [com.cloudflare.api.account.eb78d65290b24279ba6f44721b3ea3c4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?meta:Resource_group_meta.t ->
+    ?name:string ->
+    scope:Scope.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [policies] member of {!Member_with_policies.t}. *)
@@ -148,6 +183,15 @@ Example: [f267e341f3dd4697bd3b9f71dd96247f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access:Access.t ->
+    ?id:string ->
+    ?permission_groups:Permission_group.t list ->
+    ?resource_groups:Resource_group.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [analytics] member of {!Role_permissions.t}. *)
@@ -159,6 +203,9 @@ module Grants : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?read:bool -> ?write:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [permissions] member of {!Role.t}. *)
@@ -192,6 +239,23 @@ module Role_permissions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?analytics:Grants.t ->
+    ?billing:Grants.t ->
+    ?cache_purge:Grants.t ->
+    ?dns:Grants.t ->
+    ?dns_records:Grants.t ->
+    ?lb:Grants.t ->
+    ?logs:Grants.t ->
+    ?organization:Grants.t ->
+    ?ssl:Grants.t ->
+    ?waf:Grants.t ->
+    ?zone_settings:Grants.t ->
+    ?zones:Grants.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [roles] member of {!Member_with_policies.t}. *)
@@ -213,6 +277,15 @@ Example: [Account Administrator]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    id:string ->
+    ?name:string ->
+    permissions:Role_permissions.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A member's status in the account. *)
@@ -255,6 +328,16 @@ Example: [Appleseed]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    email:string ->
+    ?first_name:string ->
+    ?id:string ->
+    ?last_name:string ->
+    ?two_factor_authentication_enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -281,6 +364,17 @@ Example: [accepted]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?email:string ->
+    ?id:string ->
+    ?policies:List_member_policy.t list ->
+    ?roles:Role.t list ->
+    ?status:Member_with_policies_status.t ->
+    ?user:Member_with_policies_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to order results by. *)
@@ -368,6 +462,14 @@ Example: [user@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    email:string ->
+    roles:string list ->
+    ?status:Member_invitation_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A group of permissions. *)
@@ -381,6 +483,9 @@ Example: [c8fed203ed3043cba015a93ad1616f1f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A group of scoped resources. *)
@@ -394,6 +499,9 @@ Example: [6d7f2f5f5b1d4a0e9081fdc98d432fd1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [policies] member of {!Create_member_with_policies.t}. *)
@@ -418,6 +526,15 @@ Example: [f267e341f3dd4697bd3b9f71dd96247f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    access:Access.t ->
+    ?id:string ->
+    permission_groups:Member_permission_group.t list ->
+    resource_groups:Member_resource_group.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body.t}. *)
@@ -435,6 +552,14 @@ Example: [user@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    email:string ->
+    policies:Create_member_policy.t list ->
+    ?status:Member_invitation_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -468,6 +593,15 @@ Example: [accepted]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?roles:Role.t list ->
+    ?status:Member_with_policies_status.t ->
+    ?user:Member_with_policies_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Update_body.t}. *)
@@ -479,6 +613,9 @@ module Update_member_with_policies : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : policies:Create_member_policy.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -504,6 +641,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -559,8 +699,8 @@ Add a user to the list of members for this account.
 @param account_id Identifier *)
 
 val get :
-  member_id:string ->
   account_id:string ->
+  member_id:string ->
   unit ->
   Member_with_policies.t Cloudflare_runtime.op
 (** Member Details.
@@ -573,13 +713,13 @@ Get information about a specific member of an account.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param member_id Membership identifier tag.
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param member_id Membership identifier tag. *)
 
 val update :
-  member_id:string ->
   account_id:string ->
+  member_id:string ->
   body:Update_body.t ->
   unit ->
   Member_with_policies.t Cloudflare_runtime.op
@@ -593,13 +733,13 @@ Modify an account member.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param member_id Membership identifier tag.
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param member_id Membership identifier tag. *)
 
 val delete :
-  member_id:string ->
   account_id:string ->
+  member_id:string ->
   unit ->
   Delete_result.t option Cloudflare_runtime.op
 (** Remove Member.
@@ -612,6 +752,6 @@ Remove a member from an account.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param member_id Membership identifier tag.
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param member_id Membership identifier tag. *)

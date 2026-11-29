@@ -19,6 +19,9 @@ Example: [Ycig/Zr/pZmklmFUN99nr+taURlYItL91g+NcHGYpB8=]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : public_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get}. *)

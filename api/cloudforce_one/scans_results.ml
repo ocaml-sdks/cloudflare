@@ -22,6 +22,8 @@ module Port = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?number ?proto ?status () = { number; proto; status }
 end
 
 module Get_banners_result = struct
@@ -34,7 +36,11 @@ module Get_banners_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.v1_1_1_1)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~v1_1_1_1 () = { v1_1_1_1 }
 end
+
+module Get_result = Get_banners_result
 
 let get_banners ~account_id ~config_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -63,5 +69,5 @@ let get ~account_id ~config_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_banners_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()

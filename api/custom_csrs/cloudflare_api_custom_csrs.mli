@@ -88,6 +88,25 @@ Example: [California]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_tag:string ->
+    ?common_name:string ->
+    ?country:string ->
+    ?created_at:string ->
+    ?csr:string ->
+    ?description:string ->
+    ?id:string ->
+    key_type:Custom_csr_2_key_type.t ->
+    ?locality:string ->
+    ?name:string ->
+    ?organization:string ->
+    ?organizational_unit:string ->
+    ?sans:string list ->
+    ?state:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)
@@ -205,6 +224,21 @@ Example: [California]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    common_name:string ->
+    country:string ->
+    ?description:string ->
+    ?key_type:Custom_csr_create_request_2_key_type.t ->
+    locality:string ->
+    ?name:string ->
+    organization:string ->
+    ?organizational_unit:string ->
+    sans:string list ->
+    state:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -218,6 +252,9 @@ Example: [7b163417-1d2b-4c84-a38a-2fb7a0cd7752]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -273,8 +310,8 @@ Generate a new custom Certificate Signing Request (CSR) for an account or zone. 
 
 val get :
   account_or_zone:List_account_or_zone.t ->
-  custom_csr_id:string ->
   account_or_zone_id:string ->
+  custom_csr_id:string ->
   unit ->
   Custom_csr_2.t Cloudflare_runtime.op
 (** Custom CSR Details.
@@ -287,14 +324,14 @@ Retrieve details for a specific custom Certificate Signing Request (CSR).
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param custom_csr_id Custom CSR identifier tag.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param custom_csr_id Custom CSR identifier tag. *)
 
 val delete :
   account_or_zone:List_account_or_zone.t ->
-  custom_csr_id:string ->
   account_or_zone_id:string ->
+  custom_csr_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Custom CSR.
@@ -307,6 +344,6 @@ Delete a custom Certificate Signing Request (CSR) and its associated private key
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param custom_csr_id Custom CSR identifier tag.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param custom_csr_id Custom CSR identifier tag. *)

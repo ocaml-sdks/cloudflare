@@ -14,6 +14,8 @@ module Subdomain = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.previews_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ~previews_enabled () = { enabled; previews_enabled }
 end
 
 module Create_body = struct
@@ -28,6 +30,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.previews_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ?previews_enabled () = { enabled; previews_enabled }
 end
 
 let get ~account_id ~script_name () =

@@ -43,6 +43,16 @@ module Pcaps_filter_v1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_port)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destination_address ?destination_port ?protocol ?source_address
+      ?source_port () =
+    {
+      destination_address;
+      destination_port;
+      protocol;
+      source_address;
+      source_port;
+    }
 end
 
 module Pcaps_status = struct
@@ -143,6 +153,10 @@ module Pcaps_response_simple = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?filter_v1 ?id ?offset_time ?status ?submitted ?system ?time_limit
+      ?type_ () =
+    { filter_v1; id; offset_time; status; submitted; system; time_limit; type_ }
 end
 
 module Pcaps_response_full = struct
@@ -234,6 +248,25 @@ module Pcaps_response_full = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?byte_limit ?colo_name ?destination_conf ?error_message ?filter_v1
+      ?id ?packets_captured ?status ?stop_requested ?submitted ?system
+      ?time_limit ?type_ () =
+    {
+      byte_limit;
+      colo_name;
+      destination_conf;
+      error_message;
+      filter_v1;
+      id;
+      packets_captured;
+      status;
+      stop_requested;
+      submitted;
+      system;
+      time_limit;
+      type_;
+    }
 end
 
 module List_item = struct
@@ -324,6 +357,9 @@ module Pcaps_request_simple = struct
          ~enc:(fun (r : t) -> r.time_limit)
     |> Jsont.Object.mem "type" Pcaps_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?filter_v1 ?offset_time ~packet_limit ~system ~time_limit ~type_ () =
+    { filter_v1; offset_time; packet_limit; system; time_limit; type_ }
 end
 
 module Pcaps_request_full = struct
@@ -381,6 +417,19 @@ module Pcaps_request_full = struct
          ~enc:(fun (r : t) -> r.time_limit)
     |> Jsont.Object.mem "type" Pcaps_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?byte_limit ~colo_name ~destination_conf ?filter_v1 ?packet_limit
+      ~system ~time_limit ~type_ () =
+    {
+      byte_limit;
+      colo_name;
+      destination_conf;
+      filter_v1;
+      packet_limit;
+      system;
+      time_limit;
+      type_;
+    }
 end
 
 module Pcaps_request_pcap = struct
@@ -440,6 +489,9 @@ module Pcaps_request_pcap = struct
     Jsont.map ~kind:"Pcaps_request_pcap" ~dec ~enc Jsont.json
 end
 
+module Create_result = List_item
+module Get_result = List_item
+
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -470,10 +522,11 @@ let create ~account_id ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Pcaps_request_pcap.jsont, body))
     ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont List_item.jsont))
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let get ~pcap_id ~account_id () =
+let get ~account_id ~pcap_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -484,10 +537,11 @@ let get ~pcap_id ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id pcap_id);
          ])
     ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont List_item.jsont))
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let stop ~pcap_id ~account_id () =
+let stop ~account_id ~pcap_id () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""

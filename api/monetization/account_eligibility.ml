@@ -38,6 +38,8 @@ module Monetization_eligibility_result = struct
     |> Jsont.Object.mem "status" Monetization_eligibility_result_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?reasons ~status () = { reasons; status }
 end
 
 module Get_account_or_zone = struct
@@ -68,6 +70,8 @@ module Monetization_account_eligibility_check_input = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.accepted_terms_of_service)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~accepted_terms_of_service () = { accepted_terms_of_service }
 end
 
 let get ~account_or_zone ~account_or_zone_id () =

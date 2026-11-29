@@ -71,6 +71,19 @@ module Permission_group_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category ?deprecated ?description ?editable ?eol_at ?label ?scopes
+      ?visibility () =
+    {
+      category;
+      deprecated;
+      description;
+      editable;
+      eol_at;
+      label;
+      scopes;
+      visibility;
+    }
 end
 
 module Permission_group = struct
@@ -92,6 +105,8 @@ module Permission_group = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?meta ?name () = { id; meta; name }
 end
 
 module Resource_group_meta = struct
@@ -107,6 +122,8 @@ module Resource_group_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?key ?value () = { key; value }
 end
 
 module Scope_object = struct
@@ -117,6 +134,8 @@ module Scope_object = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(key = "") () = { key }
 end
 
 module Scope = struct
@@ -131,6 +150,8 @@ module Scope = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.objects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(key = "") ~objects () = { key; objects }
 end
 
 module Resource_group = struct
@@ -154,6 +175,8 @@ module Resource_group = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scope" Scope.jsont ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ?meta ?name ~scope () = { id; meta; name; scope }
 end
 
 module User_group_policies_item = struct
@@ -183,6 +206,9 @@ module User_group_policies_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_groups)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access ?id ?permission_groups ?resource_groups () =
+    { access; id; permission_groups; resource_groups }
 end
 
 module User_group = struct
@@ -213,6 +239,10 @@ module User_group = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_on = "") ?(id = "") ?(modified_on = "") ?(name = "")
+      ?policies () =
+    { created_on; id; modified_on; name; policies }
 end
 
 module List_direction = struct
@@ -233,6 +263,8 @@ module Permission_group_ids_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Resource_group_ids_item = struct
@@ -243,6 +275,8 @@ module Resource_group_ids_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module User_group_policy_write_body = struct
@@ -268,6 +302,9 @@ module User_group_policy_write_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.resource_groups)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~access ~permission_groups ~resource_groups () =
+    { access; permission_groups; resource_groups }
 end
 
 module Create_user_group_body = struct
@@ -286,6 +323,8 @@ module Create_user_group_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?policies () = { name; policies }
 end
 
 module Update_user_group_body_policies_item = struct
@@ -314,6 +353,9 @@ module Update_user_group_body_policies_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.resource_groups)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~access ~permission_groups ~resource_groups () =
+    { id; access; permission_groups; resource_groups }
 end
 
 module Update_user_group_body = struct
@@ -333,6 +375,8 @@ module Update_user_group_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?policies () = { name; policies }
 end
 
 module Delete_result = struct
@@ -343,6 +387,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?id ?name ?fuzzy_name ?page ?per_page ?direction () =

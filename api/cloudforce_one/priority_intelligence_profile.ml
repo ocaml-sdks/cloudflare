@@ -15,6 +15,8 @@ module Pir_organization_reference = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?domains ~name () = { domains; name }
 end
 
 module Pir_organization_profile_facts_protected_targets_item = struct
@@ -235,6 +237,20 @@ module Pir_organization_profile_facts = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.technologies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?brands ?domains ?key_suppliers ?operating_countries
+      ~organization_name ?peers ?protected_targets ?sectors ?technologies () =
+    {
+      brands;
+      domains;
+      key_suppliers;
+      operating_countries;
+      organization_name;
+      peers;
+      protected_targets;
+      sectors;
+      technologies;
+    }
 end
 
 module Pir_organization_profile = struct
@@ -257,26 +273,31 @@ module Pir_organization_profile = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.schema_version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?additional_context ~facts ~schema_version () =
+    { additional_context; facts; schema_version }
 end
 
-module Update_body_1 = struct
+module Update_body_with_organization = struct
   type t = { organization : Pir_organization_profile.t; revision : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_1" (fun organization revision ->
-        { organization; revision })
+    Jsont.Object.map ~kind:"Update_body_with_organization"
+      (fun organization revision -> { organization; revision })
     |> Jsont.Object.mem "organization" Pir_organization_profile.jsont
          ~enc:(fun (r : t) -> r.organization)
     |> Jsont.Object.mem "revision" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.revision)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~organization ~revision () = { organization; revision }
 end
 
-module Update_body_2 = struct
+module Update_body_with_profile = struct
   type t = { profile : string; revision : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_2" (fun profile revision ->
+    Jsont.Object.map ~kind:"Update_body_with_profile" (fun profile revision ->
         { profile; revision })
     |> Jsont.Object.mem "profile" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.profile)
@@ -284,12 +305,14 @@ module Update_body_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.revision)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~profile ?revision () = { profile; revision }
 end
 
 module Update_body = struct
   type t =
-    | Update_body_1 of Update_body_1.t
-    | Update_body_2 of Update_body_2.t
+    | With_organization of Update_body_with_organization.t
+    | With_profile of Update_body_with_profile.t
     | Other of Jsont.json
 
   let jsont =
@@ -300,20 +323,21 @@ module Update_body = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "organization"; "revision" ], [ "organization"; "revision" ]))
-            Update_body_1.jsont
-            (fun x -> Update_body_1 x);
+            Update_body_with_organization.jsont
+            (fun x -> With_organization x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "profile"; "revision" ], [ "profile" ]))
-            Update_body_2.jsont
-            (fun x -> Update_body_2 x);
+            Update_body_with_profile.jsont
+            (fun x -> With_profile x);
         ]
     in
     let enc = function
-      | Update_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Update_body_1.jsont x
-      | Update_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Update_body_2.jsont x
+      | With_organization x ->
+          Cloudflare_runtime.Untagged.encode Update_body_with_organization.jsont
+            x
+      | With_profile x ->
+          Cloudflare_runtime.Untagged.encode Update_body_with_profile.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Update_body" ~dec ~enc Jsont.json

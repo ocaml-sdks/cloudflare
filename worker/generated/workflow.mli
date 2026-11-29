@@ -16,6 +16,9 @@ module Instance_terminate_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rollback:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Step type filter. Use when different step types share the same name. *)
@@ -51,6 +54,14 @@ module Instance_restart_options_from : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?count:float ->
+    ?type_:Instance_restart_options_from_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Instance_restart_options : sig
@@ -63,6 +74,9 @@ module Instance_restart_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?from:Instance_restart_options_from.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Instance_status_status : sig
@@ -94,6 +108,9 @@ module Instance_status_error : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Instance_status : sig
@@ -105,6 +122,14 @@ module Instance_status : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    status:Instance_status_status.t ->
+    ?error:Instance_status_error.t ->
+    ?output:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Send_event_type_payload : sig
@@ -112,6 +137,9 @@ module Send_event_type_payload : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> payload:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options available for a Workflow instance subscription. *)
@@ -125,6 +153,9 @@ module Instance_subscribe_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cursor:float -> ?filter:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The retention policy for Workflow instance. Defaults to the maximum
@@ -137,6 +168,10 @@ module Create_options_retention : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?success_retention:Jsont.json -> ?error_retention:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Geographic regions supported when creating a Workflow instance. Location
@@ -184,6 +219,15 @@ module Create_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?params:Jsont.json ->
+    ?retention:Create_options_retention.t ->
+    ?location_hint:Instance_location_hint.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_batch_options_1_retention : sig
@@ -194,6 +238,10 @@ module Create_batch_options_1_retention : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?success_retention:Jsont.json -> ?error_retention:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_batch_options_1 : sig
@@ -209,6 +257,16 @@ module Create_batch_options_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float ->
+    ?params:Jsont.json ->
+    ?retention:Create_batch_options_1_retention.t ->
+    ?location_hint:Instance_location_hint.t ->
+    ?instances:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_batch_options_2 : sig
@@ -222,6 +280,16 @@ module Create_batch_options_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    instances:Create_options.t list ->
+    ?count:Jsont.json ->
+    ?params:Jsont.json ->
+    ?retention:Jsont.json ->
+    ?location_hint:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_batch_options : sig
@@ -239,6 +307,10 @@ module Batch_create_result_errors_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    index:float -> ?id:string -> code:float -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Batch_create_result : sig
@@ -249,6 +321,13 @@ module Batch_create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:Jsont.json list ->
+    errors:Batch_create_result_errors_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Batch_delete_result_deleted_item : sig
@@ -256,6 +335,9 @@ module Batch_delete_result_deleted_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Batch_delete_result_errors_item : sig
@@ -263,6 +345,9 @@ module Batch_delete_result_errors_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> code:float -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Batch_delete_result : sig
@@ -273,6 +358,13 @@ module Batch_delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deleted:Batch_delete_result_deleted_item.t list ->
+    errors:Batch_delete_result_errors_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [WorkflowInstance]. *)

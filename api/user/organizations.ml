@@ -51,6 +51,9 @@ module Organization = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name ?permissions ?roles ?status () =
+    { id; name; permissions; roles; status }
 end
 
 module List_order = struct
@@ -118,6 +121,8 @@ module Delete_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ?name ?page ?per_page ?order ?direction ?match_ ?status () =

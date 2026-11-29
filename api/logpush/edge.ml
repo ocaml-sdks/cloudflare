@@ -31,6 +31,9 @@ module Instant_logs_job = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destination_conf ?fields ?filter ?sample ?session_id () =
+    { destination_conf; fields; filter; sample; session_id }
 end
 
 module Create_body = struct
@@ -53,6 +56,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sample)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fields ?filter ?sample () = { fields; filter; sample }
 end
 
 let get ~zone_id () =

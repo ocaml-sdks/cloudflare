@@ -61,6 +61,19 @@ Example: [08846b9f-dba9-4410-be6f-cf883b5ea8d2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?resource_id:string ->
+    resource_type:string ->
+    role:List_response_item_role.t ->
+    subject_id:string ->
+    subject_type:List_response_item_subject_type.t ->
+    updated_at:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -73,6 +86,14 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    role:List_response_item_role.t ->
+    subject_id:string ->
+    subject_type:List_response_item_subject_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -94,6 +115,19 @@ Example: [08846b9f-dba9-4410-be6f-cf883b5ea8d2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?resource_id:string ->
+    resource_type:string ->
+    role:List_response_item_role.t ->
+    subject_id:string ->
+    subject_type:List_response_item_subject_type.t ->
+    updated_at:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -102,6 +136,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : role:List_response_item_role.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

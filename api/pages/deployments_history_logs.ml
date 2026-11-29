@@ -13,6 +13,8 @@ module Deployment_log_data_item = struct
     |> Jsont.Object.mem "ts" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(line = "") ?(ts = "") () = { line; ts }
 end
 
 module Deployment_log = struct
@@ -37,9 +39,12 @@ module Deployment_log = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ?(includes_container_logs = false) ?(total = 0) () =
+    { data; includes_container_logs; total }
 end
 
-let get ~deployment_id ~project_name ~account_id () =
+let get ~account_id ~project_name ~deployment_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

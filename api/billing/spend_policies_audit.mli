@@ -89,6 +89,21 @@ Example: [limit_reached]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Policy_action.t ->
+    balance_cents:int64 ->
+    billing_period_end:string ->
+    billing_period_start:string ->
+    created_at:string ->
+    policy_version:int64 ->
+    reason:string ->
+    source:Policy_audit_entry_source.t ->
+    threshold_cents:int64 ->
+    trigger:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [period] parameter of {!val-list}. *)

@@ -19,6 +19,9 @@ Example: [eni-0123456789abcdef0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : fnr_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [vips] member of {!Mesh_local_config.t}. *)
@@ -32,6 +35,9 @@ Example: [10.0.0.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Mesh_configuration_response_config.t}. *)
@@ -45,6 +51,13 @@ module Mesh_local_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    vips:Mesh_vip_entry.t list ->
+    ?vips_previous:Mesh_vip_entry.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provider-specific configuration. Present for [aws] and [local] modes. *)
@@ -104,6 +117,17 @@ Example: [2021-01-25T18:22:34.317854Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:Mesh_configuration_response_config.t ->
+    configuration_version:int ->
+    ?created_at:string ->
+    ha_mode:Mesh_ha_mode.t ->
+    ?tunnel_id:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provider-specific configuration. Required shape depends on ha_mode. For [aws], must contain [fnr_id]. For [local], must contain [vips]. For [none] and [disabled], must be empty or omitted. *)
@@ -131,6 +155,13 @@ Example: [aws]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:Mesh_configuration_request_body_config.t ->
+    ha_mode:Mesh_ha_mode.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

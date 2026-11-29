@@ -50,6 +50,9 @@ module Asset_schema_summary = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asset_class ?display_name ?id ~origin ?version () =
+    { asset_class; display_name; id; origin; version }
 end
 
 module Asset_schema_vendor_group = struct
@@ -65,6 +68,8 @@ module Asset_schema_vendor_group = struct
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asset_classes ~vendor () = { asset_classes; vendor }
 end
 
 module List_vendor = struct
@@ -174,6 +179,10 @@ module Asset_schema_detail = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asset_class ?content_schema ?display_name ?id ~origin ~schema
+      ?version () =
+    { asset_class; content_schema; display_name; id; origin; schema; version }
 end
 
 let list ~account_id ?vendor () =

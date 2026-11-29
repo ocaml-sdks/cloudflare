@@ -45,6 +45,10 @@ Example: [path/to/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deleted_objects:int -> ?is_bucket_clear:bool -> prefix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Descriptor of a prefix-delete job. An empty prefix indicates a job that empties the whole bucket. *)
@@ -56,6 +60,9 @@ module Prefix_delete_job : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : prefix_delete:Prefix_delete_job_prefix_delete.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The storage class objects are migrated to. The source and destination storage classes always differ. *)
@@ -120,6 +127,23 @@ module Storage_class_migration_job_storage_class_migration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    destination_storage_class:
+      Storage_class_migration_job_storage_class_migration_destination_storage_class
+      .t ->
+    ?failed_bytes:int ->
+    ?failed_objects:int ->
+    ?migrated_bytes:int ->
+    ?migrated_metadata_bytes:int ->
+    migrated_objects:int ->
+    ?skipped_bytes:int ->
+    ?skipped_objects:int ->
+    source_storage_class:
+      Storage_class_migration_job_storage_class_migration_source_storage_class.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Descriptor of a bucket-wide storage-class migration job. *)
@@ -131,6 +155,13 @@ module Storage_class_migration_job : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    storage_class_migration:
+      Storage_class_migration_job_storage_class_migration.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Descriptor of a bucket background job, discriminated by [jobType]. Returned by the Create Bucket Job, Get Bucket Job and List Bucket Jobs endpoints. A small operation can already be [COMPLETED] when it is returned. *)
@@ -154,6 +185,16 @@ module R2_bucket_job : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?end_time:string ->
+    id:string ->
+    start_time:string ->
+    status:R2_bucket_job_status.t ->
+    job_type:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -166,6 +207,10 @@ module R2_bucket_jobs_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    jobs:R2_bucket_job.t list -> ?next_continuation_token:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cf-r2-jurisdiction] parameter of {!val-list}. *)
@@ -216,6 +261,9 @@ Example: [path/to/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : prefix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [destinationStorageClass] member of {!Create_storage_class_migration_job_request.t}. *)
@@ -248,6 +296,15 @@ module Create_storage_class_migration_job_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destination_storage_class:
+      Create_storage_class_migration_job_request_destination_storage_class.t ->
+    ?source_storage_class:
+      Create_storage_class_migration_job_request_destination_storage_class.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -263,6 +320,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : job_type:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

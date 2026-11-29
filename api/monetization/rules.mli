@@ -75,6 +75,18 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    address:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    expression:string ->
+    ?id:string ->
+    price:string ->
+    scheme:Monetization_rule_input_fixed_price_scheme.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Monetization_rule_input_origin_controlled : sig
@@ -106,6 +118,17 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    address:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    expression:string ->
+    ?id:string ->
+    scheme:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Payment rule whose price the origin server sets dynamically. The rule \
@@ -141,6 +164,9 @@ module Monetization_rule_collection : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : rules:Monetization_rule.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Monetization_ruleset_input.t}. *)
@@ -171,6 +197,9 @@ module Monetization_ruleset_input : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : rules:Monetization_rule_input.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Monetization_scheme : sig
@@ -240,6 +269,17 @@ Example: [0x1234567890abcdef1234567890abcdef12345678]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?address:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?expression:string ->
+    ?price:string ->
+    ?scheme:Monetization_scheme.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

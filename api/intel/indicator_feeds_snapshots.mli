@@ -34,6 +34,16 @@ Example: [12345]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?file_id:int ->
+    ?filename:string ->
+    ?poll_url:string ->
+    ?status:string ->
+    ?upload_id:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}.
@@ -49,6 +59,9 @@ The file to upload. Either a plain STIX2/CRDF body or a gzipped one (recognised 
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make : ?source:Cloudflare_runtime.Multipart.file -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

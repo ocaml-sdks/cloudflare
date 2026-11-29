@@ -35,6 +35,14 @@ module Customer_device : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?serial_number:string ->
+    ?type_:Customer_device_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [interrupt_window_days_of_week] member of {!Customer_connector.t}. *)
@@ -81,6 +89,24 @@ module Customer_connector : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    activated:bool ->
+    ?device:Customer_device.t ->
+    id:string ->
+    interrupt_window_days_of_week:Day_of_week.t list ->
+    interrupt_window_duration_hours:float ->
+    interrupt_window_embargo_dates:string list ->
+    interrupt_window_hour_of_day:float ->
+    ?last_heartbeat:string ->
+    ?last_seen_version:string ->
+    last_updated:string ->
+    ?license_key:string ->
+    notes:string ->
+    timezone:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [device_type] parameter of {!val-list}. *)
@@ -111,6 +137,10 @@ module Customer_device_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string -> ?provision_license:bool -> ?serial_number:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -131,6 +161,19 @@ module Customer_connectors_create_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    device:Customer_device_options.t ->
+    ?activated:bool ->
+    ?interrupt_window_days_of_week:Day_of_week.t list ->
+    ?interrupt_window_duration_hours:float ->
+    ?interrupt_window_embargo_dates:string list ->
+    ?interrupt_window_hour_of_day:float ->
+    ?notes:string ->
+    ?timezone:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -151,6 +194,19 @@ module Customer_connectors_update_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?activated:bool ->
+    ?interrupt_window_days_of_week:Day_of_week.t list ->
+    ?interrupt_window_duration_hours:float ->
+    ?interrupt_window_embargo_dates:string list ->
+    ?interrupt_window_hour_of_day:float ->
+    ?notes:string ->
+    ?timezone:string ->
+    ?provision_license:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -171,6 +227,19 @@ module Customer_connectors_edit_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?activated:bool ->
+    ?interrupt_window_days_of_week:Day_of_week.t list ->
+    ?interrupt_window_duration_hours:float ->
+    ?interrupt_window_embargo_dates:string list ->
+    ?interrupt_window_hour_of_day:float ->
+    ?notes:string ->
+    ?timezone:string ->
+    ?provision_license:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

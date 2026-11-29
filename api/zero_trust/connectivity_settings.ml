@@ -19,7 +19,13 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.offramp_warp_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?icmp_proxy_enabled ?offramp_warp_enabled () =
+    { icmp_proxy_enabled; offramp_warp_enabled }
 end
+
+module Edit_body = Get_result
+module Edit_result = Get_result
 
 let get ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -44,8 +50,8 @@ let edit ~account_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/zerotrust/connectivity_settings";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Get_result.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()

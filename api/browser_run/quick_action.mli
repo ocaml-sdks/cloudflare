@@ -14,6 +14,9 @@ module Accessibility_tree_body_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?html:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Accessibility_tree_body.t}. *)
@@ -22,6 +25,9 @@ module Accessibility_tree_body_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : html:string -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-accessibility_tree}. *)
@@ -90,6 +96,37 @@ module Serialized_ax_node : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?autocomplete:string ->
+    ?checked:Accessibility_tree_result_accessibility_tree_checked.t ->
+    ?children:t list ->
+    ?description:string ->
+    ?disabled:bool ->
+    ?expanded:bool ->
+    ?focused:bool ->
+    ?haspopup:string ->
+    ?invalid:string ->
+    ?keyshortcuts:string ->
+    ?level:float ->
+    ?modal:bool ->
+    ?multiline:bool ->
+    ?multiselectable:bool ->
+    ?name:string ->
+    ?orientation:string ->
+    ?pressed:Accessibility_tree_result_accessibility_tree_checked.t ->
+    ?readonly:bool ->
+    ?required:bool ->
+    role:string ->
+    ?roledescription:string ->
+    ?selected:bool ->
+    ?value:Serialized_ax_node_value.t ->
+    ?valuemax:float ->
+    ?valuemin:float ->
+    ?valuetext:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Accessibility tree node *)
@@ -125,6 +162,37 @@ module Accessibility_tree_result_accessibility_tree : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?autocomplete:string ->
+    ?checked:Accessibility_tree_result_accessibility_tree_checked.t ->
+    ?children:Serialized_ax_node.t list ->
+    ?description:string ->
+    ?disabled:bool ->
+    ?expanded:bool ->
+    ?focused:bool ->
+    ?haspopup:string ->
+    ?invalid:string ->
+    ?keyshortcuts:string ->
+    ?level:float ->
+    ?modal:bool ->
+    ?multiline:bool ->
+    ?multiselectable:bool ->
+    ?name:string ->
+    ?orientation:string ->
+    ?pressed:Accessibility_tree_result_accessibility_tree_checked.t ->
+    ?readonly:bool ->
+    ?required:bool ->
+    role:string ->
+    ?roledescription:string ->
+    ?selected:bool ->
+    ?value:Serialized_ax_node_value.t ->
+    ?valuemax:float ->
+    ?valuemin:float ->
+    ?valuetext:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-accessibility_tree}. *)
@@ -135,6 +203,12 @@ module Accessibility_tree_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    accessibility_tree:Accessibility_tree_result_accessibility_tree.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-content}. *)
@@ -170,6 +244,9 @@ module Links_body : sig
   (** JSON codec. *)
 end
 
+module Markdown_body = Content_body
+(** Request body of {!val-markdown}. *)
+
 (** Request body of {!val-pdf}. *)
 module Pdf_body : sig
   type t =
@@ -201,6 +278,9 @@ module Scrape_result_item_results_attributes_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [results] member of {!Scrape_result_item.t}. *)
@@ -217,6 +297,18 @@ module Scrape_result_item_results : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attributes:Scrape_result_item_results_attributes_item.t list ->
+    height:float ->
+    html:string ->
+    left:float ->
+    text:string ->
+    top:float ->
+    width:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-scrape}. *)
@@ -228,6 +320,10 @@ module Scrape_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    results:Scrape_result_item_results.t -> selector:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-screenshot}. *)
@@ -267,6 +363,9 @@ module Snapshot_result_scrape_item_results_item_attributes_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [results] member of {!Snapshot_result_scrape_item.t}. *)
@@ -284,6 +383,18 @@ module Snapshot_result_scrape_item_results_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attributes:Snapshot_result_scrape_item_results_item_attributes_item.t list ->
+    ?height:float ->
+    html:string ->
+    left:float ->
+    ?text:string ->
+    top:float ->
+    ?width:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [scrape] member of {!Snapshot_result.t}. *)
@@ -295,6 +406,13 @@ module Snapshot_result_scrape_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    results:Snapshot_result_scrape_item_results_item.t list ->
+    selector:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-snapshot}. *)
@@ -316,6 +434,19 @@ module Snapshot_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?accessibility_tree:Serialized_ax_node.t ->
+    ?content:string ->
+    ?json:Snapshot_result_json.t ->
+    ?links:string list ->
+    ?markdown:string ->
+    ?pdf:string ->
+    ?scrape:Snapshot_result_scrape_item.t list ->
+    ?screenshot:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -418,7 +549,7 @@ val markdown :
   account_id:string ->
   ?cache_ttl:float ->
   ?browser:string ->
-  body:Content_body.t ->
+  body:Markdown_body.t ->
   unit ->
   string Cloudflare_runtime.op
 (** Get markdown.

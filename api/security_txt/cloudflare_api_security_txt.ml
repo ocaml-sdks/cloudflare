@@ -72,6 +72,20 @@ module Security_txt = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.preferred_languages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?acknowledgments ?canonical ~contact ?enabled ?encryption ~expires
+      ?hiring ?policy ?preferred_languages () =
+    {
+      acknowledgments;
+      canonical;
+      contact;
+      enabled;
+      encryption;
+      expires;
+      hiring;
+      policy;
+      preferred_languages;
+    }
 end
 
 let get ~zone_id () =

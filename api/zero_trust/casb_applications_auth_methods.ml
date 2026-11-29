@@ -10,6 +10,8 @@ module Instructions = struct
     |> Jsont.Object.mem "markdown" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.markdown)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~markdown () = { markdown }
 end
 
 module Auth_method_detail = struct
@@ -60,6 +62,18 @@ module Auth_method_detail = struct
     |> Jsont.Object.mem "redirect_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.redirect_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~display_name ~human_interaction_required ~id ~instructions
+      ?payload_example ?payload_schema ?redirect_url () =
+    {
+      display_name;
+      human_interaction_required;
+      id;
+      instructions;
+      payload_example;
+      payload_schema;
+      redirect_url;
+    }
 end
 
 module List_application_id = struct

@@ -24,6 +24,9 @@ module Timeseries_result_meta = struct
     |> Jsont.Object.mem "stale" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.stale)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?data_time ?effective_collector ?query_time ~stale () =
+    { data_time; effective_collector; query_time; stale }
 end
 
 module Timeseries_result_serie_0 = struct
@@ -37,6 +40,8 @@ module Timeseries_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamps () = { timestamps }
 end
 
 module Timeseries_result = struct
@@ -53,6 +58,8 @@ module Timeseries_result = struct
     |> Jsont.Object.mem "serie_0" Timeseries_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Timeseries_ip_version = struct

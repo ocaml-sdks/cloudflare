@@ -53,6 +53,20 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cert_id:string ->
+    enabled:bool ->
+    ?environment:string ->
+    hostname:string ->
+    ?id:string ->
+    previews_enabled:bool ->
+    service:string ->
+    zone_id:string ->
+    zone_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -100,6 +114,20 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cert_id:string ->
+    enabled:bool ->
+    ?environment:string ->
+    hostname:string ->
+    ?id:string ->
+    previews_enabled:bool ->
+    service:string ->
+    zone_id:string ->
+    zone_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

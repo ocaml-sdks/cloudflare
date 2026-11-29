@@ -19,6 +19,8 @@ module Get_spending_limit_result_config = struct
     |> Jsont.Object.mem "strategy" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.strategy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?amount ?duration ?strategy () = { amount; duration; strategy }
 end
 
 module Get_spending_limit_result = struct
@@ -32,6 +34,8 @@ module Get_spending_limit_result = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config ~enabled () = { config; enabled }
 end
 
 module Create_body_duration = struct
@@ -89,6 +93,8 @@ module Create_body = struct
     |> Jsont.Object.mem "strategy" Create_body_strategy.jsont
          ~enc:(fun (r : t) -> r.strategy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount ~duration ~strategy () = { amount; duration; strategy }
 end
 
 let get ~account_id () =

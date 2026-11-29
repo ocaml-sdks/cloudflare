@@ -83,6 +83,8 @@ module Expiration = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?duration ?expired ~expires_at () = { duration; expired; expires_at }
 end
 
 module Filters_item = struct
@@ -331,6 +333,24 @@ module Rule_settings_biso_admin_controls = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wm_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?copy ?dcp ?dd ?dk ?download ?dp ?du ?keyboard ?paste ?printing
+      ?upload ?version ?wm_id () =
+    {
+      copy;
+      dcp;
+      dd;
+      dk;
+      download;
+      dp;
+      du;
+      keyboard;
+      paste;
+      printing;
+      upload;
+      version;
+      wm_id;
+    }
 end
 
 module Rule_settings_block_page = struct
@@ -346,6 +366,8 @@ module Rule_settings_block_page = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.target_uri)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?include_context ~target_uri () = { include_context; target_uri }
 end
 
 module Rule_settings_check_session = struct
@@ -361,6 +383,8 @@ module Rule_settings_check_session = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enforce)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?duration ?enforce () = { duration; enforce }
 end
 
 module Dns_resolver_settings_v4 = struct
@@ -388,6 +412,9 @@ module Dns_resolver_settings_v4 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vnet_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ip ?port ?route_through_private_network ?vnet_id () =
+    { ip; port; route_through_private_network; vnet_id }
 end
 
 module Dns_resolver_settings_v6 = struct
@@ -415,6 +442,9 @@ module Dns_resolver_settings_v6 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vnet_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ip ?port ?route_through_private_network ?vnet_id () =
+    { ip; port; route_through_private_network; vnet_id }
 end
 
 module Rule_settings_dns_resolvers = struct
@@ -435,6 +465,8 @@ module Rule_settings_dns_resolvers = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ipv6)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ipv4 ?ipv6 () = { ipv4; ipv6 }
 end
 
 module Rule_settings_egress = struct
@@ -457,6 +489,8 @@ module Rule_settings_egress = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ipv6)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ipv4 ?ipv4_fallback ?ipv6 () = { ipv4; ipv4_fallback; ipv6 }
 end
 
 module Rule_settings_forensic_copy = struct
@@ -469,6 +503,8 @@ module Rule_settings_forensic_copy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Rule_settings_forward = struct
@@ -480,6 +516,8 @@ module Rule_settings_forward = struct
     |> Jsont.Object.mem "worker_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~worker_id () = { worker_id }
 end
 
 module Rule_settings_l4override = struct
@@ -495,6 +533,8 @@ module Rule_settings_l4override = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.port)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ip ?port () = { ip; port }
 end
 
 module Rule_settings_notification_settings = struct
@@ -522,6 +562,9 @@ module Rule_settings_notification_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.support_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?include_context ?msg ?support_url () =
+    { enabled; include_context; msg; support_url }
 end
 
 module Rule_settings_payload_log = struct
@@ -534,6 +577,8 @@ module Rule_settings_payload_log = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Rule_settings_quarantine_file_types_item = struct
@@ -604,6 +649,8 @@ module Rule_settings_quarantine = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.file_types)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?file_types () = { file_types }
 end
 
 module Rule_settings_redirect = struct
@@ -627,6 +674,9 @@ module Rule_settings_redirect = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.target_uri)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?include_context ?preserve_path_and_query ~target_uri () =
+    { include_context; preserve_path_and_query; target_uri }
 end
 
 module Rule_settings_resolve_dns_internally_fallback = struct
@@ -664,6 +714,8 @@ module Rule_settings_resolve_dns_internally = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.view_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fallback ?view_id () = { fallback; view_id }
 end
 
 module Rule_settings_untrusted_cert_action = struct
@@ -697,6 +749,8 @@ module Rule_settings_untrusted_cert = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action () = { action }
 end
 
 module Rule_settings = struct
@@ -896,6 +950,45 @@ module Rule_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.untrusted_cert)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?add_headers ?allow_child_bypass ?biso_admin_controls ?block_page
+      ?block_page_enabled ?block_reason ?bypass_parent_rule ?check_session
+      ?delete_headers ?dns_resolvers ?egress ?forensic_copy ?forward
+      ?ignore_cname_category_matches ?insecure_disable_dnssec_validation
+      ?ip_categories ?ip_indicator_feeds ?l4override ?notification_settings
+      ?override_host ?override_ips ?payload_log ?quarantine ?redirect
+      ?resolve_dns_internally ?resolve_dns_through_cloudflare ?set_headers
+      ?untrusted_cert () =
+    {
+      add_headers;
+      allow_child_bypass;
+      biso_admin_controls;
+      block_page;
+      block_page_enabled;
+      block_reason;
+      bypass_parent_rule;
+      check_session;
+      delete_headers;
+      dns_resolvers;
+      egress;
+      forensic_copy;
+      forward;
+      ignore_cname_category_matches;
+      insecure_disable_dnssec_validation;
+      ip_categories;
+      ip_indicator_feeds;
+      l4override;
+      notification_settings;
+      override_host;
+      override_ips;
+      payload_log;
+      quarantine;
+      redirect;
+      resolve_dns_internally;
+      resolve_dns_through_cloudflare;
+      set_headers;
+      untrusted_cert;
+    }
 end
 
 module Schedule = struct
@@ -939,6 +1032,9 @@ module Schedule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fri ?mon ?sat ?sun ?thu ?time_zone ?tue ?wed () =
+    { fri; mon; sat; sun; thu; time_zone; tue; wed }
 end
 
 module Rules = struct
@@ -1073,6 +1169,34 @@ module Rules = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warning_status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ?created_at ?deleted_at ?description ?device_posture ~enabled
+      ?expiration ~filters ?id ?identity ~name ~precedence ?read_only
+      ?rule_settings ?schedule ?sharable ?source_account ~traffic ?updated_at
+      ?version ?warning_status () =
+    {
+      action;
+      created_at;
+      deleted_at;
+      description;
+      device_posture;
+      enabled;
+      expiration;
+      filters;
+      id;
+      identity;
+      name;
+      precedence;
+      read_only;
+      rule_settings;
+      schedule;
+      sharable;
+      source_account;
+      traffic;
+      updated_at;
+      version;
+      warning_status;
+    }
 end
 
 module List_order_by = struct
@@ -1187,6 +1311,23 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traffic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ?description ?device_posture ?enabled ?expiration ?filters
+      ?identity ~name ?precedence ?rule_settings ?schedule ?traffic () =
+    {
+      action;
+      description;
+      device_posture;
+      enabled;
+      expiration;
+      filters;
+      identity;
+      name;
+      precedence;
+      rule_settings;
+      schedule;
+      traffic;
+    }
 end
 
 module Bulk_edit_body_item = struct
@@ -1217,7 +1358,12 @@ module Bulk_edit_body_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.precedence)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?enabled ~id ?name ?precedence () =
+    { description; enabled; id; name; precedence }
 end
+
+module Update_body = Create_body
 
 module Edit_body = struct
   type t = {
@@ -1244,6 +1390,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.precedence)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?enabled ?name ?precedence () =
+    { description; enabled; name; precedence }
 end
 
 let list ~account_id ?filter ?search ?order_by ?direction () =
@@ -1329,7 +1478,7 @@ let list_tenant ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Rules.jsont))
     ()
 
-let get ~rule_id ~account_id () =
+let get ~account_id ~rule_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1343,7 +1492,7 @@ let get ~rule_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Rules.jsont))
     ()
 
-let update ~rule_id ~account_id ~body () =
+let update ~account_id ~rule_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -1353,12 +1502,12 @@ let update ~rule_id ~account_id ~body () =
            "/gateway/rules/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id rule_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Rules.jsont))
     ()
 
-let edit ~rule_id ~account_id ~body () =
+let edit ~account_id ~rule_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -1373,7 +1522,7 @@ let edit ~rule_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Rules.jsont))
     ()
 
-let delete ~rule_id ~account_id () =
+let delete ~account_id ~rule_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -1385,7 +1534,7 @@ let delete ~rule_id ~account_id () =
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let reset_expiration ~rule_id ~account_id () =
+let reset_expiration ~account_id ~rule_id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

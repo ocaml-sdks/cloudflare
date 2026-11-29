@@ -17,6 +17,9 @@ module Quota : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?allocated:int -> ?used:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -25,6 +28,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?advanced:Quota.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

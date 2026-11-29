@@ -17,6 +17,9 @@ module Pattern : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : regex:string -> ?validation:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -34,6 +37,16 @@ Optional, unlike the rest of this body: omitting it leaves the current attachmen
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    name:string ->
+    pattern:Pattern.t ->
+    ?validator_ids:string list ->
+    enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -55,6 +68,20 @@ Returned by the entry endpoints. Not returned on entries embedded in other respo
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?description:string ->
+    enabled:bool ->
+    id:string ->
+    name:string ->
+    pattern:Pattern.t ->
+    ?profile_id:string ->
+    updated_at:string ->
+    ?validator_ids:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

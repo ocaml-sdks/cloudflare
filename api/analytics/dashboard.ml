@@ -15,6 +15,8 @@ module Bandwidth_ssl = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unencrypted)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?encrypted ?unencrypted () = { encrypted; unencrypted }
 end
 
 module Bandwidth_ssl_protocols = struct
@@ -46,6 +48,9 @@ module Bandwidth_ssl_protocols = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.none)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?tl_sv1 ?tl_sv1_1 ?tl_sv1_2 ?tl_sv1_3 ?none () =
+    { tl_sv1; tl_sv1_1; tl_sv1_2; tl_sv1_3; none }
 end
 
 module Bandwidth = struct
@@ -86,6 +91,10 @@ module Bandwidth = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uncached)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?all ?cached ?content_type ?country ?ssl ?ssl_protocols ?uncached ()
+      =
+    { all; cached; content_type; country; ssl; ssl_protocols; uncached }
 end
 
 module Pageviews = struct
@@ -101,6 +110,8 @@ module Pageviews = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search_engine)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?all ?search_engine () = { all; search_engine }
 end
 
 module Requests_ssl = struct
@@ -116,6 +127,8 @@ module Requests_ssl = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unencrypted)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?encrypted ?unencrypted () = { encrypted; unencrypted }
 end
 
 module Requests = struct
@@ -178,6 +191,19 @@ module Requests = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uncached)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?all ?cached ?content_type ?country ?http_status ?ssl ?ssl_protocols
+      ?uncached () =
+    {
+      all;
+      cached;
+      content_type;
+      country;
+      http_status;
+      ssl;
+      ssl_protocols;
+      uncached;
+    }
 end
 
 module Since = struct
@@ -222,6 +248,8 @@ module Threats = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?all ?country ?type_ () = { all; country; type_ }
 end
 
 module Uniques = struct
@@ -233,6 +261,8 @@ module Uniques = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.all)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?all () = { all }
 end
 
 module Until = struct
@@ -294,6 +324,9 @@ module Timeseries_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bandwidth ?pageviews ?requests ?since ?threats ?uniques ?until () =
+    { bandwidth; pageviews; requests; since; threats; uniques; until }
 end
 
 module Totals = struct
@@ -333,6 +366,9 @@ module Totals = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bandwidth ?pageviews ?requests ?since ?threats ?uniques ?until () =
+    { bandwidth; pageviews; requests; since; threats; uniques; until }
 end
 
 module Dashboard = struct
@@ -352,6 +388,8 @@ module Dashboard = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.totals)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?timeseries ?totals () = { timeseries; totals }
 end
 
 module Get_since = struct

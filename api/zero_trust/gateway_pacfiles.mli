@@ -33,6 +33,18 @@ Example: [https://pac.cloudflare-gateway.com/699d98642c564d2e855e9661899b7252/pa
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?description:string ->
+    ?id:string ->
+    ?name:string ->
+    ?slug:string ->
+    ?updated_at:string ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -58,6 +70,15 @@ Example: [pac_devops]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    contents:string ->
+    ?description:string ->
+    name:string ->
+    ?slug:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -90,6 +111,19 @@ Example: [https://pac.cloudflare-gateway.com/699d98642c564d2e855e9661899b7252/pa
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?contents:string ->
+    ?created_at:string ->
+    ?description:string ->
+    ?id:string ->
+    ?name:string ->
+    ?slug:string ->
+    ?updated_at:string ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -111,6 +145,9 @@ Example: [Devops team]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : contents:string -> description:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -153,8 +190,8 @@ Create a new Zero Trust Gateway PAC file.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val get :
-  pacfile_id:string ->
   account_id:string ->
+  pacfile_id:string ->
   unit ->
   Pacfile.t Cloudflare_runtime.op
 (** Get a PAC file.
@@ -168,8 +205,8 @@ Get a single Zero Trust Gateway PAC file.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val update :
-  pacfile_id:string ->
   account_id:string ->
+  pacfile_id:string ->
   body:Update_body.t ->
   unit ->
   Pacfile.t Cloudflare_runtime.op
@@ -184,7 +221,7 @@ Update a configured Zero Trust Gateway PAC file.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val delete :
-  pacfile_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> pacfile_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a PAC file.
 
 Delete a configured Zero Trust Gateway PAC file.

@@ -15,6 +15,8 @@ module Ct_alerting_subscription = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?emails ~enabled () = { emails; enabled }
 end
 
 module Ct_alerting_subscription_update = struct
@@ -30,6 +32,8 @@ module Ct_alerting_subscription_update = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?emails ~enabled () = { emails; enabled }
 end
 
 let get ~zone_id () =

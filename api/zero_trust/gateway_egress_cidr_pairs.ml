@@ -15,6 +15,8 @@ module Gateway_account_egress_cidr_geolocation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.country)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?city ?country () = { city; country }
 end
 
 module Gateway_account_egress_cidr = struct
@@ -40,6 +42,9 @@ module Gateway_account_egress_cidr = struct
     |> Jsont.Object.mem "ipv6_cidr" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv6_cidr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~geolocation ~ipv4 ~ipv4_colo_name ~ipv6_cidr () =
+    { geolocation; ipv4; ipv4_colo_name; ipv6_cidr }
 end
 
 let list ~account_id () =

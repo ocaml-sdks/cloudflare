@@ -32,6 +32,10 @@ module Virtual_network = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~comment ?(created_at = "") ?deleted_at ~id ~is_default_network ~name
+      () =
+    { comment; created_at; deleted_at; id; is_default_network; name }
 end
 
 module Create_body = struct
@@ -58,6 +62,9 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?is_default ?is_default_network ~name () =
+    { comment; is_default; is_default_network; name }
 end
 
 module Edit_body = struct
@@ -80,6 +87,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?is_default_network ?name () =
+    { comment; is_default_network; name }
 end
 
 let list ~account_id ?page ?per_page ?id ?name ?is_default ?is_default_network
@@ -163,7 +173,7 @@ let edit ~account_id ~virtual_network_id ~body () =
          (Cloudflare_runtime.result_jsont Virtual_network.jsont))
     ()
 
-let delete ~virtual_network_id ~account_id () =
+let delete ~account_id ~virtual_network_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

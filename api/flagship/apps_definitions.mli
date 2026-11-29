@@ -67,6 +67,14 @@ module Base_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attribute:string ->
+    operator:Base_condition_operator.t ->
+    value:Json_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [logical_operator] member of {!Logical_condition4.t}. *)
@@ -95,6 +103,13 @@ module Logical_condition4 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Base_condition.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Logical_condition3.t}. *)
@@ -117,6 +132,13 @@ module Logical_condition3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Condition4.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Logical_condition2.t}. *)
@@ -139,6 +161,13 @@ module Logical_condition2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Condition3.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Logical_condition1.t}. *)
@@ -161,6 +190,13 @@ module Logical_condition1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Condition2.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Logical_condition.t}. *)
@@ -183,6 +219,13 @@ module Logical_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Condition1.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [conditions] member of {!Evaluation_rule.t}. *)
@@ -207,6 +250,9 @@ module Evaluation_rule_rollout : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?attribute:string -> percentage:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Flag_definitions_flags_value.t}. *)
@@ -221,6 +267,14 @@ module Evaluation_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    conditions:Condition.t list ->
+    ?rollout:Evaluation_rule_rollout.t ->
+    serve_variation:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [flags] member of {!Flag_definitions.t}. *)
@@ -244,6 +298,19 @@ module Flag_definitions_flags_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_variation:string ->
+    enabled:bool ->
+    key:string ->
+    ?metadata:
+      Flag_definitions_flags_value_metadata_value.t
+      Cloudflare_runtime.String_map.t ->
+    rules:Evaluation_rule.t list ->
+    variations:Json_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -254,6 +321,12 @@ module Flag_definitions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    flags:Flag_definitions_flags_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

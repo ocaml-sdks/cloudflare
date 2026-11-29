@@ -26,6 +26,10 @@ Example: [my_snippet]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_on:string -> ?modified_on:string -> snippet_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provide metadata about the snippet. *)
@@ -39,6 +43,9 @@ Example: [main.js]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : main_module:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Define a snippet object.
@@ -58,6 +65,13 @@ Contain files belonging to the snippet. *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    metadata:Update_body_metadata.t ->
+    ?files:Cloudflare_runtime.Multipart.part list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -86,6 +86,18 @@ module Temp_access_creds_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?actions:Temp_access_creds_request_actions_item.t list ->
+    bucket:string ->
+    ?objects:string list ->
+    parent_access_key_id:string ->
+    ?permission:Temp_access_creds_request_permission.t ->
+    ?prefixes:string list ->
+    ttl_seconds:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -98,6 +110,14 @@ module Temp_access_creds_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_key_id:string ->
+    ?secret_access_key:string ->
+    ?session_token:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

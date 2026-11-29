@@ -12,6 +12,8 @@ module Destination_exists_delete_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.destination_conf)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destination_conf () = { destination_conf }
 end
 
 module Destination_exists_delete_result = struct
@@ -24,6 +26,8 @@ module Destination_exists_delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exists)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?exists () = { exists }
 end
 
 module Destination_exists_delete_account_or_zone = struct

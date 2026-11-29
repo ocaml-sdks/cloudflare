@@ -22,6 +22,9 @@ Example: [Oix0bbNaT8Rge9PuyxUBrjI6zrgnsyJ5=]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -30,6 +33,9 @@ module Image_keys_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?keys:Image_keys.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -49,8 +55,8 @@ List your CF Images signing keys.
 @param account_id Account identifier tag. *)
 
 val create :
-  signing_key_name:string ->
   account_id:string ->
+  signing_key_name:string ->
   unit ->
   Image_keys_response.t Cloudflare_runtime.op
 (** Create a new Signing Key.
@@ -62,8 +68,8 @@ Create a new CF Images signing key with specified name. Returns all keys availab
 @param account_id Account identifier tag. *)
 
 val delete :
-  signing_key_name:string ->
   account_id:string ->
+  signing_key_name:string ->
   unit ->
   Image_keys_response.t Cloudflare_runtime.op
 (** Delete Signing Key.

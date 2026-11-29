@@ -69,9 +69,19 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?estimated_queued_users ?estimated_total_active_users ?event_id
+      ?max_estimated_time_minutes ?status () =
+    {
+      estimated_queued_users;
+      estimated_total_active_users;
+      event_id;
+      max_estimated_time_minutes;
+      status;
+    }
 end
 
-let get ~waiting_room_id ~zone_id () =
+let get ~zone_id ~waiting_room_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

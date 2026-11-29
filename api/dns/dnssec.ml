@@ -126,6 +126,26 @@ module Dnssec = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?algorithm ?digest ?digest_algorithm ?digest_type
+      ?dnssec_multi_signer ?dnssec_presigned ?dnssec_use_nsec3 ?ds ?flags
+      ?key_tag ?key_type ?modified_on ?public_key ?status () =
+    {
+      algorithm;
+      digest;
+      digest_algorithm;
+      digest_type;
+      dnssec_multi_signer;
+      dnssec_presigned;
+      dnssec_use_nsec3;
+      ds;
+      flags;
+      key_tag;
+      key_type;
+      modified_on;
+      public_key;
+      status;
+    }
 end
 
 module Edit_body_status = struct
@@ -171,6 +191,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dnssec_multi_signer ?dnssec_presigned ?dnssec_use_nsec3 ?status () =
+    { dnssec_multi_signer; dnssec_presigned; dnssec_use_nsec3; status }
 end
 
 let get ~zone_id () =

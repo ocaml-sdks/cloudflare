@@ -109,6 +109,14 @@ Example: [Content]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    observation:Observation_enum.t ->
+    product:Product_enum.t ->
+    type_:Finding_category_type_enum.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether the finding type is system-managed or customer-created. *)
@@ -204,6 +212,28 @@ Example: [Google Workspace]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?applies_to_all_integrations:bool ->
+    ?asset_class:string ->
+    ?asset_vendor:Base_finding_type_asset_vendor.t ->
+    category:Base_finding_type_category.t ->
+    ?created_at:string ->
+    ?description:string ->
+    ?expression:string ->
+    ?id:string ->
+    ?integration_ids:string list ->
+    ?match_count:int64 ->
+    name:string ->
+    ?origin:Base_finding_type_origin.t ->
+    ?quarantined:bool ->
+    severity:Base_finding_type_severity.t ->
+    ?updated_at:string ->
+    ?vendor:string ->
+    ?version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Vendors whose assets a finding type can evaluate. *)
@@ -382,6 +412,19 @@ Example: [Excessive File Sharing]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    applies_to_all_integrations:bool ->
+    asset_class:string ->
+    asset_vendor:Create_finding_type_request_asset_vendor.t ->
+    description:string ->
+    expression:string ->
+    ?integration_ids:string list ->
+    name:string ->
+    severity:Base_finding_type_severity.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Basic finding type information. *)
@@ -441,6 +484,28 @@ Example: [Google Workspace]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    applies_to_all_integrations:bool ->
+    asset_class:string ->
+    asset_vendor:Base_finding_type_asset_vendor.t ->
+    category:Base_finding_type_category.t ->
+    ?created_at:string ->
+    ?description:string ->
+    expression:string ->
+    ?id:string ->
+    ?integration_ids:string list ->
+    ?match_count:int64 ->
+    name:string ->
+    origin:Base_finding_type_origin.t ->
+    ?quarantined:bool ->
+    severity:Base_finding_type_severity.t ->
+    ?updated_at:string ->
+    ?vendor:string ->
+    ?version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Validate_finding_type_result.t}. *)
@@ -476,6 +541,17 @@ Example: [REGO_COMPILE_ERROR: undefined ref: input.asset.definitely_not_a_field 
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?code:string ->
+    ?column:int ->
+    detail:string ->
+    ?field:string ->
+    ?line:int ->
+    message:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-validate}. *)
@@ -489,6 +565,10 @@ module Validate_finding_type_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Finding_type_validation_error.t list -> valid:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The severity level of a finding. *)
@@ -535,6 +615,16 @@ Example: [Excessive File Sharing]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    applies_to_all_integrations:bool ->
+    ?description:string ->
+    ?integration_ids:string list ->
+    ?name:string ->
+    ?severity:Update_finding_type_request_severity.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -14,6 +14,9 @@ module Addin_auth_Org = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.allowed_microsoft_organizations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~allowed_microsoft_organizations () =
+    { allowed_microsoft_organizations }
 end
 
 module Addin_auth = struct
@@ -54,6 +57,8 @@ module Addin_auth = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Org; make case_No_auth; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Addin_account_mapping = struct
@@ -69,6 +74,9 @@ module Addin_account_mapping = struct
     |> Jsont.Object.mem "auth_requirements" Addin_auth.jsont
          ~enc:(fun (r : t) -> r.auth_requirements)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~addin_identifier_token ~auth_requirements () =
+    { addin_identifier_token; auth_requirements }
 end
 
 module Update_addin_account_mapping = struct
@@ -80,6 +88,8 @@ module Update_addin_account_mapping = struct
     |> Jsont.Object.mem "auth_requirements" Addin_auth.jsont
          ~enc:(fun (r : t) -> r.auth_requirements)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~auth_requirements () = { auth_requirements }
 end
 
 let get ~account_id () =

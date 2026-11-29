@@ -96,6 +96,9 @@ module Bucket = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.storage_class)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?creation_date ?jurisdiction ?location ?name ?storage_class () =
+    { creation_date; jurisdiction; location; name; storage_class }
 end
 
 module List_result = struct
@@ -108,6 +111,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.buckets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~buckets () = { buckets }
 end
 
 module List_direction = struct
@@ -164,6 +169,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.storage_class)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?location_hint ~name ?storage_class () =
+    { location_hint; name; storage_class }
 end
 
 let list ~account_id ?name_contains ?start_after ?per_page ?order ?direction
@@ -286,7 +294,7 @@ let edit ~account_id ~bucket_name ?cf_r2_jurisdiction ~cf_r2_storage_class () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Bucket.jsont))
     ()
 
-let delete ~bucket_name ~account_id ?cf_r2_jurisdiction () =
+let delete ~account_id ~bucket_name ?cf_r2_jurisdiction () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

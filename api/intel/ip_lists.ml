@@ -22,6 +22,8 @@ module Ip_list = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?id ?name () = { description; id; name }
 end
 
 let list ~account_id () =

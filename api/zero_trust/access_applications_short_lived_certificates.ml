@@ -22,6 +22,8 @@ module Ca = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?aud ?id ?public_key () = { aud; id; public_key }
 end
 
 module List_account_or_zone = struct
@@ -51,6 +53,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_or_zone ~account_or_zone_id ?page ?per_page () =
@@ -80,7 +84,7 @@ let list ~account_or_zone ~account_or_zone_id ?page ?per_page () =
     ~response:(Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Ca.jsont))
     ()
 
-let get ~account_or_zone ~app_id ~account_or_zone_id () =
+let get ~account_or_zone ~account_or_zone_id ~app_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -98,7 +102,7 @@ let get ~account_or_zone ~app_id ~account_or_zone_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Ca.jsont))
     ()
 
-let create ~account_or_zone ~app_id ~account_or_zone_id () =
+let create ~account_or_zone ~account_or_zone_id ~app_id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -116,7 +120,7 @@ let create ~account_or_zone ~app_id ~account_or_zone_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Ca.jsont))
     ()
 
-let delete ~account_or_zone ~app_id ~account_or_zone_id () =
+let delete ~account_or_zone ~account_or_zone_id ~app_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

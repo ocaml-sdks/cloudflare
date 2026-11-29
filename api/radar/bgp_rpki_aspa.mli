@@ -18,6 +18,9 @@ module Changes_result_asn_info_13335 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : asn:int -> country:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [asnInfo] member of {!Changes_result.t}. *)
@@ -26,6 +29,9 @@ module Changes_result_asn_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : v13335:Changes_result_asn_info_13335.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Changes_result_changes_item_entries_item.t}. *)
@@ -57,6 +63,14 @@ module Changes_result_changes_item_entries_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    customer_asn:int ->
+    providers:int list ->
+    type_:Changes_result_changes_item_entries_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [changes] member of {!Changes_result.t}. *)
@@ -76,6 +90,18 @@ module Changes_result_changes_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    customers_added:int ->
+    customers_removed:int ->
+    date:string ->
+    entries:Changes_result_changes_item_entries_item.t list ->
+    providers_added:int ->
+    providers_removed:int ->
+    total_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Changes_result.t}. *)
@@ -87,6 +113,9 @@ module Changes_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data_time:string -> query_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-changes}. *)
@@ -99,6 +128,14 @@ module Changes_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn_info:Changes_result_asn_info.t ->
+    changes:Changes_result_changes_item.t list ->
+    meta:Changes_result_meta.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Format in which results will be returned. *)
@@ -127,6 +164,9 @@ module Snapshot_result_aspa_objects_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : customer_asn:int -> providers:int list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Snapshot_result.t}. *)
@@ -139,6 +179,10 @@ module Snapshot_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_time:string -> query_time:string -> total_count:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-snapshot}. *)
@@ -151,6 +195,14 @@ module Snapshot_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn_info:Changes_result_asn_info.t ->
+    aspa_objects:Snapshot_result_aspa_objects_item.t list ->
+    meta:Snapshot_result_meta.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Timeseries_result.t}. *)
@@ -159,6 +211,9 @@ module Timeseries_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> values:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-timeseries}. *)
@@ -170,6 +225,13 @@ module Timeseries_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Changes_result_meta.t ->
+    serie_0:Timeseries_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rir] parameter of {!val-timeseries}. *)

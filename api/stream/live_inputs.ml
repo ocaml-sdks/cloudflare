@@ -35,6 +35,10 @@ module Live_input_object_without_url = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?delete_recording_after_days ?enabled ?meta ?modified ?uid
+      () =
+    { created; delete_recording_after_days; enabled; meta; modified; uid }
 end
 
 module List_result = struct
@@ -58,6 +62,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?live_inputs ?range ?total () = { live_inputs; range; total }
 end
 
 module Live_input_recording_mode = struct
@@ -120,6 +126,16 @@ module Live_input_recording_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout_seconds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_origins ?hide_live_viewer_count ?mode ?require_signed_ur_ls
+      ?timeout_seconds () =
+    {
+      allowed_origins;
+      hide_live_viewer_count;
+      mode;
+      require_signed_ur_ls;
+      timeout_seconds;
+    }
 end
 
 module Create_input_request = struct
@@ -170,6 +186,17 @@ module Create_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.recording)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_creator ?delete_recording_after_days ?enabled ?meta
+      ?prefer_low_latency ?recording () =
+    {
+      default_creator;
+      delete_recording_after_days;
+      enabled;
+      meta;
+      prefer_low_latency;
+      recording;
+    }
 end
 
 module Live_input_playback = struct
@@ -182,6 +209,8 @@ module Live_input_playback = struct
     |> Jsont.Object.mem "hls" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dash ~hls () = { dash; hls }
 end
 
 module Input_rtmps = struct
@@ -197,6 +226,8 @@ module Input_rtmps = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?stream_key ?url () = { stream_key; url }
 end
 
 module Playback_rtmps = struct
@@ -212,6 +243,8 @@ module Playback_rtmps = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?stream_key ?url () = { stream_key; url }
 end
 
 module Input_srt = struct
@@ -234,6 +267,8 @@ module Input_srt = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?passphrase ?stream_id ?url () = { passphrase; stream_id; url }
 end
 
 module Playback_srt = struct
@@ -256,6 +291,8 @@ module Playback_srt = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?passphrase ?stream_id ?url () = { passphrase; stream_id; url }
 end
 
 module Live_input_status = struct
@@ -306,6 +343,8 @@ module Input_webrtc = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?url () = { url }
 end
 
 module Playback_webrtc = struct
@@ -317,6 +356,8 @@ module Playback_webrtc = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?url () = { url }
 end
 
 module Live_input = struct
@@ -433,6 +474,29 @@ module Live_input = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_rtc_playback)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?delete_recording_after_days ?enabled ?keys_rotated_at ?meta
+      ?modified ?playback ?prefer_low_latency ?recording ?rtmps ?rtmps_playback
+      ?srt ?srt_playback ?status ?uid ?web_rtc ?web_rtc_playback () =
+    {
+      created;
+      delete_recording_after_days;
+      enabled;
+      keys_rotated_at;
+      meta;
+      modified;
+      playback;
+      prefer_low_latency;
+      recording;
+      rtmps;
+      rtmps_playback;
+      srt;
+      srt_playback;
+      status;
+      uid;
+      web_rtc;
+      web_rtc_playback;
+    }
 end
 
 module Update_input_request = struct
@@ -483,6 +547,17 @@ module Update_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.recording)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_creator ?delete_recording_after_days ?enabled ?meta
+      ?prefer_low_latency ?recording () =
+    {
+      default_creator;
+      delete_recording_after_days;
+      enabled;
+      meta;
+      prefer_low_latency;
+      recording;
+    }
 end
 
 let list ~account_id ?include_counts () =
@@ -526,7 +601,7 @@ let create ~account_id ?idempotency_key ~body () =
          (Cloudflare_runtime.result_jsont Live_input.jsont))
     ()
 
-let get ~live_input_identifier ~account_id () =
+let get ~account_id ~live_input_identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -541,7 +616,7 @@ let get ~live_input_identifier ~account_id () =
          (Cloudflare_runtime.result_jsont Live_input.jsont))
     ()
 
-let update ~live_input_identifier ~account_id ~body () =
+let update ~account_id ~live_input_identifier ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -557,7 +632,7 @@ let update ~live_input_identifier ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Live_input.jsont))
     ()
 
-let delete ~live_input_identifier ~account_id () =
+let delete ~account_id ~live_input_identifier () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -569,7 +644,7 @@ let delete ~live_input_identifier ~account_id () =
          ])
     ~response:(Cloudflare_runtime.Json Jsont.json) ()
 
-let disable ~live_input_identifier ~account_id () =
+let disable ~account_id ~live_input_identifier () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -585,7 +660,7 @@ let disable ~live_input_identifier ~account_id () =
          (Cloudflare_runtime.result_jsont Live_input.jsont))
     ()
 
-let enable ~live_input_identifier ~account_id () =
+let enable ~account_id ~live_input_identifier () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -601,7 +676,7 @@ let enable ~live_input_identifier ~account_id () =
          (Cloudflare_runtime.result_jsont Live_input.jsont))
     ()
 
-let rotate_keys ~live_input_identifier ~account_id () =
+let rotate_keys ~account_id ~live_input_identifier () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

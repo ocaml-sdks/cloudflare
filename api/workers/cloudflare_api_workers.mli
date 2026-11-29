@@ -23,6 +23,10 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool -> ?head_sampling_rate:float -> ?persist:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Real-time Issues settings for the Worker. *)
@@ -34,6 +38,9 @@ module Worker_observability_issues : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Log settings for the Worker. *)
@@ -54,6 +61,16 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destinations:string list ->
+    ?enabled:bool ->
+    ?head_sampling_rate:float ->
+    ?invocation_logs:bool ->
+    ?persist:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Worker_observability_traces_propagation_policy : sig
@@ -103,6 +120,16 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destinations:string list ->
+    ?enabled:bool ->
+    ?head_sampling_rate:float ->
+    ?persist:bool ->
+    ?propagation_policy:Worker_observability_traces_propagation_policy.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Observability settings for the Worker. *)
@@ -128,6 +155,18 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?agents:Worker_observability_agents.t ->
+    ?enabled:bool ->
+    ?head_sampling_rate:float ->
+    ?issues:Worker_observability_issues.t ->
+    ?logs:Worker_observability_logs.t ->
+    ?redact_query_string:bool ->
+    ?traces:Worker_observability_traces.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Global CacheW configuration for the Worker. When caching is on, the platform provisions a [cloudflare.app] zone for the Worker. A [type: worker] entry in the [exports] map can override this value for a single entrypoint. *)
@@ -145,6 +184,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cross_version_cache:bool -> enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single entry in the [env] map. An entry holds the same payload as an entry of [bindings] without the [name] property, because the map key supplies the name. See [binding_item] for the payload of each binding kind. *)
@@ -158,6 +200,9 @@ Example: [plain_text]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Limits to apply for this Worker. *)
@@ -175,6 +220,9 @@ Example: [1000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cpu_ms:int -> ?subrequests:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Observability settings for the Worker. *)
@@ -200,6 +248,18 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?agents:Worker_observability_agents.t ->
+    ?enabled:bool ->
+    ?head_sampling_rate:float ->
+    ?issues:Worker_observability_issues.t ->
+    ?logs:Worker_observability_logs.t ->
+    ?redact_query_string:bool ->
+    ?traces:Worker_observability_traces.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
@@ -211,6 +271,9 @@ module Placement_info_no_status_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
@@ -224,6 +287,9 @@ Example: [aws:us-east-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : region:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
@@ -237,6 +303,9 @@ Example: [api.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : hostname:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
@@ -250,6 +319,9 @@ Example: [db.example.com:5432]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
@@ -264,6 +336,9 @@ Example: [aws:us-east-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:string -> region:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
@@ -278,6 +353,9 @@ Example: [api.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : hostname:string -> mode:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
@@ -292,10 +370,13 @@ Example: [db.example.com:5432]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : host:string -> mode:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Placement_target.t}. *)
-module Placement_target_1 : sig
+module Placement_target_with_region : sig
   type t = {
     region : string;
         (** Cloud region in format 'provider:region'.
@@ -305,10 +386,13 @@ Example: [aws:us-east-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : region:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Placement_target.t}. *)
-module Placement_target_2 : sig
+module Placement_target_with_hostname : sig
   type t = {
     hostname : string;
         (** HTTP hostname for targeted placement.
@@ -318,10 +402,13 @@ Example: [api.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : hostname:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Placement_target.t}. *)
-module Placement_target_3 : sig
+module Placement_target_with_host : sig
   type t = {
     host : string;
         (** TCP host:port for targeted placement.
@@ -331,14 +418,17 @@ Example: [db.example.com:5432]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A target to run your Worker near. *)
 module Placement_target : sig
   type t =
-    | Placement_target_1 of Placement_target_1.t
-    | Placement_target_2 of Placement_target_2.t
-    | Placement_target_3 of Placement_target_3.t
+    | With_region of Placement_target_with_region.t
+    | With_hostname of Placement_target_with_hostname.t
+    | With_host of Placement_target_with_host.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -346,7 +436,7 @@ module Placement_target : sig
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
-module Placement_info_no_status_8 : sig
+module Placement_info_no_status_with_target : sig
   type t = {
     mode : string;  (** Targeted placement mode. *)
     target : Placement_target.t list;
@@ -355,6 +445,9 @@ module Placement_info_no_status_8 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:string -> target:Placement_target.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration for {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. Specify mode='smart' for Smart Placement, or one of region/hostname/host. *)
@@ -367,7 +460,7 @@ module Placement_info_no_status : sig
     | Placement_info_no_status_5 of Placement_info_no_status_5.t
     | Placement_info_no_status_6 of Placement_info_no_status_6.t
     | Placement_info_no_status_7 of Placement_info_no_status_7.t
-    | Placement_info_no_status_8 of Placement_info_no_status_8.t
+    | With_target of Placement_info_no_status_with_target.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -385,6 +478,9 @@ Example: [my-tail-consumer]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [previews_base_config] member of {!Worker.t}. *)
@@ -411,6 +507,18 @@ module Previews_base_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cache_options:Cache_options.t ->
+    ?env:Env_binding_item.t Cloudflare_runtime.String_map.t ->
+    ?limits:Limits.t ->
+    ?logpush:bool ->
+    ?observability:Observability.t ->
+    ?placement:Placement_info_no_status.t ->
+    ?tail_consumers:Previews_base_config_tail_consumers_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dispatch_namespace_outbounds] member of {!Worker_references.t}. *)
@@ -436,6 +544,15 @@ Example: [my-worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    namespace_id:string ->
+    namespace_name:string ->
+    worker_id:string ->
+    worker_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [domains] member of {!Worker_references.t}. *)
@@ -462,6 +579,16 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    certificate_id:string ->
+    hostname:string ->
+    id:string ->
+    zone_id:string ->
+    zone_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [durable_objects] member of {!Worker_references.t}. *)
@@ -487,6 +614,15 @@ Example: [my-worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    namespace_id:string ->
+    namespace_name:string ->
+    worker_id:string ->
+    worker_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [queues] member of {!Worker_references.t}. *)
@@ -507,6 +643,14 @@ Example: [my-queue]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    queue_consumer_id:string ->
+    queue_id:string ->
+    queue_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [workers] member of {!Worker_references.t}. *)
@@ -523,6 +667,9 @@ Example: [my-worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Other resources that reference the Worker and depend on it existing. *)
@@ -543,6 +690,17 @@ module Worker_references : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dispatch_namespace_outbounds:
+      Worker_references_dispatch_namespace_outbounds_item.t list ->
+    domains:Worker_references_domains_item.t list ->
+    durable_objects:Worker_references_durable_objects_item.t list ->
+    queues:Worker_references_queues_item.t list ->
+    workers:Worker_references_workers_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Subdomain settings for the Worker. *)
@@ -564,6 +722,15 @@ Example: [https://my-worker.my-subdomain.workers.dev]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?preview_url_suffix:string ->
+    ?previews_enabled:bool ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -598,6 +765,23 @@ Example: [my-worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?deployed_on:string ->
+    ?id:string ->
+    logpush:bool ->
+    name:string ->
+    observability:Worker_observability.t ->
+    ?previews_base_config:Previews_base_config.t ->
+    references:Worker_references.t ->
+    subdomain:Worker_subdomain.t ->
+    tags:string list ->
+    tail_consumers:Previews_base_config_tail_consumers_item.t list ->
+    ?updated_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order_by] parameter of {!val-list}. *)
@@ -668,7 +852,27 @@ Example: [my-worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?deployed_on:string ->
+    ?id:string ->
+    logpush:bool ->
+    name:string ->
+    observability:Worker_observability.t ->
+    ?previews_base_config:Previews_base_config.t ->
+    references:Worker_references.t ->
+    subdomain:Worker_subdomain.t ->
+    tags:string list ->
+    tail_consumers:Previews_base_config_tail_consumers_item.t list ->
+    ?updated_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
 
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
@@ -702,6 +906,23 @@ Example: [my-worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?deployed_on:string ->
+    ?id:string ->
+    logpush:bool ->
+    name:string ->
+    observability:Worker_observability.t ->
+    ?previews_base_config:Previews_base_config.t ->
+    references:Worker_references.t ->
+    subdomain:Worker_subdomain.t ->
+    tags:string list ->
+    tail_consumers:Previews_base_config_tail_consumers_item.t list ->
+    ?updated_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -771,7 +992,7 @@ Get details about a specific Worker.
 val update :
   account_id:string ->
   worker_id:string ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
   Worker.t Cloudflare_runtime.op
 (** Update Worker.

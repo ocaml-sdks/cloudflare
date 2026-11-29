@@ -29,6 +29,9 @@ module Sensitivity_level = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~id ~name ~updated_at () =
+    { created_at; description; id; name; updated_at }
 end
 
 module Sensitivity_group = struct
@@ -67,6 +70,10 @@ module Sensitivity_group = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~id ~levels ~name ?template_id ~updated_at
+      () =
+    { created_at; description; id; levels; name; template_id; updated_at }
 end
 
 module New_sensitivity_level = struct
@@ -81,6 +88,8 @@ module New_sensitivity_level = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~name () = { description; name }
 end
 
 module New_sensitivity_group = struct
@@ -108,6 +117,9 @@ module New_sensitivity_group = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.template_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?levels ~name ?template_id () =
+    { description; levels; name; template_id }
 end
 
 module Sensitivity_group_level_update = struct
@@ -130,6 +142,8 @@ module Sensitivity_group_level_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?name ?id () = { description; name; id }
 end
 
 module Sensitivity_group_update = struct
@@ -153,6 +167,8 @@ module Sensitivity_group_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?levels ?name () = { description; levels; name }
 end
 
 module Sensitivity_level_order = struct
@@ -166,6 +182,8 @@ module Sensitivity_level_order = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.level_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~level_ids () = { level_ids }
 end
 
 let list ~account_id () =

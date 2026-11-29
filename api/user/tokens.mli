@@ -23,6 +23,9 @@ module Request_ip : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?in_:string list -> ?not_in:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [condition] member of {!Token_base.t}. *)
@@ -37,6 +40,9 @@ module Condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?request_ip:Request_ip.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Allow or deny operations against the resources. *)
@@ -78,6 +84,19 @@ module Permission_group_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category:string ->
+    ?deprecated:string ->
+    ?description:string ->
+    ?editable:string ->
+    ?eol_at:string ->
+    ?label:string ->
+    ?scopes:string ->
+    ?visibility:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A named group of permissions that map to a group of operations against resources. *)
@@ -100,6 +119,10 @@ Example: [Load Balancer]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string -> ?meta:Permission_group_meta.t -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A list of resource names that the policy applies to. *)
@@ -138,6 +161,15 @@ Example: [f267e341f3dd4697bd3b9f71dd96247f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    effect_:Effect.t ->
+    ?id:string ->
+    permission_groups:Permission_group.t list ->
+    resources:Resources.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of the token. *)
@@ -219,6 +251,26 @@ Example: [a1b2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?condition:Condition.t ->
+    ?creator_email_at_creation:string ->
+    ?expires_on:string ->
+    ?id:string ->
+    ?issued_on:string ->
+    ?last_used_on:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?not_before:string ->
+    ?policies:Policy_with_permission_groups_and_resources.t list ->
+    ?provisioner_id:string ->
+    ?provisioner_type:string ->
+    ?status:Token_status.t ->
+    ?token_prefix:string ->
+    ?token_suffix:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Direction to order results. *)
@@ -259,6 +311,16 @@ Example: [2018-07-01T05:20:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?condition:Condition.t ->
+    ?expires_on:string ->
+    name:string ->
+    ?not_before:string ->
+    policies:Policy_with_permission_groups_and_resources.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -326,6 +388,27 @@ Example: [8M7wS6hCpXVc-DoRnPPY_UCWPgy8aea4Wy6kCe5T]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?condition:Condition.t ->
+    ?creator_email_at_creation:string ->
+    ?expires_on:string ->
+    ?id:string ->
+    ?issued_on:string ->
+    ?last_used_on:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?not_before:string ->
+    ?policies:Policy_with_permission_groups_and_resources.t list ->
+    ?provisioner_id:string ->
+    ?provisioner_type:string ->
+    ?status:Token_status.t ->
+    ?token_prefix:string ->
+    ?token_suffix:string ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-verify}. *)
@@ -350,6 +433,15 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?expires_on:string ->
+    ?id:string ->
+    ?not_before:string ->
+    status:Token_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -413,6 +505,26 @@ Example: [a1b2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?condition:Condition.t ->
+    ?creator_email_at_creation:string ->
+    ?expires_on:string ->
+    ?id:string ->
+    ?issued_on:string ->
+    ?last_used_on:string ->
+    ?modified_on:string ->
+    name:string ->
+    ?not_before:string ->
+    policies:Policy_with_permission_groups_and_resources.t list ->
+    ?provisioner_id:string ->
+    ?provisioner_type:string ->
+    ?status:Token_status.t ->
+    ?token_prefix:string ->
+    ?token_suffix:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -425,6 +537,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

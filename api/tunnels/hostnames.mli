@@ -35,6 +35,16 @@ Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    canonical:bool ->
+    ?created_at:string ->
+    hostname:string ->
+    id:string ->
+    tunnel_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -50,6 +60,9 @@ Example: [branch-office-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?canonical:bool -> hostname:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -65,6 +78,9 @@ Example: [branch-office-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?canonical:bool -> ?hostname:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

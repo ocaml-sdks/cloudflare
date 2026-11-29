@@ -92,6 +92,23 @@ module Sourcingkit_migration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?conflict_behaviour:Sourcingkit_conflict_behaviour.t ->
+    ?created_at:string ->
+    ?ended_at:string ->
+    ?excluded_content_types:Sourcingkit_acceptable_content_type.t list ->
+    ?id:string ->
+    ?images_path_prefix:string ->
+    ?log_stopped:bool ->
+    ?path_prefix:string ->
+    ?root_directory:string ->
+    ?source_id:string ->
+    ?started_at:string ->
+    ?status:Sourcingkit_migration_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -100,6 +117,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?migrations:Sourcingkit_migration.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -117,6 +137,16 @@ module Sourcingkit_migration_create_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?conflict_behaviour:Sourcingkit_conflict_behaviour.t ->
+    ?excluded_content_types:Sourcingkit_acceptable_content_type.t list ->
+    ?path_prefix:string ->
+    ?root_directory:string ->
+    source_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-progress}. *)
@@ -150,6 +180,25 @@ module Progress_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ended_at:string ->
+    ?import_errors_count:int ->
+    ?import_success_count:int ->
+    ?is_accurate:bool ->
+    ?scanned_count:int ->
+    ?skipped_conflict_count:int ->
+    ?skipped_excluded_content_type_count:int ->
+    ?skipped_invalid_media_count:int ->
+    ?skipped_invalid_name_count:int ->
+    ?skipped_oversize_count:int ->
+    ?skipped_storage_class_count:int ->
+    ?skipped_unsupported_content_type_count:int ->
+    ?started_at:string ->
+    ?status:Sourcingkit_migration_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The type of log entry. *)
@@ -190,6 +239,14 @@ module Sourcingkit_migration_log : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?log_type:Sourcingkit_migration_log_type.t ->
+    ?msg:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-logs}. *)
@@ -198,6 +255,9 @@ module Logs_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?logs:Sourcingkit_migration_log.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

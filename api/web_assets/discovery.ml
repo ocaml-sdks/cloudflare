@@ -15,6 +15,8 @@ module Get_result = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~schemas ~timestamp () = { schemas; timestamp }
 end
 
 let get ~zone_id () =

@@ -19,6 +19,9 @@ module Get_result_default_retention : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?error_retention:int64 -> ?success_retention:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -27,6 +30,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?default_retention:Get_result_default_retention.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the duration in milliseconds or as a string like '5 minutes'. *)
@@ -51,6 +57,13 @@ module Edit_body_default_retention : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error_retention:Edit_body_default_retention_error_retention.t ->
+    ?success_retention:Edit_body_default_retention_error_retention.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -62,7 +75,13 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?default_retention:Edit_body_default_retention.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -83,7 +102,7 @@ val edit :
   account_id:string ->
   body:Edit_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Update account settings.
 
 Updates only the account-level Workflows settings fields present in the request body.

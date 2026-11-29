@@ -119,6 +119,10 @@ module Load_shedding = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_percent ?default_policy ?session_percent ?session_policy ()
+      =
+    { default_percent; default_policy; session_percent; session_policy }
 end
 
 module Filter_options = struct
@@ -134,6 +138,8 @@ module Filter_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.healthy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disable ?healthy () = { disable; healthy }
 end
 
 module Notification_filter = struct
@@ -149,6 +155,8 @@ module Notification_filter = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pool)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?origin ?pool () = { origin; pool }
 end
 
 module Origin_steering_policy = struct
@@ -187,6 +195,8 @@ module Origin_steering = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?policy () = { policy }
 end
 
 module Schemas_header = struct
@@ -199,6 +209,8 @@ module Schemas_header = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?host () = { host }
 end
 
 module Origin = struct
@@ -266,6 +278,20 @@ module Origin = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.weight)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?address ?disabled_at ?enabled ?flatten_cname ?header ?name ?port
+      ?virtual_network_id ?weight () =
+    {
+      address;
+      disabled_at;
+      enabled;
+      flatten_cname;
+      header;
+      name;
+      port;
+      virtual_network_id;
+      weight;
+    }
 end
 
 module Pool = struct
@@ -404,6 +430,33 @@ module Pool = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?check_regions ?created_on ?description ?disabled_at ?enabled
+      ?health_sources ?id ?latitude ?load_shedding ?longitude ?minimum_origins
+      ?modified_on ?monitor ?monitor_group ?name ?networks ?notification_email
+      ?notification_filter ?origin_steering ?origins () =
+    {
+      check_regions;
+      created_on;
+      description;
+      disabled_at;
+      enabled;
+      health_sources;
+      id;
+      latitude;
+      load_shedding;
+      longitude;
+      minimum_origins;
+      modified_on;
+      monitor;
+      monitor_group;
+      name;
+      networks;
+      notification_email;
+      notification_filter;
+      origin_steering;
+      origins;
+    }
 end
 
 module Create_body = struct
@@ -517,6 +570,29 @@ module Create_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?check_regions ?description ?enabled ?health_sources ?latitude
+      ?load_shedding ?longitude ?minimum_origins ?monitor ?monitor_group ~name
+      ?networks ?notification_email ?notification_filter ?origin_steering
+      ~origins () =
+    {
+      check_regions;
+      description;
+      enabled;
+      health_sources;
+      latitude;
+      load_shedding;
+      longitude;
+      minimum_origins;
+      monitor;
+      monitor_group;
+      name;
+      networks;
+      notification_email;
+      notification_filter;
+      origin_steering;
+      origins;
+    }
 end
 
 module Bulk_edit_body = struct
@@ -529,6 +605,8 @@ module Bulk_edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notification_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?notification_email () = { notification_email }
 end
 
 module Update_body = struct
@@ -648,6 +726,30 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?check_regions ?description ?disabled_at ?enabled ?health_sources
+      ?latitude ?load_shedding ?longitude ?minimum_origins ?monitor
+      ?monitor_group ~name ?networks ?notification_email ?notification_filter
+      ?origin_steering ~origins () =
+    {
+      check_regions;
+      description;
+      disabled_at;
+      enabled;
+      health_sources;
+      latitude;
+      load_shedding;
+      longitude;
+      minimum_origins;
+      monitor;
+      monitor_group;
+      name;
+      networks;
+      notification_email;
+      notification_filter;
+      origin_steering;
+      origins;
+    }
 end
 
 module Edit_body = struct
@@ -768,6 +870,30 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?check_regions ?description ?disabled_at ?enabled ?health_sources
+      ?latitude ?load_shedding ?longitude ?minimum_origins ?monitor
+      ?monitor_group ?name ?networks ?notification_email ?notification_filter
+      ?origin_steering ?origins () =
+    {
+      check_regions;
+      description;
+      disabled_at;
+      enabled;
+      health_sources;
+      latitude;
+      load_shedding;
+      longitude;
+      minimum_origins;
+      monitor;
+      monitor_group;
+      name;
+      networks;
+      notification_email;
+      notification_filter;
+      origin_steering;
+      origins;
+    }
 end
 
 module Delete_result = struct
@@ -779,6 +905,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ?monitor () =

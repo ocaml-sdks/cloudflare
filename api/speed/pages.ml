@@ -92,6 +92,8 @@ module Labeled_region = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?label ?value () = { label; value }
 end
 
 module Schedule_frequency = struct
@@ -180,6 +182,9 @@ module Lighthouse_report_error = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.final_displayed_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code ?detail ?final_displayed_url () =
+    { code; detail; final_displayed_url }
 end
 
 module Lighthouse_state = struct
@@ -285,6 +290,23 @@ module Lighthouse_report = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tti)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cls ?device_type ?error ?fcp ?json_report_url ?lcp
+      ?performance_score ?si ?state ?tbt ?ttfb ?tti () =
+    {
+      cls;
+      device_type;
+      error;
+      fcp;
+      json_report_url;
+      lcp;
+      performance_score;
+      si;
+      state;
+      tbt;
+      ttfb;
+      tti;
+    }
 end
 
 module Page_test = struct
@@ -333,6 +355,10 @@ module Page_test = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?date ?desktop_report ?id ?mobile_report ?region ?schedule_frequency
+      ?url () =
+    { date; desktop_report; id; mobile_report; region; schedule_frequency; url }
 end
 
 module List_result_item = struct
@@ -362,6 +388,9 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?region ?schedule_frequency ?tests ?url () =
+    { region; schedule_frequency; tests; url }
 end
 
 module Trend = struct
@@ -413,6 +442,9 @@ module Trend = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tti)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cls ?fcp ?lcp ?performance_score ?si ?tbt ?ttfb ?tti () =
+    { cls; fcp; lcp; performance_score; si; tbt; ttfb; tti }
 end
 
 let list ~zone_id () =

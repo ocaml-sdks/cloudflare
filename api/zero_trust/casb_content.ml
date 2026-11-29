@@ -66,6 +66,21 @@ module Dlp_context = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created = "") ?deleted ~entry_ids ?id ?match_context_max_extent
+      ?match_context_min_extent ?match_context_payload ~profile_id
+      ?(updated = "") () =
+    {
+      created;
+      deleted;
+      entry_ids;
+      id;
+      match_context_max_extent;
+      match_context_min_extent;
+      match_context_payload;
+      profile_id;
+      updated;
+    }
 end
 
 module Credential_health_status_enum = struct
@@ -134,6 +149,10 @@ module Integration_policy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?compliance_level ?dlp_enabled ?id ?link ?name
+      ?permissions () =
+    { client_id; compliance_level; dlp_enabled; id; link; name; permissions }
 end
 
 module Vendor = struct
@@ -193,6 +212,19 @@ module Vendor = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.zt_enrollments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~display_name ~id ~logo ~name ?policies ~static_logo
+      ~zt_enrollments () =
+    {
+      description;
+      display_name;
+      id;
+      logo;
+      name;
+      policies;
+      static_logo;
+      zt_enrollments;
+    }
 end
 
 module Zero_trust_product = struct
@@ -220,6 +252,9 @@ module Zero_trust_product = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?display_name ?enabled ?id () =
+    { description; display_name; enabled; id }
 end
 
 module Integration_summary = struct
@@ -319,6 +354,28 @@ module Integration_summary = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.zt_enrollments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created = "") ?credential_health_status ?credentials_expiry ?id
+      ?is_paused ?(last_hydrated = "") ~name ?(permissions = []) ~policy
+      ?(status = "") ?(updated = "") ?(upgradable = false) ?upgrade_dismissed
+      ~vendor ?(zt_enrollments = []) () =
+    {
+      created;
+      credential_health_status;
+      credentials_expiry;
+      id;
+      is_paused;
+      last_hydrated;
+      name;
+      permissions;
+      policy;
+      status;
+      updated;
+      upgradable;
+      upgrade_dismissed;
+      vendor;
+      zt_enrollments;
+    }
 end
 
 module Content_asset = struct
@@ -374,6 +431,18 @@ module Content_asset = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.latest_affliction_date)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asset_id ~asset_name ~dlp_contexts ~dlp_profile_count
+      ~dlp_profile_ids ~integration ~latest_affliction_date () =
+    {
+      asset_id;
+      asset_name;
+      dlp_contexts;
+      dlp_profile_count;
+      dlp_profile_ids;
+      integration;
+      latest_affliction_date;
+    }
 end
 
 module List_direction = struct
@@ -491,6 +560,8 @@ module Dlp_profile_entry = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~profile_id () = { id; name; profile_id }
 end
 
 module Dlp_profile = struct
@@ -508,6 +579,8 @@ module Dlp_profile = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~entries ~id ~name () = { entries; id; name }
 end
 
 module Direction_enum = struct
@@ -558,6 +631,8 @@ module Content_order = struct
     |> Jsont.Object.mem "name" Content_order_name.jsont ~enc:(fun (r : t) ->
         r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~direction ~name () = { direction; name }
 end
 
 module Content_export_request = struct
@@ -624,6 +699,19 @@ module Content_export_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vendors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dlp_profile_id ~dlp_profile_information ?integration_id
+      ?max_affliction_date ?min_affliction_date ?orders ?search ?vendors () =
+    {
+      dlp_profile_id;
+      dlp_profile_information;
+      integration_id;
+      max_affliction_date;
+      min_affliction_date;
+      orders;
+      search;
+      vendors;
+    }
 end
 
 module Status_enum = struct
@@ -728,6 +816,10 @@ module Export_job = struct
     |> Jsont.Object.mem "user_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?download_url ?errors ?file_name ?file_path ~id ~status ~type_
+      ~user_id () =
+    { download_url; errors; file_name; file_path; id; status; type_; user_id }
 end
 
 let list ~account_id ?direction ?dlp_profile_id ?integration_id

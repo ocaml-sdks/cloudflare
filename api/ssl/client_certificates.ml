@@ -15,6 +15,8 @@ module Certificate_authority_4 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name () = { id; name }
 end
 
 module Status_11 = struct
@@ -163,6 +165,31 @@ module Client_certificate = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validity_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?certificate ?certificate_authority ?common_name ?country ?csr
+      ?expires_on ?fingerprint_sha256 ?id ?issued_on ?location ?organization
+      ?organizational_unit ?serial_number ?signature ?ski ?state ?status
+      ?validity_days () =
+    {
+      certificate;
+      certificate_authority;
+      common_name;
+      country;
+      csr;
+      expires_on;
+      fingerprint_sha256;
+      id;
+      issued_on;
+      location;
+      organization;
+      organizational_unit;
+      serial_number;
+      signature;
+      ski;
+      state;
+      status;
+      validity_days;
+    }
 end
 
 module List_status = struct
@@ -205,6 +232,8 @@ module Create_body = struct
     |> Jsont.Object.mem "validity_days" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.validity_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~csr ~validity_days () = { csr; validity_days }
 end
 
 module Edit_body = struct
@@ -216,6 +245,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reactivate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?reactivate () = { reactivate }
 end
 
 let list ~zone_id ?status ?page ?per_page ?limit ?offset () =

@@ -34,6 +34,10 @@ module Snippet_rules_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.snippet_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?enabled ~expression ?(id = "") ?(last_updated = "")
+      ~snippet_name () =
+    { description; enabled; expression; id; last_updated; snippet_name }
 end
 
 module Update_body = struct
@@ -46,6 +50,8 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~rules () = { rules }
 end
 
 let list ~zone_id () =

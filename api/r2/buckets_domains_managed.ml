@@ -15,6 +15,8 @@ module Managed_domain_response = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bucket_id ~domain ~enabled () = { bucket_id; domain; enabled }
 end
 
 module Get_cf_r2_jurisdiction = struct
@@ -50,6 +52,8 @@ module Edit_managed_domain_request = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
 let get ~account_id ~bucket_name ?cf_r2_jurisdiction () =

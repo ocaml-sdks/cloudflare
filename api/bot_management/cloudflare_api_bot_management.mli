@@ -53,6 +53,16 @@ Example: [block]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?anthropic_agent:Ai_agent_action.t ->
+    ?google_agent:Ai_agent_action.t ->
+    ?instinct:Ai_agent_action.t ->
+    ?muse:Ai_agent_action.t ->
+    ?openai_agent:Ai_agent_action.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Enable rule to block AI Scrapers and Crawlers. *)
@@ -198,6 +208,17 @@ module Bot_fight_mode_config_stale_zone_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?optimize_wordpress:bool ->
+    ?sbfm_definitely_automated:string ->
+    ?sbfm_likely_automated:string ->
+    ?sbfm_static_resource_protection:string ->
+    ?sbfm_verified_bots:string ->
+    ?suppress_session_score:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_result.t}. *)
@@ -268,6 +289,27 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_agents:Ai_agents.t ->
+    ?ai_bots_migration_opt_out:bool ->
+    ?ai_bots_protection:Ai_bots_protection.t ->
+    ?ai_search:Ai_search.t ->
+    ?ai_training:Ai_training.t ->
+    ?ai_user:Ai_user.t ->
+    ?bot_preference_sync_enabled:bool ->
+    ?cf_robots_variant:Cf_robots_variant.t ->
+    ?content_bots_protection:Content_bots_protection.t ->
+    ?crawler_protection:Crawler_protection.t ->
+    ?enable_js:bool ->
+    ?is_robots_txt_managed:bool ->
+    ?jsd_api_results_enabled:bool ->
+    ?using_latest_model:bool ->
+    ?fight_mode:bool ->
+    ?stale_zone_configuration:Bot_fight_mode_config_stale_zone_configuration.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Super Bot Fight Mode (SBFM) action to take on definitely automated requests. *)
@@ -316,6 +358,9 @@ module Sbfm_definitely_config_stale_zone_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?fight_mode:bool -> ?sbfm_likely_automated:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_result.t}. *)
@@ -398,6 +443,30 @@ Example: [allow]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_agents:Ai_agents.t ->
+    ?ai_bots_migration_opt_out:bool ->
+    ?ai_bots_protection:Ai_bots_protection.t ->
+    ?ai_search:Ai_search.t ->
+    ?ai_training:Ai_training.t ->
+    ?ai_user:Ai_user.t ->
+    ?bot_preference_sync_enabled:bool ->
+    ?cf_robots_variant:Cf_robots_variant.t ->
+    ?content_bots_protection:Content_bots_protection.t ->
+    ?crawler_protection:Crawler_protection.t ->
+    ?enable_js:bool ->
+    ?is_robots_txt_managed:bool ->
+    ?jsd_api_results_enabled:bool ->
+    ?using_latest_model:bool ->
+    ?optimize_wordpress:bool ->
+    ?sbfm_definitely_automated:Sbfm_definitely_automated.t ->
+    ?sbfm_static_resource_protection:bool ->
+    ?sbfm_verified_bots:Sbfm_verified_bots.t ->
+    ?stale_zone_configuration:Sbfm_definitely_config_stale_zone_configuration.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Super Bot Fight Mode (SBFM) action to take on likely automated requests. *)
@@ -427,6 +496,9 @@ module Sbfm_likely_config_stale_zone_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?fight_mode:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_result.t}. *)
@@ -513,6 +585,31 @@ Example: [allow]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_agents:Ai_agents.t ->
+    ?ai_bots_migration_opt_out:bool ->
+    ?ai_bots_protection:Ai_bots_protection.t ->
+    ?ai_search:Ai_search.t ->
+    ?ai_training:Ai_training.t ->
+    ?ai_user:Ai_user.t ->
+    ?bot_preference_sync_enabled:bool ->
+    ?cf_robots_variant:Cf_robots_variant.t ->
+    ?content_bots_protection:Content_bots_protection.t ->
+    ?crawler_protection:Crawler_protection.t ->
+    ?enable_js:bool ->
+    ?is_robots_txt_managed:bool ->
+    ?jsd_api_results_enabled:bool ->
+    ?using_latest_model:bool ->
+    ?optimize_wordpress:bool ->
+    ?sbfm_definitely_automated:Sbfm_definitely_automated.t ->
+    ?sbfm_likely_automated:Sbfm_likely_automated.t ->
+    ?sbfm_static_resource_protection:bool ->
+    ?sbfm_verified_bots:Sbfm_verified_bots.t ->
+    ?stale_zone_configuration:Sbfm_likely_config_stale_zone_configuration.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades. *)
@@ -534,6 +631,17 @@ module Bm_subscription_config_stale_zone_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?fight_mode:bool ->
+    ?optimize_wordpress:bool ->
+    ?sbfm_definitely_automated:string ->
+    ?sbfm_likely_automated:string ->
+    ?sbfm_static_resource_protection:string ->
+    ?sbfm_verified_bots:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_result.t}. *)
@@ -612,6 +720,29 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_agents:Ai_agents.t ->
+    ?ai_bots_migration_opt_out:bool ->
+    ?ai_bots_protection:Ai_bots_protection.t ->
+    ?ai_search:Ai_search.t ->
+    ?ai_training:Ai_training.t ->
+    ?ai_user:Ai_user.t ->
+    ?bot_preference_sync_enabled:bool ->
+    ?cf_robots_variant:Cf_robots_variant.t ->
+    ?content_bots_protection:Content_bots_protection.t ->
+    ?crawler_protection:Crawler_protection.t ->
+    ?enable_js:bool ->
+    ?is_robots_txt_managed:bool ->
+    ?jsd_api_results_enabled:bool ->
+    ?using_latest_model:bool ->
+    ?auto_update_model:bool ->
+    ?bm_cookie_enabled:bool ->
+    ?stale_zone_configuration:Bm_subscription_config_stale_zone_configuration.t ->
+    ?suppress_session_score:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -642,6 +773,9 @@ module Config_single : sig
   (** JSON codec. *)
 end
 
+module Update_result = Get_result
+(** Response of {!val-update}. *)
+
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
@@ -663,7 +797,7 @@ val update :
   zone_id:string ->
   body:Config_single.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 [@@ocaml.doc
   "Update Zone Bot Management Config.\n\n\
    Updates the Bot Management configuration for a zone.\n\n\

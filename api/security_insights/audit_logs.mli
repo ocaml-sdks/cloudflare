@@ -53,6 +53,20 @@ Example: [019b0000-0000-7000-8000-000000000001]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?changed_at:string ->
+    ?changed_by:string ->
+    ?current_value:string ->
+    ?field_changed:Audit_log_field_changed.t ->
+    ?id:string ->
+    ?issue_id:string ->
+    ?previous_value:string ->
+    ?rationale:string ->
+    ?zone_id:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)

@@ -71,6 +71,19 @@ module Permission_group_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category ?deprecated ?description ?editable ?eol_at ?label ?scopes
+      ?visibility () =
+    {
+      category;
+      deprecated;
+      description;
+      editable;
+      eol_at;
+      label;
+      scopes;
+      visibility;
+    }
 end
 
 module Permission_group = struct
@@ -92,6 +105,8 @@ module Permission_group = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?meta ?name () = { id; meta; name }
 end
 
 module Resource_group_meta = struct
@@ -107,6 +122,8 @@ module Resource_group_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?key ?value () = { key; value }
 end
 
 module Scope_object = struct
@@ -117,6 +134,8 @@ module Scope_object = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(key = "") () = { key }
 end
 
 module Scope = struct
@@ -131,6 +150,8 @@ module Scope = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.objects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(key = "") ~objects () = { key; objects }
 end
 
 module Resource_group = struct
@@ -154,6 +175,8 @@ module Resource_group = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scope" Scope.jsont ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ?meta ?name ~scope () = { id; meta; name; scope }
 end
 
 module List_member_policy = struct
@@ -183,6 +206,9 @@ module List_member_policy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_groups)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access ?id ?permission_groups ?resource_groups () =
+    { access; id; permission_groups; resource_groups }
 end
 
 module Grants = struct
@@ -197,6 +223,8 @@ module Grants = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?read ?write () = { read; write }
 end
 
 module Role_permissions = struct
@@ -282,6 +310,23 @@ module Role_permissions = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?analytics ?billing ?cache_purge ?dns ?dns_records ?lb ?logs
+      ?organization ?ssl ?waf ?zone_settings ?zones () =
+    {
+      analytics;
+      billing;
+      cache_purge;
+      dns;
+      dns_records;
+      lb;
+      logs;
+      organization;
+      ssl;
+      waf;
+      zone_settings;
+      zones;
+    }
 end
 
 module Role = struct
@@ -305,6 +350,9 @@ module Role = struct
     |> Jsont.Object.mem "permissions" Role_permissions.jsont
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(description = "") ~id ?(name = "") ~permissions () =
+    { description; id; name; permissions }
 end
 
 module Member_with_policies_status = struct
@@ -354,6 +402,10 @@ module Member_with_policies_user = struct
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.two_factor_authentication_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ?first_name ?id ?last_name ?two_factor_authentication_enabled
+      () =
+    { email; first_name; id; last_name; two_factor_authentication_enabled }
 end
 
 module Member_with_policies = struct
@@ -392,6 +444,9 @@ module Member_with_policies = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?email ?id ?policies ?roles ?status ?user () =
+    { email; id; policies; roles; status; user }
 end
 
 module List_order = struct
@@ -487,6 +542,8 @@ module Create_member_with_roles = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ~roles ?status () = { email; roles; status }
 end
 
 module Member_permission_group = struct
@@ -497,6 +554,8 @@ module Member_permission_group = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Member_resource_group = struct
@@ -507,6 +566,8 @@ module Member_resource_group = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Create_member_policy = struct
@@ -535,6 +596,9 @@ module Create_member_policy = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.resource_groups)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~access ?(id = "") ~permission_groups ~resource_groups () =
+    { access; id; permission_groups; resource_groups }
 end
 
 module Create_member_with_policies = struct
@@ -557,6 +621,8 @@ module Create_member_with_policies = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ~policies ?status () = { email; policies; status }
 end
 
 module Create_body = struct
@@ -618,6 +684,8 @@ module Update_member_with_roles = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?roles ?status ?user () = { id; roles; status; user }
 end
 
 module Update_member_with_policies = struct
@@ -631,6 +699,8 @@ module Update_member_with_policies = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~policies () = { policies }
 end
 
 module Update_body = struct
@@ -673,6 +743,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?order ?status ?page ?per_page ?direction () =
@@ -722,7 +794,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Member_with_policies.jsont))
     ()
 
-let get ~member_id ~account_id () =
+let get ~account_id ~member_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -737,7 +809,7 @@ let get ~member_id ~account_id () =
          (Cloudflare_runtime.result_jsont Member_with_policies.jsont))
     ()
 
-let update ~member_id ~account_id ~body () =
+let update ~account_id ~member_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -753,7 +825,7 @@ let update ~member_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Member_with_policies.jsont))
     ()
 
-let delete ~member_id ~account_id () =
+let delete ~account_id ~member_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

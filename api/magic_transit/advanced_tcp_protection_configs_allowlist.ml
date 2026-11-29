@@ -31,6 +31,9 @@ module Infra_prefix = struct
     |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~comment ~created_on ~enabled ~id ~modified_on ~prefix () =
+    { comment; created_on; enabled; id; modified_on; prefix }
 end
 
 module New_infra_prefix = struct
@@ -46,6 +49,8 @@ module New_infra_prefix = struct
     |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~comment ~enabled ~prefix () = { comment; enabled; prefix }
 end
 
 let list ~account_id ?page ?per_page ?order ?direction () =

@@ -13,6 +13,8 @@ module Messages_item = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ~message () = { code; message }
 end
 
 module Result_info = struct
@@ -39,6 +41,9 @@ module Result_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count ?page ?per_page ?total_count () =
+    { count; page; per_page; total_count }
 end
 
 module Api_response_collection = struct
@@ -72,6 +77,9 @@ module Api_response_collection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result_info)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~messages ?result ~success ?result_info () =
+    { errors; messages; result; success; result_info }
 end
 
 module Detection_mode = struct
@@ -120,6 +128,10 @@ module Package_definition = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(description = "") ~detection_mode ?(id = "") ?(name = "") ?status
+      ?(zone_id = "") () =
+    { description; detection_mode; id; name; status; zone_id }
 end
 
 module Action_mode = struct
@@ -216,6 +228,19 @@ module Anomaly_package = struct
     |> Jsont.Object.mem "sensitivity" Sensitivity.jsont ~enc:(fun (r : t) ->
         r.sensitivity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(description = "") ?(detection_mode = "") ?(id = "") ?(name = "")
+      ?status ?(zone_id = "") ~action_mode ~sensitivity () =
+    {
+      description;
+      detection_mode;
+      id;
+      name;
+      status;
+      zone_id;
+      action_mode;
+      sensitivity;
+    }
 end
 
 module Package = struct
@@ -288,6 +313,8 @@ module Package_response_collection_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?result () = { result }
 end
 
 module Package_response_collection = struct
@@ -360,6 +387,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sensitivity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action_mode ?sensitivity () = { action_mode; sensitivity }
 end
 
 let list ~zone_id ?page ?per_page ?order ?direction ?match_ ?name () =
@@ -386,7 +415,7 @@ let list ~zone_id ?page ?per_page ?order ?direction ?match_ ?name () =
          ])
     ~response:(Cloudflare_runtime.Json Package_response_collection.jsont) ()
 
-let get ~package_id ~zone_id () =
+let get ~zone_id ~package_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -400,7 +429,7 @@ let get ~package_id ~zone_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
 
-let edit ~package_id ~zone_id ~body () =
+let edit ~zone_id ~package_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""

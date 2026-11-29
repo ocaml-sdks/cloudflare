@@ -74,6 +74,8 @@ module Catalog_compaction_config = struct
     |> Jsont.Object.mem "target_size_mb" Catalog_target_file_size.jsont
          ~enc:(fun (r : t) -> r.target_size_mb)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~state ~target_size_mb () = { state; target_size_mb }
 end
 
 module Snapshot_expiration_config = struct
@@ -96,6 +98,9 @@ module Snapshot_expiration_config = struct
     |> Jsont.Object.mem "state" Catalog_maintenance_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~max_snapshot_age ~min_snapshots_to_keep ~state () =
+    { max_snapshot_age; min_snapshots_to_keep; state }
 end
 
 module Catalog_maintenance_config = struct
@@ -121,6 +126,9 @@ module Catalog_maintenance_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.snapshot_expiration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?compaction ?interval ?snapshot_expiration () =
+    { compaction; interval; snapshot_expiration }
 end
 
 module Catalog_maintenance_config_response = struct
@@ -138,6 +146,9 @@ module Catalog_maintenance_config_response = struct
     |> Jsont.Object.mem "maintenance_config" Catalog_maintenance_config.jsont
          ~enc:(fun (r : t) -> r.maintenance_config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~credential_status ~maintenance_config () =
+    { credential_status; maintenance_config }
 end
 
 module Compaction_update_params = struct
@@ -157,6 +168,8 @@ module Compaction_update_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_size_mb)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?state ?target_size_mb () = { state; target_size_mb }
 end
 
 module Snapshot_expiration_update_params = struct
@@ -180,6 +193,9 @@ module Snapshot_expiration_update_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?max_snapshot_age ?min_snapshots_to_keep ?state () =
+    { max_snapshot_age; min_snapshots_to_keep; state }
 end
 
 module Catalog_maintenance_update_request = struct
@@ -201,6 +217,9 @@ module Catalog_maintenance_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.snapshot_expiration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?compaction ?snapshot_expiration () =
+    { compaction; snapshot_expiration }
 end
 
 let get ~account_id ~bucket_name () =

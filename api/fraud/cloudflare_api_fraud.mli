@@ -30,6 +30,9 @@ Example: [[200,201]]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : kind:string -> ?status_codes:int list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration for classifying login authentication outcomes based on the origin response. Requires [user_profiles] to be enabled.
@@ -48,6 +51,13 @@ module Authentication_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?failure_criteria:Auth_criteria.t ->
+    ?success_criteria:Auth_criteria.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether Fraud User Profiles is enabled for the zone. *)
@@ -97,6 +107,14 @@ Example: [disabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authentication_settings:Authentication_settings.t ->
+    ?user_profiles:User_profiles_status.t ->
+    ?username_expressions:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

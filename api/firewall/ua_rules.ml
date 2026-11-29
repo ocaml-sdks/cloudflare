@@ -15,6 +15,8 @@ module Ua_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?target ?value () = { target; value }
 end
 
 module Schemas_mode = struct
@@ -68,6 +70,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.paused)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~configuration ?description ~mode ?paused () =
+    { configuration; description; mode; paused }
 end
 
 module Create_result = struct
@@ -92,6 +97,8 @@ module Create_result = struct
     Jsont.map ~kind:"Create_result" ~dec ~enc Jsont.json
 end
 
+module Get_result = Create_result
+
 module Ip_configuration = struct
   type t = { value : string option }
 
@@ -101,6 +108,8 @@ module Ip_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Ipv6_configuration = struct
@@ -112,6 +121,8 @@ module Ipv6_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Cidr_configuration = struct
@@ -123,6 +134,8 @@ module Cidr_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Asn_configuration = struct
@@ -134,6 +147,8 @@ module Asn_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Country_configuration = struct
@@ -145,6 +160,8 @@ module Country_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Configuration = struct
@@ -213,6 +230,8 @@ module Configuration = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~target () = { target }
 end
 
 module Update_body = struct
@@ -240,7 +259,13 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.paused)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~configuration ?description ?(id = "") ~mode ?paused () =
+    { configuration; description; id; mode; paused }
 end
+
+module Update_result = Create_result
+module Delete_result = Create_result
 
 let list ~zone_id ?page ?description ?per_page ?user_agent ?paused () =
   Cloudflare_runtime.make ~meth:`GET
@@ -287,7 +312,7 @@ let create ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let get ~ua_rule_id ~zone_id () =
+let get ~zone_id ~ua_rule_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -299,10 +324,10 @@ let get ~ua_rule_id ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~ua_rule_id ~zone_id ~body () =
+let update ~zone_id ~ua_rule_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -315,10 +340,10 @@ let update ~ua_rule_id ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
-let delete ~ua_rule_id ~zone_id () =
+let delete ~zone_id ~ua_rule_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -330,5 +355,5 @@ let delete ~ua_rule_id ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

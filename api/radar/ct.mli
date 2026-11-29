@@ -88,6 +88,20 @@ module Summary_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:
+      Summary_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:Summary_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Summary_result_meta.t}. *)
@@ -100,6 +114,13 @@ module Summary_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Summary_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Summary_result_meta.t}. *)
@@ -117,6 +138,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -151,6 +175,9 @@ module Summary_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -167,18 +194,31 @@ module Summary_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    confidence_info:Summary_result_meta_confidence_info.t ->
+    date_range:Summary_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Summary_result_meta_normalization.t ->
+    units:Summary_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Summary_result_summary_0.t}. *)
-module Summary_result_summary_0_2 : sig
+module Summary_result_summary_0_with_rfc6962 : sig
   type t = { rfc6962 : string; static : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : rfc6962:string -> static:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Summary_result_summary_0.t}. *)
-module Summary_result_summary_0_3 : sig
+module Summary_result_summary_0_with_gt_121d : sig
   type t = {
     gt_121d : string;
     gt_16d_lte_31d : string;
@@ -190,42 +230,65 @@ module Summary_result_summary_0_3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    gt_121d:string ->
+    gt_16d_lte_31d:string ->
+    gt_31d_lte_91d:string ->
+    gt_3d_lte_16d:string ->
+    gt_91d_lte_121d:string ->
+    lte_3d:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Summary_result_summary_0.t}. *)
-module Summary_result_summary_0_4 : sig
+module Summary_result_summary_0_with_certificate : sig
   type t = { certificate : string; precertificate : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificate:string -> precertificate:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Summary_result_summary_0.t}. *)
-module Summary_result_summary_0_5 : sig
+module Summary_result_summary_0_with_expired : sig
   type t = { expired : string; valid : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : expired:string -> valid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Summary_result_summary_0.t}. *)
-module Summary_result_summary_0_6 : sig
+module Summary_result_summary_0_with_negative : sig
   type t = { negative : string; positive : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : negative:string -> positive:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Summary_result_summary_0.t}. *)
-module Summary_result_summary_0_7 : sig
+module Summary_result_summary_0_with_dsa : sig
   type t = { dsa : string; ecdsa : string; rsa : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dsa:string -> ecdsa:string -> rsa:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Summary_result_summary_0.t}. *)
-module Summary_result_summary_0_8 : sig
+module Summary_result_summary_0_with_domain : sig
   type t = {
     domain : string;
     extended : string;
@@ -235,19 +298,28 @@ module Summary_result_summary_0_8 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domain:string ->
+    extended:string ->
+    organization:string ->
+    unknown:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [summary_0] member of {!Summary_result.t}. *)
 module Summary_result_summary_0 : sig
   type t =
     | Map of string Cloudflare_runtime.String_map.t
-    | Summary_result_summary_0_2 of Summary_result_summary_0_2.t
-    | Summary_result_summary_0_3 of Summary_result_summary_0_3.t
-    | Summary_result_summary_0_4 of Summary_result_summary_0_4.t
-    | Summary_result_summary_0_5 of Summary_result_summary_0_5.t
-    | Summary_result_summary_0_6 of Summary_result_summary_0_6.t
-    | Summary_result_summary_0_7 of Summary_result_summary_0_7.t
-    | Summary_result_summary_0_8 of Summary_result_summary_0_8.t
+    | With_rfc6962 of Summary_result_summary_0_with_rfc6962.t
+    | With_gt_121d of Summary_result_summary_0_with_gt_121d.t
+    | With_certificate of Summary_result_summary_0_with_certificate.t
+    | With_expired of Summary_result_summary_0_with_expired.t
+    | With_negative of Summary_result_summary_0_with_negative.t
+    | With_dsa of Summary_result_summary_0_with_dsa.t
+    | With_domain of Summary_result_summary_0_with_domain.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -263,6 +335,13 @@ module Summary_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Summary_result_meta.t ->
+    summary_0:Summary_result_summary_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the certificate attribute by which to group the results. *)
@@ -520,6 +599,17 @@ module Timeseries_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    agg_interval:Timeseries_result_meta_agg_interval.t ->
+    confidence_info:Summary_result_meta_confidence_info.t ->
+    date_range:Summary_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Summary_result_meta_normalization.t ->
+    units:Summary_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-timeseries}. *)
@@ -528,6 +618,9 @@ module Timeseries_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : meta:Timeseries_result_meta.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
@@ -550,23 +643,29 @@ module Timeseries_agg_interval : sig
 end
 
 (** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
-module Timeseries_groups_result_serie_0_1 : sig
+module Timeseries_groups_result_serie_0_with_timestamps : sig
   type t = { timestamps : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
-module Timeseries_groups_result_serie_0_2 : sig
+module Timeseries_groups_result_serie_0_with_rfc6962 : sig
   type t = { rfc6962 : string list; static : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : rfc6962:string list -> static:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
-module Timeseries_groups_result_serie_0_3 : sig
+module Timeseries_groups_result_serie_0_with_gt_121d : sig
   type t = {
     gt_121d : string list;
     gt_16d_lte_31d : string list;
@@ -578,42 +677,66 @@ module Timeseries_groups_result_serie_0_3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    gt_121d:string list ->
+    gt_16d_lte_31d:string list ->
+    gt_31d_lte_91d:string list ->
+    gt_3d_lte_16d:string list ->
+    gt_91d_lte_121d:string list ->
+    lte_3d:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
-module Timeseries_groups_result_serie_0_4 : sig
+module Timeseries_groups_result_serie_0_with_certificate : sig
   type t = { certificate : string list; precertificate : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificate:string list -> precertificate:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
-module Timeseries_groups_result_serie_0_5 : sig
+module Timeseries_groups_result_serie_0_with_expired : sig
   type t = { expired : string list; valid : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : expired:string list -> valid:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
-module Timeseries_groups_result_serie_0_6 : sig
+module Timeseries_groups_result_serie_0_with_negative : sig
   type t = { negative : string list; positive : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : negative:string list -> positive:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
-module Timeseries_groups_result_serie_0_7 : sig
+module Timeseries_groups_result_serie_0_with_dsa : sig
   type t = { dsa : string list; ecdsa : string list; rsa : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dsa:string list -> ecdsa:string list -> rsa:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Timeseries_groups_result_serie_0.t}. *)
-module Timeseries_groups_result_serie_0_8 : sig
+module Timeseries_groups_result_serie_0_with_domain : sig
   type t = {
     domain : string list;
     extended : string list;
@@ -623,19 +746,28 @@ module Timeseries_groups_result_serie_0_8 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domain:string list ->
+    extended:string list ->
+    organization:string list ->
+    unknown:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Timeseries_groups_result.t}. *)
 module Timeseries_groups_result_serie_0 : sig
   type t =
-    | Timeseries_groups_result_serie_0_1 of Timeseries_groups_result_serie_0_1.t
-    | Timeseries_groups_result_serie_0_2 of Timeseries_groups_result_serie_0_2.t
-    | Timeseries_groups_result_serie_0_3 of Timeseries_groups_result_serie_0_3.t
-    | Timeseries_groups_result_serie_0_4 of Timeseries_groups_result_serie_0_4.t
-    | Timeseries_groups_result_serie_0_5 of Timeseries_groups_result_serie_0_5.t
-    | Timeseries_groups_result_serie_0_6 of Timeseries_groups_result_serie_0_6.t
-    | Timeseries_groups_result_serie_0_7 of Timeseries_groups_result_serie_0_7.t
-    | Timeseries_groups_result_serie_0_8 of Timeseries_groups_result_serie_0_8.t
+    | With_timestamps of Timeseries_groups_result_serie_0_with_timestamps.t
+    | With_rfc6962 of Timeseries_groups_result_serie_0_with_rfc6962.t
+    | With_gt_121d of Timeseries_groups_result_serie_0_with_gt_121d.t
+    | With_certificate of Timeseries_groups_result_serie_0_with_certificate.t
+    | With_expired of Timeseries_groups_result_serie_0_with_expired.t
+    | With_negative of Timeseries_groups_result_serie_0_with_negative.t
+    | With_dsa of Timeseries_groups_result_serie_0_with_dsa.t
+    | With_domain of Timeseries_groups_result_serie_0_with_domain.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -651,6 +783,13 @@ module Timeseries_groups_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Timeseries_result_meta.t ->
+    serie_0:Timeseries_groups_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

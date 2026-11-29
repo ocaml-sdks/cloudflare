@@ -23,6 +23,10 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool -> ?head_sampling_rate:float -> ?persist:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Real-time Issues settings for the Preview. *)
@@ -34,6 +38,9 @@ module Preview_observability_issues : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Log settings for the Preview. *)
@@ -54,6 +61,16 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destinations:string list ->
+    ?enabled:bool ->
+    ?head_sampling_rate:float ->
+    ?invocation_logs:bool ->
+    ?persist:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Trace settings for the Preview. *)
@@ -72,6 +89,15 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destinations:string list ->
+    ?enabled:bool ->
+    ?head_sampling_rate:float ->
+    ?persist:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Observability settings for the Preview. *)
@@ -97,6 +123,18 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?agents:Preview_observability_agents.t ->
+    ?enabled:bool ->
+    ?head_sampling_rate:float ->
+    ?issues:Preview_observability_issues.t ->
+    ?logs:Preview_observability_logs.t ->
+    ?redact_query_string:bool ->
+    ?traces:Preview_observability_traces.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tail_consumers] member of {!Preview.t}. *)
@@ -110,6 +148,9 @@ Example: [my-tail-consumer]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -145,6 +186,22 @@ Example: [feature-my-branch]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?deployed_on:string ->
+    ?id:string ->
+    logpush:bool ->
+    name:string ->
+    observability:Preview_observability.t ->
+    ?slug:string ->
+    tags:string list ->
+    tail_consumers:Preview_tail_consumers_item.t list ->
+    ?updated_on:string ->
+    ?urls:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order_by] parameter of {!val-list}. *)
@@ -217,7 +274,26 @@ Example: [feature-my-branch]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?deployed_on:string ->
+    ?id:string ->
+    logpush:bool ->
+    name:string ->
+    observability:Preview_observability.t ->
+    ?slug:string ->
+    tags:string list ->
+    tail_consumers:Preview_tail_consumers_item.t list ->
+    ?updated_on:string ->
+    ?urls:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
 
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
@@ -252,6 +328,22 @@ Example: [feature-my-branch]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?deployed_on:string ->
+    ?id:string ->
+    logpush:bool ->
+    name:string ->
+    observability:Preview_observability.t ->
+    ?slug:string ->
+    tags:string list ->
+    tail_consumers:Preview_tail_consumers_item.t list ->
+    ?updated_on:string ->
+    ?urls:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -339,7 +431,7 @@ val update :
   worker_id:string ->
   preview_id:string ->
   ?ignore_base_config:bool ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
   Preview.t Cloudflare_runtime.op
 (** Update Preview.

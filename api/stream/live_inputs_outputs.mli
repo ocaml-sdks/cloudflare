@@ -31,6 +31,15 @@ Example: [rtmp://a.rtmp.youtube.com/live2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?stream_key:string ->
+    ?uid:string ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -52,6 +61,9 @@ Example: [rtmp://a.rtmp.youtube.com/live2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> stream_key:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -65,6 +77,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -72,8 +87,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  live_input_identifier:string ->
   account_id:string ->
+  live_input_identifier:string ->
   unit ->
   Output.t list Cloudflare_runtime.op
 (** List all outputs associated with a specified live input.
@@ -84,13 +99,13 @@ Retrieves all outputs associated with a specified live input.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, Stream Write, Stream Read.
 
-@param live_input_identifier A unique identifier for a live input.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param live_input_identifier A unique identifier for a live input. *)
 
 val create :
-  live_input_identifier:string ->
   account_id:string ->
+  live_input_identifier:string ->
   body:Create_output_request.t ->
   unit ->
   Output.t Cloudflare_runtime.op
@@ -100,14 +115,14 @@ Creates a new output that can be used to simulcast or restream live video to oth
 
 {b Request:} [POST /accounts/{account_id}/stream/live_inputs/{live_input_identifier}/outputs]
 
-@param live_input_identifier A unique identifier for a live input.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param live_input_identifier A unique identifier for a live input. *)
 
 val update :
-  output_identifier:string ->
-  live_input_identifier:string ->
   account_id:string ->
+  live_input_identifier:string ->
+  output_identifier:string ->
   body:Update_output_request.t ->
   unit ->
   Output.t Cloudflare_runtime.op
@@ -119,16 +134,16 @@ Updates the state of an output.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
-@param output_identifier A unique identifier for the output.
+@param account_id Identifier.
 
 @param live_input_identifier A unique identifier for a live input.
 
-@param account_id Identifier. *)
+@param output_identifier A unique identifier for the output. *)
 
 val delete :
-  output_identifier:string ->
-  live_input_identifier:string ->
   account_id:string ->
+  live_input_identifier:string ->
+  output_identifier:string ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Delete an output.
@@ -139,8 +154,8 @@ Deletes an output and removes it from the associated live input.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
-@param output_identifier A unique identifier for the output.
+@param account_id Identifier.
 
 @param live_input_identifier A unique identifier for a live input.
 
-@param account_id Identifier. *)
+@param output_identifier A unique identifier for the output. *)

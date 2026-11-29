@@ -33,6 +33,10 @@ module Storage_usage_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.video_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?creator ?total_storage_minutes ?total_storage_minutes_limit
+      ?video_count () =
+    { creator; total_storage_minutes; total_storage_minutes_limit; video_count }
 end
 
 let storage_usage ~account_id ?creator () =

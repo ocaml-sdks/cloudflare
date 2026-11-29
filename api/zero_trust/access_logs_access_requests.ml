@@ -67,6 +67,20 @@ module Access_requests = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action ?allowed ?app_domain ?app_uid ?connection ?created_at
+      ?ip_address ?ray_id ?user_email () =
+    {
+      action;
+      allowed;
+      app_domain;
+      app_uid;
+      connection;
+      created_at;
+      ip_address;
+      ray_id;
+      user_email;
+    }
 end
 
 module List_direction = struct

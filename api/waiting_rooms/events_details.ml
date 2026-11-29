@@ -109,9 +109,33 @@ module Event_details_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_active_users)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?custom_page_html ?description ?disable_session_renewal
+      ?event_end_time ?event_start_time ?id ?modified_on ?name
+      ?new_users_per_minute ?prequeue_start_time ?queueing_method
+      ?session_duration ?shuffle_at_event_start ?suspended ?total_active_users
+      () =
+    {
+      created_on;
+      custom_page_html;
+      description;
+      disable_session_renewal;
+      event_end_time;
+      event_start_time;
+      id;
+      modified_on;
+      name;
+      new_users_per_minute;
+      prequeue_start_time;
+      queueing_method;
+      session_duration;
+      shuffle_at_event_start;
+      suspended;
+      total_active_users;
+    }
 end
 
-let get ~event_id ~waiting_room_id ~zone_id () =
+let get ~zone_id ~waiting_room_id ~event_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

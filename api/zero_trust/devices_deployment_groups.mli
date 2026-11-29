@@ -23,6 +23,9 @@ Example: [2026.6.234.0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?target_environment:string -> version:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -54,6 +57,17 @@ Example: [2026-02-14T13:17:00.123456789Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:string ->
+    name:string ->
+    ?policy_ids:string list ->
+    updated_at:string ->
+    version_config:Version_config.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -71,6 +85,14 @@ Example: [Engineering Ring 0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?policy_ids:string list ->
+    version_config:Version_config.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -88,6 +110,14 @@ Example: [Engineering Ring 0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    ?policy_ids:string list ->
+    ?version_config:Version_config.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -101,6 +131,9 @@ Example: [550e8400-e29b-41d4-a716-446655440000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

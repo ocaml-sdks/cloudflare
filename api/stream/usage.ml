@@ -15,6 +15,8 @@ module Stream_usage_data_point = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?stream_minutes_viewed ?ts () = { stream_minutes_viewed; ts }
 end
 
 module Get_account_or_zone = struct

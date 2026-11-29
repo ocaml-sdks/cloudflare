@@ -32,6 +32,8 @@ module List_result_asns_item_estimated_users = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.estimated_users)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?estimated_users () = { estimated_users }
 end
 
 module List_result_asns_item = struct
@@ -96,6 +98,20 @@ module List_result_asns_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.website)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?aka ~asn ?category ~country ~country_name ~estimated_users ~name
+      ?org_name ?website () =
+    {
+      aka;
+      asn;
+      category;
+      country;
+      country_name;
+      estimated_users;
+      name;
+      org_name;
+      website;
+    }
 end
 
 module List_result = struct
@@ -109,6 +125,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.asns)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asns () = { asns }
 end
 
 module List_order_by = struct
@@ -163,6 +181,9 @@ module Botnet_threat_feed_result_ases_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rank_change)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~country ~name ~rank ?rank_change () =
+    { asn; country; name; rank; rank_change }
 end
 
 module Botnet_threat_feed_result_meta = struct
@@ -179,6 +200,8 @@ module Botnet_threat_feed_result_meta = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?compare_date ~date ~total () = { compare_date; date; total }
 end
 
 module Botnet_threat_feed_result = struct
@@ -198,6 +221,8 @@ module Botnet_threat_feed_result = struct
     |> Jsont.Object.mem "meta" Botnet_threat_feed_result_meta.jsont
          ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ases ~meta () = { ases; meta }
 end
 
 module Botnet_threat_feed_metric = struct
@@ -250,6 +275,9 @@ module Ip_result_asn_estimated_users_locations_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.location_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?estimated_users ~location_alpha2 ~location_name () =
+    { estimated_users; location_alpha2; location_name }
 end
 
 module Ip_result_asn_estimated_users = struct
@@ -270,6 +298,8 @@ module Ip_result_asn_estimated_users = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.locations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?estimated_users ~locations () = { estimated_users; locations }
 end
 
 module Ip_result_asn_related_item = struct
@@ -299,6 +329,9 @@ module Ip_result_asn_related_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?aka ~asn ?category ?estimated_users ~name () =
+    { aka; asn; category; estimated_users; name }
 end
 
 module Ip_result_asn = struct
@@ -373,6 +406,22 @@ module Ip_result_asn = struct
     |> Jsont.Object.mem "website" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.website)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?aka ~asn ?category ~country ~country_name ~estimated_users ~name
+      ~org_name ~related ~source ~website () =
+    {
+      aka;
+      asn;
+      category;
+      country;
+      country_name;
+      estimated_users;
+      name;
+      org_name;
+      related;
+      source;
+      website;
+    }
 end
 
 module Ip_result = struct
@@ -382,6 +431,8 @@ module Ip_result = struct
     Jsont.Object.map ~kind:"Ip_result" (fun asn -> { asn })
     |> Jsont.Object.mem "asn" Ip_result_asn.jsont ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn () = { asn }
 end
 
 module Get_result_asn_related_item = struct
@@ -411,6 +462,9 @@ module Get_result_asn_related_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?aka ~asn ?category ?estimated_users ~name () =
+    { aka; asn; category; estimated_users; name }
 end
 
 module Get_result_asn = struct
@@ -491,6 +545,23 @@ module Get_result_asn = struct
     |> Jsont.Object.mem "website" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.website)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?aka ~asn ?category ?confidence_level ~country ~country_name
+      ~estimated_users ~name ~org_name ~related ~source ~website () =
+    {
+      aka;
+      asn;
+      category;
+      confidence_level;
+      country;
+      country_name;
+      estimated_users;
+      name;
+      org_name;
+      related;
+      source;
+      website;
+    }
 end
 
 module Get_result = struct
@@ -500,6 +571,8 @@ module Get_result = struct
     Jsont.Object.map ~kind:"Get_result" (fun asn -> { asn })
     |> Jsont.Object.mem "asn" Get_result_asn.jsont ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn () = { asn }
 end
 
 module As_set_result_as_sets_item = struct
@@ -566,6 +639,21 @@ module As_set_result_as_sets_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.peeringdb_asn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~as_members_count ~as_set_members_count ~as_set_upstreams_count
+      ~asn_cone_size ?hierarchical_asn ?inferred_asn ~irr_sources ~name
+      ?peeringdb_asn () =
+    {
+      as_members_count;
+      as_set_members_count;
+      as_set_upstreams_count;
+      asn_cone_size;
+      hierarchical_asn;
+      inferred_asn;
+      irr_sources;
+      name;
+      peeringdb_asn;
+    }
 end
 
 module As_set_result = struct
@@ -587,6 +675,8 @@ module As_set_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.paths)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~as_sets ~paths () = { as_sets; paths }
 end
 
 module Rel_result_meta = struct
@@ -604,6 +694,9 @@ module Rel_result_meta = struct
     |> Jsont.Object.mem "total_peers" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_peers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_time ~query_time ~total_peers () =
+    { data_time; query_time; total_peers }
 end
 
 module Rel_result_rels_item = struct
@@ -638,6 +731,10 @@ module Rel_result_rels_item = struct
     |> Jsont.Object.mem "rel" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.rel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn1 ~asn1_country ~asn1_name ~asn2 ~asn2_country ~asn2_name ~rel ()
+      =
+    { asn1; asn1_country; asn1_name; asn2; asn2_country; asn2_name; rel }
 end
 
 module Rel_result = struct
@@ -652,6 +749,8 @@ module Rel_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.rels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~rels () = { meta; rels }
 end
 
 let list ?limit ?offset ?asn ?location ?order_by ?format () =

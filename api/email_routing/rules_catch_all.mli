@@ -39,6 +39,10 @@ Example: [forward]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    type_:Rule_catchall_action_type.t -> ?value:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matcher for catch-all routing rule. *)
@@ -51,6 +55,9 @@ Example: [all]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Who manages the rule. [api] covers dashboard, generic API, and Terraform; [wrangler] means the rule is managed by a Worker's wrangler.jsonc. Defaults to [api] when omitted on write. *)
@@ -102,6 +109,18 @@ Example: [a7e6fb77503c41d8a7f3113c6918f10c].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?actions:Rule_catchall_action.t list ->
+    ?enabled:bool ->
+    ?id:string ->
+    ?matchers:Rule_catchall_matcher.t list ->
+    ?name:string ->
+    ?source:Rule_source.t ->
+    ?tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -130,6 +149,17 @@ Example: [api]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:Rule_catchall_action.t list ->
+    ?enabled:bool ->
+    matchers:Rule_catchall_matcher.t list ->
+    ?name:string ->
+    ?owner_worker_tag:string ->
+    ?source:Rule_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

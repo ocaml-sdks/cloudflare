@@ -31,6 +31,9 @@ module Infra_prefix = struct
     |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~comment ~created_on ~enabled ~id ~modified_on ~prefix () =
+    { comment; created_on; enabled; id; modified_on; prefix }
 end
 
 module Infra_prefix_update = struct
@@ -46,6 +49,8 @@ module Infra_prefix_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?enabled () = { comment; enabled }
 end
 
 let get ~account_id ~prefix_id () =

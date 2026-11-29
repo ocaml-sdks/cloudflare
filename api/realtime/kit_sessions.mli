@@ -121,9 +121,9 @@ Returns data of the given session ID including recording details.
 
 @param app_id The app identifier tag.
 
-@param include_breakout_rooms List all breakout rooms
+@param session_id ID of the session
 
-@param session_id ID of the session *)
+@param include_breakout_rooms List all breakout rooms *)
 
 (** {1 Subgroups} *)
 

@@ -11,6 +11,8 @@ module Devices_policy_certificates = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
 let get ~zone_id () =

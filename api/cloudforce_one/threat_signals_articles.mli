@@ -56,6 +56,15 @@ module List_result_articles_item_relevance_pirs_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    band:List_result_articles_item_relevance_band.t ->
+    pir_id:string ->
+    requirement_basis:
+      List_result_articles_item_relevance_pirs_item_requirement_basis.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Beta. The article's relevance to the account's active Priority Intelligence Requirements. Null when the article has not been scored against them, including when the account has no active PIRs, or has not been scored against the requested pir_id. *)
@@ -71,6 +80,14 @@ module List_result_articles_item_relevance : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    band:List_result_articles_item_relevance_band.t ->
+    pir_id:string ->
+    pirs:List_result_articles_item_relevance_pirs_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Beta. Whether relevance and severity reflect the account's current Priority Intelligence Requirements, organization profile, and the article's current content. current: they do. stale: they were scored before a change; articles fetched in the last 7 days are being rescored, older articles keep these scores. pending: not scored yet, fetched in the last 7 days. unavailable: not scored, and will not be scored automatically, because it was fetched more than 7 days ago or processing failed. Updates to managed topics can take up to a day to mark scores stale. Null when the account has no active PIRs or none of its articles has been scored yet. *)
@@ -141,6 +158,15 @@ module List_result_articles_item_tags_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    applied_by:List_result_articles_item_tags_item_applied_by.t ->
+    ?category_id:string ->
+    uuid:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [articles] member of {!List_result.t}. *)
@@ -172,6 +198,27 @@ module List_result_articles_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dataset_id:string ->
+    ?event_id:string ->
+    ?feed_display_name:string ->
+    feed_id:string ->
+    fetched_at:string ->
+    id:string ->
+    ?link:string ->
+    ?published_at:string ->
+    read:bool ->
+    ?read_at:string ->
+    ?relevance:List_result_articles_item_relevance.t ->
+    ?relevance_coverage:List_result_articles_item_relevance_coverage.t ->
+    ?severity:List_result_articles_item_severity.t ->
+    ?summary:string ->
+    tags:List_result_articles_item_tags_item.t list ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -186,6 +233,16 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    articles:List_result_articles_item.t list ->
+    has_more:bool ->
+    ?next_cursor:string ->
+    ?total_count:float ->
+    total_count_is_exact:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [feed_category_id] parameter of {!val-list}. *)
@@ -293,6 +350,9 @@ module Bulk_mark_read_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : article_ids:string list -> read:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_mark_read}. *)
@@ -301,6 +361,9 @@ module Bulk_mark_read_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : updated_count:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Beta. Number of articles in each band, each counted once, in the band of its best score across the active PIRs. Not the sum of the per-PIR counts: an article can be relevant to several PIRs. Articles not scored against any active PIR are not counted. *)
@@ -309,6 +372,9 @@ module Aggregate_relevance_result_combined_articles : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : high:int -> low:int -> medium:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [combined] member of {!Aggregate_relevance_result.t}. *)
@@ -322,6 +388,13 @@ module Aggregate_relevance_result_combined : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    articles:Aggregate_relevance_result_combined_articles.t ->
+    stale_articles:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Beta. Number of articles in each band of their score against this PIR. Articles not scored against it are not counted. *)
@@ -330,6 +403,9 @@ module Aggregate_relevance_result_priorities_item_articles : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : high:int -> low:int -> medium:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [priorities] member of {!Aggregate_relevance_result.t}. *)
@@ -342,6 +418,13 @@ module Aggregate_relevance_result_priorities_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    articles:Aggregate_relevance_result_priorities_item_articles.t ->
+    id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-aggregate_relevance}. *)
@@ -354,6 +437,13 @@ module Aggregate_relevance_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    combined:Aggregate_relevance_result_combined.t ->
+    priorities:Aggregate_relevance_result_priorities_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Beta. Number of articles in each severity band, the band reported as the article's severity. Articles without a severity are not counted, and every count is zero when the account has no active Priority Intelligence Requirements. *)
@@ -368,6 +458,16 @@ module Aggregate_severity_result_articles : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    critical:int ->
+    high:int ->
+    informational:int ->
+    low:int ->
+    medium:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Beta. Number of articles scored against this PIR in each severity band. With min_relevance, only articles whose relevance to this PIR is at or above that band. Articles without a severity are not counted. *)
@@ -382,6 +482,16 @@ module Aggregate_severity_result_priorities_item_articles : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    critical:int ->
+    high:int ->
+    informational:int ->
+    low:int ->
+    medium:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [priorities] member of {!Aggregate_severity_result.t}. *)
@@ -394,6 +504,13 @@ module Aggregate_severity_result_priorities_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    articles:Aggregate_severity_result_priorities_item_articles.t ->
+    id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-aggregate_severity}. *)
@@ -409,6 +526,14 @@ module Aggregate_severity_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    articles:Aggregate_severity_result_articles.t ->
+    priorities:Aggregate_severity_result_priorities_item.t list ->
+    stale_articles:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Beta. Count only articles at or above this relevance band: in articles, for any active Priority Intelligence Requirement, as the article list's min_relevance does without pir_id; in each priority, for that PIR. Excludes articles that have not been scored against an active PIR. *)
@@ -435,6 +560,10 @@ module Get_result_bullet_points : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    impact:string -> what_happened:string -> who_affected:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Progress of the article's indicator extraction and IOC contextualization run. complete and failed are terminal; unknown means no run has been recorded. *)
@@ -490,6 +619,33 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bullet_points:Get_result_bullet_points.t ->
+    ?content_r2_key:string ->
+    ?feed_display_name:string ->
+    feed_id:string ->
+    fetched_at:string ->
+    id:string ->
+    indicator_extraction_status:Get_result_indicator_extraction_status.t ->
+    ?link:string ->
+    ?metadata:Jsont.json ->
+    ?published_at:string ->
+    read:bool ->
+    ?read_at:string ->
+    ?relevance:List_result_articles_item_relevance.t ->
+    ?relevance_coverage:List_result_articles_item_relevance_coverage.t ->
+    ?severity:List_result_articles_item_severity.t ->
+    ?skill_version:string ->
+    source_count:float ->
+    ?summary:string ->
+    ?summary_r2_key:string ->
+    ?tag_skill_version:string ->
+    tags:List_result_articles_item_tags_item.t list ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-mark_read}. *)
@@ -500,6 +656,9 @@ module Mark_read_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : read:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-mark_read}. *)
@@ -532,6 +691,31 @@ module Mark_read_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bullet_points:Get_result_bullet_points.t ->
+    ?content_r2_key:string ->
+    ?feed_display_name:string ->
+    feed_id:string ->
+    fetched_at:string ->
+    id:string ->
+    indicator_extraction_status:Get_result_indicator_extraction_status.t ->
+    ?link:string ->
+    ?metadata:Jsont.json ->
+    ?published_at:string ->
+    read:bool ->
+    ?read_at:string ->
+    ?severity:List_result_articles_item_severity.t ->
+    ?skill_version:string ->
+    source_count:float ->
+    ?summary:string ->
+    ?summary_r2_key:string ->
+    ?tag_skill_version:string ->
+    tags:List_result_articles_item_tags_item.t list ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response Content-Type: text (the default) for text/plain or html for text/html. Neither value converts the content. html is deprecated; use text. *)
@@ -621,6 +805,13 @@ module Reprocess_result_steps_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    outcome:Reprocess_result_steps_item_outcome.t ->
+    step:Reprocess_result_steps_item_step.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-reprocess}. *)
@@ -639,6 +830,16 @@ module Reprocess_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    article_id:string ->
+    ?event_id:string ->
+    outcome:Reprocess_result_outcome.t ->
+    pending_retry:bool ->
+    steps:Reprocess_result_steps_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

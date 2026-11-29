@@ -20,6 +20,13 @@ First release.
   `oneOf` only says which members are required. What remains `Jsont.json`
   is free-form in the spec (metadata, user data, results it leaves
   untyped), plus the `Other` fallback of unions.
+- Every record type has a `make` constructor (optional arguments for the
+  members that may be absent; required members the server sets default to
+  their zero value). Path parameters come first, in the order of the path.
+  An operation reusing another's body or response schema gets a module
+  named after it (`Update_body`, an alias). Untagged union alternatives are
+  named after their title (`Text_to_image`) or after a member only they
+  have (`With_value`) rather than numbered.
 - A DELETE whose result the spec declares as an object without members
   returns `unit` (about 75 operations): checked live, KV, D1, Queues and
   R2 return `null` or `{}`. Other methods keep a JSON value, since some

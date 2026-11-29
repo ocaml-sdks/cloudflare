@@ -10,6 +10,8 @@ module Create_body_guardrails = struct
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Create_body_mode = struct
@@ -57,6 +59,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expires_in_ms ?guardrails ?mode ?target_id () =
+    { expires_in_ms; guardrails; mode; target_id }
 end
 
 module Create_response_options_guardrails = struct
@@ -68,6 +73,8 @@ module Create_response_options_guardrails = struct
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Create_response_options_mode = struct
@@ -106,6 +113,8 @@ module Create_response_options = struct
     |> Jsont.Object.mem "mode" Create_response_options_mode.jsont
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?guardrails ~mode () = { guardrails; mode }
 end
 
 module Create_response = struct
@@ -131,6 +140,9 @@ module Create_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.web_socket_debugger_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~devtools_frontend_url ~id ~options ~web_socket_debugger_url () =
+    { devtools_frontend_url; id; options; web_socket_debugger_url }
 end
 
 let create ~account_id ~session_id ~body () =

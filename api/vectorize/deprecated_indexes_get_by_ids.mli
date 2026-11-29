@@ -21,6 +21,9 @@ module Index_get_vectors_by_id_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -37,6 +40,15 @@ Example: [some-vector-id-023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?metadata:Jsont.json ->
+    ?namespace:string ->
+    ?values:float list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -59,6 +59,21 @@ Example: [2023-10-11T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_name:string ->
+    ?account_tag:string ->
+    ?device_id:string ->
+    ?device_registration:string ->
+    ?hostname:string ->
+    ?registration_id:string ->
+    ?serial_number:string ->
+    ?timestamp:string ->
+    ?toggle:Warp_toggle_change_event_toggle.t ->
+    ?user_email:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [from] member of {!Warp_config_change_event.t}. *)
@@ -74,6 +89,14 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_name:string ->
+    ?account_tag:string ->
+    ?config_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -110,6 +133,20 @@ Example: [2023-10-11T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?device_id:string ->
+    ?device_registration:string ->
+    ?from:Warp_config_details.t ->
+    ?hostname:string ->
+    ?registration_id:string ->
+    ?serial_number:string ->
+    ?timestamp:string ->
+    ?to_:Warp_config_details.t ->
+    ?user_email:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)

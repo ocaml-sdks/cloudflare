@@ -45,6 +45,9 @@ module Domain_authorization = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~authorized ?status_message ?(timestamp = "") () =
+    { authorized; status_message; timestamp }
 end
 
 module Dmarc_status = struct
@@ -131,6 +134,10 @@ module Emails_processed = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.total_emails_processed_previous)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(timestamp = "") ~total_emails_processed
+      ~total_emails_processed_previous () =
+    { timestamp; total_emails_processed; total_emails_processed_previous }
 end
 
 module Scannable_folder = struct
@@ -385,6 +392,36 @@ module Domain = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.transport)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_delivery_modes ?authorization ?created_at ?dmarc_status
+      ?domain ?drop_dispositions ?emails_processed ?folder ?id ?inbox_provider
+      ?integration_id ?ip_restrictions ?last_modified ?lookback_hops
+      ?modified_at ?o365_tenant_id ?regions ?require_tls_inbound
+      ?require_tls_outbound ?spf_status ?status ?transport () =
+    {
+      allowed_delivery_modes;
+      authorization;
+      created_at;
+      dmarc_status;
+      domain;
+      drop_dispositions;
+      emails_processed;
+      folder;
+      id;
+      inbox_provider;
+      integration_id;
+      ip_restrictions;
+      last_modified;
+      lookback_hops;
+      modified_at;
+      o365_tenant_id;
+      regions;
+      require_tls_inbound;
+      require_tls_outbound;
+      spf_status;
+      status;
+      transport;
+    }
 end
 
 module List_order = struct
@@ -494,6 +531,23 @@ module Create_domain = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.transport)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~allowed_delivery_modes ~domain ~drop_dispositions ?folder
+      ?integration_id ~ip_restrictions ?lookback_hops ~regions
+      ?require_tls_inbound ?require_tls_outbound ?transport () =
+    {
+      allowed_delivery_modes;
+      domain;
+      drop_dispositions;
+      folder;
+      integration_id;
+      ip_restrictions;
+      lookback_hops;
+      regions;
+      require_tls_inbound;
+      require_tls_outbound;
+      transport;
+    }
 end
 
 module Bulk_delete_body_item = struct
@@ -504,6 +558,8 @@ module Bulk_delete_body_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Deleted_domain = struct
@@ -514,6 +570,8 @@ module Deleted_domain = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Bulk_apply_body_patches_item = struct
@@ -596,6 +654,23 @@ module Bulk_apply_body_patches_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_delivery_modes ?drop_dispositions ?folder ?integration_id
+      ?ip_restrictions ?lookback_hops ?regions ?require_tls_inbound
+      ?require_tls_outbound ?transport ~id () =
+    {
+      allowed_delivery_modes;
+      drop_dispositions;
+      folder;
+      integration_id;
+      ip_restrictions;
+      lookback_hops;
+      regions;
+      require_tls_inbound;
+      require_tls_outbound;
+      transport;
+      id;
+    }
 end
 
 module Bulk_apply_body_puts_item = struct
@@ -678,6 +753,23 @@ module Bulk_apply_body_puts_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~allowed_delivery_modes ~drop_dispositions ?folder ?integration_id
+      ~ip_restrictions ?lookback_hops ~regions ?require_tls_inbound
+      ?require_tls_outbound ?transport ~id () =
+    {
+      allowed_delivery_modes;
+      drop_dispositions;
+      folder;
+      integration_id;
+      ip_restrictions;
+      lookback_hops;
+      regions;
+      require_tls_inbound;
+      require_tls_outbound;
+      transport;
+      id;
+    }
 end
 
 module Bulk_apply_body = struct
@@ -711,6 +803,8 @@ module Bulk_apply_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.puts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deletes ~patches ~posts ~puts () = { deletes; patches; posts; puts }
 end
 
 module Bulk_apply_result = struct
@@ -741,6 +835,8 @@ module Bulk_apply_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.puts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deletes ~patches ~posts ~puts () = { deletes; patches; posts; puts }
 end
 
 module Replace_domain = struct
@@ -818,6 +914,22 @@ module Replace_domain = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.transport)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~allowed_delivery_modes ~drop_dispositions ?folder ?integration_id
+      ~ip_restrictions ?lookback_hops ~regions ?require_tls_inbound
+      ?require_tls_outbound ?transport () =
+    {
+      allowed_delivery_modes;
+      drop_dispositions;
+      folder;
+      integration_id;
+      ip_restrictions;
+      lookback_hops;
+      regions;
+      require_tls_inbound;
+      require_tls_outbound;
+      transport;
+    }
 end
 
 module Update_domain = struct
@@ -895,6 +1007,22 @@ module Update_domain = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.transport)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_delivery_modes ?drop_dispositions ?folder ?integration_id
+      ?ip_restrictions ?lookback_hops ?regions ?require_tls_inbound
+      ?require_tls_outbound ?transport () =
+    {
+      allowed_delivery_modes;
+      drop_dispositions;
+      folder;
+      integration_id;
+      ip_restrictions;
+      lookback_hops;
+      regions;
+      require_tls_inbound;
+      require_tls_outbound;
+      transport;
+    }
 end
 
 let list ~account_id ?page ?per_page ?search ?order ?direction

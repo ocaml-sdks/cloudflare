@@ -108,6 +108,21 @@ module Bot_class_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:
+      Bot_class_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:
+      Bot_class_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Bot_class_result_meta.t}. *)
@@ -120,6 +135,13 @@ module Bot_class_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Bot_class_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Bot_class_result_meta.t}. *)
@@ -137,6 +159,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -171,6 +196,9 @@ module Bot_class_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -189,6 +217,17 @@ module Bot_class_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    agg_interval:Bot_class_result_meta_agg_interval.t ->
+    confidence_info:Bot_class_result_meta_confidence_info.t ->
+    date_range:Bot_class_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Bot_class_result_meta_normalization.t ->
+    units:Bot_class_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Bot_class_result.t}. *)
@@ -197,6 +236,10 @@ module Bot_class_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bot:string list -> human:string list -> timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bot_class}. *)
@@ -208,6 +251,13 @@ module Bot_class_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    serie_0:Bot_class_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
@@ -383,6 +433,9 @@ module Browser_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-browser}. *)
@@ -397,6 +450,13 @@ module Browser_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    serie_0:Browser_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [botClass] parameter of {!val-browser}. *)
@@ -416,6 +476,9 @@ module Browser_bot_class_item : sig
   (** JSON codec. *)
 end
 
+module Browser_family_result = Browser_result
+(** Response of {!val-browser_family}. *)
+
 (** Type of the [serie_0] member of {!Device_type_result.t}. *)
 module Device_type_result_serie_0 : sig
   type t = {
@@ -427,6 +490,15 @@ module Device_type_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    desktop:string list ->
+    mobile:string list ->
+    other:string list ->
+    timestamps:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-device_type}. *)
@@ -438,6 +510,13 @@ module Device_type_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    serie_0:Device_type_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Http_protocol_result.t}. *)
@@ -446,6 +525,10 @@ module Http_protocol_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    http:string list -> https:string list -> timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-http_protocol}. *)
@@ -457,6 +540,13 @@ module Http_protocol_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    serie_0:Http_protocol_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Http_version_result.t}. *)
@@ -470,6 +560,15 @@ module Http_version_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    http_1_x:string list ->
+    http_2:string list ->
+    http_3:string list ->
+    timestamps:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-http_version}. *)
@@ -481,6 +580,13 @@ module Http_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    serie_0:Http_version_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Ip_version_result.t}. *)
@@ -493,6 +599,14 @@ module Ip_version_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    i_pv4:string list ->
+    i_pv6:string list ->
+    timestamps:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ip_version}. *)
@@ -504,6 +618,13 @@ module Ip_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    serie_0:Ip_version_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Os_result.t}. *)
@@ -512,6 +633,9 @@ module Os_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-os}. *)
@@ -526,6 +650,10 @@ module Os_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t -> serie_0:Os_result_serie_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Post_quantum_result.t}. *)
@@ -538,6 +666,14 @@ module Post_quantum_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    not_supported:string list ->
+    supported:string list ->
+    timestamps:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-post_quantum}. *)
@@ -549,6 +685,13 @@ module Post_quantum_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    serie_0:Post_quantum_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Tls_version_result.t}. *)
@@ -564,6 +707,17 @@ module Tls_version_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    tls_1_0:string list ->
+    tls_1_1:string list ->
+    tls_1_2:string list ->
+    tls_1_3:string list ->
+    tls_quic:string list ->
+    timestamps:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-tls_version}. *)
@@ -575,6 +729,13 @@ module Tls_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    serie_0:Tls_version_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -762,7 +923,7 @@ val browser_family :
   ?limit_per_group:int ->
   ?format:Bot_class_format.t ->
   unit ->
-  Browser_result.t Cloudflare_runtime.op
+  Browser_family_result.t Cloudflare_runtime.op
 [@@ocaml.doc
   "Get HTTP requests by user agent family time series.\n\n\
    Retrieves the distribution of HTTP requests by user agent family over time.\n\n\

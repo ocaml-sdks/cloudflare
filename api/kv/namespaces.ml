@@ -48,6 +48,9 @@ module Namespace = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ?jurisdiction ?mode ?supports_url_encoding ~title () =
+    { id; jurisdiction; mode; supports_url_encoding; title }
 end
 
 module List_order = struct
@@ -89,6 +92,8 @@ module Create_namespace_body = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?jurisdiction ?mode ~title () = { jurisdiction; mode; title }
 end
 
 module Create_rename_namespace_body = struct
@@ -100,6 +105,8 @@ module Create_rename_namespace_body = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~title () = { title }
 end
 
 let list ~account_id ?page ?per_page ?order ?direction () =
@@ -146,7 +153,7 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Namespace.jsont))
     ()
 
-let get ~namespace_id ~account_id () =
+let get ~account_id ~namespace_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -160,7 +167,7 @@ let get ~namespace_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Namespace.jsont))
     ()
 
-let update ~namespace_id ~account_id ~body () =
+let update ~account_id ~namespace_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -176,7 +183,7 @@ let update ~namespace_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Namespace.jsont))
     ()
 
-let delete ~namespace_id ~account_id () =
+let delete ~account_id ~namespace_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

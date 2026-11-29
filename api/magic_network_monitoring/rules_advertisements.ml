@@ -12,9 +12,11 @@ module Mnm_rule_advertisable_response = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.automatic_advertisement)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automatic_advertisement () = { automatic_advertisement }
 end
 
-let edit ~rule_id ~account_id () =
+let edit ~account_id ~rule_id () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""

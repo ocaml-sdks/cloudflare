@@ -47,6 +47,19 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    enabled:bool ->
+    ?policy_description:string ->
+    policy_id:string ->
+    policy_name:string ->
+    policy_schedule:string ->
+    ?valid_from:string ->
+    ?valid_to:string ->
+    version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -88,6 +101,19 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    enabled:bool ->
+    ?policy_description:string ->
+    policy_id:string ->
+    policy_name:string ->
+    policy_schedule:string ->
+    ?valid_from:string ->
+    ?valid_to:string ->
+    version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -109,8 +135,8 @@ Lists all reporting policies for an account.
 @param account_id Cloudflare public account ID (32-character hexadecimal string) *)
 
 val get :
-  policy_id:string ->
   account_id:string ->
+  policy_id:string ->
   unit ->
   Get_result.t option Cloudflare_runtime.op
 (** Get a reporting policy.
@@ -121,6 +147,6 @@ Gets a reporting policy by identifier.
 
 {b Accepted API token permissions} (at least one required){b :} #reports:read.
 
-@param policy_id Unique identifier for the policy (UUID format)
+@param account_id Cloudflare public account ID (32-character hexadecimal string)
 
-@param account_id Cloudflare public account ID (32-character hexadecimal string) *)
+@param policy_id Unique identifier for the policy (UUID format) *)

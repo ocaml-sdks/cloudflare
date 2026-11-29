@@ -13,6 +13,9 @@ module Addin_auth_Org : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : allowed_microsoft_organizations:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"Org\"] in {!Addin_auth.t}."]
 
@@ -29,6 +32,9 @@ module Addin_auth : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -37,6 +43,10 @@ module Addin_account_mapping : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    addin_identifier_token:string -> auth_requirements:Addin_auth.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -45,6 +55,9 @@ module Update_addin_account_mapping : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : auth_requirements:Addin_auth.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -31,6 +31,10 @@ Example: [2a95132c15732412d22c1476fa83f27a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string -> modified:string -> name:string -> uid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -44,6 +48,9 @@ Example: [my-turn-key]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -73,6 +80,16 @@ Example: [2a95132c15732412d22c1476fa83f27a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string ->
+    modified:string ->
+    name:string ->
+    secret:string ->
+    uid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -107,8 +124,8 @@ Creates a new Realtime TURN key.
 @param account_id The account identifier tag. *)
 
 val get :
-  key_id:string ->
   account_id:string ->
+  key_id:string ->
   unit ->
   Turn_key_object.t Cloudflare_runtime.op
 (** Retrieve TURN key details.
@@ -119,13 +136,13 @@ Fetches details for a single TURN key.
 
 {b Accepted API token permissions} (at least one required){b :} Realtime Read, Realtime Admin, Realtime, Calls Write, Calls Read.
 
-@param key_id A Cloudflare-generated unique identifier for a item.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param key_id A Cloudflare-generated unique identifier for a item. *)
 
 val update :
-  key_id:string ->
   account_id:string ->
+  key_id:string ->
   body:Turn_key_editable_fields.t ->
   unit ->
   Turn_key_object.t Cloudflare_runtime.op
@@ -137,13 +154,13 @@ Updates details for a single TURN key.
 
 {b Accepted API token permissions} (at least one required){b :} Realtime Admin, Realtime, Calls Write.
 
-@param key_id A Cloudflare-generated unique identifier for a item.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param key_id A Cloudflare-generated unique identifier for a item. *)
 
 val delete :
-  key_id:string ->
   account_id:string ->
+  key_id:string ->
   unit ->
   Turn_key_object.t Cloudflare_runtime.op
 (** Delete TURN key.
@@ -154,6 +171,6 @@ Deletes a Realtime TURN key.
 
 {b Accepted API token permissions} (at least one required){b :} Realtime Admin, Realtime, Calls Write.
 
-@param key_id A Cloudflare-generated unique identifier for a item.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param key_id A Cloudflare-generated unique identifier for a item. *)

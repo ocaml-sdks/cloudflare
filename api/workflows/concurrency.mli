@@ -21,6 +21,10 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_on:string -> id:string -> limit:int64 -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -34,6 +38,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : limit:int64 -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -49,6 +56,10 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_on:string -> id:string -> limit:int64 -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [referencing_workflows] member of {!Get_result.t}. *)
@@ -57,6 +68,9 @@ module Get_result_referencing_workflows_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : version_id:string -> workflow_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -74,6 +88,16 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_on:string ->
+    id:string ->
+    limit:int64 ->
+    name:string ->
+    referencing_workflows:Get_result_referencing_workflows_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -85,7 +109,13 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : limit:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_result = Create_result
+(** Response of {!val-edit}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
@@ -93,6 +123,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:string -> ?success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -131,8 +164,8 @@ Creates an account-scoped concurrency key. Limits count steps still in flight fr
 {b Plans:} business, enterprise, free, pro. *)
 
 val get :
-  key_id:string ->
   account_id:string ->
+  key_id:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get concurrency key details.
@@ -148,11 +181,11 @@ Retrieves a concurrency key and the workflows whose latest version references it
 @param key_id Identifier of the concurrency key. *)
 
 val edit :
-  key_id:string ->
   account_id:string ->
+  key_id:string ->
   body:Edit_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Update a concurrency key.
 
 Updates the limit of a concurrency key. Applies to instances that start after the change.
@@ -166,8 +199,8 @@ Updates the limit of a concurrency key. Applies to instances that start after th
 @param key_id Identifier of the concurrency key. *)
 
 val delete :
-  key_id:string ->
   account_id:string ->
+  key_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete a concurrency key.

@@ -23,6 +23,9 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_subdomains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hold ?hold_after ?include_subdomains () =
+    { hold; hold_after; include_subdomains }
 end
 
 module Create_result = struct
@@ -46,6 +49,9 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_subdomains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hold ?hold_after ?include_subdomains () =
+    { hold; hold_after; include_subdomains }
 end
 
 module Edit_body = struct
@@ -61,6 +67,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_subdomains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hold_after ?include_subdomains () =
+    { hold_after; include_subdomains }
 end
 
 module Edit_result = struct
@@ -84,7 +93,12 @@ module Edit_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_subdomains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hold ?hold_after ?include_subdomains () =
+    { hold; hold_after; include_subdomains }
 end
+
+module Delete_result = Edit_result
 
 let get ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -149,5 +163,5 @@ let delete ~zone_id ?hold_after () =
          [ Cloudflare_runtime.Query.opt "hold_after" Stdlib.Fun.id hold_after ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Edit_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

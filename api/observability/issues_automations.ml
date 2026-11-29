@@ -132,6 +132,27 @@ module List_result_automations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.updated_by_user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ans_policy_id ~created ?created_by_user_id ~enabled ~id
+      ?inactivity_seconds ~name ~revision ~scope ?service ?service_type
+      ?threshold ~trigger_type ~updated ?updated_by_user_id () =
+    {
+      ans_policy_id;
+      created;
+      created_by_user_id;
+      enabled;
+      id;
+      inactivity_seconds;
+      name;
+      revision;
+      scope;
+      service;
+      service_type;
+      threshold;
+      trigger_type;
+      updated;
+      updated_by_user_id;
+    }
 end
 
 module List_result = struct
@@ -145,6 +166,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.automations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~automations () = { automations }
 end
 
 module Create_body = struct
@@ -193,6 +216,17 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?after_inactivity_seconds ?after_occurrences ?enabled ?name
+      ~policy_id ?service () =
+    {
+      after_inactivity_seconds;
+      after_occurrences;
+      enabled;
+      name;
+      policy_id;
+      service;
+    }
 end
 
 module Create_result_automation = struct
@@ -286,6 +320,27 @@ module Create_result_automation = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.updated_by_user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ans_policy_id ~created ?created_by_user_id ~enabled ~id
+      ?inactivity_seconds ~name ~revision ~scope ?service ?service_type
+      ?threshold ~trigger_type ~updated ?updated_by_user_id () =
+    {
+      ans_policy_id;
+      created;
+      created_by_user_id;
+      enabled;
+      id;
+      inactivity_seconds;
+      name;
+      revision;
+      scope;
+      service;
+      service_type;
+      threshold;
+      trigger_type;
+      updated;
+      updated_by_user_id;
+    }
 end
 
 module Create_result = struct
@@ -296,7 +351,14 @@ module Create_result = struct
     |> Jsont.Object.mem "automation" Create_result_automation.jsont
          ~enc:(fun (r : t) -> r.automation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~automation () = { automation }
 end
+
+module Get_result = Create_result
+module Update_body = Create_body
+module Update_result = Create_result
+module Delete_result = Create_result
 
 let list ~account_id ?service () =
   Cloudflare_runtime.make ~meth:`GET
@@ -342,7 +404,7 @@ let get ~account_id ~automation_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let update ~account_id ~automation_id ~body () =
@@ -355,10 +417,10 @@ let update ~account_id ~automation_id ~body () =
            "/workers/observability/issues/automations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id automation_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~automation_id () =
@@ -373,5 +435,5 @@ let delete ~account_id ~automation_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

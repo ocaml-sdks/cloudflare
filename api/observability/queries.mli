@@ -54,6 +54,15 @@ module Query_parameters_calculations_item_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alias:string ->
+    ?key:string ->
+    ?key_type:Query_parameters_calculations_item_1_key_type.t ->
+    operator:Query_parameters_calculations_item_1_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [operator] member of {!Query_parameters_calculations_item_2.t}. *)
@@ -118,6 +127,15 @@ module Query_parameters_calculations_item_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alias:string ->
+    key:string ->
+    ?key_type:Query_parameters_calculations_item_1_key_type.t ->
+    operator:Query_parameters_calculations_item_2_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [calculations] member of {!Query_parameters.t}. *)
@@ -261,6 +279,15 @@ module Filter_leaf : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    operation:Filter_leaf_operation.t ->
+    type_:Filter_leaf_type.t ->
+    ?value:Filter_leaf_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module rec Filter_node_Group : sig
@@ -271,6 +298,13 @@ module rec Filter_node_Group : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    filter_combination:Filter_node_Group_filter_combination.t ->
+    filters:Filter_node.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [kind = \"group\"] in {!Filter_node.t}."]
 
@@ -287,6 +321,9 @@ and Filter_node : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : kind:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [groupBys] member of {!Query_parameters.t}. *)
@@ -298,6 +335,13 @@ module Query_parameters_group_bys_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    type_:Query_parameters_calculations_item_1_key_type.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [operation] member of {!Query_parameters_havings_item.t}. *)
@@ -331,6 +375,14 @@ module Query_parameters_havings_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    operation:Query_parameters_havings_item_operation.t ->
+    value:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Query_parameters_needle.t}. *)
@@ -355,6 +407,14 @@ module Query_parameters_needle : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?is_regex:bool ->
+    ?match_case:bool ->
+    value:Query_parameters_needle_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Set the order of the results *)
@@ -384,6 +444,10 @@ module Query_parameters_order_by : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?order:Query_parameters_order_by_order.t -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [parameters] member of {!Query.t}. *)
@@ -413,6 +477,20 @@ Example: [[]]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?calculations:Query_parameters_calculations_item.t list ->
+    ?datasets:string list ->
+    ?filter_combination:Query_parameters_filter_combination.t ->
+    ?filters:Filter_node.t list ->
+    ?group_bys:Query_parameters_group_bys_item.t list ->
+    ?havings:Query_parameters_havings_item.t list ->
+    ?limit:int ->
+    ?needle:Query_parameters_needle.t ->
+    ?order_by:Query_parameters_order_by.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -431,6 +509,20 @@ module Query : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    adhoc:bool ->
+    created:string ->
+    created_by:string ->
+    ?description:string ->
+    id:string ->
+    name:string ->
+    parameters:Query_parameters.t ->
+    updated:string ->
+    updated_by:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)
@@ -477,7 +569,18 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    name:string ->
+    parameters:Query_parameters.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_body = Create_body
+(** Request body of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -533,7 +636,7 @@ Retrieve a saved query.
 val edit :
   account_id:string ->
   query_id:string ->
-  body:Create_body.t ->
+  body:Edit_body.t ->
   unit ->
   Query.t Cloudflare_runtime.op
 (** Update query.

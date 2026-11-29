@@ -13,6 +13,8 @@ module Policy_set_policy = struct
     |> Jsont.Object.mem "policy_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.policy_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enforce ~policy_id () = { enforce; policy_id }
 end
 
 module Policy_set = struct
@@ -83,6 +85,20 @@ module Policy_set = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_at = "") ?description ?exclude_workload_ids ?(id = "")
+      ?include_workload_ids ~name ?policies ~tags ?(updated_at = "") () =
+    {
+      created_at;
+      description;
+      exclude_workload_ids;
+      id;
+      include_workload_ids;
+      name;
+      policies;
+      tags;
+      updated_at;
+    }
 end
 
 module List_order = struct
@@ -126,6 +142,8 @@ module Policy_set_policy_input = struct
     |> Jsont.Object.mem "policy_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.policy_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enforce ~policy_id () = { enforce; policy_id }
 end
 
 module Create_policy_set_input_body = struct
@@ -178,6 +196,17 @@ module Create_policy_set_input_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?exclude_workload_ids ?include_workload_ids ~name
+      ?policies ?tags () =
+    {
+      description;
+      exclude_workload_ids;
+      include_workload_ids;
+      name;
+      policies;
+      tags;
+    }
 end
 
 module Update_policy_set_input_body = struct
@@ -230,6 +259,17 @@ module Update_policy_set_input_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?exclude_workload_ids ?include_workload_ids ~name
+      ?policies ?tags () =
+    {
+      description;
+      exclude_workload_ids;
+      include_workload_ids;
+      name;
+      policies;
+      tags;
+    }
 end
 
 module Deleted_result = struct
@@ -240,6 +280,8 @@ module Deleted_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?cursor ?per_page ?order ?direction ?name ?deployment_id ()

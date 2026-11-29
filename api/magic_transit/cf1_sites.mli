@@ -27,6 +27,9 @@ Example: [Cape Canaveral]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?lat:float -> ?long:float -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -51,6 +54,17 @@ Example: [Pad 34]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?description:string ->
+    ?id:string ->
+    ?location:Cf1_site_location.t ->
+    ?modified_on:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Partial update payload for a CF1 Site. All properties are optional; only fields supplied in the request body are modified. *)
@@ -69,6 +83,14 @@ Example: [Pad 34]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?location:Cf1_site_location.t ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

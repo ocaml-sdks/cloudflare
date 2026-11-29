@@ -33,6 +33,9 @@ module Lan_acl_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subnets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~lan_id ?lan_name ?port_ranges ?ports ?subnets () =
+    { lan_id; lan_name; port_ranges; ports; subnets }
 end
 
 module Acl_protocols_item = struct
@@ -115,6 +118,19 @@ module Acl = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unidirectional)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?forward_locally ?id ?lan_1 ?lan_2 ?name ?protocols
+      ?unidirectional () =
+    {
+      description;
+      forward_locally;
+      id;
+      lan_1;
+      lan_2;
+      name;
+      protocols;
+      unidirectional;
+    }
 end
 
 module Acls_add_single_request = struct
@@ -161,6 +177,18 @@ module Acls_add_single_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unidirectional)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?forward_locally ~lan_1 ~lan_2 ~name ?protocols
+      ?unidirectional () =
+    {
+      description;
+      forward_locally;
+      lan_1;
+      lan_2;
+      name;
+      protocols;
+      unidirectional;
+    }
 end
 
 module Acl_update_request = struct
@@ -210,6 +238,18 @@ module Acl_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unidirectional)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?forward_locally ?lan_1 ?lan_2 ?name ?protocols
+      ?unidirectional () =
+    {
+      description;
+      forward_locally;
+      lan_1;
+      lan_2;
+      name;
+      protocols;
+      unidirectional;
+    }
 end
 
 let list ~account_id ~site_id () =
@@ -244,7 +284,7 @@ let create ~account_id ~site_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Acl.jsont))
     ()
 
-let get ~site_id ~account_id ~acl_id () =
+let get ~account_id ~site_id ~acl_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -260,7 +300,7 @@ let get ~site_id ~account_id ~acl_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Acl.jsont))
     ()
 
-let update ~site_id ~account_id ~acl_id ~body () =
+let update ~account_id ~site_id ~acl_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -277,7 +317,7 @@ let update ~site_id ~account_id ~acl_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Acl.jsont))
     ()
 
-let edit ~site_id ~account_id ~acl_id ~body () =
+let edit ~account_id ~site_id ~acl_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -294,7 +334,7 @@ let edit ~site_id ~account_id ~acl_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Acl.jsont))
     ()
 
-let delete ~site_id ~account_id ~acl_id () =
+let delete ~account_id ~site_id ~acl_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

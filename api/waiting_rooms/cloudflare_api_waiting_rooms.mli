@@ -23,6 +23,9 @@ Example: [/shop2/checkout]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?host:string -> ?path:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configures the SameSite attribute on the waiting room cookie. Value [auto] will be translated to [lax] or [none] depending if {b Always Use HTTPS} is enabled. Note that when using value [none], the secure attribute cannot be set to [never]. *)
@@ -77,6 +80,13 @@ Example: [auto]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?samesite:Cookie_attributes_samesite.t ->
+    ?secure:Cookie_attributes_secure.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The language of the default page template. If no default_template_language is provided, then [en-US] (English) will be used. *)
@@ -449,6 +459,32 @@ Example: [202]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?additional_routes:Additional_routes_item.t list ->
+    ?cookie_attributes:Cookie_attributes.t ->
+    ?cookie_suffix:string ->
+    ?custom_page_html:string ->
+    ?default_template_language:Default_template_language.t ->
+    ?description:string ->
+    ?disable_session_renewal:bool ->
+    ?enabled_origin_commands:string list ->
+    host:string ->
+    ?json_response_enabled:bool ->
+    name:string ->
+    new_users_per_minute:int64 ->
+    ?path:string ->
+    ?queue_all:bool ->
+    ?queueing_method:Queueing_method.t ->
+    ?queueing_status_code:int ->
+    ?session_duration:int ->
+    ?suspended:bool ->
+    total_active_users:int64 ->
+    ?turnstile_action:Turnstile_action.t ->
+    ?turnstile_mode:Turnstile_mode.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -717,6 +753,37 @@ Example: [202]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?additional_routes:Additional_routes_item.t list ->
+    ?cookie_attributes:Cookie_attributes.t ->
+    ?cookie_suffix:string ->
+    ?created_on:string ->
+    ?custom_page_html:string ->
+    ?default_template_language:Default_template_language.t ->
+    ?description:string ->
+    ?disable_session_renewal:bool ->
+    ?enabled_origin_commands:string list ->
+    ?host:string ->
+    ?id:string ->
+    ?json_response_enabled:bool ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?new_users_per_minute:int64 ->
+    ?next_event_prequeue_start_time:string ->
+    ?next_event_start_time:string ->
+    ?path:string ->
+    ?queue_all:bool ->
+    ?queueing_method:Queueing_method.t ->
+    ?queueing_status_code:int ->
+    ?session_duration:int ->
+    ?suspended:bool ->
+    ?total_active_users:int64 ->
+    ?turnstile_action:Turnstile_action.t ->
+    ?turnstile_mode:Turnstile_mode.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -727,6 +794,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -751,8 +821,8 @@ Creates a new waiting room.
 @param zone_id Identifier. *)
 
 val get :
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
   unit ->
   Waitingroom.t Cloudflare_runtime.op
 (** Waiting room details.
@@ -768,8 +838,8 @@ Fetches a single configured waiting room.
 @param zone_id Identifier. *)
 
 val update :
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
   body:Query_waitingroom.t ->
   unit ->
   Waitingroom.t Cloudflare_runtime.op
@@ -786,8 +856,8 @@ Updates a configured waiting room.
 @param zone_id Identifier. *)
 
 val edit :
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
   body:Query_waitingroom.t ->
   unit ->
   Waitingroom.t Cloudflare_runtime.op
@@ -804,8 +874,8 @@ Patches a configured waiting room.
 @param zone_id Identifier. *)
 
 val delete :
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete waiting room.

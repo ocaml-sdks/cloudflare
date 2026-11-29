@@ -31,6 +31,26 @@ module List_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    base_url:string ->
+    ?beta:bool ->
+    created_at:string ->
+    ?curl_example:string ->
+    ?description:string ->
+    ?enable:bool ->
+    ?headers:string ->
+    id:string ->
+    ?js_example:string ->
+    ?link:string ->
+    ?logo:string ->
+    modified_at:string ->
+    name:string ->
+    ?position:int ->
+    slug:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -52,6 +72,22 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    base_url:string ->
+    ?beta:bool ->
+    ?curl_example:string ->
+    ?description:string ->
+    ?enable:bool ->
+    ?headers:string ->
+    ?js_example:string ->
+    ?link:string ->
+    name:string ->
+    ?position:int ->
+    slug:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -77,7 +113,30 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    base_url:string ->
+    ?beta:bool ->
+    created_at:string ->
+    ?curl_example:string ->
+    ?description:string ->
+    ?enable:bool ->
+    ?headers:string ->
+    id:string ->
+    ?js_example:string ->
+    ?link:string ->
+    ?logo:string ->
+    modified_at:string ->
+    name:string ->
+    ?position:int ->
+    slug:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -99,7 +158,30 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?base_url:string ->
+    ?beta:bool ->
+    ?curl_example:string ->
+    ?description:string ->
+    ?enable:bool ->
+    ?headers:string ->
+    ?js_example:string ->
+    ?link:string ->
+    ?logo:string ->
+    ?name:string ->
+    ?position:int ->
+    ?slug:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -142,10 +224,7 @@ Creates an account-level custom provider that forwards AI Gateway requests to th
 {b Plans:} business, enterprise, free, pro. *)
 
 val get :
-  account_id:string ->
-  id:string ->
-  unit ->
-  Create_result.t Cloudflare_runtime.op
+  account_id:string -> id:string -> unit -> Get_result.t Cloudflare_runtime.op
 (** Get a custom provider.
 
 Retrieves a custom provider, including its slug, base URL, and custom headers.
@@ -161,7 +240,7 @@ val update :
   id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update a custom provider.
 
 Updates the specified fields of a custom provider. Changes clear cached entries for the provider.
@@ -176,7 +255,7 @@ val delete :
   account_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete a custom provider.
 
 Deletes a custom provider and every pricing rule that belongs to it.

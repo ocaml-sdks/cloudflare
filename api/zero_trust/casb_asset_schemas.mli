@@ -53,6 +53,16 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asset_class:string ->
+    ?display_name:string ->
+    ?id:string ->
+    origin:Asset_schema_summary_origin.t ->
+    ?version:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -68,6 +78,10 @@ Example: [ANTHROPIC]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asset_classes:Asset_schema_summary.t list -> vendor:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [vendor] parameter of {!val-list}. *)
@@ -133,6 +147,18 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asset_class:string ->
+    ?content_schema:Jsont.json ->
+    ?display_name:string ->
+    ?id:string ->
+    origin:Asset_schema_summary_origin.t ->
+    schema:Jsont.json ->
+    ?version:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

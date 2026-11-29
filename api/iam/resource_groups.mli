@@ -14,6 +14,9 @@ module Resource_group_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A scope object represents any resource that can have actions applied against invite. *)
@@ -27,6 +30,9 @@ Example: [com.cloudflare.api.account.zone.23f8d65290b24279ba6f44721b3eaad5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A scope is a combination of scope objects which provides additional context. *)
@@ -42,6 +48,9 @@ Example: [com.cloudflare.api.account.eb78d65290b24279ba6f44721b3ea3c4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> objects:Scope_object.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A group of scoped resources. *)
@@ -64,6 +73,15 @@ Example: [com.cloudflare.api.account.eb78d65290b24279ba6f44721b3ea3c4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?meta:Resource_group_meta.t ->
+    ?name:string ->
+    scope:Scope.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A scope object represents any resource that can have actions applied against invite. *)
@@ -77,6 +95,9 @@ Example: [com.cloudflare.api.account.zone.23f8d65290b24279ba6f44721b3eaad5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A scope is a combination of scope objects which provides additional context. *)
@@ -92,6 +113,13 @@ Example: [com.cloudflare.api.account.eb78d65290b24279ba6f44721b3ea3c4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    objects:Create_resource_group_scope_scope_object.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -106,6 +134,9 @@ Example: [NewResourceGroup]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> scope:Create_scope.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -121,6 +152,9 @@ Example: [UpdatedResourceGroup]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?scope:Create_scope.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -133,6 +167,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

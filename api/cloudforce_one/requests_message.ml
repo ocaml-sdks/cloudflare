@@ -45,6 +45,9 @@ module Request_message_list = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sort_order)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?after ?before ~page ~per_page ?sort_by ?sort_order () =
+    { after; before; page; per_page; sort_by; sort_order }
 end
 
 module Request_message_item = struct
@@ -76,6 +79,9 @@ module Request_message_item = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~author ~content ?created ~id ~is_follow_on_request ~updated () =
+    { author; content; created; id; is_follow_on_request; updated }
 end
 
 module Request_message_edit = struct
@@ -87,6 +93,8 @@ module Request_message_edit = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content () = { content }
 end
 
 let get ~account_id ~request_id ~body () =

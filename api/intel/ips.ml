@@ -52,6 +52,9 @@ module Schemas_ip_belongs_to_ref = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?country ?description ?id ?type_ ?value () =
+    { country; description; id; type_; value }
 end
 
 module Schemas_ip_risk_types_item = struct
@@ -74,6 +77,8 @@ module Schemas_ip_risk_types_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name ?super_category_id () = { id; name; super_category_id }
 end
 
 module Schemas_ip = struct
@@ -98,6 +103,9 @@ module Schemas_ip = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risk_types)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?belongs_to_ref ?ip ?risk_types () =
+    { belongs_to_ref; ip; risk_types }
 end
 
 let get ~account_id ?ipv4 ?ipv6 () =

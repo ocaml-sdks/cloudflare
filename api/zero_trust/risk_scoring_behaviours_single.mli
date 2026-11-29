@@ -50,6 +50,16 @@ Example: [85]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    enabled:bool ->
+    name:string ->
+    points:int ->
+    risk_level:Risk_level.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [behavior_id] parameter of {!val-get}. *)
@@ -102,6 +112,10 @@ Example: [50]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    enabled:bool -> ?points:int -> ?risk_level:Risk_level.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

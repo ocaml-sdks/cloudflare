@@ -22,6 +22,9 @@ module Get_model_schema_result_input = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~additional_properties ~description ~type_ () =
+    { additional_properties; description; type_ }
 end
 
 module Get_model_schema_result_output = struct
@@ -44,6 +47,9 @@ module Get_model_schema_result_output = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~additional_properties ~description ~type_ () =
+    { additional_properties; description; type_ }
 end
 
 module Get_model_schema_result = struct
@@ -60,6 +66,8 @@ module Get_model_schema_result = struct
     |> Jsont.Object.mem "output" Get_model_schema_result_output.jsont
          ~enc:(fun (r : t) -> r.output)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~input ~output () = { input; output }
 end
 
 module Run_body_options_gateway = struct
@@ -82,6 +90,8 @@ module Run_body_options_gateway = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.skip_cache)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache_ttl ?id ?skip_cache () = { cache_ttl; id; skip_cache }
 end
 
 module Run_body_options = struct
@@ -101,6 +111,8 @@ module Run_body_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.gateway)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?extra_headers ?gateway () = { extra_headers; gateway }
 end
 
 module Run_body = struct
@@ -120,6 +132,8 @@ module Run_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~input ~model ?options () = { input; model; options }
 end
 
 module Run_model_body_text_classification = struct
@@ -131,6 +145,8 @@ module Run_model_body_text_classification = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~text () = { text }
 end
 
 module Run_model_body_text_to_image = struct
@@ -211,6 +227,22 @@ module Run_model_body_text_to_image = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?guidance ?height ?image ?image_b64 ?mask ?negative_prompt ?num_steps
+      ~prompt ?seed ?strength ?width () =
+    {
+      guidance;
+      height;
+      image;
+      image_b64;
+      mask;
+      negative_prompt;
+      num_steps;
+      prompt;
+      seed;
+      strength;
+      width;
+    }
 end
 
 module Run_model_body_text_to_speech = struct
@@ -225,6 +257,8 @@ module Run_model_body_text_to_speech = struct
     |> Jsont.Object.mem "prompt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?lang ~prompt () = { lang; prompt }
 end
 
 module Run_model_body_text_embeddings_text = struct
@@ -258,9 +292,11 @@ module Run_model_body_text_embeddings = struct
     |> Jsont.Object.mem "text" Run_model_body_text_embeddings_text.jsont
          ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~text () = { text }
 end
 
-module Run_model_body_6 = struct
+module Run_model_body_with_audio = struct
   type t = {
     audio : float list;
     source_lang : string option;
@@ -268,7 +304,7 @@ module Run_model_body_6 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_model_body_6"
+    Jsont.Object.map ~kind:"Run_model_body_with_audio"
       (fun audio source_lang target_lang -> { audio; source_lang; target_lang })
     |> Jsont.Object.mem "audio"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.number))
@@ -281,6 +317,9 @@ module Run_model_body_6 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_lang)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~audio ?source_lang ?target_lang () =
+    { audio; source_lang; target_lang }
 end
 
 module Run_model_body_8 = struct
@@ -293,6 +332,8 @@ module Run_model_body_8 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.image)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~image () = { image }
 end
 
 module Run_model_body_10 = struct
@@ -305,6 +346,8 @@ module Run_model_body_10 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.image)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?image () = { image }
 end
 
 module Run_model_body_prompt_response_format_type = struct
@@ -342,6 +385,8 @@ module Run_model_body_prompt_response_format = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?json_schema ?type_ () = { json_schema; type_ }
 end
 
 module Run_model_body_prompt = struct
@@ -433,6 +478,25 @@ module Run_model_body_prompt = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.top_p)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?frequency_penalty ?lora ?max_tokens ?presence_penalty ~prompt ?raw
+      ?repetition_penalty ?response_format ?seed ?stream ?temperature ?top_k
+      ?top_p () =
+    {
+      frequency_penalty;
+      lora;
+      max_tokens;
+      presence_penalty;
+      prompt;
+      raw;
+      repetition_penalty;
+      response_format;
+      seed;
+      stream;
+      temperature;
+      top_k;
+      top_p;
+    }
 end
 
 module Run_model_body_messages_functions_item = struct
@@ -446,6 +510,8 @@ module Run_model_body_messages_functions_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ~name () = { code; name }
 end
 
 module Run_model_body_messages_messages_item_content_2_item = struct
@@ -462,6 +528,8 @@ module Run_model_body_messages_messages_item_content_2_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?text ?type_ () = { text; type_ }
 end
 
 module Run_model_body_messages_messages_item_content = struct
@@ -511,14 +579,19 @@ module Run_model_body_messages_messages_item = struct
     |> Jsont.Object.mem "role" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ~role () = { content; role }
 end
 
-module Run_model_body_messages_tools_item_1_parameters_properties_value = struct
+module
+  Run_model_body_messages_tools_item_with_description_parameters_properties_value =
+struct
   type t = { description : string; type_ : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Run_model_body_messages_tools_item_1_parameters_properties_value"
+      ~kind:
+        "Run_model_body_messages_tools_item_with_description_parameters_properties_value"
       (fun description type_ -> { description; type_ })
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -526,61 +599,15 @@ module Run_model_body_messages_tools_item_1_parameters_properties_value = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~type_ () = { description; type_ }
 end
 
-module Run_model_body_messages_tools_item_1_parameters = struct
+module Run_model_body_messages_tools_item_with_description_parameters = struct
   type t = {
     properties :
-      Run_model_body_messages_tools_item_1_parameters_properties_value.t
-      Cloudflare_runtime.String_map.t;
-    required : string list option;
-    type_ : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Run_model_body_messages_tools_item_1_parameters"
-      (fun properties required type_ -> { properties; required; type_ })
-    |> Jsont.Object.mem "properties"
-         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map
-               Run_model_body_messages_tools_item_1_parameters_properties_value
-               .jsont))
-         ~dec_absent:Cloudflare_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.properties)
-    |> Jsont.Object.mem "required"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Run_model_body_messages_tools_item_1 = struct
-  type t = {
-    description : string;
-    name : string;
-    parameters : Run_model_body_messages_tools_item_1_parameters.t;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Run_model_body_messages_tools_item_1"
-      (fun description name parameters -> { description; name; parameters })
-    |> Jsont.Object.mem "description"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "parameters"
-         Run_model_body_messages_tools_item_1_parameters.jsont
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-end
-
-module Run_model_body_messages_tools_item_2_function_parameters = struct
-  type t = {
-    properties :
-      Run_model_body_messages_tools_item_1_parameters_properties_value.t
+      Run_model_body_messages_tools_item_with_description_parameters_properties_value
+      .t
       Cloudflare_runtime.String_map.t;
     required : string list option;
     type_ : string;
@@ -588,12 +615,12 @@ module Run_model_body_messages_tools_item_2_function_parameters = struct
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Run_model_body_messages_tools_item_2_function_parameters"
+      ~kind:"Run_model_body_messages_tools_item_with_description_parameters"
       (fun properties required type_ -> { properties; required; type_ })
     |> Jsont.Object.mem "properties"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map
-               Run_model_body_messages_tools_item_1_parameters_properties_value
+               Run_model_body_messages_tools_item_with_description_parameters_properties_value
                .jsont))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.properties)
@@ -604,17 +631,20 @@ module Run_model_body_messages_tools_item_2_function_parameters = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~properties ?required ~type_ () = { properties; required; type_ }
 end
 
-module Run_model_body_messages_tools_item_2_function = struct
+module Run_model_body_messages_tools_item_with_description = struct
   type t = {
     description : string;
     name : string;
-    parameters : Run_model_body_messages_tools_item_2_function_parameters.t;
+    parameters :
+      Run_model_body_messages_tools_item_with_description_parameters.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_model_body_messages_tools_item_2_function"
+    Jsont.Object.map ~kind:"Run_model_body_messages_tools_item_with_description"
       (fun description name parameters -> { description; name; parameters })
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -622,34 +652,95 @@ module Run_model_body_messages_tools_item_2_function = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "parameters"
-         Run_model_body_messages_tools_item_2_function_parameters.jsont
+         Run_model_body_messages_tools_item_with_description_parameters.jsont
          ~enc:(fun (r : t) -> r.parameters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~name ~parameters () = { description; name; parameters }
 end
 
-module Run_model_body_messages_tools_item_2 = struct
+module Run_model_body_messages_tools_item_with_function_function_parameters =
+struct
   type t = {
-    function_ : Run_model_body_messages_tools_item_2_function.t;
+    properties :
+      Run_model_body_messages_tools_item_with_description_parameters_properties_value
+      .t
+      Cloudflare_runtime.String_map.t;
+    required : string list option;
     type_ : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_model_body_messages_tools_item_2"
+    Jsont.Object.map
+      ~kind:
+        "Run_model_body_messages_tools_item_with_function_function_parameters"
+      (fun properties required type_ -> { properties; required; type_ })
+    |> Jsont.Object.mem "properties"
+         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+            (Jsont.Object.as_string_map
+               Run_model_body_messages_tools_item_with_description_parameters_properties_value
+               .jsont))
+         ~dec_absent:Cloudflare_runtime.String_map.empty
+         ~enc:(fun (r : t) -> r.properties)
+    |> Jsont.Object.mem "required"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~properties ?required ~type_ () = { properties; required; type_ }
+end
+
+module Run_model_body_messages_tools_item_with_function_function = struct
+  type t = {
+    description : string;
+    name : string;
+    parameters :
+      Run_model_body_messages_tools_item_with_function_function_parameters.t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Run_model_body_messages_tools_item_with_function_function"
+      (fun description name parameters -> { description; name; parameters })
+    |> Jsont.Object.mem "description"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "parameters"
+         Run_model_body_messages_tools_item_with_function_function_parameters
+         .jsont ~enc:(fun (r : t) -> r.parameters)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~name ~parameters () = { description; name; parameters }
+end
+
+module Run_model_body_messages_tools_item_with_function = struct
+  type t = {
+    function_ : Run_model_body_messages_tools_item_with_function_function.t;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Run_model_body_messages_tools_item_with_function"
       (fun function_ type_ -> { function_; type_ })
     |> Jsont.Object.mem "function"
-         Run_model_body_messages_tools_item_2_function.jsont
+         Run_model_body_messages_tools_item_with_function_function.jsont
          ~enc:(fun (r : t) -> r.function_)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~function_ ~type_ () = { function_; type_ }
 end
 
 module Run_model_body_messages_tools_item = struct
   type t =
-    | Run_model_body_messages_tools_item_1 of
-        Run_model_body_messages_tools_item_1.t
-    | Run_model_body_messages_tools_item_2 of
-        Run_model_body_messages_tools_item_2.t
+    | With_description of Run_model_body_messages_tools_item_with_description.t
+    | With_function of Run_model_body_messages_tools_item_with_function.t
     | Other of Jsont.json
 
   let jsont =
@@ -661,22 +752,22 @@ module Run_model_body_messages_tools_item = struct
             (Cloudflare_runtime.Untagged.Object
                ( [ "description"; "name"; "parameters" ],
                  [ "name"; "description"; "parameters" ] ))
-            Run_model_body_messages_tools_item_1.jsont
-            (fun x -> Run_model_body_messages_tools_item_1 x);
+            Run_model_body_messages_tools_item_with_description.jsont
+            (fun x -> With_description x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "function"; "type" ], [ "type"; "function" ]))
-            Run_model_body_messages_tools_item_2.jsont
-            (fun x -> Run_model_body_messages_tools_item_2 x);
+            Run_model_body_messages_tools_item_with_function.jsont
+            (fun x -> With_function x);
         ]
     in
     let enc = function
-      | Run_model_body_messages_tools_item_1 x ->
+      | With_description x ->
           Cloudflare_runtime.Untagged.encode
-            Run_model_body_messages_tools_item_1.jsont x
-      | Run_model_body_messages_tools_item_2 x ->
+            Run_model_body_messages_tools_item_with_description.jsont x
+      | With_function x ->
           Cloudflare_runtime.Untagged.encode
-            Run_model_body_messages_tools_item_2.jsont x
+            Run_model_body_messages_tools_item_with_function.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Run_model_body_messages_tools_item" ~dec ~enc Jsont.json
@@ -783,6 +874,26 @@ module Run_model_body_messages = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.top_p)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?frequency_penalty ?functions ?max_tokens ~messages ?presence_penalty
+      ?raw ?repetition_penalty ?response_format ?seed ?stream ?temperature
+      ?tools ?top_k ?top_p () =
+    {
+      frequency_penalty;
+      functions;
+      max_tokens;
+      messages;
+      presence_penalty;
+      raw;
+      repetition_penalty;
+      response_format;
+      seed;
+      stream;
+      temperature;
+      tools;
+      top_k;
+      top_p;
+    }
 end
 
 module Run_model_body_translation = struct
@@ -800,6 +911,9 @@ module Run_model_body_translation = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?source_lang ~target_lang ~text () =
+    { source_lang; target_lang; text }
 end
 
 module Run_model_body_summarization = struct
@@ -815,6 +929,8 @@ module Run_model_body_summarization = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_length)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~input_text ?max_length () = { input_text; max_length }
 end
 
 module Run_model_body_16_image = struct
@@ -915,6 +1031,22 @@ module Run_model_body_16 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.top_p)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?frequency_penalty ~image ?max_tokens ?presence_penalty ?prompt ?raw
+      ?repetition_penalty ?seed ?temperature ?top_k ?top_p () =
+    {
+      frequency_penalty;
+      image;
+      max_tokens;
+      presence_penalty;
+      prompt;
+      raw;
+      repetition_penalty;
+      seed;
+      temperature;
+      top_k;
+      top_p;
+    }
 end
 
 module Run_model_body_17 = struct
@@ -992,6 +1124,22 @@ module Run_model_body_17 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.top_p)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?frequency_penalty ?ignore_eos ~image ?max_tokens ?presence_penalty
+      ~prompt ?repetition_penalty ?seed ?temperature ?top_k ?top_p () =
+    {
+      frequency_penalty;
+      ignore_eos;
+      image;
+      max_tokens;
+      presence_penalty;
+      prompt;
+      repetition_penalty;
+      seed;
+      temperature;
+      top_k;
+      top_p;
+    }
 end
 
 module Run_model_body_18_messages_item_content_2_item_image_url = struct
@@ -1004,6 +1152,8 @@ module Run_model_body_18_messages_item_content_2_item_image_url = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url () = { url }
 end
 
 module Run_model_body_18_messages_item_content_2_item = struct
@@ -1028,6 +1178,8 @@ module Run_model_body_18_messages_item_content_2_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?image_url ?text ~type_ () = { image_url; text; type_ }
 end
 
 module Run_model_body_18_messages_item_content = struct
@@ -1074,6 +1226,8 @@ module Run_model_body_18_messages_item = struct
     |> Jsont.Object.mem "role" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ~role () = { content; role }
 end
 
 module Run_model_body_18 = struct
@@ -1154,6 +1308,23 @@ module Run_model_body_18 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.top_p)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?frequency_penalty ?ignore_eos ~image ?max_tokens ~messages
+      ?presence_penalty ?repetition_penalty ?seed ?temperature ?top_k ?top_p ()
+      =
+    {
+      frequency_penalty;
+      ignore_eos;
+      image;
+      max_tokens;
+      messages;
+      presence_penalty;
+      repetition_penalty;
+      seed;
+      temperature;
+      top_k;
+      top_p;
+    }
 end
 
 module Run_model_body_multimodal_embeddings = struct
@@ -1170,30 +1341,31 @@ module Run_model_body_multimodal_embeddings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?image ?text () = { image; text }
 end
 
 module Run_model_body = struct
   type t =
-    | Run_model_body_text_classification of Run_model_body_text_classification.t
-    | Run_model_body_text_to_image of Run_model_body_text_to_image.t
-    | Run_model_body_text_to_speech of Run_model_body_text_to_speech.t
-    | Run_model_body_text_embeddings of Run_model_body_text_embeddings.t
+    | Text_classification of Run_model_body_text_classification.t
+    | Text_to_image of Run_model_body_text_to_image.t
+    | Text_to_speech of Run_model_body_text_to_speech.t
+    | Text_embeddings of Run_model_body_text_embeddings.t
     | String of string
-    | Run_model_body_6 of Run_model_body_6.t
+    | With_audio of Run_model_body_with_audio.t
     | String_2 of string
     | Run_model_body_8 of Run_model_body_8.t
     | String_3 of string
     | Run_model_body_10 of Run_model_body_10.t
-    | Run_model_body_prompt of Run_model_body_prompt.t
-    | Run_model_body_messages of Run_model_body_messages.t
-    | Run_model_body_translation of Run_model_body_translation.t
-    | Run_model_body_summarization of Run_model_body_summarization.t
+    | Prompt of Run_model_body_prompt.t
+    | Messages of Run_model_body_messages.t
+    | Translation of Run_model_body_translation.t
+    | Summarization of Run_model_body_summarization.t
     | String_4 of string
     | Run_model_body_16 of Run_model_body_16.t
     | Run_model_body_17 of Run_model_body_17.t
     | Run_model_body_18 of Run_model_body_18.t
-    | Run_model_body_multimodal_embeddings of
-        Run_model_body_multimodal_embeddings.t
+    | Multimodal_embeddings of Run_model_body_multimodal_embeddings.t
     | Other of Jsont.json
 
   let jsont =
@@ -1204,7 +1376,7 @@ module Run_model_body = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "text" ], [ "text" ]))
             Run_model_body_text_classification.jsont
-            (fun x -> Run_model_body_text_classification x);
+            (fun x -> Text_classification x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ( [
@@ -1222,23 +1394,23 @@ module Run_model_body = struct
                  ],
                  [ "prompt" ] ))
             Run_model_body_text_to_image.jsont
-            (fun x -> Run_model_body_text_to_image x);
+            (fun x -> Text_to_image x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "lang"; "prompt" ], [ "prompt" ]))
             Run_model_body_text_to_speech.jsont
-            (fun x -> Run_model_body_text_to_speech x);
+            (fun x -> Text_to_speech x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "text" ], [ "text" ]))
             Run_model_body_text_embeddings.jsont
-            (fun x -> Run_model_body_text_embeddings x);
+            (fun x -> Text_embeddings x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
             Jsont.string (fun x -> String x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "audio"; "source_lang"; "target_lang" ], [ "audio" ]))
-            Run_model_body_6.jsont
-            (fun x -> Run_model_body_6 x);
+            Run_model_body_with_audio.jsont
+            (fun x -> With_audio x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
             Jsont.string (fun x -> String_2 x);
           Cloudflare_runtime.Untagged.case
@@ -1270,7 +1442,7 @@ module Run_model_body = struct
                  ],
                  [ "prompt" ] ))
             Run_model_body_prompt.jsont
-            (fun x -> Run_model_body_prompt x);
+            (fun x -> Prompt x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ( [
@@ -1291,18 +1463,18 @@ module Run_model_body = struct
                  ],
                  [ "messages" ] ))
             Run_model_body_messages.jsont
-            (fun x -> Run_model_body_messages x);
+            (fun x -> Messages x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ( [ "source_lang"; "target_lang"; "text" ],
                  [ "text"; "target_lang" ] ))
             Run_model_body_translation.jsont
-            (fun x -> Run_model_body_translation x);
+            (fun x -> Translation x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "input_text"; "max_length" ], [ "input_text" ]))
             Run_model_body_summarization.jsont
-            (fun x -> Run_model_body_summarization x);
+            (fun x -> Summarization x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
             Jsont.string (fun x -> String_4 x);
           Cloudflare_runtime.Untagged.case
@@ -1362,38 +1534,38 @@ module Run_model_body = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "image"; "text" ], []))
             Run_model_body_multimodal_embeddings.jsont
-            (fun x -> Run_model_body_multimodal_embeddings x);
+            (fun x -> Multimodal_embeddings x);
         ]
     in
     let enc = function
-      | Run_model_body_text_classification x ->
+      | Text_classification x ->
           Cloudflare_runtime.Untagged.encode
             Run_model_body_text_classification.jsont x
-      | Run_model_body_text_to_image x ->
+      | Text_to_image x ->
           Cloudflare_runtime.Untagged.encode Run_model_body_text_to_image.jsont
             x
-      | Run_model_body_text_to_speech x ->
+      | Text_to_speech x ->
           Cloudflare_runtime.Untagged.encode Run_model_body_text_to_speech.jsont
             x
-      | Run_model_body_text_embeddings x ->
+      | Text_embeddings x ->
           Cloudflare_runtime.Untagged.encode
             Run_model_body_text_embeddings.jsont x
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Run_model_body_6 x ->
-          Cloudflare_runtime.Untagged.encode Run_model_body_6.jsont x
+      | With_audio x ->
+          Cloudflare_runtime.Untagged.encode Run_model_body_with_audio.jsont x
       | String_2 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | Run_model_body_8 x ->
           Cloudflare_runtime.Untagged.encode Run_model_body_8.jsont x
       | String_3 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | Run_model_body_10 x ->
           Cloudflare_runtime.Untagged.encode Run_model_body_10.jsont x
-      | Run_model_body_prompt x ->
+      | Prompt x ->
           Cloudflare_runtime.Untagged.encode Run_model_body_prompt.jsont x
-      | Run_model_body_messages x ->
+      | Messages x ->
           Cloudflare_runtime.Untagged.encode Run_model_body_messages.jsont x
-      | Run_model_body_translation x ->
+      | Translation x ->
           Cloudflare_runtime.Untagged.encode Run_model_body_translation.jsont x
-      | Run_model_body_summarization x ->
+      | Summarization x ->
           Cloudflare_runtime.Untagged.encode Run_model_body_summarization.jsont
             x
       | String_4 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
@@ -1403,7 +1575,7 @@ module Run_model_body = struct
           Cloudflare_runtime.Untagged.encode Run_model_body_17.jsont x
       | Run_model_body_18 x ->
           Cloudflare_runtime.Untagged.encode Run_model_body_18.jsont x
-      | Run_model_body_multimodal_embeddings x ->
+      | Multimodal_embeddings x ->
           Cloudflare_runtime.Untagged.encode
             Run_model_body_multimodal_embeddings.jsont x
       | Other j -> j
@@ -1424,18 +1596,22 @@ module Run_model_response_result_text_classification_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?label ?score () = { label; score }
 end
 
-module Run_model_response_result_3 = struct
+module Run_model_response_result_with_audio = struct
   type t = { audio : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_model_response_result_3" (fun audio ->
+    Jsont.Object.map ~kind:"Run_model_response_result_with_audio" (fun audio ->
         { audio })
     |> Jsont.Object.mem "audio" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.audio)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?audio () = { audio }
 end
 
 module Run_model_response_result_text_embeddings = struct
@@ -1453,6 +1629,8 @@ module Run_model_response_result_text_embeddings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.shape)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?data ?shape () = { data; shape }
 end
 
 module Run_model_response_result_automatic_speech_recognition_words_item =
@@ -1473,6 +1651,8 @@ struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.word)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?end_ ?start ?word () = { end_; start; word }
 end
 
 module Run_model_response_result_automatic_speech_recognition = struct
@@ -1505,6 +1685,8 @@ module Run_model_response_result_automatic_speech_recognition = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.words)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~text ?vtt ?word_count ?words () = { text; vtt; word_count; words }
 end
 
 module Run_model_response_result_image_classification_item = struct
@@ -1520,6 +1702,8 @@ module Run_model_response_result_image_classification_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?label ?score () = { label; score }
 end
 
 module Run_model_response_result_object_detection_item_box = struct
@@ -1546,6 +1730,8 @@ module Run_model_response_result_object_detection_item_box = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ymin)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?xmax ?xmin ?ymax ?ymin () = { xmax; xmin; ymax; ymin }
 end
 
 module Run_model_response_result_object_detection_item = struct
@@ -1569,13 +1755,16 @@ module Run_model_response_result_object_detection_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?box ?label ?score () = { box; label; score }
 end
 
-module Run_model_response_result_9_tool_calls_item = struct
+module Run_model_response_result_with_response_tool_calls_item = struct
   type t = { arguments : Jsont.json option; name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_model_response_result_9_tool_calls_item"
+    Jsont.Object.map
+      ~kind:"Run_model_response_result_with_response_tool_calls_item"
       (fun arguments name -> { arguments; name })
     |> Jsont.Object.mem "arguments" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1584,9 +1773,11 @@ module Run_model_response_result_9_tool_calls_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?arguments ?name () = { arguments; name }
 end
 
-module Run_model_response_result_9_usage = struct
+module Run_model_response_result_with_response_usage = struct
   type t = {
     completion_tokens : float option;
     prompt_tokens : float option;
@@ -1594,7 +1785,7 @@ module Run_model_response_result_9_usage = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_model_response_result_9_usage"
+    Jsont.Object.map ~kind:"Run_model_response_result_with_response_usage"
       (fun completion_tokens prompt_tokens total_tokens ->
         { completion_tokens; prompt_tokens; total_tokens })
     |> Jsont.Object.mem "completion_tokens" (Jsont.option Jsont.number)
@@ -1607,30 +1798,37 @@ module Run_model_response_result_9_usage = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_tokens)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completion_tokens ?prompt_tokens ?total_tokens () =
+    { completion_tokens; prompt_tokens; total_tokens }
 end
 
-module Run_model_response_result_9 = struct
+module Run_model_response_result_with_response = struct
   type t = {
     response : string;
-    tool_calls : Run_model_response_result_9_tool_calls_item.t list option;
-    usage : Run_model_response_result_9_usage.t option;
+    tool_calls :
+      Run_model_response_result_with_response_tool_calls_item.t list option;
+    usage : Run_model_response_result_with_response_usage.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Run_model_response_result_9"
+    Jsont.Object.map ~kind:"Run_model_response_result_with_response"
       (fun response tool_calls usage -> { response; tool_calls; usage })
     |> Jsont.Object.mem "response" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.response)
     |> Jsont.Object.mem "tool_calls"
          (Jsont.option
-            (Jsont.list Run_model_response_result_9_tool_calls_item.jsont))
+            (Jsont.list
+               Run_model_response_result_with_response_tool_calls_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tool_calls)
     |> Jsont.Object.mem "usage"
-         (Jsont.option Run_model_response_result_9_usage.jsont)
+         (Jsont.option Run_model_response_result_with_response_usage.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~response ?tool_calls ?usage () = { response; tool_calls; usage }
 end
 
 module Run_model_response_result_translation = struct
@@ -1643,6 +1841,8 @@ module Run_model_response_result_translation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.translated_text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?translated_text () = { translated_text }
 end
 
 module Run_model_response_result_summarization = struct
@@ -1655,6 +1855,8 @@ module Run_model_response_result_summarization = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?summary () = { summary }
 end
 
 module Run_model_response_result_image_to_text = struct
@@ -1667,6 +1869,8 @@ module Run_model_response_result_image_to_text = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description () = { description }
 end
 
 module Run_model_response_result_image_text_to_text = struct
@@ -1679,6 +1883,8 @@ module Run_model_response_result_image_text_to_text = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description () = { description }
 end
 
 module Run_model_response_result_multimodal_embeddings = struct
@@ -1696,32 +1902,30 @@ module Run_model_response_result_multimodal_embeddings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.shape)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?data ?shape () = { data; shape }
 end
 
 module Run_model_response_result = struct
   type t =
-    | List of Run_model_response_result_text_classification_item.t list
+    | Text_classification of
+        Run_model_response_result_text_classification_item.t list
+    | Text_to_image of string
+    | With_audio of Run_model_response_result_with_audio.t
     | String of string
-    | Run_model_response_result_3 of Run_model_response_result_3.t
-    | String_2 of string
-    | Run_model_response_result_text_embeddings of
-        Run_model_response_result_text_embeddings.t
-    | Run_model_response_result_automatic_speech_recognition of
+    | Text_embeddings of Run_model_response_result_text_embeddings.t
+    | Automatic_speech_recognition of
         Run_model_response_result_automatic_speech_recognition.t
-    | List_2 of Run_model_response_result_image_classification_item.t list
-    | List_3 of Run_model_response_result_object_detection_item.t list
-    | Run_model_response_result_9 of Run_model_response_result_9.t
-    | String_3 of string
-    | Run_model_response_result_translation of
-        Run_model_response_result_translation.t
-    | Run_model_response_result_summarization of
-        Run_model_response_result_summarization.t
-    | Run_model_response_result_image_to_text of
-        Run_model_response_result_image_to_text.t
-    | Run_model_response_result_image_text_to_text of
-        Run_model_response_result_image_text_to_text.t
-    | Run_model_response_result_multimodal_embeddings of
-        Run_model_response_result_multimodal_embeddings.t
+    | Image_classification of
+        Run_model_response_result_image_classification_item.t list
+    | Object_detection of Run_model_response_result_object_detection_item.t list
+    | With_response of Run_model_response_result_with_response.t
+    | String_2 of string
+    | Translation of Run_model_response_result_translation.t
+    | Summarization of Run_model_response_result_summarization.t
+    | Image_to_text of Run_model_response_result_image_to_text.t
+    | Image_text_to_text of Run_model_response_result_image_text_to_text.t
+    | Multimodal_embeddings of Run_model_response_result_multimodal_embeddings.t
     | Other of Jsont.json
 
   let jsont =
@@ -1731,100 +1935,102 @@ module Run_model_response_result = struct
         [
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
             (Jsont.list Run_model_response_result_text_classification_item.jsont)
-            (fun x -> List x);
+            (fun x -> Text_classification x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> Text_to_image x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object ([ "audio" ], []))
+            Run_model_response_result_with_audio.jsont
+            (fun x -> With_audio x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
             Jsont.string (fun x -> String x);
           Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "audio" ], []))
-            Run_model_response_result_3.jsont
-            (fun x -> Run_model_response_result_3 x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String_2 x);
-          Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "data"; "shape" ], []))
             Run_model_response_result_text_embeddings.jsont
-            (fun x -> Run_model_response_result_text_embeddings x);
+            (fun x -> Text_embeddings x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "text"; "vtt"; "word_count"; "words" ], [ "text" ]))
             Run_model_response_result_automatic_speech_recognition.jsont
-            (fun x -> Run_model_response_result_automatic_speech_recognition x);
+            (fun x -> Automatic_speech_recognition x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
             (Jsont.list
                Run_model_response_result_image_classification_item.jsont)
-            (fun x -> List_2 x);
+            (fun x -> Image_classification x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
             (Jsont.list Run_model_response_result_object_detection_item.jsont)
-            (fun x -> List_3 x);
+            (fun x -> Object_detection x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "response"; "tool_calls"; "usage" ], [ "response" ]))
-            Run_model_response_result_9.jsont
-            (fun x -> Run_model_response_result_9 x);
+            Run_model_response_result_with_response.jsont
+            (fun x -> With_response x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String_3 x);
+            Jsont.string (fun x -> String_2 x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "translated_text" ], []))
             Run_model_response_result_translation.jsont
-            (fun x -> Run_model_response_result_translation x);
+            (fun x -> Translation x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "summary" ], []))
             Run_model_response_result_summarization.jsont
-            (fun x -> Run_model_response_result_summarization x);
+            (fun x -> Summarization x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "description" ], []))
             Run_model_response_result_image_to_text.jsont
-            (fun x -> Run_model_response_result_image_to_text x);
+            (fun x -> Image_to_text x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "description" ], []))
             Run_model_response_result_image_text_to_text.jsont
-            (fun x -> Run_model_response_result_image_text_to_text x);
+            (fun x -> Image_text_to_text x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "data"; "shape" ], []))
             Run_model_response_result_multimodal_embeddings.jsont
-            (fun x -> Run_model_response_result_multimodal_embeddings x);
+            (fun x -> Multimodal_embeddings x);
         ]
     in
     let enc = function
-      | List x ->
+      | Text_classification x ->
           Cloudflare_runtime.Untagged.encode
             (Jsont.list Run_model_response_result_text_classification_item.jsont)
             x
+      | Text_to_image x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | With_audio x ->
+          Cloudflare_runtime.Untagged.encode
+            Run_model_response_result_with_audio.jsont x
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Run_model_response_result_3 x ->
-          Cloudflare_runtime.Untagged.encode Run_model_response_result_3.jsont x
-      | String_2 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Run_model_response_result_text_embeddings x ->
+      | Text_embeddings x ->
           Cloudflare_runtime.Untagged.encode
             Run_model_response_result_text_embeddings.jsont x
-      | Run_model_response_result_automatic_speech_recognition x ->
+      | Automatic_speech_recognition x ->
           Cloudflare_runtime.Untagged.encode
             Run_model_response_result_automatic_speech_recognition.jsont x
-      | List_2 x ->
+      | Image_classification x ->
           Cloudflare_runtime.Untagged.encode
             (Jsont.list
                Run_model_response_result_image_classification_item.jsont)
             x
-      | List_3 x ->
+      | Object_detection x ->
           Cloudflare_runtime.Untagged.encode
             (Jsont.list Run_model_response_result_object_detection_item.jsont)
             x
-      | Run_model_response_result_9 x ->
-          Cloudflare_runtime.Untagged.encode Run_model_response_result_9.jsont x
-      | String_3 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Run_model_response_result_translation x ->
+      | With_response x ->
+          Cloudflare_runtime.Untagged.encode
+            Run_model_response_result_with_response.jsont x
+      | String_2 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Translation x ->
           Cloudflare_runtime.Untagged.encode
             Run_model_response_result_translation.jsont x
-      | Run_model_response_result_summarization x ->
+      | Summarization x ->
           Cloudflare_runtime.Untagged.encode
             Run_model_response_result_summarization.jsont x
-      | Run_model_response_result_image_to_text x ->
+      | Image_to_text x ->
           Cloudflare_runtime.Untagged.encode
             Run_model_response_result_image_to_text.jsont x
-      | Run_model_response_result_image_text_to_text x ->
+      | Image_text_to_text x ->
           Cloudflare_runtime.Untagged.encode
             Run_model_response_result_image_text_to_text.jsont x
-      | Run_model_response_result_multimodal_embeddings x ->
+      | Multimodal_embeddings x ->
           Cloudflare_runtime.Untagged.encode
             Run_model_response_result_multimodal_embeddings.jsont x
       | Other j -> j
@@ -1841,6 +2047,8 @@ module Run_model_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?result () = { result }
 end
 
 module To_markdown_result_item = struct
@@ -1867,6 +2075,9 @@ module To_markdown_result_item = struct
     |> Jsont.Object.mem "tokens" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tokens)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~format ~mime_type ~name ~tokens () =
+    { data; format; mime_type; name; tokens }
 end
 
 module List_markdown_supported_formats_result_item = struct
@@ -1880,6 +2091,8 @@ module List_markdown_supported_formats_result_item = struct
     |> Jsont.Object.mem "mimeType" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mime_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~extension ~mime_type () = { extension; mime_type }
 end
 
 module Websearch_body_options_gateway = struct
@@ -1890,6 +2103,8 @@ module Websearch_body_options_gateway = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Websearch_body_options = struct
@@ -1900,6 +2115,8 @@ module Websearch_body_options = struct
     |> Jsont.Object.mem "gateway" Websearch_body_options_gateway.jsont
          ~enc:(fun (r : t) -> r.gateway)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~gateway () = { gateway }
 end
 
 module Websearch_body = struct
@@ -1929,6 +2146,9 @@ module Websearch_body = struct
     |> Jsont.Object.mem "query" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?byok_alias ?limit ~options ?provider ~query () =
+    { byok_alias; limit; options; provider; query }
 end
 
 module Websearch_response_items_item = struct
@@ -1962,6 +2182,10 @@ module Websearch_response_items_item = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?favicon_url ?image_url ?last_modified_date ~title ~url
+      () =
+    { description; favicon_url; image_url; last_modified_date; title; url }
 end
 
 module Websearch_response_metadata = struct
@@ -1977,6 +2201,8 @@ module Websearch_response_metadata = struct
     |> Jsont.Object.mem "requestId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.request_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~latency_ms ~query ~request_id () = { latency_ms; query; request_id }
 end
 
 module Websearch_response = struct
@@ -1996,6 +2222,8 @@ module Websearch_response = struct
     |> Jsont.Object.mem "metadata" Websearch_response_metadata.jsont
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~items ~metadata () = { items; metadata }
 end
 
 module To_markdown_body = struct
@@ -2003,6 +2231,8 @@ module To_markdown_body = struct
 
   let to_parts (r : t) =
     Stdlib.List.concat [ Stdlib.List.map (fun v -> ("files", v)) r.files ]
+
+  let make ?(files = []) () = { files }
 end
 
 let get_model_schema ~account_id ~model () =

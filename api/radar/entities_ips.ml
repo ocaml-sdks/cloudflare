@@ -56,6 +56,19 @@ module Get_result_ip = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.location_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~asn_location ~asn_name ~asn_org_name ~ip ~ip_version ~location
+      ~location_name () =
+    {
+      asn;
+      asn_location;
+      asn_name;
+      asn_org_name;
+      ip;
+      ip_version;
+      location;
+      location_name;
+    }
 end
 
 module Get_result = struct
@@ -65,6 +78,8 @@ module Get_result = struct
     Jsont.Object.map ~kind:"Get_result" (fun ip -> { ip })
     |> Jsont.Object.mem "ip" Get_result_ip.jsont ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ip () = { ip }
 end
 
 module Get_format = struct

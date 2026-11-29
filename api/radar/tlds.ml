@@ -15,6 +15,8 @@ module List_result_tlds_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~manager ~tld ~type_ () = { manager; tld; type_ }
 end
 
 module List_result = struct
@@ -28,6 +30,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tlds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~tlds () = { tlds }
 end
 
 module List_tld_type = struct
@@ -85,6 +89,8 @@ module Get_result_tld = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~manager ~tld ~type_ () = { manager; tld; type_ }
 end
 
 module Get_result = struct
@@ -94,6 +100,8 @@ module Get_result = struct
     Jsont.Object.map ~kind:"Get_result" (fun tld -> { tld })
     |> Jsont.Object.mem "tld" Get_result_tld.jsont ~enc:(fun (r : t) -> r.tld)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~tld () = { tld }
 end
 
 let list ?limit ?offset ?tld_manager ?tld_type ?tld ?format () =

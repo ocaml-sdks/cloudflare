@@ -23,6 +23,9 @@ module Zaraz_config_return_analytics = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_exp_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_purpose ?enabled ?session_exp_time () =
+    { default_purpose; enabled; session_exp_time }
 end
 
 module Zaraz_config_return_consent_button_text_translations = struct
@@ -53,6 +56,9 @@ module Zaraz_config_return_consent_button_text_translations = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.reject_all)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~accept_all ~confirm_my_choices ~reject_all () =
+    { accept_all; confirm_my_choices; reject_all }
 end
 
 module Zaraz_config_return_consent_purposes_value = struct
@@ -67,6 +73,8 @@ module Zaraz_config_return_consent_purposes_value = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~name () = { description; name }
 end
 
 module Zaraz_config_return_consent_purposes_with_translations_value = struct
@@ -93,6 +101,8 @@ module Zaraz_config_return_consent_purposes_with_translations_value = struct
     |> Jsont.Object.mem "order" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.order)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~name ~order () = { description; name; order }
 end
 
 module Zaraz_config_return_consent = struct
@@ -214,6 +224,29 @@ module Zaraz_config_return_consent = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tcf_compliant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?button_text_translations ?company_email ?company_name
+      ?company_street_address ?consent_modal_intro_html
+      ?consent_modal_intro_html_with_translations ?cookie_name ?custom_css
+      ?custom_intro_disclaimer_dismissed ?default_language ~enabled ?hide_modal
+      ?purposes ?purposes_with_translations ?tcf_compliant () =
+    {
+      button_text_translations;
+      company_email;
+      company_name;
+      company_street_address;
+      consent_modal_intro_html;
+      consent_modal_intro_html_with_translations;
+      cookie_name;
+      custom_css;
+      custom_intro_disclaimer_dismissed;
+      default_language;
+      enabled;
+      hide_modal;
+      purposes;
+      purposes_with_translations;
+      tcf_compliant;
+    }
 end
 
 module Zaraz_config_return_settings_context_enricher = struct
@@ -229,6 +262,9 @@ module Zaraz_config_return_settings_context_enricher = struct
     |> Jsont.Object.mem "workerTag" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~escaped_worker_name ~worker_tag () =
+    { escaped_worker_name; worker_tag }
 end
 
 module Zaraz_config_return_settings = struct
@@ -333,6 +369,28 @@ module Zaraz_config_return_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.track_path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~auto_inject_script ?bot_score_threshold ?context_enricher
+      ?cookie_domain ?ecommerce ?events_api_path ?hide_external_referer
+      ?hide_ip_address ?hide_query_params ?hide_user_agent ?init_path
+      ?inject_iframes ?mc_root_path ?script_path ?track_path () =
+    {
+      auto_inject_script;
+      bot_score_threshold;
+      context_enricher;
+      cookie_domain;
+      ecommerce;
+      events_api_path;
+      hide_external_referer;
+      hide_ip_address;
+      hide_query_params;
+      hide_user_agent;
+      init_path;
+      inject_iframes;
+      mc_root_path;
+      script_path;
+      track_path;
+    }
 end
 
 module Load_rule_op = struct
@@ -393,6 +451,8 @@ module Load_rule = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~match_ ~op ~value () = { id; match_; op; value }
 end
 
 module Click_listener_rule_settings_type = struct
@@ -423,6 +483,9 @@ module Click_listener_rule_settings = struct
     |> Jsont.Object.mem "waitForTags" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.wait_for_tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~selector ~type_ ~wait_for_tags () =
+    { selector; type_; wait_for_tags }
 end
 
 module Click_listener_rule = struct
@@ -442,6 +505,8 @@ module Click_listener_rule = struct
     |> Jsont.Object.mem "settings" Click_listener_rule_settings.jsont
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~id ~settings () = { action; id; settings }
 end
 
 module Timer_rule_settings = struct
@@ -455,6 +520,8 @@ module Timer_rule_settings = struct
     |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~interval ~limit () = { interval; limit }
 end
 
 module Timer_rule = struct
@@ -470,6 +537,8 @@ module Timer_rule = struct
     |> Jsont.Object.mem "settings" Timer_rule_settings.jsont
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~id ~settings () = { action; id; settings }
 end
 
 module Form_submission_rule_settings = struct
@@ -483,6 +552,8 @@ module Form_submission_rule_settings = struct
     |> Jsont.Object.mem "validate" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.validate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~selector ~validate () = { selector; validate }
 end
 
 module Form_submission_rule = struct
@@ -502,6 +573,8 @@ module Form_submission_rule = struct
     |> Jsont.Object.mem "settings" Form_submission_rule_settings.jsont
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~id ~settings () = { action; id; settings }
 end
 
 module Variable_match_rule_settings = struct
@@ -515,6 +588,8 @@ module Variable_match_rule_settings = struct
     |> Jsont.Object.mem "variable" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.variable)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~match_ ~variable () = { match_; variable }
 end
 
 module Variable_match_rule = struct
@@ -534,6 +609,8 @@ module Variable_match_rule = struct
     |> Jsont.Object.mem "settings" Variable_match_rule_settings.jsont
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~id ~settings () = { action; id; settings }
 end
 
 module Scroll_depth_rule_settings = struct
@@ -545,6 +622,8 @@ module Scroll_depth_rule_settings = struct
     |> Jsont.Object.mem "positions" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.positions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~positions () = { positions }
 end
 
 module Scroll_depth_rule = struct
@@ -564,6 +643,8 @@ module Scroll_depth_rule = struct
     |> Jsont.Object.mem "settings" Scroll_depth_rule_settings.jsont
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~id ~settings () = { action; id; settings }
 end
 
 module Element_visibility_rule_settings = struct
@@ -575,6 +656,8 @@ module Element_visibility_rule_settings = struct
     |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~selector () = { selector }
 end
 
 module Element_visibility_rule = struct
@@ -594,6 +677,8 @@ module Element_visibility_rule = struct
     |> Jsont.Object.mem "settings" Element_visibility_rule_settings.jsont
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~id ~settings () = { action; id; settings }
 end
 
 module Zaraz_config_return_triggers_value_exclude_rules_item = struct
@@ -704,6 +789,9 @@ module Zaraz_config_return_triggers_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.system)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~exclude_rules ~load_rules ~name ?system () =
+    { description; exclude_rules; load_rules; name; system }
 end
 
 module String_variable = struct
@@ -714,6 +802,8 @@ module String_variable = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Secret_variable = struct
@@ -724,6 +814,8 @@ module Secret_variable = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Worker_variable_value = struct
@@ -739,6 +831,9 @@ module Worker_variable_value = struct
     |> Jsont.Object.mem "workerTag" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~escaped_worker_name ~worker_tag () =
+    { escaped_worker_name; worker_tag }
 end
 
 module Worker_variable = struct
@@ -749,6 +844,8 @@ module Worker_variable = struct
     |> Jsont.Object.mem "value" Worker_variable_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Zaraz_config_return_variables_value = struct
@@ -806,6 +903,8 @@ module Zaraz_config_return_variables_value = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~name ~type_ () = { name; type_ }
 end
 
 module Zaraz_config_return_tools_value_default_fields_value = struct
@@ -856,6 +955,9 @@ module Zaraz_config_return_tools_value_actions_value = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.firing_triggers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action_type ~blocking_triggers ~data ~firing_triggers () =
+    { action_type; blocking_triggers; data; firing_triggers }
 end
 
 module Custom_managed_component_worker = struct
@@ -878,6 +980,9 @@ module Custom_managed_component_worker = struct
     |> Jsont.Object.mem "workerTag" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~escaped_worker_name ?mutable_id ~worker_tag () =
+    { escaped_worker_name; mutable_id; worker_tag }
 end
 
 module Custom_managed_component = struct
@@ -888,6 +993,8 @@ module Custom_managed_component = struct
     |> Jsont.Object.mem "worker" Custom_managed_component_worker.jsont
          ~enc:(fun (r : t) -> r.worker)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~worker () = { worker }
 end
 
 module Zaraz_config_return_tools_value = struct
@@ -1030,6 +1137,25 @@ module Zaraz_config_return_tools_value = struct
          Jsont.Object.Case.
            [ make case_Component; make case_Custom_mc; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~blocking_triggers ~default_fields ?default_purpose ~enabled ~name
+      ?vendor_name ?vendor_policy_url ?actions ~component ?neo_events
+      ~permissions ~settings ~type_ () =
+    {
+      blocking_triggers;
+      default_fields;
+      default_purpose;
+      enabled;
+      name;
+      vendor_name;
+      vendor_policy_url;
+      actions;
+      component;
+      neo_events;
+      permissions;
+      settings;
+      type_;
+    }
 end
 
 module Zaraz_config_return = struct
@@ -1111,6 +1237,21 @@ module Zaraz_config_return = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?analytics ?consent ~data_layer ~debug_key ?history_change ~settings
+      ~triggers ~variables ~zaraz_version ~tools () =
+    {
+      analytics;
+      consent;
+      data_layer;
+      debug_key;
+      history_change;
+      settings;
+      triggers;
+      variables;
+      zaraz_version;
+      tools;
+    }
 end
 
 module Get_result_value = struct
@@ -1137,6 +1278,9 @@ module Get_result_value = struct
     |> Jsont.Object.mem "config" Zaraz_config_return.jsont ~enc:(fun (r : t) ->
         r.config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~id ~updated_at ~user_id ~config () =
+    { created_at; id; updated_at; user_id; config }
 end
 
 let get ~zone_id ~ids () =

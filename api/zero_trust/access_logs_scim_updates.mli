@@ -56,6 +56,22 @@ Example: [FAILURE]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cf_resource_id:string ->
+    ?error_description:string ->
+    ?idp_id:string ->
+    ?idp_resource_id:string ->
+    ?logged_at:string ->
+    ?request_body:string ->
+    ?request_method:string ->
+    ?resource_group_name:string ->
+    ?resource_type:string ->
+    ?resource_user_email:string ->
+    ?status:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The chronological order used to sort the logs. *)

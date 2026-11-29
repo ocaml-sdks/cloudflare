@@ -43,6 +43,18 @@ Example: [my-service]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?environment_is_default:bool ->
+    ?environment_name:string ->
+    id:string ->
+    ?modified_on:string ->
+    script_name:string ->
+    ?service_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Property to sort results by. Results are sorted in ascending order. *)

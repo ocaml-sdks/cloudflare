@@ -51,6 +51,20 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?disable_for_time:float ->
+    ?external_emergency_signal_enabled:bool ->
+    ?external_emergency_signal_fingerprint:string ->
+    ?external_emergency_signal_interval:string ->
+    ?external_emergency_signal_url:string ->
+    ?gateway_proxy_enabled:bool ->
+    ?gateway_udp_proxy_enabled:bool ->
+    ?root_certificate_installation_enabled:bool ->
+    ?use_zt_virtual_ip:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

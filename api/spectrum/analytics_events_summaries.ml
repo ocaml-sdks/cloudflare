@@ -48,6 +48,8 @@ module Column = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metrics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dimensions ?metrics () = { dimensions; metrics }
 end
 
 module Dimensions_item = struct
@@ -146,6 +148,9 @@ module Query = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dimensions ?filters ?limit ?metrics ?since ?sort ?until () =
+    { dimensions; filters; limit; metrics; since; sort; until }
 end
 
 module Get_result = struct
@@ -193,6 +198,9 @@ module Get_result = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.totals)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~data_lag ~max ~min ~query ~rows ?time_intervals ~totals () =
+    { data; data_lag; max; min; query; rows; time_intervals; totals }
 end
 
 let get ~zone_id ?dimensions ?sort ?until ?metrics ?filters ?since () =

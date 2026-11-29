@@ -48,6 +48,14 @@ module Rule_meta_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    type_:Rule_meta_entry_type.t ->
+    value:Rule_meta_entry_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Pending_rule_change.t}. *)
@@ -78,6 +86,15 @@ module Pending_rule_change : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    approval_id:float ->
+    requested_at:float ->
+    requested_by:string ->
+    type_:Pending_rule_change_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -114,6 +131,27 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    created_at:float ->
+    created_by:string ->
+    description:string ->
+    enabled:bool ->
+    id:string ->
+    is_public:bool ->
+    ?meta:Rule_meta_entry.t list ->
+    name:string ->
+    namespaces:string list ->
+    path:string ->
+    ?pending_approval_id:float ->
+    ?pending_change:Pending_rule_change.t ->
+    ?structured_source:string ->
+    updated_at:float ->
+    updated_by:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -125,6 +163,9 @@ module Email_rules_list_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : rules:Rule_preview.t list -> total:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [operator] member of {!Email_rule_scalar_condition.t}. *)
@@ -171,6 +212,14 @@ module Email_rule_scalar_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    operator:Email_rule_scalar_condition_operator.t ->
+    value:Email_rule_scalar_condition_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"scalar\"] in {!Email_rule_condition.t}."]
@@ -185,6 +234,14 @@ module Email_rule_array_condition_conditions_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operator:Email_rule_scalar_condition_operator.t ->
+    subfield:string ->
+    value:Email_rule_scalar_condition_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [quantifier] member of {!Email_rule_array_condition.t}. *)
@@ -213,6 +270,14 @@ module Email_rule_array_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    conditions:Email_rule_array_condition_conditions_item.t list ->
+    field:string ->
+    ?quantifier:Email_rule_array_condition_quantifier.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"array\"] in {!Email_rule_condition.t}."]
@@ -258,6 +323,15 @@ module Email_rule_header_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    header_name:string ->
+    match_type:Email_rule_header_condition_match_type.t ->
+    operator:Email_rule_scalar_condition_operator.t ->
+    value:Email_rule_header_condition_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"header\"] in {!Email_rule_condition.t}."]
@@ -288,6 +362,13 @@ module rec Email_rule_condition_group_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    conditions:Email_rule_condition.t list ->
+    operator:Email_rule_condition_group_2_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [conditions] member of {!Email_rule_condition_group_2.t}. *)
@@ -305,6 +386,9 @@ and Email_rule_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Nested condition groups support up to 10 levels of depth. *)
@@ -317,6 +401,14 @@ module Email_rule_condition_group : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    conditions:Email_rule_condition.t list ->
+    operator:Email_rule_condition_group_2_operator.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Meta_input_entry.t}. *)
@@ -337,6 +429,9 @@ module Meta_input_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> value:Meta_input_entry_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Disposition for matching email. This emits status metadata with the selected value. *)
@@ -405,6 +500,16 @@ module Create_body_strings_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    identifier:string ->
+    ?match_type:Create_body_strings_item_match_type.t ->
+    ?modifiers:Create_body_strings_item_modifiers_item.t list ->
+    type_:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -423,6 +528,18 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    condition:Email_rule_condition_group.t ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?meta:Meta_input_entry.t list ->
+    name:string ->
+    ?status:Create_body_status.t ->
+    ?strings:Create_body_strings_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-validate}. *)
@@ -445,6 +562,19 @@ Example: [550e8400-e29b-41d4-a716-446655440000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    condition:Email_rule_condition_group.t ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?existing_rule_id:string ->
+    ?meta:Meta_input_entry.t list ->
+    name:string ->
+    ?status:Create_body_status.t ->
+    ?strings:Create_body_strings_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-validate}. *)
@@ -457,6 +587,9 @@ module Email_rule_validation_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?compiled_yara:string -> ?error:string -> valid:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Disposition for matching email. This emits status metadata with the selected value. *)
@@ -492,6 +625,18 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?condition:Email_rule_condition_group.t ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?meta:Meta_input_entry.t list ->
+    ?name:string ->
+    ?status:Update_body_status.t ->
+    ?strings:Create_body_strings_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-test}. *)
@@ -500,6 +645,9 @@ module Test_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : sample_json:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-test}. *)
@@ -508,6 +656,9 @@ module Test_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?error:string -> matched:bool -> rules:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -12,6 +12,8 @@ module Get_result = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.search_engine_crawler_bypass)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~search_engine_crawler_bypass () = { search_engine_crawler_bypass }
 end
 
 module Zone_settings = struct
@@ -24,7 +26,12 @@ module Zone_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search_engine_crawler_bypass)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?search_engine_crawler_bypass () = { search_engine_crawler_bypass }
 end
+
+module Update_result = Get_result
+module Edit_result = Get_result
 
 let get ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -52,7 +59,7 @@ let update ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Zone_settings.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let edit ~zone_id ~body () =
@@ -67,5 +74,5 @@ let edit ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Zone_settings.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()

@@ -11,7 +11,11 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?asn () = { asn }
 end
+
+module Delete_result = Get_result
 
 let get ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -39,5 +43,5 @@ let delete ~account_id ~asn_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

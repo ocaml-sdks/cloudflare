@@ -63,6 +63,14 @@ Example: [@cf/baai/bge-small-en-v1.5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dimensions:int ->
+    metric:Index_metric.t ->
+    ?preset:Index_preset.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -86,6 +94,16 @@ Example: [2022-11-15T18:25:44.442097Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:Create_index_response_config.t ->
+    ?created_on:string ->
+    ?description:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Index_configuration.t}. *)
@@ -101,6 +119,9 @@ Example: [768]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dimensions:int -> metric:Index_metric.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Index_configuration.t}. *)
@@ -114,6 +135,9 @@ Example: [@cf/baai/bge-small-en-v1.5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : preset:Index_preset.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the type of configuration to use for the index. *)
@@ -141,6 +165,14 @@ Example: [This is my example index.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Index_configuration.t ->
+    ?description:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-info}. *)
@@ -166,6 +198,15 @@ Example: [300000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dimensions:int ->
+    ?processed_up_to_datetime:string ->
+    ?processed_up_to_mutation:string ->
+    ?vector_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

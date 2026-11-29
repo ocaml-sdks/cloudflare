@@ -14,6 +14,9 @@ module Pir_organization_reference : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?domains:string list -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [protected_targets] member of {!Pir_organization_profile_facts.t}. *)
@@ -100,6 +103,21 @@ module Pir_organization_profile_facts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?brands:string list ->
+    ?domains:string list ->
+    ?key_suppliers:Pir_organization_reference.t list ->
+    ?operating_countries:string list ->
+    organization_name:string ->
+    ?peers:Pir_organization_reference.t list ->
+    ?protected_targets:
+      Pir_organization_profile_facts_protected_targets_item.t list ->
+    ?sectors:Pir_organization_profile_facts_sectors_item.t list ->
+    ?technologies:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Structured organization facts. Structured PIRs inherit them, and the profile text is generated from them. *)
@@ -112,10 +130,18 @@ module Pir_organization_profile : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?additional_context:string ->
+    facts:Pir_organization_profile_facts.t ->
+    schema_version:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Update_body.t}. *)
-module Update_body_1 : sig
+module Update_body_with_organization : sig
   type t = {
     organization : Pir_organization_profile.t;
         (** Structured organization facts. Structured PIRs inherit them, and the profile text is generated from them. *)
@@ -125,10 +151,14 @@ module Update_body_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    organization:Pir_organization_profile.t -> revision:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Update_body.t}. *)
-module Update_body_2 : sig
+module Update_body_with_profile : sig
   type t = {
     profile : string;
         (** Who the organization is: its name, brands, domains, sector, regions, key systems and suppliers. Shared by all of the account's PIRs to judge how relevant intelligence is to the organization. *)
@@ -138,13 +168,16 @@ module Update_body_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : profile:string -> ?revision:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
   type t =
-    | Update_body_1 of Update_body_1.t
-    | Update_body_2 of Update_body_2.t
+    | With_organization of Update_body_with_organization.t
+    | With_profile of Update_body_with_profile.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

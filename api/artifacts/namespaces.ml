@@ -50,6 +50,9 @@ module List_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~jurisdiction ~namespace ~repo_count ~updated_at () =
+    { created_at; jurisdiction; namespace; repo_count; updated_at }
 end
 
 module Create_body_jurisdiction = struct
@@ -90,6 +93,8 @@ module Create_body = struct
     |> Jsont.Object.mem "namespace" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.namespace)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?jurisdiction ~namespace () = { jurisdiction; namespace }
 end
 
 module Create_result = struct
@@ -118,7 +123,12 @@ module Create_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~jurisdiction ~namespace ~repo_count ~updated_at () =
+    { created_at; jurisdiction; namespace; repo_count; updated_at }
 end
+
+module Get_result = Create_result
 
 let list ~account_id ?limit ?cursor () =
   Cloudflare_runtime.make ~meth:`GET
@@ -172,7 +182,7 @@ let get ~account_id ~namespace () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let delete ~account_id ~namespace () =

@@ -26,6 +26,8 @@ module Percentiles = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.p99)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?p50 ?p90 ?p95 ?p99 () = { p50; p90; p95; p99 }
 end
 
 module Http_details_percentiles_response = struct
@@ -54,6 +56,10 @@ module Http_details_percentiles_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.server_response_time_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dns_response_time_ms ?resource_fetch_time_ms
+      ?server_response_time_ms () =
+    { dns_response_time_ms; resource_fetch_time_ms; server_response_time_ms }
 end
 
 let get ~account_id ~test_id ?device_id ~from ~to_ ?colo () =

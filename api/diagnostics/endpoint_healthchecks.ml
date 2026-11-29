@@ -24,6 +24,9 @@ module Endpoint_health_check_response = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~check_type ~endpoint ?name ~id () =
+    { check_type; endpoint; name; id }
 end
 
 module Endpoint_health_check = struct
@@ -41,6 +44,8 @@ module Endpoint_health_check = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~check_type ~endpoint ?name () = { check_type; endpoint; name }
 end
 
 let list ~account_id () =

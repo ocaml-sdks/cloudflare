@@ -64,6 +64,9 @@ module Fallbackorigin = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?errors ?origin ?status ?updated_at () =
+    { created_at; errors; origin; status; updated_at }
 end
 
 module Update_body = struct
@@ -74,6 +77,8 @@ module Update_body = struct
     |> Jsont.Object.mem "origin" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.origin)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~origin () = { origin }
 end
 
 let get ~zone_id () =

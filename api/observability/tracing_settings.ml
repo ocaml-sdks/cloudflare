@@ -67,6 +67,17 @@ module Get_result = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.sampling_ratio)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destinations ~enabled ~forward_context ~persist ~propagation_policy
+      ~sampling_ratio () =
+    {
+      destinations;
+      enabled;
+      forward_context;
+      persist;
+      propagation_policy;
+      sampling_ratio;
+    }
 end
 
 module Update_body = struct
@@ -118,7 +129,21 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sampling_ratio)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destinations ?enabled ?forward_context ?persist ?propagation_policy
+      ?sampling_ratio () =
+    {
+      destinations;
+      enabled;
+      forward_context;
+      persist;
+      propagation_policy;
+      sampling_ratio;
+    }
 end
+
+module Update_result = Get_result
+module Delete_result = Get_result
 
 let get ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -146,7 +171,7 @@ let update ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~zone_id () =
@@ -160,5 +185,5 @@ let delete ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

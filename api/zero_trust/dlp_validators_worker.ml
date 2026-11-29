@@ -72,6 +72,8 @@ module Attached_entry = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "type" Entry_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~type_ () = { id; name; type_ }
 end
 
 module Validator_references = struct
@@ -87,6 +89,8 @@ module Validator_references = struct
     |> Jsont.Object.mem "entry_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.entry_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~entries ~entry_count () = { entries; entry_count }
 end
 
 module Worker_validator = struct
@@ -123,6 +127,10 @@ module Worker_validator = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?default ~id ~name ~referenced_by ~script_tag ~updated_at
+      () =
+    { created_at; default; id; name; referenced_by; script_tag; updated_at }
 end
 
 module Worker_validator_write = struct
@@ -144,6 +152,8 @@ module Worker_validator_write = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.script_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ~name ~script_tag () = { default; name; script_tag }
 end
 
 let list ~account_id () =

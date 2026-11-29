@@ -27,6 +27,9 @@ Example: [250]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?available:int -> ?current:int -> ?maximum:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Legacy account flags. *)
@@ -38,6 +41,12 @@ module Account_legacy_flags : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enterprise_zone_quota:Account_legacy_flags_enterprise_zone_quota.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Parent container details *)
@@ -63,6 +72,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?parent_org_id:string ->
+    ?parent_org_name:string ->
+    ?root_org_id:string ->
+    ?should_display_parent_orgs:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Account settings *)
@@ -76,6 +94,9 @@ module Account_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?abuse_contact_email:string -> ?enforce_twofactor:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Account.t}. *)
@@ -118,6 +139,18 @@ Example: [Demo Account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    id:string ->
+    ?legacy_flags:Account_legacy_flags.t ->
+    ?managed_by:Account_managed_by.t ->
+    name:string ->
+    ?settings:Account_settings.t ->
+    type_:Account_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Direction to order results. *)
@@ -148,6 +181,9 @@ Example: [f267e341f3dd4697bd3b9f71dd96247f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -168,6 +204,15 @@ Example: [standard].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?standalone:bool ->
+    ?type_:Account_type.t ->
+    ?unit:Create_account_unit.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -193,6 +238,18 @@ Example: [Demo Account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    id:string ->
+    ?legacy_flags:Account_legacy_flags.t ->
+    ?managed_by:Account_managed_by.t ->
+    name:string ->
+    ?settings:Account_settings.t ->
+    type_:Account_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -205,6 +262,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-move}. *)
@@ -216,6 +276,9 @@ module Move_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : destination_organization_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-move}. *)
@@ -229,6 +292,14 @@ module Move_account_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    destination_organization_id:string ->
+    source_organization_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

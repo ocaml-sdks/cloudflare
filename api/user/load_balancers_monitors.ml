@@ -152,6 +152,32 @@ module Monitor = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_insecure ?consecutive_down ?consecutive_up ?description
+      ?expected_body ?expected_codes ?follow_redirects ?header ?interval
+      ?method_ ?path ?port ?probe_zone ?retries ?timeout ?type_ ?created_on ?id
+      ?modified_on () =
+    {
+      allow_insecure;
+      consecutive_down;
+      consecutive_up;
+      description;
+      expected_body;
+      expected_codes;
+      follow_redirects;
+      header;
+      interval;
+      method_;
+      path;
+      port;
+      probe_zone;
+      retries;
+      timeout;
+      type_;
+      created_on;
+      id;
+      modified_on;
+    }
 end
 
 module Monitor_editable = struct
@@ -262,6 +288,28 @@ module Monitor_editable = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_insecure ?consecutive_down ?consecutive_up ?description
+      ?expected_body ?expected_codes ?follow_redirects ?header ?interval
+      ?method_ ?path ?port ?probe_zone ?retries ?timeout ?type_ () =
+    {
+      allow_insecure;
+      consecutive_down;
+      consecutive_up;
+      description;
+      expected_body;
+      expected_codes;
+      follow_redirects;
+      header;
+      interval;
+      method_;
+      path;
+      port;
+      probe_zone;
+      retries;
+      timeout;
+      type_;
+    }
 end
 
 module Delete_result = struct
@@ -273,6 +321,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list () =

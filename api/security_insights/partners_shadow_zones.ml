@@ -40,6 +40,9 @@ module Shadow_zone = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.shadow_host_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~discovered_at ~domain ~shadow_host_count () =
+    { discovered_at; domain; shadow_host_count }
 end
 
 module List_result = struct
@@ -67,6 +70,9 @@ module List_result = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~collection_truncated ~entitlement ~items ~total_count () =
+    { collection_truncated; entitlement; items; total_count }
 end
 
 let list ~account_id ~partner ?cursor ?per_page () =

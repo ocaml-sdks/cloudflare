@@ -13,6 +13,8 @@ module Scan_quota = struct
     |> Jsont.Object.mem "used" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~available ~used () = { available; used }
 end
 
 module Scan_status_response_status = struct
@@ -51,6 +53,8 @@ module Scan_status_response = struct
     |> Jsont.Object.mem "status" Scan_status_response_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~scan_id ~started_at ~status () = { scan_id; started_at; status }
 end
 
 module Scans_list_response = struct
@@ -65,6 +69,8 @@ module Scans_list_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.scans)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~quota ~scans () = { quota; scans }
 end
 
 module List_account_or_zone = struct
@@ -117,33 +123,37 @@ module Issue_type = struct
     Jsont.map ~kind:"Issue_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module New_scan_request_1 = struct
+module New_scan_request_with_issue_type = struct
   type t = { issue_type : Issue_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"New_scan_request_1" (fun issue_type ->
+    Jsont.Object.map ~kind:"New_scan_request_with_issue_type" (fun issue_type ->
         { issue_type })
     |> Jsont.Object.mem "issue_type" Issue_type.jsont ~enc:(fun (r : t) ->
         r.issue_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~issue_type () = { issue_type }
 end
 
-module New_scan_request_2 = struct
+module New_scan_request_with_issue_class = struct
   type t = { issue_class : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"New_scan_request_2" (fun issue_class ->
-        { issue_class })
+    Jsont.Object.map ~kind:"New_scan_request_with_issue_class"
+      (fun issue_class -> { issue_class })
     |> Jsont.Object.mem "issue_class"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.issue_class)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~issue_class () = { issue_class }
 end
 
 module New_scan_request = struct
   type t =
-    | New_scan_request_1 of New_scan_request_1.t
-    | New_scan_request_2 of New_scan_request_2.t
+    | With_issue_type of New_scan_request_with_issue_type.t
+    | With_issue_class of New_scan_request_with_issue_class.t
     | Json of Jsont.json
     | Other of Jsont.json
 
@@ -155,22 +165,24 @@ module New_scan_request = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "issue_type" ], [ "issue_type" ]))
-            New_scan_request_1.jsont
-            (fun x -> New_scan_request_1 x);
+            New_scan_request_with_issue_type.jsont
+            (fun x -> With_issue_type x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "issue_class" ], [ "issue_class" ]))
-            New_scan_request_2.jsont
-            (fun x -> New_scan_request_2 x);
+            New_scan_request_with_issue_class.jsont
+            (fun x -> With_issue_class x);
           Cloudflare_runtime.Untagged.case
             Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
         ]
     in
     let enc = function
-      | New_scan_request_1 x ->
-          Cloudflare_runtime.Untagged.encode New_scan_request_1.jsont x
-      | New_scan_request_2 x ->
-          Cloudflare_runtime.Untagged.encode New_scan_request_2.jsont x
+      | With_issue_type x ->
+          Cloudflare_runtime.Untagged.encode
+            New_scan_request_with_issue_type.jsont x
+      | With_issue_class x ->
+          Cloudflare_runtime.Untagged.encode
+            New_scan_request_with_issue_class.jsont x
       | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
       | Other j -> j
     in
@@ -186,6 +198,8 @@ module New_scan_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scan_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?scan_id () = { scan_id }
 end
 
 let list ~account_or_zone ~account_or_zone_id () =

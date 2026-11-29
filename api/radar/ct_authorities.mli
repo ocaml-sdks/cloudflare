@@ -84,6 +84,22 @@ Example: [24EDD4E503A8D3FDB5FFB4AF66C887359901CBE687A5A0760D10A08EED99A7C3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    certificate_record_type:
+      List_result_certificate_authorities_item_certificate_record_type.t ->
+    country:string ->
+    country_name:string ->
+    name:string ->
+    owner:string ->
+    parent_name:string ->
+    parent_sha256_fingerprint:string ->
+    revocation_status:
+      List_result_certificate_authorities_item_revocation_status.t ->
+    sha256_fingerprint:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -94,6 +110,12 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    certificate_authorities:List_result_certificate_authorities_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Format in which results will be returned. *)
@@ -156,6 +178,17 @@ Example: [24EDD4E503A8D3FDB5FFB4AF66C887359901CBE687A5A0760D10A08EED99A7C3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    certificate_record_type:
+      List_result_certificate_authorities_item_certificate_record_type.t ->
+    name:string ->
+    revocation_status:
+      List_result_certificate_authorities_item_revocation_status.t ->
+    sha256_fingerprint:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [certificateAuthority] member of {!Get_result.t}. *)
@@ -225,6 +258,31 @@ Example: [2032-06-08]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    apple_status:Get_result_certificate_authority_apple_status.t ->
+    authority_key_identifier:string ->
+    certificate_record_type:
+      List_result_certificate_authorities_item_certificate_record_type.t ->
+    chrome_status:Get_result_certificate_authority_apple_status.t ->
+    country:string ->
+    country_name:string ->
+    microsoft_status:Get_result_certificate_authority_apple_status.t ->
+    mozilla_status:Get_result_certificate_authority_apple_status.t ->
+    name:string ->
+    owner:string ->
+    parent_name:string ->
+    parent_sha256_fingerprint:string ->
+    related:Get_result_certificate_authority_related_item.t list ->
+    revocation_status:
+      List_result_certificate_authorities_item_revocation_status.t ->
+    sha256_fingerprint:string ->
+    subject_key_identifier:string ->
+    valid_from:string ->
+    valid_to:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -233,6 +291,10 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    certificate_authority:Get_result_certificate_authority.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

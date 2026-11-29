@@ -56,6 +56,17 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Policy_action.t ->
+    description:string ->
+    enabled:bool ->
+    expression:string ->
+    value:string ->
+    ?id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -85,6 +96,16 @@ Example: [script-src 'none';]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Policy_action.t ->
+    description:string ->
+    enabled:bool ->
+    expression:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -115,6 +136,16 @@ Example: [script-src 'none';]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:Policy_action.t ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?expression:string ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -13,6 +13,8 @@ module Operation_id_selector_include = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.operation_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operation_ids () = { operation_ids }
 end
 
 module Operation_id_selector = struct
@@ -24,6 +26,8 @@ module Operation_id_selector = struct
     |> Jsont.Object.mem "include" Operation_id_selector_include.jsont
          ~enc:(fun (r : t) -> r.include_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~include_ () = { include_ }
 end
 
 module Replace_operations_attached_to_label_request = struct
@@ -35,6 +39,8 @@ module Replace_operations_attached_to_label_request = struct
     |> Jsont.Object.mem "selector" Operation_id_selector.jsont
          ~enc:(fun (r : t) -> r.selector)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~selector () = { selector }
 end
 
 module Label_source = struct
@@ -103,6 +109,18 @@ module Full_label = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mapped_resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~description ~last_updated ~metadata ~name ~source
+      ?mapped_resources () =
+    {
+      created_at;
+      description;
+      last_updated;
+      metadata;
+      name;
+      source;
+      mapped_resources;
+    }
 end
 
 let update ~zone_id ~name ~body () =

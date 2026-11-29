@@ -97,6 +97,19 @@ module Hostname_route = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tunnel_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?created_at ?deleted_at ?hostname ?id ?tun_type ?tunnel_id
+      ?tunnel_name () =
+    {
+      comment;
+      created_at;
+      deleted_at;
+      hostname;
+      id;
+      tun_type;
+      tunnel_id;
+      tunnel_name;
+    }
 end
 
 module Create_body = struct
@@ -119,7 +132,11 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tunnel_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?hostname ?tunnel_id () = { comment; hostname; tunnel_id }
 end
+
+module Edit_body = Create_body
 
 let list ~account_id ?id ?hostname ?tunnel_id ?comment ?existed_at ?is_deleted
     ?per_page ?page () =
@@ -197,7 +214,7 @@ let edit ~account_id ~hostname_route_id ~body () =
            "/zerotrust/routes/hostname/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id hostname_route_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Hostname_route.jsont))

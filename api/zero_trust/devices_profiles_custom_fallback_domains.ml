@@ -22,9 +22,12 @@ module Fallback_domain = struct
     |> Jsont.Object.mem "suffix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.suffix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?dns_server ~suffix () =
+    { description; dns_server; suffix }
 end
 
-let get ~policy_id ~account_id () =
+let get ~account_id ~policy_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -46,7 +49,7 @@ let get ~policy_id ~account_id () =
          (Cloudflare_runtime.page_jsont Fallback_domain.jsont))
     ()
 
-let update ~policy_id ~account_id ~body () =
+let update ~account_id ~policy_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -70,7 +73,7 @@ let update ~policy_id ~account_id ~body () =
          (Cloudflare_runtime.page_jsont Fallback_domain.jsont))
     ()
 
-let delete ~policy_id ~account_id ?reset_defaults () =
+let delete ~account_id ~policy_id ?reset_defaults () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

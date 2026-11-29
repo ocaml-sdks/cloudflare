@@ -50,6 +50,9 @@ module File_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.thumbprint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?exists ~operating_system ~path ?sha256 ?thumbprint () =
+    { exists; operating_system; path; sha256; thumbprint }
 end
 
 module Unique_client_id_input_request_operating_system = struct
@@ -87,6 +90,8 @@ module Unique_client_id_input_request = struct
          Unique_client_id_input_request_operating_system.jsont
          ~enc:(fun (r : t) -> r.operating_system)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~operating_system () = { id; operating_system }
 end
 
 module Domain_joined_input_request = struct
@@ -102,6 +107,8 @@ module Domain_joined_input_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.operating_system)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?domain ~operating_system () = { domain; operating_system }
 end
 
 module Os_version_input_request_operator = struct
@@ -173,6 +180,17 @@ module Os_version_input_request = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operating_system ~operator ?os_distro_name ?os_distro_revision
+      ?os_version_extra ~version () =
+    {
+      operating_system;
+      operator;
+      os_distro_name;
+      os_distro_revision;
+      os_version_extra;
+      version;
+    }
 end
 
 module Firewall_input_request_operating_system = struct
@@ -201,6 +219,8 @@ module Firewall_input_request = struct
          Firewall_input_request_operating_system.jsont ~enc:(fun (r : t) ->
            r.operating_system)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ~operating_system () = { enabled; operating_system }
 end
 
 module Sentinelone_input_request = struct
@@ -227,6 +247,9 @@ module Sentinelone_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.thumbprint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operating_system ~path ?sha256 ?thumbprint () =
+    { operating_system; path; sha256; thumbprint }
 end
 
 module Carbonblack_input_request = struct
@@ -253,6 +276,9 @@ module Carbonblack_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.thumbprint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operating_system ~path ?sha256 ?thumbprint () =
+    { operating_system; path; sha256; thumbprint }
 end
 
 module Access_serial_number_list_input_request = struct
@@ -264,6 +290,8 @@ module Access_serial_number_list_input_request = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Disk_encryption_input_request = struct
@@ -280,6 +308,8 @@ module Disk_encryption_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_all)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?check_disks ?require_all () = { check_disks; require_all }
 end
 
 module Application_input_request = struct
@@ -306,6 +336,9 @@ module Application_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.thumbprint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operating_system ~path ?sha256 ?thumbprint () =
+    { operating_system; path; sha256; thumbprint }
 end
 
 module Client_certificate_input_request = struct
@@ -320,6 +353,8 @@ module Client_certificate_input_request = struct
     |> Jsont.Object.mem "cn" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.cn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate_id ~cn () = { certificate_id; cn }
 end
 
 module Extended_key_usage_enum = struct
@@ -369,6 +404,8 @@ module Client_certificate_v2_input_request_locations = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trust_stores)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?paths ?trust_stores () = { paths; trust_stores }
 end
 
 module Client_certificate_v2_input_request_operating_system = struct
@@ -447,6 +484,18 @@ module Client_certificate_v2_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subject_alternative_names)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate_id ~check_private_key ?cn ?extended_key_usage ?locations
+      ~operating_system ?subject_alternative_names () =
+    {
+      certificate_id;
+      check_private_key;
+      cn;
+      extended_key_usage;
+      locations;
+      operating_system;
+      subject_alternative_names;
+    }
 end
 
 module Antivirus_input_request = struct
@@ -459,6 +508,8 @@ module Antivirus_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_window_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?update_window_days () = { update_window_days }
 end
 
 module Workspace_one_input_request_compliance_status = struct
@@ -498,6 +549,9 @@ module Workspace_one_input_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.connection_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~compliance_status ~connection_id () =
+    { compliance_status; connection_id }
 end
 
 module Crowdstrike_input_request_operator = struct
@@ -636,6 +690,20 @@ module Crowdstrike_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~connection_id ?last_seen ?operator ?os ?overall ?sensor_config
+      ?state ?version ?version_operator () =
+    {
+      connection_id;
+      last_seen;
+      operator;
+      os;
+      overall;
+      sensor_config;
+      state;
+      version;
+      version_operator;
+    }
 end
 
 module Intune_input_request_compliance_status = struct
@@ -694,6 +762,9 @@ module Intune_input_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.connection_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~compliance_status ~connection_id () =
+    { compliance_status; connection_id }
 end
 
 module Kolide_input_request_auth_state_item = struct
@@ -769,6 +840,9 @@ module Kolide_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issue_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_state ~connection_id ?count_operator ?issue_count () =
+    { auth_state; connection_id; count_operator; issue_count }
 end
 
 module Tanium_input_request_operator = struct
@@ -891,6 +965,17 @@ module Tanium_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~connection_id ?eid_last_seen ?operator ?risk_level ?score_operator
+      ?total_score () =
+    {
+      connection_id;
+      eid_last_seen;
+      operator;
+      risk_level;
+      score_operator;
+      total_score;
+    }
 end
 
 module Sentinelone_s2s_input_request_network_status = struct
@@ -1037,6 +1122,18 @@ module Sentinelone_s2s_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?active_threats ~connection_id ?infected ?is_active ?network_status
+      ?operational_state ?operator () =
+    {
+      active_threats;
+      connection_id;
+      infected;
+      is_active;
+      network_status;
+      operational_state;
+      operator;
+    }
 end
 
 module Custom_s2s_input_request = struct
@@ -1057,6 +1154,9 @@ module Custom_s2s_input_request = struct
     |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~connection_id ~operator ~score () =
+    { connection_id; operator; score }
 end
 
 module Input = struct
@@ -1333,6 +1433,8 @@ module Match_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.platform)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?platform () = { platform }
 end
 
 module Type = struct
@@ -1473,6 +1575,20 @@ module Device_posture_rules = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?enabled ?expiration ?id ?input ?match_ ?name ?schedule
+      ?type_ () =
+    {
+      description;
+      enabled;
+      expiration;
+      id;
+      input;
+      match_;
+      name;
+      schedule;
+      type_;
+    }
 end
 
 module Create_body = struct
@@ -1510,7 +1626,12 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.schedule)
     |> Jsont.Object.mem "type" Type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?expiration ?input ?match_ ~name ?schedule ~type_ () =
+    { description; expiration; input; match_; name; schedule; type_ }
 end
+
+module Update_body = Create_body
 
 module Delete_result = struct
   type t = { id : string option }
@@ -1521,6 +1642,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_id () =
@@ -1558,7 +1681,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Device_posture_rules.jsont))
     ()
 
-let get ~rule_id ~account_id () =
+let get ~account_id ~rule_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1573,7 +1696,7 @@ let get ~rule_id ~account_id () =
          (Cloudflare_runtime.result_jsont Device_posture_rules.jsont))
     ()
 
-let update ~rule_id ~account_id ~body () =
+let update ~account_id ~rule_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -1583,13 +1706,13 @@ let update ~rule_id ~account_id ~body () =
            "/devices/posture/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id rule_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Device_posture_rules.jsont))
     ()
 
-let delete ~rule_id ~account_id () =
+let delete ~account_id ~rule_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

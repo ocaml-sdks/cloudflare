@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Ai_search_body_filters_1_type = struct
+module Ai_search_body_filters_with_key_type = struct
   type t = Eq | Ne | Gt | Gte | Lt | Lte | Other of string
 
   let of_string = function
@@ -24,11 +24,11 @@ module Ai_search_body_filters_1_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ai_search_body_filters_1_type" ~dec:of_string
+    Jsont.map ~kind:"Ai_search_body_filters_with_key_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Ai_search_body_filters_1_value = struct
+module Ai_search_body_filters_with_key_value = struct
   type t =
     | String of string
     | Number of float
@@ -54,62 +54,66 @@ module Ai_search_body_filters_1_value = struct
       | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
       | Other j -> j
     in
-    Jsont.map ~kind:"Ai_search_body_filters_1_value" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Ai_search_body_filters_with_key_value" ~dec ~enc Jsont.json
 end
 
-module Ai_search_body_filters_1 = struct
+module Ai_search_body_filters_with_key = struct
   type t = {
     key : string;
-    type_ : Ai_search_body_filters_1_type.t;
-    value : Ai_search_body_filters_1_value.t;
+    type_ : Ai_search_body_filters_with_key_type.t;
+    value : Ai_search_body_filters_with_key_value.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ai_search_body_filters_1" (fun key type_ value ->
-        { key; type_; value })
+    Jsont.Object.map ~kind:"Ai_search_body_filters_with_key"
+      (fun key type_ value -> { key; type_; value })
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "type" Ai_search_body_filters_1_type.jsont
+    |> Jsont.Object.mem "type" Ai_search_body_filters_with_key_type.jsont
          ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" Ai_search_body_filters_1_value.jsont
+    |> Jsont.Object.mem "value" Ai_search_body_filters_with_key_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~type_ ~value () = { key; type_; value }
 end
 
-module Ai_search_body_filters_2_type = struct
+module Ai_search_body_filters_with_filters_type = struct
   type t = And | Or | Other of string
 
   let of_string = function "and" -> And | "or" -> Or | s -> Other s
   let to_string = function And -> "and" | Or -> "or" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ai_search_body_filters_2_type" ~dec:of_string
+    Jsont.map ~kind:"Ai_search_body_filters_with_filters_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Ai_search_body_filters_2 = struct
+module Ai_search_body_filters_with_filters = struct
   type t = {
-    filters : Ai_search_body_filters_1.t list;
-    type_ : Ai_search_body_filters_2_type.t;
+    filters : Ai_search_body_filters_with_key.t list;
+    type_ : Ai_search_body_filters_with_filters_type.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ai_search_body_filters_2" (fun filters type_ ->
-        { filters; type_ })
+    Jsont.Object.map ~kind:"Ai_search_body_filters_with_filters"
+      (fun filters type_ -> { filters; type_ })
     |> Jsont.Object.mem "filters"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Ai_search_body_filters_1.jsont))
+            (Jsont.list Ai_search_body_filters_with_key.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "type" Ai_search_body_filters_2_type.jsont
+    |> Jsont.Object.mem "type" Ai_search_body_filters_with_filters_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~filters ~type_ () = { filters; type_ }
 end
 
 module Ai_search_body_filters = struct
   type t =
-    | Ai_search_body_filters_1 of Ai_search_body_filters_1.t
-    | Ai_search_body_filters_2 of Ai_search_body_filters_2.t
+    | With_key of Ai_search_body_filters_with_key.t
+    | With_filters of Ai_search_body_filters_with_filters.t
     | Other of Jsont.json
 
   let jsont =
@@ -120,20 +124,22 @@ module Ai_search_body_filters = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "key"; "type"; "value" ], [ "key"; "type"; "value" ]))
-            Ai_search_body_filters_1.jsont
-            (fun x -> Ai_search_body_filters_1 x);
+            Ai_search_body_filters_with_key.jsont
+            (fun x -> With_key x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "filters"; "type" ], [ "type"; "filters" ]))
-            Ai_search_body_filters_2.jsont
-            (fun x -> Ai_search_body_filters_2 x);
+            Ai_search_body_filters_with_filters.jsont
+            (fun x -> With_filters x);
         ]
     in
     let enc = function
-      | Ai_search_body_filters_1 x ->
-          Cloudflare_runtime.Untagged.encode Ai_search_body_filters_1.jsont x
-      | Ai_search_body_filters_2 x ->
-          Cloudflare_runtime.Untagged.encode Ai_search_body_filters_2.jsont x
+      | With_key x ->
+          Cloudflare_runtime.Untagged.encode
+            Ai_search_body_filters_with_key.jsont x
+      | With_filters x ->
+          Cloudflare_runtime.Untagged.encode
+            Ai_search_body_filters_with_filters.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Ai_search_body_filters" ~dec ~enc Jsont.json
@@ -152,6 +158,8 @@ module Ai_search_body_ranking_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.score_threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ranker ?score_threshold () = { ranker; score_threshold }
 end
 
 module Ai_search_body_reranking = struct
@@ -167,6 +175,8 @@ module Ai_search_body_reranking = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.model)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?model () = { enabled; model }
 end
 
 module Ai_search_body = struct
@@ -235,6 +245,20 @@ module Ai_search_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.system_prompt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?filters ?max_num_results ?model ~query ?ranking_options ?reranking
+      ?rewrite_query ?stream ?system_prompt () =
+    {
+      filters;
+      max_num_results;
+      model;
+      query;
+      ranking_options;
+      reranking;
+      rewrite_query;
+      stream;
+      system_prompt;
+    }
 end
 
 module Ai_search_result_data_item_content_item = struct
@@ -250,6 +274,8 @@ module Ai_search_result_data_item_content_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?text ?type_ () = { text; type_ }
 end
 
 module Ai_search_result_data_item = struct
@@ -282,6 +308,9 @@ module Ai_search_result_data_item = struct
     |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attributes ?content ?file_id ?filename ~score () =
+    { attributes; content; file_id; filename; score }
 end
 
 module Ai_search_result = struct
@@ -317,6 +346,9 @@ module Ai_search_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.search_query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?data ?has_more ?next_page ?object_ ~response ~search_query () =
+    { data; has_more; next_page; object_; response; search_query }
 end
 
 module Files_item = struct
@@ -329,6 +361,8 @@ module Files_item = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~error ~key () = { error; key }
 end
 
 module Files_status = struct
@@ -394,6 +428,17 @@ module Search_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rewrite_query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?filters ?max_num_results ~query ?ranking_options ?reranking
+      ?rewrite_query () =
+    {
+      filters;
+      max_num_results;
+      query;
+      ranking_options;
+      reranking;
+      rewrite_query;
+    }
 end
 
 module Search_result = struct
@@ -426,6 +471,9 @@ module Search_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.search_query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?data ?has_more ?next_page ?object_ ~search_query () =
+    { data; has_more; next_page; object_; search_query }
 end
 
 module Sync_result = struct
@@ -436,9 +484,11 @@ module Sync_result = struct
     |> Jsont.Object.mem "job_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.job_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~job_id () = { job_id }
 end
 
-let ai_search ~id ~account_id ~body () =
+let ai_search ~account_id ~id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -455,7 +505,7 @@ let ai_search ~id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Ai_search_result.jsont))
     ()
 
-let files ~id ~account_id ?page ?per_page ?search ?status () =
+let files ~account_id ~id ?page ?per_page ?search ?status () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -484,7 +534,7 @@ let files ~id ~account_id ?page ?per_page ?search ?status () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Files_item.jsont))
     ()
 
-let search ~id ~account_id ~body () =
+let search ~account_id ~id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -501,7 +551,7 @@ let search ~id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Search_result.jsont))
     ()
 
-let sync ~id ~account_id () =
+let sync ~account_id ~id () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""

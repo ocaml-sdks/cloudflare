@@ -17,6 +17,8 @@ module Origin_h2_max_streams = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?modified_on ?value () = { id; modified_on; value }
 end
 
 module Edit_body = struct
@@ -27,6 +29,8 @@ module Edit_body = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 let get ~zone_id () =

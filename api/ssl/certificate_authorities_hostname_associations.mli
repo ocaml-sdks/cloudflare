@@ -17,6 +17,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?hostnames:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -30,7 +33,13 @@ module Hostname_association : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?hostnames:string list -> ?mtls_certificate_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -59,7 +68,7 @@ val update :
   zone_id:string ->
   body:Hostname_association.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Replace Hostname Associations.
 
 Replace Hostname Associations.

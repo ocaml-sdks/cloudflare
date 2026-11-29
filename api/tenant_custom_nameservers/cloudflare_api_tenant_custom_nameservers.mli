@@ -40,6 +40,10 @@ Example: [1.1.1.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?type_:Custom_ns_2_dns_records_item_type.t -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Verification status of the nameserver. *)
@@ -87,6 +91,16 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dns_records:Custom_ns_2_dns_records_item.t list ->
+    ns_name:string ->
+    ?ns_set:float ->
+    status:Custom_ns_2_status.t ->
+    zone_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -104,6 +118,9 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ns_name:string -> ?ns_set:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -140,8 +157,8 @@ Adds a custom nameserver for a tenant.
 @param tenant_id Tenant identifier tag. *)
 
 val delete :
-  custom_ns_id:string ->
   tenant_id:string ->
+  custom_ns_id:string ->
   unit ->
   string Cloudflare_runtime.page Cloudflare_runtime.op
 (** Delete Tenant Custom Nameserver.
@@ -152,6 +169,6 @@ Deletes a tenant's custom nameserver.
 
 {b Plans:} business, enterprise.
 
-@param custom_ns_id The FQDN of the name server.
+@param tenant_id Tenant identifier tag.
 
-@param tenant_id Tenant identifier tag. *)
+@param custom_ns_id The FQDN of the name server. *)

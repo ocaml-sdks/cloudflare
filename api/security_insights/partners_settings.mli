@@ -42,6 +42,13 @@ Example: [resolved]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    enabled:bool ->
+    ?resolution_status:Get_result_resolution_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -55,6 +62,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

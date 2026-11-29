@@ -72,6 +72,14 @@ module Transformations_config_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_origins:string ->
+    ?c2pa:Transformations_config_value_c2pa.t ->
+    ?transformations:Transformations_config_value_transformations.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Combined view of Transformations, Allowed Origins, and C2PA settings for a zone. *)
@@ -93,6 +101,15 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?value:Transformations_config_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -104,6 +121,9 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Transformations_config_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

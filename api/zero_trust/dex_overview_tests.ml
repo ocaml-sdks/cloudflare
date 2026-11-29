@@ -28,6 +28,10 @@ module Tests_response_overview_metrics = struct
     |> Jsont.Object.mem "testsTotal" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.tests_total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?avg_http_availability_pct ?avg_traceroute_availability_pct
+      ~tests_total () =
+    { avg_http_availability_pct; avg_traceroute_availability_pct; tests_total }
 end
 
 module Aggregate_time_period_units = struct
@@ -61,6 +65,8 @@ module Aggregate_time_period = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~units ~value () = { units; value }
 end
 
 module Aggregate_stat = struct
@@ -82,6 +88,9 @@ module Aggregate_stat = struct
     |> Jsont.Object.mem "timePeriod" Aggregate_time_period.jsont
          ~enc:(fun (r : t) -> r.time_period)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?avg_ms ?delta_pct ~time_period () =
+    { avg_ms; delta_pct; time_period }
 end
 
 module Aggregate_time_slot = struct
@@ -95,6 +104,8 @@ module Aggregate_time_slot = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~avg_ms ~timestamp () = { avg_ms; timestamp }
 end
 
 module Timing_aggregates_over_time = struct
@@ -113,6 +124,8 @@ module Timing_aggregates_over_time = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~time_period ~values () = { time_period; values }
 end
 
 module Timing_aggregates = struct
@@ -137,6 +150,8 @@ module Timing_aggregates = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.over_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?avg_ms ~history ?over_time () = { avg_ms; history; over_time }
 end
 
 module Tests_response_tests_item_http_results = struct
@@ -148,6 +163,8 @@ module Tests_response_tests_item_http_results = struct
     |> Jsont.Object.mem "resourceFetchTime" Timing_aggregates.jsont
          ~enc:(fun (r : t) -> r.resource_fetch_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~resource_fetch_time () = { resource_fetch_time }
 end
 
 module Tests_response_tests_item_http_results_by_colo_item = struct
@@ -161,6 +178,8 @@ module Tests_response_tests_item_http_results_by_colo_item = struct
     |> Jsont.Object.mem "resourceFetchTime" Timing_aggregates.jsont
          ~enc:(fun (r : t) -> r.resource_fetch_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~colo ~resource_fetch_time () = { colo; resource_fetch_time }
 end
 
 module Tests_response_tests_item_kind = struct
@@ -194,6 +213,8 @@ module Tests_response_tests_item_target_policies_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default ~id ~name () = { default; id; name }
 end
 
 module Tests_response_tests_item_traceroute_results = struct
@@ -205,6 +226,8 @@ module Tests_response_tests_item_traceroute_results = struct
     |> Jsont.Object.mem "roundTripTime" Timing_aggregates.jsont
          ~enc:(fun (r : t) -> r.round_trip_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~round_trip_time () = { round_trip_time }
 end
 
 module Tests_response_tests_item_traceroute_results_by_colo_item = struct
@@ -219,6 +242,8 @@ module Tests_response_tests_item_traceroute_results_by_colo_item = struct
     |> Jsont.Object.mem "roundTripTime" Timing_aggregates.jsont
          ~enc:(fun (r : t) -> r.round_trip_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~colo ~round_trip_time () = { colo; round_trip_time }
 end
 
 module Tests_response_tests_item = struct
@@ -333,6 +358,28 @@ module Tests_response_tests_item = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~description ~enabled ~host ?http_results
+      ?http_results_by_colo ~id ~interval ~kind ?method_ ~name ?target_policies
+      ?targeted ?traceroute_results ?traceroute_results_by_colo ~updated () =
+    {
+      created;
+      description;
+      enabled;
+      host;
+      http_results;
+      http_results_by_colo;
+      id;
+      interval;
+      kind;
+      method_;
+      name;
+      target_policies;
+      targeted;
+      traceroute_results;
+      traceroute_results_by_colo;
+      updated;
+    }
 end
 
 module Tests_response = struct
@@ -352,6 +399,8 @@ module Tests_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~overview_metrics ~tests () = { overview_metrics; tests }
 end
 
 module List_kind = struct

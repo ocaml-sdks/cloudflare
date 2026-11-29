@@ -17,6 +17,9 @@ module List_result_traffic_anomalies_item_asn_details_location : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [asnDetails] member of {!List_result_traffic_anomalies_item.t}. *)
@@ -29,6 +32,14 @@ module List_result_traffic_anomalies_item_asn_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:string ->
+    ?location:List_result_traffic_anomalies_item_asn_details_location.t ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [originDetails] member of {!List_result_traffic_anomalies_item.t}. *)
@@ -40,6 +51,9 @@ module List_result_traffic_anomalies_item_origin_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> origin:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [trafficAnomalies] member of {!List_result.t}. *)
@@ -66,6 +80,21 @@ Example: [UNVERIFIED]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?asn_details:List_result_traffic_anomalies_item_asn_details.t ->
+    ?end_date:string ->
+    ?location_details:List_result_traffic_anomalies_item_asn_details_location.t ->
+    ?origin_details:List_result_traffic_anomalies_item_origin_details.t ->
+    ?outage_id:string ->
+    start_date:string ->
+    status:string ->
+    type_:string ->
+    uuid:string ->
+    ?visible_in_data_sources:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -74,6 +103,10 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    traffic_anomalies:List_result_traffic_anomalies_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] parameter of {!val-list}. *)
@@ -192,6 +225,21 @@ Example: [UNVERIFIED]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?asn_details:List_result_traffic_anomalies_item_asn_details.t ->
+    ?end_date:string ->
+    ?location_details:List_result_traffic_anomalies_item_asn_details_location.t ->
+    ?origin_details:List_result_traffic_anomalies_item_origin_details.t ->
+    ?outage_id:string ->
+    start_date:string ->
+    status:string ->
+    type_:string ->
+    uuid:string ->
+    ?visible_in_data_sources:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -200,6 +248,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : traffic_anomaly:Get_result_traffic_anomaly.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

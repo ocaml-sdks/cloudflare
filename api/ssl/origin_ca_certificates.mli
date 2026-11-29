@@ -73,6 +73,19 @@ Example: [2024-09-06T18:43:47.928893Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?certificate:string ->
+    ?csr:string ->
+    ?expires_on:string ->
+    ?hostnames:string list ->
+    ?id:string ->
+    ?request_type:Request_type.t ->
+    ?requested_validity:float ->
+    ?revoked_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -110,6 +123,16 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    csr:string ->
+    hostnames:string list ->
+    request_type:Request_type.t ->
+    ?requested_validity:float ->
+    ?zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result] member of {!Certificate_revoke_response.t}. *)
@@ -127,6 +150,9 @@ Example: [2024-09-06T18:43:47.928893Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?revoked_at:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -135,6 +161,9 @@ module Certificate_revoke_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?result:Certificate_revoke_response_result.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -34,6 +34,21 @@ Example: [1.0.0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?device_id:string ->
+    ?device_name:string ->
+    ?eligible:bool ->
+    ?ineligible_reason:string ->
+    ?person_email:string ->
+    ?platform:string ->
+    ?registration_id:string ->
+    ?status:string ->
+    ?timestamp:string ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -45,6 +60,9 @@ module Commands_devices_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?devices:Commands_devices_response_devices_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

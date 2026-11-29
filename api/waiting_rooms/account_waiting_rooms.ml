@@ -15,6 +15,8 @@ module Additional_routes_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?host ?path () = { host; path }
 end
 
 module Cookie_attributes_samesite = struct
@@ -76,6 +78,8 @@ module Cookie_attributes = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secure)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?samesite ?secure () = { samesite; secure }
 end
 
 module Default_template_language = struct
@@ -447,6 +451,42 @@ module Waitingroom = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.turnstile_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?additional_routes ?cookie_attributes ?cookie_suffix ?created_on
+      ?custom_page_html ?default_template_language ?description
+      ?disable_session_renewal ?enabled_origin_commands ?host ?id
+      ?json_response_enabled ?modified_on ?name ?new_users_per_minute
+      ?next_event_prequeue_start_time ?next_event_start_time ?path ?queue_all
+      ?queueing_method ?queueing_status_code ?session_duration ?suspended
+      ?total_active_users ?turnstile_action ?turnstile_mode () =
+    {
+      additional_routes;
+      cookie_attributes;
+      cookie_suffix;
+      created_on;
+      custom_page_html;
+      default_template_language;
+      description;
+      disable_session_renewal;
+      enabled_origin_commands;
+      host;
+      id;
+      json_response_enabled;
+      modified_on;
+      name;
+      new_users_per_minute;
+      next_event_prequeue_start_time;
+      next_event_start_time;
+      path;
+      queue_all;
+      queueing_method;
+      queueing_status_code;
+      session_duration;
+      suspended;
+      total_active_users;
+      turnstile_action;
+      turnstile_mode;
+    }
 end
 
 module List_account_or_zone = struct

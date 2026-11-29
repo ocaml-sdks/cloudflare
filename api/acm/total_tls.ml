@@ -44,6 +44,9 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validity_period)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?certificate_authority ?enabled ?validity_period () =
+    { certificate_authority; enabled; validity_period }
 end
 
 module Edit_body = struct
@@ -62,7 +65,12 @@ module Edit_body = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?certificate_authority ~enabled () =
+    { certificate_authority; enabled }
 end
+
+module Edit_result = Get_result
 
 let get ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -90,5 +98,5 @@ let edit ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()

@@ -79,6 +79,22 @@ module Watermarks = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?downloaded_from ?height ?name ?opacity ?padding ?position
+      ?scale ?size ?uid ?width () =
+    {
+      created;
+      downloaded_from;
+      height;
+      name;
+      opacity;
+      padding;
+      position;
+      scale;
+      size;
+      uid;
+      width;
+    }
 end
 
 module Create_body = struct
@@ -114,6 +130,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?opacity ?padding ?position ?scale ?url () =
+    { name; opacity; padding; position; scale; url }
 end
 
 module Create_multipart_body = struct
@@ -158,6 +177,9 @@ module Create_multipart_body = struct
         | None -> []);
         [ ("file", r.file) ];
       ]
+
+  let make ~file ?name ?opacity ?padding ?position ?scale () =
+    { file; name; opacity; padding; position; scale }
 end
 
 let list ~account_id () =
@@ -206,7 +228,7 @@ let create_multipart ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Watermarks.jsont))
     ()
 
-let get ~identifier ~account_id () =
+let get ~account_id ~identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -221,7 +243,7 @@ let get ~identifier ~account_id () =
          (Cloudflare_runtime.result_jsont Watermarks.jsont))
     ()
 
-let delete ~identifier ~account_id () =
+let delete ~account_id ~identifier () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

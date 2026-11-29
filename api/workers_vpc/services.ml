@@ -10,6 +10,8 @@ module Network = struct
     |> Jsont.Object.mem "tunnel_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~tunnel_id () = { tunnel_id }
 end
 
 module I_pv4_host = struct
@@ -21,6 +23,8 @@ module I_pv4_host = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv4)
     |> Jsont.Object.mem "network" Network.jsont ~enc:(fun (r : t) -> r.network)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ipv4 ~network () = { ipv4; network }
 end
 
 module I_pv6_host = struct
@@ -32,6 +36,8 @@ module I_pv6_host = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv6)
     |> Jsont.Object.mem "network" Network.jsont ~enc:(fun (r : t) -> r.network)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ipv6 ~network () = { ipv6; network }
 end
 
 module Dual_stack_host = struct
@@ -46,6 +52,8 @@ module Dual_stack_host = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv6)
     |> Jsont.Object.mem "network" Network.jsont ~enc:(fun (r : t) -> r.network)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ipv4 ~ipv6 ~network () = { ipv4; ipv6; network }
 end
 
 module Resolver_network = struct
@@ -61,6 +69,8 @@ module Resolver_network = struct
     |> Jsont.Object.mem "tunnel_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?resolver_ips ~tunnel_id () = { resolver_ips; tunnel_id }
 end
 
 module Hostname_host = struct
@@ -74,6 +84,8 @@ module Hostname_host = struct
     |> Jsont.Object.mem "resolver_network" Resolver_network.jsont
          ~enc:(fun (r : t) -> r.resolver_network)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hostname ~resolver_network () = { hostname; resolver_network }
 end
 
 module Service_host = struct
@@ -145,6 +157,10 @@ module Api_tls_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_certificate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cert_verification_mode ?certificate_authority ?client_certificate ()
+      =
+    { cert_verification_mode; certificate_authority; client_certificate }
 end
 
 module Service_type = struct
@@ -217,6 +233,20 @@ module Http_service_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.https_port)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~host ~name ?service_id ?tls_settings ~type_ ?updated_at
+      ?http_port ?https_port () =
+    {
+      created_at;
+      host;
+      name;
+      service_id;
+      tls_settings;
+      type_;
+      updated_at;
+      http_port;
+      https_port;
+    }
 end
 
 module Tcp_service_config_app_protocol = struct
@@ -298,6 +328,20 @@ module Tcp_service_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tcp_port)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~host ~name ?service_id ?tls_settings ~type_ ?updated_at
+      ?app_protocol ?tcp_port () =
+    {
+      created_at;
+      host;
+      name;
+      service_id;
+      tls_settings;
+      type_;
+      updated_at;
+      app_protocol;
+      tcp_port;
+    }
 end
 
 module Service_config = struct

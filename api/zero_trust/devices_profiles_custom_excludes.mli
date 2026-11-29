@@ -23,6 +23,9 @@ Example: [Exclude testing domains from the tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel.t}. *)
@@ -40,6 +43,9 @@ Example: [*.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -68,6 +74,9 @@ Example: [Exclude testing domains from the tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_request.t}. *)
@@ -85,6 +94,9 @@ Example: [*.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -105,8 +117,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  policy_id:string ->
   account_id:string ->
+  policy_id:string ->
   unit ->
   Split_tunnel.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Get the Split Tunnel exclude list for a device settings profile.
@@ -116,8 +128,8 @@ Fetches the list of routes excluded from the WARP client's tunnel for a specific
 {b Request:} [GET /accounts/{account_id}/devices/policy/{policy_id}/exclude] *)
 
 val update :
-  policy_id:string ->
   account_id:string ->
+  policy_id:string ->
   body:Split_tunnel_request.t list ->
   unit ->
   Split_tunnel.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -130,8 +142,8 @@ Sets the list of routes excluded from the WARP client's tunnel for a specific de
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
 
 val delete :
-  policy_id:string ->
   account_id:string ->
+  policy_id:string ->
   ?reset_defaults:bool ->
   unit ->
   Split_tunnel.t Cloudflare_runtime.page Cloudflare_runtime.op

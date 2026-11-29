@@ -21,6 +21,17 @@ module List_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kill_chain:float ->
+    ?mitre_attack:string list ->
+    ?mitre_capec:string list ->
+    name:string ->
+    ?shortname:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

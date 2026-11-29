@@ -13,6 +13,8 @@ module Priority_list = struct
     |> Jsont.Object.mem "per_page" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.per_page)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~page ~per_page () = { page; per_page }
 end
 
 module Tlp = struct
@@ -69,6 +71,9 @@ module Priority_item = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~id ~labels ~priority ~requirement ~tlp ~updated () =
+    { created; id; labels; priority; requirement; tlp; updated }
 end
 
 module Priority_edit = struct
@@ -94,6 +99,9 @@ module Priority_edit = struct
          ~enc:(fun (r : t) -> r.requirement)
     |> Jsont.Object.mem "tlp" Tlp.jsont ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~labels ~priority ~requirement ~tlp () =
+    { labels; priority; requirement; tlp }
 end
 
 module Quota = struct
@@ -121,6 +129,9 @@ module Quota = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.remaining)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?anniversary_date ?quarter_anniversary_date ?quota ?remaining () =
+    { anniversary_date; quarter_anniversary_date; quota; remaining }
 end
 
 module Request_status = struct
@@ -235,6 +246,24 @@ module Request_item = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completed ~content ~created ~id ?message_tokens ~priority
+      ?readable_id ~request ?status ~summary ~tlp ?tokens ~updated () =
+    {
+      completed;
+      content;
+      created;
+      id;
+      message_tokens;
+      priority;
+      readable_id;
+      request;
+      status;
+      summary;
+      tlp;
+      tokens;
+      updated;
+    }
 end
 
 let list ~account_id ~body () =

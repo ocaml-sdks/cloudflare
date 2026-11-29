@@ -61,6 +61,19 @@ module Permission_group_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category ?deprecated ?description ?editable ?eol_at ?label ?scopes
+      ?visibility () =
+    {
+      category;
+      deprecated;
+      description;
+      editable;
+      eol_at;
+      label;
+      scopes;
+      visibility;
+    }
 end
 
 module Permission_group = struct
@@ -82,6 +95,8 @@ module Permission_group = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?meta ?name () = { id; meta; name }
 end
 
 let list ~account_id ?id ?name ?label ?page ?per_page () =

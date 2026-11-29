@@ -13,6 +13,8 @@ module List_item_public_endpoint_params_chat_completions_endpoint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disabled () = { disabled }
 end
 
 module List_item_public_endpoint_params_mcp = struct
@@ -28,6 +30,8 @@ module List_item_public_endpoint_params_mcp = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?disabled () = { description; disabled }
 end
 
 module List_item_public_endpoint_params_rate_limit_technique = struct
@@ -70,6 +74,9 @@ module List_item_public_endpoint_params_rate_limit = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.technique)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?period_ms ?requests ?technique () =
+    { period_ms; requests; technique }
 end
 
 module List_item_public_endpoint_params_search_endpoint = struct
@@ -82,6 +89,8 @@ module List_item_public_endpoint_params_search_endpoint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disabled () = { disabled }
 end
 
 module List_item_public_endpoint_params = struct
@@ -158,6 +167,21 @@ module List_item_public_endpoint_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorized_hosts ?chat_completions_endpoint ?custom_domains
+      ?default_domain_enabled ?enabled ?instances_allowed ?mcp ?rate_limit
+      ?search_endpoint () =
+    {
+      authorized_hosts;
+      chat_completions_endpoint;
+      custom_domains;
+      default_domain_enabled;
+      enabled;
+      instances_allowed;
+      mcp;
+      rate_limit;
+      search_endpoint;
+    }
 end
 
 module List_item = struct
@@ -195,6 +219,16 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_endpoint_params)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?description ~name ?public_endpoint_id
+      ?public_endpoint_params () =
+    {
+      created_at;
+      description;
+      name;
+      public_endpoint_id;
+      public_endpoint_params;
+    }
 end
 
 module Create_body_public_endpoint_params = struct
@@ -271,6 +305,21 @@ module Create_body_public_endpoint_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorized_hosts ?chat_completions_endpoint ?custom_domains
+      ?default_domain_enabled ?enabled ?instances_allowed ?mcp ?rate_limit
+      ?search_endpoint () =
+    {
+      authorized_hosts;
+      chat_completions_endpoint;
+      custom_domains;
+      default_domain_enabled;
+      enabled;
+      instances_allowed;
+      mcp;
+      rate_limit;
+      search_endpoint;
+    }
 end
 
 module Create_body = struct
@@ -294,6 +343,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_endpoint_params)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~name ?public_endpoint_params () =
+    { description; name; public_endpoint_params }
 end
 
 module Create_result = struct
@@ -331,7 +383,19 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_endpoint_params)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?description ~name ?public_endpoint_id
+      ?public_endpoint_params () =
+    {
+      created_at;
+      description;
+      name;
+      public_endpoint_id;
+      public_endpoint_params;
+    }
 end
+
+module Get_result = Create_result
 
 module Update_body_public_endpoint_params = struct
   type t = {
@@ -407,6 +471,21 @@ module Update_body_public_endpoint_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorized_hosts ?chat_completions_endpoint ?custom_domains
+      ?default_domain_enabled ?enabled ?instances_allowed ?mcp ?rate_limit
+      ?search_endpoint () =
+    {
+      authorized_hosts;
+      chat_completions_endpoint;
+      custom_domains;
+      default_domain_enabled;
+      enabled;
+      instances_allowed;
+      mcp;
+      rate_limit;
+      search_endpoint;
+    }
 end
 
 module Update_body = struct
@@ -427,7 +506,12 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_endpoint_params)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?public_endpoint_params () =
+    { description; public_endpoint_params }
 end
+
+module Update_result = Create_result
 
 let list ~account_id ?page ?per_page ?search () =
   Cloudflare_runtime.make ~meth:`GET
@@ -482,7 +566,7 @@ let get ~account_id ~name () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let update ~account_id ~name ~body () =
@@ -498,7 +582,7 @@ let update ~account_id ~name ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~name () =

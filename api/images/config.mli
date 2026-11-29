@@ -23,6 +23,10 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?flexible_variants:bool -> ?preserve_content_credentials:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings to change. Settings omitted from the request are left unchanged. *)
@@ -40,6 +44,10 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?flexible_variants:bool -> ?preserve_content_credentials:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

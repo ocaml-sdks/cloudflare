@@ -104,6 +104,21 @@ module Policy_audit_entry = struct
     |> Jsont.Object.mem "trigger" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.trigger)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~balance_cents ~billing_period_end ~billing_period_start
+      ~created_at ~policy_version ~reason ~source ~threshold_cents ~trigger () =
+    {
+      action;
+      balance_cents;
+      billing_period_end;
+      billing_period_start;
+      created_at;
+      policy_version;
+      reason;
+      source;
+      threshold_cents;
+      trigger;
+    }
 end
 
 module List_period = struct

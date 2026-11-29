@@ -42,6 +42,18 @@ Example: [2014-01-02T02:20:00.123Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?creator:string ->
+    ?filename:string ->
+    ?id:string ->
+    ?meta:Jsont.json ->
+    ?require_signed_ur_ls:bool ->
+    ?uploaded:string ->
+    ?variants:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [count] member of {!Images_stats.t}. *)
@@ -59,6 +71,9 @@ Example: [1000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?allowed:float -> ?current:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-stats}. *)
@@ -67,6 +82,9 @@ module Images_stats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?count:Images_stats_count.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -84,6 +102,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?creator:string ->
+    ?metadata:Jsont.json ->
+    ?require_signed_ur_ls:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -98,6 +124,9 @@ Example: [iD0bxlWFSVUWsDHbzIqvDkgBW4otifAAuGXLz1n8BQA]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?continuation_token:string -> ?images:Image.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sorting order by upload time *)
@@ -132,6 +161,9 @@ Example: [https://upload.imagedelivery.net/FxUufywByo0m2v3xhKSiU8/e22e9e6b-c02b-
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?upload_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}.
@@ -171,6 +203,17 @@ Example: [https://example.com/path/to/logo.png]. *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    ?creator:string ->
+    ?file:Cloudflare_runtime.Multipart.file ->
+    ?id:string ->
+    ?metadata:Jsont.json ->
+    ?require_signed_ur_ls:bool ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-direct_upload}.
@@ -208,6 +251,16 @@ Example: [true]. *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    ?creator:string ->
+    ?expiry:string ->
+    ?id:string ->
+    ?metadata:Jsont.json ->
+    ?require_signed_ur_ls:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -241,7 +294,7 @@ Fetch image statistics details for Cloudflare Images. The returned statistics de
 @param account_id Account identifier tag. *)
 
 val get :
-  image_id:string -> account_id:string -> unit -> Image.t Cloudflare_runtime.op
+  account_id:string -> image_id:string -> unit -> Image.t Cloudflare_runtime.op
 (** Image details.
 
 Fetch details for a CF Images image.
@@ -250,13 +303,13 @@ Fetch details for a CF Images image.
 
 {b Accepted API token permissions} (at least one required){b :} Images Metadata Read, Images Read, Images Write.
 
-@param image_id Image unique identifier.
+@param account_id Account identifier tag.
 
-@param account_id Account identifier tag. *)
+@param image_id Image unique identifier. *)
 
 val edit :
-  image_id:string ->
   account_id:string ->
+  image_id:string ->
   body:Image_patch_request.t ->
   unit ->
   Image.t Cloudflare_runtime.op
@@ -268,12 +321,12 @@ Update a CF Images image's metadata, creator, or access control. On access contr
 
 {b Accepted API token permissions} (at least one required){b :} Images Write.
 
-@param image_id Image unique identifier.
+@param account_id Account identifier tag.
 
-@param account_id Account identifier tag. *)
+@param image_id Image unique identifier. *)
 
 val delete :
-  image_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> image_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete image.
 
 Delete an image on Cloudflare Images. On success, all copies of the image are deleted and purged from cache.
@@ -282,12 +335,12 @@ Delete an image on Cloudflare Images. On success, all copies of the image are de
 
 {b Accepted API token permissions} (at least one required){b :} Images Write.
 
-@param image_id Image unique identifier.
+@param account_id Account identifier tag.
 
-@param account_id Account identifier tag. *)
+@param image_id Image unique identifier. *)
 
 val get_blob :
-  image_id:string -> account_id:string -> unit -> string Cloudflare_runtime.op
+  account_id:string -> image_id:string -> unit -> string Cloudflare_runtime.op
 (** Download image.
 
 Download an image from CF Images. For most images this will be the originally uploaded file. For larger images it can be a near-lossless version of the original.
@@ -296,9 +349,9 @@ Download an image from CF Images. For most images this will be the originally up
 
 {b Accepted API token permissions} (at least one required){b :} Images Metadata Read, Images Read, Images Write.
 
-@param image_id Image unique identifier.
+@param account_id Account identifier tag.
 
-@param account_id Account identifier tag. *)
+@param image_id Image unique identifier. *)
 
 val list :
   account_id:string ->

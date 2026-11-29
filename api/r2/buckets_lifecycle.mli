@@ -14,6 +14,9 @@ module Lifecycle_age_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : max_age:int -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Transition to abort ongoing multipart uploads. *)
@@ -25,6 +28,9 @@ module Lifecycle_rule_abort_multipart_uploads_transition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?condition:Lifecycle_age_condition.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Conditions that apply to all transitions of this rule. *)
@@ -36,6 +42,9 @@ module Lifecycle_rule_conditions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : prefix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Condition for lifecycle transitions to apply after an object reaches an age in seconds. *)
@@ -44,6 +53,9 @@ module Lifecycle_age_condition_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : max_age:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Condition for lifecycle transitions to apply on a specific date. *)
@@ -52,6 +64,9 @@ module Lifecycle_date_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : date:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [condition] member of {!Lifecycle_rule_delete_objects_transition.t}. *)
@@ -67,6 +82,9 @@ module Lifecycle_rule_delete_objects_transition_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Transition to delete objects. *)
@@ -77,6 +95,10 @@ module Lifecycle_rule_delete_objects_transition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?condition:Lifecycle_rule_delete_objects_transition_condition.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [storageClassTransitions] member of {!Lifecycle_rule.t}. *)
@@ -88,6 +110,13 @@ module Lifecycle_storage_transition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    condition:Lifecycle_rule_delete_objects_transition_condition.t ->
+    storage_class:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Lifecycle_config.t}. *)
@@ -112,6 +141,18 @@ Example: [Expire all objects older than 24 hours]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?abort_multipart_uploads_transition:
+      Lifecycle_rule_abort_multipart_uploads_transition.t ->
+    conditions:Lifecycle_rule_conditions.t ->
+    ?delete_objects_transition:Lifecycle_rule_delete_objects_transition.t ->
+    enabled:bool ->
+    id:string ->
+    ?storage_class_transitions:Lifecycle_storage_transition.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -120,6 +161,9 @@ module Lifecycle_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rules:Lifecycle_rule.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cf-r2-jurisdiction] parameter of {!val-get}. *)
@@ -148,6 +192,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rules:Lifecycle_rule.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -155,8 +202,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
   unit ->
   Lifecycle_config.t Cloudflare_runtime.op
@@ -166,15 +213,15 @@ Get object lifecycle rules for a bucket.
 
 {b Request:} [GET /accounts/{account_id}/r2/buckets/{bucket_name}/lifecycle]
 
-@param bucket_name Name of the bucket.
-
 @param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
 val update :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
   body:Update_body.t ->
   unit ->
@@ -185,8 +232,8 @@ Replaces the object lifecycle rules for an R2 bucket. Rules match object-key pre
 
 {b Request:} [PUT /accounts/{account_id}/r2/buckets/{bucket_name}/lifecycle]
 
-@param bucket_name Name of the bucket.
-
 @param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)

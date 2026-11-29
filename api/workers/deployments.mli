@@ -23,6 +23,10 @@ Example: [deployment]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?workers_message:string -> ?workers_triggered_by:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Deployment_code_update_strategy.t}. *)
@@ -33,10 +37,13 @@ module Deployment_code_update_strategy_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Deployment_code_update_strategy.t}. *)
-module Deployment_code_update_strategy_2 : sig
+module Deployment_code_update_strategy_with_max_delay : sig
   type t = {
     max_delay : float option;
         (** Set the maximum number of seconds to wait before forcing the update. When omitted, the default maximum delay applies. *)
@@ -46,13 +53,16 @@ module Deployment_code_update_strategy_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?max_delay:float -> mode:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies. *)
 module Deployment_code_update_strategy : sig
   type t =
     | Deployment_code_update_strategy_1 of Deployment_code_update_strategy_1.t
-    | Deployment_code_update_strategy_2 of Deployment_code_update_strategy_2.t
+    | With_max_delay of Deployment_code_update_strategy_with_max_delay.t
     | Json of Jsont.json
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -72,6 +82,9 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : percentage:float -> version_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -102,6 +115,19 @@ module Deployment : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?annotations:Deployment_annotations.t ->
+    ?author_email:string ->
+    ?code_update_strategy:Deployment_code_update_strategy.t ->
+    ?created_on:string ->
+    ?id:string ->
+    ?source:string ->
+    strategy:string ->
+    versions:Deployment_versions_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -110,6 +136,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : deployments:Deployment.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

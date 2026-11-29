@@ -54,6 +54,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    error:string ->
+    resource_id:string ->
+    ?resource_version:int ->
+    ?terminal:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A recipient of a share. The [association_status] field tracks the lifecycle of the shared resources in the recipient account. All recipients are returned by the list endpoint regardless of status; filter client-side if only active recipients are needed. *)
@@ -88,6 +97,17 @@ Example: [2023-09-21T18:56:32.624632Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    association_status:Recipient_association_status.t ->
+    created:string ->
+    id:string ->
+    modified:string ->
+    ?resources:Share_recipient_resource_object.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify the account receiving the share using [recipient_account_id]. The legacy field [account_id] is accepted as a synonym during the deprecation period (see [x-sunset] on that field). *)
@@ -107,6 +127,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?account_id:string -> ?recipient_account_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -61,6 +61,19 @@ module Indicator_feed_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?description ?id ?is_attributable ?is_downloadable
+      ?is_public ?modified_on ?name () =
+    {
+      created_on;
+      description;
+      id;
+      is_attributable;
+      is_downloadable;
+      is_public;
+      modified_on;
+      name;
+    }
 end
 
 module Create_feed = struct
@@ -76,6 +89,8 @@ module Create_feed = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?name () = { description; name }
 end
 
 module Last_upload_summary_persisted = struct
@@ -125,6 +140,17 @@ module Last_upload_summary_persisted = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.urls_removed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?domains_added ?domains_removed ?ips_added ?ips_removed ?urls_added
+      ?urls_removed () =
+    {
+      domains_added;
+      domains_removed;
+      ips_added;
+      ips_removed;
+      urls_added;
+      urls_removed;
+    }
 end
 
 module Last_upload_summary_skipped = struct
@@ -148,6 +174,9 @@ module Last_upload_summary_skipped = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.invalid_indicators)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowlisted_domains ?expired_indicators ?invalid_indicators () =
+    { allowlisted_domains; expired_indicators; invalid_indicators }
 end
 
 module Last_upload_summary_uploaded = struct
@@ -166,6 +195,8 @@ module Last_upload_summary_uploaded = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?domains ?ips ?urls () = { domains; ips; urls }
 end
 
 module Last_upload_summary = struct
@@ -191,6 +222,8 @@ module Last_upload_summary = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?persisted ?skipped ?uploaded () = { persisted; skipped; uploaded }
 end
 
 module Indicator_feed_metadata_latest_upload_status = struct
@@ -318,6 +351,25 @@ module Indicator_feed_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provider_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?description ?id ?is_attributable ?is_downloadable
+      ?is_public ?last_upload_summary ?latest_upload_error ?latest_upload_status
+      ?modified_on ?name ?provider_id ?provider_name () =
+    {
+      created_on;
+      description;
+      id;
+      is_attributable;
+      is_downloadable;
+      is_public;
+      last_upload_summary;
+      latest_upload_error;
+      latest_upload_status;
+      modified_on;
+      name;
+      provider_id;
+      provider_name;
+    }
 end
 
 module Update_public_field_request = struct
@@ -349,6 +401,9 @@ module Update_public_field_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?is_attributable ?is_downloadable ?is_public ?name () =
+    { description; is_attributable; is_downloadable; is_public; name }
 end
 
 let list ~account_id () =

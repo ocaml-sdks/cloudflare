@@ -78,6 +78,19 @@ Example: [ipfs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?description:string ->
+    ?dnslink:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?status:Status.t ->
+    ?target:Target.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -103,6 +116,15 @@ Example: [ipfs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?dnslink:string ->
+    name:string ->
+    target:Target.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -120,6 +142,9 @@ Example: [/ipns/onboarding.ipfs.cloudflare.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> ?dnslink:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -133,6 +158,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -173,8 +201,8 @@ Creates a new Web3 hostname for serving decentralized web content.
 @param zone_id Specify the identifier of the hostname. *)
 
 val get :
-  identifier:string ->
   zone_id:string ->
+  identifier:string ->
   unit ->
   Web3_hostname.t Cloudflare_runtime.op
 (** Web3 Hostname Details.
@@ -187,13 +215,13 @@ Retrieves details for a specific Web3 hostname, including its target gateway and
 
 {b Plans:} business, enterprise, free, pro.
 
-@param identifier Specify the identifier of the hostname.
+@param zone_id Specify the identifier of the hostname.
 
-@param zone_id Specify the identifier of the hostname. *)
+@param identifier Specify the identifier of the hostname. *)
 
 val edit :
-  identifier:string ->
   zone_id:string ->
+  identifier:string ->
   body:Modify_request.t ->
   unit ->
   Web3_hostname.t Cloudflare_runtime.op
@@ -207,13 +235,13 @@ Updates a Web3 hostname configuration.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param identifier Specify the identifier of the hostname.
+@param zone_id Specify the identifier of the hostname.
 
-@param zone_id Specify the identifier of the hostname. *)
+@param identifier Specify the identifier of the hostname. *)
 
 val delete :
-  identifier:string ->
   zone_id:string ->
+  identifier:string ->
   unit ->
   Delete_result.t option Cloudflare_runtime.op
 (** Delete Web3 Hostname.
@@ -226,9 +254,9 @@ Deletes a Web3 hostname and its configuration from the zone.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param identifier Specify the identifier of the hostname.
+@param zone_id Specify the identifier of the hostname.
 
-@param zone_id Specify the identifier of the hostname. *)
+@param identifier Specify the identifier of the hostname. *)
 
 (** {1 Subgroups} *)
 

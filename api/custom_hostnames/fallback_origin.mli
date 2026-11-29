@@ -58,6 +58,16 @@ Example: [2020-03-16T18:11:23.531995Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?errors:string list ->
+    ?origin:string ->
+    ?status:Status_4.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -71,6 +81,9 @@ Example: [fallback.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : origin:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

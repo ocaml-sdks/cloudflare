@@ -30,6 +30,15 @@ Example: [201.5ms]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?failure_reason:string ->
+    ?healthy:bool ->
+    ?response_code:float ->
+    ?rtt:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [origins] member of {!Get_result_pop_health.t}. *)
@@ -38,6 +47,9 @@ module Origin_health : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ip:Origin_health_ip.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** List of regions and associated health status. *)
@@ -52,6 +64,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?healthy:bool -> ?origins:Origin_health.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A list of regions from which to run health checks. Null means every Cloudflare data center. *)
@@ -67,6 +82,9 @@ Example: [17b5962d775c646f3f9725cbc7a53df4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?pool_id:string -> ?pop_health:Get_result_pop_health.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

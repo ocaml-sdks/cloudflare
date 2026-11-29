@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-let purge ~project_name ~account_id () =
+let purge ~account_id ~project_name () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

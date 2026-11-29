@@ -25,6 +25,9 @@ module Stats_response = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.total_rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~pending_approvals ~rules_by_namespace ~total_rules () =
+    { pending_approvals; rules_by_namespace; total_rules }
 end
 
 let get ~account_id () =

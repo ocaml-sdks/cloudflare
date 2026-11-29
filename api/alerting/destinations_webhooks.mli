@@ -68,6 +68,19 @@ Example: [https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?id:string ->
+    ?last_failure:string ->
+    ?last_success:string ->
+    ?name:string ->
+    ?secret:string ->
+    ?type_:Components_schemas_type.t ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -87,6 +100,9 @@ Example: [https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> ?secret:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -100,6 +116,9 @@ Example: [f174e90afafe4643bbbc4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -113,7 +132,13 @@ Example: [Slack Webhook]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -169,11 +194,11 @@ Get details for a single webhooks destination.
 @param webhook_id The unique identifier of a webhook *)
 
 val update :
-  webhook_id:string ->
   account_id:string ->
+  webhook_id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update a webhook.
 
 Update a webhook destination. Only [name] can be updated. [url] and [secret] are immutable; to change them, delete the webhook and create a new one.
@@ -184,12 +209,12 @@ Update a webhook destination. Only [name] can be updated. [url] and [secret] are
 
 {b Plans:} business, enterprise, pro.
 
-@param webhook_id The unique identifier of a webhook
+@param account_id The account id
 
-@param account_id The account id *)
+@param webhook_id The unique identifier of a webhook *)
 
 val delete :
-  webhook_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> webhook_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a webhook.
 
 Delete a configured webhook destination.
@@ -200,6 +225,6 @@ Delete a configured webhook destination.
 
 {b Plans:} business, enterprise, pro.
 
-@param webhook_id The unique identifier of a webhook
+@param account_id The account id
 
-@param account_id The account id *)
+@param webhook_id The unique identifier of a webhook *)

@@ -11,6 +11,8 @@ module Retention_flag = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.flag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?flag () = { flag }
 end
 
 let get ~zone_id () =

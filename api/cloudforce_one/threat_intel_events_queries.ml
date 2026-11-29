@@ -88,6 +88,25 @@ module List_response_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.user_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~alert_enabled ~alert_rollup_enabled ~created_at
+      ?custom_threat_feed_id ~id ~name ~query_json ~rule_enabled ?rule_list_id
+      ?rule_scope ~updated_at ~user_email () =
+    {
+      account_id;
+      alert_enabled;
+      alert_rollup_enabled;
+      created_at;
+      custom_threat_feed_id;
+      id;
+      name;
+      query_json;
+      rule_enabled;
+      rule_list_id;
+      rule_scope;
+      updated_at;
+      user_email;
+    }
 end
 
 module Create_body = struct
@@ -136,6 +155,17 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rule_scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alert_enabled ?alert_rollup_enabled ~name ~query_json ?rule_enabled
+      ?rule_scope () =
+    {
+      alert_enabled;
+      alert_rollup_enabled;
+      name;
+      query_json;
+      rule_enabled;
+      rule_scope;
+    }
 end
 
 module Create_response = struct
@@ -224,7 +254,28 @@ module Create_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.user_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~alert_enabled ~alert_rollup_enabled ~created_at
+      ?custom_threat_feed_id ~id ~name ~query_json ~rule_enabled ?rule_list_id
+      ?rule_scope ~updated_at ~user_email () =
+    {
+      account_id;
+      alert_enabled;
+      alert_rollup_enabled;
+      created_at;
+      custom_threat_feed_id;
+      id;
+      name;
+      query_json;
+      rule_enabled;
+      rule_list_id;
+      rule_scope;
+      updated_at;
+      user_email;
+    }
 end
+
+module Get_response = Create_response
 
 module Replace_body = struct
   type t = {
@@ -273,7 +324,22 @@ module Replace_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rule_scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alert_enabled ?alert_rollup_enabled ?name ?query_json ?rule_enabled
+      ?rule_scope () =
+    {
+      alert_enabled;
+      alert_rollup_enabled;
+      name;
+      query_json;
+      rule_enabled;
+      rule_scope;
+    }
 end
+
+module Replace_response = Create_response
+module Update_body = Replace_body
+module Update_response = Create_response
 
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -309,7 +375,7 @@ let get ~account_id ~query_id () =
            "/cloudforce-one/events/queries/";
            Cloudflare_runtime.path_segment (Stdlib.string_of_int query_id);
          ])
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
 let replace ~account_id ~query_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -322,7 +388,7 @@ let replace ~account_id ~query_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.string_of_int query_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Replace_response.jsont) ()
 
 let update ~account_id ~query_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
@@ -334,8 +400,8 @@ let update ~account_id ~query_id ~body () =
            "/cloudforce-one/events/queries/";
            Cloudflare_runtime.path_segment (Stdlib.string_of_int query_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
 
 let delete ~account_id ~query_id () =
   Cloudflare_runtime.make ~meth:`DELETE

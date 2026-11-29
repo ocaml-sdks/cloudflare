@@ -25,7 +25,20 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    grant_trust_to_all_accounts_in_org:bool ->
+    ?trusting_accounts:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Replace_body = Get_result
+(** Request body of {!val-replace}. *)
+
+module Replace_result = Get_result
+(** Response of {!val-replace}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -44,7 +57,20 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?grant_trust_to_all_accounts_in_org:bool ->
+    ?trusting_accounts:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Get_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -63,9 +89,9 @@ Returns the trust settings for your Zero Trust organization.
 
 val replace :
   account_id:string ->
-  body:Get_result.t ->
+  body:Replace_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Replace_result.t Cloudflare_runtime.op
 (** Replace Zero Trust organization trust settings.
 
 Replaces the trust settings for your Zero Trust organization.
@@ -80,7 +106,7 @@ val update :
   account_id:string ->
   body:Update_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update Zero Trust organization trust settings.
 
 Updates the trust settings for your Zero Trust organization.
@@ -91,7 +117,7 @@ Updates the trust settings for your Zero Trust organization.
 
 @param account_id Identifier. *)
 
-val delete : account_id:string -> unit -> Get_result.t Cloudflare_runtime.op
+val delete : account_id:string -> unit -> Delete_result.t Cloudflare_runtime.op
 (** Delete Zero Trust organization trust settings.
 
 Resets the trust settings for your Zero Trust organization.

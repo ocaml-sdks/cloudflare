@@ -19,6 +19,9 @@ Example: [SELECT ClientIP, RayID FROM http_requests]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?content:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

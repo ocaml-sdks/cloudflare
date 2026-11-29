@@ -55,6 +55,16 @@ Example: [My Own Namespace]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?jurisdiction:Jurisdiction.t ->
+    ?mode:string ->
+    ?supports_url_encoding:bool ->
+    title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Namespace field to sort by ([id] or [title]). *)
@@ -110,6 +120,10 @@ Example: [My Own Namespace]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?jurisdiction:Jurisdiction.t -> ?mode:string -> title:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -123,6 +137,9 @@ Example: [My Own Namespace]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : title:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -171,8 +188,8 @@ Creates a Workers KV namespace in the specified account with the given title. Re
 @param account_id ID of the Cloudflare account that owns the Workers KV namespaces. *)
 
 val get :
-  namespace_id:string ->
   account_id:string ->
+  namespace_id:string ->
   unit ->
   Namespace.t Cloudflare_runtime.op
 (** Get a namespace.
@@ -183,13 +200,13 @@ Returns the Workers KV namespace for the specified account and namespace ID.
 
 {b Accepted API token permissions} (at least one required){b :} Workers KV Storage Metadata Read, Workers KV Storage Write, Workers KV Storage Read.
 
-@param namespace_id ID of the Workers KV namespace.
+@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
 
-@param account_id ID of the Cloudflare account that owns the Workers KV namespaces. *)
+@param namespace_id ID of the Workers KV namespace. *)
 
 val update :
-  namespace_id:string ->
   account_id:string ->
+  namespace_id:string ->
   body:Create_rename_namespace_body.t ->
   unit ->
   Namespace.t Cloudflare_runtime.op
@@ -201,12 +218,12 @@ Changes the title of the specified Workers KV namespace and returns the updated 
 
 {b Accepted API token permissions} (at least one required){b :} Workers KV Storage Write.
 
-@param namespace_id ID of the Workers KV namespace.
+@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
 
-@param account_id ID of the Cloudflare account that owns the Workers KV namespaces. *)
+@param namespace_id ID of the Workers KV namespace. *)
 
 val delete :
-  namespace_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> namespace_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a namespace.
 
 Deletes the specified Workers KV namespace and its stored key-value pairs from the account.
@@ -215,6 +232,6 @@ Deletes the specified Workers KV namespace and its stored key-value pairs from t
 
 {b Accepted API token permissions} (at least one required){b :} Workers KV Storage Write.
 
-@param namespace_id ID of the Workers KV namespace.
+@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
 
-@param account_id ID of the Cloudflare account that owns the Workers KV namespaces. *)
+@param namespace_id ID of the Workers KV namespace. *)

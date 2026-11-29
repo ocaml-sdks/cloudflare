@@ -65,6 +65,9 @@ module Queues_config_rules_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rule_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ?description ?prefix ?suffix ?created_at ?rule_id () =
+    { actions; description; prefix; suffix; created_at; rule_id }
 end
 
 module Queues_config = struct
@@ -88,6 +91,8 @@ module Queues_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?queue_id ?queue_name ?rules () = { queue_id; queue_name; rules }
 end
 
 module Bucket_config = struct
@@ -104,6 +109,8 @@ module Bucket_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.queues)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bucket_name ?queues () = { bucket_name; queues }
 end
 
 module List_cf_r2_jurisdiction = struct
@@ -155,6 +162,9 @@ module Rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suffix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ?description ?prefix ?suffix () =
+    { actions; description; prefix; suffix }
 end
 
 module Update_body = struct
@@ -167,6 +177,8 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~rules () = { rules }
 end
 
 module Delete_body = struct
@@ -179,9 +191,11 @@ module Delete_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rule_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?rule_ids () = { rule_ids }
 end
 
-let list ~bucket_name ~account_id ?cf_r2_jurisdiction () =
+let list ~account_id ~bucket_name ?cf_r2_jurisdiction () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -203,7 +217,7 @@ let list ~bucket_name ~account_id ?cf_r2_jurisdiction () =
          (Cloudflare_runtime.result_jsont Bucket_config.jsont))
     ()
 
-let get ~queue_id ~bucket_name ~account_id ?cf_r2_jurisdiction () =
+let get ~account_id ~bucket_name ~queue_id ?cf_r2_jurisdiction () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -226,7 +240,7 @@ let get ~queue_id ~bucket_name ~account_id ?cf_r2_jurisdiction () =
          (Cloudflare_runtime.result_jsont Queues_config.jsont))
     ()
 
-let update ~queue_id ~bucket_name ~account_id ?cf_r2_jurisdiction ~body () =
+let update ~account_id ~bucket_name ~queue_id ?cf_r2_jurisdiction ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -249,7 +263,7 @@ let update ~queue_id ~bucket_name ~account_id ?cf_r2_jurisdiction ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
 
-let delete ~queue_id ~bucket_name ~account_id ?cf_r2_jurisdiction ~body () =
+let delete ~account_id ~bucket_name ~queue_id ?cf_r2_jurisdiction ~body () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

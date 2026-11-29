@@ -111,6 +111,24 @@ module Impersonation_registry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provenance)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?created_at ?directory_id ?directory_node_id ?email
+      ?external_directory_node_id ?id ?is_email_regex ?last_modified
+      ?modified_at ?name ?provenance () =
+    {
+      comments;
+      created_at;
+      directory_id;
+      directory_node_id;
+      email;
+      external_directory_node_id;
+      id;
+      is_email_regex;
+      last_modified;
+      modified_at;
+      name;
+      provenance;
+    }
 end
 
 module List_order = struct
@@ -225,6 +243,24 @@ module Create_impersonation_registry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provenance)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?created_at ?directory_id ?directory_node_id ?email
+      ?external_directory_node_id ?id ?is_email_regex ?last_modified
+      ?modified_at ?name ?provenance () =
+    {
+      comments;
+      created_at;
+      directory_id;
+      directory_node_id;
+      email;
+      external_directory_node_id;
+      id;
+      is_email_regex;
+      last_modified;
+      modified_at;
+      name;
+      provenance;
+    }
 end
 
 module Update_impersonation_registry = struct
@@ -310,6 +346,24 @@ module Update_impersonation_registry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provenance)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?created_at ?directory_id ?directory_node_id ?email
+      ?external_directory_node_id ?id ?is_email_regex ?last_modified
+      ?modified_at ?name ?provenance () =
+    {
+      comments;
+      created_at;
+      directory_id;
+      directory_node_id;
+      email;
+      external_directory_node_id;
+      id;
+      is_email_regex;
+      last_modified;
+      modified_at;
+      name;
+      provenance;
+    }
 end
 
 module Deleted_impersonation_registry = struct
@@ -320,6 +374,8 @@ module Deleted_impersonation_registry = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?page ?per_page ?search ?order ?direction ?provenance () =

@@ -47,6 +47,22 @@ Example: [Jane Doe]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_seat:bool ->
+    ?active_device_count:float ->
+    ?created_at:string ->
+    ?email:string ->
+    ?gateway_seat:bool ->
+    ?id:string ->
+    ?last_successful_login:string ->
+    ?name:string ->
+    ?seat_uid:string ->
+    ?uid:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -62,6 +78,9 @@ Example: [Jane Doe]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -77,6 +96,9 @@ Example: [Jane Doe]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-revoke}. *)
@@ -102,6 +124,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?devices:bool ->
+    email:string ->
+    ?user_uid:string ->
+    ?warp_session_reauth:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-revoke}. *)
@@ -170,7 +201,7 @@ Creates a new user.
 @param account_id Identifier. *)
 
 val get :
-  user_id:string -> account_id:string -> unit -> Users_2.t Cloudflare_runtime.op
+  account_id:string -> user_id:string -> unit -> Users_2.t Cloudflare_runtime.op
 (** Get a user.
 
 Gets a specific user for an account.
@@ -179,13 +210,13 @@ Gets a specific user for an account.
 
 {b Accepted API token permissions} (at least one required){b :} Access: Users Write, Access: Users Read, Access: Audit Logs Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
 
-@param user_id UUID.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param user_id UUID. *)
 
 val update :
-  user_id:string ->
   account_id:string ->
+  user_id:string ->
   body:Update_body.t ->
   unit ->
   Users_2.t Cloudflare_runtime.op
@@ -197,12 +228,12 @@ Updates a specific user's name for an account. Requires the user's current email
 
 {b Accepted API token permissions} (at least one required){b :} Access: Users Write, Zero Trust: Seats Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
 
-@param user_id UUID.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param user_id UUID. *)
 
 val delete :
-  user_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> user_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a user.
 
 Deletes a specific user for an account. This will also revoke any active seats and tokens for the user.
@@ -211,9 +242,9 @@ Deletes a specific user for an account. This will also revoke any active seats a
 
 {b Accepted API token permissions} (at least one required){b :} Access: Users Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
 
-@param user_id UUID.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param user_id UUID. *)
 
 val revoke :
   account_or_zone:Revoke_account_or_zone.t ->

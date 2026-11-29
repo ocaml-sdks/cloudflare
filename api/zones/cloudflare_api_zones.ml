@@ -14,6 +14,8 @@ module Zone_account = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name () = { id; name }
 end
 
 module Zone_meta = struct
@@ -69,6 +71,18 @@ module Zone_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.step)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cdn_only ?custom_certificate_quota ?dns_only ?foundation_dns
+      ?page_rule_quota ?phishing_detected ?step () =
+    {
+      cdn_only;
+      custom_certificate_quota;
+      dns_only;
+      foundation_dns;
+      page_rule_quota;
+      phishing_detected;
+      step;
+    }
 end
 
 module Zone_owner = struct
@@ -87,6 +101,8 @@ module Zone_owner = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name ?type_ () = { id; name; type_ }
 end
 
 module Zone_plan = struct
@@ -160,6 +176,21 @@ module Zone_plan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.price)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_subscribe ?currency ?externally_managed ?frequency ?id
+      ?is_subscribed ?legacy_discount ?legacy_id ?name ?price () =
+    {
+      can_subscribe;
+      currency;
+      externally_managed;
+      frequency;
+      id;
+      is_subscribed;
+      legacy_discount;
+      legacy_id;
+      name;
+      price;
+    }
 end
 
 module Zone_status = struct
@@ -195,6 +226,8 @@ module Zone_tenant = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name () = { id; name }
 end
 
 module Zone_tenant_unit = struct
@@ -206,6 +239,8 @@ module Zone_tenant_unit = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Type = struct
@@ -370,6 +405,37 @@ module Zone = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verification_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account ?activated_on ?cname_suffix ?(created_on = "")
+      ?(development_mode = 0.) ~id ~meta ?(modified_on = "") ~name
+      ?(name_servers = []) ?original_dnshost ?original_name_servers
+      ?original_registrar ~owner ?paused ?permissions ~plan ?status ?tenant
+      ?tenant_unit ?type_ ?vanity_name_servers ?verification_key () =
+    {
+      account;
+      activated_on;
+      cname_suffix;
+      created_on;
+      development_mode;
+      id;
+      meta;
+      modified_on;
+      name;
+      name_servers;
+      original_dnshost;
+      original_name_servers;
+      original_registrar;
+      owner;
+      paused;
+      permissions;
+      plan;
+      status;
+      tenant;
+      tenant_unit;
+      type_;
+      vanity_name_servers;
+      verification_key;
+    }
 end
 
 module List_status = struct
@@ -472,6 +538,8 @@ module Create_body_account = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Create_body = struct
@@ -492,6 +560,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account ~name ?type_ () = { account; name; type_ }
 end
 
 module Edit_body_plan = struct
@@ -503,6 +573,8 @@ module Edit_body_plan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Edit_body_type = struct
@@ -552,6 +624,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vanity_name_servers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?paused ?plan ?type_ ?vanity_name_servers () =
+    { paused; plan; type_; vanity_name_servers }
 end
 
 module Delete_result = struct
@@ -562,6 +637,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ?name ?status ?type_ ?account_id ?account_name ?page ?per_page ?order

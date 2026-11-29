@@ -14,6 +14,9 @@ module List_result_asn_info_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : asn:int -> country_code:string -> org_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [events] member of {!List_result.t}. *)
@@ -36,6 +39,24 @@ module List_result_events_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    countries:string list ->
+    detected_ts:string ->
+    finished:bool ->
+    id:int ->
+    leak_asn:int ->
+    leak_count:int ->
+    leak_seg:int list ->
+    leak_type:int ->
+    max_ts:string ->
+    min_ts:string ->
+    origin_count:int ->
+    peer_count:int ->
+    prefix_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -47,6 +68,13 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn_info:List_result_asn_info_item.t list ->
+    events:List_result_events_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sorts results by the specified field. *)

@@ -19,6 +19,14 @@ module Stats_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    pending_approvals:float ->
+    rules_by_namespace:float Cloudflare_runtime.String_map.t ->
+    total_rules:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

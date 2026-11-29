@@ -14,6 +14,9 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : created_at:string -> domain:string -> id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -22,6 +25,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domain:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -30,6 +36,9 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domain:string -> id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -38,6 +47,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : deleted:bool -> domain:string -> id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

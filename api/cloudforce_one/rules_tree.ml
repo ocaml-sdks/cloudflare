@@ -22,6 +22,7 @@ module Tree_node = struct
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
   let jsont = Lazy.force self
+  let make ~children ~count ~name ~path () = { children; count; name; path }
 end
 
 module Tree_response = struct
@@ -34,6 +35,8 @@ module Tree_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tree)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~tree () = { tree }
 end
 
 let get ~account_id () =

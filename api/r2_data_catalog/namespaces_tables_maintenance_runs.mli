@@ -74,6 +74,16 @@ module Maintenance_run_operation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    duration_ms:int64 ->
+    ?error_code:int ->
+    ?metrics:Jsont.json ->
+    operation:Maintenance_run_operation_operation.t ->
+    status:Maintenance_run_operation_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Maintenance_run_record.t}. *)
@@ -116,6 +126,22 @@ module Maintenance_run_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?completed_at:string ->
+    configuration_type:Maintenance_run_record_configuration_type.t ->
+    ?customer_message:string ->
+    ?duration_ms:int64 ->
+    operation_results:Maintenance_run_operation.t list ->
+    ?outcome:string ->
+    ?primary_error_code:int ->
+    ?request_id:string ->
+    run_id:int64 ->
+    started_at:string ->
+    status:Maintenance_run_record_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -127,6 +153,10 @@ module Maintenance_runs_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?next_page_token:string -> runs:Maintenance_run_record.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

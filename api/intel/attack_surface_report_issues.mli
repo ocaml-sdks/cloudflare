@@ -41,6 +41,9 @@ Example: [We detected security rules referencing multiple IP addresses directly 
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?detection_method:string -> ?zone_tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [severity] member of {!Issue.t}. *)
@@ -148,6 +151,26 @@ Example: [false_positive]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dismissed:bool ->
+    ?has_extended_context:bool ->
+    ?id:string ->
+    ?issue_class:string ->
+    ?issue_type:Issue_type.t ->
+    ?payload:Issue_payload.t ->
+    ?resolve_link:string ->
+    ?resolve_text:string ->
+    ?severity:Issue_severity.t ->
+    ?since:string ->
+    ?source:Source.t ->
+    ?status:Issue_status.t ->
+    ?subject:string ->
+    ?timestamp:string ->
+    ?user_classification:User_classification.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -170,6 +193,15 @@ Example: [25]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?count:int ->
+    ?issues:Issue.t list ->
+    ?page:int ->
+    ?per_page:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [severity] parameter of {!val-list}. *)
@@ -196,6 +228,9 @@ module Class_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?count:int -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-dismiss}. *)
@@ -204,6 +239,9 @@ module Dismiss_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?dismiss:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

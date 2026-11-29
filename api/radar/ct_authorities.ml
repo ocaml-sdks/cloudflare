@@ -105,6 +105,21 @@ module List_result_certificate_authorities_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.sha256_fingerprint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate_record_type ~country ~country_name ~name ~owner
+      ~parent_name ~parent_sha256_fingerprint ~revocation_status
+      ~sha256_fingerprint () =
+    {
+      certificate_record_type;
+      country;
+      country_name;
+      name;
+      owner;
+      parent_name;
+      parent_sha256_fingerprint;
+      revocation_status;
+      sha256_fingerprint;
+    }
 end
 
 module List_result = struct
@@ -121,6 +136,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.certificate_authorities)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate_authorities () = { certificate_authorities }
 end
 
 module List_format = struct
@@ -195,6 +212,10 @@ module Get_result_certificate_authority_related_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.sha256_fingerprint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate_record_type ~name ~revocation_status ~sha256_fingerprint
+      () =
+    { certificate_record_type; name; revocation_status; sha256_fingerprint }
 end
 
 module Get_result_certificate_authority = struct
@@ -315,6 +336,32 @@ module Get_result_certificate_authority = struct
     |> Jsont.Object.mem "validTo" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.valid_to)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~apple_status ~authority_key_identifier ~certificate_record_type
+      ~chrome_status ~country ~country_name ~microsoft_status ~mozilla_status
+      ~name ~owner ~parent_name ~parent_sha256_fingerprint ~related
+      ~revocation_status ~sha256_fingerprint ~subject_key_identifier ~valid_from
+      ~valid_to () =
+    {
+      apple_status;
+      authority_key_identifier;
+      certificate_record_type;
+      chrome_status;
+      country;
+      country_name;
+      microsoft_status;
+      mozilla_status;
+      name;
+      owner;
+      parent_name;
+      parent_sha256_fingerprint;
+      related;
+      revocation_status;
+      sha256_fingerprint;
+      subject_key_identifier;
+      valid_from;
+      valid_to;
+    }
 end
 
 module Get_result = struct
@@ -327,6 +374,8 @@ module Get_result = struct
          Get_result_certificate_authority.jsont ~enc:(fun (r : t) ->
            r.certificate_authority)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate_authority () = { certificate_authority }
 end
 
 let list ?limit ?offset ?format () =

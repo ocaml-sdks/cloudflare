@@ -114,6 +114,20 @@ module Share_resource_object = struct
     |> Jsont.Object.mem "status" Resource_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~id ~meta ~modified ~resource_account_id ~resource_id
+      ~resource_type ~resource_version ~status () =
+    {
+      created;
+      id;
+      meta;
+      modified;
+      resource_account_id;
+      resource_id;
+      resource_type;
+      resource_version;
+      status;
+    }
 end
 
 module Create_share_resource_request = struct
@@ -138,6 +152,9 @@ module Create_share_resource_request = struct
     |> Jsont.Object.mem "resource_type" Resource_type.jsont ~enc:(fun (r : t) ->
         r.resource_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~resource_account_id ~resource_id ~resource_type () =
+    { meta; resource_account_id; resource_id; resource_type }
 end
 
 module Update_share_resource_request = struct
@@ -148,6 +165,8 @@ module Update_share_resource_request = struct
         { meta })
     |> Jsont.Object.mem "meta" Jsont.json ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta () = { meta }
 end
 
 let list ~account_id ~share_id ?status ?resource_type ?page ?per_page () =

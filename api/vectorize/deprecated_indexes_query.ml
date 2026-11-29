@@ -32,6 +32,9 @@ module Index_query_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.vector)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?filter ?return_metadata ?return_values ?top_k ~vector () =
+    { filter; return_metadata; return_values; top_k; vector }
 end
 
 module Index_query_response_matches_item = struct
@@ -59,6 +62,8 @@ module Index_query_response_matches_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?metadata ?score ?values () = { id; metadata; score; values }
 end
 
 module Index_query_response = struct
@@ -78,6 +83,8 @@ module Index_query_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.matches)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count ?matches () = { count; matches }
 end
 
 let create ~account_id ~index_name ~body () =

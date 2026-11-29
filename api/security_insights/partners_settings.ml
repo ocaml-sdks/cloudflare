@@ -40,6 +40,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resolution_status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ?resolution_status () = { enabled; resolution_status }
 end
 
 module Partner_settings = struct
@@ -50,6 +52,8 @@ module Partner_settings = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
 let get ~account_id ~partner () =

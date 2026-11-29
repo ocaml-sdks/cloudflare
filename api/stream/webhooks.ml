@@ -27,6 +27,9 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified ?notification_url ?notification_url_2 ?secret () =
+    { modified; notification_url; notification_url_2; secret }
 end
 
 module Webhook_request = struct
@@ -34,6 +37,8 @@ module Webhook_request = struct
 
   let jsont = Jsont.json
 end
+
+module Update_result = Get_result
 
 let get ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -61,7 +66,7 @@ let update ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Webhook_request.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id () =

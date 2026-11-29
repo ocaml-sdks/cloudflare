@@ -71,6 +71,18 @@ module Account_settings = struct
          (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.use_account_custom_ns_by_default)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?abuse_contact_email ?access_approval_expiry ?api_access_enabled
+      ?default_nameservers ?enforce_twofactor ?use_account_custom_ns_by_default
+      () =
+    {
+      abuse_contact_email;
+      access_approval_expiry;
+      api_access_enabled;
+      default_nameservers;
+      enforce_twofactor;
+      use_account_custom_ns_by_default;
+    }
 end
 
 module Account_type = struct
@@ -147,6 +159,19 @@ module Account = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ?enterprise_provisioning_status ~id ?name
+      ?provisioning_mode ~settings ?tags ~type_ () =
+    {
+      created_on;
+      enterprise_provisioning_status;
+      id;
+      name;
+      provisioning_mode;
+      settings;
+      tags;
+      type_;
+    }
 end
 
 module Legacy_account_settings = struct
@@ -184,6 +209,15 @@ module Legacy_account_settings = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.use_account_custom_ns_by_default)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_approval_expiry ~api_access_enabled ~enforce_two_factor
+      ~use_account_custom_ns_by_default () =
+    {
+      access_approval_expiry;
+      api_access_enabled;
+      enforce_two_factor;
+      use_account_custom_ns_by_default;
+    }
 end
 
 module Legacy_account = struct
@@ -212,6 +246,10 @@ module Legacy_account = struct
     |> Jsont.Object.mem "settings" Legacy_account_settings.jsont
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_pubname ~account_tag ~account_type ~created_on ~settings ()
+      =
+    { account_pubname; account_tag; account_type; created_on; settings }
 end
 
 module List_item = struct

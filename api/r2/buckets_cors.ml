@@ -50,6 +50,8 @@ module Cors_rule_allowed = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?headers ~methods ~origins () = { headers; methods; origins }
 end
 
 module Cors_rule = struct
@@ -77,6 +79,9 @@ module Cors_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_age_seconds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~allowed ?expose_headers ?id ?max_age_seconds () =
+    { allowed; expose_headers; id; max_age_seconds }
 end
 
 module Get_result = struct
@@ -89,6 +94,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?rules () = { rules }
 end
 
 module Get_cf_r2_jurisdiction = struct
@@ -115,7 +122,9 @@ module Get_cf_r2_jurisdiction = struct
       Jsont.string
 end
 
-let get ~bucket_name ~account_id ?cf_r2_jurisdiction () =
+module Update_body = Get_result
+
+let get ~account_id ~bucket_name ?cf_r2_jurisdiction () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -137,7 +146,7 @@ let get ~bucket_name ~account_id ?cf_r2_jurisdiction () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~bucket_name ~account_id ?cf_r2_jurisdiction ~body () =
+let update ~account_id ~bucket_name ?cf_r2_jurisdiction ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -154,12 +163,12 @@ let update ~bucket_name ~account_id ?cf_r2_jurisdiction ~body () =
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
              Get_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
-    ~body:(Cloudflare_runtime.Json_body (Get_result.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
 
-let delete ~bucket_name ~account_id ?cf_r2_jurisdiction () =
+let delete ~account_id ~bucket_name ?cf_r2_jurisdiction () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

@@ -12,6 +12,8 @@ module Create_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~resources () = { resources }
 end
 
 let create ~account_id ~tunnel_id ~body () =

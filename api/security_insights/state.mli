@@ -23,6 +23,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : recent_dormant_reactivation:bool -> scans_enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -33,6 +36,9 @@ module Update_account_state_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : scans_enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

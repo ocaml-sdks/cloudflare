@@ -62,6 +62,17 @@ module Transformation_output_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?mode:Transformation_output_options_mode.t ->
+    ?audio:bool ->
+    ?time:string ->
+    ?duration:string ->
+    ?image_count:float ->
+    ?format:Transformation_output_options_format.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How the media should be resized to fit the specified dimensions *)
@@ -94,6 +105,14 @@ module Transformation_input_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?fit:Transformation_input_options_fit.t ->
+    ?width:float ->
+    ?height:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [MediaTransformationResult]. *)

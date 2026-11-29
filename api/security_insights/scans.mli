@@ -23,6 +23,9 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : available:int -> used:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The current status of the scan. *)
@@ -59,6 +62,14 @@ Example: [2026-04-13T23:59:59Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    scan_id:string ->
+    started_at:string ->
+    status:Scan_status_response_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -71,6 +82,10 @@ module Scans_list_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    quota:Scan_quota.t -> scans:Scan_status_response.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)
@@ -90,7 +105,7 @@ module List_account_or_zone : sig
   (** JSON codec. *)
 end
 
-(** Type of the [issue_type] member of {!New_scan_request_1.t}. *)
+(** Type of the [issue_type] member of {!New_scan_request_with_issue_type.t}. *)
 module Issue_type : sig
   type t =
     | Compliance_violation
@@ -112,28 +127,34 @@ module Issue_type : sig
 end
 
 (** An alternative of {!New_scan_request.t}. *)
-module New_scan_request_1 : sig
+module New_scan_request_with_issue_type : sig
   type t = { issue_type : Issue_type.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : issue_type:Issue_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!New_scan_request.t}. *)
-module New_scan_request_2 : sig
+module New_scan_request_with_issue_class : sig
   type t = {
     issue_class : string;  (** Example: [always_use_https_not_enabled]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : issue_class:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for starting an on-demand scan. Specify issue_type or issue_class to scope the scan, or provide an empty object to scan all issue types. *)
 module New_scan_request : sig
   type t =
-    | New_scan_request_1 of New_scan_request_1.t
-    | New_scan_request_2 of New_scan_request_2.t
+    | With_issue_type of New_scan_request_with_issue_type.t
+    | With_issue_class of New_scan_request_with_issue_class.t
     | Json of Jsont.json
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -152,6 +173,9 @@ Example: [d5e94e48-504f-4a7f-a8c4-e0dc2e05e5f2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?scan_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

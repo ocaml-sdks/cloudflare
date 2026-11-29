@@ -23,9 +23,12 @@ module Queue_metrics = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.oldest_message_timestamp_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~backlog_bytes ~backlog_count ~oldest_message_timestamp_ms () =
+    { backlog_bytes; backlog_count; oldest_message_timestamp_ms }
 end
 
-let get ~queue_id ~account_id () =
+let get ~account_id ~queue_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

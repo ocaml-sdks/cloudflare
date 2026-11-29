@@ -14,6 +14,9 @@ module Tag_patch : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [source] member of {!Messages_item.t}. *)
@@ -22,6 +25,9 @@ module Messages_item_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?pointer:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Tags_kv_response.t}. *)
@@ -35,6 +41,15 @@ module Messages_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    code:int ->
+    ?documentation_url:string ->
+    message:string ->
+    ?source:Messages_item_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Delete_response.t}. *)
@@ -56,6 +71,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Messages_item.t list ->
+    messages:Messages_item.t list ->
+    success:bool ->
+    result:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Delete_response.t}. *)
@@ -72,6 +96,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Messages_item.t list ->
+    messages:Messages_item.t list ->
+    success:bool ->
+    ?result:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)

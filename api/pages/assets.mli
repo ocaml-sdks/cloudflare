@@ -19,6 +19,9 @@ Example: [text/plain]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : content_type:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-upload}. *)
@@ -40,6 +43,15 @@ Example: [SGVsbG8sIFdvcmxkIQ==]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    base64:bool ->
+    key:string ->
+    metadata:Pages_assets_upload_request_item_metadata.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

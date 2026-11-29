@@ -79,6 +79,9 @@ module Transformation_output_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.format)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mode ?audio ?time ?duration ?image_count ?format () =
+    { mode; audio; time; duration; image_count; format }
 end
 
 module Transformation_input_options_fit = struct
@@ -122,6 +125,8 @@ module Transformation_input_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.height)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fit ?width ?height () = { fit; width; height }
 end
 
 module Result = struct

@@ -15,6 +15,8 @@ module Supported_cloud_region = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.upper_tier_colos)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~upper_tier_colos () = { name; upper_tier_colos }
 end
 
 module Supported_cloud_regions_result = struct
@@ -36,6 +38,8 @@ module Supported_cloud_regions_result = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.vendors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~obtained_codes ~vendors () = { obtained_codes; vendors }
 end
 
 let list_supported ~zone_id () =

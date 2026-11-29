@@ -13,6 +13,8 @@ module Preset_config_max_video_streams = struct
     |> Jsont.Object.mem "mobile" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.mobile)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~desktop ~mobile () = { desktop; mobile }
 end
 
 module Preset_config_media_audio = struct
@@ -29,6 +31,9 @@ module Preset_config_media_audio = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enable_stereo)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enable_high_bitrate ?enable_stereo () =
+    { enable_high_bitrate; enable_stereo }
 end
 
 module Preset_config_media_screenshare_quality = struct
@@ -70,6 +75,8 @@ module Preset_config_media_screenshare = struct
     |> Jsont.Object.mem "quality" Preset_config_media_screenshare_quality.jsont
          ~enc:(fun (r : t) -> r.quality)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~frame_rate ~quality () = { frame_rate; quality }
 end
 
 module Preset_config_media_video_quality = struct
@@ -115,6 +122,9 @@ module Preset_config_media_video = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.simulcast)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~frame_rate ~quality ?simulcast () =
+    { frame_rate; quality; simulcast }
 end
 
 module Preset_config_media = struct
@@ -135,6 +145,8 @@ module Preset_config_media = struct
     |> Jsont.Object.mem "video" Preset_config_media_video.jsont
          ~enc:(fun (r : t) -> r.video)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?audio ~screenshare ~video () = { audio; screenshare; video }
 end
 
 module Preset_config_view_type = struct
@@ -199,6 +211,16 @@ module Preset_config = struct
     |> Jsont.Object.mem "view_type" Preset_config_view_type.jsont
          ~enc:(fun (r : t) -> r.view_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?livestream_viewer_qualities ~max_screenshare_count
+      ~max_video_streams ~media ~view_type () =
+    {
+      livestream_viewer_qualities;
+      max_screenshare_count;
+      max_video_streams;
+      media;
+      view_type;
+    }
 end
 
 module Preset_permissions_chat_private = struct
@@ -218,6 +240,9 @@ module Preset_permissions_chat_private = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~can_receive ~can_send ~files ~text () =
+    { can_receive; can_send; files; text }
 end
 
 module Preset_permissions_chat_public = struct
@@ -233,6 +258,8 @@ module Preset_permissions_chat_public = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~can_send ~files ~text () = { can_send; files; text }
 end
 
 module Preset_permissions_chat = struct
@@ -249,6 +276,8 @@ module Preset_permissions_chat = struct
     |> Jsont.Object.mem "public" Preset_permissions_chat_public.jsont
          ~enc:(fun (r : t) -> r.public)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~private_ ~public () = { private_; public }
 end
 
 module Preset_permissions_connected_meetings = struct
@@ -280,6 +309,14 @@ module Preset_permissions_connected_meetings = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.can_switch_to_parent_meeting)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~can_alter_connected_meetings ~can_switch_connected_meetings
+      ~can_switch_to_parent_meeting () =
+    {
+      can_alter_connected_meetings;
+      can_switch_connected_meetings;
+      can_switch_to_parent_meeting;
+    }
 end
 
 module Preset_permissions_media_audio_can_produce = struct
@@ -312,6 +349,8 @@ module Preset_permissions_media_audio = struct
          Preset_permissions_media_audio_can_produce.jsont ~enc:(fun (r : t) ->
            r.can_produce)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~can_produce () = { can_produce }
 end
 
 module Preset_permissions_media_screenshare_can_produce = struct
@@ -344,6 +383,8 @@ module Preset_permissions_media_screenshare = struct
          Preset_permissions_media_screenshare_can_produce.jsont
          ~enc:(fun (r : t) -> r.can_produce)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~can_produce () = { can_produce }
 end
 
 module Preset_permissions_media_video_can_produce = struct
@@ -376,6 +417,8 @@ module Preset_permissions_media_video = struct
          Preset_permissions_media_video_can_produce.jsont ~enc:(fun (r : t) ->
            r.can_produce)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~can_produce () = { can_produce }
 end
 
 module Preset_permissions_media = struct
@@ -395,6 +438,8 @@ module Preset_permissions_media = struct
     |> Jsont.Object.mem "video" Preset_permissions_media_video.jsont
          ~enc:(fun (r : t) -> r.video)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~audio ~screenshare ~video () = { audio; screenshare; video }
 end
 
 module Preset_plugin_config_value_access_control = struct
@@ -433,6 +478,9 @@ module Preset_plugin_config_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.handles_view_only)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_control ?handles_view_only () =
+    { access_control; handles_view_only }
 end
 
 module Preset_permissions_plugins = struct
@@ -462,6 +510,9 @@ module Preset_permissions_plugins = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~can_close ~can_edit_config ~can_start ~config () =
+    { can_close; can_edit_config; can_start; config }
 end
 
 module Preset_permissions_polls = struct
@@ -478,6 +529,9 @@ module Preset_permissions_polls = struct
     |> Jsont.Object.mem "can_vote" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.can_vote)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~can_create ~can_view ~can_vote () =
+    { can_create; can_view; can_vote }
 end
 
 module Preset_permissions_recorder_type = struct
@@ -709,6 +763,44 @@ module Preset_permissions = struct
          Preset_permissions_waiting_room_type.jsont ~enc:(fun (r : t) ->
            r.waiting_room_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?accept_stage_requests ~accept_waiting_requests
+      ~can_accept_production_requests ~can_change_participant_permissions
+      ~can_edit_display_name ?can_edit_meeting_title ~can_livestream ~can_record
+      ~can_spotlight ~chat ~connected_meetings ~disable_participant_audio
+      ~disable_participant_screensharing ~disable_participant_video
+      ~hidden_participant ?is_recorder ~kick_participant ~media ~pin_participant
+      ~plugins ~polls ~recorder_type ~show_participant_list ?stage_access
+      ?stage_enabled ?transcription_enabled ~waiting_room_type () =
+    {
+      accept_stage_requests;
+      accept_waiting_requests;
+      can_accept_production_requests;
+      can_change_participant_permissions;
+      can_edit_display_name;
+      can_edit_meeting_title;
+      can_livestream;
+      can_record;
+      can_spotlight;
+      chat;
+      connected_meetings;
+      disable_participant_audio;
+      disable_participant_screensharing;
+      disable_participant_video;
+      hidden_participant;
+      is_recorder;
+      kick_participant;
+      media;
+      pin_participant;
+      plugins;
+      polls;
+      recorder_type;
+      show_participant_list;
+      stage_access;
+      stage_enabled;
+      transcription_enabled;
+      waiting_room_type;
+    }
 end
 
 module Preset_ui_design_tokens_border_radius = struct
@@ -776,6 +868,8 @@ module Preset_ui_design_tokens_colors_background = struct
     |> Jsont.Object.mem "1000" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.v1000)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~v600 ~v700 ~v800 ~v900 ~v1000 () = { v600; v700; v800; v900; v1000 }
 end
 
 module Preset_ui_design_tokens_colors_brand = struct
@@ -801,6 +895,8 @@ module Preset_ui_design_tokens_colors_brand = struct
     |> Jsont.Object.mem "700" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.v700)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~v300 ~v400 ~v500 ~v600 ~v700 () = { v300; v400; v500; v600; v700 }
 end
 
 module Preset_ui_design_tokens_colors = struct
@@ -848,6 +944,19 @@ module Preset_ui_design_tokens_colors = struct
     |> Jsont.Object.mem "warning" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.warning)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~background ~brand ~danger ~success ~text ~text_on_brand ~video_bg
+      ~warning () =
+    {
+      background;
+      brand;
+      danger;
+      success;
+      text;
+      text_on_brand;
+      video_bg;
+      warning;
+    }
 end
 
 module Preset_ui_design_tokens_theme = struct
@@ -927,6 +1036,19 @@ module Preset_ui_design_tokens = struct
     |> Jsont.Object.mem "theme" Preset_ui_design_tokens_theme.jsont
          ~enc:(fun (r : t) -> r.theme)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~border_radius ~border_width ~colors ?font_family ?google_font ?logo
+      ~spacing_base ~theme () =
+    {
+      border_radius;
+      border_width;
+      colors;
+      font_family;
+      google_font;
+      logo;
+      spacing_base;
+      theme;
+    }
 end
 
 module Preset_ui = struct
@@ -937,6 +1059,8 @@ module Preset_ui = struct
     |> Jsont.Object.mem "design_tokens" Preset_ui_design_tokens.jsont
          ~enc:(fun (r : t) -> r.design_tokens)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~design_tokens () = { design_tokens }
 end
 
 module Preset = struct
@@ -958,6 +1082,8 @@ module Preset = struct
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.mem "ui" Preset_ui.jsont ~enc:(fun (r : t) -> r.ui)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config ~name ~permissions ~ui () = { config; name; permissions; ui }
 end
 
 module Update_preset_config_max_video_streams = struct
@@ -973,6 +1099,8 @@ module Update_preset_config_max_video_streams = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mobile)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?desktop ?mobile () = { desktop; mobile }
 end
 
 module Update_preset_config_media_screenshare = struct
@@ -992,6 +1120,8 @@ module Update_preset_config_media_screenshare = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.quality)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?frame_rate ?quality () = { frame_rate; quality }
 end
 
 module Update_preset_config_media_video = struct
@@ -1015,6 +1145,9 @@ module Update_preset_config_media_video = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.simulcast)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?frame_rate ?quality ?simulcast () =
+    { frame_rate; quality; simulcast }
 end
 
 module Update_preset_config_media = struct
@@ -1039,6 +1172,8 @@ module Update_preset_config_media = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.video)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?audio ?screenshare ?video () = { audio; screenshare; video }
 end
 
 module Update_preset_config = struct
@@ -1084,6 +1219,16 @@ module Update_preset_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.view_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?livestream_viewer_qualities ?max_screenshare_count
+      ?max_video_streams ?media ?view_type () =
+    {
+      livestream_viewer_qualities;
+      max_screenshare_count;
+      max_video_streams;
+      media;
+      view_type;
+    }
 end
 
 module Update_preset_permissions_chat_private = struct
@@ -1111,6 +1256,9 @@ module Update_preset_permissions_chat_private = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_receive ?can_send ?files ?text () =
+    { can_receive; can_send; files; text }
 end
 
 module Update_preset_permissions_chat_public = struct
@@ -1129,6 +1277,8 @@ module Update_preset_permissions_chat_public = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_send ?files ?text () = { can_send; files; text }
 end
 
 module Update_preset_permissions_chat = struct
@@ -1149,6 +1299,8 @@ module Update_preset_permissions_chat = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?private_ ?public () = { private_; public }
 end
 
 module Update_preset_permissions_connected_meetings = struct
@@ -1181,6 +1333,14 @@ module Update_preset_permissions_connected_meetings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.can_switch_to_parent_meeting)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_alter_connected_meetings ?can_switch_connected_meetings
+      ?can_switch_to_parent_meeting () =
+    {
+      can_alter_connected_meetings;
+      can_switch_connected_meetings;
+      can_switch_to_parent_meeting;
+    }
 end
 
 module Update_preset_permissions_media_audio = struct
@@ -1194,6 +1354,8 @@ module Update_preset_permissions_media_audio = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.can_produce)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_produce () = { can_produce }
 end
 
 module Update_preset_permissions_media_screenshare = struct
@@ -1209,6 +1371,8 @@ module Update_preset_permissions_media_screenshare = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.can_produce)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_produce () = { can_produce }
 end
 
 module Update_preset_permissions_media_video = struct
@@ -1222,6 +1386,8 @@ module Update_preset_permissions_media_video = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.can_produce)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_produce () = { can_produce }
 end
 
 module Update_preset_permissions_media = struct
@@ -1247,6 +1413,8 @@ module Update_preset_permissions_media = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.video)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?audio ?screenshare ?video () = { audio; screenshare; video }
 end
 
 module Update_preset_permissions_plugins = struct
@@ -1276,6 +1444,9 @@ module Update_preset_permissions_plugins = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_close ?can_edit_config ?can_start ?config () =
+    { can_close; can_edit_config; can_start; config }
 end
 
 module Update_preset_permissions_polls = struct
@@ -1298,6 +1469,9 @@ module Update_preset_permissions_polls = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.can_vote)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_create ?can_view ?can_vote () =
+    { can_create; can_view; can_vote }
 end
 
 module Update_preset_permissions = struct
@@ -1484,6 +1658,44 @@ module Update_preset_permissions = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.waiting_room_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?accept_stage_requests ?accept_waiting_requests
+      ?can_accept_production_requests ?can_change_participant_permissions
+      ?can_edit_display_name ?can_edit_meeting_title ?can_livestream ?can_record
+      ?can_spotlight ?chat ?connected_meetings ?disable_participant_audio
+      ?disable_participant_screensharing ?disable_participant_video
+      ?hidden_participant ?is_recorder ?kick_participant ?media ?pin_participant
+      ?plugins ?polls ?recorder_type ?show_participant_list ?stage_access
+      ?stage_enabled ?transcription_enabled ?waiting_room_type () =
+    {
+      accept_stage_requests;
+      accept_waiting_requests;
+      can_accept_production_requests;
+      can_change_participant_permissions;
+      can_edit_display_name;
+      can_edit_meeting_title;
+      can_livestream;
+      can_record;
+      can_spotlight;
+      chat;
+      connected_meetings;
+      disable_participant_audio;
+      disable_participant_screensharing;
+      disable_participant_video;
+      hidden_participant;
+      is_recorder;
+      kick_participant;
+      media;
+      pin_participant;
+      plugins;
+      polls;
+      recorder_type;
+      show_participant_list;
+      stage_access;
+      stage_enabled;
+      transcription_enabled;
+      waiting_room_type;
+    }
 end
 
 module Update_preset_ui_design_tokens_colors_background = struct
@@ -1514,6 +1726,8 @@ module Update_preset_ui_design_tokens_colors_background = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.v1000)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?v600 ?v700 ?v800 ?v900 ?v1000 () = { v600; v700; v800; v900; v1000 }
 end
 
 module Update_preset_ui_design_tokens_colors_brand = struct
@@ -1544,6 +1758,8 @@ module Update_preset_ui_design_tokens_colors_brand = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.v700)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?v300 ?v400 ?v500 ?v600 ?v700 () = { v300; v400; v500; v600; v700 }
 end
 
 module Update_preset_ui_design_tokens_colors = struct
@@ -1599,6 +1815,19 @@ module Update_preset_ui_design_tokens_colors = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warning)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?background ?brand ?danger ?success ?text ?text_on_brand ?video_bg
+      ?warning () =
+    {
+      background;
+      brand;
+      danger;
+      success;
+      text;
+      text_on_brand;
+      video_bg;
+      warning;
+    }
 end
 
 module Update_preset_ui_design_tokens = struct
@@ -1664,6 +1893,19 @@ module Update_preset_ui_design_tokens = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.theme)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?border_radius ?border_width ?colors ?font_family ?google_font ?logo
+      ?spacing_base ?theme () =
+    {
+      border_radius;
+      border_width;
+      colors;
+      font_family;
+      google_font;
+      logo;
+      spacing_base;
+      theme;
+    }
 end
 
 module Update_preset_ui = struct
@@ -1677,6 +1919,8 @@ module Update_preset_ui = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.design_tokens)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?design_tokens () = { design_tokens }
 end
 
 module Update_preset = struct
@@ -1704,6 +1948,8 @@ module Update_preset = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ui)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ?name ?permissions ?ui () = { config; name; permissions; ui }
 end
 
 let list ~account_id ~app_id ?per_page ?page_no ?search () =

@@ -23,6 +23,16 @@ module Get_response_account : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset_ids:string list ->
+    mixes_dataset_kinds:bool ->
+    unresolvable_dataset_ids:string list ->
+    updated_at:string ->
+    ?updated_by:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [user_preference]: your default datasets. [account_preference]: the account's default datasets. [environment]: no usable preference is set, so event searches use the Cloudforce One Threat Events dataset, and indicator and tag lists use every dataset you can read. *)
@@ -53,6 +63,13 @@ module Get_response_effective : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset_ids:string list ->
+    source:Get_response_effective_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Your default datasets, or null if you have not set them. *)
@@ -70,6 +87,16 @@ module Get_response_user : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset_ids:string list ->
+    mixes_dataset_kinds:bool ->
+    unresolvable_dataset_ids:string list ->
+    updated_at:string ->
+    ?updated_by:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -85,6 +112,14 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account:Get_response_account.t ->
+    effective:Get_response_effective.t ->
+    ?user:Get_response_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [user] sets your own default datasets. [account] sets the default datasets for everyone in the account who has not set their own, and requires permission to edit the account's Cloudforce One settings. *)
@@ -115,7 +150,16 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dataset_ids:string list -> scope:Update_body_scope.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_response = Get_response
+(** Response of {!val-update}. *)
+
+module Delete_response = Get_response
+(** Response of {!val-delete}. *)
 
 (** [user] removes your own default datasets. [account] removes the account's, and requires permission to edit the account's Cloudforce One settings. *)
 module Delete_scope : sig
@@ -153,7 +197,7 @@ val update :
   account_id:string ->
   body:Update_body.t ->
   unit ->
-  Get_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Set default datasets.
 
 Sets the datasets to use when a request omits [datasetId], for you ([scope] [user]) or for the account ([scope] [account]). Your own default datasets take precedence over the account's. Every dataset must exist and be readable by the account, and the list cannot mix analytics and intelligence datasets.
@@ -168,7 +212,7 @@ val delete :
   account_id:string ->
   scope:Delete_scope.t ->
   unit ->
-  Get_response.t Cloudflare_runtime.op
+  Delete_response.t Cloudflare_runtime.op
 (** Remove default datasets.
 
 Removes your default datasets ([scope] [user]) or the account's ([scope] [account]). After you remove your own, requests that omit [datasetId] use the account's default datasets, if set.

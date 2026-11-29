@@ -35,6 +35,16 @@ Example: [Microsoft: Remove Publicly Accessible URL - Edit Access]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    display_name:string ->
+    finding_type_id:string ->
+    id:string ->
+    remediation_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

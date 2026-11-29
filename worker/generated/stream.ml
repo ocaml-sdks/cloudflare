@@ -55,6 +55,9 @@ module Videos_list_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.after_comp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?limit ?before ?before_comp ?after ?after_comp () =
+    { limit; before; before_comp; after; after_comp }
 end
 
 module Video_status = struct
@@ -85,6 +88,9 @@ module Video_status = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.error_reason_text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~state ?step ?pct_complete ~error_reason_code ~error_reason_text () =
+    { state; step; pct_complete; error_reason_code; error_reason_text }
 end
 
 module Video_input = struct
@@ -97,6 +103,8 @@ module Video_input = struct
     |> Jsont.Object.mem "height" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.height)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~width ~height () = { width; height }
 end
 
 module Watermark_position = struct
@@ -195,6 +203,22 @@ module Watermark = struct
     |> Jsont.Object.mem "position" Watermark_position.jsont ~enc:(fun (r : t) ->
         r.position)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~size ~height ~width ~created ?downloaded_from ~name ~opacity
+      ~padding ~scale ~position () =
+    {
+      id;
+      size;
+      height;
+      width;
+      created;
+      downloaded_from;
+      name;
+      opacity;
+      padding;
+      scale;
+      position;
+    }
 end
 
 module Public_details = struct
@@ -218,6 +242,9 @@ module Public_details = struct
     |> Jsont.Object.mem "logo" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.logo)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?title ?share_link ?channel_link ?logo () =
+    { title; share_link; channel_link; logo }
 end
 
 module Video = struct
@@ -386,6 +413,43 @@ module Video = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.customer_code)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?creator ~thumbnail ~thumbnail_timestamp_pct ~ready_to_stream
+      ?ready_to_stream_at ~status ~meta ~created ~modified ?scheduled_deletion
+      ~size ?preview ~allowed_origins ?require_signed_ur_ls ?uploaded
+      ?upload_expiry ?max_size_bytes ?max_duration_seconds ~duration ~input
+      ~hls_playback_url ~dash_playback_url ?watermark ?live_input_id
+      ?clipped_from_id ?public_details ~customer_code () =
+    {
+      id;
+      creator;
+      thumbnail;
+      thumbnail_timestamp_pct;
+      ready_to_stream;
+      ready_to_stream_at;
+      status;
+      meta;
+      created;
+      modified;
+      scheduled_deletion;
+      size;
+      preview;
+      allowed_origins;
+      require_signed_ur_ls;
+      uploaded;
+      upload_expiry;
+      max_size_bytes;
+      max_duration_seconds;
+      duration;
+      input;
+      hls_playback_url;
+      dash_playback_url;
+      watermark;
+      live_input_id;
+      clipped_from_id;
+      public_details;
+      customer_code;
+    }
 end
 
 module Caption_status = struct
@@ -429,6 +493,9 @@ module Caption = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?generated ~label ~language ?status () =
+    { generated; label; language; status }
 end
 
 module Download_type = struct
@@ -486,6 +553,8 @@ module Download = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~percent_complete ~status ?url () = { percent_complete; status; url }
 end
 
 module Download_get_response = struct
@@ -501,6 +570,8 @@ module Download_get_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?audio ?default () = { audio; default }
 end
 
 module Update_video_params = struct
@@ -558,6 +629,18 @@ module Update_video_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.thumbnail_timestamp_pct)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_origins ?creator ?max_duration_seconds ?meta
+      ?require_signed_ur_ls ?scheduled_deletion ?thumbnail_timestamp_pct () =
+    {
+      allowed_origins;
+      creator;
+      max_duration_seconds;
+      meta;
+      require_signed_ur_ls;
+      scheduled_deletion;
+      thumbnail_timestamp_pct;
+    }
 end
 
 module Signing_key = struct
@@ -570,6 +653,8 @@ module Signing_key = struct
     |> Jsont.Object.mem "pem" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pem)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~pem () = { id; pem }
 end
 
 module Access_rule_action = struct
@@ -594,6 +679,8 @@ module Access_rule_Ip_geoip_country = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.country)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~country () = { country }
 end
 
 module Access_rule_Ip_src = struct
@@ -606,6 +693,8 @@ module Access_rule_Ip_src = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ip () = { ip }
 end
 
 module Access_rule = struct
@@ -665,6 +754,8 @@ module Access_rule = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~action ~type_ () = { action; type_ }
 end
 
 module Signed_token_flags = struct
@@ -676,6 +767,8 @@ module Signed_token_flags = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.original)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?original () = { original }
 end
 
 module Signed_token_options = struct
@@ -719,6 +812,10 @@ module Signed_token_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.flags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?signing_key ?expires_at ?not_before ?downloadable ?access_rules
+      ?flags () =
+    { signing_key; expires_at; not_before; downloadable; access_rules; flags }
 end
 
 module Watermark_create_params = struct
@@ -750,6 +847,9 @@ module Watermark_create_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?opacity ?padding ?scale ?position () =
+    { name; opacity; padding; scale; position }
 end
 
 module Url_upload_params = struct
@@ -807,6 +907,18 @@ module Url_upload_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.watermark_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_origins ?creator ?meta ?require_signed_ur_ls
+      ?scheduled_deletion ?thumbnail_timestamp_pct ?watermark_id () =
+    {
+      allowed_origins;
+      creator;
+      meta;
+      require_signed_ur_ls;
+      scheduled_deletion;
+      thumbnail_timestamp_pct;
+      watermark_id;
+    }
 end
 
 module Direct_upload_watermark = struct
@@ -817,6 +929,8 @@ module Direct_upload_watermark = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Direct_upload_create_params = struct
@@ -886,6 +1000,21 @@ module Direct_upload_create_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.watermark)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~max_duration_seconds ?expiry ?creator ?meta ?allowed_origins
+      ?require_signed_ur_ls ?thumbnail_timestamp_pct ?scheduled_deletion
+      ?watermark () =
+    {
+      max_duration_seconds;
+      expiry;
+      creator;
+      meta;
+      allowed_origins;
+      require_signed_ur_ls;
+      thumbnail_timestamp_pct;
+      scheduled_deletion;
+      watermark;
+    }
 end
 
 module Direct_upload = struct
@@ -910,6 +1039,9 @@ module Direct_upload = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.scheduled_deletion)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~upload_url ~id ?watermark ?scheduled_deletion () =
+    { upload_url; id; watermark; scheduled_deletion }
 end
 
 module Clip_params = struct
@@ -926,6 +1058,9 @@ module Clip_params = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.end_time_seconds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~start_time_seconds ~end_time_seconds () =
+    { start_time_seconds; end_time_seconds }
 end
 
 module Videos = struct

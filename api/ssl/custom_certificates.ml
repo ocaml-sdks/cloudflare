@@ -50,6 +50,8 @@ module Geo_restrictions = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?label () = { label }
 end
 
 module Status_2 = struct
@@ -81,6 +83,8 @@ module Keyless_tunnel = struct
     |> Jsont.Object.mem "vnet_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.vnet_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~private_ip ~vnet_id () = { private_ip; vnet_id }
 end
 
 module Keyless_certificate = struct
@@ -148,6 +152,22 @@ module Keyless_certificate = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_on = "") ?(enabled = false) ~host ?(id = "")
+      ?(modified_on = "") ?(name = "") ?(permissions = []) ~port ~status ?tunnel
+      () =
+    {
+      created_on;
+      enabled;
+      host;
+      id;
+      modified_on;
+      name;
+      permissions;
+      port;
+      status;
+      tunnel;
+    }
 end
 
 module Status = struct
@@ -280,6 +300,27 @@ module Custom_certificate = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bundle_method ?custom_csr_id ?expires_on ?geo_restrictions ?hosts
+      ?(id = "") ?issuer ?keyless_server ?modified_on ?policy_restrictions
+      ?priority ?signature ?status ?uploaded_on ~zone_id () =
+    {
+      bundle_method;
+      custom_csr_id;
+      expires_on;
+      geo_restrictions;
+      hosts;
+      id;
+      issuer;
+      keyless_server;
+      modified_on;
+      policy_restrictions;
+      priority;
+      signature;
+      status;
+      uploaded_on;
+      zone_id;
+    }
 end
 
 module List_match = struct
@@ -413,6 +454,19 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bundle_method ~certificate ?custom_csr_id ?deploy ?geo_restrictions
+      ?policy ?private_key ?type_ () =
+    {
+      bundle_method;
+      certificate;
+      custom_csr_id;
+      deploy;
+      geo_restrictions;
+      policy;
+      private_key;
+      type_;
+    }
 end
 
 module Edit_body = struct
@@ -468,6 +522,18 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bundle_method ?certificate ?custom_csr_id ?deploy ?geo_restrictions
+      ?policy ?private_key () =
+    {
+      bundle_method;
+      certificate;
+      custom_csr_id;
+      deploy;
+      geo_restrictions;
+      policy;
+      private_key;
+    }
 end
 
 module Delete_result = struct
@@ -479,6 +545,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~zone_id ?page ?per_page ?match_ ?status () =
@@ -526,7 +594,7 @@ let create ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Custom_certificate.jsont))
     ()
 
-let get ~custom_certificate_id ~zone_id () =
+let get ~zone_id ~custom_certificate_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -541,7 +609,7 @@ let get ~custom_certificate_id ~zone_id () =
          (Cloudflare_runtime.result_jsont Custom_certificate.jsont))
     ()
 
-let edit ~custom_certificate_id ~zone_id ~body () =
+let edit ~zone_id ~custom_certificate_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -557,7 +625,7 @@ let edit ~custom_certificate_id ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Custom_certificate.jsont))
     ()
 
-let delete ~custom_certificate_id ~zone_id () =
+let delete ~zone_id ~custom_certificate_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

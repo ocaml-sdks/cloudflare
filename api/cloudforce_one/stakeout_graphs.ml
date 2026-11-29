@@ -56,6 +56,19 @@ module Get_result_edges_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.target_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~relationship_type ~source ~source_id ~source_type ~target
+      ~target_id ~target_type () =
+    {
+      id;
+      relationship_type;
+      source;
+      source_id;
+      source_type;
+      target;
+      target_id;
+      target_type;
+    }
 end
 
 module Get_result = struct
@@ -80,6 +93,8 @@ module Get_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.nodes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~edges ?node ~nodes () = { edges; node; nodes }
 end
 
 let get ~account_id ?seeds ?direction ?hydration ?limit ?max_nodes

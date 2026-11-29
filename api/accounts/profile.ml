@@ -43,6 +43,16 @@ module Profile = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.external_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~business_address ~business_email ~business_name ~business_phone
+      ~external_metadata () =
+    {
+      business_address;
+      business_email;
+      business_name;
+      business_phone;
+      external_metadata;
+    }
 end
 
 module Modify_profile_request = struct
@@ -86,6 +96,16 @@ module Modify_profile_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.external_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?business_address ?business_email ?business_name ?business_phone
+      ?external_metadata () =
+    {
+      business_address;
+      business_email;
+      business_name;
+      business_phone;
+      external_metadata;
+    }
 end
 
 let get ~account_id () =

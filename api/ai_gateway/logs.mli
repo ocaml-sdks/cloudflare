@@ -36,6 +36,31 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cached:bool ->
+    ?collect_log_payload:bool ->
+    ?cost:float ->
+    created_at:string ->
+    ?custom_cost:bool ->
+    duration:int ->
+    id:string ->
+    ?metadata:string ->
+    model:string ->
+    ?model_type:string ->
+    path:string ->
+    provider:string ->
+    ?request_content_type:string ->
+    ?request_type:string ->
+    ?response_content_type:string ->
+    ?status_code:int ->
+    ?step:int ->
+    success:bool ->
+    ?tokens_in:int ->
+    ?tokens_out:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order_by] parameter of {!val-list}. *)
@@ -157,6 +182,14 @@ module List_filters_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:List_filters_item_key.t ->
+    operator:List_filters_item_operator.t ->
+    value:List_filters_item_value_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [direction] parameter of {!val-list}. *)
@@ -253,6 +286,37 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cached:bool ->
+    ?collect_log_payload:bool ->
+    ?cost:float ->
+    created_at:string ->
+    ?custom_cost:bool ->
+    duration:int ->
+    id:string ->
+    ?metadata:string ->
+    model:string ->
+    ?model_type:string ->
+    path:string ->
+    provider:string ->
+    ?request_content_type:string ->
+    ?request_head:string ->
+    ?request_head_complete:bool ->
+    ?request_size:int ->
+    ?request_type:string ->
+    ?response_content_type:string ->
+    ?response_head:string ->
+    ?response_head_complete:bool ->
+    ?response_size:int ->
+    ?status_code:int ->
+    ?step:int ->
+    success:bool ->
+    ?tokens_in:int ->
+    ?tokens_out:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [metadata] member of {!Update_body.t}. *)
@@ -278,6 +342,14 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?feedback:float ->
+    ?metadata:Update_body_metadata_value.t Cloudflare_runtime.String_map.t ->
+    ?score:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -357,9 +429,9 @@ Deletes gateway log entries matching the specified criteria.
 @param gateway_id Unique identifier of the AI Gateway within the account. *)
 
 val get :
-  id:string ->
-  gateway_id:string ->
   account_id:string ->
+  gateway_id:string ->
+  id:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get Gateway Log Detail.
@@ -375,9 +447,9 @@ Retrieves detailed information for a specific AI Gateway log entry.
 @param gateway_id Unique identifier of the AI Gateway within the account. *)
 
 val update :
-  id:string ->
-  gateway_id:string ->
   account_id:string ->
+  gateway_id:string ->
+  id:string ->
   body:Update_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
@@ -394,9 +466,9 @@ Updates metadata for an AI Gateway log entry.
 @param gateway_id Unique identifier of the AI Gateway within the account. *)
 
 val get_request :
-  id:string ->
-  gateway_id:string ->
   account_id:string ->
+  gateway_id:string ->
+  id:string ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Get Gateway Log Request.
@@ -412,9 +484,9 @@ Retrieves the original request payload for an AI Gateway log entry.
 @param gateway_id Unique identifier of the AI Gateway within the account. *)
 
 val get_response :
-  id:string ->
-  gateway_id:string ->
   account_id:string ->
+  gateway_id:string ->
+  id:string ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Get Gateway Log Response.

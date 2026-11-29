@@ -23,6 +23,9 @@ Example: [699d98642c564d2e855e9661899b7252]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?forbidden:string -> ?identity_denied:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [login_design] member of {!Get_result.t}. *)
@@ -52,6 +55,16 @@ Example: [#c5ed1b]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?background_color:string ->
+    ?footer_text:string ->
+    ?header_text:string ->
+    ?logo_path:string ->
+    ?text_color:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [allowed_authenticators] member of {!Org_mfa_config.t}. *)
@@ -103,6 +116,15 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_authenticators:Org_mfa_config_allowed_authenticators_item.t list ->
+    ?amr_matching_session_duration:string ->
+    ?required_aaguids:string ->
+    ?session_duration:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines when a PIN is required to use the SSH key. Valid values: [never] (no PIN required), [once] (PIN required once per session), [always] (PIN required for each use). *)
@@ -187,6 +209,16 @@ Example: [always]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?pin_policy:Mfa_piv_key_requirements_pin_policy.t ->
+    ?require_fips_device:bool ->
+    ?ssh_key_size:int list ->
+    ?ssh_key_type:Mfa_piv_key_requirements_ssh_key_type_item.t list ->
+    ?touch_policy:Mfa_piv_key_requirements_touch_policy.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The action applied to an inactive service token. *)
@@ -225,6 +257,14 @@ Example: [30]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Service_token_inactivity_action.t ->
+    enabled:bool ->
+    inactivity_threshold_days:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -310,6 +350,34 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_authenticate_via_warp:bool ->
+    ?auth_domain:string ->
+    ?auto_redirect_to_identity:bool ->
+    ?created_at:string ->
+    ?custom_pages:Custom_pages.t ->
+    ?deny_unmatched_requests:bool ->
+    ?deny_unmatched_requests_exempted_zone_names:string list ->
+    ?disable_end_user_app_creation:bool ->
+    ?is_ui_read_only:bool ->
+    ?login_design:Login_design.t ->
+    ?mfa_config:Org_mfa_config.t ->
+    ?mfa_piv_key_requirements:Mfa_piv_key_requirements.t ->
+    ?mfa_required_for_all_apps:bool ->
+    ?name:string ->
+    ?service_token_inactivity:Service_token_inactivity.t ->
+    ?session_duration:string ->
+    ?strict_service_token_auth:bool ->
+    ?ui_read_only_toggle_reason:string ->
+    ?updated_at:string ->
+    ?user_seat_expiration_inactive_time:string ->
+    ?warp_auth_non_browser_401:bool ->
+    ?warp_auth_session_duration:string ->
+    ?trusted_accounts:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get}. *)
@@ -404,6 +472,30 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_authenticate_via_warp:bool ->
+    ?auth_domain:string ->
+    ?auto_redirect_to_identity:bool ->
+    ?deny_unmatched_requests:bool ->
+    ?deny_unmatched_requests_exempted_zone_names:string list ->
+    ?disable_end_user_app_creation:bool ->
+    ?is_ui_read_only:bool ->
+    ?login_design:Login_design.t ->
+    ?mfa_config:Org_mfa_config.t ->
+    ?mfa_piv_key_requirements:Mfa_piv_key_requirements.t ->
+    ?mfa_required_for_all_apps:bool ->
+    ?name:string ->
+    ?service_token_inactivity:Service_token_inactivity.t ->
+    ?session_duration:string ->
+    ?strict_service_token_auth:bool ->
+    ?ui_read_only_toggle_reason:string ->
+    ?user_seat_expiration_inactive_time:string ->
+    ?warp_auth_non_browser_401:bool ->
+    ?warp_auth_session_duration:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -484,6 +576,33 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_authenticate_via_warp:bool ->
+    ?auth_domain:string ->
+    ?auto_redirect_to_identity:bool ->
+    ?created_at:string ->
+    ?custom_pages:Custom_pages.t ->
+    ?deny_unmatched_requests:bool ->
+    ?deny_unmatched_requests_exempted_zone_names:string list ->
+    ?disable_end_user_app_creation:bool ->
+    ?is_ui_read_only:bool ->
+    ?login_design:Login_design.t ->
+    ?mfa_config:Org_mfa_config.t ->
+    ?mfa_piv_key_requirements:Mfa_piv_key_requirements.t ->
+    ?mfa_required_for_all_apps:bool ->
+    ?name:string ->
+    ?service_token_inactivity:Service_token_inactivity.t ->
+    ?session_duration:string ->
+    ?strict_service_token_auth:bool ->
+    ?ui_read_only_toggle_reason:string ->
+    ?updated_at:string ->
+    ?user_seat_expiration_inactive_time:string ->
+    ?warp_auth_non_browser_401:bool ->
+    ?warp_auth_session_duration:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -562,7 +681,35 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_authenticate_via_warp:bool ->
+    ?auth_domain:string ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_pages:Custom_pages.t ->
+    ?deny_unmatched_requests:bool ->
+    ?deny_unmatched_requests_exempted_zone_names:string list ->
+    ?disable_end_user_app_creation:bool ->
+    ?is_ui_read_only:bool ->
+    ?login_design:Login_design.t ->
+    ?mfa_config:Org_mfa_config.t ->
+    ?mfa_piv_key_requirements:Mfa_piv_key_requirements.t ->
+    ?mfa_required_for_all_apps:bool ->
+    ?name:string ->
+    ?service_token_inactivity:Service_token_inactivity.t ->
+    ?session_duration:string ->
+    ?strict_service_token_auth:bool ->
+    ?ui_read_only_toggle_reason:string ->
+    ?user_seat_expiration_inactive_time:string ->
+    ?warp_auth_non_browser_401:bool ->
+    ?warp_auth_session_duration:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_body = Update_body
+(** Request body of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -618,7 +765,7 @@ Updates the configuration for your Zero Trust organization.
 val edit :
   account_or_zone:Get_account_or_zone.t ->
   account_or_zone_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
   Organizations.t Cloudflare_runtime.op
 (** Partially update your Zero Trust organization.

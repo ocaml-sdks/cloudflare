@@ -37,6 +37,17 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    enabled:bool ->
+    monitor_id:string ->
+    monitoring_only:bool ->
+    must_be_healthy:bool ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -62,6 +73,16 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    description:string ->
+    ?id:string ->
+    members:Monitor_group_member.t list ->
+    ?modified_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -98,8 +119,8 @@ Create a new monitor group.
 @param account_id Identifier. *)
 
 val get :
-  monitor_group_id:string ->
   account_id:string ->
+  monitor_group_id:string ->
   unit ->
   Monitor_group.t Cloudflare_runtime.op
 (** Monitor Group Details.
@@ -113,8 +134,8 @@ Fetch a single configured monitor group.
 @param account_id Identifier. *)
 
 val update :
-  monitor_group_id:string ->
   account_id:string ->
+  monitor_group_id:string ->
   body:Monitor_group.t ->
   unit ->
   Monitor_group.t Cloudflare_runtime.op
@@ -129,8 +150,8 @@ Modify a configured monitor group.
 @param account_id Identifier. *)
 
 val edit :
-  monitor_group_id:string ->
   account_id:string ->
+  monitor_group_id:string ->
   body:Monitor_group.t ->
   unit ->
   Monitor_group.t Cloudflare_runtime.op
@@ -145,8 +166,8 @@ Apply changes to an existing monitor group, overwriting the supplied properties.
 @param account_id Identifier. *)
 
 val delete :
-  monitor_group_id:string ->
   account_id:string ->
+  monitor_group_id:string ->
   unit ->
   Monitor_group.t Cloudflare_runtime.op
 (** Delete Monitor Group.

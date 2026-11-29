@@ -19,6 +19,9 @@ module Container_instance_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : disk:int -> memory:int -> vcpu:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The location of the instance's current container placement. *)
@@ -36,6 +39,9 @@ module Container_instance_location : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> region:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The current lifecycle state of a container instance. *)
@@ -76,6 +82,14 @@ Example: [2021-04-01T12:32:41.488Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?exit_code:int ->
+    state:Container_instance_status_state.t ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A container instance belonging to an application. *)
@@ -103,6 +117,19 @@ Example: [2021-04-01T12:32:41.488Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    application_id:string ->
+    ?configuration:Container_instance_configuration.t ->
+    id:string ->
+    image:string ->
+    ?location:Container_instance_location.t ->
+    ?name:string ->
+    ?started_at:string ->
+    status:Container_instance_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Container instances belonging to an application. *)
@@ -111,6 +138,9 @@ module Containers_list_container_instances : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : instances:Container_instance.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [state] parameter of {!val-list_v1}. *)

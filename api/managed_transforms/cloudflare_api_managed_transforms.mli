@@ -26,6 +26,15 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?conflicts_with:string list ->
+    enabled:bool ->
+    ?has_conflict:bool ->
+    id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A Managed Transform object. *)
@@ -46,6 +55,15 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?conflicts_with:string list ->
+    enabled:bool ->
+    ?has_conflict:bool ->
+    id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A Managed Transforms object. *)
@@ -61,6 +79,15 @@ module Managed_transforms : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    managed_request_headers:
+      Managed_transforms_managed_request_headers_item.t list ->
+    managed_response_headers:
+      Managed_transforms_managed_response_headers_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A Managed Transforms patch object. Both fields are optional; only the sections provided will be updated. *)
@@ -76,6 +103,15 @@ module Managed_transforms_patch : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?managed_request_headers:
+      Managed_transforms_managed_request_headers_item.t list ->
+    ?managed_response_headers:
+      Managed_transforms_managed_response_headers_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

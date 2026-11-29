@@ -26,6 +26,9 @@ module Old_response_user_schemas_hosts = struct
     |> Jsont.Object.mem "schema_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.schema_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~hosts ~name ~schema_id () =
+    { created_at; hosts; name; schema_id }
 end
 
 let list ~zone_id ?page ?per_page () =

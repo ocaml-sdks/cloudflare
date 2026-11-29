@@ -20,6 +20,16 @@ module Dnskey_record_header : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?class_:int ->
+    ?name:string ->
+    ?rdlength:int ->
+    ?rrtype:int ->
+    ?ttl:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [DNSKEY] member of {!Dnssec_zsk.t}. *)
@@ -35,6 +45,16 @@ module Dnskey_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?algorithm:int ->
+    ?flags:int ->
+    ?hdr:Dnskey_record_header.t ->
+    ?protocol:int ->
+    ?public_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Storage backend where the DNSSEC key material is stored. *)
@@ -73,6 +93,9 @@ Example: [256 3 13 oXiGYrSTO+LSCJ3mohc8EP+CzF9KxBj8/ydXJ22pKuZP3VAC3/Md/k7xZfz47
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?kek:string -> ?privkey:string -> ?pubkey:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Lifecycle state tag attached to the DNSSEC key. *)
@@ -117,6 +140,16 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dnskey:Dnskey_record.t ->
+    ?location:Key_storage_location.t ->
+    ?name:string ->
+    ?signing_key:Dnskey_signing_key.t ->
+    ?tag:Dnssec_key_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

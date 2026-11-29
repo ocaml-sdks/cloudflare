@@ -56,6 +56,18 @@ module Certificates = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?associated_hostnames ?created_at ?expires_on ?fingerprint ?id ?name
+      ?updated_at () =
+    {
+      associated_hostnames;
+      created_at;
+      expires_on;
+      fingerprint;
+      id;
+      name;
+      updated_at;
+    }
 end
 
 module List_account_or_zone = struct
@@ -97,6 +109,9 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?associated_hostnames ~certificate ~name () =
+    { associated_hostnames; certificate; name }
 end
 
 module Update_body = struct
@@ -113,6 +128,8 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~associated_hostnames ?name () = { associated_hostnames; name }
 end
 
 module Delete_result = struct
@@ -124,6 +141,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_or_zone ~account_or_zone_id ?page ?per_page () =
@@ -173,7 +192,7 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
          (Cloudflare_runtime.result_jsont Certificates.jsont))
     ()
 
-let get ~account_or_zone ~certificate_id ~account_or_zone_id () =
+let get ~account_or_zone ~account_or_zone_id ~certificate_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -191,7 +210,7 @@ let get ~account_or_zone ~certificate_id ~account_or_zone_id () =
          (Cloudflare_runtime.result_jsont Certificates.jsont))
     ()
 
-let update ~account_or_zone ~certificate_id ~account_or_zone_id ~body () =
+let update ~account_or_zone ~account_or_zone_id ~certificate_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -210,7 +229,7 @@ let update ~account_or_zone ~certificate_id ~account_or_zone_id ~body () =
          (Cloudflare_runtime.result_jsont Certificates.jsont))
     ()
 
-let delete ~account_or_zone ~certificate_id ~account_or_zone_id () =
+let delete ~account_or_zone ~account_or_zone_id ~certificate_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

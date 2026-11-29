@@ -45,6 +45,8 @@ module Policy_users = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?email ?id ?name ?status () = { email; id; name; status }
 end
 
 module List_status = struct

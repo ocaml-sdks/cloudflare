@@ -43,6 +43,15 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    editable:bool ->
+    id:string ->
+    ?modified_on:string ->
+    value:Origin_post_quantum_encryption_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -54,7 +63,13 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Origin_post_quantum_encryption_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -79,7 +94,7 @@ val update :
   zone_id:string ->
   body:Update_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Change Origin Post-Quantum Encryption setting.
 
 Instructs Cloudflare to use Post-Quantum (PQ) key agreement algorithms when connecting to your origin. Preferred instructs Cloudflare to opportunistically send a Post-Quantum keyshare in the first message to the origin (for fastest connections when the origin supports and prefers PQ), supported means that PQ algorithms are advertised but only used when requested by the origin, and off means that PQ algorithms are not advertised.

@@ -47,6 +47,19 @@ module Permission_group_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category:string ->
+    ?deprecated:string ->
+    ?description:string ->
+    ?editable:string ->
+    ?eol_at:string ->
+    ?label:string ->
+    ?scopes:string ->
+    ?visibility:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A named group of permissions that map to a group of operations against resources. *)
@@ -69,6 +82,10 @@ Example: [Load Balancer]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string -> ?meta:Permission_group_meta.t -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Attributes associated to the resource group. *)
@@ -77,6 +94,9 @@ module Resource_group_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A scope object represents any resource that can have actions applied against invite. *)
@@ -90,6 +110,9 @@ Example: [com.cloudflare.api.account.zone.23f8d65290b24279ba6f44721b3eaad5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A scope is a combination of scope objects which provides additional context. *)
@@ -105,6 +128,9 @@ Example: [com.cloudflare.api.account.eb78d65290b24279ba6f44721b3ea3c4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> objects:Scope_object.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A group of scoped resources. *)
@@ -127,6 +153,15 @@ Example: [com.cloudflare.api.account.eb78d65290b24279ba6f44721b3ea3c4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?meta:Resource_group_meta.t ->
+    ?name:string ->
+    scope:Scope.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Policy *)
@@ -148,6 +183,15 @@ Example: [f267e341f3dd4697bd3b9f71dd96247f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access:Access.t ->
+    ?id:string ->
+    ?permission_groups:Permission_group.t list ->
+    ?resource_groups:Resource_group.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A group of policies resources. *)
@@ -175,6 +219,16 @@ Example: [My New User Group]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?policies:User_group_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The sort order of returned user groups by name (ascending or descending). *)
@@ -204,6 +258,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A group of scoped resources. *)
@@ -216,6 +273,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [policies] member of {!Create_user_group_body.t}. *)
@@ -238,6 +298,14 @@ Example: [allow]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    access:Access.t ->
+    permission_groups:Permission_group_ids_item.t list ->
+    resource_groups:Resource_group_ids_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -253,6 +321,10 @@ Example: [My New User Group]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string -> ?policies:User_group_policy_write_body.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [policies] member of {!Update_user_group_body.t}. *)
@@ -279,6 +351,15 @@ Example: [allow]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    access:Access.t ->
+    permission_groups:Permission_group_ids_item.t list ->
+    resource_groups:Resource_group_ids_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -294,6 +375,13 @@ Example: [My New User Group]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    ?policies:Update_user_group_body_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -306,6 +394,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

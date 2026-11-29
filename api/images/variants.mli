@@ -67,6 +67,15 @@ Example: [1366]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    fit:Image_variant_fit.t ->
+    height:float ->
+    metadata:Image_variant_schemas_metadata.t ->
+    width:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [hero] member of {!Image_variant_public_request.t}. *)
@@ -83,6 +92,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?never_require_signed_ur_ls:bool ->
+    options:Image_variant_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [variants] member of {!Image_variants_response.t}. *)
@@ -91,6 +108,9 @@ module Image_variant_public_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?hero:Image_variant_public_request_hero.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -99,6 +119,9 @@ module Image_variants_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?variants:Image_variant_public_request.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -115,6 +138,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?never_require_signed_ur_ls:bool ->
+    options:Image_variant_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -123,6 +154,9 @@ module Image_variant_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?variant:Image_variant_definition.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -138,6 +172,13 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?never_require_signed_ur_ls:bool ->
+    options:Image_variant_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -172,8 +213,8 @@ Create a CF Images variant that allows you to resize images for different use ca
 @param account_id Account identifier tag. *)
 
 val get :
-  variant_id:string ->
   account_id:string ->
+  variant_id:string ->
   unit ->
   Image_variant_response.t Cloudflare_runtime.op
 (** Variant details.
@@ -187,8 +228,8 @@ Fetch details for a CF Images variant.
 @param account_id Account identifier tag. *)
 
 val edit :
-  variant_id:string ->
   account_id:string ->
+  variant_id:string ->
   body:Image_variant_patch_request.t ->
   unit ->
   Image_variant_response.t Cloudflare_runtime.op
@@ -203,7 +244,7 @@ Update a CF Images variant. This will purge the cache for all images associated 
 @param account_id Account identifier tag. *)
 
 val delete :
-  variant_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> variant_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a variant.
 
 Delete a CF Images variant. This will purge the cache for all images associated with the variant.

@@ -22,6 +22,18 @@ module Region_public : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_on:string ->
+    id:string ->
+    modified_on:string ->
+    name:string ->
+    region_key:string ->
+    version:int ->
+    version_created_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] parameter of {!val-list}. *)

@@ -23,6 +23,19 @@ module Get_result_ip : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:string ->
+    asn_location:string ->
+    asn_name:string ->
+    asn_org_name:string ->
+    ip:string ->
+    ip_version:string ->
+    location:string ->
+    location_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -31,6 +44,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ip:Get_result_ip.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Format in which results will be returned. *)

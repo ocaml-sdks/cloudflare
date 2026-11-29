@@ -114,6 +114,26 @@ module Custom_csr_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_tag ?common_name ?country ?(created_at = "") ?csr
+      ?description ?(id = "") ~key_type ?locality ?name ?organization
+      ?organizational_unit ?sans ?state () =
+    {
+      account_tag;
+      common_name;
+      country;
+      created_at;
+      csr;
+      description;
+      id;
+      key_type;
+      locality;
+      name;
+      organization;
+      organizational_unit;
+      sans;
+      state;
+    }
 end
 
 module List_account_or_zone = struct
@@ -251,6 +271,21 @@ module Custom_csr_create_request_2 = struct
     |> Jsont.Object.mem "state" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~common_name ~country ?description ?key_type ~locality ?name
+      ~organization ?organizational_unit ~sans ~state () =
+    {
+      common_name;
+      country;
+      description;
+      key_type;
+      locality;
+      name;
+      organization;
+      organizational_unit;
+      sans;
+      state;
+    }
 end
 
 module Delete_result = struct
@@ -262,6 +297,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_or_zone ~account_or_zone_id ?page ?per_page ?order ?direction
@@ -318,7 +355,7 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
          (Cloudflare_runtime.result_jsont Custom_csr_2.jsont))
     ()
 
-let get ~account_or_zone ~custom_csr_id ~account_or_zone_id () =
+let get ~account_or_zone ~account_or_zone_id ~custom_csr_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -336,7 +373,7 @@ let get ~account_or_zone ~custom_csr_id ~account_or_zone_id () =
          (Cloudflare_runtime.result_jsont Custom_csr_2.jsont))
     ()
 
-let delete ~account_or_zone ~custom_csr_id ~account_or_zone_id () =
+let delete ~account_or_zone ~account_or_zone_id ~custom_csr_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

@@ -36,6 +36,13 @@ module Get_response_arrays_item_fields_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    type_:Get_response_arrays_item_fields_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [arrays] member of {!Get_response.t}. *)
@@ -48,6 +55,14 @@ module Get_response_arrays_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    counter:string ->
+    fields:Get_response_arrays_item_fields_item.t list ->
+    path:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [headers] member of {!Get_response.t}. *)
@@ -59,6 +74,13 @@ module Get_response_headers : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    fields:Get_response_arrays_item_fields_item.t list ->
+    path:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [operators] member of {!Get_response.t}. *)
@@ -72,6 +94,15 @@ module Get_response_operators : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    boolean:string list ->
+    float:string list ->
+    integer:string list ->
+    string:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [scalars] member of {!Get_response.t}. *)
@@ -83,6 +114,13 @@ module Get_response_scalars_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    path:string ->
+    type_:Get_response_arrays_item_fields_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [string_arrays] member of {!Get_response.t}. *)
@@ -91,6 +129,9 @@ module Get_response_string_arrays_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : counter:string -> path:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [structs] member of {!Get_response.t}. *)
@@ -102,6 +143,13 @@ module Get_response_structs_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    fields:Get_response_arrays_item_fields_item.t list ->
+    path:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -117,6 +165,17 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    arrays:Get_response_arrays_item.t list ->
+    headers:Get_response_headers.t ->
+    operators:Get_response_operators.t ->
+    scalars:Get_response_scalars_item.t list ->
+    string_arrays:Get_response_string_arrays_item.t list ->
+    structs:Get_response_structs_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

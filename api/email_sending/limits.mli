@@ -39,6 +39,10 @@ Example: [1000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?unit:Sending_limits_properties_quota_unit.t -> ?value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Which recipients the account can send to, derived from the account's Email Sending entitlement. arbitrary: any recipient. verified_only: only the account's verified destination addresses. *)
@@ -77,6 +81,9 @@ Example: [42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?over_quota:bool -> ?resets_at:string -> ?sent:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -94,6 +101,14 @@ Example: [verified_only]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?quota:Sending_limits_properties_quota.t ->
+    ?recipient_mode:Sending_limits_properties_recipient_mode.t ->
+    ?usage:Sending_limits_properties_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

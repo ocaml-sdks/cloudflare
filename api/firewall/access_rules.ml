@@ -40,6 +40,8 @@ module Ip_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Ipv6_configuration = struct
@@ -51,6 +53,8 @@ module Ipv6_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Cidr_configuration = struct
@@ -62,6 +66,8 @@ module Cidr_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Asn_configuration = struct
@@ -73,6 +79,8 @@ module Asn_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Country_configuration = struct
@@ -84,6 +92,8 @@ module Country_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Configuration = struct
@@ -152,6 +162,8 @@ module Configuration = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~target () = { target }
 end
 
 module Schemas_rule_scope_type = struct
@@ -192,6 +204,8 @@ module Schemas_rule_scope = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?email ?id ?type_ () = { email; id; type_ }
 end
 
 module Schemas_rule = struct
@@ -249,6 +263,19 @@ module Schemas_rule = struct
     |> Jsont.Object.mem "scope" Schemas_rule_scope.jsont ~enc:(fun (r : t) ->
         r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(allowed_modes = []) ~configuration ?created_on ?(id = "") ~mode
+      ?modified_on ?notes ~scope () =
+    {
+      allowed_modes;
+      configuration;
+      created_on;
+      id;
+      mode;
+      modified_on;
+      notes;
+      scope;
+    }
 end
 
 module List_account_or_zone = struct
@@ -347,6 +374,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~configuration ~mode ?notes () = { configuration; mode; notes }
 end
 
 module Delete_result = struct
@@ -357,6 +386,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") () = { id }
 end
 
 let list ~account_or_zone ~account_or_zone_id ?mode ?configuration_target
@@ -419,7 +450,7 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
          (Cloudflare_runtime.result_jsont Schemas_rule.jsont))
     ()
 
-let get ~account_or_zone ~rule_id ~account_or_zone_id () =
+let get ~account_or_zone ~account_or_zone_id ~rule_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -437,7 +468,7 @@ let get ~account_or_zone ~rule_id ~account_or_zone_id () =
          (Cloudflare_runtime.result_jsont Schemas_rule.jsont))
     ()
 
-let edit ~account_or_zone ~rule_id ~account_or_zone_id ~body () =
+let edit ~account_or_zone ~account_or_zone_id ~rule_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -456,7 +487,7 @@ let edit ~account_or_zone ~rule_id ~account_or_zone_id ~body () =
          (Cloudflare_runtime.result_jsont Schemas_rule.jsont))
     ()
 
-let delete ~account_or_zone ~rule_id ~account_or_zone_id () =
+let delete ~account_or_zone ~account_or_zone_id ~rule_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

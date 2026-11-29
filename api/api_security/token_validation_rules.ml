@@ -23,6 +23,8 @@ module Selector_exclude = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.operation_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?operation_ids () = { operation_ids }
 end
 
 module Selector_include = struct
@@ -35,6 +37,8 @@ module Selector_include = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?host () = { host }
 end
 
 module Selector = struct
@@ -55,6 +59,8 @@ module Selector = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?exclude ?include_ () = { exclude; include_ }
 end
 
 module Rule = struct
@@ -117,6 +123,20 @@ module Rule = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ?created_at ~description ~enabled ~expression ?id
+      ?last_updated ~selector ~title () =
+    {
+      action;
+      created_at;
+      description;
+      enabled;
+      expression;
+      id;
+      last_updated;
+      selector;
+      title;
+    }
 end
 
 module Create_single_rule_request = struct
@@ -147,6 +167,9 @@ module Create_single_rule_request = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~description ~enabled ~expression ~selector ~title () =
+    { action; description; enabled; expression; selector; title }
 end
 
 module Index = struct
@@ -157,6 +180,8 @@ module Index = struct
     |> Jsont.Object.mem "index" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.index)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~index () = { index }
 end
 
 module Before = struct
@@ -168,6 +193,8 @@ module Before = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.before)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?before () = { before }
 end
 
 module After = struct
@@ -179,6 +206,8 @@ module After = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.after)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?after () = { after }
 end
 
 module Position = struct
@@ -265,6 +294,10 @@ module Bulk_edit_body_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?action ?description ?enabled ?expression ?selector ?title
+      ?position () =
+    { id; action; description; enabled; expression; selector; title; position }
 end
 
 module Method = struct
@@ -361,6 +394,9 @@ module Preview_result_operations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?endpoint ?host ?last_updated ?method_ ?operation_id ?state () =
+    { endpoint; host; last_updated; method_; operation_id; state }
 end
 
 module Preview_result = struct
@@ -419,6 +455,18 @@ module Preview_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?available_hosts ?excluded ?ignored ?included ?operations
+      ?selected_hosts ?total () =
+    {
+      available_hosts;
+      excluded;
+      ignored;
+      included;
+      operations;
+      selected_hosts;
+      total;
+    }
 end
 
 module Edit_single_rule_request = struct
@@ -458,6 +506,10 @@ module Edit_single_rule_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action ?description ?enabled ?expression ?selector ?title ?position
+      () =
+    { action; description; enabled; expression; selector; title; position }
 end
 
 let list ~zone_id ?per_page ?page ?token_configuration ?action ?enabled ?id

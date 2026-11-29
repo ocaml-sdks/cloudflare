@@ -85,6 +85,20 @@ Example: [https://ct.googleapis.com/logs/us1/argon2024/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    api:List_result_certificate_logs_item_api.t ->
+    description:string ->
+    end_exclusive:string ->
+    operator:string ->
+    slug:string ->
+    start_inclusive:string ->
+    state:List_result_certificate_logs_item_state.t ->
+    state_timestamp:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -93,6 +107,10 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    certificate_logs:List_result_certificate_logs_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Format in which results will be returned. *)
@@ -145,6 +163,14 @@ module Get_result_certificate_log_performance_endpoints_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    endpoint:Get_result_certificate_log_performance_endpoints_item_endpoint.t ->
+    response_time:float ->
+    uptime:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Log performance metrics, including averages and per-endpoint details. *)
@@ -157,6 +183,14 @@ module Get_result_certificate_log_performance : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    endpoints:Get_result_certificate_log_performance_endpoints_item.t list ->
+    response_time:float ->
+    uptime:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [related] member of {!Get_result_certificate_log.t}. *)
@@ -184,6 +218,16 @@ Example: [2024-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    end_exclusive:string ->
+    slug:string ->
+    start_inclusive:string ->
+    state:List_result_certificate_logs_item_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [certificateLog] member of {!Get_result.t}. *)
@@ -243,6 +287,26 @@ Example: [https://ct.googleapis.com/logs/us1/argon2024/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    api:List_result_certificate_logs_item_api.t ->
+    avg_throughput:float ->
+    description:string ->
+    end_exclusive:string ->
+    last_update:string ->
+    operator:string ->
+    ?performance:Get_result_certificate_log_performance.t ->
+    related:Get_result_certificate_log_related_item.t list ->
+    slug:string ->
+    start_inclusive:string ->
+    state:List_result_certificate_logs_item_state.t ->
+    state_timestamp:string ->
+    ?submittable_cert_count:string ->
+    ?submitted_cert_count:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -251,6 +315,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificate_log:Get_result_certificate_log.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

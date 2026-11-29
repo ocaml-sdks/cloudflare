@@ -19,6 +19,9 @@ Example: [s3://mybucket/logs?region=us-west-2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : destination_conf:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-destination_exists_delete}. *)
@@ -27,6 +30,9 @@ module Destination_exists_delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?exists:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-destination_exists_delete}. *)

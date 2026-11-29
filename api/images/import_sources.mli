@@ -54,6 +54,18 @@ Example: [s3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bucket:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?name:string ->
+    ?region:string ->
+    ?updated_at:string ->
+    ?vendor:Sourcingkit_vendor.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -62,6 +74,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?sources:Sourcingkit_source.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -87,6 +102,16 @@ Example: [s3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account:string ->
+    bucket:string ->
+    name:string ->
+    secret:Jsont.json ->
+    vendor:Sourcingkit_vendor.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-pre_check}. *)
@@ -105,6 +130,16 @@ Example: [s3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account:string ->
+    bucket:string ->
+    ?region:string ->
+    secret:Jsont.json ->
+    vendor:Sourcingkit_vendor.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether the connectivity check succeeded. *)
@@ -137,6 +172,14 @@ module Pre_check_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?code:string ->
+    ?connectivity_status:Pre_check_result_connectivity_status.t ->
+    ?reason:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -150,7 +193,13 @@ Example: [my-renamed-bucket]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Check_result = Pre_check_result
+(** Response of {!val-check}. *)
 
 (** {1 Operations}
 
@@ -262,7 +311,7 @@ val check :
   account_id:string ->
   source_id:string ->
   unit ->
-  Pre_check_result.t Cloudflare_runtime.op
+  Check_result.t Cloudflare_runtime.op
 (** Get source connectivity status.
 
 Check whether a source can still access its S3 bucket.

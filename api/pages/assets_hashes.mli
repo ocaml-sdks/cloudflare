@@ -21,6 +21,9 @@ module Pages_assets_check_missing_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : hashes:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-upsert}. *)
@@ -35,6 +38,9 @@ module Pages_assets_upsert_hashes_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : hashes:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

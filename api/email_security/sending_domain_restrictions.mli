@@ -37,6 +37,18 @@ Example: [2014-01-01T05:20:00.12345Z].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?created_at:string ->
+    ?domain:string ->
+    ?exclude:string list ->
+    ?id:string ->
+    ?last_modified:string ->
+    ?modified_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)
@@ -102,6 +114,18 @@ Example: [2014-01-01T05:20:00.12345Z].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?created_at:string ->
+    ?domain:string ->
+    ?exclude:string list ->
+    ?id:string ->
+    ?last_modified:string ->
+    ?modified_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [deletes] member of {!Bulk_delete_body.t}. *)
@@ -115,6 +139,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_delete}. *)
@@ -126,6 +153,9 @@ module Bulk_delete_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : deletes:Bulk_delete_body_deletes_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_delete}. *)
@@ -134,6 +164,9 @@ module Bulk_delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : deletes:Bulk_delete_body_deletes_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A sending domain restriction that enforces TLS (Transport Layer Security) requirements for emails from specific domains. If TLS is required, the system drops mail without TLS from the specified domain. *)
@@ -165,6 +198,18 @@ Example: [2014-01-01T05:20:00.12345Z].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?created_at:string ->
+    ?domain:string ->
+    ?exclude:string list ->
+    ?id:string ->
+    ?last_modified:string ->
+    ?modified_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -178,6 +223,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

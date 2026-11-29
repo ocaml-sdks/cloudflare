@@ -23,6 +23,9 @@ Example: [ResourceType]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?location:string -> ?resource_type:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An extension schema associated with a resource type. *)
@@ -34,6 +37,9 @@ module Scim_schema_extension : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : required:bool -> schema:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A SCIM ResourceType resource (RFC 7643 Section 6). Describes a category of SCIM resource (e.g. User, Group) and its associated schema. *)
@@ -68,6 +74,19 @@ Example: [urn:ietf:params:scim:schemas:core:2.0:User]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    endpoint:string ->
+    id:string ->
+    ?meta:Scim_resource_type_meta.t ->
+    name:string ->
+    schema:string ->
+    ?schema_extensions:Scim_schema_extension.t list ->
+    schemas:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** SCIM ListResponse envelope for ResourceType resources (RFC 7644 Section 4). *)
@@ -84,6 +103,16 @@ module Scim_resource_type_list_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    resources:Scim_resource_type.t list ->
+    ?items_per_page:int ->
+    schemas:string list ->
+    ?start_index:int ->
+    total_results:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The resource type identifier. *)

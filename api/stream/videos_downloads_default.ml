@@ -40,6 +40,8 @@ module Downloads = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~percent_complete ~status ?url () = { percent_complete; status; url }
 end
 
 module List_result = struct
@@ -55,9 +57,13 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?audio ?default () = { audio; default }
 end
 
-let list ~identifier ~account_id () =
+module Create_result = List_result
+
+let list ~account_id ~identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -73,7 +79,7 @@ let list ~identifier ~account_id () =
          (Cloudflare_runtime.result_jsont List_result.jsont))
     ()
 
-let create ~identifier ~account_id () =
+let create ~account_id ~identifier () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -86,10 +92,10 @@ let create ~identifier ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_result.jsont))
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let delete ~identifier ~account_id () =
+let delete ~account_id ~identifier () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

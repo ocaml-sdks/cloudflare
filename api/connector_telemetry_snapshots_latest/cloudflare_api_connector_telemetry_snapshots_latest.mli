@@ -17,6 +17,9 @@ module Snapshot_bond : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> status:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot DHCP lease *)
@@ -36,6 +39,17 @@ module Snapshot_dhcp_lease : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    client_id:string ->
+    expiry_time:float ->
+    hostname:string ->
+    interface_name:string ->
+    ip_address:string ->
+    mac_address:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot Disk *)
@@ -67,6 +81,31 @@ module Snapshot_disk : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?discards:float ->
+    ?discards_merged:float ->
+    ?flushes:float ->
+    in_progress:float ->
+    major:float ->
+    merged:float ->
+    minor:float ->
+    name:string ->
+    reads:float ->
+    ?sectors_discarded:float ->
+    sectors_read:float ->
+    sectors_written:float ->
+    ?time_discarding_ms:float ->
+    ?time_flushing_ms:float ->
+    time_in_progress_ms:float ->
+    time_reading_ms:float ->
+    time_writing_ms:float ->
+    weighted_time_in_progress_ms:float ->
+    writes:float ->
+    writes_merged:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot Interface Address *)
@@ -78,6 +117,9 @@ module Snapshot_interface_address : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : interface_name:string -> ip_address:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot Interface *)
@@ -95,6 +137,17 @@ module Snapshot_interface : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?health_reason:string ->
+    ?health_score:float ->
+    ?ip_addresses:Snapshot_interface_address.t list ->
+    name:string ->
+    operstate:string ->
+    ?speed:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot Mount *)
@@ -114,6 +167,21 @@ module Snapshot_mount : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?available_bytes:float ->
+    ?available_inodes:float ->
+    file_system:string ->
+    ?is_read_only:bool ->
+    ?is_removable:bool ->
+    kind:string ->
+    mount_point:string ->
+    name:string ->
+    ?total_bytes:float ->
+    ?total_inodes:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot Netdev *)
@@ -141,6 +209,28 @@ module Snapshot_netdev : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    recv_bytes:float ->
+    recv_compressed:float ->
+    recv_drop:float ->
+    recv_errs:float ->
+    recv_fifo:float ->
+    recv_frame:float ->
+    recv_multicast:float ->
+    recv_packets:float ->
+    sent_bytes:float ->
+    sent_carrier:float ->
+    sent_colls:float ->
+    sent_compressed:float ->
+    sent_drop:float ->
+    sent_errs:float ->
+    sent_fifo:float ->
+    sent_packets:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot Qdisc CAKE Options *)
@@ -169,6 +259,27 @@ module Snapshot_qdisc_cake_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ack_filter:string ->
+    ?atm:string ->
+    ?autorate:string ->
+    bandwidth:float ->
+    diffserv:string ->
+    flowmode:string ->
+    fwmark:string ->
+    ingress:bool ->
+    ?memlimit:float ->
+    ?mpu:float ->
+    nat:bool ->
+    overhead:float ->
+    raw:bool ->
+    rtt:float ->
+    split_gso:bool ->
+    wash:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot Qdisc CAKE Tin *)
@@ -202,6 +313,31 @@ module Snapshot_qdisc_cake_tin : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ack_drops:float ->
+    avg_delay_us:float ->
+    backlog_bytes:float ->
+    base_delay_us:float ->
+    bulk_flows:float ->
+    drops:float ->
+    ecn_mark:float ->
+    flow_quantum:float ->
+    interval_us:float ->
+    max_pkt_len:float ->
+    peak_delay_us:float ->
+    sent_bytes:float ->
+    sent_packets:float ->
+    sparse_flows:float ->
+    target_us:float ->
+    threshold_rate:float ->
+    unresponsive_flows:float ->
+    way_collisions:float ->
+    way_indirect_hits:float ->
+    way_misses:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot Qdisc CAKE *)
@@ -225,6 +361,21 @@ module Snapshot_qdisc_cake : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    avg_hdr_offset:float ->
+    capacity_estimate:float ->
+    max_adj_size:float ->
+    max_network_size:float ->
+    memory_limit:float ->
+    memory_used:float ->
+    min_adj_size:float ->
+    min_network_size:float ->
+    options:Snapshot_qdisc_cake_options.t ->
+    tins:Snapshot_qdisc_cake_tin.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot Qdisc *)
@@ -247,6 +398,24 @@ module Snapshot_qdisc : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    backlog:float ->
+    bytes:float ->
+    ?cake_stats:Snapshot_qdisc_cake.t ->
+    dev:string ->
+    drops:float ->
+    handle:string ->
+    kind:string ->
+    overlimits:float ->
+    packets:float ->
+    ?parent:string ->
+    qlen:float ->
+    requeues:float ->
+    ?root:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot Route *)
@@ -262,6 +431,17 @@ module Snapshot_route : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    destination:string ->
+    ?gateway:string ->
+    interface_name:string ->
+    kind:string ->
+    metric:float ->
+    ?weight:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot Thermal *)
@@ -278,6 +458,15 @@ module Snapshot_thermal : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?critical_celcius:float ->
+    ?current_celcius:float ->
+    label:string ->
+    ?max_celcius:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot Tunnels *)
@@ -310,6 +499,23 @@ module Snapshot_tunnel : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    health_state:string ->
+    health_value:float ->
+    interface_name:string ->
+    ?jitter_ms:float ->
+    ?latency_ms:float ->
+    ?natd_result:string ->
+    ?natd_state:float ->
+    ?natd_target:string ->
+    ?probed_mtu:float ->
+    ?recent_healthy_pings:float ->
+    ?recent_unhealthy_pings:float ->
+    tunnel_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot *)
@@ -635,6 +841,187 @@ module Snapshot : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bonds:Snapshot_bond.t list ->
+    count_reclaim_failures:float ->
+    count_reclaimed_paths:float ->
+    count_record_failed:float ->
+    count_transmit_failures:float ->
+    ?cpu_count:float ->
+    ?cpu_pressure_10s:float ->
+    ?cpu_pressure_300s:float ->
+    ?cpu_pressure_60s:float ->
+    ?cpu_pressure_total_us:float ->
+    ?cpu_time_guest_ms:float ->
+    ?cpu_time_guest_nice_ms:float ->
+    ?cpu_time_idle_ms:float ->
+    ?cpu_time_iowait_ms:float ->
+    ?cpu_time_irq_ms:float ->
+    ?cpu_time_nice_ms:float ->
+    ?cpu_time_softirq_ms:float ->
+    ?cpu_time_steal_ms:float ->
+    ?cpu_time_system_ms:float ->
+    ?cpu_time_user_ms:float ->
+    ?delta:float ->
+    ?dhcp_leases:Snapshot_dhcp_lease.t list ->
+    ?disks:Snapshot_disk.t list ->
+    ?epsilon:float ->
+    ?ha_state:string ->
+    ?ha_value:float ->
+    ?interfaces:Snapshot_interface.t list ->
+    ?io_pressure_full_10s:float ->
+    ?io_pressure_full_300s:float ->
+    ?io_pressure_full_60s:float ->
+    ?io_pressure_full_total_us:float ->
+    ?io_pressure_some_10s:float ->
+    ?io_pressure_some_300s:float ->
+    ?io_pressure_some_60s:float ->
+    ?io_pressure_some_total_us:float ->
+    ?kernel_btime:float ->
+    ?kernel_ctxt:float ->
+    ?kernel_processes:float ->
+    ?kernel_processes_blocked:float ->
+    ?kernel_processes_running:float ->
+    ?load_average_15m:float ->
+    ?load_average_1m:float ->
+    ?load_average_5m:float ->
+    ?load_average_cur:float ->
+    ?load_average_max:float ->
+    ?memory_active_bytes:float ->
+    ?memory_anon_hugepages_bytes:float ->
+    ?memory_anon_pages_bytes:float ->
+    ?memory_available_bytes:float ->
+    ?memory_bounce_bytes:float ->
+    ?memory_buffers_bytes:float ->
+    ?memory_cached_bytes:float ->
+    ?memory_cma_free_bytes:float ->
+    ?memory_cma_total_bytes:float ->
+    ?memory_commit_limit_bytes:float ->
+    ?memory_committed_as_bytes:float ->
+    ?memory_dirty_bytes:float ->
+    ?memory_free_bytes:float ->
+    ?memory_high_free_bytes:float ->
+    ?memory_high_total_bytes:float ->
+    ?memory_hugepages_free:float ->
+    ?memory_hugepages_rsvd:float ->
+    ?memory_hugepages_surp:float ->
+    ?memory_hugepages_total:float ->
+    ?memory_hugepagesize_bytes:float ->
+    ?memory_inactive_bytes:float ->
+    ?memory_k_reclaimable_bytes:float ->
+    ?memory_kernel_stack_bytes:float ->
+    ?memory_low_free_bytes:float ->
+    ?memory_low_total_bytes:float ->
+    ?memory_mapped_bytes:float ->
+    ?memory_page_tables_bytes:float ->
+    ?memory_per_cpu_bytes:float ->
+    ?memory_pressure_full_10s:float ->
+    ?memory_pressure_full_300s:float ->
+    ?memory_pressure_full_60s:float ->
+    ?memory_pressure_full_total_us:float ->
+    ?memory_pressure_some_10s:float ->
+    ?memory_pressure_some_300s:float ->
+    ?memory_pressure_some_60s:float ->
+    ?memory_pressure_some_total_us:float ->
+    ?memory_s_reclaimable_bytes:float ->
+    ?memory_s_unreclaim_bytes:float ->
+    ?memory_secondary_page_tables_bytes:float ->
+    ?memory_shmem_bytes:float ->
+    ?memory_shmem_hugepages_bytes:float ->
+    ?memory_shmem_pmd_mapped_bytes:float ->
+    ?memory_slab_bytes:float ->
+    ?memory_swap_cached_bytes:float ->
+    ?memory_swap_free_bytes:float ->
+    ?memory_swap_total_bytes:float ->
+    ?memory_total_bytes:float ->
+    ?memory_vmalloc_chunk_bytes:float ->
+    ?memory_vmalloc_total_bytes:float ->
+    ?memory_vmalloc_used_bytes:float ->
+    ?memory_writeback_bytes:float ->
+    ?memory_writeback_tmp_bytes:float ->
+    ?memory_z_swap_bytes:float ->
+    ?memory_z_swapped_bytes:float ->
+    ?mounts:Snapshot_mount.t list ->
+    ?netdevs:Snapshot_netdev.t list ->
+    ?platform:string ->
+    ?qdiscs:Snapshot_qdisc.t list ->
+    ?routes:Snapshot_route.t list ->
+    ?site_id:string ->
+    ?snmp_icmp_in_addr_mask_reps:float ->
+    ?snmp_icmp_in_addr_masks:float ->
+    ?snmp_icmp_in_csum_errors:float ->
+    ?snmp_icmp_in_dest_unreachs:float ->
+    ?snmp_icmp_in_echo_reps:float ->
+    ?snmp_icmp_in_echos:float ->
+    ?snmp_icmp_in_errors:float ->
+    ?snmp_icmp_in_msgs:float ->
+    ?snmp_icmp_in_parm_probs:float ->
+    ?snmp_icmp_in_redirects:float ->
+    ?snmp_icmp_in_src_quenchs:float ->
+    ?snmp_icmp_in_time_excds:float ->
+    ?snmp_icmp_in_timestamp_reps:float ->
+    ?snmp_icmp_in_timestamps:float ->
+    ?snmp_icmp_out_addr_mask_reps:float ->
+    ?snmp_icmp_out_addr_masks:float ->
+    ?snmp_icmp_out_dest_unreachs:float ->
+    ?snmp_icmp_out_echo_reps:float ->
+    ?snmp_icmp_out_echos:float ->
+    ?snmp_icmp_out_errors:float ->
+    ?snmp_icmp_out_msgs:float ->
+    ?snmp_icmp_out_parm_probs:float ->
+    ?snmp_icmp_out_redirects:float ->
+    ?snmp_icmp_out_src_quenchs:float ->
+    ?snmp_icmp_out_time_excds:float ->
+    ?snmp_icmp_out_timestamp_reps:float ->
+    ?snmp_icmp_out_timestamps:float ->
+    ?snmp_ip_default_ttl:float ->
+    ?snmp_ip_forw_datagrams:float ->
+    ?snmp_ip_forwarding_enabled:bool ->
+    ?snmp_ip_frag_creates:float ->
+    ?snmp_ip_frag_fails:float ->
+    ?snmp_ip_frag_oks:float ->
+    ?snmp_ip_in_addr_errors:float ->
+    ?snmp_ip_in_delivers:float ->
+    ?snmp_ip_in_discards:float ->
+    ?snmp_ip_in_hdr_errors:float ->
+    ?snmp_ip_in_receives:float ->
+    ?snmp_ip_in_unknown_protos:float ->
+    ?snmp_ip_out_discards:float ->
+    ?snmp_ip_out_no_routes:float ->
+    ?snmp_ip_out_requests:float ->
+    ?snmp_ip_reasm_fails:float ->
+    ?snmp_ip_reasm_oks:float ->
+    ?snmp_ip_reasm_reqds:float ->
+    ?snmp_ip_reasm_timeout:float ->
+    ?snmp_tcp_active_opens:float ->
+    ?snmp_tcp_attempt_fails:float ->
+    ?snmp_tcp_curr_estab:float ->
+    ?snmp_tcp_estab_resets:float ->
+    ?snmp_tcp_in_csum_errors:float ->
+    ?snmp_tcp_in_errs:float ->
+    ?snmp_tcp_in_segs:float ->
+    ?snmp_tcp_max_conn:float ->
+    ?snmp_tcp_out_rsts:float ->
+    ?snmp_tcp_out_segs:float ->
+    ?snmp_tcp_passive_opens:float ->
+    ?snmp_tcp_retrans_segs:float ->
+    ?snmp_tcp_rto_max:float ->
+    ?snmp_tcp_rto_min:float ->
+    ?snmp_udp_in_datagrams:float ->
+    ?snmp_udp_in_errors:float ->
+    ?snmp_udp_no_ports:float ->
+    ?snmp_udp_out_datagrams:float ->
+    ?system_boot_time_s:float ->
+    t:float ->
+    ?thermals:Snapshot_thermal.t list ->
+    ?tunnels:Snapshot_tunnel.t list ->
+    ?uptime_idle_ms:float ->
+    ?uptime_total_ms:float ->
+    v:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -643,6 +1030,9 @@ module Customer_snapshots_latest_get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:float -> items:Snapshot.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

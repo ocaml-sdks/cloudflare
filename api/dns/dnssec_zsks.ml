@@ -31,6 +31,9 @@ module Dnskey_record_header = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?class_ ?name ?rdlength ?rrtype ?ttl () =
+    { class_; name; rdlength; rrtype; ttl }
 end
 
 module Dnskey_record = struct
@@ -62,6 +65,9 @@ module Dnskey_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?algorithm ?flags ?hdr ?protocol ?public_key () =
+    { algorithm; flags; hdr; protocol; public_key }
 end
 
 module Key_storage_location = struct
@@ -102,6 +108,8 @@ module Dnskey_signing_key = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pubkey)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?kek ?privkey ?pubkey () = { kek; privkey; pubkey }
 end
 
 module Dnssec_key_state = struct
@@ -166,6 +174,9 @@ module Dnssec_zsk = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dnskey ?location ?name ?signing_key ?tag () =
+    { dnskey; location; name; signing_key; tag }
 end
 
 let list ~zone_id () =

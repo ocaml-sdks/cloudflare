@@ -64,6 +64,17 @@ module Create_worker_git_repository_funfetti_input = struct
     |> Jsont.Object.mem "repo_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.repo_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~branch ~provider_account_id ~provider_account_name ~provider_type
+      ~repo_id ~repo_name () =
+    {
+      branch;
+      provider_account_id;
+      provider_account_name;
+      provider_type;
+      repo_id;
+      repo_name;
+    }
 end
 
 module Create_worker_git_repository_grant_input_provider_type = struct
@@ -133,6 +144,18 @@ module Create_worker_git_repository_grant_input = struct
     |> Jsont.Object.mem "repo_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.repo_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~branch ~grant_id ~provider_account_id ~provider_account_name
+      ~provider_type ~repo_id ~repo_name () =
+    {
+      branch;
+      grant_id;
+      provider_account_id;
+      provider_account_name;
+      provider_type;
+      repo_id;
+      repo_name;
+    }
 end
 
 module Create_worker_git_repository_input = struct
@@ -216,6 +239,8 @@ module Environment_variables_request_value = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~is_secret ~value () = { is_secret; value }
 end
 
 module Create_worker_build_settings_input = struct
@@ -284,6 +309,20 @@ module Create_worker_build_settings_input = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.root_directory)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?build_caching_enabled ~build_command ~build_token_uuid
+      ~deploy_command ?environment_variables ?path_excludes ?path_includes
+      ?root_directory () =
+    {
+      build_caching_enabled;
+      build_command;
+      build_token_uuid;
+      deploy_command;
+      environment_variables;
+      path_excludes;
+      path_includes;
+      root_directory;
+    }
 end
 
 module Create_worker_request = struct
@@ -327,6 +366,16 @@ module Create_worker_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.script_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~git_repository ~previews_base_config ~previews_enabled
+      ~production_settings ~script_tag () =
+    {
+      git_repository;
+      previews_base_config;
+      previews_enabled;
+      production_settings;
+      script_tag;
+    }
 end
 
 module Scm_provider_type = struct
@@ -404,6 +453,18 @@ module Worker_git_repository = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repo_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?branch ?grant_id ?provider_account_id ?provider_account_name
+      ?provider_type ?repo_id ?repo_name () =
+    {
+      branch;
+      grant_id;
+      provider_account_id;
+      provider_account_name;
+      provider_type;
+      repo_id;
+      repo_name;
+    }
 end
 
 module Environment_variables_response_value = struct
@@ -422,6 +483,8 @@ module Environment_variables_response_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ~is_secret ?value () = { created_on; is_secret; value }
 end
 
 module Worker_build_settings = struct
@@ -496,6 +559,21 @@ module Worker_build_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.root_directory)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?build_caching_enabled ?build_command ?build_token_uuid
+      ?deploy_command ?environment_variables ?path_excludes ?path_includes
+      ?proposed_deploy_command ?root_directory () =
+    {
+      build_caching_enabled;
+      build_command;
+      build_token_uuid;
+      deploy_command;
+      environment_variables;
+      path_excludes;
+      path_includes;
+      proposed_deploy_command;
+      root_directory;
+    }
 end
 
 module Worker_response = struct
@@ -542,6 +620,16 @@ module Worker_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.script_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?git_repository ?previews_base_config ?previews_enabled
+      ?production_settings ?script_tag () =
+    {
+      git_repository;
+      previews_base_config;
+      previews_enabled;
+      production_settings;
+      script_tag;
+    }
 end
 
 module Update_worker_request_git_repository = struct
@@ -554,6 +642,8 @@ module Update_worker_request_git_repository = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.branch)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?branch () = { branch }
 end
 
 module Update_worker_build_settings_input_environment_variables_value = struct
@@ -569,6 +659,8 @@ module Update_worker_build_settings_input_environment_variables_value = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~is_secret ~value () = { is_secret; value }
 end
 
 module Update_worker_build_settings_input = struct
@@ -639,6 +731,20 @@ module Update_worker_build_settings_input = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.root_directory)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?build_caching_enabled ?build_command ?build_token_uuid
+      ?deploy_command ?environment_variables ?path_excludes ?path_includes
+      ?root_directory () =
+    {
+      build_caching_enabled;
+      build_command;
+      build_token_uuid;
+      deploy_command;
+      environment_variables;
+      path_excludes;
+      path_includes;
+      root_directory;
+    }
 end
 
 module Update_worker_request = struct
@@ -679,6 +785,15 @@ module Update_worker_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.production_settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?git_repository ?previews_base_config ?previews_enabled
+      ?production_settings () =
+    {
+      git_repository;
+      previews_base_config;
+      previews_enabled;
+      production_settings;
+    }
 end
 
 module Edit_patch_existing_previews = struct
@@ -702,6 +817,8 @@ module Migrate_to_previews_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deploy_command)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deploy_command () = { deploy_command }
 end
 
 module Purge_cache_result = struct

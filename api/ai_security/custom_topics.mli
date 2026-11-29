@@ -23,6 +23,9 @@ Example: [credit card numbers]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : label:string -> topic:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -34,6 +37,9 @@ module Custom_topics : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?topics:Custom_topic.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

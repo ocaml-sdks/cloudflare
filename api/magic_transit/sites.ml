@@ -14,6 +14,8 @@ module Site_location = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.lon)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?lat ?lon () = { lat; lon }
 end
 
 module Site = struct
@@ -69,6 +71,18 @@ module Site = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secondary_connector_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?connector_id ?description ?ha_mode ?id ?location ?name
+      ?secondary_connector_id () =
+    {
+      connector_id;
+      description;
+      ha_mode;
+      id;
+      location;
+      name;
+      secondary_connector_id;
+    }
 end
 
 module Sites_add_single_request = struct
@@ -111,6 +125,17 @@ module Sites_add_single_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secondary_connector_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?connector_id ?description ?ha_mode ?location ~name
+      ?secondary_connector_id () =
+    {
+      connector_id;
+      description;
+      ha_mode;
+      location;
+      name;
+      secondary_connector_id;
+    }
 end
 
 module Site_update_request = struct
@@ -154,6 +179,17 @@ module Site_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secondary_connector_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?connector_id ?description ?ha_mode ?location ?name
+      ?secondary_connector_id () =
+    {
+      connector_id;
+      description;
+      ha_mode;
+      location;
+      name;
+      secondary_connector_id;
+    }
 end
 
 let list ~account_id ?connectorid () =
@@ -189,7 +225,7 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Site.jsont))
     ()
 
-let get ~site_id ~account_id ?x_magic_new_hc_target () =
+let get ~account_id ~site_id ?x_magic_new_hc_target () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -209,7 +245,7 @@ let get ~site_id ~account_id ?x_magic_new_hc_target () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Site.jsont))
     ()
 
-let update ~site_id ~account_id ~body () =
+let update ~account_id ~site_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -224,7 +260,7 @@ let update ~site_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Site.jsont))
     ()
 
-let edit ~site_id ~account_id ~body () =
+let edit ~account_id ~site_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -239,7 +275,7 @@ let edit ~site_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Site.jsont))
     ()
 
-let delete ~site_id ~account_id () =
+let delete ~account_id ~site_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

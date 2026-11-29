@@ -12,6 +12,8 @@ module Proxy_endpoint_ip = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.ips)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ips () = { ips }
 end
 
 module Proxy_endpoints = struct
@@ -76,6 +78,9 @@ module Proxy_endpoints = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Ip; make case_Identity; make case_other ]
     |> Jsont.Object.finish
+
+  let make ?created_at ?id ~name ?subdomain ?updated_at ~kind () =
+    { created_at; id; name; subdomain; updated_at; kind }
 end
 
 module List_order_by = struct
@@ -149,6 +154,8 @@ module Create_body = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Ip; make case_Identity; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~name ~kind () = { name; kind }
 end
 
 module Edit_body = struct
@@ -164,6 +171,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ips ?name () = { ips; name }
 end
 
 let list ~account_id ?filter ?search ?order_by ?direction () =
@@ -211,7 +220,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Proxy_endpoints.jsont))
     ()
 
-let get ~proxy_endpoint_id ~account_id () =
+let get ~account_id ~proxy_endpoint_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -226,7 +235,7 @@ let get ~proxy_endpoint_id ~account_id () =
          (Cloudflare_runtime.result_jsont Proxy_endpoints.jsont))
     ()
 
-let edit ~proxy_endpoint_id ~account_id ~body () =
+let edit ~account_id ~proxy_endpoint_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -242,7 +251,7 @@ let edit ~proxy_endpoint_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Proxy_endpoints.jsont))
     ()
 
-let delete ~proxy_endpoint_id ~account_id () =
+let delete ~account_id ~proxy_endpoint_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

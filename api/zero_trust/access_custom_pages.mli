@@ -39,6 +39,9 @@ module Template_violation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : message:string -> ?ref:string -> tier:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -62,6 +65,19 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app_count:int ->
+    ?contract_version:int ->
+    ?created_at:string ->
+    name:string ->
+    type_:Type_2.t ->
+    ?uid:string ->
+    ?updated_at:string ->
+    ?warnings:Template_violation.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -87,6 +103,19 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app_count:int ->
+    ?contract_version:int ->
+    ?created_at:string ->
+    custom_html:string ->
+    name:string ->
+    type_:Type_2.t ->
+    ?uid:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A template to validate without persisting it. *)
@@ -100,6 +129,9 @@ module Custom_page_validate : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : template:string -> type_:Type_2.t -> ?version:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The result of validating a template's content. *)
@@ -116,6 +148,15 @@ module Validation_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Template_violation.t list ->
+    page_type:Type_2.t ->
+    version:int ->
+    warnings:Template_violation.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -129,6 +170,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -186,8 +230,8 @@ Validate a Liquid template and return its errors and warnings without persisting
 @param account_id Identifier. *)
 
 val get :
-  custom_page_id:string ->
   account_id:string ->
+  custom_page_id:string ->
   unit ->
   Custom_page.t Cloudflare_runtime.op
 (** Get a custom page.
@@ -198,13 +242,13 @@ Fetches a custom page and also returns its HTML.
 
 {b Accepted API token permissions} (at least one required){b :} Access: Custom Pages Write, Access: Custom Pages Read, Zero Trust Read, Zero Trust Write.
 
-@param custom_page_id UUID.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param custom_page_id UUID. *)
 
 val update :
-  custom_page_id:string ->
   account_id:string ->
+  custom_page_id:string ->
   body:Custom_page.t ->
   unit ->
   Custom_page_without_html.t Cloudflare_runtime.op
@@ -216,13 +260,13 @@ Update a custom page
 
 {b Accepted API token permissions} (at least one required){b :} Access: Custom Pages Write, Zero Trust Write.
 
-@param custom_page_id UUID.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param custom_page_id UUID. *)
 
 val delete :
-  custom_page_id:string ->
   account_id:string ->
+  custom_page_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete a custom page.
@@ -233,6 +277,6 @@ Delete a custom page
 
 {b Accepted API token permissions} (at least one required){b :} Access: Custom Pages Write, Zero Trust Write.
 
-@param custom_page_id UUID.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param custom_page_id UUID. *)

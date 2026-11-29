@@ -15,6 +15,8 @@ module Custom_pages = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.identity_denied)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?forbidden ?identity_denied () = { forbidden; identity_denied }
 end
 
 module Login_design = struct
@@ -46,6 +48,10 @@ module Login_design = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.text_color)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?background_color ?footer_text ?header_text ?logo_path ?text_color ()
+      =
+    { background_color; footer_text; header_text; logo_path; text_color }
 end
 
 module Org_mfa_config_allowed_authenticators_item = struct
@@ -117,6 +123,15 @@ module Org_mfa_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_authenticators ?amr_matching_session_duration
+      ?required_aaguids ?session_duration () =
+    {
+      allowed_authenticators;
+      amr_matching_session_duration;
+      required_aaguids;
+      session_duration;
+    }
 end
 
 module Mfa_piv_key_requirements_pin_policy = struct
@@ -220,6 +235,16 @@ module Mfa_piv_key_requirements = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.touch_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?pin_policy ?require_fips_device ?ssh_key_size ?ssh_key_type
+      ?touch_policy () =
+    {
+      pin_policy;
+      require_fips_device;
+      ssh_key_size;
+      ssh_key_type;
+      touch_policy;
+    }
 end
 
 module Service_token_inactivity_action = struct
@@ -259,6 +284,9 @@ module Service_token_inactivity = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.inactivity_threshold_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~enabled ~inactivity_threshold_days () =
+    { action; enabled; inactivity_threshold_days }
 end
 
 module Get_result = struct
@@ -416,6 +444,41 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trusted_accounts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_authenticate_via_warp ?auth_domain ?auto_redirect_to_identity
+      ?created_at ?custom_pages ?deny_unmatched_requests
+      ?deny_unmatched_requests_exempted_zone_names
+      ?disable_end_user_app_creation ?is_ui_read_only ?login_design ?mfa_config
+      ?mfa_piv_key_requirements ?mfa_required_for_all_apps ?name
+      ?service_token_inactivity ?session_duration ?strict_service_token_auth
+      ?ui_read_only_toggle_reason ?updated_at
+      ?user_seat_expiration_inactive_time ?warp_auth_non_browser_401
+      ?warp_auth_session_duration ?trusted_accounts () =
+    {
+      allow_authenticate_via_warp;
+      auth_domain;
+      auto_redirect_to_identity;
+      created_at;
+      custom_pages;
+      deny_unmatched_requests;
+      deny_unmatched_requests_exempted_zone_names;
+      disable_end_user_app_creation;
+      is_ui_read_only;
+      login_design;
+      mfa_config;
+      mfa_piv_key_requirements;
+      mfa_required_for_all_apps;
+      name;
+      service_token_inactivity;
+      session_duration;
+      strict_service_token_auth;
+      ui_read_only_toggle_reason;
+      updated_at;
+      user_seat_expiration_inactive_time;
+      warp_auth_non_browser_401;
+      warp_auth_session_duration;
+      trusted_accounts;
+    }
 end
 
 module Get_account_or_zone = struct
@@ -566,6 +629,35 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warp_auth_session_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_authenticate_via_warp ?auth_domain ?auto_redirect_to_identity
+      ?deny_unmatched_requests ?deny_unmatched_requests_exempted_zone_names
+      ?disable_end_user_app_creation ?is_ui_read_only ?login_design ?mfa_config
+      ?mfa_piv_key_requirements ?mfa_required_for_all_apps ?name
+      ?service_token_inactivity ?session_duration ?strict_service_token_auth
+      ?ui_read_only_toggle_reason ?user_seat_expiration_inactive_time
+      ?warp_auth_non_browser_401 ?warp_auth_session_duration () =
+    {
+      allow_authenticate_via_warp;
+      auth_domain;
+      auto_redirect_to_identity;
+      deny_unmatched_requests;
+      deny_unmatched_requests_exempted_zone_names;
+      disable_end_user_app_creation;
+      is_ui_read_only;
+      login_design;
+      mfa_config;
+      mfa_piv_key_requirements;
+      mfa_required_for_all_apps;
+      name;
+      service_token_inactivity;
+      session_duration;
+      strict_service_token_auth;
+      ui_read_only_toggle_reason;
+      user_seat_expiration_inactive_time;
+      warp_auth_non_browser_401;
+      warp_auth_session_duration;
+    }
 end
 
 module Organizations = struct
@@ -716,6 +808,40 @@ module Organizations = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warp_auth_session_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_authenticate_via_warp ?auth_domain ?auto_redirect_to_identity
+      ?created_at ?custom_pages ?deny_unmatched_requests
+      ?deny_unmatched_requests_exempted_zone_names
+      ?disable_end_user_app_creation ?is_ui_read_only ?login_design ?mfa_config
+      ?mfa_piv_key_requirements ?mfa_required_for_all_apps ?name
+      ?service_token_inactivity ?session_duration ?strict_service_token_auth
+      ?ui_read_only_toggle_reason ?updated_at
+      ?user_seat_expiration_inactive_time ?warp_auth_non_browser_401
+      ?warp_auth_session_duration () =
+    {
+      allow_authenticate_via_warp;
+      auth_domain;
+      auto_redirect_to_identity;
+      created_at;
+      custom_pages;
+      deny_unmatched_requests;
+      deny_unmatched_requests_exempted_zone_names;
+      disable_end_user_app_creation;
+      is_ui_read_only;
+      login_design;
+      mfa_config;
+      mfa_piv_key_requirements;
+      mfa_required_for_all_apps;
+      name;
+      service_token_inactivity;
+      session_duration;
+      strict_service_token_auth;
+      ui_read_only_toggle_reason;
+      updated_at;
+      user_seat_expiration_inactive_time;
+      warp_auth_non_browser_401;
+      warp_auth_session_duration;
+    }
 end
 
 module Update_body = struct
@@ -854,7 +980,40 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warp_auth_session_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_authenticate_via_warp ?auth_domain ?auto_redirect_to_identity
+      ?custom_pages ?deny_unmatched_requests
+      ?deny_unmatched_requests_exempted_zone_names
+      ?disable_end_user_app_creation ?is_ui_read_only ?login_design ?mfa_config
+      ?mfa_piv_key_requirements ?mfa_required_for_all_apps ?name
+      ?service_token_inactivity ?session_duration ?strict_service_token_auth
+      ?ui_read_only_toggle_reason ?user_seat_expiration_inactive_time
+      ?warp_auth_non_browser_401 ?warp_auth_session_duration () =
+    {
+      allow_authenticate_via_warp;
+      auth_domain;
+      auto_redirect_to_identity;
+      custom_pages;
+      deny_unmatched_requests;
+      deny_unmatched_requests_exempted_zone_names;
+      disable_end_user_app_creation;
+      is_ui_read_only;
+      login_design;
+      mfa_config;
+      mfa_piv_key_requirements;
+      mfa_required_for_all_apps;
+      name;
+      service_token_inactivity;
+      session_duration;
+      strict_service_token_auth;
+      ui_read_only_toggle_reason;
+      user_seat_expiration_inactive_time;
+      warp_auth_non_browser_401;
+      warp_auth_session_duration;
+    }
 end
+
+module Edit_body = Update_body
 
 let get ~account_or_zone ~account_or_zone_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -921,7 +1080,7 @@ let edit ~account_or_zone ~account_or_zone_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/organizations";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Organizations.jsont))

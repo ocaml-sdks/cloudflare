@@ -39,6 +39,8 @@ module Customer_device = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?serial_number ?type_ () = { id; serial_number; type_ }
 end
 
 module Day_of_week = struct
@@ -164,6 +166,26 @@ module Customer_connector = struct
     |> Jsont.Object.mem "timezone" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timezone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~activated ?device ~id ~interrupt_window_days_of_week
+      ~interrupt_window_duration_hours ~interrupt_window_embargo_dates
+      ~interrupt_window_hour_of_day ?last_heartbeat ?last_seen_version
+      ~last_updated ?license_key ~notes ~timezone () =
+    {
+      activated;
+      device;
+      id;
+      interrupt_window_days_of_week;
+      interrupt_window_duration_hours;
+      interrupt_window_embargo_dates;
+      interrupt_window_hour_of_day;
+      last_heartbeat;
+      last_seen_version;
+      last_updated;
+      license_key;
+      notes;
+      timezone;
+    }
 end
 
 module List_device_type = struct
@@ -205,6 +227,9 @@ module Customer_device_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.serial_number)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?provision_license ?serial_number () =
+    { id; provision_license; serial_number }
 end
 
 module Customer_connectors_create_request = struct
@@ -269,6 +294,20 @@ module Customer_connectors_create_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timezone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~device ?activated ?interrupt_window_days_of_week
+      ?interrupt_window_duration_hours ?interrupt_window_embargo_dates
+      ?interrupt_window_hour_of_day ?notes ?timezone () =
+    {
+      device;
+      activated;
+      interrupt_window_days_of_week;
+      interrupt_window_duration_hours;
+      interrupt_window_embargo_dates;
+      interrupt_window_hour_of_day;
+      notes;
+      timezone;
+    }
 end
 
 module Customer_connectors_update_request = struct
@@ -334,6 +373,20 @@ module Customer_connectors_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provision_license)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?activated ?interrupt_window_days_of_week
+      ?interrupt_window_duration_hours ?interrupt_window_embargo_dates
+      ?interrupt_window_hour_of_day ?notes ?timezone ?provision_license () =
+    {
+      activated;
+      interrupt_window_days_of_week;
+      interrupt_window_duration_hours;
+      interrupt_window_embargo_dates;
+      interrupt_window_hour_of_day;
+      notes;
+      timezone;
+      provision_license;
+    }
 end
 
 module Customer_connectors_edit_request = struct
@@ -399,6 +452,20 @@ module Customer_connectors_edit_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provision_license)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?activated ?interrupt_window_days_of_week
+      ?interrupt_window_duration_hours ?interrupt_window_embargo_dates
+      ?interrupt_window_hour_of_day ?notes ?timezone ?provision_license () =
+    {
+      activated;
+      interrupt_window_days_of_week;
+      interrupt_window_duration_hours;
+      interrupt_window_embargo_dates;
+      interrupt_window_hour_of_day;
+      notes;
+      timezone;
+      provision_license;
+    }
 end
 
 let list ~account_id ?device_type () =

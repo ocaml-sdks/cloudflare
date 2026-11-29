@@ -23,6 +23,10 @@ Example: [tsig.customer.cf.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    algo:string -> ?id:string -> name:string -> secret:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -33,6 +37,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -66,7 +73,7 @@ Create TSIG.
 {b Plans:} enterprise. *)
 
 val get :
-  tsig_id:string -> account_id:string -> unit -> Tsig.t Cloudflare_runtime.op
+  account_id:string -> tsig_id:string -> unit -> Tsig.t Cloudflare_runtime.op
 (** TSIG Details.
 
 Get TSIG.
@@ -78,8 +85,8 @@ Get TSIG.
 {b Plans:} enterprise. *)
 
 val update :
-  tsig_id:string ->
   account_id:string ->
+  tsig_id:string ->
   body:Tsig.t ->
   unit ->
   Tsig.t Cloudflare_runtime.op
@@ -94,8 +101,8 @@ Modify TSIG.
 {b Plans:} enterprise. *)
 
 val delete :
-  tsig_id:string ->
   account_id:string ->
+  tsig_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete TSIG.

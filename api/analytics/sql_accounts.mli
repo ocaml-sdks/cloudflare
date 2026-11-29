@@ -20,6 +20,10 @@ module Sql_query_statistics : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bytes_read:int64 -> elapsed_ms:int64 -> rows_read:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_response.t}. *)
@@ -33,6 +37,14 @@ module Sql_query_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Jsont.json list ->
+    rows:int64 ->
+    statistics:Sql_query_statistics.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Click_house_json_query_response.t}. *)
@@ -41,6 +53,9 @@ module Click_house_json_query_response_meta_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_response.t}. *)
@@ -56,6 +71,16 @@ module Click_house_json_query_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Jsont.json list ->
+    meta:Click_house_json_query_response_meta_item.t list ->
+    rows:int64 ->
+    rows_before_limit_at_least:int64 ->
+    statistics:Sql_query_statistics.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_response.t}. *)
@@ -68,6 +93,9 @@ module Log_explorer_query_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:Jsont.json list -> rows:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -116,6 +144,9 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : account_tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Sql_query_scope.t}. *)
@@ -129,6 +160,9 @@ Example: [023e105f2fd349899d7634a245f8ca0f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zone_tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Account or zone scope applied to the query. Include exactly one scope tag. Do not include account or zone tenancy predicates in the SQL query when this field is present. *)
@@ -157,6 +191,9 @@ Example: [2026-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?end_:string -> start:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-post}. *)
@@ -174,7 +211,19 @@ module Sql_query_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?params:Sql_query_request_params.t ->
+    query:string ->
+    ?scope:Sql_query_scope.t ->
+    ?time_range:Sql_query_time_range.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Post_response = Get_response
+(** Response of {!val-post}. *)
 
 (** {1 Operations}
 
@@ -201,7 +250,7 @@ val post :
   account_id:string ->
   body:Sql_query_request.t ->
   unit ->
-  Get_response.t Cloudflare_runtime.op
+  Post_response.t Cloudflare_runtime.op
 (** Query analytics datasets.
 
 Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.

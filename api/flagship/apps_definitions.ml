@@ -108,6 +108,8 @@ module Base_condition = struct
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.mem "value" Json_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attribute ~operator ~value () = { attribute; operator; value }
 end
 
 module Logical_condition4_logical_operator = struct
@@ -138,6 +140,8 @@ module Logical_condition4 = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition4 = struct
@@ -192,6 +196,8 @@ module Logical_condition3 = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition3 = struct
@@ -246,6 +252,8 @@ module Logical_condition2 = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition2 = struct
@@ -300,6 +308,8 @@ module Logical_condition1 = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition1 = struct
@@ -354,6 +364,8 @@ module Logical_condition = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition = struct
@@ -404,6 +416,8 @@ module Evaluation_rule_rollout = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.percentage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attribute ~percentage () = { attribute; percentage }
 end
 
 module Evaluation_rule = struct
@@ -428,6 +442,9 @@ module Evaluation_rule = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.serve_variation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~conditions ?rollout ~serve_variation () =
+    { conditions; rollout; serve_variation }
 end
 
 module Flag_definitions_flags_value = struct
@@ -470,6 +487,9 @@ module Flag_definitions_flags_value = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.variations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default_variation ~enabled ~key ?metadata ~rules ~variations () =
+    { default_variation; enabled; key; metadata; rules; variations }
 end
 
 module Flag_definitions = struct
@@ -485,6 +505,8 @@ module Flag_definitions = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.flags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~flags () = { flags }
 end
 
 let get ~account_id ~app_id ?if_none_match () =

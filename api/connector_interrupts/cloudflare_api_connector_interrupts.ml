@@ -12,6 +12,8 @@ module Connector_interrupts_result_reboot = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.purge)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?purge () = { purge }
 end
 
 module Connector_interrupts_result = struct
@@ -46,6 +48,9 @@ module Connector_interrupts_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.triggered_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?reboot ?restart ?shutdown ~submitted_at ?triggered_at () =
+    { reboot; restart; shutdown; submitted_at; triggered_at }
 end
 
 module Connector_interrupts_create_request = struct
@@ -71,6 +76,8 @@ module Connector_interrupts_create_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.shutdown)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?reboot ?restart ?shutdown () = { reboot; restart; shutdown }
 end
 
 let list ~account_id ~connector_id () =

@@ -17,6 +17,9 @@ module Certificate_authority_4 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Client Certificates may be active or revoked, and the pending_reactivation or pending_revocation represent in-progress asynchronous transitions. *)
@@ -114,6 +117,29 @@ Example: [3650]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?certificate:string ->
+    ?certificate_authority:Certificate_authority_4.t ->
+    ?common_name:string ->
+    ?country:string ->
+    ?csr:string ->
+    ?expires_on:string ->
+    ?fingerprint_sha256:string ->
+    ?id:string ->
+    ?issued_on:string ->
+    ?location:string ->
+    ?organization:string ->
+    ?organizational_unit:string ->
+    ?serial_number:string ->
+    ?signature:string ->
+    ?ski:string ->
+    ?state:string ->
+    ?status:Status_11.t ->
+    ?validity_days:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Client Certitifcate Status to filter results by. *)
@@ -151,6 +177,9 @@ Example: [3650]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : csr:string -> validity_days:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -159,6 +188,9 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?reactivate:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

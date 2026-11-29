@@ -15,6 +15,8 @@ module Communication_preferences_email = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verified)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hard_bounce ?verified () = { hard_bounce; verified }
 end
 
 module Communication_preferences_language_locale = struct
@@ -83,6 +85,9 @@ module Customer_preference = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ~subscribed ?updated_on () =
+    { created_on; subscribed; updated_on }
 end
 
 module Communication_preferences = struct
@@ -115,6 +120,9 @@ module Communication_preferences = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ~email ~language_locale ~preferences ~updated_on () =
+    { created_on; email; language_locale; preferences; updated_on }
 end
 
 module Update_communication_preferences_request_language_locale = struct
@@ -173,6 +181,8 @@ module Update_communication_preferences_request_preferences_value = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.subscribed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~subscribed () = { subscribed }
 end
 
 module Update_communication_preferences_request = struct
@@ -200,6 +210,8 @@ module Update_communication_preferences_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.preferences)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?language_locale ?preferences () = { language_locale; preferences }
 end
 
 let get () =

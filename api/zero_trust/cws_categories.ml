@@ -13,6 +13,8 @@ module Category_name_ancestor = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kind ~name () = { kind; name }
 end
 
 module Category_name_variant = struct
@@ -29,6 +31,8 @@ module Category_name_variant = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parent_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ~key ?parent_id () = { id; key; parent_id }
 end
 
 module Category_name = struct
@@ -53,6 +57,8 @@ module Category_name = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.variants)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ancestors ~name ?variants () = { ancestors; name; variants }
 end
 
 module Category_application = struct
@@ -66,6 +72,8 @@ module Category_application = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~name () = { key; name }
 end
 
 let list_apis ?cursor ?per_page ?application ?name ?variants () =

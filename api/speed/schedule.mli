@@ -78,6 +78,14 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?frequency:Schedule_frequency.t ->
+    ?region:Region.t ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A test region. *)
@@ -172,6 +180,14 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?code:Lighthouse_error_code.t ->
+    ?detail:string ->
+    ?final_displayed_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The state of the Lighthouse report. *)
@@ -235,6 +251,23 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cls:float ->
+    ?device_type:Device_type.t ->
+    ?error:Lighthouse_report_error.t ->
+    ?fcp:float ->
+    ?json_report_url:string ->
+    ?lcp:float ->
+    ?performance_score:float ->
+    ?si:float ->
+    ?state:Lighthouse_state.t ->
+    ?tbt:float ->
+    ?ttfb:float ->
+    ?tti:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A test region with a label. *)
@@ -248,6 +281,9 @@ Example: [us-central1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?label:string -> ?value:Region.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [test] member of {!Create_result.t}. *)
@@ -272,6 +308,18 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?date:string ->
+    ?desktop_report:Lighthouse_report.t ->
+    ?id:string ->
+    ?mobile_report:Lighthouse_report.t ->
+    ?region:Labeled_region.t ->
+    ?schedule_frequency:Schedule_frequency.t ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -283,6 +331,9 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?schedule:Schedule.t -> ?test:Page_test.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -295,6 +346,9 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?count:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

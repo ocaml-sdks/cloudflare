@@ -29,6 +29,9 @@ module Get_topup_config_result = struct
     |> Jsont.Object.mem "threshold" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?amount ?disabled_reason ?error ?last_failed_at ?threshold () =
+    { amount; disabled_reason; error; last_failed_at; threshold }
 end
 
 module Create_body_1 = struct
@@ -42,9 +45,11 @@ module Create_body_1 = struct
     |> Jsont.Object.mem "threshold" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount ~threshold () = { amount; threshold }
 end
 
-module Create_body_2 = struct
+module Create_body_with_consent_version = struct
   type t = {
     amount : int;
     consent_version : string;
@@ -56,7 +61,7 @@ module Create_body_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_2"
+    Jsont.Object.map ~kind:"Create_body_with_consent_version"
       (fun
         amount
         consent_version
@@ -95,12 +100,24 @@ module Create_body_2 = struct
     |> Jsont.Object.mem "threshold" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount ~consent_version ?contract_version ~payment_method_id
+      ~setup_idempotency_key ?setup_intent_id ~threshold () =
+    {
+      amount;
+      consent_version;
+      contract_version;
+      payment_method_id;
+      setup_idempotency_key;
+      setup_intent_id;
+      threshold;
+    }
 end
 
 module Create_body = struct
   type t =
     | Create_body_1 of Create_body_1.t
-    | Create_body_2 of Create_body_2.t
+    | With_consent_version of Create_body_with_consent_version.t
     | Other of Jsont.json
 
   let jsont =
@@ -131,15 +148,16 @@ module Create_body = struct
                    "setup_idempotency_key";
                    "consent_version";
                  ] ))
-            Create_body_2.jsont
-            (fun x -> Create_body_2 x);
+            Create_body_with_consent_version.jsont
+            (fun x -> With_consent_version x);
         ]
     in
     let enc = function
       | Create_body_1 x ->
           Cloudflare_runtime.Untagged.encode Create_body_1.jsont x
-      | Create_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Create_body_2.jsont x
+      | With_consent_version x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_body_with_consent_version.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Create_body" ~dec ~enc Jsont.json
@@ -156,6 +174,8 @@ module Set_topup_config_result_1 = struct
     |> Jsont.Object.mem "threshold" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount ~threshold () = { amount; threshold }
 end
 
 module Set_topup_config_result_2 = struct
@@ -171,9 +191,11 @@ module Set_topup_config_result_2 = struct
     |> Jsont.Object.mem "threshold" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount ~status ~threshold () = { amount; status; threshold }
 end
 
-module Set_topup_config_result_3 = struct
+module Set_topup_config_result_with_client_secret = struct
   type t = {
     amount : float;
     client_secret : string;
@@ -183,7 +205,7 @@ module Set_topup_config_result_3 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_topup_config_result_3"
+    Jsont.Object.map ~kind:"Set_topup_config_result_with_client_secret"
       (fun amount client_secret setup_intent_id status threshold ->
         { amount; client_secret; setup_intent_id; status; threshold })
     |> Jsont.Object.mem "amount" (Cloudflare_runtime.lenient 0. Jsont.number)
@@ -199,13 +221,16 @@ module Set_topup_config_result_3 = struct
     |> Jsont.Object.mem "threshold" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount ~client_secret ~setup_intent_id ~status ~threshold () =
+    { amount; client_secret; setup_intent_id; status; threshold }
 end
 
 module Set_topup_config_result = struct
   type t =
     | Set_topup_config_result_1 of Set_topup_config_result_1.t
     | Set_topup_config_result_2 of Set_topup_config_result_2.t
-    | Set_topup_config_result_3 of Set_topup_config_result_3.t
+    | With_client_secret of Set_topup_config_result_with_client_secret.t
     | Other of Jsont.json
 
   let jsont =
@@ -240,8 +265,8 @@ module Set_topup_config_result = struct
                    "setup_intent_id";
                    "client_secret";
                  ] ))
-            Set_topup_config_result_3.jsont
-            (fun x -> Set_topup_config_result_3 x);
+            Set_topup_config_result_with_client_secret.jsont
+            (fun x -> With_client_secret x);
         ]
     in
     let enc = function
@@ -249,8 +274,9 @@ module Set_topup_config_result = struct
           Cloudflare_runtime.Untagged.encode Set_topup_config_result_1.jsont x
       | Set_topup_config_result_2 x ->
           Cloudflare_runtime.Untagged.encode Set_topup_config_result_2.jsont x
-      | Set_topup_config_result_3 x ->
-          Cloudflare_runtime.Untagged.encode Set_topup_config_result_3.jsont x
+      | With_client_secret x ->
+          Cloudflare_runtime.Untagged.encode
+            Set_topup_config_result_with_client_secret.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Set_topup_config_result" ~dec ~enc Jsont.json

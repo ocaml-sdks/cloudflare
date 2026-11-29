@@ -13,6 +13,8 @@ module Json_format_response_meta_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~type_ () = { name; type_ }
 end
 
 module Json_format_response = struct
@@ -37,6 +39,8 @@ module Json_format_response = struct
     |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~meta ~rows () = { data; meta; rows }
 end
 
 let get ~account_id ~query () =

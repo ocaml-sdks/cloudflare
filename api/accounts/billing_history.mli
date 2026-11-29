@@ -54,6 +54,26 @@ Example: [charge]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:string ->
+    ?amount:float ->
+    ?amount_to_pay:float ->
+    ?currency:string ->
+    ?description:string ->
+    ?external_invoice_id:string ->
+    ?hosted_invoice_url:string ->
+    ?id:string ->
+    ?invoice_id:string ->
+    ?occurred_at:string ->
+    ?receipt_id:string ->
+    ?source:string ->
+    ?source_invoice_id:string ->
+    ?status:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

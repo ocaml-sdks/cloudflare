@@ -37,6 +37,15 @@ module Generate_result_tags_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    applied_by:Generate_result_tags_item_applied_by.t ->
+    ?category_id:string ->
+    uuid:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-generate}. *)
@@ -49,6 +58,13 @@ module Generate_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    tag_skill_version:string ->
+    tags:Generate_result_tags_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-add}. *)
@@ -60,6 +76,9 @@ module Add_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : tag_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-add}. *)
@@ -73,7 +92,19 @@ module Add_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    applied_by:Generate_result_tags_item_applied_by.t ->
+    ?category_id:string ->
+    uuid:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Remove_result = Add_result
+(** Response of {!val-remove}. *)
 
 (** {1 Operations}
 
@@ -115,7 +146,7 @@ val remove :
   article_id:string ->
   tag_id:string ->
   unit ->
-  Add_result.t Cloudflare_runtime.op
+  Remove_result.t Cloudflare_runtime.op
 (** Remove tag from Threat Signals article.
 
 Removes a tag from a Threat Signals article.

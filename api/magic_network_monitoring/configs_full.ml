@@ -15,6 +15,8 @@ module Mnm_config_warp_device = struct
     |> Jsont.Object.mem "router_ip" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.router_ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~router_ip () = { id; name; router_ip }
 end
 
 module Mnm_config = struct
@@ -44,6 +46,9 @@ module Mnm_config = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.warp_devices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default_sampling ~name ~router_ips ~warp_devices () =
+    { default_sampling; name; router_ips; warp_devices }
 end
 
 let get ~account_id () =

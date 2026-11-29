@@ -20,6 +20,19 @@ module Metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?filename:string ->
+    ?uploaded:string ->
+    require_signed_ur_ls:bool ->
+    ?meta:Jsont.json Cloudflare_runtime.String_map.t ->
+    variants:string list ->
+    ?draft:bool ->
+    ?creator:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Signed_url_options : sig
@@ -31,6 +44,10 @@ module Signed_url_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    variant:string -> ?expires_in:float -> ?key_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Update_options : sig
@@ -42,6 +59,14 @@ module Update_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?require_signed_ur_ls:bool ->
+    ?metadata:Jsont.json Cloudflare_runtime.String_map.t ->
+    ?creator:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Upload_options : sig
@@ -58,6 +83,17 @@ module Upload_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?filename:string ->
+    ?require_signed_ur_ls:bool ->
+    ?metadata:Jsont.json Cloudflare_runtime.String_map.t ->
+    ?creator:string ->
+    ?encoding:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module List_options_sort_order : sig
@@ -109,6 +145,17 @@ module Metadata_filter_operators : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?eq:Metadata_filter_operators_eq.t ->
+    ?in_:Metadata_filter_operators_in.t ->
+    ?gt:float ->
+    ?gte:float ->
+    ?lt:float ->
+    ?lte:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Metadata_filter_value : sig
@@ -130,6 +177,12 @@ module List_filter : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?metadata:Metadata_filter_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module List_options : sig
@@ -143,6 +196,16 @@ module List_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?limit:float ->
+    ?cursor:string ->
+    ?sort_order:List_options_sort_order.t ->
+    ?creator:string ->
+    ?filter:List_filter.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module List : sig
@@ -154,6 +217,10 @@ module List : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    images:Metadata.t list -> ?cursor:string -> list_complete:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Direct_upload_options : sig
@@ -167,6 +234,16 @@ module Direct_upload_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?require_signed_ur_ls:bool ->
+    ?metadata:Jsont.json Cloudflare_runtime.String_map.t ->
+    ?creator:string ->
+    ?expires_in:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Direct_upload_result : sig
@@ -174,6 +251,9 @@ module Direct_upload_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> upload_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Transformation_response_options : sig
@@ -181,6 +261,9 @@ module Transformation_response_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?headers:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Transformation_output_options : sig
@@ -188,16 +271,22 @@ module Transformation_output_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?encoding:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
-module Transform_border_1 : sig
+module Transform_border_with_color : sig
   type t = { color : string option; width : float option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?color:string -> ?width:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
-module Transform_border_2 : sig
+module Transform_border_with_top : sig
   type t = {
     top : float option;
     bottom : float option;
@@ -207,12 +296,16 @@ module Transform_border_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?top:float -> ?bottom:float -> ?left:float -> ?right:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Transform_border : sig
   type t =
-    | Transform_border_1 of Transform_border_1.t
-    | Transform_border_2 of Transform_border_2.t
+    | With_color of Transform_border_with_color.t
+    | With_top of Transform_border_with_top.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -256,7 +349,7 @@ module Transform_flip : sig
   (** JSON codec. *)
 end
 
-module Transform_gravity_1_mode : sig
+module Transform_gravity_with_mode_mode : sig
   type t =
     | Remainder
     | Box_center
@@ -272,15 +365,19 @@ module Transform_gravity_1_mode : sig
   (** JSON codec. *)
 end
 
-module Transform_gravity_1 : sig
+module Transform_gravity_with_mode : sig
   type t = {
     x : float option;
     y : float option;
-    mode : Transform_gravity_1_mode.t;
+    mode : Transform_gravity_with_mode_mode.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?x:float -> ?y:float -> mode:Transform_gravity_with_mode_mode.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Transform_gravity_2 : sig
@@ -307,7 +404,7 @@ end
 
 module Transform_gravity : sig
   type t =
-    | Transform_gravity_1 of Transform_gravity_1.t
+    | With_mode of Transform_gravity_with_mode.t
     | Transform_gravity_2 of Transform_gravity_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -315,7 +412,7 @@ module Transform_gravity : sig
   (** JSON codec. *)
 end
 
-module Transform_trim_1_border_2 : sig
+module Transform_trim_with_top_border_with_color : sig
   type t = {
     color : string option;
     tolerance : float option;
@@ -324,19 +421,22 @@ module Transform_trim_1_border_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?color:string -> ?tolerance:float -> ?keep:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
-module Transform_trim_1_border : sig
+module Transform_trim_with_top_border : sig
   type t =
     | Bool of bool
-    | Transform_trim_1_border_2 of Transform_trim_1_border_2.t
+    | With_color of Transform_trim_with_top_border_with_color.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-module Transform_trim_1 : sig
+module Transform_trim_with_top : sig
   type t = {
     top : float option;
     bottom : float option;
@@ -344,16 +444,28 @@ module Transform_trim_1 : sig
     right : float option;
     width : float option;
     height : float option;
-    border : Transform_trim_1_border.t option;
+    border : Transform_trim_with_top_border.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?top:float ->
+    ?bottom:float ->
+    ?left:float ->
+    ?right:float ->
+    ?width:float ->
+    ?height:float ->
+    ?border:Transform_trim_with_top_border.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Transform_trim : sig
   type t =
-    | Transform_trim_1 of Transform_trim_1.t
+    | With_top of Transform_trim_with_top.t
     | String of string
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -383,6 +495,27 @@ module Transform : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?width:float ->
+    ?height:float ->
+    ?background:string ->
+    ?blur:float ->
+    ?border:Transform_border.t ->
+    ?brightness:float ->
+    ?contrast:float ->
+    ?fit:Transform_fit.t ->
+    ?flip:Transform_flip.t ->
+    ?gamma:float ->
+    ?segment:string ->
+    ?gravity:Transform_gravity.t ->
+    ?rotate:float ->
+    ?saturation:float ->
+    ?sharpen:float ->
+    ?trim:Transform_trim.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Draw_options_repeat : sig
@@ -428,6 +561,18 @@ module Draw_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?opacity:float ->
+    ?repeat:Draw_options_repeat.t ->
+    ?composite:Composite_mode.t ->
+    ?top:float ->
+    ?left:float ->
+    ?bottom:float ->
+    ?right:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Output_options_format : sig
@@ -461,6 +606,15 @@ module Output_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    format:Output_options_format.t ->
+    ?quality:float ->
+    ?background:string ->
+    ?anim:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Input_options : sig
@@ -468,13 +622,20 @@ module Input_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?encoding:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
-module Info_response_1 : sig
+module Info_response_with_file_size : sig
   type t = { format : string; file_size : float; width : float; height : float }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    format:string -> file_size:float -> width:float -> height:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Info_response_2 : sig
@@ -482,11 +643,14 @@ module Info_response_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : format:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Info_response : sig
   type t =
-    | Info_response_1 of Info_response_1.t
+    | With_file_size of Info_response_with_file_size.t
     | Info_response_2 of Info_response_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -504,6 +668,9 @@ module Text_options_font : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Text_options : sig
@@ -517,6 +684,10 @@ module Text_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    font:Text_options_font.t -> ?size:float -> ?color:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [ImageHandle]. *)

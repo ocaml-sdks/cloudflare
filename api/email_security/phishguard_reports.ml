@@ -77,6 +77,9 @@ module Phish_guard_report_fields = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?from ?occurred_at ?postfix_id ~to_ ?ts () =
+    { from; occurred_at; postfix_id; to_; ts }
 end
 
 module Phish_guard_report_tag = struct
@@ -90,6 +93,8 @@ module Phish_guard_report_tag = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~category ~value () = { category; value }
 end
 
 module Phish_guard_report = struct
@@ -158,6 +163,21 @@ module Phish_guard_report = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ?created_at ~disposition ~fields ~id ~priority ?tags ~title
+      ?ts ?updated_at () =
+    {
+      content;
+      created_at;
+      disposition;
+      fields;
+      id;
+      priority;
+      tags;
+      title;
+      ts;
+      updated_at;
+    }
 end
 
 let list ~account_id ?start ?end_ ?from_date ?to_date ?page ?per_page () =

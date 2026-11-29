@@ -55,7 +55,16 @@ Example: [list1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> kind:Kind.t -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Create_result = List_result
+(** Response of {!val-create}. *)
+
+module Get_result = List_result
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -68,7 +77,16 @@ Example: [This is a note]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = List_result
+(** Response of {!val-update}. *)
+
+module Delete_result = List_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -91,7 +109,7 @@ val create :
   account_id:string ->
   body:Create_body.t ->
   unit ->
-  List_result.t Cloudflare_runtime.op
+  Create_result.t Cloudflare_runtime.op
 (** Create a list.
 
 Creates a new list of the specified kind.
@@ -105,10 +123,10 @@ Creates a new list of the specified kind.
 @param account_id The Account ID for this resource. *)
 
 val get :
-  list_id:string ->
   account_id:string ->
+  list_id:string ->
   unit ->
-  List_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get a list.
 
 Fetches the details of a list.
@@ -119,16 +137,16 @@ Fetches the details of a list.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param list_id The unique ID of the list.
+@param account_id The Account ID for this resource.
 
-@param account_id The Account ID for this resource. *)
+@param list_id The unique ID of the list. *)
 
 val update :
-  list_id:string ->
   account_id:string ->
+  list_id:string ->
   body:Update_body.t ->
   unit ->
-  List_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update a list.
 
 Updates the description of a list.
@@ -139,15 +157,15 @@ Updates the description of a list.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param list_id The unique ID of the list.
+@param account_id The Account ID for this resource.
 
-@param account_id The Account ID for this resource. *)
+@param list_id The unique ID of the list. *)
 
 val delete :
-  list_id:string ->
   account_id:string ->
+  list_id:string ->
   unit ->
-  List_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete a list.
 
 Deletes a specific list and all its items.
@@ -158,9 +176,9 @@ Deletes a specific list and all its items.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param list_id The unique ID of the list.
+@param account_id The Account ID for this resource.
 
-@param account_id The Account ID for this resource. *)
+@param list_id The unique ID of the list. *)
 
 (** {1 Subgroups} *)
 

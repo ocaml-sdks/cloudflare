@@ -40,6 +40,9 @@ Example: [header]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> type_:Auth_id_characteristic_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Auth ID Characteristic extracted from JWT Token Claims *)
@@ -56,6 +59,9 @@ Example: [jwt]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [auth_id_characteristics] member of {!Configuration.t}. *)
@@ -77,6 +83,10 @@ module Configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    auth_id_characteristics:Auth_id_characteristics_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -39,6 +39,18 @@ module List_response_templates_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    category:string ->
+    ?created_at:string ->
+    ?description:string ->
+    id:string ->
+    name:string ->
+    source:List_response_templates_item_source.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -47,6 +59,9 @@ module List_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : templates:List_response_templates_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -60,6 +75,15 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    body:string ->
+    category:string ->
+    ?description:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -77,6 +101,19 @@ module Create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    body:string ->
+    category:string ->
+    ?created_at:string ->
+    ?description:string ->
+    id:string ->
+    name:string ->
+    source:List_response_templates_item_source.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [templates] member of {!Examples_response.t}. *)
@@ -94,6 +131,19 @@ module Examples_response_templates_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    body:string ->
+    category:string ->
+    ?created_at:string ->
+    ?description:string ->
+    id:string ->
+    name:string ->
+    source:List_response_templates_item_source.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-examples}. *)
@@ -102,7 +152,13 @@ module Examples_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : templates:Examples_response_templates_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_response = Create_response
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -115,7 +171,19 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?body:string ->
+    ?category:string ->
+    ?description:string ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_response = Create_response
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -157,7 +225,7 @@ val get :
   account_id:string ->
   template_id:string ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Get_response.t Cloudflare_runtime.op
 (** Get letter template.
 
 Get a specific user-defined takedown letter template by ID. System example templates are available via the /templates/examples endpoint.
@@ -171,7 +239,7 @@ val update :
   template_id:string ->
   body:Update_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update letter template.
 
 Update a user-defined takedown letter template. System templates cannot be modified.

@@ -18,6 +18,9 @@ module Scim_email : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?primary:bool -> ?type_:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Scim_user.t}. *)
@@ -32,6 +35,16 @@ module Scim_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?last_modified:string ->
+    ?location:string ->
+    ?resource_type:string ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [name] member of {!Scim_user.t}. *)
@@ -47,6 +60,17 @@ module Scim_name : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?family_name:string ->
+    ?formatted:string ->
+    ?given_name:string ->
+    ?honorific_prefix:string ->
+    ?honorific_suffix:string ->
+    ?middle_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A SCIM User resource. Additional SCIM extension attributes are supported. *)
@@ -66,6 +90,20 @@ module Scim_user : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active:bool ->
+    ?display_name:string ->
+    ?emails:Scim_email.t list ->
+    ?external_id:string ->
+    ?id:string ->
+    ?meta:Scim_meta.t ->
+    ?name:Scim_name.t ->
+    ?schemas:string list ->
+    ?user_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -80,6 +118,16 @@ module Scim_user_list_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    resources:Scim_user.t list ->
+    items_per_page:int ->
+    schemas:string list ->
+    start_index:int ->
+    total_results:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [op] member of {!Scim_patch_request_operations_item.t}. *)
@@ -131,6 +179,14 @@ module Scim_patch_request_operations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    op:Scim_patch_request_operations_item_op.t ->
+    ?path:string ->
+    ?value:Scim_patch_request_operations_item_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -142,6 +198,13 @@ module Scim_patch_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operations:Scim_patch_request_operations_item.t list ->
+    ?schemas:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

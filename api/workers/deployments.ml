@@ -19,6 +19,9 @@ module Deployment_annotations = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.workers_triggered_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?workers_message ?workers_triggered_by () =
+    { workers_message; workers_triggered_by }
 end
 
 module Deployment_code_update_strategy_1 = struct
@@ -30,13 +33,15 @@ module Deployment_code_update_strategy_1 = struct
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
-module Deployment_code_update_strategy_2 = struct
+module Deployment_code_update_strategy_with_max_delay = struct
   type t = { max_delay : float option; mode : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deployment_code_update_strategy_2"
+    Jsont.Object.map ~kind:"Deployment_code_update_strategy_with_max_delay"
       (fun max_delay mode -> { max_delay; mode })
     |> Jsont.Object.mem "max_delay" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -44,12 +49,14 @@ module Deployment_code_update_strategy_2 = struct
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?max_delay ~mode () = { max_delay; mode }
 end
 
 module Deployment_code_update_strategy = struct
   type t =
     | Deployment_code_update_strategy_1 of Deployment_code_update_strategy_1.t
-    | Deployment_code_update_strategy_2 of Deployment_code_update_strategy_2.t
+    | With_max_delay of Deployment_code_update_strategy_with_max_delay.t
     | Json of Jsont.json
     | Other of Jsont.json
 
@@ -65,8 +72,8 @@ module Deployment_code_update_strategy = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "max_delay"; "mode" ], [ "mode" ]))
-            Deployment_code_update_strategy_2.jsont
-            (fun x -> Deployment_code_update_strategy_2 x);
+            Deployment_code_update_strategy_with_max_delay.jsont
+            (fun x -> With_max_delay x);
           Cloudflare_runtime.Untagged.case
             Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
         ]
@@ -75,9 +82,9 @@ module Deployment_code_update_strategy = struct
       | Deployment_code_update_strategy_1 x ->
           Cloudflare_runtime.Untagged.encode
             Deployment_code_update_strategy_1.jsont x
-      | Deployment_code_update_strategy_2 x ->
+      | With_max_delay x ->
           Cloudflare_runtime.Untagged.encode
-            Deployment_code_update_strategy_2.jsont x
+            Deployment_code_update_strategy_with_max_delay.jsont x
       | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
       | Other j -> j
     in
@@ -97,6 +104,8 @@ module Deployment_versions_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.version_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~percentage ~version_id () = { percentage; version_id }
 end
 
 module Deployment = struct
@@ -159,6 +168,19 @@ module Deployment = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.versions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?annotations ?author_email ?code_update_strategy ?(created_on = "")
+      ?(id = "") ?(source = "") ~strategy ~versions () =
+    {
+      annotations;
+      author_email;
+      code_update_strategy;
+      created_on;
+      id;
+      source;
+      strategy;
+      versions;
+    }
 end
 
 module List_result = struct
@@ -171,6 +193,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.deployments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deployments () = { deployments }
 end
 
 let list ~account_id ~script_name ?since ?until ?page ?per_page () =

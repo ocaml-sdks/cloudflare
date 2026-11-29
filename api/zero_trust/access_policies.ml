@@ -24,6 +24,9 @@ module Approval_group = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.email_list_uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~approvals_needed ?email_addresses ?email_list_uuid () =
+    { approvals_needed; email_addresses; email_list_uuid }
 end
 
 module Rdp_clipboard_format = struct
@@ -64,6 +67,13 @@ module Connection_rules_rdp = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_clipboard_remote_to_local_formats)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_clipboard_local_to_remote_formats
+      ?allowed_clipboard_remote_to_local_formats () =
+    {
+      allowed_clipboard_local_to_remote_formats;
+      allowed_clipboard_remote_to_local_formats;
+    }
 end
 
 module Connection_rules = struct
@@ -75,6 +85,8 @@ module Connection_rules = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rdp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?rdp () = { rdp }
 end
 
 module Mfa_config_allowed_authenticators_item = struct
@@ -121,6 +133,9 @@ module Mfa_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_authenticators ?mfa_disabled ?session_duration () =
+    { allowed_authenticators; mfa_disabled; session_duration }
 end
 
 module Decision = struct
@@ -152,6 +167,8 @@ module Access_group_rule_group = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Access_group_rule = struct
@@ -162,6 +179,8 @@ module Access_group_rule = struct
     |> Jsont.Object.mem "group" Access_group_rule_group.jsont
          ~enc:(fun (r : t) -> r.group)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~group () = { group }
 end
 
 module Any_valid_service_token_rule = struct
@@ -173,6 +192,8 @@ module Any_valid_service_token_rule = struct
     |> Jsont.Object.mem "any_valid_service_token" Jsont.json
          ~enc:(fun (r : t) -> r.any_valid_service_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~any_valid_service_token () = { any_valid_service_token }
 end
 
 module Auth_context_rule_auth_context = struct
@@ -189,6 +210,9 @@ module Auth_context_rule_auth_context = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.identity_provider_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ac_id ~id ~identity_provider_id () =
+    { ac_id; id; identity_provider_id }
 end
 
 module Auth_context_rule = struct
@@ -200,6 +224,8 @@ module Auth_context_rule = struct
     |> Jsont.Object.mem "auth_context" Auth_context_rule_auth_context.jsont
          ~enc:(fun (r : t) -> r.auth_context)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~auth_context () = { auth_context }
 end
 
 module Authentication_method_rule_auth_method = struct
@@ -212,6 +238,8 @@ module Authentication_method_rule_auth_method = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.auth_method)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~auth_method () = { auth_method }
 end
 
 module Authentication_method_rule = struct
@@ -224,6 +252,8 @@ module Authentication_method_rule = struct
          Authentication_method_rule_auth_method.jsont ~enc:(fun (r : t) ->
            r.auth_method)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~auth_method () = { auth_method }
 end
 
 module Azure_group_rule_azure_ad = struct
@@ -238,6 +268,8 @@ module Azure_group_rule_azure_ad = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.identity_provider_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~identity_provider_id () = { id; identity_provider_id }
 end
 
 module Azure_group_rule = struct
@@ -248,6 +280,8 @@ module Azure_group_rule = struct
     |> Jsont.Object.mem "azureAD" Azure_group_rule_azure_ad.jsont
          ~enc:(fun (r : t) -> r.azure_ad)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~azure_ad () = { azure_ad }
 end
 
 module Certificate_rule = struct
@@ -259,6 +293,8 @@ module Certificate_rule = struct
     |> Jsont.Object.mem "certificate" Jsont.json ~enc:(fun (r : t) ->
         r.certificate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate () = { certificate }
 end
 
 module Common_name_rule_common_name = struct
@@ -271,6 +307,8 @@ module Common_name_rule_common_name = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.common_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~common_name () = { common_name }
 end
 
 module Common_name_rule = struct
@@ -282,6 +320,8 @@ module Common_name_rule = struct
     |> Jsont.Object.mem "common_name" Common_name_rule_common_name.jsont
          ~enc:(fun (r : t) -> r.common_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~common_name () = { common_name }
 end
 
 module Country_rule_geo = struct
@@ -294,6 +334,8 @@ module Country_rule_geo = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.country_code)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~country_code () = { country_code }
 end
 
 module Country_rule = struct
@@ -303,6 +345,8 @@ module Country_rule = struct
     Jsont.Object.map ~kind:"Country_rule" (fun geo -> { geo })
     |> Jsont.Object.mem "geo" Country_rule_geo.jsont ~enc:(fun (r : t) -> r.geo)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~geo () = { geo }
 end
 
 module Device_posture_rule_device_posture = struct
@@ -318,6 +362,8 @@ module Device_posture_rule_device_posture = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.integration_uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ~integration_uid () = { account_id; integration_uid }
 end
 
 module Device_posture_rule = struct
@@ -330,6 +376,8 @@ module Device_posture_rule = struct
          Device_posture_rule_device_posture.jsont ~enc:(fun (r : t) ->
            r.device_posture)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~device_posture () = { device_posture }
 end
 
 module Domain_rule_email_domain = struct
@@ -340,6 +388,8 @@ module Domain_rule_email_domain = struct
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain () = { domain }
 end
 
 module Domain_rule = struct
@@ -350,6 +400,8 @@ module Domain_rule = struct
     |> Jsont.Object.mem "email_domain" Domain_rule_email_domain.jsont
          ~enc:(fun (r : t) -> r.email_domain)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email_domain () = { email_domain }
 end
 
 module Email_list_rule_email_list = struct
@@ -360,6 +412,8 @@ module Email_list_rule_email_list = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Email_list_rule = struct
@@ -370,6 +424,8 @@ module Email_list_rule = struct
     |> Jsont.Object.mem "email_list" Email_list_rule_email_list.jsont
          ~enc:(fun (r : t) -> r.email_list)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email_list () = { email_list }
 end
 
 module Email_rule_email = struct
@@ -380,6 +436,8 @@ module Email_rule_email = struct
     |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email () = { email }
 end
 
 module Email_rule = struct
@@ -390,6 +448,8 @@ module Email_rule = struct
     |> Jsont.Object.mem "email" Email_rule_email.jsont ~enc:(fun (r : t) ->
         r.email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email () = { email }
 end
 
 module Everyone_rule = struct
@@ -399,6 +459,8 @@ module Everyone_rule = struct
     Jsont.Object.map ~kind:"Everyone_rule" (fun everyone -> { everyone })
     |> Jsont.Object.mem "everyone" Jsont.json ~enc:(fun (r : t) -> r.everyone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~everyone () = { everyone }
 end
 
 module External_evaluation_rule_external_evaluation = struct
@@ -413,6 +475,8 @@ module External_evaluation_rule_external_evaluation = struct
     |> Jsont.Object.mem "keys_url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.keys_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~evaluate_url ~keys_url () = { evaluate_url; keys_url }
 end
 
 module External_evaluation_rule = struct
@@ -427,6 +491,8 @@ module External_evaluation_rule = struct
          External_evaluation_rule_external_evaluation.jsont ~enc:(fun (r : t) ->
            r.external_evaluation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~external_evaluation () = { external_evaluation }
 end
 
 module Github_organization_rule_github_organization = struct
@@ -449,6 +515,9 @@ module Github_organization_rule_github_organization = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.team)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~identity_provider_id ~name ?team () =
+    { identity_provider_id; name; team }
 end
 
 module Github_organization_rule = struct
@@ -463,6 +532,8 @@ module Github_organization_rule = struct
          Github_organization_rule_github_organization.jsont ~enc:(fun (r : t) ->
            r.github_organization)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~github_organization () = { github_organization }
 end
 
 module Gsuite_group_rule_gsuite = struct
@@ -477,6 +548,8 @@ module Gsuite_group_rule_gsuite = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.identity_provider_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ~identity_provider_id () = { email; identity_provider_id }
 end
 
 module Gsuite_group_rule = struct
@@ -487,6 +560,8 @@ module Gsuite_group_rule = struct
     |> Jsont.Object.mem "gsuite" Gsuite_group_rule_gsuite.jsont
          ~enc:(fun (r : t) -> r.gsuite)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~gsuite () = { gsuite }
 end
 
 module Login_method_rule_login_method = struct
@@ -497,6 +572,8 @@ module Login_method_rule_login_method = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Login_method_rule = struct
@@ -508,6 +585,8 @@ module Login_method_rule = struct
     |> Jsont.Object.mem "login_method" Login_method_rule_login_method.jsont
          ~enc:(fun (r : t) -> r.login_method)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~login_method () = { login_method }
 end
 
 module Ip_list_rule_ip_list = struct
@@ -518,6 +597,8 @@ module Ip_list_rule_ip_list = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Ip_list_rule = struct
@@ -528,6 +609,8 @@ module Ip_list_rule = struct
     |> Jsont.Object.mem "ip_list" Ip_list_rule_ip_list.jsont
          ~enc:(fun (r : t) -> r.ip_list)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ip_list () = { ip_list }
 end
 
 module Ip_rule_ip = struct
@@ -538,6 +621,8 @@ module Ip_rule_ip = struct
     |> Jsont.Object.mem "ip" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ip () = { ip }
 end
 
 module Ip_rule = struct
@@ -547,6 +632,8 @@ module Ip_rule = struct
     Jsont.Object.map ~kind:"Ip_rule" (fun ip -> { ip })
     |> Jsont.Object.mem "ip" Ip_rule_ip.jsont ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ip () = { ip }
 end
 
 module Okta_group_rule_okta = struct
@@ -561,6 +648,8 @@ module Okta_group_rule_okta = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~identity_provider_id ~name () = { identity_provider_id; name }
 end
 
 module Okta_group_rule = struct
@@ -571,6 +660,8 @@ module Okta_group_rule = struct
     |> Jsont.Object.mem "okta" Okta_group_rule_okta.jsont ~enc:(fun (r : t) ->
         r.okta)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~okta () = { okta }
 end
 
 module Saml_group_rule_saml = struct
@@ -594,6 +685,9 @@ module Saml_group_rule_saml = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.identity_provider_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attribute_name ~attribute_value ~identity_provider_id () =
+    { attribute_name; attribute_value; identity_provider_id }
 end
 
 module Saml_group_rule = struct
@@ -604,6 +698,8 @@ module Saml_group_rule = struct
     |> Jsont.Object.mem "saml" Saml_group_rule_saml.jsont ~enc:(fun (r : t) ->
         r.saml)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~saml () = { saml }
 end
 
 module Oidc_claim_rule_oidc = struct
@@ -627,6 +723,9 @@ module Oidc_claim_rule_oidc = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.identity_provider_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~claim_name ~claim_value ~identity_provider_id () =
+    { claim_name; claim_value; identity_provider_id }
 end
 
 module Oidc_claim_rule = struct
@@ -637,6 +736,8 @@ module Oidc_claim_rule = struct
     |> Jsont.Object.mem "oidc" Oidc_claim_rule_oidc.jsont ~enc:(fun (r : t) ->
         r.oidc)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~oidc () = { oidc }
 end
 
 module Service_token_rule_service_token = struct
@@ -648,6 +749,8 @@ module Service_token_rule_service_token = struct
     |> Jsont.Object.mem "token_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.token_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~token_id () = { token_id }
 end
 
 module Service_token_rule = struct
@@ -659,6 +762,8 @@ module Service_token_rule = struct
     |> Jsont.Object.mem "service_token" Service_token_rule_service_token.jsont
          ~enc:(fun (r : t) -> r.service_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~service_token () = { service_token }
 end
 
 module Service_token_tag_rule_service_token_tag = struct
@@ -672,6 +777,8 @@ module Service_token_tag_rule_service_token_tag = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~value () = { key; value }
 end
 
 module Service_token_tag_rule = struct
@@ -684,6 +791,8 @@ module Service_token_tag_rule = struct
          Service_token_tag_rule_service_token_tag.jsont ~enc:(fun (r : t) ->
            r.service_token_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~service_token_tag () = { service_token_tag }
 end
 
 module Linked_app_token_rule_linked_app_token = struct
@@ -695,6 +804,8 @@ module Linked_app_token_rule_linked_app_token = struct
     |> Jsont.Object.mem "app_uid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.app_uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~app_uid () = { app_uid }
 end
 
 module Linked_app_token_rule = struct
@@ -707,6 +818,8 @@ module Linked_app_token_rule = struct
          Linked_app_token_rule_linked_app_token.jsont ~enc:(fun (r : t) ->
            r.linked_app_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~linked_app_token () = { linked_app_token }
 end
 
 module User_risk_score_rule_user_risk_score_user_risk_score_item = struct
@@ -747,6 +860,8 @@ module User_risk_score_rule_user_risk_score = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.user_risk_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~user_risk_score () = { user_risk_score }
 end
 
 module User_risk_score_rule = struct
@@ -759,6 +874,8 @@ module User_risk_score_rule = struct
          User_risk_score_rule_user_risk_score.jsont ~enc:(fun (r : t) ->
            r.user_risk_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~user_risk_score () = { user_risk_score }
 end
 
 module Cloudflare_account_member_rule_cloudflare_account_member = struct
@@ -772,6 +889,8 @@ module Cloudflare_account_member_rule_cloudflare_account_member = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id () = { account_id }
 end
 
 module Cloudflare_account_member_rule = struct
@@ -787,6 +906,8 @@ module Cloudflare_account_member_rule = struct
          Cloudflare_account_member_rule_cloudflare_account_member.jsont
          ~enc:(fun (r : t) -> r.cloudflare_account_member)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cloudflare_account_member () = { cloudflare_account_member }
 end
 
 module Rule = struct
@@ -1148,6 +1269,34 @@ module Reusable_policy_resp = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reusable)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?approval_groups ?approval_required ?connection_rules
+      ?isolation_required ?mfa_config ?purpose_justification_prompt
+      ?purpose_justification_required ?session_duration ?created_at ?decision
+      ?exclude ?id ?include_ ?name ?policy_resolution_account_id ?require
+      ?updated_at ?account_id ?app_count ?reusable () =
+    {
+      approval_groups;
+      approval_required;
+      connection_rules;
+      isolation_required;
+      mfa_config;
+      purpose_justification_prompt;
+      purpose_justification_required;
+      session_duration;
+      created_at;
+      decision;
+      exclude;
+      id;
+      include_;
+      name;
+      policy_resolution_account_id;
+      require;
+      updated_at;
+      account_id;
+      app_count;
+      reusable;
+    }
 end
 
 module Policy_req = struct
@@ -1250,6 +1399,27 @@ module Policy_req = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?approval_groups ?approval_required ?connection_rules
+      ?isolation_required ?mfa_config ?purpose_justification_prompt
+      ?purpose_justification_required ?session_duration ~decision ?exclude
+      ~include_ ~name ?policy_resolution_account_id ?require () =
+    {
+      approval_groups;
+      approval_required;
+      connection_rules;
+      isolation_required;
+      mfa_config;
+      purpose_justification_prompt;
+      purpose_justification_required;
+      session_duration;
+      decision;
+      exclude;
+      include_;
+      name;
+      policy_resolution_account_id;
+      require;
+    }
 end
 
 module Delete_result = struct
@@ -1261,6 +1431,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_id ?page ?per_page () =

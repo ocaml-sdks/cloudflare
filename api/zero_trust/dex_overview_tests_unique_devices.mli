@@ -14,6 +14,9 @@ module Unique_devices_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : unique_devices_total:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

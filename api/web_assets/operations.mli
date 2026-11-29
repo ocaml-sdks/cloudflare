@@ -53,6 +53,20 @@ module Operation_feature_thresholds_thresholds : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_id_tokens:int ->
+    ?data_points:int ->
+    ?last_updated:string ->
+    ?p50:int ->
+    ?p90:int ->
+    ?p99:int ->
+    ?period_seconds:int ->
+    ?requests:int ->
+    ?suggested_threshold:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Operation_features.t}. *)
@@ -61,6 +75,9 @@ module Operation_feature_thresholds : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?thresholds:Operation_feature_thresholds_thresholds.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An operation schema object containing a response. *)
@@ -74,6 +91,9 @@ module Parameter_schemas_definition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?parameters:Jsont.json list -> ?responses:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [parameter_schemas] member of {!Operation_feature_parameter_schemas.t}. *)
@@ -86,6 +106,13 @@ module Operation_feature_parameter_schemas_parameter_schemas : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?last_updated:string ->
+    ?parameter_schemas:Parameter_schemas_definition.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Operation_features.t}. *)
@@ -96,6 +123,12 @@ module Operation_feature_parameter_schemas : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    parameter_schemas:Operation_feature_parameter_schemas_parameter_schemas.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** API Routing settings on endpoint. *)
@@ -110,6 +143,9 @@ Example: [https://api.example.com/api/service]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?last_updated:string -> ?route:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Operation_features.t}. *)
@@ -121,6 +157,10 @@ module Operation_feature_api_routing : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?api_routing:Operation_feature_api_routing_api_routing.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Upper and lower bound for percentile estimate *)
@@ -138,6 +178,9 @@ Example: [30.4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?lower:float -> ?upper:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidence_intervals] member of {!Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold.t}. *)
@@ -154,6 +197,14 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?p90:Confidence_intervals_bounds.t ->
+    ?p95:Confidence_intervals_bounds.t ->
+    ?p99:Confidence_intervals_bounds.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [suggested_threshold] member of {!Operation_feature_confidence_intervals_confidence_intervals.t}. *)
@@ -171,6 +222,15 @@ Example: [25.5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confidence_intervals:
+      Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold_confidence_intervals
+      .t ->
+    ?mean:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidence_intervals] member of {!Operation_feature_confidence_intervals.t}. *)
@@ -185,6 +245,15 @@ module Operation_feature_confidence_intervals_confidence_intervals : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?last_updated:string ->
+    ?suggested_threshold:
+      Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Operation_features.t}. *)
@@ -196,6 +265,13 @@ module Operation_feature_confidence_intervals : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confidence_intervals:
+      Operation_feature_confidence_intervals_confidence_intervals.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Schema active on endpoint. *)
@@ -211,6 +287,9 @@ Example: [api-endpoints-8694824bf5c04d019edcbf399c03c103-api-discovery.example.c
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?created_at:string -> ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Action taken on requests failing validation. *)
@@ -246,6 +325,14 @@ Example: [block]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active_schema:Operation_feature_schema_info_schema_info_active_schema.t ->
+    ?mitigation_action:
+      Operation_feature_schema_info_schema_info_mitigation_action.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Operation_features.t}. *)
@@ -254,6 +341,10 @@ module Operation_feature_schema_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?schema_info:Operation_feature_schema_info_schema_info.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [features] member of {!Operation.t}. *)
@@ -293,6 +384,17 @@ Example: [GET]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    endpoint:string ->
+    host:string ->
+    method_:Method.t ->
+    last_updated:string ->
+    operation_id:string ->
+    ?features:Operation_features.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to order by. When requesting a feature, the feature keys are available for ordering as well, e.g., [thresholds.suggested_threshold]. *)
@@ -368,6 +470,9 @@ Example: [GET]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : endpoint:string -> host:string -> method_:Method.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_delete}. *)
@@ -376,6 +481,9 @@ module Object_with_operation_id : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : operation_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An OpenAPI operation object fragment containing schema information for an operation. May include parameter definitions, request body specifications, and a component schema extension. *)
@@ -389,6 +497,10 @@ module Operation_schema_fragment : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?parameters:Jsont.json list -> ?request_body:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** OpenAPI JSON schemas for an operation, including both user-uploaded and Cloudflare-learned schemas. *)
@@ -402,6 +514,13 @@ module Operation_schemas : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?learned:Operation_schema_fragment.t ->
+    ?uploaded:Operation_schema_fragment.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -427,7 +546,22 @@ Example: [GET]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    endpoint:string ->
+    host:string ->
+    method_:Method.t ->
+    last_updated:string ->
+    operation_id:string ->
+    ?features:Operation_features.t ->
+    ?schemas:Operation_schemas.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
 
 (** {1 Operations}
 
@@ -514,7 +648,7 @@ val get :
   ?feature:List_feature_item.t list ->
   ?with_schemas:bool ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get a web or API operation.
 
 Returns a web or API operation, including its schema validation settings and requested feature data.

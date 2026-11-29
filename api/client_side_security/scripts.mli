@@ -56,6 +56,32 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    added_at:string ->
+    ?cryptomining_score:int ->
+    ?dataflow_score:int ->
+    ?domain_reported_malicious:bool ->
+    ?fetched_at:string ->
+    ?first_page_url:string ->
+    first_seen_at:string ->
+    ?hash:string ->
+    host:string ->
+    ?id:string ->
+    ?js_integrity_score:int ->
+    last_seen_at:string ->
+    ?magecart_score:int ->
+    ?malicious_domain_categories:string list ->
+    ?malicious_url_categories:string list ->
+    ?malware_score:int ->
+    ?obfuscation_score:int ->
+    ?page_urls:string list ->
+    url:string ->
+    url_contains_cdn_cgi_path:bool ->
+    ?url_reported_malicious:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The field used to sort returned scripts. *)
@@ -118,6 +144,19 @@ module Version : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cryptomining_score:int ->
+    ?dataflow_score:int ->
+    ?fetched_at:string ->
+    ?hash:string ->
+    ?js_integrity_score:int ->
+    ?magecart_score:int ->
+    ?malware_score:int ->
+    ?obfuscation_score:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -169,6 +208,33 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    added_at:string ->
+    ?cryptomining_score:int ->
+    ?dataflow_score:int ->
+    ?domain_reported_malicious:bool ->
+    ?fetched_at:string ->
+    ?first_page_url:string ->
+    first_seen_at:string ->
+    ?hash:string ->
+    host:string ->
+    ?id:string ->
+    ?js_integrity_score:int ->
+    last_seen_at:string ->
+    ?magecart_score:int ->
+    ?malicious_domain_categories:string list ->
+    ?malicious_url_categories:string list ->
+    ?malware_score:int ->
+    ?obfuscation_score:int ->
+    ?page_urls:string list ->
+    url:string ->
+    url_contains_cdn_cgi_path:bool ->
+    ?url_reported_malicious:bool ->
+    ?versions:Version.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

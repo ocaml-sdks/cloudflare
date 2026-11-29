@@ -16,6 +16,9 @@ module Network : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : tunnel_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Service_host.t}. *)
@@ -24,6 +27,9 @@ module I_pv4_host : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ipv4:string -> network:Network.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Service_host.t}. *)
@@ -32,6 +38,9 @@ module I_pv6_host : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ipv6:string -> network:Network.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Service_host.t}. *)
@@ -44,6 +53,9 @@ module Dual_stack_host : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ipv4:string -> ipv6:string -> network:Network.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [resolver_network] member of {!Hostname_host.t}. *)
@@ -55,6 +67,9 @@ module Resolver_network : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?resolver_ips:string list -> tunnel_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Service_host.t}. *)
@@ -66,6 +81,9 @@ module Hostname_host : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : hostname:string -> resolver_network:Resolver_network.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [host] member of {!Http_service_config.t}. *)
@@ -109,6 +127,14 @@ Example: [a493fbb4-34bc-4218-a63c-61a9323ac725]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cert_verification_mode:string ->
+    ?certificate_authority:string ->
+    ?client_certificate:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Http_service_config.t}. *)
@@ -146,6 +172,20 @@ module Http_service_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    host:Service_host.t ->
+    name:string ->
+    ?service_id:string ->
+    ?tls_settings:Api_tls_settings.t ->
+    type_:Service_type.t ->
+    ?updated_at:string ->
+    ?http_port:int ->
+    ?https_port:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [app_protocol] member of {!Tcp_service_config.t}. *)
@@ -184,6 +224,20 @@ module Tcp_service_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    host:Service_host.t ->
+    name:string ->
+    ?service_id:string ->
+    ?tls_settings:Api_tls_settings.t ->
+    type_:Service_type.t ->
+    ?updated_at:string ->
+    ?app_protocol:Tcp_service_config_app_protocol.t ->
+    ?tcp_port:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)

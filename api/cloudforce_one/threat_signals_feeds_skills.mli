@@ -45,6 +45,21 @@ module Get_result_skills_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:string ->
+    created_at:string ->
+    id:string ->
+    is_active:int ->
+    name:string ->
+    ?output_schema:string ->
+    prompt:string ->
+    source:Get_result_skills_item_source.t ->
+    type_:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -53,6 +68,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : feed_id:string -> skills:Get_result_skills_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -64,6 +82,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : skill_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [skills] member of {!Update_result.t}. *)
@@ -75,6 +96,9 @@ module Update_result_skills_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : position:int -> skill_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -83,6 +107,10 @@ module Update_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    feed_id:string -> skills:Update_result_skills_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

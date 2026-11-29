@@ -14,6 +14,9 @@ module Bulk_post_labels_on_operation_request_managed : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?labels:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [include] member of {!Operation_id_selector.t}. *)
@@ -22,6 +25,9 @@ module Operation_id_selector_include : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : operation_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Operation IDs selector *)
@@ -30,6 +36,9 @@ module Operation_id_selector : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : include_:Operation_id_selector_include.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [user] member of {!Bulk_post_labels_on_operation_request.t}. *)
@@ -38,6 +47,9 @@ module Bulk_post_labels_on_operation_request_user : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?labels:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_create}. *)
@@ -50,6 +62,14 @@ module Bulk_post_labels_on_operation_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?managed:Bulk_post_labels_on_operation_request_managed.t ->
+    selector:Operation_id_selector.t ->
+    ?user:Bulk_post_labels_on_operation_request_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The HTTP method used to access the endpoint. *)
@@ -117,6 +137,17 @@ Example: [login]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    description:string ->
+    last_updated:string ->
+    metadata:Jsont.json ->
+    name:string ->
+    source:Label_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_create}. *)
@@ -140,6 +171,17 @@ Example: [GET]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    endpoint:string ->
+    host:string ->
+    method_:Method.t ->
+    last_updated:string ->
+    operation_id:string ->
+    ?labels:Label.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Managed labels to replace for all affected operations *)
@@ -151,6 +193,9 @@ module Bulk_put_labels_on_operation_request_managed : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : labels:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** User labels to replace for all affected operations *)
@@ -162,6 +207,9 @@ module Bulk_put_labels_on_operation_request_user : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : labels:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_update}. *)
@@ -176,6 +224,14 @@ module Bulk_put_labels_on_operation_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    managed:Bulk_put_labels_on_operation_request_managed.t ->
+    selector:Operation_id_selector.t ->
+    user:Bulk_put_labels_on_operation_request_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [managed] member of {!Bulk_delete_labels_on_operation_request.t}. *)
@@ -184,6 +240,9 @@ module Bulk_delete_labels_on_operation_request_managed : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?labels:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [user] member of {!Bulk_delete_labels_on_operation_request.t}. *)
@@ -192,6 +251,9 @@ module Bulk_delete_labels_on_operation_request_user : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?labels:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_delete}. *)
@@ -204,6 +266,14 @@ module Bulk_delete_labels_on_operation_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?managed:Bulk_delete_labels_on_operation_request_managed.t ->
+    selector:Operation_id_selector.t ->
+    ?user:Bulk_delete_labels_on_operation_request_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -215,6 +285,9 @@ module Post_labels_on_operation_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?managed:string list -> ?user:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -228,6 +301,9 @@ module Put_labels_on_operation_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?managed:string list -> ?user:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-delete}. *)
@@ -239,6 +315,9 @@ module Delete_labels_on_operation_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?managed:string list -> ?user:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

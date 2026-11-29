@@ -19,6 +19,15 @@ module Url_intelligence_category_with_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:int ->
+    ?name:string ->
+    ?source_id:int ->
+    ?super_category_id:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -47,6 +56,16 @@ Example: [/path]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content_categories:Url_intelligence_category_with_source.t list ->
+    full_url:string ->
+    hostname:string ->
+    risk_type:Url_intelligence_category_with_source.t list ->
+    url_path:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

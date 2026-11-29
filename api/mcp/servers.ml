@@ -53,6 +53,8 @@ module Tool_call_analytics_result_series_item = struct
     |> Jsont.Object.mem "day" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.day)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~day () = { count; day }
 end
 
 module Tool_call_analytics_result = struct
@@ -103,6 +105,10 @@ module Tool_call_analytics_result = struct
     |> Jsont.Object.mem "tz" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tz)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~aggregate ~end_ ~granularity ~response_status ~series ~start ~total
+      ~tz () =
+    { aggregate; end_; granularity; response_status; series; start; total; tz }
 end
 
 module Tool_call_analytics_granularity = struct
@@ -208,6 +214,16 @@ module List_result_item_auth_config_summary_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorization_endpoint ?issuer ?resource ?revocation_endpoint
+      ?token_endpoint () =
+    {
+      authorization_endpoint;
+      issuer;
+      resource;
+      revocation_endpoint;
+      token_endpoint;
+    }
 end
 
 module List_result_item_auth_config_summary_registration_info = struct
@@ -237,6 +253,9 @@ module List_result_item_auth_config_summary_registration_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_endpoint_auth_method)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?redirect_uris ?scope ?token_endpoint_auth_method () =
+    { client_id; redirect_uris; scope; token_endpoint_auth_method }
 end
 
 module List_result_item_auth_config_summary = struct
@@ -285,6 +304,16 @@ module List_result_item_auth_config_summary = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.registration_info)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_mode ?client_secret_version ?config ?has_client_secret
+      ?registration_info () =
+    {
+      auth_mode;
+      client_secret_version;
+      config;
+      has_client_secret;
+      registration_info;
+    }
 end
 
 module List_result_item_auth_type = struct
@@ -366,6 +395,9 @@ module List_result_item_error_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status_code)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cause ?is_upstream ?mcp_code ?retryable ?status_code () =
+    { cause; is_upstream; mcp_code; retryable; status_code }
 end
 
 module List_result_item_status = struct
@@ -414,6 +446,9 @@ module List_result_item_updated_prompts_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alias ?description ?enabled ~name () =
+    { alias; description; enabled; name }
 end
 
 module List_result_item = struct
@@ -569,6 +604,38 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_config_summary ~auth_type ?authentication_status ?created_at
+      ?created_by ?description ?error ?error_details ~hostname ~id
+      ?is_shared_oauth_callback_enabled ?last_successful_sync ?last_synced
+      ?modified_at ?modified_by ~name ?(prompts = []) ?registered_at
+      ?secure_web_gateway ?status ?(tools = []) ?updated_prompts ?updated_tools
+      () =
+    {
+      auth_config_summary;
+      auth_type;
+      authentication_status;
+      created_at;
+      created_by;
+      description;
+      error;
+      error_details;
+      hostname;
+      id;
+      is_shared_oauth_callback_enabled;
+      last_successful_sync;
+      last_synced;
+      modified_at;
+      modified_by;
+      name;
+      prompts;
+      registered_at;
+      secure_web_gateway;
+      status;
+      tools;
+      updated_prompts;
+      updated_tools;
+    }
 end
 
 module Create_body = struct
@@ -647,6 +714,23 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_credentials ~auth_type ?client_secret ?description ~hostname
+      ~id ?is_shared_oauth_callback_enabled ~name ?secure_web_gateway
+      ?updated_prompts ?updated_tools () =
+    {
+      auth_credentials;
+      auth_type;
+      client_secret;
+      description;
+      hostname;
+      id;
+      is_shared_oauth_callback_enabled;
+      name;
+      secure_web_gateway;
+      updated_prompts;
+      updated_tools;
+    }
 end
 
 module Create_result = struct
@@ -802,7 +886,41 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_config_summary ~auth_type ?authentication_status ?created_at
+      ?created_by ?description ?error ?error_details ~hostname ~id
+      ?is_shared_oauth_callback_enabled ?last_successful_sync ?last_synced
+      ?modified_at ?modified_by ~name ?(prompts = []) ?registered_at
+      ?secure_web_gateway ?status ?(tools = []) ?updated_prompts ?updated_tools
+      () =
+    {
+      auth_config_summary;
+      auth_type;
+      authentication_status;
+      created_at;
+      created_by;
+      description;
+      error;
+      error_details;
+      hostname;
+      id;
+      is_shared_oauth_callback_enabled;
+      last_successful_sync;
+      last_synced;
+      modified_at;
+      modified_by;
+      name;
+      prompts;
+      registered_at;
+      secure_web_gateway;
+      status;
+      tools;
+      updated_prompts;
+      updated_tools;
+    }
 end
+
+module Read_result = Create_result
 
 module Update_body = struct
   type t = {
@@ -866,7 +984,24 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_credentials ?client_secret ?description
+      ?is_shared_oauth_callback_enabled ?name ?secure_web_gateway
+      ?updated_prompts ?updated_tools () =
+    {
+      auth_credentials;
+      client_secret;
+      description;
+      is_shared_oauth_callback_enabled;
+      name;
+      secure_web_gateway;
+      updated_prompts;
+      updated_tools;
+    }
 end
+
+module Update_result = Create_result
+module Delete_result = Create_result
 
 module Sync_result_status = struct
   type t = Waiting | Ready | Stale | Error | Other of string
@@ -911,6 +1046,8 @@ module Sync_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error ?error_details ?status () = { error; error_details; status }
 end
 
 let tool_call_analytics ~account_id ~server_id ?granularity ?aggregate ?tz ?days
@@ -991,10 +1128,10 @@ let read ~account_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Read_result.jsont))
     ()
 
-let update ~id ~account_id ~body () =
+let update ~account_id ~id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -1007,7 +1144,7 @@ let update ~id ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~id () =
@@ -1022,10 +1159,10 @@ let delete ~account_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
-let sync ~id ~account_id () =
+let sync ~account_id ~id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

@@ -68,6 +68,8 @@ module Webhook_request = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ~events ~name ~url () = { enabled; events; name; url }
 end
 
 module Patch_webhook_request_events_item = struct
@@ -137,6 +139,8 @@ module Patch_webhook_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?events ?name ?url () = { enabled; events; name; url }
 end
 
 let list ~account_id ~app_id () =

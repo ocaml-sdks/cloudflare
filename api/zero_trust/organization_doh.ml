@@ -98,6 +98,26 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.doh_jwt_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?created_at ?duration ?enabled ?expires_at ?id
+      ?last_seen_at ?leak_report_url ?leak_reported_at ?leak_reporter ?name
+      ?tags ?updated_at ?doh_jwt_duration () =
+    {
+      client_id;
+      created_at;
+      duration;
+      enabled;
+      expires_at;
+      id;
+      last_seen_at;
+      leak_report_url;
+      leak_reported_at;
+      leak_reporter;
+      name;
+      tags;
+      updated_at;
+      doh_jwt_duration;
+    }
 end
 
 module Update_body = struct
@@ -117,6 +137,9 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.service_token_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?doh_jwt_duration ?service_token_id () =
+    { doh_jwt_duration; service_token_id }
 end
 
 module Update_result = struct
@@ -215,6 +238,26 @@ module Update_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.doh_jwt_duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?created_at ?duration ?enabled ?expires_at ?id
+      ?last_seen_at ?leak_report_url ?leak_reported_at ?leak_reporter ?name
+      ?tags ?updated_at ?doh_jwt_duration () =
+    {
+      client_id;
+      created_at;
+      duration;
+      enabled;
+      expires_at;
+      id;
+      last_seen_at;
+      leak_report_url;
+      leak_reported_at;
+      leak_reporter;
+      name;
+      tags;
+      updated_at;
+      doh_jwt_duration;
+    }
 end
 
 let get ~account_id () =

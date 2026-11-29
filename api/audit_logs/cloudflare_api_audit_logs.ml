@@ -13,6 +13,8 @@ module Messages_item = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ~message () = { code; message }
 end
 
 module Audit_logs_action = struct
@@ -28,6 +30,8 @@ module Audit_logs_action = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?result ?type_ () = { result; type_ }
 end
 
 module Audit_logs_actor_type = struct
@@ -74,6 +78,8 @@ module Audit_logs_actor = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?email ?id ?ip ?type_ () = { email; id; ip; type_ }
 end
 
 module Audit_logs_owner = struct
@@ -85,6 +91,8 @@ module Audit_logs_owner = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Audit_logs_resource = struct
@@ -99,6 +107,8 @@ module Audit_logs_resource = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?type_ () = { id; type_ }
 end
 
 module Audit_logs = struct
@@ -172,9 +182,24 @@ module Audit_logs = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.when_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action ?actor ?id ?interface ?metadata ?new_value ?old_value ?owner
+      ?resource ?when_ () =
+    {
+      action;
+      actor;
+      id;
+      interface;
+      metadata;
+      new_value;
+      old_value;
+      owner;
+      resource;
+      when_;
+    }
 end
 
-module Audit_logs_response_collection_1 = struct
+module Audit_logs_response_collection_with_result = struct
   type t = {
     errors : Messages_item.t list option;
     messages : Messages_item.t list option;
@@ -183,7 +208,7 @@ module Audit_logs_response_collection_1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Audit_logs_response_collection_1"
+    Jsont.Object.map ~kind:"Audit_logs_response_collection_with_result"
       (fun errors messages result success ->
         { errors; messages; result; success })
     |> Jsont.Object.mem "errors"
@@ -202,6 +227,9 @@ module Audit_logs_response_collection_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?errors ?messages ?result ?success () =
+    { errors; messages; result; success }
 end
 
 module Api_response_common = struct
@@ -225,11 +253,13 @@ module Api_response_common = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~messages ~success () = { errors; messages; success }
 end
 
 module Audit_logs_response_collection = struct
   type t =
-    | Audit_logs_response_collection_1 of Audit_logs_response_collection_1.t
+    | With_result of Audit_logs_response_collection_with_result.t
     | Api_response_common of Api_response_common.t
     | Other of Jsont.json
 
@@ -241,8 +271,8 @@ module Audit_logs_response_collection = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "errors"; "messages"; "result"; "success" ], []))
-            Audit_logs_response_collection_1.jsont
-            (fun x -> Audit_logs_response_collection_1 x);
+            Audit_logs_response_collection_with_result.jsont
+            (fun x -> With_result x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ( [ "errors"; "messages"; "success" ],
@@ -252,9 +282,9 @@ module Audit_logs_response_collection = struct
         ]
     in
     let enc = function
-      | Audit_logs_response_collection_1 x ->
+      | With_result x ->
           Cloudflare_runtime.Untagged.encode
-            Audit_logs_response_collection_1.jsont x
+            Audit_logs_response_collection_with_result.jsont x
       | Api_response_common x ->
           Cloudflare_runtime.Untagged.encode Api_response_common.jsont x
       | Other j -> j

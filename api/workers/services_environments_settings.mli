@@ -27,6 +27,10 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool -> ?head_sampling_rate:float -> ?persist:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Real-time Issues settings for the Worker. *)
@@ -40,6 +44,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Log settings for the Worker. *)
@@ -69,6 +76,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destinations:string list ->
+    enabled:bool ->
+    ?head_sampling_rate:float ->
+    invocation_logs:bool ->
+    ?persist:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Script_settings_item_observability_traces_propagation_policy : sig
@@ -126,6 +143,17 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destinations:string list ->
+    ?enabled:bool ->
+    ?head_sampling_rate:float ->
+    ?persist:bool ->
+    ?propagation_policy:
+      Script_settings_item_observability_traces_propagation_policy.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Observability settings for the Worker. *)
@@ -155,6 +183,18 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?agents:Script_settings_item_observability_agents.t ->
+    enabled:bool ->
+    ?head_sampling_rate:float ->
+    ?issues:Script_settings_item_observability_issues.t ->
+    ?logs:Script_settings_item_observability_logs.t ->
+    ?redact_query_string:bool ->
+    ?traces:Script_settings_item_observability_traces.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A reference to a script that will consume logs from the attached Worker. *)
@@ -176,6 +216,10 @@ Example: [my-log-consumer]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?environment:string -> ?namespace:string -> service:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -193,6 +237,15 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?logpush:bool ->
+    ?observability:Script_settings_item_observability.t ->
+    ?tags:string list ->
+    ?tail_consumers:Tail_consumers_script.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [source] member of {!Messages_item.t}. *)
@@ -201,6 +254,9 @@ module Messages_item_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?pointer:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Script_settings_response.t}. *)
@@ -214,6 +270,15 @@ module Messages_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    code:int ->
+    ?documentation_url:string ->
+    message:string ->
+    ?source:Messages_item_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -230,6 +295,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Messages_item.t list ->
+    messages:Messages_item.t list ->
+    success:bool ->
+    result:Script_settings_item.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -48,6 +48,9 @@ Example: [John Appleseed]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?email:string -> ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -128,6 +131,31 @@ Example: [1.0.0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?deleted:bool ->
+    ?device_type:Platform.t ->
+    ?id:string ->
+    ?ip:string ->
+    ?key:string ->
+    ?last_seen:string ->
+    ?mac_address:string ->
+    ?manufacturer:string ->
+    ?model:string ->
+    ?name:string ->
+    ?os_distro_name:string ->
+    ?os_distro_revision:string ->
+    ?os_version:string ->
+    ?os_version_extra:string ->
+    ?revoked_at:string ->
+    ?serial_number:string ->
+    ?updated:string ->
+    ?user:User.t ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-revoke}. *)
@@ -140,6 +168,9 @@ module Revoke_result : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
+
+module Unrevoke_result = Revoke_result
+(** Response of {!val-unrevoke}. *)
 
 (** Type of the [account] member of {!Device.t}. *)
 module Account : sig
@@ -154,6 +185,9 @@ Example: [Company]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?account_type:string -> ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -226,6 +260,30 @@ Example: [1.0.0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account:Account.t ->
+    ?created:string ->
+    ?deleted:bool ->
+    ?device_type:string ->
+    ?gateway_device_id:string ->
+    ?id:string ->
+    ?ip:string ->
+    ?key:string ->
+    ?key_type:string ->
+    ?last_seen:string ->
+    ?mac_address:string ->
+    ?model:string ->
+    ?name:string ->
+    ?os_version:string ->
+    ?serial_number:string ->
+    ?tunnel_type:string ->
+    ?updated:string ->
+    ?user:User.t ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -273,7 +331,7 @@ val unrevoke :
   account_id:string ->
   body:string list ->
   unit ->
-  Revoke_result.t option Cloudflare_runtime.op
+  Unrevoke_result.t option Cloudflare_runtime.op
 (** Unrevoke devices (deprecated).
 
 Unrevokes a list of devices. Not supported when {{:https://developers.cloudflare.com/cloudflare-one/connections/connect-devices/warp/deployment/mdm-deployment/windows-multiuser/} multi-user mode} is enabled.
@@ -287,8 +345,8 @@ Unrevokes a list of devices. Not supported when {{:https://developers.cloudflare
 @deprecated *)
 
 val get :
-  device_id:string ->
   account_id:string ->
+  device_id:string ->
   unit ->
   Device.t Cloudflare_runtime.op
 (** Get device (deprecated).

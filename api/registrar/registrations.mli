@@ -27,6 +27,9 @@ module Domain_check_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domains:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provides annual pricing information for a given domain. The API returns all per-year prices as strings to preserve decimal precision.
@@ -53,6 +56,14 @@ Example: [8.57]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    currency:string ->
+    renewal_cost:string ->
+    registration_cost:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Appears only when [registrable] is [false] and explains the result.
@@ -142,6 +153,16 @@ Example: [standard]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?pricing:Pricing_registration.t ->
+    ?reason:Domain_check_result_reason.t ->
+    registrable:bool ->
+    ?tier:Domain_check_result_tier.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the availability check results. *)
@@ -153,6 +174,9 @@ module Check_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domains:Domain_check_result.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Appears only when [registrable] is [false] and explains the advisory search result. Use POST /domain-check for authoritative status.
@@ -242,6 +266,16 @@ Example: [standard]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?pricing:Pricing_registration.t ->
+    ?reason:Domain_search_result_reason.t ->
+    registrable:bool ->
+    ?tier:Domain_search_result_tier.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the search results. *)
@@ -253,6 +287,9 @@ module Search_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domains:Domain_search_result.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [domains] member of {!Domain_transfer_check_request.t}. *)
@@ -270,6 +307,9 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?auth_code:string -> domain_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for checking domain transfer eligibility. *)
@@ -281,6 +321,10 @@ module Domain_transfer_check_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domains:Domain_transfer_check_request_domains_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Transfer eligibility reason code.
@@ -364,6 +408,9 @@ Example: [domain_locked]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:Domain_transfer_check_reason.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Domain_transfer_check_result.t}. *)
@@ -377,6 +424,14 @@ module Domain_transfer_check_result_transferable_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?reasons:
+      Domain_transfer_check_result_transferable_result_reasons_item.t list ->
+    transferable:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Domain_transfer_check_result.t}. *)
@@ -390,6 +445,14 @@ module Domain_transfer_check_result_non_transferable_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?reasons:
+      Domain_transfer_check_result_transferable_result_reasons_item.t list ->
+    transferable:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Transfer eligibility for a single domain. [reasons] is always present:
@@ -399,10 +462,9 @@ end
 {- One or more reason objects when [transferable] is [false].}} *)
 module Domain_transfer_check_result : sig
   type t =
-    | Domain_transfer_check_result_transferable_result of
-        Domain_transfer_check_result_transferable_result.t
+    | Transferable_result of Domain_transfer_check_result_transferable_result.t
         (** Transferable Result *)
-    | Domain_transfer_check_result_non_transferable_result of
+    | Non_transferable_result of
         Domain_transfer_check_result_non_transferable_result.t
         (** Non-Transferable Result *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
@@ -420,6 +482,12 @@ module Transfer_check_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domains:Domain_transfer_check_result.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Current WHOIS privacy mode for the registration. *)
@@ -514,6 +582,18 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    auto_renew:bool ->
+    created_at:string ->
+    domain_name:string ->
+    ?expires_at:string ->
+    locked:bool ->
+    privacy_mode:Registration_privacy_mode.t ->
+    status:Registration_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [direction] parameter of {!val-list}. *)
@@ -576,6 +656,16 @@ Example: [123 Main St]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    city:string ->
+    country_code:string ->
+    postal_code:string ->
+    state:string ->
+    street:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Postal/mailing information for the contact. The [name] field is the complete contact name in one string. Some registries require a complete personal name, including a family or last name where applicable, but this API does not accept separate first-name and last-name fields for registration contacts. *)
@@ -595,6 +685,14 @@ Example: [Example Inc]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    address:Registration_contact_address.t ->
+    name:string ->
+    ?organization:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contact data for the domain registration. This information is submitted to the domain registry and, depending on extension and privacy settings, may appear in public WHOIS records. *)
@@ -618,6 +716,15 @@ Example: [+1.5555555555]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    email:string ->
+    ?fax:string ->
+    phone:string ->
+    postal_info:Registration_contact_postal_info.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provides contact data for the registration request.
@@ -641,6 +748,15 @@ module Registration_contacts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?administrator:Registration_contact.t ->
+    ?billing:Registration_contact.t ->
+    ?registrant:Registration_contact.t ->
+    ?technical:Registration_contact.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sets the WHOIS privacy mode for the registration. Defaults to [redaction].
@@ -720,6 +836,18 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?acknowledgements:Jsont.json ->
+    ?auto_renew:bool ->
+    ?contact_extensions:Jsont.json ->
+    ?contacts:Registration_contacts.t ->
+    domain_name:string ->
+    ?privacy_mode:Registration_create_request_privacy_mode.t ->
+    ?years:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provides error details when a workflow reaches the [failed] state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error [errors[].code] values in non-2xx responses. Surface [error.message] to the user for context. *)
@@ -737,6 +865,9 @@ Example: [Registry rejected the request.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:string -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [links] member of {!Workflow_status.t}. *)
@@ -754,6 +885,9 @@ Example: [/accounts/{account_id}/registrar/registrations/example.com/registratio
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?resource:string -> self:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Describes the workflow lifecycle state.
@@ -817,6 +951,18 @@ Example: [in_progress]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    completed:bool ->
+    ?context:Jsont.json ->
+    created_at:string ->
+    ?error:Workflow_error.t ->
+    links:Workflow_links.t ->
+    state:Workflow_status_state.t ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request to update an existing domain registration.
@@ -832,6 +978,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?auto_renew:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** WHOIS privacy mode to apply after transfer completes. Defaults to the extension's default privacy mode (typically [redaction]). *)
@@ -889,6 +1038,16 @@ Example: [redaction]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_code:string ->
+    ?auto_renew:bool ->
+    ?contact_extensions:Jsont.json ->
+    ?contacts:Registration_contacts.t ->
+    ?privacy_mode:Transfer_in_create_request_privacy_mode.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

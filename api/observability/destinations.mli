@@ -18,6 +18,14 @@ module List_result_item_configuration_job_status : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    error_message:string ->
+    last_complete:string ->
+    last_error:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [configuration] member of {!List_result_item.t}. *)
@@ -32,6 +40,16 @@ module List_result_item_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    headers:string Cloudflare_runtime.String_map.t ->
+    job_status:List_result_item_configuration_job_status.t ->
+    logpush_dataset:string ->
+    type_:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -46,6 +64,16 @@ module List_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    configuration:List_result_item_configuration.t ->
+    enabled:bool ->
+    name:string ->
+    scripts:string list ->
+    slug:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)
@@ -93,6 +121,15 @@ module Create_body_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    headers:string Cloudflare_runtime.String_map.t ->
+    logpush_dataset:string ->
+    type_:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -106,6 +143,15 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    configuration:Create_body_configuration.t ->
+    enabled:bool ->
+    name:string ->
+    ?skip_preflight_check:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -120,7 +166,20 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    configuration:List_result_item_configuration.t ->
+    enabled:bool ->
+    name:string ->
+    scripts:string list ->
+    slug:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
 
 (** Type of the [configuration] member of {!Update_body.t}. *)
 module Update_body_configuration : sig
@@ -133,6 +192,15 @@ module Update_body_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    headers:string Cloudflare_runtime.String_map.t ->
+    ?replace_headers:bool ->
+    type_:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -144,7 +212,17 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?configuration:Update_body_configuration.t -> enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -184,10 +262,7 @@ Create a new Workers Observability Telemetry Destination.
 @param account_id Your Cloudflare account ID. *)
 
 val get :
-  account_id:string ->
-  slug:string ->
-  unit ->
-  Create_result.t Cloudflare_runtime.op
+  account_id:string -> slug:string -> unit -> Get_result.t Cloudflare_runtime.op
 (** Get Destination.
 
 Get a Workers Observability Telemetry Destination.
@@ -205,7 +280,7 @@ val update :
   slug:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update Destination.
 
 Update an existing Workers Observability Telemetry Destination.
@@ -220,7 +295,7 @@ val delete :
   account_id:string ->
   slug:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete Destination.
 
 Delete a Workers Observability Telemetry Destination.

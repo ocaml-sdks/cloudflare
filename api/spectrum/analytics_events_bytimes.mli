@@ -28,6 +28,9 @@ module Column : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?dimensions:string list -> ?metrics:Column_metrics.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dimensions] parameter of {!val-get}. *)
@@ -127,6 +130,18 @@ Example: [event==disconnect%20AND%20coloName!=SFO]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dimensions:Dimensions_item.t list ->
+    ?filters:string ->
+    ?limit:float ->
+    ?metrics:Metrics_item.t list ->
+    ?since:string ->
+    ?sort:string list ->
+    ?until:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -160,6 +175,19 @@ Example: [5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Column.t list ->
+    data_lag:float ->
+    max:float Cloudflare_runtime.String_map.t ->
+    min:float Cloudflare_runtime.String_map.t ->
+    query:Query.t ->
+    rows:float ->
+    ?time_intervals:string list list ->
+    totals:float Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Used to select time series resolution. *)

@@ -78,6 +78,13 @@ Example: [enabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    state:Catalog_maintenance_state.t ->
+    target_size_mb:Catalog_target_file_size.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configures snapshot expiration settings. *)
@@ -103,6 +110,14 @@ Example: [enabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    max_snapshot_age:string ->
+    min_snapshots_to_keep:int64 ->
+    state:Catalog_maintenance_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configures maintenance for the catalog. *)
@@ -120,6 +135,14 @@ Example: [1h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?compaction:Catalog_compaction_config.t ->
+    ?interval:string ->
+    ?snapshot_expiration:Snapshot_expiration_config.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains maintenance configuration and credential status. *)
@@ -135,6 +158,13 @@ Example: [present]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    credential_status:Credential_status.t ->
+    maintenance_config:Catalog_maintenance_config.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Updates compaction configuration (all fields optional). *)
@@ -153,6 +183,13 @@ Example: [enabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?state:Catalog_maintenance_state.t ->
+    ?target_size_mb:Catalog_target_file_size.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Updates snapshot expiration configuration (all fields optional). *)
@@ -170,6 +207,14 @@ Example: [enabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?max_snapshot_age:string ->
+    ?min_snapshots_to_keep:int64 ->
+    ?state:Catalog_maintenance_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains maintenance update parameters. *)
@@ -183,6 +228,13 @@ module Catalog_maintenance_update_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?compaction:Compaction_update_params.t ->
+    ?snapshot_expiration:Snapshot_expiration_update_params.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

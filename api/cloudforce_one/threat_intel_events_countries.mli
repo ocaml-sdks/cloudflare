@@ -18,6 +18,9 @@ module List_response_item_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : alpha2:string -> alpha3:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -29,6 +32,10 @@ module List_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    result:List_response_item_result_item.t list -> success:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

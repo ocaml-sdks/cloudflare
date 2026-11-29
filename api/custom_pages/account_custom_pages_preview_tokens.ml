@@ -15,6 +15,8 @@ module Preview_request = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~act ~target ~url () = { act; target; url }
 end
 
 module Preview_token = struct
@@ -25,6 +27,8 @@ module Preview_token = struct
     |> Jsont.Object.mem "cep_jwt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.cep_jwt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cep_jwt () = { cep_jwt }
 end
 
 module Create_account_or_zone = struct

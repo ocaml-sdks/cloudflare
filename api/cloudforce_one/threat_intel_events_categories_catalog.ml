@@ -34,6 +34,9 @@ module List_response_item = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kill_chain ?mitre_attack ?mitre_capec ~name ?shortname ~uuid () =
+    { kill_chain; mitre_attack; mitre_capec; name; shortname; uuid }
 end
 
 let list ~account_id () =

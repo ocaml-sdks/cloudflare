@@ -33,6 +33,16 @@ Example: [[0.5,0.5,0.5]]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?filter:Jsont.json ->
+    ?return_metadata:bool ->
+    ?return_values:bool ->
+    ?top_k:float ->
+    vector:float list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [matches] member of {!Index_query_response.t}. *)
@@ -50,6 +60,15 @@ Example: [some-vector-id-023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?metadata:Jsont.json ->
+    ?score:float ->
+    ?values:float list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -63,6 +82,10 @@ module Index_query_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?count:int -> ?matches:Index_query_response_matches_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -78,6 +78,23 @@ module List_response_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_socket_debugger_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?close_reason ?close_reason_text ?connection_end_time ?connection_id
+      ?connection_start_time ?devtools_frontend_url ?end_time ?last_updated
+      ~session_id ?start_time ?web_socket_debugger_url () =
+    {
+      close_reason;
+      close_reason_text;
+      connection_end_time;
+      connection_id;
+      connection_start_time;
+      devtools_frontend_url;
+      end_time;
+      last_updated;
+      session_id;
+      start_time;
+      web_socket_debugger_url;
+    }
 end
 
 module Get_response = struct
@@ -156,6 +173,23 @@ module Get_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_socket_debugger_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?close_reason ?close_reason_text ?connection_end_time ?connection_id
+      ?connection_start_time ?devtools_frontend_url ?end_time ?last_updated
+      ~session_id ?start_time ?web_socket_debugger_url () =
+    {
+      close_reason;
+      close_reason_text;
+      connection_end_time;
+      connection_id;
+      connection_start_time;
+      devtools_frontend_url;
+      end_time;
+      last_updated;
+      session_id;
+      start_time;
+      web_socket_debugger_url;
+    }
 end
 
 let list ~account_id ?limit ?offset () =

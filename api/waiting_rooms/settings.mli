@@ -19,6 +19,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : search_engine_crawler_bypass:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -32,7 +35,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?search_engine_crawler_bypass:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -55,7 +67,7 @@ val update :
   zone_id:string ->
   body:Zone_settings.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update zone-level Waiting Room settings.
 
 Replace zone-level Waiting Room settings.
@@ -72,7 +84,7 @@ val edit :
   zone_id:string ->
   body:Zone_settings.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Patch zone-level Waiting Room settings.
 
 Patch zone-level Waiting Room settings.

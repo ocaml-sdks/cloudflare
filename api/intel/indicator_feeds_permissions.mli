@@ -23,6 +23,9 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?account_tag:string -> ?feed_id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-grant}. *)
@@ -31,6 +34,9 @@ module Permissions_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -49,6 +55,17 @@ module Permission_list_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?id:int ->
+    ?is_attributable:bool ->
+    ?is_downloadable:bool ->
+    ?is_public:bool ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

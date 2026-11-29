@@ -18,6 +18,8 @@ module Cf1_site_location = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?lat ?long ?name () = { lat; long; name }
 end
 
 module Cf1_site = struct
@@ -52,6 +54,9 @@ module Cf1_site = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?description ?id ?location ?modified_on ~name () =
+    { created_on; description; id; location; modified_on; name }
 end
 
 module Cf1_site_update = struct
@@ -74,6 +79,8 @@ module Cf1_site_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?location ?name () = { description; location; name }
 end
 
 let list ~account_id () =

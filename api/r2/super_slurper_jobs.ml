@@ -12,6 +12,8 @@ module Job_response_source_S3 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?endpoint () = { endpoint }
 end
 
 module Jurisdiction = struct
@@ -45,6 +47,8 @@ module Job_response_source_R2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?jurisdiction () = { jurisdiction }
 end
 
 module Job_response_source = struct
@@ -113,6 +117,9 @@ module Job_response_source = struct
          Jsont.Object.Case.
            [ make case_S3; make case_Gcs; make case_R2; make case_other ]
     |> Jsont.Object.finish
+
+  let make ?bucket ?keys ?path_prefix ~vendor () =
+    { bucket; keys; path_prefix; vendor }
 end
 
 module Job_status = struct
@@ -156,6 +163,8 @@ module Job_response_target = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bucket ?jurisdiction ?vendor () = { bucket; jurisdiction; vendor }
 end
 
 module Job_response = struct
@@ -195,6 +204,9 @@ module Job_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?finished_at ?id ?overwrite ?source ?status ?target () =
+    { created_at; finished_at; id; overwrite; source; status; target }
 end
 
 module S3_like_creds_schema = struct
@@ -211,6 +223,9 @@ module S3_like_creds_schema = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.secret_access_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~access_key_id ~secret_access_key () =
+    { access_key_id; secret_access_key }
 end
 
 module S3_source_schema = struct
@@ -232,6 +247,8 @@ module S3_source_schema = struct
     |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->
         r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?endpoint ?region ~secret () = { endpoint; region; secret }
 end
 
 module Gcs_like_creds_schema = struct
@@ -247,6 +264,8 @@ module Gcs_like_creds_schema = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.private_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~client_email ~private_key () = { client_email; private_key }
 end
 
 module Gcs_source_schema = struct
@@ -257,6 +276,8 @@ module Gcs_source_schema = struct
     |> Jsont.Object.mem "secret" Gcs_like_creds_schema.jsont
          ~enc:(fun (r : t) -> r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~secret () = { secret }
 end
 
 module R2_source_schema = struct
@@ -274,6 +295,8 @@ module R2_source_schema = struct
     |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->
         r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?jurisdiction ~secret () = { jurisdiction; secret }
 end
 
 module Source_job_schema = struct
@@ -339,6 +362,9 @@ module Source_job_schema = struct
          Jsont.Object.Case.
            [ make case_S3; make case_Gcs; make case_R2; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~bucket ?keys ?path_prefix ~vendor () =
+    { bucket; keys; path_prefix; vendor }
 end
 
 module R2_target_schema = struct
@@ -363,6 +389,9 @@ module R2_target_schema = struct
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bucket ?jurisdiction ~secret ~vendor () =
+    { bucket; jurisdiction; secret; vendor }
 end
 
 module Create_job_request = struct
@@ -385,6 +414,8 @@ module Create_job_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?overwrite ?source ?target () = { overwrite; source; target }
 end
 
 module Create_result = struct
@@ -396,6 +427,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Job_progress_response = struct
@@ -451,6 +484,18 @@ module Job_progress_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.transferred_objects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?failed_objects ?id ?objects ?skipped_objects ?status
+      ?transferred_objects () =
+    {
+      created_at;
+      failed_objects;
+      id;
+      objects;
+      skipped_objects;
+      status;
+      transferred_objects;
+    }
 end
 
 let list ~account_id ?limit ?offset () =

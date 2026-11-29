@@ -46,6 +46,9 @@ module Payload_log_setting = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?masking_level ?public_key ~updated_at () =
+    { masking_level; public_key; updated_at }
 end
 
 module Dlp_settings = struct
@@ -67,6 +70,9 @@ module Dlp_settings = struct
     |> Jsont.Object.mem "payload_logging" Payload_log_setting.jsont
          ~enc:(fun (r : t) -> r.payload_logging)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ai_context_analysis ~ocr ~payload_logging () =
+    { ai_context_analysis; ocr; payload_logging }
 end
 
 module Payload_log_setting_update = struct
@@ -86,6 +92,8 @@ module Payload_log_setting_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?masking_level ?public_key () = { masking_level; public_key }
 end
 
 module Dlp_settings_update = struct
@@ -110,6 +118,9 @@ module Dlp_settings_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payload_logging)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_context_analysis ?ocr ?payload_logging () =
+    { ai_context_analysis; ocr; payload_logging }
 end
 
 let get ~account_id () =

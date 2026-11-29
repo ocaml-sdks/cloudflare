@@ -138,6 +138,36 @@ module Script = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url_reported_malicious)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~added_at ?cryptomining_score ?dataflow_score
+      ?domain_reported_malicious ?fetched_at ?first_page_url ~first_seen_at
+      ?hash ~host ?(id = "") ?js_integrity_score ~last_seen_at ?magecart_score
+      ?malicious_domain_categories ?malicious_url_categories ?malware_score
+      ?obfuscation_score ?page_urls ~url ~url_contains_cdn_cgi_path
+      ?url_reported_malicious () =
+    {
+      added_at;
+      cryptomining_score;
+      dataflow_score;
+      domain_reported_malicious;
+      fetched_at;
+      first_page_url;
+      first_seen_at;
+      hash;
+      host;
+      id;
+      js_integrity_score;
+      last_seen_at;
+      magecart_score;
+      malicious_domain_categories;
+      malicious_url_categories;
+      malware_score;
+      obfuscation_score;
+      page_urls;
+      url;
+      url_contains_cdn_cgi_path;
+      url_reported_malicious;
+    }
 end
 
 module List_order_by = struct
@@ -226,6 +256,19 @@ module Version = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.obfuscation_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cryptomining_score ?dataflow_score ?fetched_at ?hash
+      ?js_integrity_score ?magecart_score ?malware_score ?obfuscation_score () =
+    {
+      cryptomining_score;
+      dataflow_score;
+      fetched_at;
+      hash;
+      js_integrity_score;
+      magecart_score;
+      malware_score;
+      obfuscation_score;
+    }
 end
 
 module Get_result = struct
@@ -371,6 +414,37 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.versions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~added_at ?cryptomining_score ?dataflow_score
+      ?domain_reported_malicious ?fetched_at ?first_page_url ~first_seen_at
+      ?hash ~host ?(id = "") ?js_integrity_score ~last_seen_at ?magecart_score
+      ?malicious_domain_categories ?malicious_url_categories ?malware_score
+      ?obfuscation_score ?page_urls ~url ~url_contains_cdn_cgi_path
+      ?url_reported_malicious ?versions () =
+    {
+      added_at;
+      cryptomining_score;
+      dataflow_score;
+      domain_reported_malicious;
+      fetched_at;
+      first_page_url;
+      first_seen_at;
+      hash;
+      host;
+      id;
+      js_integrity_score;
+      last_seen_at;
+      magecart_score;
+      malicious_domain_categories;
+      malicious_url_categories;
+      malware_score;
+      obfuscation_score;
+      page_urls;
+      url;
+      url_contains_cdn_cgi_path;
+      url_reported_malicious;
+      versions;
+    }
 end
 
 let list ~zone_id ?exclude_urls ?urls ?hosts ?page ?per_page ?order_by

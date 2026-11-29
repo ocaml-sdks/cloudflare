@@ -52,6 +52,17 @@ Example: [2026-04-08T13:48:01Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?event_details:Jsont.json ->
+    id:string ->
+    name:string ->
+    points:int ->
+    risk_level:Risk_level.t ->
+    timestamp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Risk level, last reset time, and risk events of one user. *)
@@ -73,6 +84,16 @@ Example: [John Doe]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    email:string ->
+    events:Risk_event.t list ->
+    ?last_reset_time:string ->
+    name:string ->
+    ?risk_level:Risk_level.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order_by] parameter of {!val-get}. *)

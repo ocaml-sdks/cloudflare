@@ -19,6 +19,9 @@ module Scope : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?colo_names:string list -> ?colo_regions:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -55,6 +58,20 @@ Example: [192.0.2.0/24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?description:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    nexthop:string ->
+    prefix:string ->
+    priority:int ->
+    ?scope:Scope.t ->
+    ?weight:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -63,6 +80,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?routes:Route.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -87,6 +107,17 @@ Example: [192.0.2.0/24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    nexthop:string ->
+    prefix:string ->
+    priority:int ->
+    ?scope:Scope.t ->
+    ?weight:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [routes] member of {!Route_update_many_request.t}. *)
@@ -115,6 +146,18 @@ Example: [192.0.2.0/24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?description:string ->
+    nexthop:string ->
+    prefix:string ->
+    priority:int ->
+    ?scope:Scope.t ->
+    ?weight:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_update}. *)
@@ -123,6 +166,9 @@ module Route_update_many_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : routes:Route_update_single_request.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_update}. *)
@@ -134,6 +180,9 @@ module Bulk_update_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?modified:bool -> ?modified_routes:Route.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [routes] member of {!Route_delete_many_request.t}. *)
@@ -146,6 +195,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-empty}. *)
@@ -154,6 +206,9 @@ module Route_delete_many_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : routes:Route_delete_id.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-empty}. *)
@@ -165,6 +220,9 @@ module Empty_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?deleted:bool -> ?deleted_routes:Route.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -173,6 +231,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?route:Route.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -197,6 +258,17 @@ Example: [192.0.2.0/24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    nexthop:string ->
+    prefix:string ->
+    priority:int ->
+    ?scope:Scope.t ->
+    ?weight:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -208,6 +280,9 @@ module Update_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?modified:bool -> ?modified_route:Route.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -219,6 +294,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?deleted:bool -> ?deleted_route:Route.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -290,8 +368,8 @@ Delete multiple Magic static routes.
 @param account_id Identifier *)
 
 val get :
-  route_id:string ->
   account_id:string ->
+  route_id:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Route Details.
@@ -304,13 +382,13 @@ Get a specific Magic static route.
 
 {b Plans:} enterprise.
 
-@param route_id Identifier
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param route_id Identifier *)
 
 val update :
-  route_id:string ->
   account_id:string ->
+  route_id:string ->
   body:Route_update_request.t ->
   unit ->
   Update_result.t Cloudflare_runtime.op
@@ -324,13 +402,13 @@ Update a specific Magic static route. Use [?validate_only=true] as an optional q
 
 {b Plans:} enterprise.
 
-@param route_id Identifier
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param route_id Identifier *)
 
 val delete :
-  route_id:string ->
   account_id:string ->
+  route_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Route.
@@ -343,6 +421,6 @@ Disable and remove a specific Magic static route.
 
 {b Plans:} enterprise.
 
-@param route_id Identifier
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param route_id Identifier *)

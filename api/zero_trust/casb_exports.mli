@@ -84,6 +84,19 @@ Example: [e7712d506b1ee4c5ede0802815f55a75]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?download_url:string ->
+    ?errors:string ->
+    ?file_name:string ->
+    ?file_path:string ->
+    id:string ->
+    status:Status_enum.t ->
+    type_:Export_job_type_enum.t ->
+    user_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

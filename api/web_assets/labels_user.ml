@@ -21,6 +21,8 @@ module Label_request = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?metadata ~name () = { description; metadata; name }
 end
 
 module Label_source = struct
@@ -69,6 +71,9 @@ module Label = struct
     |> Jsont.Object.mem "source" Label_source.jsont ~enc:(fun (r : t) ->
         r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~description ~last_updated ~metadata ~name ~source () =
+    { created_at; description; last_updated; metadata; name; source }
 end
 
 module Full_label = struct
@@ -120,6 +125,18 @@ module Full_label = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mapped_resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~description ~last_updated ~metadata ~name ~source
+      ?mapped_resources () =
+    {
+      created_at;
+      description;
+      last_updated;
+      metadata;
+      name;
+      source;
+      mapped_resources;
+    }
 end
 
 module Put_label_request = struct
@@ -135,6 +152,8 @@ module Put_label_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?metadata () = { description; metadata }
 end
 
 module Patch_label_request = struct
@@ -150,6 +169,8 @@ module Patch_label_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?metadata () = { description; metadata }
 end
 
 let bulk_create ~zone_id ~body () =

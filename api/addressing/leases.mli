@@ -39,6 +39,18 @@ Example: [Spectrum Static IPs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active_from:string ->
+    ?cidrs:string list ->
+    ?created_at:string ->
+    ?id:string ->
+    ?modified_at:string ->
+    ?owner_id:string ->
+    ?purpose:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

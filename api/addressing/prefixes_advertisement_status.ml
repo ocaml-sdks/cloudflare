@@ -16,6 +16,9 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advertised_modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?advertised ?advertised_modified_at () =
+    { advertised; advertised_modified_at }
 end
 
 module Edit_body = struct
@@ -27,9 +30,13 @@ module Edit_body = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.advertised)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~advertised () = { advertised }
 end
 
-let get ~prefix_id ~account_id () =
+module Edit_result = Get_result
+
+let get ~account_id ~prefix_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -45,7 +52,7 @@ let get ~prefix_id ~account_id () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let edit ~prefix_id ~account_id ~body () =
+let edit ~account_id ~prefix_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -59,5 +66,5 @@ let edit ~prefix_id ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()

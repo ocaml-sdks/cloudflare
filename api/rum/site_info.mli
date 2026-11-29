@@ -27,6 +27,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?auto_install:bool -> ?host:string -> ?zone_tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Site.t}. *)
@@ -57,6 +60,18 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?host:string ->
+    ?id:string ->
+    ?inclusive:bool ->
+    ?is_paused:bool ->
+    ?paths:string list ->
+    ?priority:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ruleset] member of {!Site.t}. *)
@@ -79,6 +94,15 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?id:string ->
+    ?zone_name:string ->
+    ?zone_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -104,6 +128,18 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auto_install:bool ->
+    ?created:string ->
+    ?rules:Rule.t list ->
+    ?ruleset:Ruleset.t ->
+    ?site_tag:string ->
+    ?site_token:string ->
+    ?snippet:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The property used to sort the list of results. *)
@@ -148,6 +184,16 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auto_install:bool ->
+    ?enabled:bool ->
+    ?host:string ->
+    ?lite:bool ->
+    ?zone_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -161,6 +207,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?site_tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

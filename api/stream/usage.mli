@@ -23,6 +23,9 @@ Example: [1693526400]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?stream_minutes_viewed:int64 -> ?ts:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get}. *)

@@ -42,6 +42,8 @@ module Template_violation = struct
     |> Jsont.Object.mem "tier" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tier)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message ?ref ~tier () = { message; ref; tier }
 end
 
 module Custom_page_without_html = struct
@@ -101,6 +103,19 @@ module Custom_page_without_html = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?app_count ?contract_version ?created_at ~name ~type_ ?uid
+      ?updated_at ?warnings () =
+    {
+      app_count;
+      contract_version;
+      created_at;
+      name;
+      type_;
+      uid;
+      updated_at;
+      warnings;
+    }
 end
 
 module Custom_page = struct
@@ -159,6 +174,19 @@ module Custom_page = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?app_count ?contract_version ?created_at ~custom_html ~name ~type_
+      ?uid ?updated_at () =
+    {
+      app_count;
+      contract_version;
+      created_at;
+      custom_html;
+      name;
+      type_;
+      uid;
+      updated_at;
+    }
 end
 
 module Custom_page_validate = struct
@@ -174,6 +202,8 @@ module Custom_page_validate = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~template ~type_ ?version () = { template; type_; version }
 end
 
 module Validation_result = struct
@@ -201,6 +231,9 @@ module Validation_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~page_type ~version ~warnings () =
+    { errors; page_type; version; warnings }
 end
 
 module Delete_result = struct
@@ -212,6 +245,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_id ?page ?per_page () =
@@ -270,7 +305,7 @@ let validate ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Validation_result.jsont))
     ()
 
-let get ~custom_page_id ~account_id () =
+let get ~account_id ~custom_page_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -285,7 +320,7 @@ let get ~custom_page_id ~account_id () =
          (Cloudflare_runtime.result_jsont Custom_page.jsont))
     ()
 
-let update ~custom_page_id ~account_id ~body () =
+let update ~account_id ~custom_page_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -301,7 +336,7 @@ let update ~custom_page_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Custom_page_without_html.jsont))
     ()
 
-let delete ~custom_page_id ~account_id () =
+let delete ~account_id ~custom_page_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

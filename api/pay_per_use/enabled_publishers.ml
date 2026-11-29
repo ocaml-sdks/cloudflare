@@ -67,6 +67,17 @@ module Enabled_publisher = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.publisher_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domains ?license_expires_at ~license_status ~price_usd_microcents
+      ~publisher_id ~publisher_name () =
+    {
+      domains;
+      license_expires_at;
+      license_status;
+      price_usd_microcents;
+      publisher_id;
+      publisher_name;
+    }
 end
 
 module Enabled_publishers_result = struct
@@ -82,6 +93,8 @@ module Enabled_publishers_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.publishers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cursor ~publishers () = { cursor; publishers }
 end
 
 let list ~account_id ?cursor ?per_page () =

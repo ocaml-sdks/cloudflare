@@ -43,6 +43,14 @@ Example: [AQIDBAUGBwgBAgMEBQYHCAECAwQFBgcIAQIDBAUGBwg=]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config_src:Config_src.t ->
+    name:string ->
+    ?tunnel_secret:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [connections] member of {!Cfd_tunnel.t}. *)
@@ -86,6 +94,19 @@ Example: [1bedc50d-42b3-473c-b108-ff3d10c0d925]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_version:string ->
+    ?colo_name:string ->
+    ?id:string ->
+    ?is_pending_reconnect:bool ->
+    ?opened_at:string ->
+    ?origin_ip:string ->
+    ?uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of the tunnel. Valid values are [inactive] (tunnel has never been run), [degraded] (tunnel is active and able to serve traffic but in an unhealthy state), [healthy] (tunnel is active and able to serve traffic), or [down] (tunnel can not serve traffic as it has no connections to the Cloudflare Edge). *)
@@ -190,6 +211,24 @@ Example: [cfd_tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_tag:string ->
+    ?config_src:Config_src.t ->
+    ?connections:Schemas_connection.t list ->
+    ?conns_active_at:string ->
+    ?conns_inactive_at:string ->
+    ?created_at:string ->
+    ?deleted_at:string ->
+    ?id:string ->
+    ?metadata:Jsont.json ->
+    ?name:string ->
+    ?remote_config:bool ->
+    ?status:Status.t ->
+    ?tun_type:Tunnel_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -207,6 +246,9 @@ Example: [AQIDBAUGBwgBAgMEBQYHCAECAwQFBgcIAQIDBAUGBwg=]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?tunnel_secret:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A Mesh node that connects your origin to Cloudflare's edge. *)
@@ -260,6 +302,22 @@ Example: [cfd_tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_tag:string ->
+    ?connections:Schemas_connection.t list ->
+    ?conns_active_at:string ->
+    ?conns_inactive_at:string ->
+    ?created_at:string ->
+    ?deleted_at:string ->
+    ?id:string ->
+    ?metadata:Jsont.json ->
+    ?name:string ->
+    ?status:Status.t ->
+    ?tun_type:Tunnel_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -312,8 +370,8 @@ Fetches a single Cloudflare Tunnel.
 @param tunnel_id UUID of the tunnel. *)
 
 val edit :
-  tunnel_id:string ->
   account_id:string ->
+  tunnel_id:string ->
   body:Edit_body.t ->
   unit ->
   Cfd_tunnel.t Cloudflare_runtime.op
@@ -325,9 +383,9 @@ Updates the name or secret of an existing Cloudflare Tunnel.
 
 {b Accepted API token permissions} (at least one required){b :} Cloudflare One Connectors Write, Cloudflare One Connector: cloudflared Write, Cloudflare Tunnel Write.
 
-@param tunnel_id UUID of the tunnel.
+@param account_id Cloudflare account ID
 
-@param account_id Cloudflare account ID *)
+@param tunnel_id UUID of the tunnel. *)
 
 val delete :
   account_id:string ->

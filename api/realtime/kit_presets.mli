@@ -18,6 +18,9 @@ module Preset_config_max_video_streams : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : desktop:float -> mobile:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Control options for Audio quality. *)
@@ -30,6 +33,9 @@ module Preset_config_media_audio : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enable_high_bitrate:bool -> ?enable_stereo:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Quality of screen share *)
@@ -62,6 +68,13 @@ module Preset_config_media_screenshare : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    frame_rate:float ->
+    quality:Preset_config_media_screenshare_quality.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Video quality of participants *)
@@ -95,6 +108,14 @@ module Preset_config_media_video : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    frame_rate:float ->
+    quality:Preset_config_media_video_quality.t ->
+    ?simulcast:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Media configuration options. eg: Video quality *)
@@ -110,6 +131,14 @@ module Preset_config_media : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?audio:Preset_config_media_audio.t ->
+    screenshare:Preset_config_media_screenshare.t ->
+    video:Preset_config_media_video.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the meeting *)
@@ -147,6 +176,16 @@ module Preset_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?livestream_viewer_qualities:int list ->
+    max_screenshare_count:float ->
+    max_video_streams:Preset_config_max_video_streams.t ->
+    media:Preset_config_media.t ->
+    view_type:Preset_config_view_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [private] member of {!Preset_permissions_chat.t}. *)
@@ -155,6 +194,10 @@ module Preset_permissions_chat_private : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    can_receive:bool -> can_send:bool -> files:bool -> text:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [public] member of {!Preset_permissions_chat.t}. *)
@@ -167,6 +210,9 @@ module Preset_permissions_chat_public : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : can_send:bool -> files:bool -> text:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [chat] member of {!Preset_permissions.t}. *)
@@ -178,6 +224,13 @@ module Preset_permissions_chat : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    private_:Preset_permissions_chat_private.t ->
+    public:Preset_permissions_chat_public.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [connected_meetings] member of {!Preset_permissions.t}. *)
@@ -190,6 +243,14 @@ module Preset_permissions_connected_meetings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    can_alter_connected_meetings:bool ->
+    can_switch_connected_meetings:bool ->
+    can_switch_to_parent_meeting:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Can produce audio *)
@@ -219,6 +280,10 @@ module Preset_permissions_media_audio : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    can_produce:Preset_permissions_media_audio_can_produce.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Can produce screen share video *)
@@ -248,6 +313,10 @@ module Preset_permissions_media_screenshare : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    can_produce:Preset_permissions_media_screenshare_can_produce.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Can produce video *)
@@ -277,6 +346,10 @@ module Preset_permissions_media_video : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    can_produce:Preset_permissions_media_video_can_produce.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Media permissions *)
@@ -290,6 +363,14 @@ module Preset_permissions_media : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    audio:Preset_permissions_media_audio.t ->
+    screenshare:Preset_permissions_media_screenshare.t ->
+    video:Preset_permissions_media_video.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [access_control] member of {!Preset_plugin_config_value.t}. *)
@@ -318,6 +399,13 @@ module Preset_plugin_config_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_control:Preset_plugin_config_value_access_control.t ->
+    ?handles_view_only:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Plugin permissions *)
@@ -332,6 +420,15 @@ module Preset_permissions_plugins : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    can_close:bool ->
+    can_edit_config:bool ->
+    can_start:bool ->
+    config:Preset_plugin_config_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Poll permissions *)
@@ -344,6 +441,9 @@ module Preset_permissions_polls : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : can_create:bool -> can_view:bool -> can_vote:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the recording peer *)
@@ -439,6 +539,38 @@ module Preset_permissions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?accept_stage_requests:bool ->
+    accept_waiting_requests:bool ->
+    can_accept_production_requests:bool ->
+    can_change_participant_permissions:bool ->
+    can_edit_display_name:bool ->
+    ?can_edit_meeting_title:bool ->
+    can_livestream:bool ->
+    can_record:bool ->
+    can_spotlight:bool ->
+    chat:Preset_permissions_chat.t ->
+    connected_meetings:Preset_permissions_connected_meetings.t ->
+    disable_participant_audio:bool ->
+    disable_participant_screensharing:bool ->
+    disable_participant_video:bool ->
+    hidden_participant:bool ->
+    ?is_recorder:bool ->
+    kick_participant:bool ->
+    media:Preset_permissions_media.t ->
+    pin_participant:bool ->
+    plugins:Preset_permissions_plugins.t ->
+    polls:Preset_permissions_polls.t ->
+    recorder_type:Preset_permissions_recorder_type.t ->
+    show_participant_list:bool ->
+    ?stage_access:Preset_permissions_stage_access.t ->
+    ?stage_enabled:bool ->
+    ?transcription_enabled:bool ->
+    waiting_room_type:Preset_permissions_waiting_room_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [border_radius] member of {!Preset_ui_design_tokens.t}. *)
@@ -490,6 +622,16 @@ module Preset_ui_design_tokens_colors_background : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    v600:string ->
+    v700:string ->
+    v800:string ->
+    v900:string ->
+    v1000:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [brand] member of {!Preset_ui_design_tokens_colors.t}. *)
@@ -504,6 +646,16 @@ module Preset_ui_design_tokens_colors_brand : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    v300:string ->
+    v400:string ->
+    v500:string ->
+    v600:string ->
+    v700:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [colors] member of {!Preset_ui_design_tokens.t}. *)
@@ -521,6 +673,19 @@ module Preset_ui_design_tokens_colors : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    background:Preset_ui_design_tokens_colors_background.t ->
+    brand:Preset_ui_design_tokens_colors_brand.t ->
+    danger:string ->
+    success:string ->
+    text:string ->
+    text_on_brand:string ->
+    video_bg:string ->
+    warning:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [theme] member of {!Preset_ui_design_tokens.t}. *)
@@ -556,6 +721,19 @@ module Preset_ui_design_tokens : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    border_radius:Preset_ui_design_tokens_border_radius.t ->
+    border_width:Preset_ui_design_tokens_border_width.t ->
+    colors:Preset_ui_design_tokens_colors.t ->
+    ?font_family:string ->
+    ?google_font:string ->
+    ?logo:string ->
+    spacing_base:float ->
+    theme:Preset_ui_design_tokens_theme.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ui] member of {!Preset.t}. *)
@@ -564,6 +742,9 @@ module Preset_ui : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : design_tokens:Preset_ui_design_tokens.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -577,6 +758,15 @@ module Preset : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Preset_config.t ->
+    name:string ->
+    permissions:Preset_permissions.t ->
+    ui:Preset_ui.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Maximum number of streams that are visible on a device *)
@@ -590,6 +780,9 @@ module Update_preset_config_max_video_streams : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?desktop:float -> ?mobile:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration options for participant screen shares *)
@@ -602,6 +795,13 @@ module Update_preset_config_media_screenshare : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?frame_rate:float ->
+    ?quality:Preset_config_media_screenshare_quality.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration options for participant videos *)
@@ -615,6 +815,14 @@ module Update_preset_config_media_video : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?frame_rate:float ->
+    ?quality:Preset_config_media_video_quality.t ->
+    ?simulcast:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Media configuration options. eg: Video quality *)
@@ -630,6 +838,14 @@ module Update_preset_config_media : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?audio:Preset_config_media_audio.t ->
+    ?screenshare:Update_preset_config_media_screenshare.t ->
+    ?video:Update_preset_config_media_video.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Update_preset.t}. *)
@@ -648,6 +864,16 @@ module Update_preset_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?livestream_viewer_qualities:int list ->
+    ?max_screenshare_count:float ->
+    ?max_video_streams:Update_preset_config_max_video_streams.t ->
+    ?media:Update_preset_config_media.t ->
+    ?view_type:Preset_config_view_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [private] member of {!Update_preset_permissions_chat.t}. *)
@@ -661,6 +887,15 @@ module Update_preset_permissions_chat_private : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?can_receive:bool ->
+    ?can_send:bool ->
+    ?files:bool ->
+    ?text:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [public] member of {!Update_preset_permissions_chat.t}. *)
@@ -673,6 +908,9 @@ module Update_preset_permissions_chat_public : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?can_send:bool -> ?files:bool -> ?text:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [chat] member of {!Update_preset_permissions.t}. *)
@@ -684,6 +922,13 @@ module Update_preset_permissions_chat : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?private_:Update_preset_permissions_chat_private.t ->
+    ?public:Update_preset_permissions_chat_public.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [connected_meetings] member of {!Update_preset_permissions.t}. *)
@@ -696,6 +941,14 @@ module Update_preset_permissions_connected_meetings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?can_alter_connected_meetings:bool ->
+    ?can_switch_connected_meetings:bool ->
+    ?can_switch_to_parent_meeting:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Audio permissions *)
@@ -707,6 +960,10 @@ module Update_preset_permissions_media_audio : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?can_produce:Preset_permissions_media_audio_can_produce.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Screenshare permissions *)
@@ -718,6 +975,10 @@ module Update_preset_permissions_media_screenshare : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?can_produce:Preset_permissions_media_screenshare_can_produce.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Video permissions *)
@@ -729,6 +990,10 @@ module Update_preset_permissions_media_video : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?can_produce:Preset_permissions_media_video_can_produce.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Media permissions *)
@@ -744,6 +1009,14 @@ module Update_preset_permissions_media : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?audio:Update_preset_permissions_media_audio.t ->
+    ?screenshare:Update_preset_permissions_media_screenshare.t ->
+    ?video:Update_preset_permissions_media_video.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Plugin permissions *)
@@ -758,6 +1031,15 @@ module Update_preset_permissions_plugins : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?can_close:bool ->
+    ?can_edit_config:bool ->
+    ?can_start:bool ->
+    ?config:Preset_plugin_config_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Poll permissions *)
@@ -770,6 +1052,9 @@ module Update_preset_permissions_polls : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?can_create:bool -> ?can_view:bool -> ?can_vote:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [permissions] member of {!Update_preset.t}. *)
@@ -812,6 +1097,38 @@ module Update_preset_permissions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?accept_stage_requests:bool ->
+    ?accept_waiting_requests:bool ->
+    ?can_accept_production_requests:bool ->
+    ?can_change_participant_permissions:bool ->
+    ?can_edit_display_name:bool ->
+    ?can_edit_meeting_title:bool ->
+    ?can_livestream:bool ->
+    ?can_record:bool ->
+    ?can_spotlight:bool ->
+    ?chat:Update_preset_permissions_chat.t ->
+    ?connected_meetings:Update_preset_permissions_connected_meetings.t ->
+    ?disable_participant_audio:bool ->
+    ?disable_participant_screensharing:bool ->
+    ?disable_participant_video:bool ->
+    ?hidden_participant:bool ->
+    ?is_recorder:bool ->
+    ?kick_participant:bool ->
+    ?media:Update_preset_permissions_media.t ->
+    ?pin_participant:bool ->
+    ?plugins:Update_preset_permissions_plugins.t ->
+    ?polls:Update_preset_permissions_polls.t ->
+    ?recorder_type:Preset_permissions_recorder_type.t ->
+    ?show_participant_list:bool ->
+    ?stage_access:Preset_permissions_stage_access.t ->
+    ?stage_enabled:bool ->
+    ?transcription_enabled:bool ->
+    ?waiting_room_type:Preset_permissions_waiting_room_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [background] member of {!Update_preset_ui_design_tokens_colors.t}. *)
@@ -826,6 +1143,16 @@ module Update_preset_ui_design_tokens_colors_background : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?v600:string ->
+    ?v700:string ->
+    ?v800:string ->
+    ?v900:string ->
+    ?v1000:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [brand] member of {!Update_preset_ui_design_tokens_colors.t}. *)
@@ -840,6 +1167,16 @@ module Update_preset_ui_design_tokens_colors_brand : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?v300:string ->
+    ?v400:string ->
+    ?v500:string ->
+    ?v600:string ->
+    ?v700:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [colors] member of {!Update_preset_ui_design_tokens.t}. *)
@@ -857,6 +1194,19 @@ module Update_preset_ui_design_tokens_colors : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?background:Update_preset_ui_design_tokens_colors_background.t ->
+    ?brand:Update_preset_ui_design_tokens_colors_brand.t ->
+    ?danger:string ->
+    ?success:string ->
+    ?text:string ->
+    ?text_on_brand:string ->
+    ?video_bg:string ->
+    ?warning:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [design_tokens] member of {!Update_preset_ui.t}. *)
@@ -874,6 +1224,19 @@ module Update_preset_ui_design_tokens : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?border_radius:Preset_ui_design_tokens_border_radius.t ->
+    ?border_width:Preset_ui_design_tokens_border_width.t ->
+    ?colors:Update_preset_ui_design_tokens_colors.t ->
+    ?font_family:string ->
+    ?google_font:string ->
+    ?logo:string ->
+    ?spacing_base:float ->
+    ?theme:Preset_ui_design_tokens_theme.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ui] member of {!Update_preset.t}. *)
@@ -882,6 +1245,9 @@ module Update_preset_ui : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?design_tokens:Update_preset_ui_design_tokens.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -895,6 +1261,15 @@ module Update_preset : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:Update_preset_config.t ->
+    ?name:string ->
+    ?permissions:Update_preset_permissions.t ->
+    ?ui:Update_preset_ui.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

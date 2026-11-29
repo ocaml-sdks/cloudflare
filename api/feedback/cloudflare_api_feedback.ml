@@ -27,6 +27,9 @@ module Feedback_diagnosis_submit = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~method_ ~notes ~path ~schema_version ~type_ () =
+    { method_; notes; path; schema_version; type_ }
 end
 
 module Feedback_diagnosis = struct
@@ -53,6 +56,9 @@ module Feedback_diagnosis = struct
     |> Jsont.Object.mem "submit" Feedback_diagnosis_submit.jsont
          ~enc:(fun (r : t) -> r.submit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~instructions ~prompt_version ~schema_version ~submit () =
+    { instructions; prompt_version; schema_version; submit }
 end
 
 module Feedback_agent_commands_item = struct
@@ -80,6 +86,9 @@ module Feedback_agent_commands_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.flags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~command ?duration_ms ?exit_code ?flags () =
+    { command; duration_ms; exit_code; flags }
 end
 
 module Feedback_agent_errors_item = struct
@@ -97,6 +106,8 @@ module Feedback_agent_errors_item = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code ?command ~message () = { code; command; message }
 end
 
 module Feedback_agent_stats = struct
@@ -124,6 +135,9 @@ module Feedback_agent_stats = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.turns)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?duration_ms ?retries ?tool_calls ?turns () =
+    { duration_ms; retries; tool_calls; turns }
 end
 
 module Feedback_agent = struct
@@ -180,6 +194,10 @@ module Feedback_agent = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?commands ?docs_urls ?errors ?model ?name ?repro_steps ?stats
+      ?version () =
+    { commands; docs_urls; errors; model; name; repro_steps; stats; version }
 end
 
 module Feedback_client_cli_mode = struct
@@ -223,6 +241,9 @@ module Feedback_client_error = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.telemetry_message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?message ?stack ?telemetry_message () =
+    { message; stack; telemetry_message }
 end
 
 module Feedback_client_last_command_outcome = struct
@@ -301,6 +322,18 @@ module Feedback_client_last_command = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.outcome)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?args_used ?command ?error_codes ?error_type ?exit_code ?http_status
+      ?outcome () =
+    {
+      args_used;
+      command;
+      error_codes;
+      error_type;
+      exit_code;
+      http_status;
+      outcome;
+    }
 end
 
 module Feedback_client_package_manager = struct
@@ -430,6 +463,27 @@ module Feedback_client = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.telemetry_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?agent_detected ?agent_model_detected ?arch ?cli_delegated ?cli_mode
+      ?cli_version ?error ?is_ci ?is_interactive ?last_command ?node_major ?os
+      ?os_release ?package_manager ?telemetry_enabled () =
+    {
+      agent_detected;
+      agent_model_detected;
+      arch;
+      cli_delegated;
+      cli_mode;
+      cli_version;
+      error;
+      is_ci;
+      is_interactive;
+      last_command;
+      node_major;
+      os;
+      os_release;
+      package_manager;
+      telemetry_enabled;
+    }
 end
 
 module Feedback_submission_impact = struct
@@ -628,6 +682,30 @@ module Feedback_submission = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?actual ?agent ?attempted ?client ?command ?expected ?fields ?impact
+      ?message ?product ?rating ~schema_version ?sent_at ?sentiment
+      ~submission_id ?suggestion ?task ?type_ () =
+    {
+      actual;
+      agent;
+      attempted;
+      client;
+      command;
+      expected;
+      fields;
+      impact;
+      message;
+      product;
+      rating;
+      schema_version;
+      sent_at;
+      sentiment;
+      submission_id;
+      suggestion;
+      task;
+      type_;
+    }
 end
 
 module Feedback_receipt_ignored_item_reason = struct
@@ -663,6 +741,8 @@ module Feedback_receipt_ignored_item = struct
     |> Jsont.Object.mem "reason" Feedback_receipt_ignored_item_reason.jsont
          ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~path ~reason () = { path; reason }
 end
 
 module Feedback_receipt = struct
@@ -691,6 +771,9 @@ module Feedback_receipt = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.submission_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ignored ?notices ~status ~submission_id () =
+    { ignored; notices; status; submission_id }
 end
 
 let diagnose () =

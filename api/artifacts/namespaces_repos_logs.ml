@@ -12,6 +12,8 @@ module Get_item_author = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ~name () = { email; name }
 end
 
 module Get_item = struct
@@ -68,6 +70,19 @@ module Get_item = struct
     |> Jsont.Object.mem "treeHash" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tree_hash)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~author ~authored_at ~committed_at ~committer ~hash ~message ~parents
+      ~tree_hash () =
+    {
+      author;
+      authored_at;
+      committed_at;
+      committer;
+      hash;
+      message;
+      parents;
+      tree_hash;
+    }
 end
 
 let get ~account_id ~namespace ~name ?ref ?limit ?offset () =

@@ -26,6 +26,21 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    default_branch:string ->
+    ?description:string ->
+    id:string ->
+    ?last_push_at:string ->
+    name:string ->
+    read_only:bool ->
+    remote:string ->
+    ?source:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [sort] parameter of {!val-list}. *)
@@ -76,6 +91,15 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_branch:string ->
+    ?description:string ->
+    name:string ->
+    ?read_only:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -91,6 +115,17 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_branch:string ->
+    ?description:string ->
+    id:string ->
+    name:string ->
+    remote:string ->
+    token:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -111,6 +146,21 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    default_branch:string ->
+    ?description:string ->
+    id:string ->
+    ?last_push_at:string ->
+    name:string ->
+    read_only:bool ->
+    remote:string ->
+    ?source:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -119,6 +169,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-fork}. *)
@@ -132,6 +185,15 @@ module Fork_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_branch_only:bool ->
+    ?description:string ->
+    name:string ->
+    ?read_only:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-fork}. *)
@@ -148,6 +210,18 @@ module Fork_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_branch:string ->
+    ?description:string ->
+    id:string ->
+    name:string ->
+    objects:int64 ->
+    remote:string ->
+    token:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-import}. *)
@@ -162,7 +236,14 @@ module Import_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?branch:string -> ?depth:int64 -> ?read_only:bool -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Import_result = Create_result
+(** Response of {!val-import}. *)
 
 (** {1 Operations}
 
@@ -275,7 +356,7 @@ val import :
   name:string ->
   body:Import_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Import_result.t Cloudflare_runtime.op
 (** Import a repository.
 
 Imports an HTTPS Git repository into an Artifacts repository.

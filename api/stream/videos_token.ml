@@ -59,6 +59,8 @@ module Access_rules = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action ?country ?ip ?type_ () = { action; country; ip; type_ }
 end
 
 module Signed_token_request_flags = struct
@@ -71,6 +73,8 @@ module Signed_token_request_flags = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.original)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?original () = { original }
 end
 
 module Signed_token_request = struct
@@ -111,6 +115,9 @@ module Signed_token_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pem)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_rules ?downloadable ?exp ?flags ?id ?nbf ?pem () =
+    { access_rules; downloadable; exp; flags; id; nbf; pem }
 end
 
 module Create_result = struct
@@ -122,9 +129,11 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?token () = { token }
 end
 
-let create ~identifier ~account_id ~body () =
+let create ~account_id ~identifier ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

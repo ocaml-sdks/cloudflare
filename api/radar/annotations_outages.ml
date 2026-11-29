@@ -14,6 +14,8 @@ module List_result_annotations_item_asns_details_item_location = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ~name () = { code; name }
 end
 
 module List_result_annotations_item_asns_details_item = struct
@@ -35,6 +37,8 @@ module List_result_annotations_item_asns_details_item = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ?location ?name () = { asn; location; name }
 end
 
 module List_result_annotations_item_entities_item = struct
@@ -60,6 +64,9 @@ module List_result_annotations_item_entities_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.entity_value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?entity_location ?entity_name ~entity_type ~entity_value () =
+    { entity_location; entity_name; entity_type; entity_value }
 end
 
 module List_result_annotations_item_locations_details_item = struct
@@ -73,6 +80,8 @@ module List_result_annotations_item_locations_details_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ~name () = { code; name }
 end
 
 module List_result_annotations_item_origins_details_item = struct
@@ -86,6 +95,8 @@ module List_result_annotations_item_origins_details_item = struct
     |> Jsont.Object.mem "origin" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.origin)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ~origin () = { name; origin }
 end
 
 module List_result_annotations_item_outage = struct
@@ -101,6 +112,8 @@ module List_result_annotations_item_outage = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.outage_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~outage_cause ~outage_type () = { outage_cause; outage_type }
 end
 
 module List_result_annotations_item = struct
@@ -230,6 +243,30 @@ module List_result_annotations_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asns ~asns_details ~data_source ?description ?end_date ~entities
+      ~event_type ~geo_ids ~id ?linked_url ~locations ~locations_details
+      ~origins ~origins_details ?outage ?scope ~start_date ~tags () =
+    {
+      asns;
+      asns_details;
+      data_source;
+      description;
+      end_date;
+      entities;
+      event_type;
+      geo_ids;
+      id;
+      linked_url;
+      locations;
+      locations_details;
+      origins;
+      origins_details;
+      outage;
+      scope;
+      start_date;
+      tags;
+    }
 end
 
 module List_result = struct
@@ -243,6 +280,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~annotations () = { annotations }
 end
 
 module List_data_source = struct
@@ -755,6 +794,9 @@ module Locations_result_annotations_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~client_country_alpha2 ~client_country_name ~value () =
+    { client_country_alpha2; client_country_name; value }
 end
 
 module Locations_result = struct
@@ -769,6 +811,8 @@ module Locations_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~annotations () = { annotations }
 end
 
 let list ?limit ?offset ?date_range ?date_start ?date_end ?data_source

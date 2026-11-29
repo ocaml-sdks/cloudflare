@@ -31,6 +31,10 @@ module Get_result = struct
     |> Jsont.Object.mem "record_usage" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.record_usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?internal_record_quota ?internal_record_usage ?record_quota
+      ~record_usage () =
+    { internal_record_quota; internal_record_usage; record_quota; record_usage }
 end
 
 module Get_account_or_zone = struct

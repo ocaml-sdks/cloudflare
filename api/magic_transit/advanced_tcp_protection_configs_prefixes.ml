@@ -31,6 +31,9 @@ module Prefix = struct
     |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~comment ~created_on ~excluded ~id ~modified_on ~prefix () =
+    { comment; created_on; excluded; id; modified_on; prefix }
 end
 
 module New_prefix = struct
@@ -46,6 +49,8 @@ module New_prefix = struct
     |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~comment ~excluded ~prefix () = { comment; excluded; prefix }
 end
 
 module Prefix_update = struct
@@ -61,6 +66,8 @@ module Prefix_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.excluded)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?excluded () = { comment; excluded }
 end
 
 let list ~account_id ?page ?per_page ?order ?direction () =

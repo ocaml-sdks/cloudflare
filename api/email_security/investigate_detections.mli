@@ -50,6 +50,20 @@ module Attachment : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content_type:string ->
+    ?detection:Disposition_label.t ->
+    ?encrypted:bool ->
+    ?filename:string ->
+    ?md5:string ->
+    ?name:string ->
+    ?sha1:string ->
+    ?sha256:string ->
+    size:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single detection finding for a message. *)
@@ -69,6 +83,20 @@ module Finding : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attachment:string ->
+    ?detail:string ->
+    ?detection:Disposition_label.t ->
+    ?field:string ->
+    ?name:string ->
+    ?portion:string ->
+    ?reason:string ->
+    ?score:float ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [headers] member of {!Message_detection_details.t}. *)
@@ -77,6 +105,9 @@ module Message_header : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [links] member of {!Message_detection_details.t}. *)
@@ -85,6 +116,9 @@ module Link : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : href:string -> ?text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [sender_info] member of {!Message_detection_details.t}. *)
@@ -99,6 +133,16 @@ module Message_detection_details_sender_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?as_name:string ->
+    ?as_number:int ->
+    ?geo:string ->
+    ?ip:string ->
+    ?pld:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [threat_categories] member of {!Message_detection_details.t}. *)
@@ -111,6 +155,9 @@ module Threat_category : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> ?id:int -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dkim] member of {!Validation.t}. *)
@@ -144,6 +191,15 @@ module Validation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?dkim:Validation_status.t ->
+    ?dmarc:Validation_status.t ->
+    ?spf:Validation_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -163,6 +219,20 @@ module Message_detection_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:string ->
+    attachments:Attachment.t list ->
+    ?final_disposition:Disposition_label.t ->
+    ?findings:Finding.t list ->
+    headers:Message_header.t list ->
+    links:Link.t list ->
+    sender_info:Message_detection_details_sender_info.t ->
+    threat_categories:Threat_category.t list ->
+    validation:Validation.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -13,6 +13,8 @@ module Timeslot_int = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~value () = { timestamp; value }
 end
 
 module Timeslot_float = struct
@@ -26,6 +28,8 @@ module Timeslot_float = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~value () = { timestamp; value }
 end
 
 module Timeslot_string = struct
@@ -39,6 +43,8 @@ module Timeslot_string = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~value () = { timestamp; value }
 end
 
 module Directional_stat = struct
@@ -54,6 +60,8 @@ module Directional_stat = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upstream)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?downstream ?upstream () = { downstream; upstream }
 end
 
 module Rtt_stats = struct
@@ -76,6 +84,9 @@ module Rtt_stats = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rtt_var_us)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?min_rtt_us ?rtt_us ?rtt_var_us () =
+    { min_rtt_us; rtt_us; rtt_var_us }
 end
 
 module Timeslot_rtt_stats = struct
@@ -88,6 +99,8 @@ module Timeslot_rtt_stats = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.mem "value" Rtt_stats.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~value () = { timestamp; value }
 end
 
 module Cpu_pct_by_app = struct
@@ -103,6 +116,8 @@ module Cpu_pct_by_app = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cpu_pct ?name () = { cpu_pct; name }
 end
 
 module Timeslot_cpu_apps = struct
@@ -118,6 +133,8 @@ module Timeslot_cpu_apps = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~value () = { timestamp; value }
 end
 
 module Ram_used_pct_by_app = struct
@@ -133,6 +150,8 @@ module Ram_used_pct_by_app = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ram_used_pct)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?ram_used_pct () = { name; ram_used_pct }
 end
 
 module Timeslot_ram_apps = struct
@@ -148,6 +167,8 @@ module Timeslot_ram_apps = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~value () = { timestamp; value }
 end
 
 module Tunnel_stats = struct
@@ -217,6 +238,21 @@ module Tunnel_stats = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stats_window_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bytes_lost ?bytes_received ?bytes_retransmitted ?bytes_sent
+      ?packets_lost ?packets_received ?packets_retransmitted ?packets_sent
+      ?stats_window_ms () =
+    {
+      bytes_lost;
+      bytes_received;
+      bytes_retransmitted;
+      bytes_sent;
+      packets_lost;
+      packets_received;
+      packets_retransmitted;
+      packets_sent;
+      stats_window_ms;
+    }
 end
 
 module Timeslot_tunnel_stats = struct
@@ -229,6 +265,8 @@ module Timeslot_tunnel_stats = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.mem "value" Tunnel_stats.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~value () = { timestamp; value }
 end
 
 module Device_state_over_time = struct
@@ -389,6 +427,35 @@ module Device_state_over_time = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wifi_strength_dbm)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?battery_cycles ?battery_pct ?connection_type ?cpu_pct ?disk_read_bps
+      ?disk_usage_pct ?disk_write_bps ?mode ?network_rcvd_bps ?network_sent_bps
+      ?network_ssid ?ram_available_kb ?ram_used_pct ?rtt ?status
+      ?top_cpu_applications ?top_ram_applications ?tunnel_stats ?tunnel_type
+      ?unique_networks ?wifi_strength_dbm () =
+    {
+      battery_cycles;
+      battery_pct;
+      connection_type;
+      cpu_pct;
+      disk_read_bps;
+      disk_usage_pct;
+      disk_write_bps;
+      mode;
+      network_rcvd_bps;
+      network_sent_bps;
+      network_ssid;
+      ram_available_kb;
+      ram_used_pct;
+      rtt;
+      status;
+      top_cpu_applications;
+      top_ram_applications;
+      tunnel_stats;
+      tunnel_type;
+      unique_networks;
+      wifi_strength_dbm;
+    }
 end
 
 module Device_state_top_networks_summary = struct
@@ -402,6 +469,8 @@ module Device_state_top_networks_summary = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~name () = { count; name }
 end
 
 module Device_status_over_time_result = struct
@@ -421,6 +490,8 @@ module Device_status_over_time_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.top_networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~over_time ~top_networks () = { over_time; top_networks }
 end
 
 module Get_interval = struct

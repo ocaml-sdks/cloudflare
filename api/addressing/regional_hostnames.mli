@@ -27,6 +27,15 @@ Example: [dns]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_on:string ->
+    hostname:string ->
+    region_key:string ->
+    routing:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -47,6 +56,10 @@ Example: [dns]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    hostname:string -> region_key:string -> ?routing:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -59,6 +72,9 @@ Example: [ca]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : region_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

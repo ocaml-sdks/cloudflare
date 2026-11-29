@@ -17,6 +17,9 @@ module Pages_upload_token_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : jwt:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -24,8 +27,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
   unit ->
   Pages_upload_token_response.t Cloudflare_runtime.op
 (** Get upload token.
@@ -36,6 +39,6 @@ Get a short-lived JWT for Pages Direct Upload asset operations.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. *)

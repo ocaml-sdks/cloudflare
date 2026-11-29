@@ -72,6 +72,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category:List_item_category.t ->
+    ?id:string ->
+    ?is_selectable:bool ->
+    ?name:string ->
+    ?scopes:List_item_scopes_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

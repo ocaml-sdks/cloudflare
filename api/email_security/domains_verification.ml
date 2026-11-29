@@ -47,6 +47,9 @@ module Domain_verification_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.txt_record_value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?last_checked_at ?status ?txt_record_name ?txt_record_value () =
+    { last_checked_at; status; txt_record_name; txt_record_value }
 end
 
 let get ~account_id ~domain_id () =

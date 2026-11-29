@@ -65,6 +65,13 @@ module Bulk_message_action_params_MOVE : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    destination:Mailbox_destination.t ->
+    ?expected_disposition:Disposition_label.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"MOVE\"] in {!Bulk_message_action_params.t}."]
@@ -85,6 +92,9 @@ module Bulk_message_action_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : client_recipient:string -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_type] member of {!Bulk_action_message_detail.t}. *)
@@ -134,6 +144,9 @@ module Action_log_entry_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?folder:string -> ?requested_by:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_log] member of {!Message_details.t}. *)
@@ -152,6 +165,16 @@ module Action_log_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?completed_at:string ->
+    ?completed_timestamp:string ->
+    operation:Action_log_entry_operation.t ->
+    ?properties:Action_log_entry_properties.t ->
+    ?status:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [delivery_mode] member of {!Message_details.t}. *)
@@ -220,6 +243,20 @@ module Message_details_findings_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attachment:string ->
+    ?detail:string ->
+    ?detection:Disposition_label.t ->
+    ?field:string ->
+    ?name:string ->
+    ?portion:string ->
+    ?reason:string ->
+    ?score:float ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [post_delivery_operations] member of {!Message_details.t}. *)
@@ -305,6 +342,18 @@ module Message_details_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowlisted_pattern:string ->
+    ?allowlisted_pattern_type:
+      Message_details_properties_allowlisted_pattern_type.t ->
+    ?blocklisted_message:bool ->
+    ?blocklisted_pattern:string ->
+    ?whitelisted_pattern_type:
+      Message_details_properties_whitelisted_pattern_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dkim] member of {!Validation.t}. *)
@@ -338,6 +387,15 @@ module Validation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?dkim:Validation_status.t ->
+    ?dmarc:Validation_status.t ->
+    ?spf:Validation_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [validation] member of {!Message_details.t}. *)
@@ -412,6 +470,47 @@ Example: [4Njp3P0STMz2c02Q]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action_log:Action_log_entry.t list ->
+    ?alert_id:string ->
+    client_recipients:string list ->
+    ?delivery_mode:Message_delivery_mode.t ->
+    ?delivery_status:Message_delivery_status.t list ->
+    detection_reasons:string list ->
+    ?edf_hash:string ->
+    ?envelope_from:string ->
+    ?envelope_to:string list ->
+    ?final_disposition:Disposition_label.t ->
+    ?findings:Message_details_findings_item.t list ->
+    ?from:string ->
+    ?from_name:string ->
+    ?htmltext_structure_hash:string ->
+    id:string ->
+    is_phish_submission:bool ->
+    is_quarantined:bool ->
+    ?message_id:string ->
+    ?post_delivery_operations:
+      Message_details_post_delivery_operations_item.t list ->
+    postfix_id:string ->
+    ?postfix_id_outbound:string ->
+    properties:Message_details_properties.t ->
+    ?replyto:string ->
+    ?scanned_at:string ->
+    ?sent_at:string ->
+    ?sent_date:string ->
+    ?smtp_helo_server_ip:string ->
+    ?smtp_previous_hop_ip:string ->
+    ?subject:string ->
+    ?threat_categories:string list ->
+    ?to_:string list ->
+    ?to_name:string list ->
+    ?ts:string ->
+    ?validation:Message_details_validation.t ->
+    ?x_originating_ip:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of a message within a bulk action job. *)
@@ -456,6 +555,24 @@ module Bulk_action_message_detail : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action_params:Bulk_message_action_params.t ->
+    action_type:Bulk_action_message_detail_action_type.t ->
+    ?alert_id:string ->
+    created_at:string ->
+    ?email_message_id:string ->
+    ?message:Message_details.t ->
+    message_id:string ->
+    postfix_id:string ->
+    ?processed_at:string ->
+    ?retry_after:string ->
+    retry_count:int ->
+    status:Bulk_action_message_status.t ->
+    ?status_message:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

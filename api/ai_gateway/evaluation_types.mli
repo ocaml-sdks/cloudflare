@@ -23,6 +23,19 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    description:string ->
+    enable:bool ->
+    id:string ->
+    mandatory:bool ->
+    modified_at:string ->
+    name:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order_by_direction] parameter of {!val-list}. *)

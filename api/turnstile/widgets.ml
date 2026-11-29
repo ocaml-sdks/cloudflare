@@ -187,6 +187,25 @@ module Widget_list = struct
     |> Jsont.Object.mem "sitekey" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sitekey)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bot_fight_mode ~clearance_level ?(created_on = "") ?deployed_via
+      ~domains ~ephemeral_id ?last_modified_via ~mode ?(modified_on = "") ~name
+      ~offlabel ~region ~sitekey () =
+    {
+      bot_fight_mode;
+      clearance_level;
+      created_on;
+      deployed_via;
+      domains;
+      ephemeral_id;
+      last_modified_via;
+      mode;
+      modified_on;
+      name;
+      offlabel;
+      region;
+      sitekey;
+    }
 end
 
 module List_order = struct
@@ -279,6 +298,19 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bot_fight_mode ?clearance_level ~domains ?ephemeral_id ~mode ~name
+      ?offlabel ?region () =
+    {
+      bot_fight_mode;
+      clearance_level;
+      domains;
+      ephemeral_id;
+      mode;
+      name;
+      offlabel;
+      region;
+    }
 end
 
 module Widget_detail = struct
@@ -369,6 +401,26 @@ module Widget_detail = struct
     |> Jsont.Object.mem "sitekey" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sitekey)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bot_fight_mode ~clearance_level ?(created_on = "") ?deployed_via
+      ~domains ~ephemeral_id ?last_modified_via ~mode ?(modified_on = "") ~name
+      ~offlabel ~region ~secret ~sitekey () =
+    {
+      bot_fight_mode;
+      clearance_level;
+      created_on;
+      deployed_via;
+      domains;
+      ephemeral_id;
+      last_modified_via;
+      mode;
+      modified_on;
+      name;
+      offlabel;
+      region;
+      secret;
+      sitekey;
+    }
 end
 
 module Update_body = struct
@@ -422,6 +474,18 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.offlabel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bot_fight_mode ?clearance_level ~domains ?ephemeral_id ~mode ~name
+      ?offlabel () =
+    {
+      bot_fight_mode;
+      clearance_level;
+      domains;
+      ephemeral_id;
+      mode;
+      name;
+      offlabel;
+    }
 end
 
 module Rotate_secret_body = struct
@@ -434,6 +498,8 @@ module Rotate_secret_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.invalidate_immediately)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?invalidate_immediately () = { invalidate_immediately }
 end
 
 let list ~account_id ?page ?per_page ?order ?direction ?filter () =

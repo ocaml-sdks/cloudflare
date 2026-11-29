@@ -65,6 +65,19 @@ module Schemas_group = struct
          ~enc:(fun (r : t) -> r.allowed_modes)
     |> Jsont.Object.mem "mode" Mode.jsont ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?(id = "") ?modified_rules_count ?(name = "")
+      ?package_id ?(rules_count = 0.) ?allowed_modes ~mode () =
+    {
+      description;
+      id;
+      modified_rules_count;
+      name;
+      package_id;
+      rules_count;
+      allowed_modes;
+      mode;
+    }
 end
 
 module List_order = struct
@@ -113,9 +126,11 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mode () = { mode }
 end
 
-let list ~package_id ~zone_id ?mode ?page ?per_page ?order ?direction ?match_
+let list ~zone_id ~package_id ?mode ?page ?per_page ?order ?direction ?match_
     ?name ?rules_count () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -154,7 +169,7 @@ let list ~package_id ~zone_id ?mode ?page ?per_page ?order ?direction ?match_
          (Cloudflare_runtime.page_jsont Schemas_group.jsont))
     ()
 
-let get ~group_id ~package_id ~zone_id () =
+let get ~zone_id ~package_id ~group_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -170,7 +185,7 @@ let get ~group_id ~package_id ~zone_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
 
-let edit ~group_id ~package_id ~zone_id ~body () =
+let edit ~zone_id ~package_id ~group_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""

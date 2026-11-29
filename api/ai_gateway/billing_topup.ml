@@ -14,6 +14,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payment_method_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount ?payment_method_id () = { amount; payment_method_id }
 end
 
 module Create_topup_result = struct
@@ -44,6 +46,9 @@ module Create_topup_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.payment_intent_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?brand ?client_secret ?last4 ~onboarding ~payment_intent_id () =
+    { brand; client_secret; last4; onboarding; payment_intent_id }
 end
 
 module Get_topup_eligibility_v2_result_auto_topup_config = struct
@@ -58,6 +63,8 @@ module Get_topup_eligibility_v2_result_auto_topup_config = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.threshold_cents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount_cents ~threshold_cents () = { amount_cents; threshold_cents }
 end
 
 module Get_topup_eligibility_v2_result_auto_topup_limits = struct
@@ -81,6 +88,9 @@ module Get_topup_eligibility_v2_result_auto_topup_limits = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.threshold_min_cents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~amount_max_cents ~amount_min_cents ~threshold_min_cents () =
+    { amount_max_cents; amount_min_cents; threshold_min_cents }
 end
 
 module Get_topup_eligibility_v2_result_auto_topup_state = struct
@@ -192,6 +202,10 @@ module Get_topup_eligibility_v2_result_auto_topup = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stopped_reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~can_configure ?config ~limits ?payment_method_id ~state
+      ?stopped_reason () =
+    { can_configure; config; limits; payment_method_id; state; stopped_reason }
 end
 
 module Get_topup_eligibility_v2_result_manual_topup_limits = struct
@@ -207,6 +221,9 @@ module Get_topup_eligibility_v2_result_manual_topup_limits = struct
     |> Jsont.Object.mem "min_cents" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.min_cents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~currency ~max_cents ~min_cents () =
+    { currency; max_cents; min_cents }
 end
 
 module Get_topup_eligibility_v2_result_manual_topup = struct
@@ -230,6 +247,9 @@ module Get_topup_eligibility_v2_result_manual_topup = struct
          Get_topup_eligibility_v2_result_manual_topup_limits.jsont
          ~enc:(fun (r : t) -> r.limits)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~available ?default_payment_method_id ~limits () =
+    { available; default_payment_method_id; limits }
 end
 
 module Get_topup_eligibility_v2_result_payment_methods_item_type = struct
@@ -364,6 +384,20 @@ module Get_topup_eligibility_v2_result_payment_methods_item = struct
     |> Jsont.Object.mem "usable" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.usable)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?brand ?exp_month ?exp_year ~id ~is_default ?last4 ~type_
+      ?unusable_reason ~usable () =
+    {
+      brand;
+      exp_month;
+      exp_year;
+      id;
+      is_default;
+      last4;
+      type_;
+      unusable_reason;
+      usable;
+    }
 end
 
 module Get_topup_eligibility_v2_result_reason = struct
@@ -474,6 +508,18 @@ module Get_topup_eligibility_v2_result = struct
     |> Jsont.Object.mem "status" Get_topup_eligibility_v2_result_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~auto_topup ~contract_version ~evaluated_at ~manual_topup
+      ~payment_methods ~reason ~status () =
+    {
+      auto_topup;
+      contract_version;
+      evaluated_at;
+      manual_topup;
+      payment_methods;
+      reason;
+      status;
+    }
 end
 
 module Eligibility_body_payment_methods_item = struct
@@ -496,6 +542,8 @@ module Eligibility_body_payment_methods_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ?last_four ?type_ () = { default; last_four; type_ }
 end
 
 module Eligibility_body = struct
@@ -516,6 +564,9 @@ module Eligibility_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payment_methods)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?contract_version ?payment_methods () =
+    { contract_version; payment_methods }
 end
 
 module Get_topup_eligibility_result_account_payment_method_state = struct
@@ -594,6 +645,8 @@ module Get_topup_eligibility_result_display_payment_method = struct
     |> Jsont.Object.mem "last4" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.last4)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?brand ~last4 () = { brand; last4 }
 end
 
 module Get_topup_eligibility_result_reason = struct
@@ -737,6 +790,20 @@ module Get_topup_eligibility_result = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.recoverable)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_payment_method_state ~aig_customer_state
+      ~aig_default_payment_method_state ?display_payment_method ~eligible
+      ~reason ~recommended_action ~recoverable () =
+    {
+      account_payment_method_state;
+      aig_customer_state;
+      aig_default_payment_method_state;
+      display_payment_method;
+      eligible;
+      reason;
+      recommended_action;
+      recoverable;
+    }
 end
 
 module Get_topup_limits_result = struct
@@ -752,6 +819,9 @@ module Get_topup_limits_result = struct
     |> Jsont.Object.mem "min_cents" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.min_cents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~currency ~max_cents ~min_cents () =
+    { currency; max_cents; min_cents }
 end
 
 module Status_body = struct
@@ -764,6 +834,8 @@ module Status_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.payment_intent_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~payment_intent_id () = { payment_intent_id }
 end
 
 module Topup_status_result_status = struct
@@ -796,6 +868,8 @@ module Topup_status_result = struct
     |> Jsont.Object.mem "status" Topup_status_result_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~payment_intent_id ~status () = { payment_intent_id; status }
 end
 
 let create ~account_id ~body () =

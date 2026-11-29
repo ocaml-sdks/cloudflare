@@ -45,9 +45,12 @@ module Captions = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?generated ?label ?language ?status () =
+    { generated; label; language; status }
 end
 
-let list ~identifier ~account_id () =
+let list ~account_id ~identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

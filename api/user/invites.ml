@@ -103,6 +103,23 @@ module User_invite = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expires_on ?id ?invited_by ?invited_member_email ?invited_member_id
+      ?invited_on ?(organization_id = "") ?organization_is_enforcing_twofactor
+      ?organization_name ?roles ?status () =
+    {
+      expires_on;
+      id;
+      invited_by;
+      invited_member_email;
+      invited_member_id;
+      invited_on;
+      organization_id;
+      organization_is_enforcing_twofactor;
+      organization_name;
+      roles;
+      status;
+    }
 end
 
 module Respond_body_status = struct
@@ -131,6 +148,8 @@ module Respond_body = struct
     |> Jsont.Object.mem "status" Respond_body_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status () = { status }
 end
 
 let list () =

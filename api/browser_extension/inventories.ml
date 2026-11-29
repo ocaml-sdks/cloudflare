@@ -68,6 +68,10 @@ module Installed_extension = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ~host_permissions ~id ~install_type ~name ~permissions
+      ~version () =
+    { enabled; host_permissions; id; install_type; name; permissions; version }
 end
 
 module Device_state = struct
@@ -124,6 +128,18 @@ module Device_state = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~created_at ~installed_extensions ~observed_at
+      ?physical_device_id ~registration_id ~updated_at () =
+    {
+      account_id;
+      created_at;
+      installed_extensions;
+      observed_at;
+      physical_device_id;
+      registration_id;
+      updated_at;
+    }
 end
 
 let list ~account_id ?cursor ?per_page () =

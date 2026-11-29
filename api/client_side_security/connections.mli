@@ -37,6 +37,24 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    added_at:string ->
+    ?domain_reported_malicious:bool ->
+    ?first_page_url:string ->
+    first_seen_at:string ->
+    host:string ->
+    ?id:string ->
+    last_seen_at:string ->
+    ?malicious_domain_categories:string list ->
+    ?malicious_url_categories:string list ->
+    ?page_urls:string list ->
+    url:string ->
+    url_contains_cdn_cgi_path:bool ->
+    ?url_reported_malicious:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The field used to sort returned connections. *)

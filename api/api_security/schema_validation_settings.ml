@@ -47,6 +47,13 @@ module Global_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation_override_mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~validation_default_mitigation_action
+      ?validation_override_mitigation_action () =
+    {
+      validation_default_mitigation_action;
+      validation_override_mitigation_action;
+    }
 end
 
 module Update_body_validation_default_mitigation_action = struct
@@ -94,6 +101,13 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation_override_mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~validation_default_mitigation_action
+      ?validation_override_mitigation_action () =
+    {
+      validation_default_mitigation_action;
+      validation_override_mitigation_action;
+    }
 end
 
 module Global_setting_change_base = struct
@@ -122,6 +136,13 @@ module Global_setting_change_base = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation_override_mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?validation_default_mitigation_action
+      ?validation_override_mitigation_action () =
+    {
+      validation_default_mitigation_action;
+      validation_override_mitigation_action;
+    }
 end
 
 let get ~zone_id () =

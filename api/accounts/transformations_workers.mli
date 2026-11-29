@@ -32,6 +32,10 @@ Example: [my-worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_origins:string list -> enabled:bool -> ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controls [/cdn-cgi/image/] URL transformations for requests served by a Worker. *)
@@ -54,6 +58,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?allowed_origins:string list -> enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

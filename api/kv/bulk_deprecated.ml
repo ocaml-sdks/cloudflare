@@ -20,9 +20,12 @@ module Bulk_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unsuccessful_keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?successful_key_count ?unsuccessful_keys () =
+    { successful_key_count; unsuccessful_keys }
 end
 
-let delete ~namespace_id ~account_id ~body () =
+let delete ~account_id ~namespace_id ~body () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

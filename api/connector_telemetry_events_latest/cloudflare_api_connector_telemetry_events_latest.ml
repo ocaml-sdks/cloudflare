@@ -110,6 +110,8 @@ module Event = struct
     Jsont.Object.map ~kind:"Event" (fun k -> { k })
     |> Jsont.Object.mem "k" Event_k.jsont ~enc:(fun (r : t) -> r.k)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~k () = { k }
 end
 
 module Recorded_event = struct
@@ -126,6 +128,8 @@ module Recorded_event = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.v)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~e ~n ~t ?v () = { e; n; t; v }
 end
 
 module Customer_events_latest_get_result = struct
@@ -141,6 +145,8 @@ module Customer_events_latest_get_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~items () = { count; items }
 end
 
 let get ~account_id ~connector_id () =

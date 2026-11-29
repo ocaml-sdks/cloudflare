@@ -12,6 +12,8 @@ module Snapshot_bond = struct
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~status () = { name; status }
 end
 
 module Snapshot_dhcp_lease = struct
@@ -53,6 +55,17 @@ module Snapshot_dhcp_lease = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.mac_address)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~client_id ~expiry_time ~hostname ~interface_name ~ip_address
+      ~mac_address () =
+    {
+      client_id;
+      expiry_time;
+      hostname;
+      interface_name;
+      ip_address;
+      mac_address;
+    }
 end
 
 module Snapshot_disk = struct
@@ -180,6 +193,34 @@ module Snapshot_disk = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.writes_merged)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?discards ?discards_merged ?flushes ~in_progress ~major ~merged
+      ~minor ~name ~reads ?sectors_discarded ~sectors_read ~sectors_written
+      ?time_discarding_ms ?time_flushing_ms ~time_in_progress_ms
+      ~time_reading_ms ~time_writing_ms ~weighted_time_in_progress_ms ~writes
+      ~writes_merged () =
+    {
+      discards;
+      discards_merged;
+      flushes;
+      in_progress;
+      major;
+      merged;
+      minor;
+      name;
+      reads;
+      sectors_discarded;
+      sectors_read;
+      sectors_written;
+      time_discarding_ms;
+      time_flushing_ms;
+      time_in_progress_ms;
+      time_reading_ms;
+      time_writing_ms;
+      weighted_time_in_progress_ms;
+      writes;
+      writes_merged;
+    }
 end
 
 module Snapshot_interface_address = struct
@@ -195,6 +236,8 @@ module Snapshot_interface_address = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.ip_address)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~interface_name ~ip_address () = { interface_name; ip_address }
 end
 
 module Snapshot_interface = struct
@@ -229,6 +272,10 @@ module Snapshot_interface = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.speed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?health_reason ?health_score ?ip_addresses ~name ~operstate ?speed ()
+      =
+    { health_reason; health_score; ip_addresses; name; operstate; speed }
 end
 
 module Snapshot_mount = struct
@@ -300,6 +347,21 @@ module Snapshot_mount = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_inodes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?available_bytes ?available_inodes ~file_system ?is_read_only
+      ?is_removable ~kind ~mount_point ~name ?total_bytes ?total_inodes () =
+    {
+      available_bytes;
+      available_inodes;
+      file_system;
+      is_read_only;
+      is_removable;
+      kind;
+      mount_point;
+      name;
+      total_bytes;
+      total_inodes;
+    }
 end
 
 module Snapshot_netdev = struct
@@ -408,6 +470,30 @@ module Snapshot_netdev = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.sent_packets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~recv_bytes ~recv_compressed ~recv_drop ~recv_errs ~recv_fifo
+      ~recv_frame ~recv_multicast ~recv_packets ~sent_bytes ~sent_carrier
+      ~sent_colls ~sent_compressed ~sent_drop ~sent_errs ~sent_fifo
+      ~sent_packets () =
+    {
+      name;
+      recv_bytes;
+      recv_compressed;
+      recv_drop;
+      recv_errs;
+      recv_fifo;
+      recv_frame;
+      recv_multicast;
+      recv_packets;
+      sent_bytes;
+      sent_carrier;
+      sent_colls;
+      sent_compressed;
+      sent_drop;
+      sent_errs;
+      sent_fifo;
+      sent_packets;
+    }
 end
 
 module Snapshot_qdisc_cake_options = struct
@@ -507,6 +593,27 @@ module Snapshot_qdisc_cake_options = struct
     |> Jsont.Object.mem "wash" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.wash)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ack_filter ?atm ?autorate ~bandwidth ~diffserv ~flowmode ~fwmark
+      ~ingress ?memlimit ?mpu ~nat ~overhead ~raw ~rtt ~split_gso ~wash () =
+    {
+      ack_filter;
+      atm;
+      autorate;
+      bandwidth;
+      diffserv;
+      flowmode;
+      fwmark;
+      ingress;
+      memlimit;
+      mpu;
+      nat;
+      overhead;
+      raw;
+      rtt;
+      split_gso;
+      wash;
+    }
 end
 
 module Snapshot_qdisc_cake_tin = struct
@@ -636,6 +743,33 @@ module Snapshot_qdisc_cake_tin = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.way_misses)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ack_drops ~avg_delay_us ~backlog_bytes ~base_delay_us ~bulk_flows
+      ~drops ~ecn_mark ~flow_quantum ~interval_us ~max_pkt_len ~peak_delay_us
+      ~sent_bytes ~sent_packets ~sparse_flows ~target_us ~threshold_rate
+      ~unresponsive_flows ~way_collisions ~way_indirect_hits ~way_misses () =
+    {
+      ack_drops;
+      avg_delay_us;
+      backlog_bytes;
+      base_delay_us;
+      bulk_flows;
+      drops;
+      ecn_mark;
+      flow_quantum;
+      interval_us;
+      max_pkt_len;
+      peak_delay_us;
+      sent_bytes;
+      sent_packets;
+      sparse_flows;
+      target_us;
+      threshold_rate;
+      unresponsive_flows;
+      way_collisions;
+      way_indirect_hits;
+      way_misses;
+    }
 end
 
 module Snapshot_qdisc_cake = struct
@@ -710,6 +844,22 @@ module Snapshot_qdisc_cake = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~avg_hdr_offset ~capacity_estimate ~max_adj_size ~max_network_size
+      ~memory_limit ~memory_used ~min_adj_size ~min_network_size ~options ~tins
+      () =
+    {
+      avg_hdr_offset;
+      capacity_estimate;
+      max_adj_size;
+      max_network_size;
+      memory_limit;
+      memory_used;
+      min_adj_size;
+      min_network_size;
+      options;
+      tins;
+    }
 end
 
 module Snapshot_qdisc = struct
@@ -792,6 +942,24 @@ module Snapshot_qdisc = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.root)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~backlog ~bytes ?cake_stats ~dev ~drops ~handle ~kind ~overlimits
+      ~packets ?parent ~qlen ~requeues ?root () =
+    {
+      backlog;
+      bytes;
+      cake_stats;
+      dev;
+      drops;
+      handle;
+      kind;
+      overlimits;
+      packets;
+      parent;
+      qlen;
+      requeues;
+      root;
+    }
 end
 
 module Snapshot_route = struct
@@ -825,6 +993,9 @@ module Snapshot_route = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.weight)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destination ?gateway ~interface_name ~kind ~metric ?weight () =
+    { destination; gateway; interface_name; kind; metric; weight }
 end
 
 module Snapshot_thermal = struct
@@ -851,6 +1022,9 @@ module Snapshot_thermal = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_celcius)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?critical_celcius ?current_celcius ~label ?max_celcius () =
+    { critical_celcius; current_celcius; label; max_celcius }
 end
 
 module Snapshot_tunnel = struct
@@ -935,6 +1109,24 @@ module Snapshot_tunnel = struct
     |> Jsont.Object.mem "tunnel_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~health_state ~health_value ~interface_name ?jitter_ms ?latency_ms
+      ?natd_result ?natd_state ?natd_target ?probed_mtu ?recent_healthy_pings
+      ?recent_unhealthy_pings ~tunnel_id () =
+    {
+      health_state;
+      health_value;
+      interface_name;
+      jitter_ms;
+      latency_ms;
+      natd_result;
+      natd_state;
+      natd_target;
+      probed_mtu;
+      recent_healthy_pings;
+      recent_unhealthy_pings;
+      tunnel_id;
+    }
 end
 
 module Snapshot = struct
@@ -2023,6 +2215,245 @@ module Snapshot = struct
     |> Jsont.Object.mem "v" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.v)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bonds ~count_reclaim_failures ~count_reclaimed_paths
+      ~count_record_failed ~count_transmit_failures ?cpu_count ?cpu_pressure_10s
+      ?cpu_pressure_300s ?cpu_pressure_60s ?cpu_pressure_total_us
+      ?cpu_time_guest_ms ?cpu_time_guest_nice_ms ?cpu_time_idle_ms
+      ?cpu_time_iowait_ms ?cpu_time_irq_ms ?cpu_time_nice_ms
+      ?cpu_time_softirq_ms ?cpu_time_steal_ms ?cpu_time_system_ms
+      ?cpu_time_user_ms ?delta ?dhcp_leases ?disks ?epsilon ?ha_state ?ha_value
+      ?interfaces ?io_pressure_full_10s ?io_pressure_full_300s
+      ?io_pressure_full_60s ?io_pressure_full_total_us ?io_pressure_some_10s
+      ?io_pressure_some_300s ?io_pressure_some_60s ?io_pressure_some_total_us
+      ?kernel_btime ?kernel_ctxt ?kernel_processes ?kernel_processes_blocked
+      ?kernel_processes_running ?load_average_15m ?load_average_1m
+      ?load_average_5m ?load_average_cur ?load_average_max ?memory_active_bytes
+      ?memory_anon_hugepages_bytes ?memory_anon_pages_bytes
+      ?memory_available_bytes ?memory_bounce_bytes ?memory_buffers_bytes
+      ?memory_cached_bytes ?memory_cma_free_bytes ?memory_cma_total_bytes
+      ?memory_commit_limit_bytes ?memory_committed_as_bytes ?memory_dirty_bytes
+      ?memory_free_bytes ?memory_high_free_bytes ?memory_high_total_bytes
+      ?memory_hugepages_free ?memory_hugepages_rsvd ?memory_hugepages_surp
+      ?memory_hugepages_total ?memory_hugepagesize_bytes ?memory_inactive_bytes
+      ?memory_k_reclaimable_bytes ?memory_kernel_stack_bytes
+      ?memory_low_free_bytes ?memory_low_total_bytes ?memory_mapped_bytes
+      ?memory_page_tables_bytes ?memory_per_cpu_bytes ?memory_pressure_full_10s
+      ?memory_pressure_full_300s ?memory_pressure_full_60s
+      ?memory_pressure_full_total_us ?memory_pressure_some_10s
+      ?memory_pressure_some_300s ?memory_pressure_some_60s
+      ?memory_pressure_some_total_us ?memory_s_reclaimable_bytes
+      ?memory_s_unreclaim_bytes ?memory_secondary_page_tables_bytes
+      ?memory_shmem_bytes ?memory_shmem_hugepages_bytes
+      ?memory_shmem_pmd_mapped_bytes ?memory_slab_bytes
+      ?memory_swap_cached_bytes ?memory_swap_free_bytes ?memory_swap_total_bytes
+      ?memory_total_bytes ?memory_vmalloc_chunk_bytes
+      ?memory_vmalloc_total_bytes ?memory_vmalloc_used_bytes
+      ?memory_writeback_bytes ?memory_writeback_tmp_bytes ?memory_z_swap_bytes
+      ?memory_z_swapped_bytes ?mounts ?netdevs ?platform ?qdiscs ?routes
+      ?site_id ?snmp_icmp_in_addr_mask_reps ?snmp_icmp_in_addr_masks
+      ?snmp_icmp_in_csum_errors ?snmp_icmp_in_dest_unreachs
+      ?snmp_icmp_in_echo_reps ?snmp_icmp_in_echos ?snmp_icmp_in_errors
+      ?snmp_icmp_in_msgs ?snmp_icmp_in_parm_probs ?snmp_icmp_in_redirects
+      ?snmp_icmp_in_src_quenchs ?snmp_icmp_in_time_excds
+      ?snmp_icmp_in_timestamp_reps ?snmp_icmp_in_timestamps
+      ?snmp_icmp_out_addr_mask_reps ?snmp_icmp_out_addr_masks
+      ?snmp_icmp_out_dest_unreachs ?snmp_icmp_out_echo_reps ?snmp_icmp_out_echos
+      ?snmp_icmp_out_errors ?snmp_icmp_out_msgs ?snmp_icmp_out_parm_probs
+      ?snmp_icmp_out_redirects ?snmp_icmp_out_src_quenchs
+      ?snmp_icmp_out_time_excds ?snmp_icmp_out_timestamp_reps
+      ?snmp_icmp_out_timestamps ?snmp_ip_default_ttl ?snmp_ip_forw_datagrams
+      ?snmp_ip_forwarding_enabled ?snmp_ip_frag_creates ?snmp_ip_frag_fails
+      ?snmp_ip_frag_oks ?snmp_ip_in_addr_errors ?snmp_ip_in_delivers
+      ?snmp_ip_in_discards ?snmp_ip_in_hdr_errors ?snmp_ip_in_receives
+      ?snmp_ip_in_unknown_protos ?snmp_ip_out_discards ?snmp_ip_out_no_routes
+      ?snmp_ip_out_requests ?snmp_ip_reasm_fails ?snmp_ip_reasm_oks
+      ?snmp_ip_reasm_reqds ?snmp_ip_reasm_timeout ?snmp_tcp_active_opens
+      ?snmp_tcp_attempt_fails ?snmp_tcp_curr_estab ?snmp_tcp_estab_resets
+      ?snmp_tcp_in_csum_errors ?snmp_tcp_in_errs ?snmp_tcp_in_segs
+      ?snmp_tcp_max_conn ?snmp_tcp_out_rsts ?snmp_tcp_out_segs
+      ?snmp_tcp_passive_opens ?snmp_tcp_retrans_segs ?snmp_tcp_rto_max
+      ?snmp_tcp_rto_min ?snmp_udp_in_datagrams ?snmp_udp_in_errors
+      ?snmp_udp_no_ports ?snmp_udp_out_datagrams ?system_boot_time_s ~t
+      ?thermals ?tunnels ?uptime_idle_ms ?uptime_total_ms ~v () =
+    {
+      bonds;
+      count_reclaim_failures;
+      count_reclaimed_paths;
+      count_record_failed;
+      count_transmit_failures;
+      cpu_count;
+      cpu_pressure_10s;
+      cpu_pressure_300s;
+      cpu_pressure_60s;
+      cpu_pressure_total_us;
+      cpu_time_guest_ms;
+      cpu_time_guest_nice_ms;
+      cpu_time_idle_ms;
+      cpu_time_iowait_ms;
+      cpu_time_irq_ms;
+      cpu_time_nice_ms;
+      cpu_time_softirq_ms;
+      cpu_time_steal_ms;
+      cpu_time_system_ms;
+      cpu_time_user_ms;
+      delta;
+      dhcp_leases;
+      disks;
+      epsilon;
+      ha_state;
+      ha_value;
+      interfaces;
+      io_pressure_full_10s;
+      io_pressure_full_300s;
+      io_pressure_full_60s;
+      io_pressure_full_total_us;
+      io_pressure_some_10s;
+      io_pressure_some_300s;
+      io_pressure_some_60s;
+      io_pressure_some_total_us;
+      kernel_btime;
+      kernel_ctxt;
+      kernel_processes;
+      kernel_processes_blocked;
+      kernel_processes_running;
+      load_average_15m;
+      load_average_1m;
+      load_average_5m;
+      load_average_cur;
+      load_average_max;
+      memory_active_bytes;
+      memory_anon_hugepages_bytes;
+      memory_anon_pages_bytes;
+      memory_available_bytes;
+      memory_bounce_bytes;
+      memory_buffers_bytes;
+      memory_cached_bytes;
+      memory_cma_free_bytes;
+      memory_cma_total_bytes;
+      memory_commit_limit_bytes;
+      memory_committed_as_bytes;
+      memory_dirty_bytes;
+      memory_free_bytes;
+      memory_high_free_bytes;
+      memory_high_total_bytes;
+      memory_hugepages_free;
+      memory_hugepages_rsvd;
+      memory_hugepages_surp;
+      memory_hugepages_total;
+      memory_hugepagesize_bytes;
+      memory_inactive_bytes;
+      memory_k_reclaimable_bytes;
+      memory_kernel_stack_bytes;
+      memory_low_free_bytes;
+      memory_low_total_bytes;
+      memory_mapped_bytes;
+      memory_page_tables_bytes;
+      memory_per_cpu_bytes;
+      memory_pressure_full_10s;
+      memory_pressure_full_300s;
+      memory_pressure_full_60s;
+      memory_pressure_full_total_us;
+      memory_pressure_some_10s;
+      memory_pressure_some_300s;
+      memory_pressure_some_60s;
+      memory_pressure_some_total_us;
+      memory_s_reclaimable_bytes;
+      memory_s_unreclaim_bytes;
+      memory_secondary_page_tables_bytes;
+      memory_shmem_bytes;
+      memory_shmem_hugepages_bytes;
+      memory_shmem_pmd_mapped_bytes;
+      memory_slab_bytes;
+      memory_swap_cached_bytes;
+      memory_swap_free_bytes;
+      memory_swap_total_bytes;
+      memory_total_bytes;
+      memory_vmalloc_chunk_bytes;
+      memory_vmalloc_total_bytes;
+      memory_vmalloc_used_bytes;
+      memory_writeback_bytes;
+      memory_writeback_tmp_bytes;
+      memory_z_swap_bytes;
+      memory_z_swapped_bytes;
+      mounts;
+      netdevs;
+      platform;
+      qdiscs;
+      routes;
+      site_id;
+      snmp_icmp_in_addr_mask_reps;
+      snmp_icmp_in_addr_masks;
+      snmp_icmp_in_csum_errors;
+      snmp_icmp_in_dest_unreachs;
+      snmp_icmp_in_echo_reps;
+      snmp_icmp_in_echos;
+      snmp_icmp_in_errors;
+      snmp_icmp_in_msgs;
+      snmp_icmp_in_parm_probs;
+      snmp_icmp_in_redirects;
+      snmp_icmp_in_src_quenchs;
+      snmp_icmp_in_time_excds;
+      snmp_icmp_in_timestamp_reps;
+      snmp_icmp_in_timestamps;
+      snmp_icmp_out_addr_mask_reps;
+      snmp_icmp_out_addr_masks;
+      snmp_icmp_out_dest_unreachs;
+      snmp_icmp_out_echo_reps;
+      snmp_icmp_out_echos;
+      snmp_icmp_out_errors;
+      snmp_icmp_out_msgs;
+      snmp_icmp_out_parm_probs;
+      snmp_icmp_out_redirects;
+      snmp_icmp_out_src_quenchs;
+      snmp_icmp_out_time_excds;
+      snmp_icmp_out_timestamp_reps;
+      snmp_icmp_out_timestamps;
+      snmp_ip_default_ttl;
+      snmp_ip_forw_datagrams;
+      snmp_ip_forwarding_enabled;
+      snmp_ip_frag_creates;
+      snmp_ip_frag_fails;
+      snmp_ip_frag_oks;
+      snmp_ip_in_addr_errors;
+      snmp_ip_in_delivers;
+      snmp_ip_in_discards;
+      snmp_ip_in_hdr_errors;
+      snmp_ip_in_receives;
+      snmp_ip_in_unknown_protos;
+      snmp_ip_out_discards;
+      snmp_ip_out_no_routes;
+      snmp_ip_out_requests;
+      snmp_ip_reasm_fails;
+      snmp_ip_reasm_oks;
+      snmp_ip_reasm_reqds;
+      snmp_ip_reasm_timeout;
+      snmp_tcp_active_opens;
+      snmp_tcp_attempt_fails;
+      snmp_tcp_curr_estab;
+      snmp_tcp_estab_resets;
+      snmp_tcp_in_csum_errors;
+      snmp_tcp_in_errs;
+      snmp_tcp_in_segs;
+      snmp_tcp_max_conn;
+      snmp_tcp_out_rsts;
+      snmp_tcp_out_segs;
+      snmp_tcp_passive_opens;
+      snmp_tcp_retrans_segs;
+      snmp_tcp_rto_max;
+      snmp_tcp_rto_min;
+      snmp_udp_in_datagrams;
+      snmp_udp_in_errors;
+      snmp_udp_no_ports;
+      snmp_udp_out_datagrams;
+      system_boot_time_s;
+      t;
+      thermals;
+      tunnels;
+      uptime_idle_ms;
+      uptime_total_ms;
+      v;
+    }
 end
 
 module Customer_snapshots_latest_get_result = struct
@@ -2038,6 +2469,8 @@ module Customer_snapshots_latest_get_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~items () = { count; items }
 end
 
 let get ~account_id ~connector_id () =

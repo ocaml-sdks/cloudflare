@@ -67,6 +67,20 @@ Example: [2019-10-28T18:11:23.37411Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?certificate:string ->
+    ?enabled:bool ->
+    ?id:string ->
+    ?private_key:string ->
+    ?expires_on:string ->
+    ?issuer:string ->
+    ?signature:string ->
+    ?status:Status_8.t ->
+    ?uploaded_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -78,6 +92,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificate:string -> private_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -130,8 +147,8 @@ Upload your own certificate you want Cloudflare to use for edge-to-origin commun
 @param zone_id Identifier. *)
 
 val get :
-  certificate_id:string ->
   zone_id:string ->
+  certificate_id:string ->
   unit ->
   Zone_authenticated_origin_pull.t Cloudflare_runtime.op
 (** Get Certificate Details.
@@ -144,13 +161,13 @@ Retrieves details for a specific client certificate used in zone-level authentic
 
 {b Plans:} business, enterprise, free, pro.
 
-@param certificate_id Certificate identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param certificate_id Certificate identifier tag. *)
 
 val delete :
-  certificate_id:string ->
   zone_id:string ->
+  certificate_id:string ->
   unit ->
   Zone_authenticated_origin_pull.t Cloudflare_runtime.op
 (** Delete Certificate.
@@ -163,6 +180,6 @@ Removes a client certificate used for zone-level authenticated origin pulls.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param certificate_id Certificate identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param certificate_id Certificate identifier tag. *)

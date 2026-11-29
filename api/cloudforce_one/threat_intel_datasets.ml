@@ -59,6 +59,10 @@ module List_response_item = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deleted_at ~indicator_write_mode ~is_analytics ~is_public ~name
+      ~uuid () =
+    { deleted_at; indicator_write_mode; is_analytics; is_public; name; uuid }
 end
 
 module Create_body = struct
@@ -72,6 +76,8 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~is_public ~name () = { is_public; name }
 end
 
 module Create_response = struct
@@ -96,7 +102,16 @@ module Create_response = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~is_analytics ~is_public ~name ~uuid () =
+    { is_analytics; is_public; name; uuid }
 end
+
+module Get_response = Create_response
+module Replace_body = Create_body
+module Replace_response = Create_response
+module Update_body = Create_body
+module Update_response = Create_response
 
 module Delete_response = struct
   type t = { name : string; uuid : string }
@@ -108,6 +123,8 @@ module Delete_response = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~uuid () = { name; uuid }
 end
 
 module Populate_response_properties_account_id = struct
@@ -119,6 +136,8 @@ module Populate_response_properties_account_id = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module
@@ -134,6 +153,8 @@ struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module
@@ -149,6 +170,8 @@ struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module
@@ -172,6 +195,8 @@ struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~items ~type_ () = { items; type_ }
 end
 
 module
@@ -204,6 +229,8 @@ struct
          Populate_response_properties_datasets_items_properties_attackers_properties_errors
          .jsont ~enc:(fun (r : t) -> r.found)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~errors ~found () = { created; errors; found }
 end
 
 module Populate_response_properties_datasets_items_properties_attackers = struct
@@ -224,6 +251,8 @@ module Populate_response_properties_datasets_items_properties_attackers = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~properties ~type_ () = { properties; type_ }
 end
 
 module Populate_response_properties_datasets_items_properties = struct
@@ -288,6 +317,18 @@ module Populate_response_properties_datasets_items_properties = struct
          Populate_response_properties_datasets_items_properties_attackers_properties_created
          .jsont ~enc:(fun (r : t) -> r.total_processed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attackers ~categories ~dataset_id ~indicator_types
+      ~processing_time_ms ~target_industries ~total_processed () =
+    {
+      attackers;
+      categories;
+      dataset_id;
+      indicator_types;
+      processing_time_ms;
+      target_industries;
+      total_processed;
+    }
 end
 
 module Populate_response_properties_datasets_items = struct
@@ -305,6 +346,8 @@ module Populate_response_properties_datasets_items = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~properties ~type_ () = { properties; type_ }
 end
 
 module Populate_response_properties_datasets = struct
@@ -322,6 +365,8 @@ module Populate_response_properties_datasets = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~items ~type_ () = { items; type_ }
 end
 
 module Populate_response_properties_summary_properties = struct
@@ -375,6 +420,16 @@ module Populate_response_properties_summary_properties = struct
          Populate_response_properties_datasets_items_properties_attackers_properties_created
          .jsont ~enc:(fun (r : t) -> r.total_processing_time_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~failed_datasets ~successful_datasets ~total_datasets
+      ~total_indicator_types ~total_processing_time_ms () =
+    {
+      failed_datasets;
+      successful_datasets;
+      total_datasets;
+      total_indicator_types;
+      total_processing_time_ms;
+    }
 end
 
 module Populate_response_properties_summary = struct
@@ -392,6 +447,8 @@ module Populate_response_properties_summary = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~properties ~type_ () = { properties; type_ }
 end
 
 module Populate_response_properties = struct
@@ -419,6 +476,9 @@ module Populate_response_properties = struct
     |> Jsont.Object.mem "summary" Populate_response_properties_summary.jsont
          ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~datasets ~errors ~summary () =
+    { account_id; datasets; errors; summary }
 end
 
 module Populate_response = struct
@@ -432,6 +492,8 @@ module Populate_response = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~properties ~type_ () = { properties; type_ }
 end
 
 let list ~account_id ?include_deleted () =
@@ -474,7 +536,7 @@ let get ~account_id ~dataset_id () =
            "/cloudforce-one/events/dataset/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id dataset_id);
          ])
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
 let replace ~account_id ~dataset_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -486,8 +548,8 @@ let replace ~account_id ~dataset_id ~body () =
            "/cloudforce-one/events/dataset/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id dataset_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Replace_response.jsont) ()
 
 let update ~account_id ~dataset_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
@@ -499,8 +561,8 @@ let update ~account_id ~dataset_id ~body () =
            "/cloudforce-one/events/dataset/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id dataset_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
 
 let delete ~account_id ~dataset_id () =
   Cloudflare_runtime.make ~meth:`DELETE

@@ -20,6 +20,16 @@ module Namespace : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?class_:string ->
+    ?id:string ->
+    ?name:string ->
+    ?script:string ->
+    ?use_sqlite:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [jurisdiction] parameter of {!val-export}. *)
@@ -61,6 +71,9 @@ module Query : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?params:Query_param.t list -> sql:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Query_body.t}. *)
@@ -69,6 +82,9 @@ module Query_by_id : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : durable_object_id:string -> queries:Query.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Query_body.t}. *)
@@ -81,6 +97,14 @@ module Query_by_name : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    durable_object_name:string ->
+    jurisdiction:Export_jurisdiction.t ->
+    queries:Query.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-query}. *)
@@ -100,6 +124,9 @@ module Query_result_results_item_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rows_read:float -> ?rows_written:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A SQLite value. Blobs are returned as arrays of byte values. *)
@@ -125,6 +152,14 @@ module Query_result_results_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    columns:string list ->
+    meta:Query_result_results_item_meta.t ->
+    rows:Query_value.t list list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-query}. *)
@@ -138,6 +173,10 @@ module Query_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error:string -> results:Query_result_results_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

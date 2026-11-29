@@ -14,6 +14,9 @@ module Get_response_properties_result_properties_priority_items : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [priority] member of {!Get_response_properties_result_properties.t}. *)
@@ -25,6 +28,13 @@ module Get_response_properties_result_properties_priority : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    items:Get_response_properties_result_properties_priority_items.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [additionalProperties] member of {!Get_response_properties_result_properties_priority_token_surcharge.t}. *)
@@ -34,6 +44,9 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [priority_token_surcharge] member of {!Get_response_properties_result_properties.t}. *)
@@ -47,6 +60,15 @@ module Get_response_properties_result_properties_priority_token_surcharge : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    additional_properties:
+      Get_response_properties_result_properties_priority_token_surcharge_additional_properties
+      .t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!Get_response_properties_result.t}. *)
@@ -61,6 +83,16 @@ module Get_response_properties_result_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    priority:Get_response_properties_result_properties_priority.t ->
+    priority_token_surcharge:
+      Get_response_properties_result_properties_priority_token_surcharge.t ->
+    status:Get_response_properties_result_properties_priority.t ->
+    tlp:Get_response_properties_result_properties_priority.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result] member of {!Get_response_properties.t}. *)
@@ -72,6 +104,13 @@ module Get_response_properties_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    properties:Get_response_properties_result_properties.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [success] member of {!Get_response_properties.t}. *)
@@ -80,6 +119,9 @@ module Get_response_properties_success : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!Get_response.t}. *)
@@ -91,6 +133,13 @@ module Get_response_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    result:Get_response_properties_result.t ->
+    success:Get_response_properties_success.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -102,6 +151,9 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : properties:Get_response_properties.t -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Project type *)

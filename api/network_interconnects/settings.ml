@@ -10,6 +10,8 @@ module Settings = struct
     |> Jsont.Object.mem "default_asn" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.default_asn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default_asn () = { default_asn }
 end
 
 module Settings_request = struct
@@ -22,6 +24,8 @@ module Settings_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default_asn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_asn () = { default_asn }
 end
 
 let get ~account_id () =

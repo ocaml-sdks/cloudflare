@@ -26,6 +26,9 @@ module Plan_properties_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pro)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?business ?enterprise ?free ?pro () =
+    { business; enterprise; free; pro }
 end
 
 module Availabilities_quota_quotas_per_plan = struct
@@ -38,6 +41,8 @@ module Availabilities_quota_quotas_per_plan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Availabilities_quota_schedule_quotas_per_plan = struct
@@ -50,6 +55,8 @@ module Availabilities_quota_schedule_quotas_per_plan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Availabilities_quota = struct
@@ -96,6 +103,16 @@ module Availabilities_quota = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schedule_quotas_per_plan)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?plan ?quotas_per_plan ?remaining_schedules ?remaining_tests
+      ?schedule_quotas_per_plan () =
+    {
+      plan;
+      quotas_per_plan;
+      remaining_schedules;
+      remaining_tests;
+      schedule_quotas_per_plan;
+    }
 end
 
 module Region = struct
@@ -188,6 +205,8 @@ module Labeled_region = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?label ?value () = { label; value }
 end
 
 module Availabilities_regions_per_plan = struct
@@ -218,6 +237,9 @@ module Availabilities_regions_per_plan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pro)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?business ?enterprise ?free ?pro () =
+    { business; enterprise; free; pro }
 end
 
 module Availabilities = struct
@@ -243,6 +265,9 @@ module Availabilities = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.regions_per_plan)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?quota ?regions ?regions_per_plan () =
+    { quota; regions; regions_per_plan }
 end
 
 let list ~zone_id () =

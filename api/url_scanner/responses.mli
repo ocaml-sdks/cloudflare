@@ -13,8 +13,8 @@
     Each function describes a request; run it with a transport. *)
 
 val get :
-  response_id:string ->
   account_id:string ->
+  response_id:string ->
   unit ->
   string Cloudflare_runtime.op
 (** Get raw response.
@@ -27,6 +27,6 @@ Returns the raw response of the network request. Find the [response_id] in the [
 
 {b Plans:} business, enterprise, free, pro.
 
-@param response_id Response hash.
+@param account_id Account ID.
 
-@param account_id Account ID. *)
+@param response_id Response hash. *)

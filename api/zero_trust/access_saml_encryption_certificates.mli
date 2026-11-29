@@ -31,6 +31,15 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    is_current:bool ->
+    not_after:string ->
+    public_certificate:string ->
+    uid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -56,6 +65,16 @@ Example: [2024-03-21T10:30:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?current_certificate:Saml_certificate_2.t ->
+    ?previous_certificate:Jsont.json ->
+    uid:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

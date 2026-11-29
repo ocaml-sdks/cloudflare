@@ -45,6 +45,40 @@ module List_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attacker:string ->
+    attacker_country:string ->
+    attacker_country_alpha3:string ->
+    category:string ->
+    dataset_id:string ->
+    date:string ->
+    event:string ->
+    has_children:bool ->
+    indicator:string ->
+    indicator_type:string ->
+    indicator_type_id:float ->
+    ?insight:string ->
+    kill_chain:float ->
+    mitre_attack:string list ->
+    mitre_capec:string list ->
+    num_referenced:float ->
+    num_references:float ->
+    raw_id:string ->
+    referenced:string list ->
+    referenced_ids:float list ->
+    references:string list ->
+    references_ids:float list ->
+    ?releasability_id:string ->
+    tags:string list ->
+    target_country:string ->
+    target_country_alpha3:string ->
+    target_industry:string ->
+    tlp:string ->
+    uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The direction to traverse the graph. Defaults to 'both' to search all. *)

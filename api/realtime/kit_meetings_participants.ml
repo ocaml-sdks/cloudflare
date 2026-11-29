@@ -15,6 +15,8 @@ module Participant_token_validity = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.not_before)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expires_on ?not_before () = { expires_on; not_before }
 end
 
 module Create_body = struct
@@ -46,6 +48,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~custom_participant_id ?name ?picture ~preset_name ?token () =
+    { custom_participant_id; name; picture; preset_name; token }
 end
 
 module Replace_body = struct
@@ -73,6 +78,9 @@ module Replace_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.preset_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~custom_participant_id ?name ?picture ~preset_name () =
+    { custom_participant_id; name; picture; preset_name }
 end
 
 module Edit_body = struct
@@ -95,6 +103,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.preset_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?picture ?preset_name () = { name; picture; preset_name }
 end
 
 let list ~account_id ~app_id ~meeting_id ?page_no ?per_page () =

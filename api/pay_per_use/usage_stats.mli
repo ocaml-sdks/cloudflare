@@ -21,6 +21,15 @@ module Ppu_usage_stats_buyer : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operator_id:string ->
+    operator_name:string ->
+    total_price_usd_microcents:int64 ->
+    usage_count:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Ppu_usage_stats.t}. *)
@@ -38,6 +47,16 @@ module Ppu_usage_stats_data_point : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operator_id:string ->
+    operator_name:string ->
+    period_start:string ->
+    total_price_usd_microcents:int64 ->
+    usage_count:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** UTC aggregation interval selected from the requested range duration. *)
@@ -68,6 +87,9 @@ module Ppu_usage_stats_totals : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : total_price_usd_microcents:int64 -> usage_count:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_account}. *)
@@ -90,6 +112,18 @@ module Ppu_usage_stats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    buyers:Ppu_usage_stats_buyer.t list ->
+    data:Ppu_usage_stats_data_point.t list ->
+    interval:Ppu_usage_stats_interval.t ->
+    ?last_updated_at:string ->
+    since:string ->
+    totals:Ppu_usage_stats_totals.t ->
+    until:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get_account}. *)

@@ -14,6 +14,8 @@ module Get_response = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?display_name ~id () = { display_name; id }
 end
 
 let get ~account_id ~project_type () =

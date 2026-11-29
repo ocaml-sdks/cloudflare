@@ -23,6 +23,9 @@ Example: [Project Honey Pot]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the mode anomaly. When set to [on], the current WAF rule will be used when evaluating the request. Applies to anomaly detection WAF rules. *)
@@ -74,6 +77,18 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    group:Anomaly_rule_group.t ->
+    ?id:string ->
+    ?package_id:string ->
+    ?priority:string ->
+    ?allowed_modes:Mode_anomaly.t list ->
+    mode:Mode_anomaly.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the action that the current WAF rule will perform when triggered. Applies to traditional (deny) WAF rules. *)
@@ -152,6 +167,19 @@ Example: [block]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    group:Anomaly_rule_group.t ->
+    ?id:string ->
+    ?package_id:string ->
+    ?priority:string ->
+    ?allowed_modes:Mode_deny_traditional.t list ->
+    default_mode:Default_mode.t ->
+    mode:Mode_deny_traditional.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** When set to [on], the current rule will be used when evaluating the request. Applies to traditional (allow) WAF rules. *)
@@ -202,6 +230,18 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    group:Anomaly_rule_group.t ->
+    ?id:string ->
+    ?package_id:string ->
+    ?priority:string ->
+    ?allowed_modes:Mode_allow_traditional.t list ->
+    mode:Mode_allow_traditional.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -323,6 +363,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mode:Edit_body_mode.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-edit}. *)
@@ -345,8 +388,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  package_id:string ->
   zone_id:string ->
+  package_id:string ->
   ?mode:List_mode.t ->
   ?group_id:string ->
   ?page:float ->
@@ -372,9 +415,9 @@ Fetches WAF rules in a WAF package.
 
 @deprecated
 
-@param package_id Defines the unique identifier of a WAF package.
-
 @param zone_id Defines an identifier of a schema.
+
+@param package_id Defines the unique identifier of a WAF package.
 
 @param mode Defines the action/mode a rule has been overridden to perform.
 
@@ -395,9 +438,9 @@ Fetches WAF rules in a WAF package.
 @param priority Defines the order in which the individual WAF rule is executed within its rule group. *)
 
 val get :
-  rule_id:string ->
-  package_id:string ->
   zone_id:string ->
+  package_id:string ->
+  rule_id:string ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Get a WAF rule.
@@ -414,16 +457,16 @@ Fetches the details of a WAF rule in a WAF package.
 
 @deprecated
 
-@param rule_id Defines the unique identifier of a WAF package.
+@param zone_id Defines an identifier of a schema.
 
 @param package_id Defines the unique identifier of a WAF package.
 
-@param zone_id Defines an identifier of a schema. *)
+@param rule_id Defines the unique identifier of a WAF package. *)
 
 val edit :
-  rule_id:string ->
-  package_id:string ->
   zone_id:string ->
+  package_id:string ->
+  rule_id:string ->
   body:Edit_body.t ->
   unit ->
   Edit_result.t Cloudflare_runtime.op
@@ -441,8 +484,8 @@ Updates a WAF rule. You can only update the mode/action of the rule.
 
 @deprecated
 
-@param rule_id Defines the unique identifier of a WAF package.
+@param zone_id Defines an identifier of a schema.
 
 @param package_id Defines the unique identifier of a WAF package.
 
-@param zone_id Defines an identifier of a schema. *)
+@param rule_id Defines the unique identifier of a WAF package. *)

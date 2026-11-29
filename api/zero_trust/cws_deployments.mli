@@ -68,6 +68,23 @@ module Deployment : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?basic_auth_credential_ids:string list ->
+    ?created_at:string ->
+    default_mode:Deployment_default_mode.t ->
+    ?description:string ->
+    ?domain_acl_id:string ->
+    ?id:string ->
+    name:string ->
+    on_error_action:Deployment_on_error_action.t ->
+    ?policy_set_ids:string list ->
+    rego_raise_error:bool ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to order results by (default: created_at) *)
@@ -161,6 +178,20 @@ module Create_deployment_input_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?basic_auth_credential_ids:string list ->
+    default_mode:Create_deployment_input_body_default_mode.t ->
+    ?description:string ->
+    ?domain_acl_id:string ->
+    name:string ->
+    ?on_error_action:Create_deployment_input_body_on_error_action.t ->
+    ?policy_set_ids:string list ->
+    ?rego_raise_error:bool ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Action for runtime Rego errors. Omit to reset to BLOCK. *)
@@ -203,6 +234,20 @@ module Update_deployment_input_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?basic_auth_credential_ids:string list ->
+    default_mode:Create_deployment_input_body_default_mode.t ->
+    ?description:string ->
+    ?domain_acl_id:string ->
+    name:string ->
+    ?on_error_action:Update_deployment_input_body_on_error_action.t ->
+    ?policy_set_ids:string list ->
+    ?rego_raise_error:bool ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -211,6 +256,9 @@ module Deleted_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -84,6 +84,24 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?checksum:string ->
+    ?chunks_count:int ->
+    ?created_at:string ->
+    ?error:string ->
+    ?file_size:float ->
+    ?id:string ->
+    ?key:string ->
+    ?last_seen_at:string ->
+    ?metadata:List_item_metadata_value.t Cloudflare_runtime.String_map.t ->
+    ?namespace:string ->
+    ?next_action:List_item_next_action.t ->
+    ?source_id:string ->
+    status:List_item_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module List_sort_by : sig
@@ -156,6 +174,14 @@ module Upload_result_warnings_item_Custom_metadata_value_not_indexed : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    expected_type:
+      Upload_result_warnings_item_Custom_metadata_value_not_indexed_expected_type
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [code = \"custom_metadata_value_not_indexed\"] in \
@@ -178,6 +204,9 @@ module Upload_result_warnings_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : field:string -> code:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-upload}. *)
@@ -207,6 +236,25 @@ module Upload_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?checksum:string ->
+    ?chunks_count:int ->
+    ?created_at:string ->
+    ?error:string ->
+    ?file_size:float ->
+    ?id:string ->
+    ?key:string ->
+    ?last_seen_at:string ->
+    ?metadata:List_item_metadata_value.t Cloudflare_runtime.String_map.t ->
+    ?namespace:string ->
+    ?next_action:List_item_next_action.t ->
+    ?source_id:string ->
+    status:List_item_status.t ->
+    ?warnings:Upload_result_warnings_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-upsert}. *)
@@ -220,6 +268,10 @@ module Upsert_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string -> next_action:string -> ?wait_for_completion:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-upsert}. *)
@@ -248,7 +300,28 @@ module Upsert_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?checksum:string ->
+    ?chunks_count:int ->
+    ?created_at:string ->
+    ?error:string ->
+    ?file_size:float ->
+    ?id:string ->
+    ?key:string ->
+    ?last_seen_at:string ->
+    ?metadata:List_item_metadata_value.t Cloudflare_runtime.String_map.t ->
+    ?namespace:string ->
+    ?next_action:List_item_next_action.t ->
+    ?source_id:string ->
+    status:List_item_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Upsert_result
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-sync}. *)
 module Sync_body : sig
@@ -260,7 +333,13 @@ module Sync_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : next_action:string -> ?wait_for_completion:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Sync_result = Upsert_result
+(** Response of {!val-sync}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
@@ -268,6 +347,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [item] member of {!Chunks_item.t}. *)
@@ -280,6 +362,9 @@ module Chunks_item_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> ?metadata:Jsont.json -> ?timestamp:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. *)
@@ -317,6 +402,19 @@ module Chunks_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?end_byte:float ->
+    id:string ->
+    item:Chunks_item_item.t ->
+    ?media_end_ms:int ->
+    ?media_start_ms:int ->
+    ?source_media_type:Chunks_item_source_media_type.t ->
+    ?start_byte:float ->
+    text:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-logs}. *)
@@ -333,6 +431,18 @@ module Logs_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:string ->
+    ?chunk_count:int ->
+    ?error_type:string ->
+    file_key:string ->
+    ?message:string ->
+    ?processing_time_ms:int ->
+    timestamp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-upload}.
@@ -356,6 +466,14 @@ Wait for indexing before responding. After processing, vector-indexed instances 
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    file:Cloudflare_runtime.Multipart.file ->
+    ?metadata:string ->
+    ?wait_for_completion:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -363,9 +481,9 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
   ?page:int ->
   ?per_page:int ->
   ?search:string ->
@@ -386,9 +504,9 @@ val list :
    Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag \
    Read.\n\n\
    {b Plans:} business, enterprise, free, pro.\n\n\
+   @param namespace Namespace name.\n\n\
    @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and \
    underscores.\n\n\
-   @param namespace Namespace name.\n\n\
    @param sort_by Sort order for items. \"status\" (default) sorts items \
    according to status priority, then last_seen_at. \"modified_at\" sorts \
    items according to file modification time (most recent first), falling back \
@@ -407,9 +525,9 @@ val list :
    disambiguate across data sources."]
 
 val upload :
-  id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
   body:Upload_body.t ->
   unit ->
   Upload_result.t Cloudflare_runtime.op
@@ -423,14 +541,14 @@ Uploads a file to a managed AI Search instance via multipart/form-data.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val upsert :
-  id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
   body:Upsert_body.t ->
   unit ->
   Upsert_result.t Cloudflare_runtime.op
@@ -444,17 +562,17 @@ Creates or updates an indexed item in an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val get :
-  id:string ->
-  item_id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
+  item_id:string ->
   unit ->
-  Upsert_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get Item.
 
 Retrieves a specific indexed item from an AI Search instance.
@@ -465,18 +583,18 @@ Retrieves a specific indexed item from an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val sync :
-  id:string ->
-  item_id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
+  item_id:string ->
   body:Sync_body.t ->
   unit ->
-  Upsert_result.t Cloudflare_runtime.op
+  Sync_result.t Cloudflare_runtime.op
 (** Sync Item.
 
 Synchronizes an item to an AI Search instance index.
@@ -487,15 +605,15 @@ Synchronizes an item to an AI Search instance index.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val delete :
-  id:string ->
-  item_id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
+  item_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Item.
@@ -508,15 +626,15 @@ Deletes a file from a managed AI Search instance and removes its indexed data.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val chunks :
-  id:string ->
-  item_id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
+  item_id:string ->
   ?limit:int ->
   ?offset:int ->
   unit ->
@@ -531,15 +649,15 @@ Lists chunks for a specific item in an AI Search instance, including their text 
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val download :
-  id:string ->
-  item_id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
+  item_id:string ->
   unit ->
   string Cloudflare_runtime.op
 (** Download Item Content.
@@ -552,15 +670,15 @@ Downloads the raw file content for a specific item from the managed AI Search in
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val logs :
-  id:string ->
-  item_id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
+  item_id:string ->
   ?limit:int ->
   ?cursor:string ->
   unit ->
@@ -575,6 +693,6 @@ Lists processing logs for a specific item in an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)

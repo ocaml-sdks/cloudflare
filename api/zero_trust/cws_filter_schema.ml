@@ -71,6 +71,21 @@ module Filter_field = struct
     |> Jsont.Object.mem "wf_string" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.wf_string)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deprecated ?false_label ~field_type ~map ?operators ~splat
+      ?true_label ~ui_string ?values ~wf_string () =
+    {
+      deprecated;
+      false_label;
+      field_type;
+      map;
+      operators;
+      splat;
+      true_label;
+      ui_string;
+      values;
+      wf_string;
+    }
 end
 
 module Filter_schema = struct
@@ -91,6 +106,9 @@ module Filter_schema = struct
          ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.workload_fields)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?policy_fields ?workload_fields () =
+    { policy_fields; workload_fields }
 end
 
 let get () =

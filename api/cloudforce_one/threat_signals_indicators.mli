@@ -24,6 +24,19 @@ module List_result_indicators_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    article_id:string ->
+    ?article_title:string ->
+    ?dataset_id:string ->
+    ?feed_display_name:string ->
+    feed_id:string ->
+    id:string ->
+    type_:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [pagination] member of {!List_result.t}. *)
@@ -40,6 +53,18 @@ module List_result_pagination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:int ->
+    ?cursor:string ->
+    has_more:bool ->
+    page:int ->
+    per_page:int ->
+    ?total_count:int ->
+    total_count_is_exact:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -51,6 +76,13 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    indicators:List_result_indicators_item.t list ->
+    pagination:List_result_pagination.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

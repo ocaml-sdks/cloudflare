@@ -13,6 +13,8 @@ module Metric_requests = struct
     |> Jsont.Object.mem "requests" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.requests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~metric ~requests () = { metric; requests }
 end
 
 module Feedback_type = struct
@@ -113,6 +115,23 @@ module Feedback_report = struct
          ~enc:(fun (r : t) -> r.subtype)
     |> Jsont.Object.mem "type" Feedback_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~description ~expression ~first_request_seen_at
+      ~last_request_seen_at ~requests ~requests_by_attribute ~requests_by_score
+      ~requests_by_score_src ?subtype ~type_ () =
+    {
+      created_at;
+      description;
+      expression;
+      first_request_seen_at;
+      last_request_seen_at;
+      requests;
+      requests_by_attribute;
+      requests_by_score;
+      requests_by_score_src;
+      subtype;
+      type_;
+    }
 end
 
 let list ~zone_id () =

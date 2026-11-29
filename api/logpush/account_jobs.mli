@@ -171,6 +171,24 @@ Example: [ndjson]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cve_2021_44228:bool ->
+    ?batch_prefix:string ->
+    ?batch_suffix:string ->
+    ?field_delimiter:string ->
+    ?field_names:string list ->
+    ?merge_subrequests:bool ->
+    ?output_type:Output_options_output_type.t ->
+    ?record_delimiter:string ->
+    ?record_prefix:string ->
+    ?record_suffix:string ->
+    ?record_template:string ->
+    ?sample_rate:float ->
+    ?timestamp_format:Output_options_timestamp_format.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -239,6 +257,28 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dataset:Dataset.t ->
+    ?destination_conf:string ->
+    ?destination_name:string ->
+    ?enabled:bool ->
+    ?error_message:string ->
+    ?filter_attack_traffic:bool ->
+    ?frequency:Frequency.t ->
+    ?id:int ->
+    ?kind:Kind.t ->
+    ?last_complete:string ->
+    ?last_error:string ->
+    ?logpull_options:string ->
+    ?max_upload_bytes:int ->
+    ?max_upload_interval_seconds:int ->
+    ?max_upload_records:int ->
+    ?name:string ->
+    ?output_options:Output_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)
@@ -319,6 +359,25 @@ Example: [00000000000000000000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dataset:Dataset.t ->
+    destination_conf:string ->
+    ?enabled:bool ->
+    ?filter:string ->
+    ?filter_attack_traffic:bool ->
+    ?frequency:Frequency.t ->
+    ?kind:Kind.t ->
+    ?logpull_options:string ->
+    ?max_upload_bytes:int ->
+    ?max_upload_interval_seconds:int ->
+    ?max_upload_records:int ->
+    ?name:string ->
+    ?output_options:Output_options.t ->
+    ?ownership_challenge:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -378,6 +437,24 @@ Example: [00000000000000000000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destination_conf:string ->
+    ?enabled:bool ->
+    ?filter:string ->
+    ?filter_attack_traffic:bool ->
+    ?frequency:Frequency.t ->
+    ?kind:Kind.t ->
+    ?logpull_options:string ->
+    ?max_upload_bytes:int ->
+    ?max_upload_interval_seconds:int ->
+    ?max_upload_records:int ->
+    ?name:string ->
+    ?output_options:Output_options.t ->
+    ?ownership_challenge:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -386,6 +463,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -433,8 +513,8 @@ Creates a new Logpush job for an account or zone.
 
 val get :
   account_or_zone:List_account_or_zone.t ->
-  job_id:int ->
   account_or_zone_id:string ->
+  job_id:int ->
   unit ->
   Logpush_job.t option Cloudflare_runtime.op
 (** Get Logpush job details.
@@ -449,14 +529,14 @@ Gets the details of a Logpush job.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param job_id Unique id of the job.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param job_id Unique id of the job. *)
 
 val update :
   account_or_zone:List_account_or_zone.t ->
-  job_id:int ->
   account_or_zone_id:string ->
+  job_id:int ->
   body:Update_body.t ->
   unit ->
   Logpush_job.t option Cloudflare_runtime.op
@@ -472,14 +552,14 @@ Updates a Logpush job.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param job_id Unique id of the job.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param job_id Unique id of the job. *)
 
 val delete :
   account_or_zone:List_account_or_zone.t ->
-  job_id:int ->
   account_or_zone_id:string ->
+  job_id:int ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Logpush job.
@@ -494,6 +574,6 @@ Deletes a Logpush job.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param job_id Unique id of the job.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param job_id Unique id of the job. *)

@@ -29,6 +29,16 @@ Example: [SSL Notification Event Policy]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_id:string ->
+    ?email:string ->
+    ?id:string ->
+    ?name:string ->
+    ?token:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response body for the POST unsubscribe endpoint. name and token are not returned. *)
@@ -47,6 +57,9 @@ Example: [0da2b59ef118439d8097bdfb215203c9]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?account_id:string -> ?email:string -> ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

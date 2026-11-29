@@ -11,6 +11,8 @@ module Generate_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.requirement)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~requirement () = { requirement }
 end
 
 module Generate_result_branches_item_item_1_field = struct
@@ -141,6 +143,8 @@ module Generate_result_branches_item_item_1 = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Generate_result_branches_item_item_2_op = struct
@@ -173,6 +177,8 @@ module Generate_result_branches_item_item_2 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Generate_result_branches_item_item_3_field = struct
@@ -248,6 +254,8 @@ module Generate_result_branches_item_item_3 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Generate_result_branches_item_item_4_op = struct
@@ -316,6 +324,8 @@ module Generate_result_branches_item_item_4 = struct
     |> Jsont.Object.mem "value" Generate_result_branches_item_item_4_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Generate_result_branches_item_item_5 = struct
@@ -338,6 +348,8 @@ module Generate_result_branches_item_item_5 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Generate_result_branches_item_item_6_value = struct
@@ -407,6 +419,8 @@ module Generate_result_branches_item_item_6 = struct
     |> Jsont.Object.mem "value" Generate_result_branches_item_item_6_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Generate_result_branches_item_item_7 = struct
@@ -429,6 +443,8 @@ module Generate_result_branches_item_item_7 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Generate_result_branches_item_item = struct
@@ -605,6 +621,19 @@ module Generate_result_intent_clauses_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.techniques)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actors ~attacker_countries ~categories ~cves ~keywords
+      ~target_countries ~target_industries ~techniques () =
+    {
+      actors;
+      attacker_countries;
+      categories;
+      cves;
+      keywords;
+      target_countries;
+      target_industries;
+      techniques;
+    }
 end
 
 module Generate_result_intent_exclusions = struct
@@ -674,6 +703,19 @@ module Generate_result_intent_exclusions = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.techniques)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actors ~attacker_countries ~categories ~cves ~keywords
+      ~target_countries ~target_industries ~techniques () =
+    {
+      actors;
+      attacker_countries;
+      categories;
+      cves;
+      keywords;
+      target_countries;
+      target_industries;
+      techniques;
+    }
 end
 
 module Generate_result_intent = struct
@@ -706,6 +748,9 @@ module Generate_result_intent = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.unsupported_terms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ?exclusions ~indicators ~unsupported_terms () =
+    { clauses; exclusions; indicators; unsupported_terms }
 end
 
 module Generate_result_unresolved_terms_item_reason = struct
@@ -765,6 +810,8 @@ module Generate_result_unresolved_terms_item = struct
     |> Jsont.Object.mem "term" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.term)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~reason ~term () = { reason; term }
 end
 
 module Generate_result = struct
@@ -797,6 +844,9 @@ module Generate_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.unresolved_terms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~branches ~coverage ~intent ~model ~unresolved_terms () =
+    { branches; coverage; intent; model; unresolved_terms }
 end
 
 let generate ~account_id ~body () =

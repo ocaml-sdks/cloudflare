@@ -39,6 +39,18 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:string ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -64,10 +76,19 @@ Example: [ip.src in {10.20.30.40}]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    expression:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Rule_position.t}. *)
-module Rule_position_1 : sig
+module Rule_position_with_index : sig
   type t = {
     index : int option;
         (** Places the rule in the exact position specified by the integer number <POSITION_NUMBER>. Position numbers start with 1. Existing rules in the ruleset from the specified position number onward are shifted one position (no rule is overwritten). *)
@@ -75,10 +96,13 @@ module Rule_position_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?index:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Rule_position.t}. *)
-module Rule_position_2 : sig
+module Rule_position_with_before : sig
   type t = {
     before : string option;
         [@ocaml.doc
@@ -90,10 +114,13 @@ module Rule_position_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?before:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Rule_position.t}. *)
-module Rule_position_3 : sig
+module Rule_position_with_after : sig
   type t = {
     after : string option;
         [@ocaml.doc
@@ -105,14 +132,17 @@ module Rule_position_3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?after:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Reorder the position of a rule *)
 module Rule_position : sig
   type t =
-    | Rule_position_1 of Rule_position_1.t
-    | Rule_position_2 of Rule_position_2.t
-    | Rule_position_3 of Rule_position_3.t
+    | With_index of Rule_position_with_index.t
+    | With_before of Rule_position_with_before.t
+    | With_after of Rule_position_with_after.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -143,6 +173,16 @@ Example: [ip.src in {10.20.30.40}]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    expression:string ->
+    ?position:Rule_position.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -150,8 +190,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
   unit ->
   Rule_result.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List Waiting Room Rules.
@@ -167,8 +207,8 @@ Lists rules for a waiting room.
 @param zone_id Identifier. *)
 
 val create :
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
   body:Create_rule.t ->
   unit ->
   Rule_result.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -183,8 +223,8 @@ Only available for the Waiting Room Advanced subscription. Creates a rule for a 
 @param zone_id Identifier. *)
 
 val update :
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
   body:Create_rule.t list ->
   unit ->
   Rule_result.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -201,9 +241,9 @@ Only available for the Waiting Room Advanced subscription. Replaces all rules fo
 @param zone_id Identifier. *)
 
 val edit :
-  rule_id:string ->
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
+  rule_id:string ->
   body:Patch_rule.t ->
   unit ->
   Rule_result.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -217,14 +257,14 @@ Patches a rule for a waiting room.
 
 {b Plans:} enterprise.
 
-@param rule_id The ID of the rule.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param rule_id The ID of the rule. *)
 
 val delete :
-  rule_id:string ->
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
+  rule_id:string ->
   unit ->
   Rule_result.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Delete Waiting Room Rule.
@@ -237,6 +277,6 @@ Deletes a rule for a waiting room.
 
 {b Plans:} enterprise.
 
-@param rule_id The ID of the rule.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param rule_id The ID of the rule. *)

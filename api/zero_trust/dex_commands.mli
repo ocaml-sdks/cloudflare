@@ -25,6 +25,20 @@ module Get_commands_response_commands_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?completed_date:string ->
+    ?created_date:string ->
+    ?device_id:string ->
+    ?filename:string ->
+    ?id:string ->
+    ?registration_id:string ->
+    ?status:string ->
+    ?type_:string ->
+    ?user_email:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -33,6 +47,9 @@ module Get_commands_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?commands:Get_commands_response_commands_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [command_type] parameter of {!val-list}. *)
@@ -81,6 +98,9 @@ module Create_body_commands_item_args_warp_diag_args : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?test_all_routes:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body_commands_item_args.t}. *)
@@ -95,6 +115,14 @@ module Create_body_commands_item_args_pcap_args : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?max_file_size_mb:float ->
+    ?packet_size_bytes:float ->
+    ?time_limit_min:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [interfaces] member of {!Create_body_commands_item_args_speed_test_args.t}. *)
@@ -125,17 +153,23 @@ module Create_body_commands_item_args_speed_test_args : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?interfaces:
+      Create_body_commands_item_args_speed_test_args_interfaces_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Command arguments. Allowed fields depend on [type]. *)
 module Create_body_commands_item_args : sig
   type t =
-    | Create_body_commands_item_args_warp_diag_args of
-        Create_body_commands_item_args_warp_diag_args.t  (** warp-diag args *)
-    | Create_body_commands_item_args_pcap_args of
-        Create_body_commands_item_args_pcap_args.t  (** pcap args *)
-    | Create_body_commands_item_args_speed_test_args of
-        Create_body_commands_item_args_speed_test_args.t  (** speed-test args *)
+    | Warp_diag_args of Create_body_commands_item_args_warp_diag_args.t
+        (** warp-diag args *)
+    | Pcap_args of Create_body_commands_item_args_pcap_args.t  (** pcap args *)
+    | Speed_test_args of Create_body_commands_item_args_speed_test_args.t
+        (** speed-test args *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -175,6 +209,16 @@ module Create_body_commands_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?args:Create_body_commands_item_args.t ->
+    device_id:string ->
+    ?registration_id:string ->
+    type_:Create_body_commands_item_type.t ->
+    user_email:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -186,6 +230,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : commands:Create_body_commands_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Current status of the command *)
@@ -227,6 +274,17 @@ module Post_commands_response_commands_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?args:string Cloudflare_runtime.String_map.t ->
+    ?device_id:string ->
+    ?id:string ->
+    ?registration_id:string ->
+    ?status:Post_commands_response_commands_item_status.t ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -238,6 +296,9 @@ module Post_commands_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?commands:Post_commands_response_commands_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

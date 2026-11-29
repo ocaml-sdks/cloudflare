@@ -34,6 +34,9 @@ module Get_result = struct
     |> Jsont.Object.mem "value" Origin_max_http_version_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on ~value () =
+    { editable; id; modified_on; value }
 end
 
 module Edit_body = struct
@@ -44,7 +47,11 @@ module Edit_body = struct
     |> Jsont.Object.mem "value" Origin_max_http_version_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
+
+module Edit_result = Get_result
 
 let get ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -72,5 +79,5 @@ let edit ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()

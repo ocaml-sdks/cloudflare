@@ -19,6 +19,9 @@ Example: [ac60d3d0435248289d446cedd870bcf4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : account_app_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_config.t}. *)
@@ -31,13 +34,16 @@ Example: [cloudflare]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : managed_app_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Traffic decision configuration for an app. *)
 module App_config : sig
   type t =
-    | App_config_account_app of App_config_account_app.t  (** Account App *)
-    | App_config_managed_app of App_config_managed_app.t  (** Managed App *)
+    | Account_app of App_config_account_app.t  (** Account App *)
+    | Managed_app of App_config_managed_app.t  (** Managed App *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -47,8 +53,8 @@ end
 (** Request body of {!val-create}. *)
 module App_config_add_single_request : sig
   type t =
-    | App_config_account_app of App_config_account_app.t  (** Account App *)
-    | App_config_managed_app of App_config_managed_app.t  (** Managed App *)
+    | Account_app of App_config_account_app.t  (** Account App *)
+    | Managed_app of App_config_managed_app.t  (** Managed App *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -78,6 +84,16 @@ Example: [cloudflare]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_app_id:string ->
+    ?breakout:bool ->
+    ?managed_app_id:string ->
+    ?preferred_wans:string list ->
+    ?priority:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

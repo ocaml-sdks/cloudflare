@@ -14,6 +14,9 @@ module Category_name_ancestor : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : kind:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [variants] member of {!Category_name.t}. *)
@@ -22,6 +25,9 @@ module Category_name_variant : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> key:string -> ?parent_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list_apis}. *)
@@ -36,6 +42,14 @@ module Category_name : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ancestors:Category_name_ancestor.t list ->
+    name:string ->
+    ?variants:Category_name_variant.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list_applications}. *)
@@ -47,6 +61,9 @@ module Category_application : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

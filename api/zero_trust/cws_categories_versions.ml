@@ -73,6 +73,21 @@ module Category_version_summary = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(bundle_format = "") ?(bundle_hash = "") ?(category_count = 0L)
+      ?(created_at = "") ?(definition_count = 0L) ?(group_count = 0L) ?(id = "")
+      ?(metadata = Cloudflare_runtime.String_map.empty) ?(version = "") () =
+    {
+      bundle_format;
+      bundle_hash;
+      category_count;
+      created_at;
+      definition_count;
+      group_count;
+      id;
+      metadata;
+      version;
+    }
 end
 
 module Bundle_scope = struct
@@ -85,6 +100,8 @@ module Bundle_scope = struct
     |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ~kind () = { id; kind }
 end
 
 module Bundle_group = struct
@@ -125,6 +142,10 @@ module Bundle_group = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scope" Bundle_scope.jsont ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?(id = "") ~kind ?legacy_id ~member_ids ?metadata ~name
+      ~scope () =
+    { description; id; kind; legacy_id; member_ids; metadata; name; scope }
 end
 
 module Bundle_definition = struct
@@ -153,6 +174,8 @@ module Bundle_definition = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.spec)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ?metadata ?name ~spec () = { id; metadata; name; spec }
 end
 
 module Bundle_category = struct
@@ -222,6 +245,20 @@ module Bundle_category = struct
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
   let jsont = Lazy.force self
+
+  let make ?children ~definitions ?description ?(id = "") ~key ~kind ?legacy_id
+      ?metadata ~name () =
+    {
+      children;
+      definitions;
+      description;
+      id;
+      key;
+      kind;
+      legacy_id;
+      metadata;
+      name;
+    }
 end
 
 module Category_bundle = struct
@@ -243,6 +280,8 @@ module Category_bundle = struct
     |> Jsont.Object.mem "root" Bundle_category.jsont ~enc:(fun (r : t) ->
         r.root)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(format = "") ?groups ~root () = { format; groups; root }
 end
 
 module Category_version = struct
@@ -315,6 +354,23 @@ module Category_version = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bundle ?(bundle_format = "") ?(bundle_hash = "")
+      ?(category_count = 0L) ?(created_at = "") ?(definition_count = 0L)
+      ?(group_count = 0L) ?(id = "")
+      ?(metadata = Cloudflare_runtime.String_map.empty) ?(version = "") () =
+    {
+      bundle;
+      bundle_format;
+      bundle_hash;
+      category_count;
+      created_at;
+      definition_count;
+      group_count;
+      id;
+      metadata;
+      version;
+    }
 end
 
 let list ~application_key ?cursor ?per_page () =

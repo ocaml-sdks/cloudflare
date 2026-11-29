@@ -73,6 +73,21 @@ module Commands_devices_response_devices_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?device_id ?device_name ?eligible ?ineligible_reason ?person_email
+      ?platform ?registration_id ?status ?timestamp ?version () =
+    {
+      device_id;
+      device_name;
+      eligible;
+      ineligible_reason;
+      person_email;
+      platform;
+      registration_id;
+      status;
+      timestamp;
+      version;
+    }
 end
 
 module Commands_devices_response = struct
@@ -87,6 +102,8 @@ module Commands_devices_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.devices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?devices () = { devices }
 end
 
 let list ~account_id ~page ~per_page ?search () =

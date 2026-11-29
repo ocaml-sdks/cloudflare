@@ -29,6 +29,9 @@ module Request_asset_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?description ?file_type ~id ~name () =
+    { created; description; file_type; id; name }
 end
 
 module Create_body = struct
@@ -37,6 +40,8 @@ module Create_body = struct
   let to_parts (r : t) =
     Stdlib.List.concat
       [ (match r.source with Some v -> [ ("source", v) ] | None -> []) ]
+
+  let make ?source () = { source }
 end
 
 let create ~account_id ~request_id ~body () =

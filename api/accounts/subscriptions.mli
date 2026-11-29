@@ -18,6 +18,9 @@ module Subscription_v2_app : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?install_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Component_value_kind : sig
@@ -74,6 +77,17 @@ Example: [20]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default:float ->
+    ?display_name:string ->
+    ?kind:Component_value_kind.t ->
+    ?name:string ->
+    ?price:float ->
+    ?value:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How often the subscription is renewed automatically. *)
@@ -129,6 +143,18 @@ Example: [[]]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?currency:string ->
+    ?externally_managed:bool ->
+    ?id:string ->
+    ?is_contract:bool ->
+    ?public_name:string ->
+    ?scope:string ->
+    ?sets:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The state that the subscription is in. *)
@@ -167,6 +193,9 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -214,6 +243,22 @@ Example: [Paid]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app:Subscription_v2_app.t ->
+    ?component_values:Component_value.t list ->
+    ?currency:string ->
+    ?current_period_end:string ->
+    ?current_period_start:string ->
+    ?frequency:Frequency.t ->
+    ?id:string ->
+    ?price:float ->
+    ?rate_plan:Rate_plan.t ->
+    ?state:State.t ->
+    ?zone:Zone.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_bulk}. *)
@@ -227,6 +272,15 @@ module Create_bulk_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?coupon_code:string ->
+    ?payment_hold_id:int64 ->
+    ?subscriptions:Subscription_v2.t list ->
+    ?user_is_on_session:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_by_identifier}. *)
@@ -274,6 +328,22 @@ Example: [Paid]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app:Subscription_v2_app.t ->
+    ?component_values:Component_value.t list ->
+    ?currency:string ->
+    ?current_period_end:string ->
+    ?current_period_start:string ->
+    ?frequency:Frequency.t ->
+    ?id:string ->
+    ?price:float ->
+    ?rate_plan:Rate_plan.t ->
+    ?state:State.t ->
+    ?zone:Zone.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create_bulk}. *)
@@ -285,6 +355,13 @@ module Create_bulk_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_secrets:string list ->
+    ?subscriptions:Subscription.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-cancel_delayed_downgrade}. *)
@@ -296,6 +373,9 @@ module Cancel_delayed_downgrade_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?subscription_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-cancel_delayed_downgrade}. *)
@@ -320,6 +400,9 @@ Example: [506e3185e9c882d175a2d0cb0093d9f2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?subscription_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_cancel_reason}. *)
@@ -334,6 +417,16 @@ module Cancel_reason : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?other:string ->
+    ?reason_code:string list ->
+    ?submitted:string ->
+    ?subscription_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_cancel_reason}. *)
@@ -345,6 +438,9 @@ module Cancel_reason_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?other:string -> ?reason_code:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get}. *)
@@ -404,8 +500,8 @@ Cancels pending delayed downgrades for the specified subscriptions.
 @param account_id Identifier *)
 
 val get_by_identifier :
-  subscription_identifier:string ->
   account_id:string ->
+  subscription_identifier:string ->
   unit ->
   Subscription.t Cloudflare_runtime.op
 (** Get Subscription.
@@ -418,13 +514,13 @@ Gets an account subscription by identifier.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param subscription_identifier Subscription identifier tag.
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param subscription_identifier Subscription identifier tag. *)
 
 val update :
-  subscription_identifier:string ->
   account_id:string ->
+  subscription_identifier:string ->
   body:Subscription_v2.t ->
   unit ->
   Subscription.t Cloudflare_runtime.op
@@ -438,13 +534,13 @@ Updates an account subscription.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param subscription_identifier Subscription identifier tag.
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param subscription_identifier Subscription identifier tag. *)
 
 val delete :
-  subscription_identifier:string ->
   account_id:string ->
+  subscription_identifier:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Subscription.
@@ -455,13 +551,13 @@ Deletes an account's subscription.
 
 {b Accepted API token permissions} (at least one required){b :} Billing Write.
 
-@param subscription_identifier Subscription identifier tag.
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param subscription_identifier Subscription identifier tag. *)
 
 val append :
-  subscription_identifier:string ->
   account_id:string ->
+  subscription_identifier:string ->
   body:Subscription_v2.t ->
   unit ->
   Subscription.t Cloudflare_runtime.op
@@ -475,13 +571,13 @@ Smartly applies the incoming subscription into the lifecycle of the subscription
 
 {b Plans:} business, enterprise, free, pro.
 
-@param subscription_identifier Subscription identifier tag.
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param subscription_identifier Subscription identifier tag. *)
 
 val get_cancel_reason :
-  subscription_identifier:string ->
   account_id:string ->
+  subscription_identifier:string ->
   unit ->
   Cancel_reason.t Cloudflare_runtime.op
 (** Get Cancel Reason.
@@ -492,13 +588,13 @@ Gets the cancellation reason for an account subscription.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param subscription_identifier Subscription identifier tag.
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param subscription_identifier Subscription identifier tag. *)
 
 val create_cancel_reason :
-  subscription_identifier:string ->
   account_id:string ->
+  subscription_identifier:string ->
   body:Cancel_reason_request.t ->
   unit ->
   Cancel_reason.t Cloudflare_runtime.op
@@ -512,9 +608,9 @@ Records a cancellation reason for an account subscription.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param subscription_identifier Subscription identifier tag.
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param subscription_identifier Subscription identifier tag. *)
 
 val get :
   account_or_zone:Get_account_or_zone.t ->

@@ -24,6 +24,9 @@ Example: [events]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> namespace:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains table with metadata. *)
@@ -44,6 +47,17 @@ module Table_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    identifier:Table_identifier.t ->
+    ?location:string ->
+    ?metadata_location:string ->
+    table_uuid:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the list of tables with optional pagination. *)
@@ -67,6 +81,15 @@ Example: [MSYxNzU5NzU2MTI4NTU2Njk2JjAxOTliOWEzLTkxMmUtN2ZhMS05YzllLTg5MTAxMGQzYT
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?details:Table_details.t list ->
+    identifiers:Table_identifier.t list ->
+    ?next_page_token:string ->
+    ?table_uuids:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Single-table detail response wrapping standard Iceberg [TableMetadata] with snapshot-pruning counters. *)
@@ -98,6 +121,17 @@ Example: [122113]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    identifier:Table_identifier.t ->
+    metadata:Jsont.json ->
+    ?metadata_location:string ->
+    returned_snapshots:int ->
+    table_uuid:string ->
+    total_snapshots:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

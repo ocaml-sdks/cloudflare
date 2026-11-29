@@ -18,6 +18,9 @@ module List_result_asn_info_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : asn:int -> ?country:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!List_result.t}. *)
@@ -31,6 +34,15 @@ module List_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?data_time:string ->
+    ?effective_collector:string ->
+    ?query_time:string ->
+    stale:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [paths] member of {!List_result.t}. *)
@@ -44,6 +56,15 @@ module List_result_paths_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    collectors:string list ->
+    paths_count:int ->
+    peers_count:int ->
+    segment:int list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -61,6 +82,15 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?asn_info:List_result_asn_info_value.t Cloudflare_runtime.String_map.t ->
+    collectors:string list ->
+    meta:List_result_meta.t ->
+    paths:List_result_paths_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Address family of the observed paths. Defaults to IPv4. *)

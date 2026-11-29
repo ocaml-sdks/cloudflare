@@ -117,6 +117,15 @@ module Filter_leaf : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    operation:Filter_leaf_operation.t ->
+    type_:Filter_leaf_type.t ->
+    ?value:Filter_leaf_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module rec Filter_node_Group : sig
@@ -127,6 +136,13 @@ module rec Filter_node_Group : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    filter_combination:Keys_body_filters_item_Group_filter_combination.t ->
+    filters:Filter_node.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [kind = \"group\"] in {!Filter_node.t}."]
 
@@ -143,6 +159,9 @@ and Filter_node : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : kind:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Keys_body_filters_item_Group : sig
@@ -153,6 +172,13 @@ module Keys_body_filters_item_Group : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    filter_combination:Keys_body_filters_item_Group_filter_combination.t ->
+    filters:Filter_node.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [kind = \"group\"] in {!Keys_body_filters_item.t}."]
@@ -170,6 +196,9 @@ module Keys_body_filters_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : kind:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The text or pattern to search for. *)
@@ -197,6 +226,14 @@ module Keys_body_key_needle : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?is_regex:bool ->
+    ?match_case:bool ->
+    value:Keys_body_key_needle_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Search for a specific substring in any of the events *)
@@ -212,6 +249,14 @@ module Keys_body_needle : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?is_regex:bool ->
+    ?match_case:bool ->
+    value:Keys_body_key_needle_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-keys}. *)
@@ -233,6 +278,18 @@ module Keys_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?datasets:string list ->
+    ?filters:Keys_body_filters_item.t list ->
+    ?from:float ->
+    ?key_needle:Keys_body_key_needle.t ->
+    ?limit:float ->
+    ?needle:Keys_body_needle.t ->
+    ?to_:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Keys_result_item.t}. *)
@@ -263,6 +320,14 @@ module Keys_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    last_seen_at:float ->
+    type_:Keys_result_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Set a flag to describe how to combine the filters on the query. *)
@@ -296,6 +361,14 @@ module Live_tail_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?filter_combination:Live_tail_body_filter_combination.t ->
+    ?filters:Keys_body_filters_item.t list ->
+    ?script_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-live_tail}. *)
@@ -307,6 +380,9 @@ module Live_tail_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ws_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-heartbeat}. *)
@@ -315,6 +391,9 @@ module Heartbeat_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?script_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controls the SQL shape and response payload for the 'calculations' view. Omitted or 'timeseries_and_aggregate': current behaviour — both the time-series and aggregate queries. 'timeseries': time-series only. 'aggregate': aggregate only. 'distribution': a bucketed 2D histogram (time × value buckets) returned in 'distribution' instead of 'calculations'. 'distribution' is not compatible with 'compare' — combining them returns a 400. *)
@@ -403,6 +482,15 @@ module Query_body_parameters_calculations_item_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alias:string ->
+    ?key:string ->
+    ?key_type:Query_body_parameters_calculations_item_1_key_type.t ->
+    operator:Query_body_parameters_calculations_item_1_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregation operator to apply. Examples: count, avg, sum, min, max, median, p90, p95, p99, uniq, stddev, variance. *)
@@ -471,6 +559,15 @@ module Query_body_parameters_calculations_item_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alias:string ->
+    key:string ->
+    ?key_type:Query_body_parameters_calculations_item_1_key_type.t ->
+    operator:Query_body_parameters_calculations_item_2_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [calculations] member of {!Query_body_parameters.t}. *)
@@ -534,6 +631,13 @@ module Query_body_parameters_group_bys_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    type_:Query_body_parameters_group_bys_item_type.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Numeric comparison operator: eq, neq, gt, gte, lt, lte. *)
@@ -570,6 +674,14 @@ module Query_body_parameters_havings_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    operation:Query_body_parameters_havings_item_operation.t ->
+    value:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Full-text search expression applied across all event fields. Matches events containing the specified text. *)
@@ -585,6 +697,14 @@ module Query_body_parameters_needle : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?is_regex:bool ->
+    ?match_case:bool ->
+    value:Keys_body_key_needle_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sort direction: 'asc' for ascending, 'desc' for descending. *)
@@ -615,6 +735,10 @@ module Query_body_parameters_order_by : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?order:Query_body_parameters_order_by_order.t -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Query parameters defining what data to retrieve — filters, calculations, group-bys, and ordering. In practice this should always be provided for ad-hoc queries. Only omit when executing a previously saved query by queryId. Use the keys and values endpoints to discover available fields before building filters. *)
@@ -644,6 +768,20 @@ Example: [[]]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?calculations:Query_body_parameters_calculations_item.t list ->
+    ?datasets:string list ->
+    ?filter_combination:Query_body_parameters_filter_combination.t ->
+    ?filters:Keys_body_filters_item.t list ->
+    ?group_bys:Query_body_parameters_group_bys_item.t list ->
+    ?havings:Query_body_parameters_havings_item.t list ->
+    ?limit:int ->
+    ?needle:Query_body_parameters_needle.t ->
+    ?order_by:Query_body_parameters_order_by.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Timeframe for the query using Unix timestamps in milliseconds. 'from' must be earlier than 'to'. Narrower timeframes produce faster responses and more specific results. *)
@@ -657,6 +795,9 @@ module Query_body_timeframe : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : from:int64 -> to_:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controls the shape of the response. 'events': individual log lines matching the query. 'calculations': aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. 'invocations': events grouped by request ID. 'traces': distributed trace summaries. 'agents': agent-specific trace summaries. *)
@@ -717,6 +858,26 @@ module Query_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?chart:bool ->
+    ?chart_type:Query_body_chart_type.t ->
+    ?compare:bool ->
+    ?distribution_scale:Query_body_distribution_scale.t ->
+    ?dry:bool ->
+    ?granularity:float ->
+    ?ignore_series:bool ->
+    ?limit:float ->
+    ?offset:string ->
+    ?offset_by:float ->
+    ?offset_direction:string ->
+    ?parameters:Query_body_parameters.t ->
+    query_id:string ->
+    timeframe:Query_body_timeframe.t ->
+    ?view:Query_body_view.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Observed run status. *)
@@ -769,6 +930,27 @@ module Query_results_agents_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?agent_id:string ->
+    ?agent_name:string ->
+    ?conversation_id:string ->
+    errors:string list ->
+    id:string ->
+    ?input_tokens:float ->
+    models:string list ->
+    ?output_tokens:float ->
+    providers:string list ->
+    services:string list ->
+    spans:float ->
+    status:Query_results_agents_item_status.t ->
+    trace_duration_ms:float ->
+    trace_end_ms:float ->
+    trace_id:string ->
+    trace_start_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Query_results_calculations_item_aggregates_item_groups_item.t}. *)
@@ -792,6 +974,13 @@ module Query_results_calculations_item_aggregates_item_groups_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    value:Query_results_calculations_item_aggregates_item_groups_item_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [aggregates] member of {!Query_results_calculations_item.t}. *)
@@ -813,6 +1002,16 @@ module Query_results_calculations_item_aggregates_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float ->
+    ?groups:Query_results_calculations_item_aggregates_item_groups_item.t list ->
+    interval:float ->
+    sample_interval:float ->
+    value:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Query_results_calculations_item_series_item.t}. *)
@@ -836,6 +1035,18 @@ module Query_results_calculations_item_series_item_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float ->
+    ?first_seen:string ->
+    ?groups:Query_results_calculations_item_aggregates_item_groups_item.t list ->
+    interval:float ->
+    ?last_seen:string ->
+    sample_interval:float ->
+    value:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [series] member of {!Query_results_calculations_item.t}. *)
@@ -847,6 +1058,13 @@ module Query_results_calculations_item_series_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Query_results_calculations_item_series_item_data_item.t list ->
+    time:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [calculations] member of {!Query_results.t}. *)
@@ -860,6 +1078,15 @@ module Query_results_calculations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    aggregates:Query_results_calculations_item_aggregates_item.t list ->
+    ?alias:string ->
+    calculation:string ->
+    series:Query_results_calculations_item_series_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Bucketing scheme used to derive the boundaries. 'log' produces geometric edges; 'linear' produces fixed-width edges. *)
@@ -896,6 +1123,16 @@ module Distribution_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bins:string list ->
+    bucket_boundaries:float list ->
+    bucket_mode:Distribution_result_bucket_mode.t ->
+    buckets:string list ->
+    matrix:float list list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** OpenTelemetry span status. Present only on spans. [unset] when the span did not set a status, including spans recorded before status was captured. *)
@@ -991,6 +1228,49 @@ module Telemetry_event_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account:string ->
+    ?cloud_service:string ->
+    ?cold_start:int ->
+    ?cost:int ->
+    ?duration:int ->
+    ?end_time:int ->
+    ?end_time_ns:string ->
+    ?error:string ->
+    ?error_template:string ->
+    ?event_size:int ->
+    ?fingerprint:string ->
+    id:string ->
+    ?level:string ->
+    ?message:string ->
+    ?message_template:string ->
+    ?metric_name:string ->
+    ?origin:string ->
+    ?parent_span_id:string ->
+    ?provider:string ->
+    ?ray_id:string ->
+    ?region:string ->
+    ?request_id:string ->
+    ?service:string ->
+    ?span_id:string ->
+    ?span_name:string ->
+    ?span_status:Telemetry_event_metadata_span_status.t ->
+    ?span_status_message:string ->
+    ?stack_id:string ->
+    ?start_time:int ->
+    ?start_time_ns:string ->
+    ?status_code:int ->
+    ?timestamp_ns:string ->
+    ?trace_duration:int ->
+    ?trace_id:string ->
+    ?transaction_name:string ->
+    ?trigger:string ->
+    ?type_:string ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [eventType] member of {!Telemetry_event_workers_1.t}. *)
@@ -1043,6 +1323,9 @@ module Telemetry_event_workers_1_gateway : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : request_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [preview] member of {!Telemetry_event_workers_1.t}. *)
@@ -1051,6 +1334,9 @@ module Telemetry_event_workers_1_preview : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?name:string -> ?slug:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [scriptVersion] member of {!Telemetry_event_workers_1.t}. *)
@@ -1059,6 +1345,9 @@ module Telemetry_event_workers_1_script_version : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?message:string -> ?tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Telemetry_event_workers.t}. *)
@@ -1082,22 +1371,46 @@ module Telemetry_event_workers_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?durable_object_id:string ->
+    ?entrypoint:string ->
+    ?event:Jsont.json ->
+    event_type:Telemetry_event_workers_1_event_type.t ->
+    ?execution_model:Telemetry_event_workers_1_execution_model.t ->
+    ?gateway:Telemetry_event_workers_1_gateway.t ->
+    ?outcome:string ->
+    ?preview:Telemetry_event_workers_1_preview.t ->
+    ?request_id:string ->
+    script_name:string ->
+    ?script_version:Telemetry_event_workers_1_script_version.t ->
+    ?span_id:string ->
+    ?trace_id:string ->
+    ?truncated:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [diagnosticsChannelEvents] member of {!Telemetry_event_workers_2.t}. *)
-module Telemetry_event_workers_2_diagnostics_channel_events_item : sig
+(** Type of the [diagnosticsChannelEvents] member of {!Telemetry_event_workers_with_cpu_time_ms.t}. *)
+module Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item : sig
   type t = { channel : string; message : string; timestamp : float }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : channel:string -> message:string -> timestamp:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Telemetry_event_workers.t}. *)
-module Telemetry_event_workers_2 : sig
+module Telemetry_event_workers_with_cpu_time_ms : sig
   type t = {
     cpu_time_ms : float;
     diagnostics_channel_events :
-      Telemetry_event_workers_2_diagnostics_channel_events_item.t list option;
+      Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item.t
+      list
+      option;
     dispatch_namespace : string option;
     durable_object_id : string option;
     entrypoint : string option;
@@ -1118,13 +1431,38 @@ module Telemetry_event_workers_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cpu_time_ms:float ->
+    ?diagnostics_channel_events:
+      Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item.t
+      list ->
+    ?dispatch_namespace:string ->
+    ?durable_object_id:string ->
+    ?entrypoint:string ->
+    ?event:Jsont.json ->
+    event_type:Telemetry_event_workers_1_event_type.t ->
+    ?execution_model:Telemetry_event_workers_1_execution_model.t ->
+    ?gateway:Telemetry_event_workers_1_gateway.t ->
+    outcome:string ->
+    ?preview:Telemetry_event_workers_1_preview.t ->
+    ?request_id:string ->
+    script_name:string ->
+    ?script_version:Telemetry_event_workers_1_script_version.t ->
+    ?span_id:string ->
+    ?trace_id:string ->
+    ?truncated:bool ->
+    wall_time_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Cloudflare Workers event information that enriches your logs for identifying and debugging issues. *)
 module Telemetry_event_workers : sig
   type t =
     | Telemetry_event_workers_1 of Telemetry_event_workers_1.t
-    | Telemetry_event_workers_2 of Telemetry_event_workers_2.t
+    | With_cpu_time_ms of Telemetry_event_workers_with_cpu_time_ms.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -1160,6 +1498,17 @@ module Telemetry_event : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?containers:Jsont.json ->
+    metadata:Telemetry_event_metadata.t ->
+    ?workers:Telemetry_event_workers.t ->
+    dataset:string ->
+    source:Telemetry_event_source.t ->
+    timestamp:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [fields] member of {!Query_results_events.t}. *)
@@ -1171,6 +1520,9 @@ module Query_results_events_fields_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [aggregates] member of {!Query_results_events_series_item_data_item.t}. *)
@@ -1185,6 +1537,16 @@ module Query_results_events_series_item_data_item_aggregates : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:int ->
+    ?first_seen:string ->
+    interval:float ->
+    ?last_seen:string ->
+    ?bin:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [data] member of {!Query_results_events_series_item.t}. *)
@@ -1209,6 +1571,19 @@ module Query_results_events_series_item_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    aggregates:Query_results_events_series_item_data_item_aggregates.t ->
+    count:float ->
+    ?errors:float ->
+    ?groups:
+      Query_results_calculations_item_aggregates_item_groups_item_value.t
+      Cloudflare_runtime.String_map.t ->
+    interval:float ->
+    sample_interval:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [series] member of {!Query_results_events.t}. *)
@@ -1220,6 +1595,13 @@ module Query_results_events_series_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Query_results_events_series_item_data_item.t list ->
+    time:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Individual event results. Present when the query view is 'events'. Contains the matching log lines and their metadata. *)
@@ -1237,6 +1619,15 @@ module Query_results_events : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?count:float ->
+    ?events:Telemetry_event.t list ->
+    ?fields:Query_results_events_fields_item.t list ->
+    ?series:Query_results_events_series_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [keyType] member of {!Query_run_query_parameters_calculations_item_1.t}. *)
@@ -1285,6 +1676,15 @@ module Query_run_query_parameters_calculations_item_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alias:string ->
+    ?key:string ->
+    ?key_type:Query_run_query_parameters_calculations_item_1_key_type.t ->
+    operator:Query_run_query_parameters_calculations_item_1_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [operator] member of {!Query_run_query_parameters_calculations_item_2.t}. *)
@@ -1349,6 +1749,15 @@ module Query_run_query_parameters_calculations_item_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alias:string ->
+    key:string ->
+    ?key_type:Query_run_query_parameters_calculations_item_1_key_type.t ->
+    operator:Query_run_query_parameters_calculations_item_2_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [calculations] member of {!Query_run_query_parameters.t}. *)
@@ -1392,6 +1801,13 @@ module Query_run_query_parameters_group_bys_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    type_:Query_run_query_parameters_calculations_item_1_key_type.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [operation] member of {!Query_run_query_parameters_havings_item.t}. *)
@@ -1425,6 +1841,14 @@ module Query_run_query_parameters_havings_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    operation:Query_run_query_parameters_havings_item_operation.t ->
+    value:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Query_run_query_parameters_needle.t}. *)
@@ -1449,6 +1873,14 @@ module Query_run_query_parameters_needle : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?is_regex:bool ->
+    ?match_case:bool ->
+    value:Query_run_query_parameters_needle_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Set the order of the results *)
@@ -1478,6 +1910,13 @@ module Query_run_query_parameters_order_by : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?order:Query_run_query_parameters_order_by_order.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [parameters] member of {!Query_run_query.t}. *)
@@ -1507,6 +1946,20 @@ Example: [[]]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?calculations:Query_run_query_parameters_calculations_item.t list ->
+    ?datasets:string list ->
+    ?filter_combination:Query_run_query_parameters_filter_combination.t ->
+    ?filters:Filter_node.t list ->
+    ?group_bys:Query_run_query_parameters_group_bys_item.t list ->
+    ?havings:Query_run_query_parameters_havings_item.t list ->
+    ?limit:int ->
+    ?needle:Query_run_query_parameters_needle.t ->
+    ?order_by:Query_run_query_parameters_order_by.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A saved query definition with its parameters, metadata, and ownership information. *)
@@ -1525,6 +1978,20 @@ module Query_run_query : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    adhoc:bool ->
+    created:string ->
+    created_by:string ->
+    ?description:string ->
+    id:string ->
+    name:string ->
+    parameters:Query_run_query_parameters.t ->
+    updated:string ->
+    updated_by:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Query performance statistics from the database (does not include network latency). *)
@@ -1540,6 +2007,15 @@ module Query_run_statistics : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?abr_level:float ->
+    bytes_read:float ->
+    elapsed:float ->
+    rows_read:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Current execution status of the query run. *)
@@ -1570,6 +2046,9 @@ module Query_run_timeframe : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : from:int64 -> to_:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Represents a single execution of a query against Workers Observability data, including the query definition, execution status, and performance statistics. *)
@@ -1597,6 +2076,22 @@ module Query_run : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    ?created:string ->
+    dry:bool ->
+    granularity:float ->
+    id:string ->
+    query:Query_run_query.t ->
+    ?statistics:Query_run_statistics.t ->
+    status:Query_run_status.t ->
+    timeframe:Query_run_timeframe.t ->
+    ?updated:string ->
+    user_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Query performance statistics from the database. Includes execution time, rows scanned, and bytes read. Does not include network latency. *)
@@ -1612,6 +2107,15 @@ module Performance_information : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?abr_level:float ->
+    bytes_read:float ->
+    elapsed:float ->
+    rows_read:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [traces] member of {!Query_results.t}. *)
@@ -1637,6 +2141,20 @@ module Query_results_traces_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?errors:string list ->
+    root_span_name:string ->
+    root_transaction_name:string ->
+    service:string list ->
+    spans:float ->
+    trace_duration_ms:float ->
+    trace_end_ms:float ->
+    trace_id:string ->
+    trace_start_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Complete results of a query run. The populated fields depend on the requested view type (events, calculations, invocations, traces, or agents). *)
@@ -1664,6 +2182,20 @@ module Query_results : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?agents:Query_results_agents_item.t list ->
+    ?calculations:Query_results_calculations_item.t list ->
+    ?compare:Query_results_calculations_item.t list ->
+    ?distribution:Distribution_result.t ->
+    ?events:Query_results_events.t ->
+    ?invocations:Telemetry_event.t list Cloudflare_runtime.String_map.t ->
+    run:Query_run.t ->
+    statistics:Performance_information.t ->
+    ?traces:Query_results_traces_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Full-text search expression to match events containing the specified text or pattern. *)
@@ -1679,6 +2211,14 @@ module Values_body_needle : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?is_regex:bool ->
+    ?match_case:bool ->
+    value:Keys_body_key_needle_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [timeframe] member of {!Values_body.t}. *)
@@ -1687,6 +2227,9 @@ module Values_body_timeframe : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : from:float -> to_:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-values}. *)
@@ -1705,6 +2248,18 @@ module Values_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    datasets:string list ->
+    ?filters:Keys_body_filters_item.t list ->
+    key:string ->
+    ?limit:float ->
+    ?needle:Values_body_needle.t ->
+    timeframe:Values_body_timeframe.t ->
+    type_:Keys_result_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-values}. *)
@@ -1718,6 +2273,15 @@ module Values_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset:string ->
+    key:string ->
+    type_:Keys_result_item_type.t ->
+    value:Query_results_calculations_item_aggregates_item_groups_item_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

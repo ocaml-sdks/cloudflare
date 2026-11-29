@@ -38,6 +38,8 @@ module Device_dex_test_schemas_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.method_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~host ~kind ?method_ () = { host; kind; method_ }
 end
 
 module Dex_targeted_test = struct
@@ -60,6 +62,8 @@ module Dex_targeted_test = struct
     |> Jsont.Object.mem "test_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.test_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~enabled ~name ~test_id () = { data; enabled; name; test_id }
 end
 
 module Dex_rule = struct
@@ -105,6 +109,10 @@ module Dex_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~id ~match_ ~name ?targeted_tests
+      ?updated_at () =
+    { created_at; description; id; match_; name; targeted_tests; updated_at }
 end
 
 module List_rules_response = struct
@@ -117,6 +125,8 @@ module List_rules_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?rules () = { rules }
 end
 
 module List_sort_order = struct
@@ -162,6 +172,8 @@ module Create_rule_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~match_ ~name () = { description; match_; name }
 end
 
 module Patch_rule_body = struct
@@ -184,6 +196,8 @@ module Patch_rule_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?match_ ?name () = { description; match_; name }
 end
 
 let list ~account_id ~page ~per_page ?sort_order ?sort_by ?name () =

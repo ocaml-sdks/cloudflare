@@ -42,6 +42,15 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    editable:bool ->
+    id:string ->
+    ?modified_on:string ->
+    value:Cache_reserve_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -53,7 +62,13 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Cache_reserve_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** The current state of the Cache Reserve Clear operation. *)
 module Cache_reserve_clear_state : sig
@@ -99,7 +114,20 @@ Example: [In-progress]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?modified_on:string ->
+    ?end_ts:string ->
+    start_ts:string ->
+    state:Cache_reserve_clear_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Clear_result = Status_result
+(** Response of {!val-clear}. *)
 
 (** {1 Operations}
 
@@ -122,7 +150,7 @@ val edit :
   zone_id:string ->
   body:Edit_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Change Cache Reserve setting.
 
 Increase cache lifetimes by automatically storing all cacheable files into Cloudflare's persistent object storage buckets. Requires Cache Reserve subscription. Note: using Tiered Cache with Cache Reserve is highly recommended to reduce Reserve operations costs. See the {{:https://developers.cloudflare.com/cache/about/cache-reserve} developer docs} for more information.
@@ -148,7 +176,7 @@ You can use Cache Reserve Clear to clear your Cache Reserve, but you must first 
 
 @param zone_id Identifier. *)
 
-val clear : zone_id:string -> unit -> Status_result.t Cloudflare_runtime.op
+val clear : zone_id:string -> unit -> Clear_result.t Cloudflare_runtime.op
 (** Start Cache Reserve Clear.
 
 You can use Cache Reserve Clear to clear your Cache Reserve, but you must first disable Cache Reserve. In most cases, this will be accomplished within 24 hours. You cannot re-enable Cache Reserve while this process is ongoing. Keep in mind that you cannot undo or cancel this operation.

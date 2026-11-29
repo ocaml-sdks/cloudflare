@@ -19,6 +19,9 @@ module Basic_auth_secret_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?created_at:string -> ?expires_at:string -> ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sort direction (default: asc) *)
@@ -49,6 +52,9 @@ module Create_basic_auth_secret_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?expires_at:string -> password:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -57,6 +63,9 @@ module Deleted_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

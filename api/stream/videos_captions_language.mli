@@ -46,6 +46,15 @@ Example: [tr]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?generated:bool ->
+    ?label:string ->
+    ?language:string ->
+    ?status:Caption_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-upload}.
@@ -61,6 +70,9 @@ The WebVTT file containing the caption or subtitle content. *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make : file:Cloudflare_runtime.Multipart.file -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -68,9 +80,9 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  language:string ->
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
+  language:string ->
   unit ->
   Captions.t Cloudflare_runtime.op
 (** List captions or subtitles for a provided language.
@@ -81,16 +93,16 @@ Lists the captions or subtitles for provided language.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
 
-@param language The language tag in BCP 47 format.
+@param account_id Identifier.
 
 @param identifier A Cloudflare-generated unique identifier for a media item.
 
-@param account_id Identifier. *)
+@param language The language tag in BCP 47 format. *)
 
 val upload :
-  language:string ->
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
+  language:string ->
   body:Upload_body.t ->
   unit ->
   Captions.t Cloudflare_runtime.op
@@ -102,16 +114,16 @@ Uploads the caption or subtitle file to the endpoint for a specific BCP47 langua
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
-@param language The language tag in BCP 47 format.
+@param account_id Identifier.
 
 @param identifier A Cloudflare-generated unique identifier for a media item.
 
-@param account_id Identifier. *)
+@param language The language tag in BCP 47 format. *)
 
 val delete :
-  language:string ->
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
+  language:string ->
   unit ->
   string Cloudflare_runtime.op
 (** Delete captions or subtitles.
@@ -122,16 +134,16 @@ Removes the captions or subtitles from a video.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
-@param language The language tag in BCP 47 format.
+@param account_id Identifier.
 
 @param identifier A Cloudflare-generated unique identifier for a media item.
 
-@param account_id Identifier. *)
+@param language The language tag in BCP 47 format. *)
 
 val generate :
-  language:string ->
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
+  language:string ->
   unit ->
   Captions.t Cloudflare_runtime.op
 (** Generate captions or subtitles for a provided language via AI.
@@ -140,11 +152,11 @@ Generate captions or subtitles for provided language via AI.
 
 {b Request:} [POST /accounts/{account_id}/stream/{identifier}/captions/{language}/generate]
 
-@param language The language tag in BCP 47 format.
+@param account_id Identifier.
 
 @param identifier A Cloudflare-generated unique identifier for a media item.
 
-@param account_id Identifier. *)
+@param language The language tag in BCP 47 format. *)
 
 (** {1 Subgroups} *)
 

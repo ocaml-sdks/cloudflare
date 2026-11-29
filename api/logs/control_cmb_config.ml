@@ -16,6 +16,9 @@ module Cmb_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.regions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_out_of_region_access ?regions () =
+    { allow_out_of_region_access; regions }
 end
 
 let get ~account_id () =

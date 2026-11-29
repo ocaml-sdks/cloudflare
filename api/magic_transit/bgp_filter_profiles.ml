@@ -56,6 +56,10 @@ module Bgp_filter_profile = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ~description ?(id = "") ~match_action ?modified_on ~name
+      ~targets () =
+    { created_on; description; id; match_action; modified_on; name; targets }
 end
 
 module Create_bgp_filter_profile_request = struct
@@ -82,6 +86,9 @@ module Create_bgp_filter_profile_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~match_action ~name ~targets () =
+    { description; match_action; name; targets }
 end
 
 module Update_bgp_filter_profile_request = struct
@@ -111,6 +118,9 @@ module Update_bgp_filter_profile_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?match_action ?name ?targets () =
+    { description; match_action; name; targets }
 end
 
 let list ~account_id () =

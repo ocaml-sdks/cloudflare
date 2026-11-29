@@ -17,6 +17,9 @@ module Dns_firewall_reverse_dns_response_with_ptr : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ptr:string Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -28,6 +31,9 @@ module Dns_firewall_reverse_dns_patch : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ptr:string Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -35,8 +41,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  dns_firewall_id:string ->
   account_id:string ->
+  dns_firewall_id:string ->
   unit ->
   Dns_firewall_reverse_dns_response_with_ptr.t Cloudflare_runtime.op
 (** Show DNS Firewall Cluster Reverse DNS.
@@ -49,13 +55,13 @@ Show reverse DNS configuration (PTR records) for a DNS Firewall cluster
 
 {b Plans:} enterprise.
 
-@param dns_firewall_id Identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param dns_firewall_id Identifier. *)
 
 val edit :
-  dns_firewall_id:string ->
   account_id:string ->
+  dns_firewall_id:string ->
   body:Dns_firewall_reverse_dns_patch.t ->
   unit ->
   Dns_firewall_reverse_dns_response_with_ptr.t Cloudflare_runtime.op
@@ -69,6 +75,6 @@ Update reverse DNS configuration (PTR records) for a DNS Firewall cluster
 
 {b Plans:} enterprise.
 
-@param dns_firewall_id Identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param dns_firewall_id Identifier. *)

@@ -16,6 +16,9 @@ module Get_result_default_retention = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error_retention ?success_retention () =
+    { error_retention; success_retention }
 end
 
 module Get_result = struct
@@ -29,6 +32,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_retention () = { default_retention }
 end
 
 module Edit_body_default_retention_error_retention = struct
@@ -73,6 +78,9 @@ module Edit_body_default_retention = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error_retention ?success_retention () =
+    { error_retention; success_retention }
 end
 
 module Edit_body = struct
@@ -86,7 +94,11 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_retention () = { default_retention }
 end
+
+module Edit_result = Get_result
 
 let get ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -114,5 +126,5 @@ let edit ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()

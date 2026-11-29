@@ -11,6 +11,8 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.version_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~version_id () = { version_id }
 end
 
 module Create_result_elements_item_Start_outputs_next = struct
@@ -22,6 +24,8 @@ module Create_result_elements_item_Start_outputs_next = struct
     |> Jsont.Object.mem "elementId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.element_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~element_id () = { element_id }
 end
 
 module Create_result_elements_item_Start_outputs = struct
@@ -34,6 +38,8 @@ module Create_result_elements_item_Start_outputs = struct
          Create_result_elements_item_Start_outputs_next.jsont
          ~enc:(fun (r : t) -> r.next)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~next () = { next }
 end
 
 module Create_result_elements_item_Start = struct
@@ -46,6 +52,8 @@ module Create_result_elements_item_Start = struct
          Create_result_elements_item_Start_outputs.jsont ~enc:(fun (r : t) ->
            r.outputs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~outputs () = { outputs }
 end
 
 module Create_result_elements_item_Conditional_outputs = struct
@@ -64,6 +72,8 @@ module Create_result_elements_item_Conditional_outputs = struct
          Create_result_elements_item_Start_outputs_next.jsont
          ~enc:(fun (r : t) -> r.true_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~false_ ~true_ () = { false_; true_ }
 end
 
 module Create_result_elements_item_Conditional_properties = struct
@@ -76,6 +86,8 @@ module Create_result_elements_item_Conditional_properties = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.conditions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?conditions () = { conditions }
 end
 
 module Create_result_elements_item_Conditional = struct
@@ -94,6 +106,8 @@ module Create_result_elements_item_Conditional = struct
          Create_result_elements_item_Conditional_properties.jsont
          ~enc:(fun (r : t) -> r.properties)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~outputs ~properties () = { outputs; properties }
 end
 
 module Create_result_elements_item_Percentage_outputs_value = struct
@@ -106,6 +120,8 @@ module Create_result_elements_item_Percentage_outputs_value = struct
     |> Jsont.Object.mem "elementId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.element_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~element_id () = { element_id }
 end
 
 module Create_result_elements_item_Percentage = struct
@@ -125,6 +141,8 @@ module Create_result_elements_item_Percentage = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.outputs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~outputs () = { outputs }
 end
 
 module Create_result_elements_item_Rate_outputs = struct
@@ -143,6 +161,8 @@ module Create_result_elements_item_Rate_outputs = struct
          Create_result_elements_item_Start_outputs_next.jsont
          ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~fallback ~success () = { fallback; success }
 end
 
 module Create_result_elements_item_Rate_properties_limit_type = struct
@@ -177,6 +197,9 @@ module Create_result_elements_item_Rate_properties = struct
     |> Jsont.Object.mem "window" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.window)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~limit ~limit_type ~window () =
+    { key; limit; limit_type; window }
 end
 
 module Create_result_elements_item_Rate = struct
@@ -194,6 +217,8 @@ module Create_result_elements_item_Rate = struct
          Create_result_elements_item_Rate_properties.jsont ~enc:(fun (r : t) ->
            r.properties)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~outputs ~properties () = { outputs; properties }
 end
 
 module Create_result_elements_item_Model_properties = struct
@@ -217,6 +242,9 @@ module Create_result_elements_item_Model_properties = struct
     |> Jsont.Object.mem "timeout" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~model ~provider ~retries ~timeout () =
+    { model; provider; retries; timeout }
 end
 
 module Create_result_elements_item_Model = struct
@@ -234,6 +262,8 @@ module Create_result_elements_item_Model = struct
          Create_result_elements_item_Model_properties.jsont ~enc:(fun (r : t) ->
            r.properties)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~outputs ~properties () = { outputs; properties }
 end
 
 module Create_result_elements_item_End = struct
@@ -253,6 +283,8 @@ module Create_result_elements_item_End = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.outputs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~outputs () = { outputs }
 end
 
 module Create_result_elements_item = struct
@@ -335,6 +367,8 @@ module Create_result_elements_item = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~id ~type_ () = { id; type_ }
 end
 
 module Create_result = struct
@@ -370,6 +404,9 @@ module Create_result = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~elements ~gateway_id ~id ~modified_at ~name () =
+    { created_at; elements; gateway_id; id; modified_at; name }
 end
 
 let list ~account_id ~gateway_id ~id ?page ?per_page () =

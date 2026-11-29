@@ -81,6 +81,14 @@ module List_custom_domains_legacy_response_domains_item_status : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ownership:
+      List_custom_domains_legacy_response_domains_item_status_ownership.t ->
+    ssl:List_custom_domains_legacy_response_domains_item_status_ssl.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [domains] member of {!List_custom_domains_legacy_response.t}. *)
@@ -98,6 +106,17 @@ module List_custom_domains_legacy_response_domains_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ciphers:string list ->
+    domain:string ->
+    ?min_tls:List_custom_domains_legacy_response_domains_item_min_tls.t ->
+    status:List_custom_domains_legacy_response_domains_item_status.t ->
+    ?zone_id:string ->
+    ?zone_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list_legacy}. *)
@@ -106,6 +125,10 @@ module List_custom_domains_legacy_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domains:List_custom_domains_legacy_response_domains_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cf-r2-jurisdiction] parameter of {!val-list_legacy}. *)
@@ -137,6 +160,9 @@ module Add_custom_domain_legacy_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domain:string -> zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create_legacy}. *)
@@ -145,6 +171,9 @@ module Custom_domain_legacy_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domain:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [domains] member of {!List_custom_domains_response.t}. *)
@@ -164,6 +193,18 @@ module List_custom_domains_response_domains_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ciphers:string list ->
+    domain:string ->
+    enabled:bool ->
+    ?min_tls:List_custom_domains_legacy_response_domains_item_min_tls.t ->
+    status:List_custom_domains_legacy_response_domains_item_status.t ->
+    ?zone_id:string ->
+    ?zone_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -172,6 +213,10 @@ module List_custom_domains_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domains:List_custom_domains_response_domains_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -189,6 +234,16 @@ module Add_custom_domain_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ciphers:string list ->
+    domain:string ->
+    enabled:bool ->
+    ?min_tls:List_custom_domains_legacy_response_domains_item_min_tls.t ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -206,6 +261,16 @@ module Add_custom_domain_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ciphers:string list ->
+    domain:string ->
+    enabled:bool ->
+    ?min_tls:List_custom_domains_legacy_response_domains_item_min_tls.t ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -225,6 +290,18 @@ module Get_custom_domain_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ciphers:string list ->
+    domain:string ->
+    enabled:bool ->
+    ?min_tls:List_custom_domains_legacy_response_domains_item_min_tls.t ->
+    status:List_custom_domains_legacy_response_domains_item_status.t ->
+    ?zone_id:string ->
+    ?zone_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to previous value. *)
@@ -259,6 +336,14 @@ module Edit_custom_domain_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ciphers:string list ->
+    ?enabled:bool ->
+    ?min_tls:Edit_custom_domain_request_min_tls.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -275,6 +360,15 @@ module Edit_custom_domain_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ciphers:string list ->
+    domain:string ->
+    ?enabled:bool ->
+    ?min_tls:List_custom_domains_legacy_response_domains_item_min_tls.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -283,6 +377,9 @@ module Remove_custom_domain_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domain:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -444,8 +541,8 @@ Edit the configuration for a custom domain on an existing R2 bucket.
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
 val delete :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   domain:string ->
   ?cf_r2_jurisdiction:List_legacy_cf_r2_jurisdiction.t ->
   unit ->
@@ -458,9 +555,9 @@ Disconnects a custom domain from an R2 bucket and removes its configuration. Acc
 
 {b Accepted API token permissions} (at least one required){b :} Auto Rag Write Run Engine, Workers R2 Storage Write.
 
-@param bucket_name Name of the bucket.
-
 @param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
 
 @param domain Name of the custom domain.
 

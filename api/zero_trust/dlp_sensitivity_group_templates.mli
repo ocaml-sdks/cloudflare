@@ -14,6 +14,9 @@ module Sensitivity_level_template : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -27,6 +30,15 @@ module Sensitivity_group_template : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    id:string ->
+    levels:Sensitivity_level_template.t list ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

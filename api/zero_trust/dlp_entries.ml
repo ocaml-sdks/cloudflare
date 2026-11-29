@@ -47,6 +47,8 @@ module Pattern = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~regex ?validation () = { regex; validation }
 end
 
 module Entry_with_upload_status_Custom = struct
@@ -100,6 +102,18 @@ module Entry_with_upload_status_Custom = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validator_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~pattern ?profile_id ~updated_at
+      ?validator_ids () =
+    {
+      created_at;
+      description;
+      enabled;
+      pattern;
+      profile_id;
+      updated_at;
+      validator_ids;
+    }
 end
 
 module Entry_with_upload_status_Custom_prompt_topic = struct
@@ -126,6 +140,9 @@ module Entry_with_upload_status_Custom_prompt_topic = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~updated_at () =
+    { created_at; description; enabled; updated_at }
 end
 
 module Entry_confidence = struct
@@ -142,6 +159,9 @@ module Entry_confidence = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.available)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ai_context_available ~available () =
+    { ai_context_available; available }
 end
 
 module Prompt_topic_type = struct
@@ -174,6 +194,8 @@ module Predefined_entry_variant_Prompt_topic = struct
     |> Jsont.Object.mem "topic_type" Prompt_topic_type.jsont
          ~enc:(fun (r : t) -> r.topic_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~topic_type () = { description; topic_type }
 end
 
 module Predefined_entry_variant_General = struct
@@ -186,6 +208,8 @@ module Predefined_entry_variant_General = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description () = { description }
 end
 
 module Predefined_entry_variant = struct
@@ -230,6 +254,8 @@ module Predefined_entry_variant = struct
          Jsont.Object.Case.
            [ make case_Prompt_topic; make case_General; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Entry_with_upload_status_Predefined = struct
@@ -259,6 +285,9 @@ module Entry_with_upload_status_Predefined = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.variant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~confidence ?deprecated ~enabled ?profile_id ?variant () =
+    { confidence; deprecated; enabled; profile_id; variant }
 end
 
 module Entry_with_upload_status_Integration = struct
@@ -285,6 +314,9 @@ module Entry_with_upload_status_Integration = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~enabled ?profile_id ~updated_at () =
+    { created_at; enabled; profile_id; updated_at }
 end
 
 module Entry_with_upload_status_Exact_data = struct
@@ -318,6 +350,10 @@ module Entry_with_upload_status_Exact_data = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~case_sensitive ~created_at ?description ~enabled ~secret ~updated_at
+      () =
+    { case_sensitive; created_at; description; enabled; secret; updated_at }
 end
 
 module Entry_with_upload_status_Document_fingerprint = struct
@@ -344,6 +380,9 @@ module Entry_with_upload_status_Document_fingerprint = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~updated_at () =
+    { created_at; description; enabled; updated_at }
 end
 
 module Entry_with_upload_status_Word_list = struct
@@ -375,6 +414,9 @@ module Entry_with_upload_status_Word_list = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.word_list)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~enabled ?profile_id ~updated_at ~word_list () =
+    { created_at; enabled; profile_id; updated_at; word_list }
 end
 
 module Entry_with_upload_status = struct
@@ -485,6 +527,9 @@ module Entry_with_upload_status = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ?upload_status ~id ~name ~type_ () =
+    { upload_status; id; name; type_ }
 end
 
 module New_entry = struct
@@ -517,6 +562,9 @@ module New_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validator_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~enabled ~name ~pattern ?profile_id ?validator_ids () =
+    { description; enabled; name; pattern; profile_id; validator_ids }
 end
 
 module Custom_entry = struct
@@ -580,6 +628,20 @@ module Custom_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validator_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~id ~name ~pattern ?profile_id
+      ~updated_at ?validator_ids () =
+    {
+      created_at;
+      description;
+      enabled;
+      id;
+      name;
+      pattern;
+      profile_id;
+      updated_at;
+      validator_ids;
+    }
 end
 
 module Entry_profile = struct
@@ -592,6 +654,8 @@ module Entry_profile = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name () = { id; name }
 end
 
 module Entry_with_shared_profiles_Custom = struct
@@ -645,6 +709,18 @@ module Entry_with_shared_profiles_Custom = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validator_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~pattern ?profile_id ~updated_at
+      ?validator_ids () =
+    {
+      created_at;
+      description;
+      enabled;
+      pattern;
+      profile_id;
+      updated_at;
+      validator_ids;
+    }
 end
 
 module Entry_with_shared_profiles_Custom_prompt_topic = struct
@@ -671,6 +747,9 @@ module Entry_with_shared_profiles_Custom_prompt_topic = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~updated_at () =
+    { created_at; description; enabled; updated_at }
 end
 
 module Entry_with_shared_profiles_Predefined = struct
@@ -700,6 +779,9 @@ module Entry_with_shared_profiles_Predefined = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.variant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~confidence ?deprecated ~enabled ?profile_id ?variant () =
+    { confidence; deprecated; enabled; profile_id; variant }
 end
 
 module Entry_with_shared_profiles_Integration = struct
@@ -726,6 +808,9 @@ module Entry_with_shared_profiles_Integration = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~enabled ?profile_id ~updated_at () =
+    { created_at; enabled; profile_id; updated_at }
 end
 
 module Entry_with_shared_profiles_Exact_data = struct
@@ -759,6 +844,10 @@ module Entry_with_shared_profiles_Exact_data = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~case_sensitive ~created_at ?description ~enabled ~secret ~updated_at
+      () =
+    { case_sensitive; created_at; description; enabled; secret; updated_at }
 end
 
 module Entry_with_shared_profiles_Document_fingerprint = struct
@@ -785,6 +874,9 @@ module Entry_with_shared_profiles_Document_fingerprint = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~updated_at () =
+    { created_at; description; enabled; updated_at }
 end
 
 module Entry_with_shared_profiles_Word_list = struct
@@ -816,6 +908,9 @@ module Entry_with_shared_profiles_Word_list = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.word_list)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~enabled ?profile_id ~updated_at ~word_list () =
+    { created_at; enabled; profile_id; updated_at; word_list }
 end
 
 module Entry_with_shared_profiles = struct
@@ -933,6 +1028,9 @@ module Entry_with_shared_profiles = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ?upload_status ~profiles ~id ~name ~type_ () =
+    { upload_status; profiles; id; name; type_ }
 end
 
 module Entry_update_Custom = struct
@@ -958,6 +1056,9 @@ module Entry_update_Custom = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validator_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~name ~pattern ?validator_ids () =
+    { description; name; pattern; validator_ids }
 end
 
 module Entry_update = struct
@@ -1019,6 +1120,8 @@ module Entry_update = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~enabled ~type_ () = { enabled; type_ }
 end
 
 module Entry_Custom = struct
@@ -1072,6 +1175,18 @@ module Entry_Custom = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validator_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~pattern ?profile_id ~updated_at
+      ?validator_ids () =
+    {
+      created_at;
+      description;
+      enabled;
+      pattern;
+      profile_id;
+      updated_at;
+      validator_ids;
+    }
 end
 
 module Entry_Custom_prompt_topic = struct
@@ -1098,6 +1213,9 @@ module Entry_Custom_prompt_topic = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~updated_at () =
+    { created_at; description; enabled; updated_at }
 end
 
 module Entry_Predefined = struct
@@ -1127,6 +1245,9 @@ module Entry_Predefined = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.variant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~confidence ?deprecated ~enabled ?profile_id ?variant () =
+    { confidence; deprecated; enabled; profile_id; variant }
 end
 
 module Entry_Integration = struct
@@ -1153,6 +1274,9 @@ module Entry_Integration = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~enabled ?profile_id ~updated_at () =
+    { created_at; enabled; profile_id; updated_at }
 end
 
 module Entry_Exact_data = struct
@@ -1186,6 +1310,10 @@ module Entry_Exact_data = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~case_sensitive ~created_at ?description ~enabled ~secret ~updated_at
+      () =
+    { case_sensitive; created_at; description; enabled; secret; updated_at }
 end
 
 module Entry_Document_fingerprint = struct
@@ -1212,6 +1340,9 @@ module Entry_Document_fingerprint = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~updated_at () =
+    { created_at; description; enabled; updated_at }
 end
 
 module Entry_Word_list = struct
@@ -1243,6 +1374,9 @@ module Entry_Word_list = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.word_list)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~enabled ?profile_id ~updated_at ~word_list () =
+    { created_at; enabled; profile_id; updated_at; word_list }
 end
 
 module Entry = struct
@@ -1341,6 +1475,8 @@ module Entry = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~id ~name ~type_ () = { id; name; type_ }
 end
 
 let list ~account_id () =

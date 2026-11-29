@@ -32,6 +32,9 @@ module Old_public_schema = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~kind ~name ~schema_id ?source ?validation_enabled () =
+    { created_at; kind; name; schema_id; source; validation_enabled }
 end
 
 module Old_schema_upload_log_event = struct
@@ -54,6 +57,8 @@ module Old_schema_upload_log_event = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ?locations ?message () = { code; locations; message }
 end
 
 module Old_schema_upload_details_warnings_only = struct
@@ -67,6 +72,8 @@ module Old_schema_upload_details_warnings_only = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?warnings () = { warnings }
 end
 
 module Old_schema_upload_response = struct
@@ -85,6 +92,8 @@ module Old_schema_upload_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upload_details)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~schema ?upload_details () = { schema; upload_details }
 end
 
 module Set_validation_body = struct
@@ -97,6 +106,8 @@ module Set_validation_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?validation_enabled () = { validation_enabled }
 end
 
 module Create_body_validation_enabled = struct
@@ -134,6 +145,9 @@ module Create_body = struct
         | None -> []);
         [ ("file", r.file) ];
       ]
+
+  let make ~file ~kind ?name ?validation_enabled () =
+    { file; kind; name; validation_enabled }
 end
 
 let list ~zone_id ?page ?per_page ?omit_source ?validation_enabled () =

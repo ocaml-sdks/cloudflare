@@ -27,6 +27,9 @@ module Url_intelligence_category_with_source = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name ?source_id ?super_category_id () =
+    { id; name; source_id; super_category_id }
 end
 
 module Url_intelligence = struct
@@ -59,6 +62,9 @@ module Url_intelligence = struct
     |> Jsont.Object.mem "url_path" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url_path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content_categories ~full_url ~hostname ~risk_type ~url_path () =
+    { content_categories; full_url; hostname; risk_type; url_path }
 end
 
 let get ~account_id ~url () =

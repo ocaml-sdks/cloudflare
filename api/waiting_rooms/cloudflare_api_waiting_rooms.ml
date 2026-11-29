@@ -15,6 +15,8 @@ module Additional_routes_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?host ?path () = { host; path }
 end
 
 module Cookie_attributes_samesite = struct
@@ -76,6 +78,8 @@ module Cookie_attributes = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secure)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?samesite ?secure () = { samesite; secure }
 end
 
 module Default_template_language = struct
@@ -414,6 +418,36 @@ module Query_waitingroom = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.turnstile_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?additional_routes ?cookie_attributes ?cookie_suffix
+      ?custom_page_html ?default_template_language ?description
+      ?disable_session_renewal ?enabled_origin_commands ~host
+      ?json_response_enabled ~name ~new_users_per_minute ?path ?queue_all
+      ?queueing_method ?queueing_status_code ?session_duration ?suspended
+      ~total_active_users ?turnstile_action ?turnstile_mode () =
+    {
+      additional_routes;
+      cookie_attributes;
+      cookie_suffix;
+      custom_page_html;
+      default_template_language;
+      description;
+      disable_session_renewal;
+      enabled_origin_commands;
+      host;
+      json_response_enabled;
+      name;
+      new_users_per_minute;
+      path;
+      queue_all;
+      queueing_method;
+      queueing_status_code;
+      session_duration;
+      suspended;
+      total_active_users;
+      turnstile_action;
+      turnstile_mode;
+    }
 end
 
 module Waitingroom = struct
@@ -588,6 +622,42 @@ module Waitingroom = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.turnstile_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?additional_routes ?cookie_attributes ?cookie_suffix ?created_on
+      ?custom_page_html ?default_template_language ?description
+      ?disable_session_renewal ?enabled_origin_commands ?host ?id
+      ?json_response_enabled ?modified_on ?name ?new_users_per_minute
+      ?next_event_prequeue_start_time ?next_event_start_time ?path ?queue_all
+      ?queueing_method ?queueing_status_code ?session_duration ?suspended
+      ?total_active_users ?turnstile_action ?turnstile_mode () =
+    {
+      additional_routes;
+      cookie_attributes;
+      cookie_suffix;
+      created_on;
+      custom_page_html;
+      default_template_language;
+      description;
+      disable_session_renewal;
+      enabled_origin_commands;
+      host;
+      id;
+      json_response_enabled;
+      modified_on;
+      name;
+      new_users_per_minute;
+      next_event_prequeue_start_time;
+      next_event_start_time;
+      path;
+      queue_all;
+      queueing_method;
+      queueing_status_code;
+      session_duration;
+      suspended;
+      total_active_users;
+      turnstile_action;
+      turnstile_mode;
+    }
 end
 
 module Delete_result = struct
@@ -599,6 +669,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let create ~zone_id ~body () =
@@ -616,7 +688,7 @@ let create ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Waitingroom.jsont))
     ()
 
-let get ~waiting_room_id ~zone_id () =
+let get ~zone_id ~waiting_room_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -631,7 +703,7 @@ let get ~waiting_room_id ~zone_id () =
          (Cloudflare_runtime.result_jsont Waitingroom.jsont))
     ()
 
-let update ~waiting_room_id ~zone_id ~body () =
+let update ~zone_id ~waiting_room_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -647,7 +719,7 @@ let update ~waiting_room_id ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Waitingroom.jsont))
     ()
 
-let edit ~waiting_room_id ~zone_id ~body () =
+let edit ~zone_id ~waiting_room_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -663,7 +735,7 @@ let edit ~waiting_room_id ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Waitingroom.jsont))
     ()
 
-let delete ~waiting_room_id ~zone_id () =
+let delete ~zone_id ~waiting_room_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

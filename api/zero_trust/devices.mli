@@ -27,6 +27,16 @@ Example: [2025-02-14T13:17:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default:bool ->
+    deleted:bool ->
+    id:string ->
+    name:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The summary of a registration. *)
@@ -38,6 +48,9 @@ module Registration_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?policy:Policy_summary.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [last_seen_user] member of {!Physical_device.t}. *)
@@ -59,6 +72,9 @@ Example: [John Appleseed]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?email:string -> ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A WARP Device. *)
@@ -144,6 +160,32 @@ Example: [2025-02-14T13:17:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    active_registrations:int ->
+    ?client_version:string ->
+    created_at:string ->
+    ?deleted_at:string ->
+    ?device_type:string ->
+    ?hardware_id:string ->
+    id:string ->
+    ?last_seen_at:string ->
+    ?last_seen_registration:Registration_details.t ->
+    ?last_seen_user:User.t ->
+    ?mac_address:string ->
+    ?manufacturer:string ->
+    ?model:string ->
+    ?multiuser:bool ->
+    name:string ->
+    ?os_version:string ->
+    ?os_version_extra:string ->
+    ?public_ip:string ->
+    ?serial_number:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [sort_by] parameter of {!val-list}. *)
@@ -232,6 +274,9 @@ module Physical_device_update_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?tags:string Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -290,8 +335,8 @@ val list :
    \"last_seen_registration.policy\"."]
 
 val get :
-  device_id:string ->
   account_id:string ->
+  device_id:string ->
   ?include_:string ->
   unit ->
   Physical_device.t Cloudflare_runtime.op
@@ -305,8 +350,8 @@ val get :
    \"last_seen_registration.policy\"."]
 
 val update :
-  device_id:string ->
   account_id:string ->
+  device_id:string ->
   body:Physical_device_update_request.t ->
   unit ->
   Physical_device.t Cloudflare_runtime.op
@@ -317,7 +362,7 @@ Updates properties of a WARP device.
 {b Request:} [PATCH /accounts/{account_id}/devices/physical-devices/{device_id}] *)
 
 val delete :
-  device_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> device_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete device.
 
 Deletes a WARP device.

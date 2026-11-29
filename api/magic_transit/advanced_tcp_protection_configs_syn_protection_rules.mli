@@ -32,6 +32,20 @@ module Syn_protection_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    burst_sensitivity:string ->
+    created_on:string ->
+    id:string ->
+    mitigation_type:string ->
+    mode:string ->
+    modified_on:string ->
+    name:string ->
+    rate_sensitivity:string ->
+    scope:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -53,6 +67,17 @@ module New_syn_protection_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    burst_sensitivity:string ->
+    ?mitigation_type:string ->
+    mode:string ->
+    name:string ->
+    rate_sensitivity:string ->
+    scope:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -70,6 +95,15 @@ module Syn_protection_rule_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?burst_sensitivity:string ->
+    ?mitigation_type:string ->
+    ?mode:string ->
+    ?rate_sensitivity:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

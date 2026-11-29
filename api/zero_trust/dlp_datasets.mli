@@ -40,6 +40,15 @@ module Dataset_column : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    entry_id:string ->
+    header_name:string ->
+    num_cells:int64 ->
+    upload_status:Dataset_upload_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [uploads] member of {!Dataset.t}. *)
@@ -52,6 +61,14 @@ module Dataset_upload : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    num_cells:int64 ->
+    status:Dataset_upload_status.t ->
+    version:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -76,6 +93,23 @@ This includes name or description changes as well as uploads. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?case_sensitive:bool ->
+    columns:Dataset_column.t list ->
+    created_at:string ->
+    ?description:string ->
+    encoding_version:int ->
+    id:string ->
+    name:string ->
+    num_cells:int64 ->
+    secret:bool ->
+    status:Dataset_upload_status.t ->
+    updated_at:string ->
+    uploads:Dataset_upload.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -97,6 +131,16 @@ If true, the response will include a secret to use with the EDM encoder. If fals
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?case_sensitive:bool ->
+    ?description:string ->
+    ?encoding_version:int ->
+    name:string ->
+    ?secret:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -114,6 +158,16 @@ This is not present in Custom Wordlists. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset:Dataset.t ->
+    encoding_version:int ->
+    max_cells:int64 ->
+    ?secret:string ->
+    version:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -129,6 +183,10 @@ Only required for custom word lists. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?case_sensitive:bool -> ?description:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-prepare_upload}. *)
@@ -144,6 +202,17 @@ module Dataset_new_version : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?case_sensitive:bool ->
+    ?columns:Dataset_column.t list ->
+    encoding_version:int ->
+    max_cells:int64 ->
+    ?secret:string ->
+    version:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!New_dataset_column.t}. *)
@@ -152,6 +221,9 @@ module New_dataset_column_existing_column : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : entry_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!New_dataset_column.t}. *)
@@ -160,15 +232,17 @@ module New_dataset_column_new_column : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : entry_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-define_columns}. *)
 module New_dataset_column : sig
   type t =
-    | New_dataset_column_existing_column of New_dataset_column_existing_column.t
+    | Existing_column of New_dataset_column_existing_column.t
         (** Existing Column *)
-    | New_dataset_column_new_column of New_dataset_column_new_column.t
-        (** New Column *)
+    | New_column of New_dataset_column_new_column.t  (** New Column *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

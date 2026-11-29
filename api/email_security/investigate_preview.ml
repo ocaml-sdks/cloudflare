@@ -10,6 +10,8 @@ module Generate_body = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Message_preview = struct
@@ -21,6 +23,8 @@ module Message_preview = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.screenshot)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~screenshot () = { screenshot }
 end
 
 let generate ~account_id ~body () =

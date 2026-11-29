@@ -17,6 +17,9 @@ module Certificates_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?public_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -30,6 +33,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -62,8 +68,8 @@ Adds a new SSH Certificate Authority (CA).
 @param account_id Identifier. *)
 
 val delete :
-  certificate_id:string ->
   account_id:string ->
+  certificate_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete an SSH Certificate Authority (CA).
@@ -74,6 +80,6 @@ Deletes an SSH Certificate Authority.
 
 {b Accepted API token permissions} (at least one required){b :} Access: SSH Auditing Write, Zero Trust Write.
 
-@param certificate_id UUID.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param certificate_id UUID. *)

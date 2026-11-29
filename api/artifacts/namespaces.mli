@@ -39,6 +39,16 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    jurisdiction:List_item_jurisdiction.t ->
+    namespace:string ->
+    repo_count:int64 ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [jurisdiction] member of {!Create_body.t}. *)
@@ -69,6 +79,10 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?jurisdiction:Create_body_jurisdiction.t -> namespace:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -83,7 +97,20 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    jurisdiction:List_item_jurisdiction.t ->
+    namespace:string ->
+    repo_count:int64 ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
 
 (** {1 Operations}
 
@@ -124,7 +151,7 @@ val get :
   account_id:string ->
   namespace:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get a namespace.
 
 Returns an Artifacts namespace summary.

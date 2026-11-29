@@ -14,6 +14,9 @@ module List_result_asn_info_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : asn:int -> country_code:string -> org_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tags] member of {!List_result_events_item.t}. *)
@@ -22,6 +25,9 @@ module List_result_events_item_tags_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> score:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [events] member of {!List_result.t}. *)
@@ -49,6 +55,29 @@ module List_result_events_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    confidence_score:int ->
+    duration:int ->
+    event_type:int ->
+    hijack_msgs_count:int ->
+    hijacker_asn:int ->
+    hijacker_country:string ->
+    id:int ->
+    is_stale:bool ->
+    max_hijack_ts:string ->
+    max_msg_ts:string ->
+    min_hijack_ts:string ->
+    on_going_count:int ->
+    peer_asns:int list ->
+    peer_ip_count:int ->
+    prefixes:string list ->
+    tags:List_result_events_item_tags_item.t list ->
+    victim_asns:int list ->
+    victim_countries:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -61,6 +90,14 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn_info:List_result_asn_info_item.t list ->
+    events:List_result_events_item.t list ->
+    total_monitors:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sorts results by the specified field. *)

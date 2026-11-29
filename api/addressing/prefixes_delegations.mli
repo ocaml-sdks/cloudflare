@@ -33,6 +33,17 @@ Example: [2af39739cc4e3b5910c918468bb89828]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cidr:string ->
+    ?created_at:string ->
+    ?delegated_account_id:string ->
+    ?id:string ->
+    ?modified_at:string ->
+    ?parent_prefix_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -50,6 +61,9 @@ Example: [b1946ac92492d2347c6235b4d2611184]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : cidr:string -> delegated_account_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -63,6 +77,9 @@ Example: [d933b1530bc56c9953cf8ce166da8004]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -70,8 +87,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  prefix_id:string ->
   account_id:string ->
+  prefix_id:string ->
   unit ->
   Ipam_delegations.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List Prefix Delegations.
@@ -80,13 +97,13 @@ List all delegations for a given account IP prefix.
 
 {b Request:} [GET /accounts/{account_id}/addressing/prefixes/{prefix_id}/delegations]
 
-@param prefix_id Identifier of an IP Prefix.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param prefix_id Identifier of an IP Prefix. *)
 
 val create :
-  prefix_id:string ->
   account_id:string ->
+  prefix_id:string ->
   body:Create_body.t ->
   unit ->
   Ipam_delegations.t Cloudflare_runtime.op
@@ -98,14 +115,14 @@ Create a new account delegation for a given IP prefix.
 
 {b Accepted API token permissions} (at least one required){b :} IP Prefixes: Write.
 
-@param prefix_id Identifier of an IP Prefix.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param prefix_id Identifier of an IP Prefix. *)
 
 val delete :
-  delegation_id:string ->
-  prefix_id:string ->
   account_id:string ->
+  prefix_id:string ->
+  delegation_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Prefix Delegation.
@@ -116,8 +133,8 @@ Delete an account delegation for a given IP prefix.
 
 {b Accepted API token permissions} (at least one required){b :} IP Prefixes: Write.
 
-@param delegation_id Identifier of a Delegation.
+@param account_id Identifier of a Cloudflare account.
 
 @param prefix_id Identifier of an IP Prefix.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param delegation_id Identifier of a Delegation. *)

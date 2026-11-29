@@ -96,6 +96,19 @@ module List_response_messages_item_attachments_item = struct
          List_response_messages_item_attachments_item_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content_type ~downloadable ~file_name ~file_size ~id
+      ~is_cloudflare_team ~origin ~state () =
+    {
+      content_type;
+      downloadable;
+      file_name;
+      file_size;
+      id;
+      is_cloudflare_team;
+      origin;
+      state;
+    }
 end
 
 module List_response_messages_item_tlp = struct
@@ -183,6 +196,20 @@ module List_response_messages_item = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attachments ~content ~created ~id ~is_cloudflare_team ~is_published
+      ?published ~tlp ~updated () =
+    {
+      attachments;
+      content;
+      created;
+      id;
+      is_cloudflare_team;
+      is_published;
+      published;
+      tlp;
+      updated;
+    }
 end
 
 module List_response_result_info = struct
@@ -201,6 +228,9 @@ module List_response_result_info = struct
     |> Jsont.Object.mem "total_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~has_more ~page ~per_page ~total_count () =
+    { has_more; page; per_page; total_count }
 end
 
 module List_response = struct
@@ -220,6 +250,8 @@ module List_response = struct
     |> Jsont.Object.mem "result_info" List_response_result_info.jsont
          ~enc:(fun (r : t) -> r.result_info)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~messages ~result_info () = { messages; result_info }
 end
 
 module Create_body_tlp = struct
@@ -287,6 +319,10 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attachment_asset_ids ?author_id ?author_name ~content ?publish ?tlp
+      () =
+    { attachment_asset_ids; author_id; author_name; content; publish; tlp }
 end
 
 module Create_response = struct
@@ -350,7 +386,23 @@ module Create_response = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attachments ~content ~created ~id ~is_cloudflare_team ~is_published
+      ?published ~tlp ~updated () =
+    {
+      attachments;
+      content;
+      created;
+      id;
+      is_cloudflare_team;
+      is_published;
+      published;
+      tlp;
+      updated;
+    }
 end
+
+module Get_response = Create_response
 
 module Update_body_tlp = struct
   type t =
@@ -406,6 +458,9 @@ module Update_body = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.publish)
     |> Jsont.Object.mem "tlp" Update_body_tlp.jsont ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attachment_asset_ids ~content ~publish ~tlp () =
+    { attachment_asset_ids; content; publish; tlp }
 end
 
 module Update_response = struct
@@ -416,6 +471,8 @@ module Update_response = struct
     |> Jsont.Object.mem "message" Create_response.jsont ~enc:(fun (r : t) ->
         r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
 end
 
 let list ~account_id ~project_type ~request_id ?page ?per_page () =
@@ -475,7 +532,7 @@ let get ~account_id ~project_type ~request_id ~message_id () =
            "/messages/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id message_id);
          ])
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
 let update ~account_id ~project_type ~request_id ~message_id ?idempotency_key
     ~body () =

@@ -63,6 +63,20 @@ module Get_result = struct
     |> Jsont.Object.mem "used" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~anniversary_date ~annual_allocation ~annual_remaining ~annual_used
+      ~quarter_end ~quarter_start ~quota ~remaining ~used () =
+    {
+      anniversary_date;
+      annual_allocation;
+      annual_remaining;
+      annual_used;
+      quarter_end;
+      quarter_start;
+      quota;
+      remaining;
+      used;
+    }
 end
 
 module Get_project_type = struct

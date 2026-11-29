@@ -30,6 +30,17 @@ Example: [<schema file contents>]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?kind:string ->
+    ?name:string ->
+    schema_id:string ->
+    ?source:string ->
+    ?validation_enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -51,6 +62,15 @@ Example: [<schema file contents>]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kind:string ->
+    name:string ->
+    source:string ->
+    validation_enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-set_validation}. *)
@@ -62,6 +82,9 @@ module Set_validation_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?validation_enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

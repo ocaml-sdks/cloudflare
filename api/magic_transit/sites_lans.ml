@@ -11,6 +11,8 @@ module Nat = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.static_prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?static_prefix () = { static_prefix }
 end
 
 module Remote_subnet = struct
@@ -27,6 +29,9 @@ module Remote_subnet = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.remote_prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~local_alias_prefix ~remote_prefix () =
+    { local_alias_prefix; remote_prefix }
 end
 
 module Routed_subnet = struct
@@ -43,6 +48,8 @@ module Routed_subnet = struct
     |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?nat ~next_hop ~prefix () = { nat; next_hop; prefix }
 end
 
 module Lan_dhcp_relay = struct
@@ -56,6 +63,8 @@ module Lan_dhcp_relay = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.server_addresses)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?server_addresses () = { server_addresses }
 end
 
 module Dhcp_option_type = struct
@@ -97,6 +106,8 @@ module Dhcp_option = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ~type_ ~value () = { code; type_; value }
 end
 
 module Lan_dhcp_server = struct
@@ -149,6 +160,17 @@ module Lan_dhcp_server = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reservations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dhcp_options ?dhcp_pool_end ?dhcp_pool_start ?dns_server
+      ?dns_servers ?reservations () =
+    {
+      dhcp_options;
+      dhcp_pool_end;
+      dhcp_pool_start;
+      dns_server;
+      dns_servers;
+      reservations;
+    }
 end
 
 module Lan_static_addressing = struct
@@ -179,6 +201,10 @@ module Lan_static_addressing = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_address)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ?dhcp_relay ?dhcp_server ?secondary_address ?virtual_address
+      () =
+    { address; dhcp_relay; dhcp_server; secondary_address; virtual_address }
 end
 
 module Lan = struct
@@ -273,6 +299,25 @@ module Lan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vlan_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bond_id ?ha_link ?id ?is_breakout ?is_prioritized ?name ?nat
+      ?physport ?remote_subnets ?routed_subnets ?site_id ?static_addressing
+      ?vlan_tag () =
+    {
+      bond_id;
+      ha_link;
+      id;
+      is_breakout;
+      is_prioritized;
+      name;
+      nat;
+      physport;
+      remote_subnets;
+      routed_subnets;
+      site_id;
+      static_addressing;
+      vlan_tag;
+    }
 end
 
 module Lans_add_single_request = struct
@@ -355,6 +400,22 @@ module Lans_add_single_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vlan_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bond_id ?ha_link ?is_breakout ?is_prioritized ?name ?nat ?physport
+      ?remote_subnets ?routed_subnets ?static_addressing ?vlan_tag () =
+    {
+      bond_id;
+      ha_link;
+      is_breakout;
+      is_prioritized;
+      name;
+      nat;
+      physport;
+      remote_subnets;
+      routed_subnets;
+      static_addressing;
+      vlan_tag;
+    }
 end
 
 module Lan_update_request = struct
@@ -437,6 +498,22 @@ module Lan_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vlan_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bond_id ?ha_link ?is_breakout ?is_prioritized ?name ?nat ?physport
+      ?remote_subnets ?routed_subnets ?static_addressing ?vlan_tag () =
+    {
+      bond_id;
+      ha_link;
+      is_breakout;
+      is_prioritized;
+      name;
+      nat;
+      physport;
+      remote_subnets;
+      routed_subnets;
+      static_addressing;
+      vlan_tag;
+    }
 end
 
 let list ~account_id ~site_id () =
@@ -472,7 +549,7 @@ let create ~account_id ~site_id ~body () =
          (Cloudflare_runtime.result_jsont ~zero:[] (Jsont.list Lan.jsont)))
     ()
 
-let get ~site_id ~account_id ~lan_id () =
+let get ~account_id ~site_id ~lan_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -488,7 +565,7 @@ let get ~site_id ~account_id ~lan_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Lan.jsont))
     ()
 
-let update ~site_id ~account_id ~lan_id ~body () =
+let update ~account_id ~site_id ~lan_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -505,7 +582,7 @@ let update ~site_id ~account_id ~lan_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Lan.jsont))
     ()
 
-let edit ~site_id ~account_id ~lan_id ~body () =
+let edit ~account_id ~site_id ~lan_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -522,7 +599,7 @@ let edit ~site_id ~account_id ~lan_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Lan.jsont))
     ()
 
-let delete ~site_id ~account_id ~lan_id () =
+let delete ~account_id ~site_id ~lan_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

@@ -15,6 +15,8 @@ module Meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?last_modified () = { created; last_modified }
 end
 
 module Groups = struct
@@ -47,6 +49,9 @@ module Groups = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?display_name ?external_id ?id ?meta ?schemas () =
+    { display_name; external_id; id; meta; schemas }
 end
 
 module Group_details_members_item_type = struct
@@ -84,6 +89,8 @@ module Group_details_members_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ref ?display ?type_ ~value () = { ref; display; type_; value }
 end
 
 module Group_details = struct
@@ -121,9 +128,12 @@ module Group_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?display_name ?external_id ?id ?members ?meta ?schemas () =
+    { display_name; external_id; id; members; meta; schemas }
 end
 
-let list ~identity_provider_id ~account_id ?cf_resource_id ?idp_resource_id
+let list ~account_id ~identity_provider_id ?cf_resource_id ?idp_resource_id
     ?name ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -156,7 +166,7 @@ let list ~identity_provider_id ~account_id ?cf_resource_id ?idp_resource_id
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Groups.jsont))
     ()
 
-let get ~identity_provider_id ~account_id ~group_id () =
+let get ~account_id ~identity_provider_id ~group_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -173,7 +183,7 @@ let get ~identity_provider_id ~account_id ~group_id () =
          (Cloudflare_runtime.result_jsont Group_details.jsont))
     ()
 
-let delete ~identity_provider_id ~account_id ~group_id () =
+let delete ~account_id ~identity_provider_id ~group_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

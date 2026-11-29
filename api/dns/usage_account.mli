@@ -31,6 +31,15 @@ Example: [5000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?internal_record_quota:int ->
+    ?internal_record_usage:int ->
+    ?record_quota:int ->
+    record_usage:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get}. *)

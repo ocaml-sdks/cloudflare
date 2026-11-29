@@ -58,6 +58,9 @@ module Subcategory = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?beta ?class_ ?description ?id ?name () =
+    { beta; class_; description; id; name }
 end
 
 module Categories = struct
@@ -94,6 +97,9 @@ module Categories = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subcategories)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?beta ?class_ ?description ?id ?name ?subcategories () =
+    { beta; class_; description; id; name; subcategories }
 end
 
 let list ~account_id () =

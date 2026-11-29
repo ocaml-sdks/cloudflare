@@ -22,6 +22,9 @@ module Items_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?description ?value () =
+    { created_at; description; value }
 end
 
 module Type_2 = struct
@@ -107,6 +110,10 @@ module Lists = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count ?created_at ?description ?id ?items ?name ?type_ ?updated_at
+      () =
+    { count; created_at; description; id; items; name; type_; updated_at }
 end
 
 module List_order_by = struct
@@ -153,6 +160,8 @@ module Items_input_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?value () = { description; value }
 end
 
 module Create_body = struct
@@ -177,6 +186,9 @@ module Create_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "type" Type_2.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?items ~name ~type_ () =
+    { description; items; name; type_ }
 end
 
 module Create_result = struct
@@ -217,6 +229,9 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?description ?id ?items ?name ?type_ ?updated_at () =
+    { created_at; description; id; items; name; type_; updated_at }
 end
 
 module Csv_operation_data = struct
@@ -239,6 +254,8 @@ module Csv_operation_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?list_type ?name () = { description; list_type; name }
 end
 
 module Csv_operation_status = struct
@@ -322,6 +339,19 @@ module Csv_operation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?data ?id ?operation_type ?processing_error ?result
+      ?status ?updated_at () =
+    {
+      created_at;
+      data;
+      id;
+      operation_type;
+      processing_error;
+      result;
+      status;
+      updated_at;
+    }
 end
 
 module Update_body = struct
@@ -344,6 +374,8 @@ module Update_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?items ~name () = { description; items; name }
 end
 
 module Edit_body = struct
@@ -363,12 +395,15 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.remove)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?append ?remove () = { append; remove }
 end
 
 module Upload_body = struct
   type t = { file : Cloudflare_runtime.Multipart.file }
 
   let to_parts (r : t) = Stdlib.List.concat [ [ ("file", r.file) ] ]
+  let make ~file () = { file }
 end
 
 let list ~account_id ?type_ ?filter ?search ?order_by ?direction () =
@@ -431,7 +466,7 @@ let upload ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Csv_operation.jsont))
     ()
 
-let get ~list_id ~account_id () =
+let get ~account_id ~list_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -445,7 +480,7 @@ let get ~list_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Lists.jsont))
     ()
 
-let update ~list_id ~account_id ~body () =
+let update ~account_id ~list_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -460,7 +495,7 @@ let update ~list_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Lists.jsont))
     ()
 
-let edit ~list_id ~account_id ~body () =
+let edit ~account_id ~list_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -475,7 +510,7 @@ let edit ~list_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Lists.jsont))
     ()
 
-let delete ~list_id ~account_id () =
+let delete ~account_id ~list_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

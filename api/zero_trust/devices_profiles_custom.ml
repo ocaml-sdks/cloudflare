@@ -36,6 +36,8 @@ module Browser_extension_config = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.proxy_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~proxy_control ~proxy_enabled () = { proxy_control; proxy_enabled }
 end
 
 module Dns_search_suffix = struct
@@ -50,6 +52,8 @@ module Dns_search_suffix = struct
     |> Jsont.Object.mem "suffix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.suffix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~suffix () = { description; suffix }
 end
 
 module Exclude_split_tunnel_with_address = struct
@@ -64,6 +68,8 @@ module Exclude_split_tunnel_with_address = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ?description () = { address; description }
 end
 
 module Exclude_split_tunnel_with_host = struct
@@ -78,6 +84,8 @@ module Exclude_split_tunnel_with_host = struct
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~host () = { description; host }
 end
 
 module Split_tunnel = struct
@@ -135,6 +143,9 @@ module Fallback_domain = struct
     |> Jsont.Object.mem "suffix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.suffix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?dns_server ~suffix () =
+    { description; dns_server; suffix }
 end
 
 module Global_acceleration = struct
@@ -186,6 +197,17 @@ module Global_acceleration = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.wireguard_endpoints)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_manual_override ~api_endpoints ?autoswitch ~enabled
+      ~masque_endpoints ~wireguard_endpoints () =
+    {
+      allow_manual_override;
+      api_endpoints;
+      autoswitch;
+      enabled;
+      masque_endpoints;
+      wireguard_endpoints;
+    }
 end
 
 module Include_split_tunnel_with_address = struct
@@ -200,6 +222,8 @@ module Include_split_tunnel_with_address = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ?description () = { address; description }
 end
 
 module Include_split_tunnel_with_host = struct
@@ -214,6 +238,8 @@ module Include_split_tunnel_with_host = struct
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~host () = { description; host }
 end
 
 module Split_tunnel_include = struct
@@ -280,6 +306,8 @@ module Service_mode_v2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.port)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mode ?port () = { mode; port }
 end
 
 module Target_dex_test = struct
@@ -294,6 +322,8 @@ module Target_dex_test = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name () = { id; name }
 end
 
 module Virtual_networks = struct
@@ -309,6 +339,8 @@ module Virtual_networks = struct
     |> Jsont.Object.mem "default" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.default)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~allowed ~default () = { allowed; default }
 end
 
 module Device_settings_policy = struct
@@ -541,6 +573,54 @@ module Device_settings_policy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_mode_switch ?allow_updates ?allowed_to_leave ?auto_connect
+      ?browser_extension_config ?captive_portal ?default ?description
+      ?disable_auto_fallback ?dns_search_suffixes
+      ?enable_device_credential_authentication ?enable_netbt ?enabled ?exclude
+      ?exclude_office_ips ?fallback_domains ?gateway_unique_id
+      ?global_acceleration ?include_ ?lan_allow_minutes ?lan_allow_subnet_size
+      ?match_ ?name ?policy_id ?precedence ?profile_type
+      ?register_interface_ip_with_dns ?sccm_vpn_boundary_support
+      ?service_mode_v2 ?support_url ?switch_locked ?target_tests
+      ?tunnel_protocol ?uninstall_protection ?virtual_networks () =
+    {
+      allow_mode_switch;
+      allow_updates;
+      allowed_to_leave;
+      auto_connect;
+      browser_extension_config;
+      captive_portal;
+      default;
+      description;
+      disable_auto_fallback;
+      dns_search_suffixes;
+      enable_device_credential_authentication;
+      enable_netbt;
+      enabled;
+      exclude;
+      exclude_office_ips;
+      fallback_domains;
+      gateway_unique_id;
+      global_acceleration;
+      include_;
+      lan_allow_minutes;
+      lan_allow_subnet_size;
+      match_;
+      name;
+      policy_id;
+      precedence;
+      profile_type;
+      register_interface_ip_with_dns;
+      sccm_vpn_boundary_support;
+      service_mode_v2;
+      support_url;
+      switch_locked;
+      target_tests;
+      tunnel_protocol;
+      uninstall_protection;
+      virtual_networks;
+    }
 end
 
 module Exclude_split_tunnel_with_address_request = struct
@@ -555,6 +635,8 @@ module Exclude_split_tunnel_with_address_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ?description () = { address; description }
 end
 
 module Exclude_split_tunnel_with_host_request = struct
@@ -569,6 +651,8 @@ module Exclude_split_tunnel_with_host_request = struct
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~host () = { description; host }
 end
 
 module Split_tunnel_request = struct
@@ -620,6 +704,8 @@ module Include_split_tunnel_with_address_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ?description () = { address; description }
 end
 
 module Include_split_tunnel_with_host_request = struct
@@ -634,6 +720,8 @@ module Include_split_tunnel_with_host_request = struct
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~host () = { description; host }
 end
 
 module Split_tunnel_include_request = struct
@@ -883,6 +971,50 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_mode_switch ?allow_updates ?allowed_to_leave ?auto_connect
+      ?browser_extension_config ?captive_portal ?default ?description
+      ?disable_auto_fallback ?dns_search_suffixes
+      ?enable_device_credential_authentication ?enable_netbt ?enabled ?exclude
+      ?exclude_office_ips ?fallback_domains ?global_acceleration ?include_
+      ?lan_allow_minutes ?lan_allow_subnet_size ?match_ ~name ?precedence
+      ?profile_type ?register_interface_ip_with_dns ?sccm_vpn_boundary_support
+      ?service_mode_v2 ?support_url ?switch_locked ?tunnel_protocol
+      ?uninstall_protection ?virtual_networks () =
+    {
+      allow_mode_switch;
+      allow_updates;
+      allowed_to_leave;
+      auto_connect;
+      browser_extension_config;
+      captive_portal;
+      default;
+      description;
+      disable_auto_fallback;
+      dns_search_suffixes;
+      enable_device_credential_authentication;
+      enable_netbt;
+      enabled;
+      exclude;
+      exclude_office_ips;
+      fallback_domains;
+      global_acceleration;
+      include_;
+      lan_allow_minutes;
+      lan_allow_subnet_size;
+      match_;
+      name;
+      precedence;
+      profile_type;
+      register_interface_ip_with_dns;
+      sccm_vpn_boundary_support;
+      service_mode_v2;
+      support_url;
+      switch_locked;
+      tunnel_protocol;
+      uninstall_protection;
+      virtual_networks;
+    }
 end
 
 module Update_body = struct
@@ -1083,6 +1215,48 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_mode_switch ?allow_updates ?allowed_to_leave ?auto_connect
+      ?browser_extension_config ?captive_portal ?default ?description
+      ?disable_auto_fallback ?dns_search_suffixes
+      ?enable_device_credential_authentication ?enable_netbt ?enabled ?exclude
+      ?exclude_office_ips ?global_acceleration ?include_ ?lan_allow_minutes
+      ?lan_allow_subnet_size ?match_ ?name ?precedence
+      ?register_interface_ip_with_dns ?sccm_vpn_boundary_support
+      ?service_mode_v2 ?support_url ?switch_locked ?tunnel_protocol
+      ?uninstall_protection ?virtual_networks () =
+    {
+      allow_mode_switch;
+      allow_updates;
+      allowed_to_leave;
+      auto_connect;
+      browser_extension_config;
+      captive_portal;
+      default;
+      description;
+      disable_auto_fallback;
+      dns_search_suffixes;
+      enable_device_credential_authentication;
+      enable_netbt;
+      enabled;
+      exclude;
+      exclude_office_ips;
+      global_acceleration;
+      include_;
+      lan_allow_minutes;
+      lan_allow_subnet_size;
+      match_;
+      name;
+      precedence;
+      register_interface_ip_with_dns;
+      sccm_vpn_boundary_support;
+      service_mode_v2;
+      support_url;
+      switch_locked;
+      tunnel_protocol;
+      uninstall_protection;
+      virtual_networks;
+    }
 end
 
 let list ~account_id ?profile_type () =
@@ -1126,7 +1300,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Device_settings_policy.jsont))
     ()
 
-let get ~policy_id ~account_id () =
+let get ~account_id ~policy_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1141,7 +1315,7 @@ let get ~policy_id ~account_id () =
          (Cloudflare_runtime.result_jsont Device_settings_policy.jsont))
     ()
 
-let update ~policy_id ~account_id ~body () =
+let update ~account_id ~policy_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -1157,7 +1331,7 @@ let update ~policy_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Device_settings_policy.jsont))
     ()
 
-let delete ~policy_id ~account_id () =
+let delete ~account_id ~policy_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

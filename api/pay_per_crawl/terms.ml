@@ -11,6 +11,8 @@ module Signature_link_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.link)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?link () = { link }
 end
 
 module Iron_clad_contract = struct
@@ -25,6 +27,8 @@ module Iron_clad_contract = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?body ?id () = { body; id }
 end
 
 module Send_signature_event_event_type = struct

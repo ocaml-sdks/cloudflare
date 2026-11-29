@@ -14,6 +14,9 @@ module Create_body_based_on : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : profile_revision:int -> ?topic_fingerprint:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_body_dataset_scope_Datasets : sig
@@ -21,6 +24,9 @@ module Create_body_dataset_scope_Datasets : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dataset_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"datasets\"] in {!Create_body_dataset_scope.t}."]
@@ -38,6 +44,9 @@ module Create_body_dataset_scope : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Pir_selections_actor_types_Replace.t}. *)
@@ -71,6 +80,10 @@ module Pir_selections_actor_types_Replace : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    value:Pir_selections_actor_types_Replace_value_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [mode = \"replace\"] in {!Pir_selections_actor_types.t}."]
@@ -88,6 +101,9 @@ module Pir_selections_actor_types : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [actors] member of {!Pir_selections.t}. *)
@@ -96,6 +112,9 @@ module Pir_selections_actors : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?add:string list -> ?remove:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Pir_selections_countries_Replace : sig
@@ -103,6 +122,9 @@ module Pir_selections_countries_Replace : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [mode = \"replace\"] in {!Pir_selections_countries.t}."]
@@ -120,6 +142,9 @@ module Pir_selections_countries : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Pir_selections_key_suppliers_Replace.t}. *)
@@ -128,6 +153,9 @@ module Pir_organization_reference : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?domains:string list -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Pir_selections_key_suppliers_Replace : sig
@@ -135,6 +163,9 @@ module Pir_selections_key_suppliers_Replace : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Pir_organization_reference.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [mode = \"replace\"] in \
@@ -153,6 +184,9 @@ module Pir_selections_key_suppliers : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Pir_selections_motivations_Replace.t}. *)
@@ -182,6 +216,10 @@ module Pir_selections_motivations_Replace : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    value:Pir_selections_motivations_Replace_value_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [mode = \"replace\"] in {!Pir_selections_motivations.t}."]
@@ -199,6 +237,9 @@ module Pir_selections_motivations : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Pir_selections_sectors_Replace.t}. *)
@@ -251,6 +292,9 @@ module Pir_selections_sectors_Replace : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Pir_selections_sectors_Replace_value_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [mode = \"replace\"] in {!Pir_selections_sectors.t}."]
@@ -268,6 +312,9 @@ module Pir_selections_sectors : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Pir_selections_targets_Replace.t}. *)
@@ -297,6 +344,9 @@ module Pir_selections_targets_Replace : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Pir_selections_targets_Replace_value_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [mode = \"replace\"] in {!Pir_selections_targets.t}."]
@@ -314,6 +364,9 @@ module Pir_selections_targets : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Pir_selections_technologies_Replace : sig
@@ -321,6 +374,9 @@ module Pir_selections_technologies_Replace : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [mode = \"replace\"] in \
@@ -339,6 +395,9 @@ module Pir_selections_technologies : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [selections] member of {!Pir_definition.t}. *)
@@ -363,6 +422,26 @@ module Pir_selections : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?actor_notes:string ->
+    ?actor_types:Pir_selections_actor_types.t ->
+    ?actors:Pir_selections_actors.t ->
+    ?attributed_countries:string list ->
+    ?countries:Pir_selections_countries.t ->
+    ?cves:string list ->
+    ?excluded_actors:string list ->
+    ?key_suppliers:Pir_selections_key_suppliers.t ->
+    ?malware_tools:string list ->
+    ?motivations:Pir_selections_motivations.t ->
+    ?peers:Pir_selections_key_suppliers.t ->
+    ?sectors:Pir_selections_sectors.t ->
+    ?targets:Pir_selections_targets.t ->
+    ?technique_ids:string list ->
+    ?technologies:Pir_selections_technologies.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [band] member of {!Pir_relevance_criterion.t}. *)
@@ -389,6 +468,10 @@ module Pir_relevance_criterion : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    band:Pir_relevance_criterion_band.t -> id:string -> text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [criterion_selections] member of {!Pir_definition_Managed.t}. *)
@@ -397,6 +480,9 @@ module Pir_definition_Managed_criterion_selections : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?add:string list -> ?remove:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Pir_definition_Managed_question_Replace : sig
@@ -404,6 +490,9 @@ module Pir_definition_Managed_question_Replace : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [mode = \"replace\"] in \
@@ -422,6 +511,9 @@ module Pir_definition_Managed_question : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Pir_definition_Managed_title_Replace : sig
@@ -429,6 +521,9 @@ module Pir_definition_Managed_title_Replace : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [mode = \"replace\"] in \
@@ -447,6 +542,9 @@ module Pir_definition_Managed_title : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Pir_definition_Managed : sig
@@ -460,6 +558,16 @@ module Pir_definition_Managed : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?additional_criteria:Pir_relevance_criterion.t list ->
+    ?criterion_selections:Pir_definition_Managed_criterion_selections.t ->
+    ?question:Pir_definition_Managed_question.t ->
+    ?title:Pir_definition_Managed_title.t ->
+    topic_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [mode = \"managed\"] in {!Pir_definition.t}."]
 
@@ -472,6 +580,14 @@ module Pir_definition_Custom : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    question:string ->
+    relevance_criteria:Pir_relevance_criterion.t list ->
+    title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [mode = \"custom\"] in {!Pir_definition.t}."]
 
@@ -492,6 +608,14 @@ module Pir_definition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    schema_version:float ->
+    ?selections:Pir_selections.t ->
+    mode:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Create_body_intent.t}. *)
@@ -509,6 +633,19 @@ module Create_body_intent_clauses_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actors:string list ->
+    attacker_countries:string list ->
+    categories:string list ->
+    cves:string list ->
+    keywords:string list ->
+    target_countries:string list ->
+    target_industries:string list ->
+    techniques:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [exclusions] member of {!Create_body_intent.t}. *)
@@ -526,6 +663,19 @@ module Create_body_intent_exclusions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actors:string list ->
+    attacker_countries:string list ->
+    categories:string list ->
+    cves:string list ->
+    keywords:string list ->
+    target_countries:string list ->
+    target_industries:string list ->
+    techniques:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [intent] member of {!Create_body.t}. *)
@@ -539,6 +689,15 @@ module Create_body_intent : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Create_body_intent_clauses_item.t list ->
+    ?exclusions:Create_body_intent_exclusions.t ->
+    indicators:string list ->
+    unsupported_terms:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [none] or [digest]. Notifications are opt-in. [immediate] is reserved and currently rejected. *)
@@ -626,6 +785,14 @@ module Create_body_query_branches_item_item_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:Create_body_query_branches_item_item_1_field.t ->
+    op:Create_body_query_branches_item_item_1_op.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [op] member of {!Create_body_query_branches_item_item_2.t}. *)
@@ -655,6 +822,14 @@ module Create_body_query_branches_item_item_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:Create_body_query_branches_item_item_1_field.t ->
+    op:Create_body_query_branches_item_item_2_op.t ->
+    value:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [field] member of {!Create_body_query_branches_item_item_3.t}. *)
@@ -695,6 +870,14 @@ module Create_body_query_branches_item_item_3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:Create_body_query_branches_item_item_3_field.t ->
+    op:string ->
+    value:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [op] member of {!Create_body_query_branches_item_item_4.t}. *)
@@ -739,6 +922,14 @@ module Create_body_query_branches_item_item_4 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:Create_body_query_branches_item_item_4_op.t ->
+    value:Create_body_query_branches_item_item_4_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body_query_branches_item_item.t}. *)
@@ -751,6 +942,14 @@ module Create_body_query_branches_item_item_5 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:Create_body_query_branches_item_item_2_op.t ->
+    value:Create_body_query_branches_item_item_4_value.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Create_body_query_branches_item_item_6.t}. *)
@@ -779,6 +978,14 @@ module Create_body_query_branches_item_item_6 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:Create_body_query_branches_item_item_4_op.t ->
+    value:Create_body_query_branches_item_item_6_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body_query_branches_item_item.t}. *)
@@ -791,6 +998,14 @@ module Create_body_query_branches_item_item_7 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:Create_body_query_branches_item_item_2_op.t ->
+    value:Create_body_query_branches_item_item_6_value.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [branches] member of {!Create_body_query.t}. *)
@@ -827,6 +1042,13 @@ module Create_body_query : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    branches:Create_body_query_branches_item_item.t list list ->
+    ?version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [query_source] member of {!Create_body.t}. *)
@@ -892,6 +1114,26 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?based_on:Create_body_based_on.t ->
+    ?dataset_scope:Create_body_dataset_scope.t ->
+    ?definition:Pir_definition.t ->
+    ?digest_interval_hours:int ->
+    ?intent:Create_body_intent.t ->
+    ?labels:string list ->
+    ?model:string ->
+    ?notification_mode:Create_body_notification_mode.t ->
+    ?priority:int ->
+    ?query:Create_body_query.t ->
+    ?query_source:Create_body_query_source.t ->
+    ?requirement:string ->
+    ?status:Create_body_status.t ->
+    ?title:string ->
+    ?tlp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-resolve}. *)
@@ -903,6 +1145,9 @@ module Resolve_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : definition:Pir_definition.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [intent] member of {!Update_body.t}. *)
@@ -916,6 +1161,15 @@ module Update_body_intent : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Create_body_intent_clauses_item.t list ->
+    ?exclusions:Create_body_intent_exclusions.t ->
+    indicators:string list ->
+    unsupported_terms:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [none] or [digest]. Notifications are opt-in. [immediate] is reserved and currently rejected. *)
@@ -947,6 +1201,13 @@ module Update_body_query : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    branches:Create_body_query_branches_item_item.t list list ->
+    ?version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [query_source] member of {!Update_body.t}. *)
@@ -1015,6 +1276,28 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?based_on:Create_body_based_on.t ->
+    ?confirm_query:bool ->
+    ?dataset_scope:Create_body_dataset_scope.t ->
+    ?definition:Pir_definition.t ->
+    ?digest_interval_hours:int ->
+    ?intent:Update_body_intent.t ->
+    ?labels:string list ->
+    ?model:string ->
+    ?notification_mode:Update_body_notification_mode.t ->
+    ?priority:int ->
+    ?query:Update_body_query.t ->
+    ?query_source:Update_body_query_source.t ->
+    ?requirement:string ->
+    ?revision:int ->
+    ?status:Update_body_status.t ->
+    ?title:string ->
+    ?tlp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -90,6 +90,10 @@ module Secret_object = struct
     |> Jsont.Object.mem "store_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.store_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?(created = "") ?(id = "") ?(modified = "") ~name ?scopes
+      ~status ?(store_id = "") () =
+    { comment; created; id; modified; name; scopes; status; store_id }
 end
 
 module List_direction = struct
@@ -148,6 +152,8 @@ module Create_secret_object = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ~name ?scopes ~value () = { comment; name; scopes; value }
 end
 
 module Delete_secrets_request = struct
@@ -160,6 +166,8 @@ module Delete_secrets_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ids () = { ids }
 end
 
 module Patch_secret_object = struct
@@ -183,6 +191,8 @@ module Patch_secret_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?scopes ?value () = { comment; scopes; value }
 end
 
 module Duplicate_secret_object = struct
@@ -205,6 +215,8 @@ module Duplicate_secret_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ~name ?scopes () = { comment; name; scopes }
 end
 
 let list ~account_id ~store_id ?direction ?page ?per_page ?search ?order ?scopes

@@ -13,6 +13,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value ?ms () = { value; ms }
 end
 
 type t = Js_of_ocaml.Js.Unsafe.any

@@ -37,6 +37,10 @@ module Result = struct
          ~enc:(fun (r : t) -> r.next_scheduled_scan)
     |> Jsont.Object.mem "value" Result_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(editable = false) ?(id = "") ?(modified_on = "")
+      ?next_scheduled_scan ~value () =
+    { editable; id; modified_on; next_scheduled_scan; value }
 end
 
 module Schemas_value = struct
@@ -57,6 +61,8 @@ module Schemas_patch = struct
     |> Jsont.Object.mem "value" Schemas_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 let get ~zone_id () =

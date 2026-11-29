@@ -25,6 +25,9 @@ module Referencing_data_class = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.resulting_expression)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~current_expression ~id ~name ?resulting_expression () =
+    { current_expression; id; name; resulting_expression }
 end
 
 module Data_class_ref = struct
@@ -37,6 +40,8 @@ module Data_class_ref = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name () = { id; name }
 end
 
 module Entry_profile = struct
@@ -49,6 +54,8 @@ module Entry_profile = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name () = { id; name }
 end
 
 module Referenced_integration_entry = struct
@@ -76,6 +83,9 @@ module Referenced_integration_entry = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.referenced_by_profiles)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~referenced_by_data_classes ~referenced_by_profiles () =
+    { id; name; referenced_by_data_classes; referenced_by_profiles }
 end
 
 module Integration_profile_references = struct
@@ -103,6 +113,9 @@ module Integration_profile_references = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.integration_exists)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_classes ~entries ~integration_exists () =
+    { data_classes; entries; integration_exists }
 end
 
 let list ~account_id ~profile_id () =

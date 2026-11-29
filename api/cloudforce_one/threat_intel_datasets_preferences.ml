@@ -43,6 +43,16 @@ module Get_response_account = struct
     |> Jsont.Object.mem "updatedBy" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_ids ~mixes_dataset_kinds ~unresolvable_dataset_ids
+      ~updated_at ?updated_by () =
+    {
+      dataset_ids;
+      mixes_dataset_kinds;
+      unresolvable_dataset_ids;
+      updated_at;
+      updated_by;
+    }
 end
 
 module Get_response_effective_source = struct
@@ -85,6 +95,8 @@ module Get_response_effective = struct
     |> Jsont.Object.mem "source" Get_response_effective_source.jsont
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_ids ~source () = { dataset_ids; source }
 end
 
 module Get_response_user = struct
@@ -128,6 +140,16 @@ module Get_response_user = struct
     |> Jsont.Object.mem "updatedBy" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_ids ~mixes_dataset_kinds ~unresolvable_dataset_ids
+      ~updated_at ?updated_by () =
+    {
+      dataset_ids;
+      mixes_dataset_kinds;
+      unresolvable_dataset_ids;
+      updated_at;
+      updated_by;
+    }
 end
 
 module Get_response = struct
@@ -147,6 +169,8 @@ module Get_response = struct
     |> Jsont.Object.mem "user" (Jsont.option Get_response_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account ~effective ?user () = { account; effective; user }
 end
 
 module Update_body_scope = struct
@@ -180,7 +204,12 @@ module Update_body = struct
     |> Jsont.Object.mem "scope" Update_body_scope.jsont ~enc:(fun (r : t) ->
         r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_ids ~scope () = { dataset_ids; scope }
 end
+
+module Update_response = Get_response
+module Delete_response = Get_response
 
 module Delete_scope = struct
   type t = User | Account | Other of string
@@ -220,7 +249,7 @@ let update ~account_id ~body () =
            "/cloudforce-one/events/datasets/preferences";
          ])
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
 
 let delete ~account_id ~scope () =
   Cloudflare_runtime.make ~meth:`DELETE
@@ -232,4 +261,4 @@ let delete ~account_id ~scope () =
            "/cloudforce-one/events/datasets/preferences";
          ])
     ~query:(Stdlib.List.concat [ [ ("scope", Delete_scope.to_string scope) ] ])
-    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Delete_response.jsont) ()

@@ -15,6 +15,8 @@ module Scim_resource_type_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?location ?resource_type () = { location; resource_type }
 end
 
 module Scim_schema_extension = struct
@@ -28,6 +30,8 @@ module Scim_schema_extension = struct
     |> Jsont.Object.mem "schema" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.schema)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~required ~schema () = { required; schema }
 end
 
 module Scim_resource_type = struct
@@ -78,6 +82,19 @@ module Scim_resource_type = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~endpoint ~id ?meta ~name ~schema ?schema_extensions
+      ~schemas () =
+    {
+      description;
+      endpoint;
+      id;
+      meta;
+      name;
+      schema;
+      schema_extensions;
+      schemas;
+    }
 end
 
 module Scim_resource_type_list_response = struct
@@ -110,6 +127,9 @@ module Scim_resource_type_list_response = struct
     |> Jsont.Object.mem "totalResults" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~resources ?items_per_page ~schemas ?start_index ~total_results () =
+    { resources; items_per_page; schemas; start_index; total_results }
 end
 
 module Get_resource_type_id = struct

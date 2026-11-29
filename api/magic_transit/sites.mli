@@ -21,6 +21,9 @@ Example: [122.3816]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?lat:string -> ?lon:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -52,6 +55,18 @@ Example: [8d67040d3835dbcf46ce29da440dc482]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?connector_id:string ->
+    ?description:string ->
+    ?ha_mode:bool ->
+    ?id:string ->
+    ?location:Site_location.t ->
+    ?name:string ->
+    ?secondary_connector_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -79,6 +94,17 @@ Example: [8d67040d3835dbcf46ce29da440dc482]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?connector_id:string ->
+    ?description:string ->
+    ?ha_mode:bool ->
+    ?location:Site_location.t ->
+    name:string ->
+    ?secondary_connector_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -106,6 +132,17 @@ Example: [8d67040d3835dbcf46ce29da440dc482]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?connector_id:string ->
+    ?description:string ->
+    ?ha_mode:bool ->
+    ?location:Site_location.t ->
+    ?name:string ->
+    ?secondary_connector_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -149,8 +186,8 @@ Creates a new Site
 @param account_id Identifier *)
 
 val get :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   ?x_magic_new_hc_target:bool ->
   unit ->
   Site.t Cloudflare_runtime.op
@@ -164,15 +201,15 @@ Get a specific Site.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param x_magic_new_hc_target If true, the health check target in the response body will be presented using the new object format. Defaults to false. *)
 
 val update :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   body:Site_update_request.t ->
   unit ->
   Site.t Cloudflare_runtime.op
@@ -186,13 +223,13 @@ Update a specific Site.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param site_id Identifier *)
 
 val edit :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   body:Site_update_request.t ->
   unit ->
   Site.t Cloudflare_runtime.op
@@ -206,12 +243,12 @@ Patch a specific Site.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param site_id Identifier *)
 
 val delete :
-  site_id:string -> account_id:string -> unit -> Site.t Cloudflare_runtime.op
+  account_id:string -> site_id:string -> unit -> Site.t Cloudflare_runtime.op
 (** Delete Site.
 
 Remove a specific Site.
@@ -222,9 +259,9 @@ Remove a specific Site.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param site_id Identifier *)
 
 (** {1 Subgroups} *)
 

@@ -16,6 +16,9 @@ Example: [us-east-1]. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [providers] member of {!Placement_regions_response.t}. *)
@@ -30,6 +33,9 @@ Example: [aws]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> regions:Placement_region.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -41,6 +47,9 @@ module Placement_regions_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : providers:Placement_provider.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

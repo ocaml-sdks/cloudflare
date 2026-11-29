@@ -68,6 +68,36 @@ Example: [CREDIT_CARD]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?address:string ->
+    ?address2:string ->
+    ?bank_account_type:string ->
+    ?bank_code:string ->
+    ?bank_country:string ->
+    ?bank_name:string ->
+    ?bank_routing_number:string ->
+    ?cashapp_cash_tag:string ->
+    ?city:string ->
+    ?country:string ->
+    ?default:bool ->
+    ?device_data:string ->
+    ?expiration_date:string ->
+    ?first_name:string ->
+    ?id:string ->
+    ?last_four:string ->
+    ?last_name:string ->
+    ?nick_name:string ->
+    ?payment_account_email:string ->
+    ?payment_email:string ->
+    ?payment_gateway:string ->
+    ?payment_nonce:string ->
+    ?state:string ->
+    ?type_:Payment_method_type.t ->
+    ?zipcode:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -80,6 +110,9 @@ module Delete_result : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
+
+module Set_default_result = Delete_result
+(** Response of {!val-set_default}. *)
 
 (** {1 Operations}
 
@@ -186,7 +219,7 @@ val set_default :
   account_id:string ->
   payment_method_id:string ->
   unit ->
-  Delete_result.t Cloudflare_runtime.op
+  Set_default_result.t Cloudflare_runtime.op
 (** Set Default Payment Method.
 
 Sets a payment method as the default for an account.

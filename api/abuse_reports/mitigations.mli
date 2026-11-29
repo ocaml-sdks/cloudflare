@@ -69,6 +69,18 @@ Example: [2009-11-10T23:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    effective_date:string ->
+    entity_id:string ->
+    entity_type:Mitigated_entity_type.t ->
+    id:string ->
+    ?scheduled_removal_date:string ->
+    status:Mitigation_status.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -77,6 +89,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mitigations:Mitigation_list_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [sort] parameter of {!val-list}. *)

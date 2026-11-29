@@ -15,6 +15,8 @@ module Field_definition_annotations = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?confidence ?tlp () = { confidence; tlp }
 end
 
 module Field_definition_enforcement = struct
@@ -101,6 +103,8 @@ module Field_definition_number_constraint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?integer ?max ?min () = { integer; max; min }
 end
 
 module Field_definition = struct
@@ -206,6 +210,26 @@ module Field_definition = struct
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
   let jsont = Lazy.force self
+
+  let make ?allowed_values ?annotations ?deprecated ?deprecated_values ?element
+      ?enforcement ?format ~key ~kind ?label ?max_length ?number_constraint
+      ?properties ?required () =
+    {
+      allowed_values;
+      annotations;
+      deprecated;
+      deprecated_values;
+      element;
+      enforcement;
+      format;
+      key;
+      kind;
+      label;
+      max_length;
+      number_constraint;
+      properties;
+      required;
+    }
 end
 
 module Get_response = struct
@@ -240,6 +264,9 @@ module Get_response = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?description ~name ?schema ?updated_at ~uuid () =
+    { created_at; description; name; schema; updated_at; uuid }
 end
 
 module Update_body = struct
@@ -263,7 +290,11 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schema)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?name ?schema () = { description; name; schema }
 end
+
+module Update_response = Get_response
 
 module Delete_response = struct
   type t = { uuid : string }
@@ -273,6 +304,8 @@ module Delete_response = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~uuid () = { uuid }
 end
 
 let get ~account_id ~category_uuid () =
@@ -298,7 +331,7 @@ let update ~account_id ~category_uuid ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id category_uuid);
          ])
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
 
 let delete ~account_id ~category_uuid () =
   Cloudflare_runtime.make ~meth:`DELETE

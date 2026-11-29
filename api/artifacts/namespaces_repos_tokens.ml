@@ -57,6 +57,9 @@ module List_item = struct
     |> Jsont.Object.mem "state" List_item_state.jsont ~enc:(fun (r : t) ->
         r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~expires_at ~id ~scope ~state () =
+    { created_at; expires_at; id; scope; state }
 end
 
 module List_state = struct

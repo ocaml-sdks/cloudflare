@@ -37,6 +37,21 @@ module Filter_field : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deprecated:bool ->
+    ?false_label:string ->
+    field_type:string ->
+    map:bool ->
+    ?operators:string list ->
+    splat:bool ->
+    ?true_label:string ->
+    ui_string:string ->
+    ?values:string list ->
+    wf_string:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -50,6 +65,13 @@ module Filter_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?policy_fields:Filter_field.t list ->
+    ?workload_fields:Filter_field.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

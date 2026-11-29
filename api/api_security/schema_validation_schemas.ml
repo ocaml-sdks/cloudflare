@@ -31,6 +31,10 @@ module Public_schema = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?(kind = "") ?(name = "") ~schema_id ?(source = "")
+      ?validation_enabled () =
+    { created_at; kind; name; schema_id; source; validation_enabled }
 end
 
 module Create_body = struct
@@ -55,6 +59,9 @@ module Create_body = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.validation_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kind ~name ~source ~validation_enabled () =
+    { kind; name; source; validation_enabled }
 end
 
 module Set_validation_body = struct
@@ -67,6 +74,8 @@ module Set_validation_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?validation_enabled () = { validation_enabled }
 end
 
 let list ~zone_id ?page ?per_page ?omit_source ?validation_enabled () =

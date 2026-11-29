@@ -48,6 +48,14 @@ module Rule_meta_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    type_:Rule_meta_entry_type.t ->
+    value:Rule_meta_entry_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Pending_rule_change.t}. *)
@@ -78,6 +86,15 @@ module Pending_rule_change : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    approval_id:float ->
+    requested_at:float ->
+    requested_by:string ->
+    type_:Pending_rule_change_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -114,6 +131,27 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    created_at:float ->
+    created_by:string ->
+    description:string ->
+    enabled:bool ->
+    id:string ->
+    is_public:bool ->
+    ?meta:Rule_meta_entry.t list ->
+    name:string ->
+    namespaces:string list ->
+    path:string ->
+    ?pending_approval_id:float ->
+    ?pending_change:Pending_rule_change.t ->
+    ?structured_source:string ->
+    updated_at:float ->
+    updated_by:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -125,6 +163,9 @@ module Rules_preview_list_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : rules:Rule_preview.t list -> total:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Selects namespaces. Repeat the parameter to select multiple namespaces (for example, namespace=foo&namespace=bar). *)
@@ -227,6 +268,15 @@ module Rule_action : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action_config:
+      Rule_action_action_config_value.t Cloudflare_runtime.String_map.t ->
+    action_type:Rule_action_action_type.t ->
+    ?enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Meta_input_entry.t}. *)
@@ -247,6 +297,9 @@ module Meta_input_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> value:Meta_input_entry_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -282,6 +335,21 @@ Example: [[]]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?actions:Rule_action.t list ->
+    ?commit_message:string ->
+    content:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?is_public:bool ->
+    ?meta:Meta_input_entry.t list ->
+    name:string ->
+    ?namespaces:string list ->
+    path:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -317,6 +385,27 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:string ->
+    created_at:float ->
+    created_by:string ->
+    description:string ->
+    enabled:bool ->
+    id:string ->
+    is_public:bool ->
+    ?meta:Rule_meta_entry.t list ->
+    name:string ->
+    namespaces:string list ->
+    path:string ->
+    ?pending_approval_id:float ->
+    ?pending_change:Pending_rule_change.t ->
+    ?structured_source:string ->
+    updated_at:float ->
+    updated_by:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete_all}. *)
@@ -325,6 +414,9 @@ module Delete_all_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : deleted:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Parsed natural-language interpretation of the query, when available. *)
@@ -337,6 +429,13 @@ module Rules_search_response_interpreted : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?filters:Jsont.json Cloudflare_runtime.String_map.t ->
+    retrieval_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** AI Search hybrid retrieval returns this per-component scoring breakdown. *)
@@ -352,6 +451,17 @@ module Rule_search_result_scoring_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?fusion_method:string ->
+    ?keyword_rank:float ->
+    ?keyword_score:float ->
+    ?reranking_score:float ->
+    ?vector_rank:float ->
+    ?vector_score:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [results] member of {!Rules_search_response.t}. *)
@@ -394,6 +504,29 @@ Example: [0.87]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    created_at:float ->
+    created_by:string ->
+    description:string ->
+    enabled:bool ->
+    id:string ->
+    is_public:bool ->
+    ?meta:Rule_meta_entry.t list ->
+    name:string ->
+    namespaces:string list ->
+    path:string ->
+    ?pending_approval_id:float ->
+    ?pending_change:Pending_rule_change.t ->
+    ?structured_source:string ->
+    updated_at:float ->
+    updated_by:string ->
+    ?score:float ->
+    ?scoring_details:Rule_search_result_scoring_details.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-search}. *)
@@ -415,6 +548,16 @@ Example: [hybrid]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?fallback:bool ->
+    ?interpreted:Rules_search_response_interpreted.t ->
+    mode:string ->
+    results:Rule_search_result.t list ->
+    total:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Retrieval strategy used for the query. *)
@@ -465,6 +608,16 @@ module Validate_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:string ->
+    ?exclude_rule_id:string ->
+    name:string ->
+    ?namespaces:string list ->
+    ?path:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-validate}. *)
@@ -476,6 +629,9 @@ module Validation_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?error:string -> valid:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -512,6 +668,20 @@ Example: [yara/workers]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?commit_message:string ->
+    ?content:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?is_public:bool ->
+    ?meta:Meta_input_entry.t list ->
+    ?name:string ->
+    ?namespaces:string list ->
+    ?path:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-delete}. *)
@@ -525,6 +695,9 @@ Example: [Rule superseded by yara/workers/tighter-panel.yar.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?commit_message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

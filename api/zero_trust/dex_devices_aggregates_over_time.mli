@@ -18,6 +18,14 @@ module Schemas_aggregate_stat : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?timestamp:string ->
+    ?unique_devices_total:float ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [deviceStats] member of {!Get_result.t}. *)
@@ -30,6 +38,14 @@ module Get_result_device_stats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?by_mode:Schemas_aggregate_stat.t list ->
+    ?by_status:Schemas_aggregate_stat.t list ->
+    ?unique_devices_total:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -38,6 +54,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?device_stats:Get_result_device_stats.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

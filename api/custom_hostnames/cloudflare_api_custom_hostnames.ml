@@ -104,6 +104,19 @@ module Validation_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.txt_value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cname ?cname_target ?emails ?http_body ?http_url ?status ?txt_name
+      ?txt_value () =
+    {
+      cname;
+      cname_target;
+      emails;
+      http_body;
+      http_url;
+      status;
+      txt_name;
+      txt_value;
+    }
 end
 
 module Ssl_method = struct
@@ -212,6 +225,9 @@ module Sslsettings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tls_1_3)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ciphers ?early_hints ?http2 ?min_tls_version ?tls_1_3 () =
+    { ciphers; early_hints; http2; min_tls_version; tls_1_3 }
 end
 
 module Ssl_status = struct
@@ -301,6 +317,8 @@ module Ssl_validation_errors_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?message () = { message }
 end
 
 module Ssl = struct
@@ -452,6 +470,31 @@ module Ssl = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Dv; make case_other ]
     |> Jsont.Object.finish
+
+  let make ?bundle_method ?certificate_authority ?custom_csr_id
+      ?dcv_delegation_records ?expires_on ?hosts ?id ?issuer ?method_
+      ?serial_number ?settings ?signature ?status ?uploaded_on
+      ?validation_errors ?validation_records ?wildcard ~type_ () =
+    {
+      bundle_method;
+      certificate_authority;
+      custom_csr_id;
+      dcv_delegation_records;
+      expires_on;
+      hosts;
+      id;
+      issuer;
+      method_;
+      serial_number;
+      settings;
+      signature;
+      status;
+      uploaded_on;
+      validation_errors;
+      validation_records;
+      wildcard;
+      type_;
+    }
 end
 
 module Ownership_verification = struct
@@ -494,13 +537,15 @@ module Ownership_verification = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Txt; make case_other ]
     |> Jsont.Object.finish
+
+  let make ?name ?value ~type_ () = { name; value; type_ }
 end
 
-module Ownership_verification_http_1 = struct
+module Ownership_verification_http_with_http_body = struct
   type t = { http_body : string option; http_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ownership_verification_http_1"
+    Jsont.Object.map ~kind:"Ownership_verification_http_with_http_body"
       (fun http_body http_url -> { http_body; http_url })
     |> Jsont.Object.mem "http_body" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -509,11 +554,13 @@ module Ownership_verification_http_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.http_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?http_body ?http_url () = { http_body; http_url }
 end
 
 module Ownership_verification_http = struct
   type t =
-    | Ownership_verification_http_1 of Ownership_verification_http_1.t
+    | With_http_body of Ownership_verification_http_with_http_body.t
     | Other of Jsont.json
 
   let jsont =
@@ -523,14 +570,14 @@ module Ownership_verification_http = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "http_body"; "http_url" ], []))
-            Ownership_verification_http_1.jsont
-            (fun x -> Ownership_verification_http_1 x);
+            Ownership_verification_http_with_http_body.jsont
+            (fun x -> With_http_body x);
         ]
     in
     let enc = function
-      | Ownership_verification_http_1 x ->
-          Cloudflare_runtime.Untagged.encode Ownership_verification_http_1.jsont
-            x
+      | With_http_body x ->
+          Cloudflare_runtime.Untagged.encode
+            Ownership_verification_http_with_http_body.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Ownership_verification_http" ~dec ~enc Jsont.json
@@ -677,6 +724,23 @@ module Custom_hostname = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verification_errors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(hostname = "") ?(id = "") ?ssl ?created_at ?custom_metadata
+      ?custom_origin_server ?custom_origin_sni ?ownership_verification
+      ?ownership_verification_http ?status ?verification_errors () =
+    {
+      hostname;
+      id;
+      ssl;
+      created_at;
+      custom_metadata;
+      custom_origin_server;
+      custom_origin_sni;
+      ownership_verification;
+      ownership_verification_http;
+      status;
+      verification_errors;
+    }
 end
 
 module List_order = struct
@@ -879,6 +943,9 @@ module Custom_cert_and_key = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.custom_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~custom_certificate ~custom_key () =
+    { custom_certificate; custom_key }
 end
 
 module Sslpost_method = struct
@@ -1004,6 +1071,23 @@ module Sslpost = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Dv; make case_other ]
     |> Jsont.Object.finish
+
+  let make ?bundle_method ?certificate_authority ?cloudflare_branding
+      ?custom_cert_bundle ?custom_certificate ?custom_csr_id ?custom_key
+      ?method_ ?settings ?wildcard ~type_ () =
+    {
+      bundle_method;
+      certificate_authority;
+      cloudflare_branding;
+      custom_cert_bundle;
+      custom_certificate;
+      custom_csr_id;
+      custom_key;
+      method_;
+      settings;
+      wildcard;
+      type_;
+    }
 end
 
 module Create_body = struct
@@ -1042,6 +1126,10 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ssl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?custom_metadata ?custom_origin_server ?custom_origin_sni ~hostname
+      ?ssl () =
+    { custom_metadata; custom_origin_server; custom_origin_sni; hostname; ssl }
 end
 
 module Edit_body = struct
@@ -1070,6 +1158,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ssl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?custom_metadata ?custom_origin_server ?custom_origin_sni ?ssl () =
+    { custom_metadata; custom_origin_server; custom_origin_sni; ssl }
 end
 
 module Delete_response = struct
@@ -1081,6 +1172,8 @@ module Delete_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~zone_id ?hostname ?hostname_exact ?hostname_starts_with
@@ -1151,7 +1244,7 @@ let create ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Custom_hostname.jsont))
     ()
 
-let get ~custom_hostname_id ~zone_id () =
+let get ~zone_id ~custom_hostname_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1166,7 +1259,7 @@ let get ~custom_hostname_id ~zone_id () =
          (Cloudflare_runtime.result_jsont Custom_hostname.jsont))
     ()
 
-let edit ~custom_hostname_id ~zone_id ~body () =
+let edit ~zone_id ~custom_hostname_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -1182,7 +1275,7 @@ let edit ~custom_hostname_id ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Custom_hostname.jsont))
     ()
 
-let delete ~custom_hostname_id ~zone_id () =
+let delete ~zone_id ~custom_hostname_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

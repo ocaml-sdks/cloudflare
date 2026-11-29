@@ -33,6 +33,16 @@ Example: [500]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?amount:float ->
+    ?disabled_reason:string ->
+    ?error:string ->
+    ?last_failed_at:float ->
+    ?threshold:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body.t}. *)
@@ -50,10 +60,13 @@ Example: [500]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : amount:int -> threshold:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body.t}. *)
-module Create_body_2 : sig
+module Create_body_with_consent_version : sig
   type t = {
     amount : int;
         (** Auto top-up amount in cents (min 1000).
@@ -87,13 +100,25 @@ Example: [500]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    amount:int ->
+    consent_version:string ->
+    ?contract_version:float ->
+    payment_method_id:string ->
+    setup_idempotency_key:string ->
+    ?setup_intent_id:string ->
+    threshold:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t =
     | Create_body_1 of Create_body_1.t
-    | Create_body_2 of Create_body_2.t
+    | With_consent_version of Create_body_with_consent_version.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -115,6 +140,9 @@ Example: [500]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : amount:float -> threshold:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Set_topup_config_result.t}. *)
@@ -133,10 +161,13 @@ Example: [500]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : amount:float -> status:string -> threshold:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Set_topup_config_result.t}. *)
-module Set_topup_config_result_3 : sig
+module Set_topup_config_result_with_client_secret : sig
   type t = {
     amount : float;
         (** Auto top-up amount in cents from the request.
@@ -158,6 +189,16 @@ Example: [500]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    amount:float ->
+    client_secret:string ->
+    setup_intent_id:string ->
+    status:string ->
+    threshold:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -165,7 +206,7 @@ module Set_topup_config_result : sig
   type t =
     | Set_topup_config_result_1 of Set_topup_config_result_1.t
     | Set_topup_config_result_2 of Set_topup_config_result_2.t
-    | Set_topup_config_result_3 of Set_topup_config_result_3.t
+    | With_client_secret of Set_topup_config_result_with_client_secret.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

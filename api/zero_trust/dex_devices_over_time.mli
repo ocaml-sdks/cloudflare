@@ -20,6 +20,9 @@ Example: [2023-07-16 15:00:00+00]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamp:string -> value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [battery_pct] member of {!Device_state_over_time.t}. *)
@@ -34,6 +37,9 @@ Example: [2023-07-16 15:00:00+00]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamp:string -> value:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [connection_type] member of {!Device_state_over_time.t}. *)
@@ -48,6 +54,9 @@ Example: [2023-07-16 15:00:00+00]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamp:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [minRttUs] member of {!Rtt_stats.t}. *)
@@ -56,6 +65,9 @@ module Directional_stat : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?downstream:int -> ?upstream:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Round-trip time statistics for the WARP tunnel. *)
@@ -70,6 +82,14 @@ module Rtt_stats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?min_rtt_us:Directional_stat.t ->
+    ?rtt_us:Directional_stat.t ->
+    ?rtt_var_us:Directional_stat.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rtt] member of {!Device_state_over_time.t}. *)
@@ -84,6 +104,9 @@ Example: [2023-07-16 15:00:00+00]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamp:string -> value:Rtt_stats.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Timeslot_cpu_apps.t}. *)
@@ -96,6 +119,9 @@ module Cpu_pct_by_app : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cpu_pct:float -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [top_cpu_applications] member of {!Device_state_over_time.t}. *)
@@ -111,6 +137,9 @@ Example: [2023-07-16 15:00:00+00]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamp:string -> value:Cpu_pct_by_app.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Timeslot_ram_apps.t}. *)
@@ -123,6 +152,9 @@ module Ram_used_pct_by_app : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?ram_used_pct:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [top_ram_applications] member of {!Device_state_over_time.t}. *)
@@ -138,6 +170,9 @@ Example: [2023-07-16 15:00:00+00]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamp:string -> value:Ram_used_pct_by_app.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** WARP tunnel packet and byte counters. *)
@@ -165,6 +200,20 @@ module Tunnel_stats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bytes_lost:Directional_stat.t ->
+    ?bytes_received:Directional_stat.t ->
+    ?bytes_retransmitted:Directional_stat.t ->
+    ?bytes_sent:Directional_stat.t ->
+    ?packets_lost:Directional_stat.t ->
+    ?packets_received:Directional_stat.t ->
+    ?packets_retransmitted:Directional_stat.t ->
+    ?packets_sent:Directional_stat.t ->
+    ?stats_window_ms:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tunnel_stats] member of {!Device_state_over_time.t}. *)
@@ -180,6 +229,9 @@ Example: [2023-07-16 15:00:00+00]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamp:string -> value:Tunnel_stats.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Time-bucketed device metrics. *)
@@ -228,6 +280,32 @@ module Device_state_over_time : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?battery_cycles:Timeslot_int.t list ->
+    ?battery_pct:Timeslot_float.t list ->
+    ?connection_type:Timeslot_string.t list ->
+    ?cpu_pct:Timeslot_float.t list ->
+    ?disk_read_bps:Timeslot_int.t list ->
+    ?disk_usage_pct:Timeslot_float.t list ->
+    ?disk_write_bps:Timeslot_int.t list ->
+    ?mode:Timeslot_string.t list ->
+    ?network_rcvd_bps:Timeslot_int.t list ->
+    ?network_sent_bps:Timeslot_int.t list ->
+    ?network_ssid:Timeslot_string.t list ->
+    ?ram_available_kb:Timeslot_int.t list ->
+    ?ram_used_pct:Timeslot_float.t list ->
+    ?rtt:Timeslot_rtt_stats.t list ->
+    ?status:Timeslot_string.t list ->
+    ?top_cpu_applications:Timeslot_cpu_apps.t list ->
+    ?top_ram_applications:Timeslot_ram_apps.t list ->
+    ?tunnel_stats:Timeslot_tunnel_stats.t list ->
+    ?tunnel_type:Timeslot_string.t list ->
+    ?unique_networks:Timeslot_int.t list ->
+    ?wifi_strength_dbm:Timeslot_int.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [top_networks] member of {!Device_status_over_time_result.t}. *)
@@ -239,6 +317,9 @@ module Device_state_top_networks_summary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:int -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -251,6 +332,13 @@ module Device_status_over_time_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    over_time:Device_state_over_time.t ->
+    top_networks:Device_state_top_networks_summary.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [interval] parameter of {!val-get}. *)

@@ -54,6 +54,19 @@ module Metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?filename ?uploaded ~require_signed_ur_ls ?meta ~variants ?draft
+      ?creator () =
+    {
+      id;
+      filename;
+      uploaded;
+      require_signed_ur_ls;
+      meta;
+      variants;
+      draft;
+      creator;
+    }
 end
 
 module Signed_url_options = struct
@@ -75,6 +88,8 @@ module Signed_url_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~variant ?expires_in ?key_name () = { variant; expires_in; key_name }
 end
 
 module Update_options = struct
@@ -99,6 +114,9 @@ module Update_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?require_signed_ur_ls ?metadata ?creator () =
+    { require_signed_ur_ls; metadata; creator }
 end
 
 module Upload_options = struct
@@ -135,6 +153,9 @@ module Upload_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.encoding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?filename ?require_signed_ur_ls ?metadata ?creator ?encoding () =
+    { id; filename; require_signed_ur_ls; metadata; creator; encoding }
 end
 
 module List_options_sort_order = struct
@@ -232,6 +253,8 @@ module Metadata_filter_operators = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.lte)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?eq ?in_ ?gt ?gte ?lt ?lte () = { eq; in_; gt; gte; lt; lte }
 end
 
 module Metadata_filter_value = struct
@@ -283,6 +306,8 @@ module List_filter = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?metadata () = { metadata }
 end
 
 module List_options = struct
@@ -314,6 +339,9 @@ module List_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?limit ?cursor ?sort_order ?creator ?filter () =
+    { limit; cursor; sort_order; creator; filter }
 end
 
 module List = struct
@@ -337,6 +365,8 @@ module List = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.list_complete)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~images ?cursor ~list_complete () = { images; cursor; list_complete }
 end
 
 module Direct_upload_options = struct
@@ -369,6 +399,9 @@ module Direct_upload_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_in)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?require_signed_ur_ls ?metadata ?creator ?expires_in () =
+    { id; require_signed_ur_ls; metadata; creator; expires_in }
 end
 
 module Direct_upload_result = struct
@@ -382,6 +415,8 @@ module Direct_upload_result = struct
     |> Jsont.Object.mem "uploadURL" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.upload_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~upload_url () = { id; upload_url }
 end
 
 module Transformation_response_options = struct
@@ -394,6 +429,8 @@ module Transformation_response_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?headers () = { headers }
 end
 
 module Transformation_output_options = struct
@@ -406,13 +443,15 @@ module Transformation_output_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.encoding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?encoding () = { encoding }
 end
 
-module Transform_border_1 = struct
+module Transform_border_with_color = struct
   type t = { color : string option; width : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transform_border_1" (fun color width ->
+    Jsont.Object.map ~kind:"Transform_border_with_color" (fun color width ->
         { color; width })
     |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -421,9 +460,11 @@ module Transform_border_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?color ?width () = { color; width }
 end
 
-module Transform_border_2 = struct
+module Transform_border_with_top = struct
   type t = {
     top : float option;
     bottom : float option;
@@ -432,8 +473,8 @@ module Transform_border_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transform_border_2" (fun top bottom left right ->
-        { top; bottom; left; right })
+    Jsont.Object.map ~kind:"Transform_border_with_top"
+      (fun top bottom left right -> { top; bottom; left; right })
     |> Jsont.Object.mem "top" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.top)
@@ -447,12 +488,14 @@ module Transform_border_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.right)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?top ?bottom ?left ?right () = { top; bottom; left; right }
 end
 
 module Transform_border = struct
   type t =
-    | Transform_border_1 of Transform_border_1.t
-    | Transform_border_2 of Transform_border_2.t
+    | With_color of Transform_border_with_color.t
+    | With_top of Transform_border_with_top.t
     | Other of Jsont.json
 
   let jsont =
@@ -462,20 +505,20 @@ module Transform_border = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "color"; "width" ], []))
-            Transform_border_1.jsont
-            (fun x -> Transform_border_1 x);
+            Transform_border_with_color.jsont
+            (fun x -> With_color x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "top"; "bottom"; "left"; "right" ], []))
-            Transform_border_2.jsont
-            (fun x -> Transform_border_2 x);
+            Transform_border_with_top.jsont
+            (fun x -> With_top x);
         ]
     in
     let enc = function
-      | Transform_border_1 x ->
-          Cloudflare_runtime.Untagged.encode Transform_border_1.jsont x
-      | Transform_border_2 x ->
-          Cloudflare_runtime.Untagged.encode Transform_border_2.jsont x
+      | With_color x ->
+          Cloudflare_runtime.Untagged.encode Transform_border_with_color.jsont x
+      | With_top x ->
+          Cloudflare_runtime.Untagged.encode Transform_border_with_top.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Transform_border" ~dec ~enc Jsont.json
@@ -523,7 +566,7 @@ module Transform_flip = struct
     Jsont.map ~kind:"Transform_flip" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Transform_gravity_1_mode = struct
+module Transform_gravity_with_mode_mode = struct
   type t = Remainder | Box_center | Other of string
 
   let of_string = function
@@ -537,19 +580,19 @@ module Transform_gravity_1_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Transform_gravity_1_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Transform_gravity_with_mode_mode" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Transform_gravity_1 = struct
+module Transform_gravity_with_mode = struct
   type t = {
     x : float option;
     y : float option;
-    mode : Transform_gravity_1_mode.t;
+    mode : Transform_gravity_with_mode_mode.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transform_gravity_1" (fun x y mode ->
+    Jsont.Object.map ~kind:"Transform_gravity_with_mode" (fun x y mode ->
         { x; y; mode })
     |> Jsont.Object.mem "x" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -557,9 +600,11 @@ module Transform_gravity_1 = struct
     |> Jsont.Object.mem "y" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.y)
-    |> Jsont.Object.mem "mode" Transform_gravity_1_mode.jsont
+    |> Jsont.Object.mem "mode" Transform_gravity_with_mode_mode.jsont
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?x ?y ~mode () = { x; y; mode }
 end
 
 module Transform_gravity_2 = struct
@@ -603,7 +648,7 @@ end
 
 module Transform_gravity = struct
   type t =
-    | Transform_gravity_1 of Transform_gravity_1.t
+    | With_mode of Transform_gravity_with_mode.t
     | Transform_gravity_2 of Transform_gravity_2.t
     | Other of Jsont.json
 
@@ -615,8 +660,8 @@ module Transform_gravity = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "x"; "y"; "mode" ], [ "mode" ]))
-            Transform_gravity_1.jsont
-            (fun x -> Transform_gravity_1 x);
+            Transform_gravity_with_mode.jsont
+            (fun x -> With_mode x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Enum
                [
@@ -634,8 +679,8 @@ module Transform_gravity = struct
         ]
     in
     let enc = function
-      | Transform_gravity_1 x ->
-          Cloudflare_runtime.Untagged.encode Transform_gravity_1.jsont x
+      | With_mode x ->
+          Cloudflare_runtime.Untagged.encode Transform_gravity_with_mode.jsont x
       | Transform_gravity_2 x ->
           Cloudflare_runtime.Untagged.encode Transform_gravity_2.jsont x
       | Other j -> j
@@ -643,7 +688,7 @@ module Transform_gravity = struct
     Jsont.map ~kind:"Transform_gravity" ~dec ~enc Jsont.json
 end
 
-module Transform_trim_1_border_2 = struct
+module Transform_trim_with_top_border_with_color = struct
   type t = {
     color : string option;
     tolerance : float option;
@@ -651,7 +696,7 @@ module Transform_trim_1_border_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transform_trim_1_border_2"
+    Jsont.Object.map ~kind:"Transform_trim_with_top_border_with_color"
       (fun color tolerance keep -> { color; tolerance; keep })
     |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -663,12 +708,14 @@ module Transform_trim_1_border_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keep)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?color ?tolerance ?keep () = { color; tolerance; keep }
 end
 
-module Transform_trim_1_border = struct
+module Transform_trim_with_top_border = struct
   type t =
     | Bool of bool
-    | Transform_trim_1_border_2 of Transform_trim_1_border_2.t
+    | With_color of Transform_trim_with_top_border_with_color.t
     | Other of Jsont.json
 
   let jsont =
@@ -681,20 +728,21 @@ module Transform_trim_1_border = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "color"; "tolerance"; "keep" ], []))
-            Transform_trim_1_border_2.jsont
-            (fun x -> Transform_trim_1_border_2 x);
+            Transform_trim_with_top_border_with_color.jsont
+            (fun x -> With_color x);
         ]
     in
     let enc = function
       | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Transform_trim_1_border_2 x ->
-          Cloudflare_runtime.Untagged.encode Transform_trim_1_border_2.jsont x
+      | With_color x ->
+          Cloudflare_runtime.Untagged.encode
+            Transform_trim_with_top_border_with_color.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Transform_trim_1_border" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Transform_trim_with_top_border" ~dec ~enc Jsont.json
 end
 
-module Transform_trim_1 = struct
+module Transform_trim_with_top = struct
   type t = {
     top : float option;
     bottom : float option;
@@ -702,11 +750,11 @@ module Transform_trim_1 = struct
     right : float option;
     width : float option;
     height : float option;
-    border : Transform_trim_1_border.t option;
+    border : Transform_trim_with_top_border.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transform_trim_1"
+    Jsont.Object.map ~kind:"Transform_trim_with_top"
       (fun top bottom left right width height border ->
         { top; bottom; left; right; width; height; border })
     |> Jsont.Object.mem "top" (Jsont.option Jsont.number)
@@ -727,15 +775,19 @@ module Transform_trim_1 = struct
     |> Jsont.Object.mem "height" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "border" (Jsont.option Transform_trim_1_border.jsont)
+    |> Jsont.Object.mem "border"
+         (Jsont.option Transform_trim_with_top_border.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.border)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?top ?bottom ?left ?right ?width ?height ?border () =
+    { top; bottom; left; right; width; height; border }
 end
 
 module Transform_trim = struct
   type t =
-    | Transform_trim_1 of Transform_trim_1.t
+    | With_top of Transform_trim_with_top.t
     | String of string
     | Other of Jsont.json
 
@@ -750,16 +802,16 @@ module Transform_trim = struct
                    "top"; "bottom"; "left"; "right"; "width"; "height"; "border";
                  ],
                  [] ))
-            Transform_trim_1.jsont
-            (fun x -> Transform_trim_1 x);
+            Transform_trim_with_top.jsont
+            (fun x -> With_top x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Enum [ "border" ]) Jsont.string
             (fun x -> String x);
         ]
     in
     let enc = function
-      | Transform_trim_1 x ->
-          Cloudflare_runtime.Untagged.encode Transform_trim_1.jsont x
+      | With_top x ->
+          Cloudflare_runtime.Untagged.encode Transform_trim_with_top.jsont x
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | Other j -> j
     in
@@ -873,6 +925,27 @@ module Transform = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trim)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?width ?height ?background ?blur ?border ?brightness ?contrast ?fit
+      ?flip ?gamma ?segment ?gravity ?rotate ?saturation ?sharpen ?trim () =
+    {
+      width;
+      height;
+      background;
+      blur;
+      border;
+      brightness;
+      contrast;
+      fit;
+      flip;
+      gamma;
+      segment;
+      gravity;
+      rotate;
+      saturation;
+      sharpen;
+      trim;
+    }
 end
 
 module Draw_options_repeat = struct
@@ -959,6 +1032,9 @@ module Draw_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.right)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?opacity ?repeat ?composite ?top ?left ?bottom ?right () =
+    { opacity; repeat; composite; top; left; bottom; right }
 end
 
 module Output_options_format = struct
@@ -1021,6 +1097,9 @@ module Output_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.anim)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~format ?quality ?background ?anim () =
+    { format; quality; background; anim }
 end
 
 module Input_options = struct
@@ -1032,13 +1111,15 @@ module Input_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.encoding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?encoding () = { encoding }
 end
 
-module Info_response_1 = struct
+module Info_response_with_file_size = struct
   type t = { format : string; file_size : float; width : float; height : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Info_response_1"
+    Jsont.Object.map ~kind:"Info_response_with_file_size"
       (fun format file_size width height ->
         { format; file_size; width; height })
     |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -1050,6 +1131,9 @@ module Info_response_1 = struct
     |> Jsont.Object.mem "height" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.height)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~format ~file_size ~width ~height () =
+    { format; file_size; width; height }
 end
 
 module Info_response_2 = struct
@@ -1060,11 +1144,13 @@ module Info_response_2 = struct
     |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~format () = { format }
 end
 
 module Info_response = struct
   type t =
-    | Info_response_1 of Info_response_1.t
+    | With_file_size of Info_response_with_file_size.t
     | Info_response_2 of Info_response_2.t
     | Other of Jsont.json
 
@@ -1077,8 +1163,8 @@ module Info_response = struct
             (Cloudflare_runtime.Untagged.Object
                ( [ "format"; "fileSize"; "width"; "height" ],
                  [ "format"; "fileSize"; "width"; "height" ] ))
-            Info_response_1.jsont
-            (fun x -> Info_response_1 x);
+            Info_response_with_file_size.jsont
+            (fun x -> With_file_size x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "format" ], [ "format" ]))
             Info_response_2.jsont
@@ -1086,8 +1172,9 @@ module Info_response = struct
         ]
     in
     let enc = function
-      | Info_response_1 x ->
-          Cloudflare_runtime.Untagged.encode Info_response_1.jsont x
+      | With_file_size x ->
+          Cloudflare_runtime.Untagged.encode Info_response_with_file_size.jsont
+            x
       | Info_response_2 x ->
           Cloudflare_runtime.Untagged.encode Info_response_2.jsont x
       | Other j -> j
@@ -1103,6 +1190,8 @@ module Text_options_font = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url () = { url }
 end
 
 module Text_options = struct
@@ -1124,6 +1213,8 @@ module Text_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.color)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~font ?size ?color () = { font; size; color }
 end
 
 module Handle = struct

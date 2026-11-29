@@ -71,6 +71,21 @@ Example: [2022-11-22T17:32:30.467938Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ca:bool ->
+    ?certificates:string ->
+    ?expires_on:string ->
+    ?id:string ->
+    ?issuer:string ->
+    ?name:string ->
+    ?serial_number:string ->
+    ?signature:string ->
+    ?type_:Type_3.t ->
+    ?uploaded_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] parameter of {!val-list}. *)
@@ -110,6 +125,15 @@ Example: [example_ca_cert]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ca:bool ->
+    certificates:string ->
+    ?name:string ->
+    ?private_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -161,6 +185,22 @@ Example: [2022-11-22T17:32:30.467938Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ca:bool ->
+    ?certificates:string ->
+    ?expires_on:string ->
+    ?id:string ->
+    ?issuer:string ->
+    ?name:string ->
+    ?serial_number:string ->
+    ?signature:string ->
+    ?type_:Type_3.t ->
+    ?updated_at:string ->
+    ?uploaded_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -216,8 +256,8 @@ Upload a certificate that you want to use with mTLS-enabled Cloudflare services,
 @param account_id Identifier. *)
 
 val get :
-  mtls_certificate_id:string ->
   account_id:string ->
+  mtls_certificate_id:string ->
   unit ->
   Certificate_object_3.t Cloudflare_runtime.op
 (** Get mTLS certificate.
@@ -230,13 +270,13 @@ Fetches a single mTLS certificate uploaded to your account. To get a certificate
 
 {b Plans:} business, enterprise, free, pro.
 
-@param mtls_certificate_id Certificate identifier tag.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param mtls_certificate_id Certificate identifier tag. *)
 
 val delete :
-  mtls_certificate_id:string ->
   account_id:string ->
+  mtls_certificate_id:string ->
   unit ->
   Certificate_object_3.t Cloudflare_runtime.op
 (** Delete mTLS certificate.
@@ -249,9 +289,9 @@ Deletes the mTLS certificate unless the certificate is in use by one or more Clo
 
 {b Plans:} business, enterprise, free, pro.
 
-@param mtls_certificate_id Certificate identifier tag.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param mtls_certificate_id Certificate identifier tag. *)
 
 (** {1 Subgroups} *)
 

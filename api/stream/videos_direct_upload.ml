@@ -28,6 +28,8 @@ module Watermark_at_upload = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?uid () = { uid }
 end
 
 module Direct_upload_request = struct
@@ -102,6 +104,22 @@ module Direct_upload_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.watermark)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_origins ?creator ?encoding_mode ?expiry
+      ~max_duration_seconds ?meta ?require_signed_ur_ls ?scheduled_deletion
+      ?thumbnail_timestamp_pct ?watermark () =
+    {
+      allowed_origins;
+      creator;
+      encoding_mode;
+      expiry;
+      max_duration_seconds;
+      meta;
+      require_signed_ur_ls;
+      scheduled_deletion;
+      thumbnail_timestamp_pct;
+      watermark;
+    }
 end
 
 module Watermarks = struct
@@ -181,6 +199,22 @@ module Watermarks = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?downloaded_from ?height ?name ?opacity ?padding ?position
+      ?scale ?size ?uid ?width () =
+    {
+      created;
+      downloaded_from;
+      height;
+      name;
+      opacity;
+      padding;
+      position;
+      scale;
+      size;
+      uid;
+      width;
+    }
 end
 
 module Create_result = struct
@@ -208,6 +242,9 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.watermark)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?scheduled_deletion ?uid ?upload_url ?watermark () =
+    { scheduled_deletion; uid; upload_url; watermark }
 end
 
 let create ~account_id ?upload_creator ~body () =

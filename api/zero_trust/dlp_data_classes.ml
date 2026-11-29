@@ -13,6 +13,8 @@ module Sensitivity_level_ref = struct
     |> Jsont.Object.mem "level_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.level_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~group_id ~level_id () = { group_id; level_id }
 end
 
 module Data_class = struct
@@ -75,6 +77,19 @@ module Data_class = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~data_tags ?description ~expression ~id ~name
+      ~sensitivity_levels ~updated_at () =
+    {
+      created_at;
+      data_tags;
+      description;
+      expression;
+      id;
+      name;
+      sensitivity_levels;
+      updated_at;
+    }
 end
 
 module New_data_class = struct
@@ -108,6 +123,9 @@ module New_data_class = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.sensitivity_levels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_tags ?description ~expression ~name ~sensitivity_levels () =
+    { data_tags; description; expression; name; sensitivity_levels }
 end
 
 module Data_class_update = struct
@@ -141,6 +159,9 @@ module Data_class_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sensitivity_levels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?data_tags ?description ?expression ?name ?sensitivity_levels () =
+    { data_tags; description; expression; name; sensitivity_levels }
 end
 
 let list ~account_id () =

@@ -40,6 +40,14 @@ module R2_table_public_file_naming : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?prefix:string ->
+    ?strategy:R2_table_public_file_naming_strategy.t ->
+    ?suffix:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Data-layout partitioning for sinks. *)
@@ -53,6 +61,9 @@ Example: [year=%Y/month=%m/day=%d/hour=%H]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?time_pattern:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Rolling policy for file sinks (when & why to close a file and open a new one). *)
@@ -68,6 +79,14 @@ module Sink_rolling_policy : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?file_size_bytes:int64 ->
+    ?inactivity_seconds:int64 ->
+    ?interval_seconds:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** R2 Sink public configuration. *)
@@ -87,6 +106,18 @@ module R2_table_public : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    bucket:string ->
+    ?file_naming:R2_table_public_file_naming.t ->
+    ?jurisdiction:string ->
+    ?partitioning:R2_table_public_partitioning.t ->
+    ?path:string ->
+    ?rolling_policy:Sink_rolling_policy.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** R2 Data Catalog Sink public configuration. *)
@@ -108,6 +139,16 @@ Example: [my-bucket]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    bucket:string ->
+    ?namespace:string ->
+    ?rolling_policy:Sink_rolling_policy.t ->
+    table_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the configuration of the R2 Sink. *)
@@ -186,6 +227,15 @@ module Sink_json_format : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?decimal_encoding:Decimal_encoding.t ->
+    ?timestamp_format:Timestamp_format.t ->
+    ?unstructured:bool ->
+    ?compression:Json_compression.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [compression] member of {!Sink_parquet_format.t}. *)
@@ -217,6 +267,10 @@ module Sink_parquet_format : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?compression:Parquet_compression.t -> ?row_group_bytes:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the output data format of a sink. *)
@@ -232,6 +286,9 @@ module Sink_format : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [unit] member of {!Source_field_Timestamp.t}. *)
@@ -259,6 +316,9 @@ module Source_field_Timestamp : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?unit:Timestamp_unit.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Struct *)
@@ -267,6 +327,9 @@ module rec Source_field_Struct : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : fields:Source_field.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** List *)
@@ -275,6 +338,9 @@ and Source_field_List : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : items:Source_field.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [fields] member of {!Source_field_Struct.t}. *)
@@ -305,6 +371,16 @@ and Source_field : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?metadata_key:string ->
+    name:string ->
+    ?required:bool ->
+    ?sql_name:string ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the schema of the events in the data stream. *)
@@ -313,6 +389,9 @@ module Connection_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?fields:Source_field.t list -> ?inferred:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the type of sink. *)
@@ -358,6 +437,19 @@ Example: [r2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:List_item_config.t ->
+    created_at:string ->
+    ?format:Sink_format.t ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    ?schema:Connection_schema.t ->
+    type_:List_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order_by] parameter of {!val-list}. *)
@@ -403,6 +495,9 @@ module R2_table_credentials : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : access_key_id:string -> secret_access_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body_config.t}. *)
@@ -423,6 +518,19 @@ module R2_table : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    bucket:string ->
+    credentials:R2_table_credentials.t ->
+    ?file_naming:R2_table_public_file_naming.t ->
+    ?jurisdiction:string ->
+    ?partitioning:R2_table_public_partitioning.t ->
+    ?path:string ->
+    ?rolling_policy:Sink_rolling_policy.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** R2 Data Catalog Sink *)
@@ -446,6 +554,17 @@ Example: [my-bucket]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    bucket:string ->
+    ?namespace:string ->
+    ?rolling_policy:Sink_rolling_policy.t ->
+    table_name:string ->
+    token:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the configuration of the R2 Sink. *)
@@ -479,6 +598,16 @@ Example: [r2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:Create_body_config.t ->
+    ?format:Sink_format.t ->
+    name:string ->
+    ?schema:Connection_schema.t ->
+    type_:List_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Create_result.t}. *)
@@ -517,6 +646,19 @@ Example: [r2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:Create_result_config.t ->
+    created_at:string ->
+    ?format:Sink_format.t ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    ?schema:Connection_schema.t ->
+    type_:List_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [used_by] member of {!Sink.t}. *)
@@ -535,6 +677,9 @@ Example: [pipeline]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : href:string -> id:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -572,6 +717,22 @@ Example: [2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:List_item_config.t ->
+    created_at:string ->
+    ?format:Sink_format.t ->
+    id:string ->
+    latest:int ->
+    modified_at:string ->
+    name:string ->
+    ?schema:Connection_schema.t ->
+    type_:List_item_type.t ->
+    ?used_by:Sink_used_by_item.t list ->
+    version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** R2 credentials to change. Omitted fields keep their current values. *)
@@ -583,6 +744,9 @@ module R2_table_update_credentials : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?access_key_id:string -> ?secret_access_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Mutable configuration of an R2 Sink. Omitted fields keep their current values. *)
@@ -596,6 +760,13 @@ module R2_table_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?credentials:R2_table_update_credentials.t ->
+    ?rolling_policy:Sink_rolling_policy.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Mutable configuration of a Basin Catalog Sink, including Sinks created with the legacy [r2_data_catalog] type. Omitted fields keep their current values. *)
@@ -609,6 +780,9 @@ module Basin_catalog_table_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rolling_policy:Sink_rolling_policy.t -> ?token:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the Sink configuration fields to change. At least one field is required; omitted fields keep their current values. *)
@@ -633,6 +807,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : config:Update_body_config.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

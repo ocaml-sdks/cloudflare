@@ -27,6 +27,14 @@ Example: [0.02]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    at_risk_at:float ->
+    minimum_denominator:int64 ->
+    warning_at:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [active_policy] member of {!Sending_reputation_properties.t}. *)
@@ -46,6 +54,15 @@ Example: [168]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    complaint:Reputation_threshold.t ->
+    customer_bounce:Reputation_threshold.t ->
+    spam_rejection:Reputation_threshold.t ->
+    suspension_after_hours:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The account's current reputation status. *)
@@ -92,6 +109,16 @@ Example: [2026-07-08T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    active_policy:Reputation_policy.t ->
+    ?evaluated_at:string ->
+    ?grace_started_at:string ->
+    status:Sending_reputation_properties_status.t ->
+    ?status_since:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

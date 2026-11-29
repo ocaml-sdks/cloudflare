@@ -98,6 +98,9 @@ module Dns_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?name ?priority ?ttl ?type_ () =
+    { content; name; priority; ttl; type_ }
 end
 
 module Sending_subdomain_config_error_code = struct
@@ -180,6 +183,9 @@ module Sending_subdomain_config_error = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.multiple)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ?conflicting_subdomain ?existing ?missing ?multiple () =
+    { code; conflicting_subdomain; existing; missing; multiple }
 end
 
 module Fix_result_status = struct
@@ -226,9 +232,13 @@ module Fix_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?errors ?records ?status () = { errors; records; status }
 end
 
-let get ~subdomain_id ~zone_id () =
+module Status_result = Fix_result
+
+let get ~zone_id ~subdomain_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -249,7 +259,7 @@ let get ~subdomain_id ~zone_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Dns_record.jsont))
     ()
 
-let fix ~subdomain_id ~zone_id () =
+let fix ~zone_id ~subdomain_id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -265,7 +275,7 @@ let fix ~subdomain_id ~zone_id () =
          (Cloudflare_runtime.result_jsont Fix_result.jsont))
     ()
 
-let status ~subdomain_id ~zone_id () =
+let status ~zone_id ~subdomain_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -278,5 +288,5 @@ let status ~subdomain_id ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Fix_result.jsont))
+         (Cloudflare_runtime.result_jsont Status_result.jsont))
     ()

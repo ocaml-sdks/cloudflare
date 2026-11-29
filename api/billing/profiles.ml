@@ -241,6 +241,56 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zipcode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_type ?address ?address2 ?balance ?card_expiry_month
+      ?card_expiry_year ?card_number ?city ?company ?country ?created_on
+      ?device_data ?edited_on ?enterprise_billing_email
+      ?enterprise_primary_email ?first_name ?id ?is_partner ?last_name
+      ?next_bill_date ?payment_address ?payment_address2 ?payment_city
+      ?payment_country ?payment_email ?payment_first_name ?payment_gateway
+      ?payment_last_name ?payment_nonce ?payment_state ?payment_zipcode
+      ?primary_email ?state ?tax_id_type ?telephone ?validation_code ?vat
+      ?zipcode () =
+    {
+      account_type;
+      address;
+      address2;
+      balance;
+      card_expiry_month;
+      card_expiry_year;
+      card_number;
+      city;
+      company;
+      country;
+      created_on;
+      device_data;
+      edited_on;
+      enterprise_billing_email;
+      enterprise_primary_email;
+      first_name;
+      id;
+      is_partner;
+      last_name;
+      next_bill_date;
+      payment_address;
+      payment_address2;
+      payment_city;
+      payment_country;
+      payment_email;
+      payment_first_name;
+      payment_gateway;
+      payment_last_name;
+      payment_nonce;
+      payment_state;
+      payment_zipcode;
+      primary_email;
+      state;
+      tax_id_type;
+      telephone;
+      validation_code;
+      vat;
+      zipcode;
+    }
 end
 
 module Billing_profile_request = struct
@@ -368,7 +418,36 @@ module Billing_profile_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zipcode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?address ?address2 ?billing_email ?buying_rate_plan
+      ?captcha_challenge_jwt ?cf_turnstile_response ?city ?company ?country
+      ?first_name ?h_captcha_response ?last_name ?preferred_locale
+      ?secondary_billing_email ?state ?tax_id_type ?telephone ?vat ?zipcode () =
+    {
+      address;
+      address2;
+      billing_email;
+      buying_rate_plan;
+      captcha_challenge_jwt;
+      cf_turnstile_response;
+      city;
+      company;
+      country;
+      first_name;
+      h_captcha_response;
+      last_name;
+      preferred_locale;
+      secondary_billing_email;
+      state;
+      tax_id_type;
+      telephone;
+      vat;
+      zipcode;
+    }
 end
+
+module Create_result = Get_result
+module Update_result = Get_result
 
 module Update_email_body = struct
   type t = {
@@ -391,7 +470,12 @@ module Update_email_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secondary_billing_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?billing_email ?preferred_locale ?secondary_billing_email () =
+    { billing_email; preferred_locale; secondary_billing_email }
 end
+
+module Update_email_result = Get_result
 
 module Create_payment_intent_result = struct
   type t = { client_secret : string option; intent_type : string option }
@@ -406,6 +490,8 @@ module Create_payment_intent_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.intent_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_secret ?intent_type () = { client_secret; intent_type }
 end
 
 let get ~account_id () =
@@ -434,7 +520,7 @@ let create ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Billing_profile_request.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
 let update ~account_id ~body () =
@@ -449,7 +535,7 @@ let update ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Billing_profile_request.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let update_email ~account_id ~body () =
@@ -464,7 +550,7 @@ let update_email ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_email_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_email_result.jsont))
     ()
 
 let delete ~account_id () =

@@ -13,6 +13,8 @@ module K2_consume_request = struct
     |> Jsont.Object.mem "worker_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~max_records ~worker_id () = { max_records; worker_id }
 end
 
 module K2_consumed_record = struct
@@ -34,6 +36,9 @@ module K2_consumed_record = struct
     |> Jsont.Object.mem "timestamp_ms" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.timestamp_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ?headers ~timestamp_ms () =
+    { content; headers; timestamp_ms }
 end
 
 module Records_result = struct
@@ -56,6 +61,9 @@ module Records_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.records)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?batch_id ?leased_until_ms ~records () =
+    { batch_id; leased_until_ms; records }
 end
 
 let records ~subscription_id ~body () =

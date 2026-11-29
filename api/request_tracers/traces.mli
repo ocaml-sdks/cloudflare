@@ -21,6 +21,10 @@ Example: [c29tZV9yZXF1ZXN0X2JvZHk=]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?base64:string -> ?json:Jsont.json -> ?plain_text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Geodata for tracing request *)
@@ -40,6 +44,21 @@ module Create_body_context_geoloc : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?city:string ->
+    ?continent:string ->
+    ?is_eu_country:bool ->
+    ?iso_code:string ->
+    ?latitude:float ->
+    ?longitude:float ->
+    ?postal_code:string ->
+    ?region_code:string ->
+    ?subdivision_2_iso_code:string ->
+    ?timezone:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Additional request parameters *)
@@ -59,6 +78,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bot_score:int ->
+    ?geoloc:Create_body_context_geoloc.t ->
+    ?skip_challenge:bool ->
+    ?threat_score:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -94,6 +122,19 @@ Example: [https://some.zone/some_path]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?body:Create_body_body.t ->
+    ?context:Create_body_context.t ->
+    ?cookies:string Cloudflare_runtime.String_map.t ->
+    ?headers:string Cloudflare_runtime.String_map.t ->
+    method_:string ->
+    ?protocol:string ->
+    ?skip_response:bool ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** List of steps acting on request/response *)
@@ -139,6 +180,21 @@ Example: [rule]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:string ->
+    ?action_parameters:Jsont.json ->
+    ?description:string ->
+    ?expression:string ->
+    ?kind:string ->
+    ?matched:bool ->
+    ?name:string ->
+    ?step_name:string ->
+    ?trace:t list ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Trace result with an origin status code *)
@@ -150,6 +206,9 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?status_code:int -> ?trace:Trace_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

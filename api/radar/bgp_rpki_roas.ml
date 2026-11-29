@@ -13,6 +13,8 @@ module Timeseries_result_meta = struct
     |> Jsont.Object.mem "queryTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.query_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_time ~query_time () = { data_time; query_time }
 end
 
 module Timeseries_result_serie_0 = struct
@@ -30,6 +32,8 @@ module Timeseries_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamps ~values () = { timestamps; values }
 end
 
 module Timeseries_result = struct
@@ -46,6 +50,8 @@ module Timeseries_result = struct
     |> Jsont.Object.mem "serie_0" Timeseries_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Timeseries_metric = struct

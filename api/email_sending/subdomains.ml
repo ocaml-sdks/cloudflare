@@ -64,6 +64,21 @@ module Sending_subdomain = struct
     |> Jsont.Object.mem "tag" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?dkim_selector ?drop_suppressed_recipients
+      ?(enabled = false) ?modified ~name ?preview_enabled ?return_path_domain
+      ?(tag = "") () =
+    {
+      created;
+      dkim_selector;
+      drop_suppressed_recipients;
+      enabled;
+      modified;
+      name;
+      preview_enabled;
+      return_path_domain;
+      tag;
+    }
 end
 
 module Create_sending_subdomain_properties = struct
@@ -75,6 +90,8 @@ module Create_sending_subdomain_properties = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
 end
 
 module Sending_subdomain_config_error_code = struct
@@ -224,6 +241,9 @@ module Dns_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?name ?priority ?ttl ?type_ () =
+    { content; name; priority; ttl; type_ }
 end
 
 module Sending_subdomain_config_error = struct
@@ -255,6 +275,9 @@ module Sending_subdomain_config_error = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.multiple)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ?conflicting_subdomain ?existing ?missing ?multiple () =
+    { code; conflicting_subdomain; existing; missing; multiple }
 end
 
 module Preview_result = struct
@@ -275,6 +298,8 @@ module Preview_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.records)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?errors ?records () = { errors; records }
 end
 
 module Update_sending_subdomain_properties = struct
@@ -337,7 +362,7 @@ let preview ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Preview_result.jsont))
     ()
 
-let get ~subdomain_id ~zone_id () =
+let get ~zone_id ~subdomain_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -352,7 +377,7 @@ let get ~subdomain_id ~zone_id () =
          (Cloudflare_runtime.result_jsont Sending_subdomain.jsont))
     ()
 
-let update ~subdomain_id ~zone_id ~body () =
+let update ~zone_id ~subdomain_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -370,7 +395,7 @@ let update ~subdomain_id ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Sending_subdomain.jsont))
     ()
 
-let delete ~subdomain_id ~zone_id () =
+let delete ~zone_id ~subdomain_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

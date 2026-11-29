@@ -23,6 +23,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?hard_bounce:bool -> ?verified:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The user's preferred language locale for communications. *)
@@ -69,6 +72,10 @@ Example: [2024-06-01T14:20:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string -> subscribed:bool -> ?updated_on:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The user's communication preferences. *)
@@ -96,6 +103,16 @@ Example: [2024-08-12T09:45:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_on:string ->
+    email:Communication_preferences_email.t ->
+    language_locale:Communication_preferences_language_locale.t ->
+    preferences:Customer_preference.t Cloudflare_runtime.String_map.t ->
+    updated_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The user's preferred language locale for communications. If omitted, the language locale does not change. *)
@@ -132,6 +149,9 @@ module Update_communication_preferences_request_preferences_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : subscribed:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for updating communication preferences. An email field in the payload is ignored; email verification state is managed separately, so the field is excluded from this schema. *)
@@ -155,6 +175,15 @@ Example: [en-US]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?language_locale:Update_communication_preferences_request_language_locale.t ->
+    ?preferences:
+      Update_communication_preferences_request_preferences_value.t
+      Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

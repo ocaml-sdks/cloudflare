@@ -14,6 +14,8 @@ module Ppu_zone_can_be_enabled_update = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_be_enabled ~id () = { can_be_enabled; id }
 end
 
 module Ppu_zones_can_be_enabled_payload = struct
@@ -28,6 +30,8 @@ module Ppu_zones_can_be_enabled_payload = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zones () = { zones }
 end
 
 module Ppu_zone_can_be_enabled = struct
@@ -67,6 +71,10 @@ module Ppu_zone_can_be_enabled = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.non_billable_since)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~can_be_enabled ?disabled_at ~enabled ?expires_at ~id
+      ?non_billable_since () =
+    { can_be_enabled; disabled_at; enabled; expires_at; id; non_billable_since }
 end
 
 module Ppu_zone_configuration_result = struct
@@ -95,6 +103,10 @@ module Ppu_zone_configuration_result = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.non_billable_since)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~can_be_enabled ?disabled_at ~enabled ?expires_at ?non_billable_since
+      () =
+    { can_be_enabled; disabled_at; enabled; expires_at; non_billable_since }
 end
 
 module Ppu_zone_configuration_update = struct
@@ -107,6 +119,8 @@ module Ppu_zone_configuration_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Ppu_zone_configuration = struct
@@ -131,6 +145,9 @@ module Ppu_zone_configuration = struct
     |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~can_be_enabled ?disabled_at ~enabled ?expires_at () =
+    { can_be_enabled; disabled_at; enabled; expires_at }
 end
 
 let set_can_be_enabled ~account_id ~body () =

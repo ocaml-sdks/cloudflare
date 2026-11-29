@@ -14,6 +14,9 @@ module Legacy_tenant_tenant_contacts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?email:string -> ?website:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ns_pool] member of {!Legacy_tenant_tenant_metadata_dns.t}. *)
@@ -22,6 +25,9 @@ module Legacy_tenant_tenant_metadata_dns_ns_pool : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?primary:string -> ?secondary:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dns] member of {!Legacy_tenant_tenant_metadata.t}. *)
@@ -30,6 +36,9 @@ module Legacy_tenant_tenant_metadata_dns : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ns_pool:Legacy_tenant_tenant_metadata_dns_ns_pool.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!User_tenant_allocation.t}. *)
@@ -47,6 +56,9 @@ module User_tenant_allocation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> value:User_tenant_allocation_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [feature] member of {!User_tenant_entitlement.t}. *)
@@ -55,6 +67,9 @@ module Feature : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [innate_account_entitlements] member of {!Legacy_tenant_tenant_metadata.t}. *)
@@ -63,6 +78,10 @@ module User_tenant_entitlement : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    allocation:User_tenant_allocation.t -> feature:Feature.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tenant_metadata] member of {!Legacy_tenant.t}. *)
@@ -79,6 +98,18 @@ module Legacy_tenant_tenant_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?billing_account_type:string ->
+    ?configuration_account:string ->
+    ?created_by:string ->
+    ?dns:Legacy_tenant_tenant_metadata_dns.t ->
+    ?flags:string Cloudflare_runtime.String_map.t ->
+    ?innate_account_entitlements:User_tenant_entitlement.t list ->
+    ?tenant_entitlements:User_tenant_entitlement.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tenant_network] member of {!Legacy_tenant.t}. *)
@@ -87,6 +118,9 @@ module Legacy_tenant_tenant_network : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?choices:Jsont.json Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [unit_memberships] member of {!Tenant_unit.t}. *)
@@ -99,6 +133,14 @@ module Tenant_unit_membership : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    member_metadata:Jsont.json ->
+    member_status:string ->
+    member_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tenant_units] member of {!Legacy_tenant.t}. *)
@@ -113,6 +155,16 @@ module Tenant_unit : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?unit_memberships:Tenant_unit_membership.t list ->
+    unit_metadata:Jsont.json ->
+    unit_name:string ->
+    unit_status:string ->
+    unit_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Which top-level dashboard experiences to render for this tenant; both may be true. *)
@@ -126,6 +178,9 @@ module Legacy_tenant_ui_flags : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : show_orgs_ui:bool -> show_tenants_ui:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -149,6 +204,24 @@ module Legacy_tenant : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cdate:string ->
+    ?customer_id:string ->
+    edate:string ->
+    tenant_contacts:Legacy_tenant_tenant_contacts.t ->
+    ?tenant_labels:string list ->
+    tenant_metadata:Legacy_tenant_tenant_metadata.t ->
+    tenant_name:string ->
+    tenant_network:Legacy_tenant_tenant_network.t ->
+    tenant_status:string ->
+    tenant_tag:string ->
+    tenant_type:string ->
+    ?tenant_units:Tenant_unit.t list ->
+    ui_flags:Legacy_tenant_ui_flags.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

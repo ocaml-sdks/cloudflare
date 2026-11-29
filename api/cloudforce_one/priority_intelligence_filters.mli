@@ -19,6 +19,9 @@ Example: [Track North Korean or Russian actors phishing banks in the United Stat
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : requirement:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [field] member of {!Generate_result_branches_item_item_1.t}. *)
@@ -88,6 +91,14 @@ module Generate_result_branches_item_item_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:Generate_result_branches_item_item_1_field.t ->
+    op:Generate_result_branches_item_item_1_op.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [op] member of {!Generate_result_branches_item_item_2.t}. *)
@@ -117,6 +128,14 @@ module Generate_result_branches_item_item_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:Generate_result_branches_item_item_1_field.t ->
+    op:Generate_result_branches_item_item_2_op.t ->
+    value:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [field] member of {!Generate_result_branches_item_item_3.t}. *)
@@ -157,6 +176,14 @@ module Generate_result_branches_item_item_3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:Generate_result_branches_item_item_3_field.t ->
+    op:string ->
+    value:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [op] member of {!Generate_result_branches_item_item_4.t}. *)
@@ -201,6 +228,14 @@ module Generate_result_branches_item_item_4 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:Generate_result_branches_item_item_4_op.t ->
+    value:Generate_result_branches_item_item_4_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Generate_result_branches_item_item.t}. *)
@@ -213,6 +248,14 @@ module Generate_result_branches_item_item_5 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:Generate_result_branches_item_item_2_op.t ->
+    value:Generate_result_branches_item_item_4_value.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Generate_result_branches_item_item_6.t}. *)
@@ -241,6 +284,14 @@ module Generate_result_branches_item_item_6 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:Generate_result_branches_item_item_4_op.t ->
+    value:Generate_result_branches_item_item_6_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Generate_result_branches_item_item.t}. *)
@@ -253,6 +304,14 @@ module Generate_result_branches_item_item_7 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:Generate_result_branches_item_item_2_op.t ->
+    value:Generate_result_branches_item_item_6_value.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [branches] member of {!Generate_result.t}. *)
@@ -311,6 +370,19 @@ module Generate_result_intent_clauses_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actors:string list ->
+    attacker_countries:string list ->
+    categories:string list ->
+    cves:string list ->
+    keywords:string list ->
+    target_countries:string list ->
+    target_industries:string list ->
+    techniques:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [exclusions] member of {!Generate_result_intent.t}. *)
@@ -328,6 +400,19 @@ module Generate_result_intent_exclusions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actors:string list ->
+    attacker_countries:string list ->
+    categories:string list ->
+    cves:string list ->
+    keywords:string list ->
+    target_countries:string list ->
+    target_industries:string list ->
+    techniques:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Structured intent extracted from the requirement, before catalog resolution. *)
@@ -341,6 +426,15 @@ module Generate_result_intent : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Generate_result_intent_clauses_item.t list ->
+    ?exclusions:Generate_result_intent_exclusions.t ->
+    indicators:string list ->
+    unsupported_terms:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [reason] member of {!Generate_result_unresolved_terms_item.t}. *)
@@ -376,6 +470,13 @@ module Generate_result_unresolved_terms_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    reason:Generate_result_unresolved_terms_item_reason.t ->
+    term:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-generate}. *)
@@ -394,6 +495,16 @@ module Generate_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    branches:Generate_result_branches_item_item.t list list ->
+    coverage:Generate_result_coverage.t ->
+    intent:Generate_result_intent.t ->
+    model:string ->
+    unresolved_terms:Generate_result_unresolved_terms_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

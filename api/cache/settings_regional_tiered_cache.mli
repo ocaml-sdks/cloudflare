@@ -42,6 +42,15 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    editable:bool ->
+    id:string ->
+    ?modified_on:string ->
+    value:Regional_tiered_cache_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -53,7 +62,13 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Regional_tiered_cache_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -76,7 +91,7 @@ val edit :
   zone_id:string ->
   body:Edit_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Change Regional Tiered Cache setting.
 
 Instructs Cloudflare to check a regional hub data center on the way to your upper tier. This can help improve performance for smart and custom tiered cache topologies.

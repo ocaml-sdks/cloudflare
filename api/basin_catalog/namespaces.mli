@@ -27,6 +27,15 @@ module Namespace_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    namespace:string list ->
+    namespace_uuid:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the list of namespaces with optional pagination. *)
@@ -49,6 +58,15 @@ Example: [MSYxNzU5NzU1NTc4NTA0MTk0JjAxOTliOTliLTJjODgtNzNiMy04ZGJiLTQyMWUwZThmMj
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?details:Namespace_details.t list ->
+    ?namespace_uuids:string list ->
+    namespaces:string list list ->
+    ?next_page_token:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

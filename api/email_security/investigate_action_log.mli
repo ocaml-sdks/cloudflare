@@ -40,6 +40,17 @@ module Action_entry_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?folder:string ->
+    ?requested_by:string ->
+    ?requested_disposition:string ->
+    ?service:string ->
+    ?submission_id:string ->
+    ?submission_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -55,6 +66,17 @@ module Action_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?completed_at:string ->
+    operation:Action_entry_operation.t ->
+    ?properties:Action_entry_properties.t ->
+    ?started_at:string ->
+    ?status:string ->
+    ?success:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

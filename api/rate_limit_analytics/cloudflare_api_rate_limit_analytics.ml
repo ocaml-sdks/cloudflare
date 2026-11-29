@@ -30,6 +30,9 @@ module Rate_limit_analytics_action_counters = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.simulate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?all ?allow ?ban ?error ?simulate () =
+    { all; allow; ban; error; simulate }
 end
 
 module Rate_limit_analytics_colo_entry = struct
@@ -41,6 +44,8 @@ module Rate_limit_analytics_colo_entry = struct
     |> Jsont.Object.mem "actions" Rate_limit_analytics_action_counters.jsont
          ~enc:(fun (r : t) -> r.actions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions () = { actions }
 end
 
 module Rate_limit_analytics_rule_rollup = struct
@@ -63,6 +68,8 @@ module Rate_limit_analytics_rule_rollup = struct
     |> Jsont.Object.mem "versions" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.versions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ~colos ~versions () = { actions; colos; versions }
 end
 
 module Rate_limit_analytics_timeseries_point = struct
@@ -85,6 +92,8 @@ module Rate_limit_analytics_timeseries_point = struct
     |> Jsont.Object.mem "until" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~rules ~since ~until () = { rules; since; until }
 end
 
 module Rate_limit_analytics = struct
@@ -121,6 +130,9 @@ module Rate_limit_analytics = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~labels ~since ~time_delta ~timeseries ~until ?zone_id () =
+    { labels; since; time_delta; timeseries; until; zone_id }
 end
 
 let get ~zone_id ~since ~until ~time_delta () =

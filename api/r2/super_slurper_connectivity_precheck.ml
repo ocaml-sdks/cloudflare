@@ -16,6 +16,9 @@ module S3_like_creds_schema = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.secret_access_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~access_key_id ~secret_access_key () =
+    { access_key_id; secret_access_key }
 end
 
 module S3_source_schema = struct
@@ -37,6 +40,8 @@ module S3_source_schema = struct
     |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->
         r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?endpoint ?region ~secret () = { endpoint; region; secret }
 end
 
 module Gcs_like_creds_schema = struct
@@ -52,6 +57,8 @@ module Gcs_like_creds_schema = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.private_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~client_email ~private_key () = { client_email; private_key }
 end
 
 module Gcs_source_schema = struct
@@ -62,6 +69,8 @@ module Gcs_source_schema = struct
     |> Jsont.Object.mem "secret" Gcs_like_creds_schema.jsont
          ~enc:(fun (r : t) -> r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~secret () = { secret }
 end
 
 module Jurisdiction = struct
@@ -100,6 +109,8 @@ module R2_source_schema = struct
     |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->
         r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?jurisdiction ~secret () = { jurisdiction; secret }
 end
 
 module Source_job_schema = struct
@@ -165,6 +176,9 @@ module Source_job_schema = struct
          Jsont.Object.Case.
            [ make case_S3; make case_Gcs; make case_R2; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~bucket ?keys ?path_prefix ~vendor () =
+    { bucket; keys; path_prefix; vendor }
 end
 
 module Connectivity_response_connectivity_status = struct
@@ -198,6 +212,8 @@ module Connectivity_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.connectivity_status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?connectivity_status () = { connectivity_status }
 end
 
 module R2_target_schema = struct
@@ -222,6 +238,9 @@ module R2_target_schema = struct
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bucket ?jurisdiction ~secret ~vendor () =
+    { bucket; jurisdiction; secret; vendor }
 end
 
 let source ~account_id ~body () =

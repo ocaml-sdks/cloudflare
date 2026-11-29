@@ -16,6 +16,8 @@ module List_result_categories_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~id ~name () = { description; id; name }
 end
 
 module List_result = struct
@@ -29,6 +31,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.categories)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~categories () = { categories }
 end
 
 let list ~account_id () =

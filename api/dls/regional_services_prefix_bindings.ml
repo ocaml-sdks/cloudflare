@@ -23,6 +23,9 @@ module Prefix_binding = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.region_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cidr ~id ~prefix_id ~region_key () =
+    { cidr; id; prefix_id; region_key }
 end
 
 module Create_prefix_binding_input = struct
@@ -39,6 +42,8 @@ module Create_prefix_binding_input = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.region_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cidr ~prefix_id ~region_key () = { cidr; prefix_id; region_key }
 end
 
 module Update_prefix_binding_input = struct
@@ -51,6 +56,8 @@ module Update_prefix_binding_input = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.region_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~region_key () = { region_key }
 end
 
 let list ~account_id ?cursor ?per_page () =

@@ -152,6 +152,8 @@ module Extension_event_filter = struct
     |> Jsont.Object.mem "value" Extension_event_filter_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module Extension_events_search_request = struct
@@ -191,6 +193,9 @@ module Extension_events_search_request = struct
     |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fields ?filters ~from ?include_total ?limit ?page ~to_ () =
+    { fields; filters; from; include_total; limit; page; to_ }
 end
 
 module Extension_event_log_row = struct
@@ -283,6 +288,26 @@ module Extension_event_log_row = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action ?duration_ms ?event_id ?event_name ?inventory_extension_id
+      ?inventory_extension_name ?inventory_extension_version
+      ?matched_dlp_profiles ?policy_id ?registration_id ?timestamp ?url
+      ?user_email () =
+    {
+      action;
+      duration_ms;
+      event_id;
+      event_name;
+      inventory_extension_id;
+      inventory_extension_name;
+      inventory_extension_version;
+      matched_dlp_profiles;
+      policy_id;
+      registration_id;
+      timestamp;
+      url;
+      user_email;
+    }
 end
 
 module Extension_events_timeseries_request_group_by_item = struct
@@ -338,6 +363,9 @@ module Extension_events_timeseries_request = struct
     |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?filters ~from ?group_by ?resolution ?stats ~to_ () =
+    { filters; from; group_by; resolution; stats; to_ }
 end
 
 module Extension_events_timeseries_slot = struct
@@ -363,6 +391,9 @@ module Extension_events_timeseries_slot = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action ?event_name ~events_total ~timestamp () =
+    { action; event_name; events_total; timestamp }
 end
 
 module Extension_events_timeseries_result = struct
@@ -383,6 +414,8 @@ module Extension_events_timeseries_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.slots)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~resolution ~slots () = { resolution; slots }
 end
 
 let search ~account_id ~body () =

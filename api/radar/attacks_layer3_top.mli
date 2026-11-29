@@ -88,6 +88,20 @@ module Attacks_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:
+      Attacks_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:Attacks_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Attacks_result_meta.t}. *)
@@ -100,6 +114,13 @@ module Attacks_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Attacks_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Attacks_result_meta.t}. *)
@@ -117,6 +138,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -151,6 +175,9 @@ module Attacks_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -167,6 +194,16 @@ module Attacks_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confidence_info:Attacks_result_meta_confidence_info.t ->
+    date_range:Attacks_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Attacks_result_meta_normalization.t ->
+    units:Attacks_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [top_0] member of {!Attacks_result.t}. *)
@@ -179,6 +216,14 @@ module Attacks_result_top_0_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    origin_country_alpha2:string ->
+    origin_country_name:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-attacks}. *)
@@ -190,6 +235,13 @@ module Attacks_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Attacks_result_meta.t ->
+    top_0:Attacks_result_top_0_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ipVersion] parameter of {!val-attacks}. *)
@@ -305,6 +357,9 @@ module Industry_result_top_0_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-industry}. *)
@@ -316,6 +371,13 @@ module Industry_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Attacks_result_meta.t ->
+    top_0:Industry_result_top_0_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [top_0] member of {!Vertical_result.t}. *)
@@ -327,6 +389,9 @@ module Vertical_result_top_0_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-vertical}. *)
@@ -338,6 +403,13 @@ module Vertical_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Attacks_result_meta.t ->
+    top_0:Vertical_result_top_0_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

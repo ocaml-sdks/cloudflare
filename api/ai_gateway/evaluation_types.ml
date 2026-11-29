@@ -48,6 +48,10 @@ module List_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~description ~enable ~id ~mandatory ~modified_at ~name
+      ~type_ () =
+    { created_at; description; enable; id; mandatory; modified_at; name; type_ }
 end
 
 module List_order_by_direction = struct

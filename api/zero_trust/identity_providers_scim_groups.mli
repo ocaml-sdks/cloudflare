@@ -23,6 +23,9 @@ Example: [2025-01-02T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?created:string -> ?last_modified:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -50,6 +53,16 @@ Example: [bd97ef8d-7986-43e3-9ee0-c25dda33e4b0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?display_name:string ->
+    ?external_id:string ->
+    ?id:string ->
+    ?meta:Meta.t ->
+    ?schemas:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The SCIM resource type of the member. *)
@@ -92,6 +105,15 @@ Example: [bd97ef8d-7986-43e3-9ee0-c25dda33e4b0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ref:string ->
+    ?display:string ->
+    ?type_:Group_details_members_item_type.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -121,6 +143,17 @@ Example: [bd97ef8d-7986-43e3-9ee0-c25dda33e4b0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?display_name:string ->
+    ?external_id:string ->
+    ?id:string ->
+    ?members:Group_details_members_item.t list ->
+    ?meta:Meta.t ->
+    ?schemas:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -128,8 +161,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  identity_provider_id:string ->
   account_id:string ->
+  identity_provider_id:string ->
   ?cf_resource_id:string list ->
   ?idp_resource_id:string list ->
   ?name:string ->
@@ -149,8 +182,8 @@ val list :
    Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, \
    and Groups Write, Access: Organizations, Identity Providers, and Groups \
    Read.\n\n\
-   @param identity_provider_id UUID.\n\n\
    @param account_id Identifier.\n\n\
+   @param identity_provider_id UUID.\n\n\
    @param cf_resource_id The unique Cloudflare-generated Id of the SCIM Group \
    resource; also known as the \"Id\". Pass once for a single lookup \
    ([?cf_resource_id=A]) or repeat the parameter \
@@ -168,8 +201,8 @@ val list :
    @param per_page Number of results per page."]
 
 val get :
-  identity_provider_id:string ->
   account_id:string ->
+  identity_provider_id:string ->
   group_id:string ->
   unit ->
   Group_details.t Cloudflare_runtime.op
@@ -181,15 +214,15 @@ Returns a SCIM Group resource, including its direct members, synced to Cloudflar
 
 {b Accepted API token permissions} (at least one required){b :} Individual Access Identity Provider Read, Individual Access Identity Provider Admin, Access: Identity Providers Write, Access: Identity Providers Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
 
-@param identity_provider_id UUID.
-
 @param account_id Identifier.
+
+@param identity_provider_id UUID.
 
 @param group_id Identifier. *)
 
 val delete :
-  identity_provider_id:string ->
   account_id:string ->
+  identity_provider_id:string ->
   group_id:string ->
   unit ->
   unit Cloudflare_runtime.op
@@ -201,8 +234,8 @@ Deletes a SCIM Group resource from the identity provider's SCIM population.
 
 {b Accepted API token permissions} (at least one required){b :} Individual Access Identity Provider Admin, Access: Identity Providers Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
 
-@param identity_provider_id UUID.
-
 @param account_id Identifier.
+
+@param identity_provider_id UUID.
 
 @param group_id Identifier. *)

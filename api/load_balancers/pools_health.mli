@@ -30,6 +30,15 @@ Example: [201.5ms]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?failure_reason:string ->
+    ?healthy:bool ->
+    ?response_code:float ->
+    ?rtt:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [origins] member of {!Get_result_pop_health.t}. *)
@@ -38,6 +47,9 @@ module Origin_health : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ip:Origin_health_ip.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** List of regions and associated health status. *)
@@ -52,6 +64,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?healthy:bool -> ?origins:Origin_health.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A list of regions from which to run health checks. Null means every Cloudflare data center. *)
@@ -67,6 +82,9 @@ Example: [17b5962d775c646f3f9725cbc7a53df4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?pool_id:string -> ?pop_health:Get_result_pop_health.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. *)
@@ -152,6 +170,27 @@ Example: [https]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_insecure:bool ->
+    ?consecutive_down:int ->
+    ?consecutive_up:int ->
+    ?description:string ->
+    ?expected_body:string ->
+    ?expected_codes:string ->
+    ?follow_redirects:bool ->
+    ?header:string list Cloudflare_runtime.String_map.t ->
+    ?interval:int ->
+    ?method_:string ->
+    ?path:string ->
+    ?port:int ->
+    ?probe_zone:string ->
+    ?retries:int ->
+    ?timeout:int ->
+    ?type_:Type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -169,6 +208,13 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?pools:string Cloudflare_runtime.String_map.t ->
+    ?preview_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -176,8 +222,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  pool_id:string ->
   account_id:string ->
+  pool_id:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Pool Health Details.
@@ -191,8 +237,8 @@ Fetch the latest pool health status for a single pool.
 @param account_id Identifier. *)
 
 val create :
-  pool_id:string ->
   account_id:string ->
+  pool_id:string ->
   body:Monitor_editable.t ->
   unit ->
   Create_result.t Cloudflare_runtime.op

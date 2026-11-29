@@ -14,6 +14,9 @@ module Schemas_zone : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -50,6 +53,19 @@ Example: [charge]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:string ->
+    ?amount:float ->
+    ?currency:string ->
+    ?description:string ->
+    ?id:string ->
+    ?occurred_at:string ->
+    ?type_:string ->
+    zone:Schemas_zone.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to order billing history by. *)

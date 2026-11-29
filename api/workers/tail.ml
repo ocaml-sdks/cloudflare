@@ -16,6 +16,9 @@ module Tail = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(expires_at = "") ?(id = "") ?(url = "") () =
+    { expires_at; id; url }
 end
 
 let list ~account_id ~script_name () =

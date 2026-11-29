@@ -54,6 +54,19 @@ Example: [pending]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?data:Jsont.json ->
+    ?id:string ->
+    ?operation_type:string ->
+    ?processing_error:string ->
+    ?result:string ->
+    ?status:Operation_status.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -75,8 +88,8 @@ List all Zero Trust Gateway operations for an account.
 @param account_id Provide the identifier string. *)
 
 val get :
-  operation_id:string ->
   account_id:string ->
+  operation_id:string ->
   unit ->
   Operation.t Cloudflare_runtime.op
 (** Zero Trust Gateway operation details.
@@ -87,6 +100,6 @@ Fetch a single Zero Trust Gateway operation by its ID.
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write.
 
-@param operation_id Identify the API resource with a UUID.
+@param account_id Provide the identifier string.
 
-@param account_id Provide the identifier string. *)
+@param operation_id Identify the API resource with a UUID. *)

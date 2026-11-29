@@ -43,6 +43,15 @@ Example: [2023-10-11T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    duration_ms:int64 ->
+    registration_id:string ->
+    status:Notification_outcome_status.t ->
+    timestamp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -54,6 +63,9 @@ module Get_notification_outcomes_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : outcomes:Notification_outcome.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [outcome] parameter of {!val-list}. *)

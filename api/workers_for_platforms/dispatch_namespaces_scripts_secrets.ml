@@ -10,6 +10,8 @@ module Binding_kind_secret_text = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~text () = { text }
 end
 
 module Binding_kind_secret_key_format = struct
@@ -101,6 +103,9 @@ module Binding_kind_secret_key = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.usages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~algorithm ~format ?key_base64 ?key_jwk ~usages () =
+    { algorithm; format; key_base64; key_jwk; usages }
 end
 
 module Secret = struct
@@ -146,6 +151,8 @@ module Secret = struct
          Jsont.Object.Case.
            [ make case_Secret_text; make case_Secret_key; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~name ~type_ () = { name; type_ }
 end
 
 module Secret_patch_request = struct
@@ -165,6 +172,8 @@ module Secret_patch_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version_tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?secrets ?version_tags () = { secrets; version_tags }
 end
 
 let list ~account_id ~dispatch_namespace ~script_name () =

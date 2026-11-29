@@ -23,6 +23,9 @@ Example: [Example Account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provides information about the action performed. *)
@@ -48,6 +51,15 @@ Example: [create]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?result:string ->
+    ?time:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The context in which the action was initiated.
@@ -138,6 +150,18 @@ Example: [user]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?context:Audit_logs_v2_actor_context.t ->
+    ?email:string ->
+    ?id:string ->
+    ?ip_address:string ->
+    ?token_id:string ->
+    ?token_name:string ->
+    ?type_:Audit_logs_v2_actor_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provides raw information about the request and response. *)
@@ -167,6 +191,16 @@ Example: [Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cf_ray_id:string ->
+    ?method_:string ->
+    ?status_code:int ->
+    ?uri:string ->
+    ?user_agent:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provides details about the affected resource. *)
@@ -188,6 +222,17 @@ Example: [accounts]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?product:string ->
+    ?request:Jsont.json ->
+    ?response:Jsont.json ->
+    ?scope:Jsont.json ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provides details about the zone affected by the action. *)
@@ -202,6 +247,9 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -226,6 +274,18 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account:Audit_logs_v2_account.t ->
+    ?action:Audit_log_action.t ->
+    ?actor:Audit_logs_v2_actor.t ->
+    ?id:string ->
+    ?raw:Audit_log_raw.t ->
+    ?resource:Audit_logs_v2_resource.t ->
+    ?zone:Audit_logs_v2_zone.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_result] parameter of {!val-list}. *)
@@ -356,6 +416,9 @@ Example: [gateway]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?label:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A predefined product category and the resource products it expands to. *)
@@ -375,6 +438,14 @@ Example: [zerotrust]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?label:string ->
+    ?products:Audit_logs_v2_product_category_item.t list ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

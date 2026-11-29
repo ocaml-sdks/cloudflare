@@ -26,6 +26,18 @@ module Tenant_structure_node : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?id:string ->
+    ?name:string ->
+    native_id:string ->
+    node_kind:string ->
+    ?parent:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to order results by (default: created_at) *)
@@ -78,6 +90,15 @@ module Tenant_node_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    native_id:string ->
+    node_kind:string ->
+    ?parent:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [deletes] member of {!Batch_tenant_nodes_input_body.t}. *)
@@ -86,6 +107,9 @@ module Tenant_node_batch_delete : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [updates] member of {!Batch_tenant_nodes_input_body.t}. *)
@@ -99,6 +123,9 @@ module Tenant_node_batch_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> ?name:string -> ?parent:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_apply}. *)
@@ -114,6 +141,14 @@ module Batch_tenant_nodes_input_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    creates:Tenant_node_body.t list ->
+    deletes:Tenant_node_batch_delete.t list ->
+    updates:Tenant_node_batch_update.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -122,6 +157,9 @@ module Deleted_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_apply}. *)
@@ -134,6 +172,14 @@ module Tenant_node_batch_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:Tenant_structure_node.t list ->
+    deleted:Deleted_result.t list ->
+    updated:Tenant_structure_node.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

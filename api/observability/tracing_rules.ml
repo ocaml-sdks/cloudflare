@@ -12,6 +12,8 @@ module Get_result_rules_item_action_parameters = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.sampling_ratio)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~sampling_ratio () = { sampling_ratio }
 end
 
 module Get_result_rules_item = struct
@@ -41,6 +43,9 @@ module Get_result_rules_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.expression)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~action_parameters ~description ~enabled ~expression () =
+    { action; action_parameters; description; enabled; expression }
 end
 
 module Get_result = struct
@@ -54,7 +59,13 @@ module Get_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~rules () = { rules }
 end
+
+module Update_body = Get_result
+module Update_result = Get_result
+module Delete_result = Get_result
 
 let get ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -79,10 +90,10 @@ let update ~zone_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/observability/tracing/rules";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Get_result.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~zone_id () =
@@ -96,5 +107,5 @@ let delete ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

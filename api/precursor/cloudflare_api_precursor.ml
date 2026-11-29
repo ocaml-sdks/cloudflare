@@ -50,6 +50,9 @@ module Precursor_rule = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.show_interstitial)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?enabled ~expression ?id ~show_interstitial () =
+    { description; enabled; expression; id; show_interstitial }
 end
 
 module Precursor_config = struct
@@ -73,6 +76,9 @@ module Precursor_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.show_interstitial)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mode ?rules ?show_interstitial () =
+    { mode; rules; show_interstitial }
 end
 
 let get ~zone_id ~cloudflare_version () =

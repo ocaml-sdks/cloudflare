@@ -23,6 +23,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Get_result.t}. *)
@@ -31,6 +34,9 @@ module Get_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : date_range:Get_result_meta_date_range_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [top_0] member of {!Get_result.t}. *)
@@ -46,6 +52,9 @@ Example: [0.73996]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : as_name:string -> asn:int -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -54,6 +63,10 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Get_result_meta.t -> top_0:Get_result_top_0_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [updateType] parameter of {!val-get}. *)
@@ -96,6 +109,10 @@ module Prefixes_result_asns_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:int -> country:string -> name:string -> pfxs_count:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Prefixes_result.t}. *)
@@ -104,6 +121,10 @@ module Prefixes_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_time:string -> query_time:string -> total_peers:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-prefixes}. *)
@@ -115,6 +136,13 @@ module Prefixes_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asns:Prefixes_result_asns_item.t list ->
+    meta:Prefixes_result_meta.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

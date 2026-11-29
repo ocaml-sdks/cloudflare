@@ -8,7 +8,7 @@ module Get_result = struct
   let jsont = Jsont.json
 end
 
-let get ~operation_id ~account_id () =
+let get ~account_id ~operation_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

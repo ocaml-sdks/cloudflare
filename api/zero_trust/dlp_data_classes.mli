@@ -14,6 +14,9 @@ module Sensitivity_level_ref : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : group_id:string -> level_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -31,6 +34,19 @@ module Data_class : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    data_tags:string list ->
+    ?description:string ->
+    expression:string ->
+    id:string ->
+    name:string ->
+    sensitivity_levels:Sensitivity_level_ref.t list ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -45,6 +61,16 @@ module New_data_class : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_tags:string list ->
+    ?description:string ->
+    expression:string ->
+    name:string ->
+    sensitivity_levels:Sensitivity_level_ref.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -59,6 +85,16 @@ module Data_class_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?data_tags:string list ->
+    ?description:string ->
+    ?expression:string ->
+    ?name:string ->
+    ?sensitivity_levels:Sensitivity_level_ref.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

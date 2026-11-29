@@ -52,6 +52,10 @@ module Wan_static_addressing = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secondary_gateway_address)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ~gateway_address ?secondary_address
+      ?secondary_gateway_address () =
+    { address; gateway_address; secondary_address; secondary_gateway_address }
 end
 
 module Wan = struct
@@ -133,6 +137,23 @@ module Wan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vlan_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?health_check_rate ?id ?load_balance_inner_flows ?name ?physport
+      ?priority ?provisioned_download_kbps ?provisioned_upload_kbps ?site_id
+      ?static_addressing ?vlan_tag () =
+    {
+      health_check_rate;
+      id;
+      load_balance_inner_flows;
+      name;
+      physport;
+      priority;
+      provisioned_download_kbps;
+      provisioned_upload_kbps;
+      site_id;
+      static_addressing;
+      vlan_tag;
+    }
 end
 
 module Wan_static_addressing_create_request = struct
@@ -165,6 +186,10 @@ module Wan_static_addressing_create_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secondary_gateway_address)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ~gateway_address ?secondary_address
+      ?secondary_gateway_address () =
+    { address; gateway_address; secondary_address; secondary_gateway_address }
 end
 
 module Wans_add_single_request = struct
@@ -233,6 +258,21 @@ module Wans_add_single_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vlan_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?health_check_rate ?load_balance_inner_flows ?name ~physport
+      ?priority ?provisioned_download_kbps ?provisioned_upload_kbps
+      ?static_addressing ?vlan_tag () =
+    {
+      health_check_rate;
+      load_balance_inner_flows;
+      name;
+      physport;
+      priority;
+      provisioned_download_kbps;
+      provisioned_upload_kbps;
+      static_addressing;
+      vlan_tag;
+    }
 end
 
 module Wan_update_request_health_check_rate = struct
@@ -286,6 +326,10 @@ module Wan_static_addressing_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secondary_gateway_address)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?address ?gateway_address ?secondary_address
+      ?secondary_gateway_address () =
+    { address; gateway_address; secondary_address; secondary_gateway_address }
 end
 
 module Wan_update_request = struct
@@ -355,6 +399,21 @@ module Wan_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vlan_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?health_check_rate ?load_balance_inner_flows ?name ?physport
+      ?priority ?provisioned_download_kbps ?provisioned_upload_kbps
+      ?static_addressing ?vlan_tag () =
+    {
+      health_check_rate;
+      load_balance_inner_flows;
+      name;
+      physport;
+      priority;
+      provisioned_download_kbps;
+      provisioned_upload_kbps;
+      static_addressing;
+      vlan_tag;
+    }
 end
 
 let list ~account_id ~site_id () =
@@ -390,7 +449,7 @@ let create ~account_id ~site_id ~body () =
          (Cloudflare_runtime.result_jsont ~zero:[] (Jsont.list Wan.jsont)))
     ()
 
-let get ~site_id ~account_id ~wan_id () =
+let get ~account_id ~site_id ~wan_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -406,7 +465,7 @@ let get ~site_id ~account_id ~wan_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Wan.jsont))
     ()
 
-let update ~site_id ~account_id ~wan_id ~body () =
+let update ~account_id ~site_id ~wan_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -423,7 +482,7 @@ let update ~site_id ~account_id ~wan_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Wan.jsont))
     ()
 
-let edit ~site_id ~account_id ~wan_id ~body () =
+let edit ~account_id ~site_id ~wan_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -440,7 +499,7 @@ let edit ~site_id ~account_id ~wan_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Wan.jsont))
     ()
 
-let delete ~site_id ~account_id ~wan_id () =
+let delete ~account_id ~site_id ~wan_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

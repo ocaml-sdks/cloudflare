@@ -62,6 +62,16 @@ module Upsert_repo_connection_request = struct
     |> Jsont.Object.mem "repo_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.repo_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~provider_account_id ~provider_account_name ~provider_type ~repo_id
+      ~repo_name () =
+    {
+      provider_account_id;
+      provider_account_name;
+      provider_type;
+      repo_id;
+      repo_name;
+    }
 end
 
 module Upsert_repo_connection_response = struct
@@ -129,6 +139,21 @@ module Upsert_repo_connection_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repo_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?deleted_on ?modified_on ?provider_account_id
+      ?provider_account_name ?provider_type ?repo_connection_uuid ?repo_id
+      ?repo_name () =
+    {
+      created_on;
+      deleted_on;
+      modified_on;
+      provider_account_id;
+      provider_account_name;
+      provider_type;
+      repo_connection_uuid;
+      repo_id;
+      repo_name;
+    }
 end
 
 module Delete_result = struct

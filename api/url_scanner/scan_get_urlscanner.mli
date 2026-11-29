@@ -44,6 +44,17 @@ Example: [public]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    country:string ->
+    success:bool ->
+    time:string ->
+    url:string ->
+    uuid:string ->
+    visibility:Scans_result_tasks_item_visibility.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-scans}. *)
@@ -52,6 +63,9 @@ module Scans_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : tasks:Scans_result_tasks_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** ASN's contacted *)
@@ -66,6 +80,16 @@ module Scan_result_scan_asns_asn : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:string ->
+    description:string ->
+    location_alpha2:string ->
+    name:string ->
+    org_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Dictionary of Autonomous System Numbers where ASN's are the keys *)
@@ -74,6 +98,9 @@ module Scan_result_scan_asns : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?asn:Scan_result_scan_asns_asn.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [certificates] member of {!Scan_result_scan.t}. *)
@@ -87,6 +114,15 @@ module Scan_result_scan_certificates_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    issuer:string ->
+    subject_name:string ->
+    valid_from:float ->
+    valid_to:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [content] member of {!Scan_result_scan_domains_example_com_categories_inherited.t}. *)
@@ -99,6 +135,9 @@ module Scan_result_scan_domains_example_com_categories_content_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:int -> name:string -> ?super_category_id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [inherited] member of {!Scan_result_scan_domains_example_com_categories.t}. *)
@@ -113,6 +152,14 @@ module Scan_result_scan_domains_example_com_categories_inherited : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:Scan_result_scan_domains_example_com_categories_content_item.t list ->
+    ?from:string ->
+    ?risks:Scan_result_scan_domains_example_com_categories_content_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [categories] member of {!Scan_result_scan_domains_example_com.t}. *)
@@ -127,6 +174,14 @@ module Scan_result_scan_domains_example_com_categories : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:Scan_result_scan_domains_example_com_categories_content_item.t list ->
+    inherited:Scan_result_scan_domains_example_com_categories_inherited.t ->
+    ?risks:Scan_result_scan_domains_example_com_categories_content_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dns] member of {!Scan_result_scan_domains_example_com.t}. *)
@@ -140,6 +195,15 @@ module Scan_result_scan_domains_example_com_dns_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    address:string ->
+    dnssec_valid:bool ->
+    name:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rank] member of {!Scan_result_scan_domains_example_com.t}. *)
@@ -153,6 +217,9 @@ module Scan_result_scan_domains_example_com_rank : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : bucket:string -> name:string -> ?rank:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [example.com] member of {!Scan_result_scan_domains.t}. *)
@@ -167,6 +234,16 @@ module Scan_result_scan_domains_example_com : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    categories:Scan_result_scan_domains_example_com_categories.t ->
+    dns:Scan_result_scan_domains_example_com_dns_item.t list ->
+    name:string ->
+    rank:Scan_result_scan_domains_example_com_rank.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [domains] member of {!Scan_result_scan.t}. *)
@@ -175,6 +252,9 @@ module Scan_result_scan_domains : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?example_com:Scan_result_scan_domains_example_com.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [geo] member of {!Scan_result_scan.t}. *)
@@ -183,6 +263,9 @@ module Scan_result_scan_geo : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : continents:string list -> locations:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ip] member of {!Scan_result_scan_ips.t}. *)
@@ -207,6 +290,26 @@ module Scan_result_scan_ips_ip : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:string ->
+    asn_description:string ->
+    asn_location_alpha2:string ->
+    asn_name:string ->
+    asn_org_name:string ->
+    continent:string ->
+    geoname_id:string ->
+    ip:string ->
+    ip_version:string ->
+    latitude:string ->
+    location_alpha2:string ->
+    location_name:string ->
+    longitude:string ->
+    subdivision1_name:string ->
+    subdivision2_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ips] member of {!Scan_result_scan.t}. *)
@@ -215,6 +318,9 @@ module Scan_result_scan_ips : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ip:Scan_result_scan_ips_ip.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [link] member of {!Scan_result_scan_links.t}. *)
@@ -229,6 +335,9 @@ Example: [https://www.iana.org/domains/example]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : href:string -> text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [links] member of {!Scan_result_scan.t}. *)
@@ -237,6 +346,9 @@ module Scan_result_scan_links : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?link:Scan_result_scan_links_link.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [content] member of {!Scan_result_scan_meta_processors_categories.t}. *)
@@ -249,6 +361,9 @@ module Scan_result_scan_meta_processors_categories_content_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:int -> name:string -> ?super_category_id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [risks] member of {!Scan_result_scan_meta_processors_categories.t}. *)
@@ -261,6 +376,9 @@ module Scan_result_scan_meta_processors_categories_risks_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:int -> name:string -> super_category_id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [categories] member of {!Scan_result_scan_meta_processors.t}. *)
@@ -272,6 +390,13 @@ module Scan_result_scan_meta_processors_categories : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:Scan_result_scan_meta_processors_categories_content_item.t list ->
+    risks:Scan_result_scan_meta_processors_categories_risks_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [categories] member of {!Scan_result_scan_meta_processors_tech_item.t}. *)
@@ -286,6 +411,16 @@ module Scan_result_scan_meta_processors_tech_item_categories_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    groups:int list ->
+    id:int ->
+    name:string ->
+    priority:int ->
+    slug:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [patterns] member of {!Scan_result_scan_meta_processors_tech_item_evidence.t}. *)
@@ -306,6 +441,20 @@ Example: [server]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    confidence:int ->
+    excludes:string list ->
+    implies:string list ->
+    match_:string ->
+    name:string ->
+    regex:string ->
+    type_:string ->
+    value:string ->
+    version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [evidence] member of {!Scan_result_scan_meta_processors_tech_item.t}. *)
@@ -318,6 +467,14 @@ module Scan_result_scan_meta_processors_tech_item_evidence : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    implied_by:string list ->
+    patterns:
+      Scan_result_scan_meta_processors_tech_item_evidence_patterns_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tech] member of {!Scan_result_scan_meta_processors.t}. *)
@@ -336,6 +493,19 @@ module Scan_result_scan_meta_processors_tech_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    categories:Scan_result_scan_meta_processors_tech_item_categories_item.t list ->
+    confidence:int ->
+    ?description:string ->
+    evidence:Scan_result_scan_meta_processors_tech_item_evidence.t ->
+    icon:string ->
+    name:string ->
+    slug:string ->
+    website:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [processors] member of {!Scan_result_scan_meta.t}. *)
@@ -349,6 +519,15 @@ module Scan_result_scan_meta_processors : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    categories:Scan_result_scan_meta_processors_categories.t ->
+    phishing:string list ->
+    rank:Scan_result_scan_domains_example_com_rank.t ->
+    tech:Scan_result_scan_meta_processors_tech_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Scan_result_scan.t}. *)
@@ -357,6 +536,9 @@ module Scan_result_scan_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : processors:Scan_result_scan_meta_processors.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [console] member of {!Scan_result_scan_page.t}. *)
@@ -371,6 +553,10 @@ module Scan_result_scan_page_console_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    category:string -> text:string -> type_:string -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cookies] member of {!Scan_result_scan_page.t}. *)
@@ -393,6 +579,24 @@ module Scan_result_scan_page_cookies_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domain:string ->
+    expires:float ->
+    http_only:bool ->
+    name:string ->
+    path:string ->
+    ?priority:string ->
+    same_party:bool ->
+    secure:bool ->
+    session:bool ->
+    size:float ->
+    source_port:float ->
+    source_scheme:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [headers] member of {!Scan_result_scan_page.t}. *)
@@ -404,6 +608,9 @@ module Scan_result_scan_page_headers_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [variables] member of {!Scan_result_scan_page_js.t}. *)
@@ -415,6 +622,9 @@ module Scan_result_scan_page_js_variables_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [js] member of {!Scan_result_scan_page.t}. *)
@@ -423,6 +633,10 @@ module Scan_result_scan_page_js : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    variables:Scan_result_scan_page_js_variables_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [securityViolations] member of {!Scan_result_scan_page.t}. *)
@@ -435,6 +649,9 @@ module Scan_result_scan_page_security_violations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : category:string -> text:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [page] member of {!Scan_result_scan.t}. *)
@@ -460,6 +677,27 @@ module Scan_result_scan_page : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:string ->
+    asn_location_alpha2:string ->
+    asnname:string ->
+    console:Scan_result_scan_page_console_item.t list ->
+    cookies:Scan_result_scan_page_cookies_item.t list ->
+    country:string ->
+    country_location_alpha2:string ->
+    domain:string ->
+    headers:Scan_result_scan_page_headers_item.t list ->
+    ip:string ->
+    js:Scan_result_scan_page_js.t ->
+    security_violations:Scan_result_scan_page_security_violations_item.t list ->
+    status:float ->
+    subdivision1_name:string ->
+    subdivision2name:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [performance] member of {!Scan_result_scan.t}. *)
@@ -501,6 +739,42 @@ module Scan_result_scan_performance_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    connect_end:float ->
+    connect_start:float ->
+    decoded_body_size:float ->
+    dom_complete:float ->
+    dom_content_loaded_event_end:float ->
+    dom_content_loaded_event_start:float ->
+    dom_interactive:float ->
+    domain_lookup_end:float ->
+    domain_lookup_start:float ->
+    duration:float ->
+    encoded_body_size:float ->
+    entry_type:string ->
+    fetch_start:float ->
+    initiator_type:string ->
+    load_event_end:float ->
+    load_event_start:float ->
+    name:string ->
+    next_hop_protocol:string ->
+    redirect_count:float ->
+    redirect_end:float ->
+    redirect_start:float ->
+    request_start:float ->
+    response_end:float ->
+    response_start:float ->
+    secure_connection_start:float ->
+    start_time:float ->
+    transfer_size:float ->
+    type_:string ->
+    unload_event_end:float ->
+    unload_event_start:float ->
+    worker_start:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clientType] member of {!Scan_result_scan_task.t}. *)
@@ -527,6 +801,9 @@ module Scan_result_scan_task_errors_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [scannedFrom] member of {!Scan_result_scan_task.t}. *)
@@ -539,6 +816,9 @@ Example: [MAD]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : colo:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Scan_result_scan_task.t}. *)
@@ -606,6 +886,23 @@ Example: [2ee568d0-bf70-4827-b922-b7088c0f056f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    client_location:string ->
+    client_type:Scan_result_scan_task_client_type.t ->
+    effective_url:string ->
+    errors:Scan_result_scan_task_errors_item.t list ->
+    scanned_from:Scan_result_scan_task_scanned_from.t ->
+    status:Scan_result_scan_task_status.t ->
+    success:bool ->
+    time:string ->
+    time_end:string ->
+    url:string ->
+    uuid:string ->
+    visibility:Scan_result_scan_task_visibility.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [categories] member of {!Scan_result_scan_verdicts_overall.t}. *)
@@ -618,6 +915,9 @@ module Scan_result_scan_verdicts_overall_categories_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:float -> name:string -> super_category_id:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [overall] member of {!Scan_result_scan_verdicts.t}. *)
@@ -633,6 +933,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    categories:Scan_result_scan_verdicts_overall_categories_item.t list ->
+    malicious:bool ->
+    phishing:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [verdicts] member of {!Scan_result_scan.t}. *)
@@ -641,6 +949,9 @@ module Scan_result_scan_verdicts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : overall:Scan_result_scan_verdicts_overall.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [scan] member of {!Scan_result.t}. *)
@@ -662,6 +973,22 @@ module Scan_result_scan : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?asns:Scan_result_scan_asns.t ->
+    certificates:Scan_result_scan_certificates_item.t list ->
+    ?domains:Scan_result_scan_domains.t ->
+    geo:Scan_result_scan_geo.t ->
+    ?ips:Scan_result_scan_ips.t ->
+    ?links:Scan_result_scan_links.t ->
+    meta:Scan_result_scan_meta.t ->
+    page:Scan_result_scan_page.t ->
+    performance:Scan_result_scan_performance_item.t list ->
+    task:Scan_result_scan_task.t ->
+    verdicts:Scan_result_scan_verdicts.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-scan}. *)
@@ -670,6 +997,9 @@ module Scan_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : scan:Scan_result_scan.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -746,8 +1076,8 @@ Search scans by date and webpages' requests, including full URL (after redirects
 @param is_malicious Filter scans by malicious verdict. *)
 
 val scan :
-  scan_id:string ->
   account_id:string ->
+  scan_id:string ->
   ?full:bool ->
   unit ->
   Scan_result.t Cloudflare_runtime.op
@@ -763,8 +1093,8 @@ Get URL scan by uuid
 
 @deprecated
 
-@param scan_id Scan UUID.
-
 @param account_id Account ID.
+
+@param scan_id Scan UUID.
 
 @param full Whether to return full report (scan summary and network log). *)

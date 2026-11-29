@@ -53,6 +53,9 @@ module Domain_acl_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : action:Domain_acl_entry_action.t -> domain:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -70,6 +73,17 @@ module Domain_acl : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    default_action:Domain_acl_default_action.t ->
+    ?entries:Domain_acl_entry.t list ->
+    ?id:string ->
+    name:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to order results by (default: created_at) *)
@@ -136,6 +150,14 @@ module Create_domain_acl_input_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_action:Create_domain_acl_input_body_default_action.t ->
+    ?entries:Domain_acl_entry.t list ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -150,6 +172,14 @@ module Update_domain_acl_input_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_action:Create_domain_acl_input_body_default_action.t ->
+    ?entries:Domain_acl_entry.t list ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -158,6 +188,9 @@ module Deleted_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

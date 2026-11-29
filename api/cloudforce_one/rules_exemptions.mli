@@ -18,6 +18,14 @@ module Account_exemptions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    namespace:string list ->
+    tag_match:string list ->
+    worker_name:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -30,6 +38,14 @@ module Partial_account_exemptions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?namespace:string list ->
+    ?tag_match:string list ->
+    ?worker_name:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [namespace] member of {!Update_account_exemptions_body.t}. *)
@@ -41,6 +57,9 @@ module Exemption_update_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : new_pattern:string -> old_pattern:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -53,6 +72,14 @@ module Update_account_exemptions_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?namespace:Exemption_update_entry.t list ->
+    ?tag_match:Exemption_update_entry.t list ->
+    ?worker_name:Exemption_update_entry.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

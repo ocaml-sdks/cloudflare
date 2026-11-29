@@ -19,6 +19,15 @@ module Origin_health_data : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?failure_reason:string ->
+    ?healthy:bool ->
+    ?response_code:float ->
+    ?rtt:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -30,6 +39,13 @@ module Preview_result_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?healthy:bool ->
+    ?origins:Origin_health_data.t Cloudflare_runtime.String_map.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -37,8 +53,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  preview_id:string ->
   account_id:string ->
+  preview_id:string ->
   unit ->
   Preview_result_value.t Cloudflare_runtime.String_map.t Cloudflare_runtime.op
 (** Preview Result.

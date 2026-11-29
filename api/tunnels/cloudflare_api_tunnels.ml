@@ -38,6 +38,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tunnel_secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config_src ~name ?tunnel_secret () =
+    { config_src; name; tunnel_secret }
 end
 
 module Schemas_connection = struct
@@ -99,6 +102,19 @@ module Schemas_connection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?client_version ?colo_name ?id ?is_pending_reconnect
+      ?opened_at ?origin_ip ?uuid () =
+    {
+      client_id;
+      client_version;
+      colo_name;
+      id;
+      is_pending_reconnect;
+      opened_at;
+      origin_ip;
+      uuid;
+    }
 end
 
 module Status = struct
@@ -247,6 +263,25 @@ module Cfd_tunnel = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tun_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_tag ?config_src ?connections ?conns_active_at
+      ?conns_inactive_at ?created_at ?deleted_at ?id ?metadata ?name
+      ?remote_config ?status ?tun_type () =
+    {
+      account_tag;
+      config_src;
+      connections;
+      conns_active_at;
+      conns_inactive_at;
+      created_at;
+      deleted_at;
+      id;
+      metadata;
+      name;
+      remote_config;
+      status;
+      tun_type;
+    }
 end
 
 module Edit_body = struct
@@ -262,6 +297,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tunnel_secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?tunnel_secret () = { name; tunnel_secret }
 end
 
 module Warp_connector_tunnel = struct
@@ -342,6 +379,22 @@ module Warp_connector_tunnel = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tun_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_tag ?connections ?conns_active_at ?conns_inactive_at
+      ?created_at ?deleted_at ?id ?metadata ?name ?status ?tun_type () =
+    {
+      account_tag;
+      connections;
+      conns_active_at;
+      conns_inactive_at;
+      created_at;
+      deleted_at;
+      id;
+      metadata;
+      name;
+      status;
+      tun_type;
+    }
 end
 
 module List_item = struct
@@ -434,7 +487,7 @@ let get ~account_id ~tunnel_id () =
          (Cloudflare_runtime.result_jsont Cfd_tunnel.jsont))
     ()
 
-let edit ~tunnel_id ~account_id ~body () =
+let edit ~account_id ~tunnel_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""

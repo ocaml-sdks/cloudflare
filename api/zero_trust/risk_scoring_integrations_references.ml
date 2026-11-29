@@ -59,6 +59,19 @@ module Risk_score_integration = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.well_known_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_tag ~active ~created_at ~id ~integration_type ~reference_id
+      ~tenant_url ~well_known_url () =
+    {
+      account_tag;
+      active;
+      created_at;
+      id;
+      integration_type;
+      reference_id;
+      tenant_url;
+      well_known_url;
+    }
 end
 
 let get ~account_id ~reference_id () =

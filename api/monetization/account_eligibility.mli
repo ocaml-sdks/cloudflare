@@ -37,6 +37,13 @@ module Monetization_eligibility_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?reasons:string list ->
+    status:Monetization_eligibility_result_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get}. *)
@@ -65,6 +72,9 @@ module Monetization_account_eligibility_check_input : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : accepted_terms_of_service:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

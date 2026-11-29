@@ -46,6 +46,9 @@ module Transformer_job_ref = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.object_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name ?object_tag ?object_type () =
+    { id; name; object_tag; object_type }
 end
 
 module Transformer = struct
@@ -94,6 +97,10 @@ module Transformer = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?associated_jobs ?created_at ?dataset ?description ?id ?name
+      ?updated_at () =
+    { associated_jobs; created_at; dataset; description; id; name; updated_at }
 end
 
 module Transformer_create_request = struct
@@ -110,6 +117,8 @@ module Transformer_create_request = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ?description ~name () = { code; description; name }
 end
 
 module Transformer_preview_request = struct
@@ -122,6 +131,8 @@ module Transformer_preview_request = struct
     |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~input ~sql () = { input; sql }
 end
 
 module Transformer_update_request = struct
@@ -139,6 +150,8 @@ module Transformer_update_request = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code ?description ~name () = { code; description; name }
 end
 
 module Delete_result = struct
@@ -150,6 +163,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_id () =

@@ -34,6 +34,9 @@ module Get_result = struct
     |> Jsont.Object.mem "value" Smart_tiered_cache_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on ~value () =
+    { editable; id; modified_on; value }
 end
 
 module Smart_tiered_cache_patch_value = struct
@@ -55,7 +58,12 @@ module Smart_tiered_cache_patch = struct
     |> Jsont.Object.mem "value" Smart_tiered_cache_patch_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
+
+module Create_result = Get_result
+module Edit_result = Get_result
 
 module Delete_result = struct
   type t = { editable : bool; id : string; modified_on : string option }
@@ -71,6 +79,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on () = { editable; id; modified_on }
 end
 
 let get ~zone_id () =
@@ -99,7 +109,7 @@ let create ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Smart_tiered_cache_patch.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
 let edit ~zone_id ~body () =
@@ -114,7 +124,7 @@ let edit ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Smart_tiered_cache_patch.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()
 
 let delete ~zone_id () =

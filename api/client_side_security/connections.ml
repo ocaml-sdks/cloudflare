@@ -90,6 +90,26 @@ module Connection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url_reported_malicious)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~added_at ?domain_reported_malicious ?first_page_url ~first_seen_at
+      ~host ?(id = "") ~last_seen_at ?malicious_domain_categories
+      ?malicious_url_categories ?page_urls ~url ~url_contains_cdn_cgi_path
+      ?url_reported_malicious () =
+    {
+      added_at;
+      domain_reported_malicious;
+      first_page_url;
+      first_seen_at;
+      host;
+      id;
+      last_seen_at;
+      malicious_domain_categories;
+      malicious_url_categories;
+      page_urls;
+      url;
+      url_contains_cdn_cgi_path;
+      url_reported_malicious;
+    }
 end
 
 module List_order_by = struct

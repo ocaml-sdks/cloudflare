@@ -46,6 +46,24 @@ module List_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_provider_id:string ->
+    ?changed_by:string ->
+    ?cost_in:float ->
+    ?cost_out:float ->
+    ?cost_type:string ->
+    created_at:string ->
+    ?enable:bool ->
+    id:string ->
+    model:string ->
+    ?model_rule:List_result_item_model_rule.t ->
+    modified_at:string ->
+    ?token_pricing:string ->
+    ?weight:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [token_pricing] member of {!Create_body.t}. *)
@@ -67,6 +85,23 @@ module Create_body_token_pricing : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?input_audio_tokens:float ->
+    ?input_cache_creation_tokens:float ->
+    ?input_cached_tokens:float ->
+    ?input_image_count:float ->
+    ?input_image_tokens:float ->
+    ?input_text_tokens:float ->
+    ?input_tokens:float ->
+    ?input_video_tokens:float ->
+    ?output_image_count:float ->
+    ?output_reasoning_tokens:float ->
+    ?output_tokens:float ->
+    ?total_tokens:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -85,6 +120,19 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_provider_id:string ->
+    ?cost_in:float ->
+    ?cost_out:float ->
+    ?cost_type:string ->
+    ?enable:bool ->
+    model:string ->
+    ?model_rule:List_result_item_model_rule.t ->
+    ?token_pricing:Create_body_token_pricing.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -107,7 +155,28 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_provider_id:string ->
+    ?changed_by:string ->
+    ?cost_in:float ->
+    ?cost_out:float ->
+    ?cost_type:string ->
+    created_at:string ->
+    ?enable:bool ->
+    id:string ->
+    model:string ->
+    ?model_rule:List_result_item_model_rule.t ->
+    modified_at:string ->
+    ?token_pricing:string ->
+    ?weight:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -123,7 +192,25 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cost_in:float ->
+    ?cost_out:float ->
+    ?cost_type:string ->
+    ?enable:bool ->
+    ?model:string ->
+    ?model_rule:List_result_item_model_rule.t ->
+    ?token_pricing:Create_body_token_pricing.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -170,10 +257,7 @@ Creates a pricing rule that sets per-token costs for models matched on a custom 
 {b Plans:} business, enterprise, free, pro. *)
 
 val get :
-  account_id:string ->
-  id:string ->
-  unit ->
-  Create_result.t Cloudflare_runtime.op
+  account_id:string -> id:string -> unit -> Get_result.t Cloudflare_runtime.op
 (** Get a custom provider pricing rule.
 
 Retrieves a custom provider pricing rule, including its model match rule and token prices.
@@ -189,7 +273,7 @@ val update :
   id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update a custom provider pricing rule.
 
 Updates the specified fields of a custom provider pricing rule. Changes clear cached costs for the matched model.
@@ -204,7 +288,7 @@ val delete :
   account_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete a custom provider pricing rule.
 
 Deletes a custom provider pricing rule. Requests to the matched model stop using its prices.

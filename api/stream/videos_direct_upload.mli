@@ -36,6 +36,9 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?uid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -81,6 +84,21 @@ Example: [0.529241]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_origins:string list ->
+    ?creator:string ->
+    ?encoding_mode:Encoding_mode.t ->
+    ?expiry:string ->
+    max_duration_seconds:int ->
+    ?meta:Jsont.json ->
+    ?require_signed_ur_ls:bool ->
+    ?scheduled_deletion:string ->
+    ?thumbnail_timestamp_pct:float ->
+    ?watermark:Watermark_at_upload.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [watermark] member of {!Create_result.t}. *)
@@ -128,6 +146,22 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?downloaded_from:string ->
+    ?height:int ->
+    ?name:string ->
+    ?opacity:float ->
+    ?padding:float ->
+    ?position:string ->
+    ?scale:float ->
+    ?size:float ->
+    ?uid:string ->
+    ?width:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -150,6 +184,15 @@ Example: [www.example.com/samplepath]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?scheduled_deletion:string ->
+    ?uid:string ->
+    ?upload_url:string ->
+    ?watermark:Watermarks.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

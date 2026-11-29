@@ -41,6 +41,8 @@ module Sso_connector_verification_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code ?status () = { code; status }
 end
 
 module Sso_connector = struct
@@ -97,6 +99,18 @@ module Sso_connector = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verification)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?email_domain ?enabled ?id ?updated_on
+      ?use_fedramp_language ?verification () =
+    {
+      created_on;
+      email_domain;
+      enabled;
+      id;
+      updated_on;
+      use_fedramp_language;
+      verification;
+    }
 end
 
 module Create_body = struct
@@ -120,6 +134,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.use_fedramp_language)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?begin_verification ~email_domain ?use_fedramp_language () =
+    { begin_verification; email_domain; use_fedramp_language }
 end
 
 module Update_body = struct
@@ -135,6 +152,8 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.use_fedramp_language)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?use_fedramp_language () = { enabled; use_fedramp_language }
 end
 
 module Delete_result = struct
@@ -145,6 +164,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id () =

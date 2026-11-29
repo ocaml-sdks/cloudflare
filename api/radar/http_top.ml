@@ -184,6 +184,19 @@ module Browser_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_source ~description ~end_date ~event_type ~is_instantaneous
+      ~linked_url ~start_date ?tags () =
+    {
+      data_source;
+      description;
+      end_date;
+      event_type;
+      is_instantaneous;
+      linked_url;
+      start_date;
+      tags;
+    }
 end
 
 module Browser_result_meta_confidence_info = struct
@@ -204,6 +217,8 @@ module Browser_result_meta_confidence_info = struct
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~annotations ~level () = { annotations; level }
 end
 
 module Browser_result_meta_date_range_item = struct
@@ -217,6 +232,8 @@ module Browser_result_meta_date_range_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~start_time () = { end_time; start_time }
 end
 
 module Browser_result_meta_normalization = struct
@@ -269,6 +286,8 @@ module Browser_result_meta_units_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Browser_result_meta = struct
@@ -303,6 +322,9 @@ module Browser_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?confidence_info ~date_range ~last_updated ~normalization ~units () =
+    { confidence_info; date_range; last_updated; normalization; units }
 end
 
 module Browser_result_top_0_item = struct
@@ -316,6 +338,8 @@ module Browser_result_top_0_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Browser_result = struct
@@ -334,6 +358,8 @@ module Browser_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.top_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~top_0 () = { meta; top_0 }
 end
 
 module Browser_bot_class_item = struct
@@ -513,6 +539,8 @@ module Browser_format = struct
     Jsont.map ~kind:"Browser_format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
+module Browser_family_result = Browser_result
+
 let browser ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
     ?continent ?geo_id ?bot_class ?device_type ?http_protocol ?http_version
     ?ip_version ?os ?tls_version ?browser_family ?format () =
@@ -590,7 +618,7 @@ let browser_family ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Browser_result.jsont))
+         (Cloudflare_runtime.result_jsont Browser_family_result.jsont))
     ()
 
 (** {1 Subgroups} *)

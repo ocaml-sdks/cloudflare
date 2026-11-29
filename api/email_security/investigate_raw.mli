@@ -14,6 +14,9 @@ module Message_raw : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : raw:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

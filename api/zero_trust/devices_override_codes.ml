@@ -43,6 +43,9 @@ module Override_code_create_request = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?device_id ~duration_hours ~scope ~type_ () =
+    { device_id; duration_hours; scope; type_ }
 end
 
 module Override_code = struct
@@ -53,6 +56,8 @@ module Override_code = struct
     |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code () = { code }
 end
 
 module Disable_for_time = struct
@@ -83,6 +88,8 @@ module Disable_for_time = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.v24)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?v1 ?v3 ?v6 ?v12 ?v24 () = { v1; v3; v6; v12; v24 }
 end
 
 module List_result = struct
@@ -95,6 +102,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disable_for_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disable_for_time () = { disable_for_time }
 end
 
 let create ~account_id ~body () =
@@ -113,7 +122,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Override_code.jsont))
     ()
 
-let list ~device_id ~account_id () =
+let list ~account_id ~device_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

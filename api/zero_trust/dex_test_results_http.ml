@@ -13,6 +13,8 @@ module Test_stat_pct_over_time_slots_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~value () = { timestamp; value }
 end
 
 module Test_stat_pct_over_time = struct
@@ -41,6 +43,8 @@ module Test_stat_pct_over_time = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.slots)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?avg ?max ?min ~slots () = { avg; max; min; slots }
 end
 
 module Test_stat_over_time_slots_item = struct
@@ -54,6 +58,8 @@ module Test_stat_over_time_slots_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~value () = { timestamp; value }
 end
 
 module Test_stat_over_time = struct
@@ -82,6 +88,8 @@ module Test_stat_over_time = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.slots)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?avg ?max ?min ~slots () = { avg; max; min; slots }
 end
 
 module Http_details_response_http_stats_http_status_code_item = struct
@@ -109,6 +117,9 @@ module Http_details_response_http_stats_http_status_code_item = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status200 ~status300 ~status400 ~status500 ~timestamp () =
+    { status200; status300; status400; status500; timestamp }
 end
 
 module Http_details_response_http_stats = struct
@@ -158,6 +169,18 @@ module Http_details_response_http_stats = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.unique_devices_total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~availability_pct ~dns_response_time_ms ~http_status_code
+      ~resource_fetch_time_ms ~server_response_time_ms ~unique_devices_total ()
+      =
+    {
+      availability_pct;
+      dns_response_time_ms;
+      http_status_code;
+      resource_fetch_time_ms;
+      server_response_time_ms;
+      unique_devices_total;
+    }
 end
 
 module Http_details_response_http_stats_by_colo_item = struct
@@ -212,6 +235,19 @@ module Http_details_response_http_stats_by_colo_item = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.unique_devices_total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~availability_pct ~colo ~dns_response_time_ms ~http_status_code
+      ~resource_fetch_time_ms ~server_response_time_ms ~unique_devices_total ()
+      =
+    {
+      availability_pct;
+      colo;
+      dns_response_time_ms;
+      http_status_code;
+      resource_fetch_time_ms;
+      server_response_time_ms;
+      unique_devices_total;
+    }
 end
 
 module Http_details_response_target_policies_item = struct
@@ -227,6 +263,8 @@ module Http_details_response_target_policies_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default ~id ~name () = { default; id; name }
 end
 
 module Http_details_response = struct
@@ -300,6 +338,20 @@ module Http_details_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.targeted)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?host ?http_stats ?http_stats_by_colo ?interval ?kind ?method_ ?name
+      ?target_policies ?targeted () =
+    {
+      host;
+      http_stats;
+      http_stats_by_colo;
+      interval;
+      kind;
+      method_;
+      name;
+      target_policies;
+      targeted;
+    }
 end
 
 module Get_interval = struct

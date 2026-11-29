@@ -26,6 +26,9 @@ module App_protocol = struct
     |> Jsont.Object.mem "transport" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.transport)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~name ~ports ~transport () =
+    { description; name; ports; transport }
 end
 
 let list ~zone_id () =

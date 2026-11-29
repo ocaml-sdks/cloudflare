@@ -59,6 +59,17 @@ Example: [11111aa1-11aa-111a-a1a1-a1a111a11a11]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:R2_action.t list ->
+    ?description:string ->
+    ?prefix:string ->
+    ?suffix:string ->
+    ?created_at:string ->
+    ?rule_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -77,6 +88,14 @@ Example: [first-queue]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?queue_id:string ->
+    ?queue_name:string ->
+    ?rules:Queues_config_rules_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -89,6 +108,9 @@ module Bucket_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?bucket_name:string -> ?queues:Queues_config.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cf-r2-jurisdiction] parameter of {!val-list}. *)
@@ -134,6 +156,15 @@ Example: [.jpeg]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:R2_action.t list ->
+    ?description:string ->
+    ?prefix:string ->
+    ?suffix:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -144,6 +175,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : rules:Rule.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-delete}. *)
@@ -154,6 +188,9 @@ module Delete_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rule_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -161,8 +198,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
   unit ->
   Bucket_config.t Cloudflare_runtime.op
@@ -174,16 +211,16 @@ Lists event notification rules for an R2 bucket, grouped by the Cloudflare Queue
 
 {b Accepted API token permissions} (at least one required){b :} Workers R2 Storage Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Workers R2 Storage Write, Workers R2 Storage Read.
 
-@param bucket_name Name of the bucket.
-
 @param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
 val get :
-  queue_id:string ->
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
+  queue_id:string ->
   ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
   unit ->
   Queues_config.t Cloudflare_runtime.op
@@ -195,18 +232,18 @@ Gets the event notification rules for the specified R2 bucket and Cloudflare Que
 
 {b Accepted API token permissions} (at least one required){b :} Workers R2 Storage Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Workers R2 Storage Write, Workers R2 Storage Read.
 
-@param queue_id ID of the Cloudflare Queue that receives notifications for matching R2 object events.
+@param account_id Cloudflare account ID that owns the R2 resource.
 
 @param bucket_name Name of the bucket.
 
-@param account_id Cloudflare account ID that owns the R2 resource.
+@param queue_id ID of the Cloudflare Queue that receives notifications for matching R2 object events.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
 val update :
-  queue_id:string ->
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
+  queue_id:string ->
   ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
   body:Update_body.t ->
   unit ->
@@ -219,18 +256,18 @@ Creates rules that send notifications for matching R2 object events to the speci
 
 {b Accepted API token permissions} (at least one required){b :} Auto Rag Write Run Engine, Workers R2 Storage Write.
 
-@param queue_id ID of the Cloudflare Queue that receives notifications for matching R2 object events.
+@param account_id Cloudflare account ID that owns the R2 resource.
 
 @param bucket_name Name of the bucket.
 
-@param account_id Cloudflare account ID that owns the R2 resource.
+@param queue_id ID of the Cloudflare Queue that receives notifications for matching R2 object events.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
 val delete :
-  queue_id:string ->
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
+  queue_id:string ->
   ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
   body:Delete_body.t ->
   unit ->
@@ -243,10 +280,10 @@ Deletes the specified event notification rules for an R2 bucket and Cloudflare Q
 
 {b Accepted API token permissions} (at least one required){b :} Auto Rag Write Run Engine, Workers R2 Storage Write.
 
-@param queue_id ID of the Cloudflare Queue that receives notifications for matching R2 object events.
+@param account_id Cloudflare account ID that owns the R2 resource.
 
 @param bucket_name Name of the bucket.
 
-@param account_id Cloudflare account ID that owns the R2 resource.
+@param queue_id ID of the Cloudflare Queue that receives notifications for matching R2 object events.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)

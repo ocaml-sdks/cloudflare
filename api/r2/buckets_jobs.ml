@@ -52,6 +52,9 @@ module Prefix_delete_job_prefix_delete = struct
     |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deleted_objects ?is_bucket_clear ~prefix () =
+    { deleted_objects; is_bucket_clear; prefix }
 end
 
 module Prefix_delete_job = struct
@@ -63,6 +66,8 @@ module Prefix_delete_job = struct
     |> Jsont.Object.mem "prefixDelete" Prefix_delete_job_prefix_delete.jsont
          ~enc:(fun (r : t) -> r.prefix_delete)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~prefix_delete () = { prefix_delete }
 end
 
 module
@@ -176,6 +181,21 @@ module Storage_class_migration_job_storage_class_migration = struct
          Storage_class_migration_job_storage_class_migration_source_storage_class
          .jsont ~enc:(fun (r : t) -> r.source_storage_class)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destination_storage_class ?failed_bytes ?failed_objects
+      ?migrated_bytes ?migrated_metadata_bytes ~migrated_objects ?skipped_bytes
+      ?skipped_objects ~source_storage_class () =
+    {
+      destination_storage_class;
+      failed_bytes;
+      failed_objects;
+      migrated_bytes;
+      migrated_metadata_bytes;
+      migrated_objects;
+      skipped_bytes;
+      skipped_objects;
+      source_storage_class;
+    }
 end
 
 module Storage_class_migration_job = struct
@@ -191,6 +211,8 @@ module Storage_class_migration_job = struct
          Storage_class_migration_job_storage_class_migration.jsont
          ~enc:(fun (r : t) -> r.storage_class_migration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~storage_class_migration () = { storage_class_migration }
 end
 
 module R2_bucket_job = struct
@@ -257,6 +279,9 @@ module R2_bucket_job = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ?end_time ~id ~start_time ~status ~job_type () =
+    { end_time; id; start_time; status; job_type }
 end
 
 module R2_bucket_jobs_result = struct
@@ -276,6 +301,8 @@ module R2_bucket_jobs_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_continuation_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~jobs ?next_continuation_token () = { jobs; next_continuation_token }
 end
 
 module List_cf_r2_jurisdiction = struct
@@ -328,6 +355,8 @@ module Create_prefix_delete_job_request = struct
     |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~prefix () = { prefix }
 end
 
 module Create_storage_class_migration_job_request_destination_storage_class =
@@ -378,6 +407,9 @@ module Create_storage_class_migration_job_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_storage_class)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destination_storage_class ?source_storage_class () =
+    { destination_storage_class; source_storage_class }
 end
 
 module Create_body = struct
@@ -427,6 +459,8 @@ module Create_body = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~job_type () = { job_type }
 end
 
 let list ~account_id ~bucket_name ?job_type ?status ?max_keys

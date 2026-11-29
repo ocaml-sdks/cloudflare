@@ -11,6 +11,8 @@ module Create_body = struct
     |> Jsont.Object.mem "logpull_options" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.logpull_options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?logpull_options () = { logpull_options }
 end
 
 module Create_result = struct
@@ -26,6 +28,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.valid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?message ?valid () = { message; valid }
 end
 
 module Create_account_or_zone = struct

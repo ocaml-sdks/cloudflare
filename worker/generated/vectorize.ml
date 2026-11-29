@@ -37,6 +37,15 @@ module Index_info = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.processed_up_to_mutation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~vector_count ~dimensions ~processed_up_to_datetime
+      ~processed_up_to_mutation () =
+    {
+      vector_count;
+      dimensions;
+      processed_up_to_datetime;
+      processed_up_to_mutation;
+    }
 end
 
 module Metadata_retrieval_level = struct
@@ -118,6 +127,9 @@ module Query_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?top_k ?namespace ?return_values ?return_metadata ?filter () =
+    { top_k; namespace; return_values; return_metadata; filter }
 end
 
 module Vector_metadata_value = struct
@@ -187,6 +199,9 @@ module Match = struct
     |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?values ~id ?namespace ?metadata ~score () =
+    { values; id; namespace; metadata; score }
 end
 
 module Matches = struct
@@ -201,6 +216,8 @@ module Matches = struct
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~matches ~count () = { matches; count }
 end
 
 module Vector = struct
@@ -228,6 +245,9 @@ module Vector = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~values ?namespace ?metadata () =
+    { id; values; namespace; metadata }
 end
 
 module Async_mutation = struct
@@ -239,6 +259,8 @@ module Async_mutation = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.mutation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~mutation_id () = { mutation_id }
 end
 
 type t = Js_of_ocaml.Js.Unsafe.any

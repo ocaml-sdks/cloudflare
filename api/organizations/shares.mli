@@ -96,6 +96,20 @@ Example: [0a679032-bbb2-4b7e-9acc-dd5c5cb27a17]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string ->
+    id:string ->
+    meta:Jsont.json ->
+    modified:string ->
+    resource_account_id:string ->
+    resource_id:string ->
+    resource_type:Resource_type.t ->
+    resource_version:int ->
+    status:Resource_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] parameter of {!val-list}. *)
@@ -191,6 +205,27 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    account_name:string ->
+    ?associated_recipient_count:int ->
+    ?associating_recipient_count:int ->
+    created:string ->
+    ?disassociated_recipient_count:int ->
+    ?disassociating_recipient_count:int ->
+    id:string ->
+    ?kind:Share_kind.t ->
+    modified:string ->
+    name:string ->
+    organization_id:string ->
+    ?resources:Share_resource_object.t list ->
+    status:Share_status.t ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    target_type:Share_target_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)

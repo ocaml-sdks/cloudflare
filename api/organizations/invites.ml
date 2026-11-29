@@ -29,6 +29,8 @@ module Handle_organization_invite_request = struct
     |> Jsont.Object.mem "status" Handle_organization_invite_request_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status () = { status }
 end
 
 module Organization_invite_member_status = struct
@@ -75,6 +77,9 @@ module Member_subject_user = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.two_factor_authentication_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ~id ~name ~two_factor_authentication_enabled () =
+    { email; id; name; two_factor_authentication_enabled }
 end
 
 module Organization_invite_member = struct
@@ -108,6 +113,9 @@ module Organization_invite_member = struct
     |> Jsont.Object.mem "user" Member_subject_user.jsont ~enc:(fun (r : t) ->
         r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~create_time ~id ?meta ~status ~update_time ~user () =
+    { create_time; id; meta; status; update_time; user }
 end
 
 let update ~organization_id ~member_code ~body () =

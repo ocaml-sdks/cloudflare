@@ -16,6 +16,8 @@ module Index_upsert_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count ?ids () = { count; ids }
 end
 
 let create ~account_id ~index_name ~body () =

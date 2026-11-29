@@ -21,7 +21,7 @@ module Get_resolution = struct
     Jsont.map ~kind:"Get_resolution" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-let get ~scan_id ~account_id ?resolution () =
+let get ~account_id ~scan_id ?resolution () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

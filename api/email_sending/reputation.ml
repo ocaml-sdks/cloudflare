@@ -23,6 +23,9 @@ module Reputation_threshold = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.warning_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~at_risk_at ~minimum_denominator ~warning_at () =
+    { at_risk_at; minimum_denominator; warning_at }
 end
 
 module Reputation_policy = struct
@@ -47,6 +50,10 @@ module Reputation_policy = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.suspension_after_hours)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~complaint ~customer_bounce ~spam_rejection ~suspension_after_hours
+      () =
+    { complaint; customer_bounce; spam_rejection; suspension_after_hours }
 end
 
 module Sending_reputation_properties_status = struct
@@ -95,6 +102,10 @@ module Sending_reputation_properties = struct
     |> Jsont.Object.mem "status_since" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status_since)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~active_policy ?evaluated_at ?grace_started_at ~status ?status_since
+      () =
+    { active_policy; evaluated_at; grace_started_at; status; status_since }
 end
 
 let get ~account_id () =

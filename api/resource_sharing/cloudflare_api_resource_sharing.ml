@@ -131,6 +131,20 @@ module Share_resource_object = struct
     |> Jsont.Object.mem "status" Resource_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~id ~meta ~modified ~resource_account_id ~resource_id
+      ~resource_type ~resource_version ~status () =
+    {
+      created;
+      id;
+      meta;
+      modified;
+      resource_account_id;
+      resource_id;
+      resource_type;
+      resource_version;
+      status;
+    }
 end
 
 module Share_status = struct
@@ -274,6 +288,29 @@ module Share_object = struct
     |> Jsont.Object.mem "target_type" Share_target_type.jsont
          ~enc:(fun (r : t) -> r.target_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~account_name ?associated_recipient_count
+      ?associating_recipient_count ~created ?disassociated_recipient_count
+      ?disassociating_recipient_count ~id ?kind ~modified ~name ~organization_id
+      ?resources ~status ?tags ~target_type () =
+    {
+      account_id;
+      account_name;
+      associated_recipient_count;
+      associating_recipient_count;
+      created;
+      disassociated_recipient_count;
+      disassociating_recipient_count;
+      id;
+      kind;
+      modified;
+      name;
+      organization_id;
+      resources;
+      status;
+      tags;
+      target_type;
+    }
 end
 
 module List_order = struct
@@ -324,6 +361,8 @@ module Create_share_excluded_recipient_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id () = { account_id }
 end
 
 module Create_share_recipient_request = struct
@@ -347,6 +386,9 @@ module Create_share_recipient_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.recipient_account_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?organization_id ?recipient_account_id () =
+    { account_id; organization_id; recipient_account_id }
 end
 
 module Create_share_resource_request = struct
@@ -371,6 +413,9 @@ module Create_share_resource_request = struct
     |> Jsont.Object.mem "resource_type" Resource_type.jsont ~enc:(fun (r : t) ->
         r.resource_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~resource_account_id ~resource_id ~resource_type () =
+    { meta; resource_account_id; resource_id; resource_type }
 end
 
 module Create_share_request = struct
@@ -406,6 +451,9 @@ module Create_share_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?excluded_recipients ~name ?recipients ?resources ?tags () =
+    { excluded_recipients; name; recipients; resources; tags }
 end
 
 module Update_share_request = struct
@@ -424,6 +472,8 @@ module Update_share_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?tags () = { name; tags }
 end
 
 let list ~account_id ?status ?kind ?target_type ?resource_types ?order

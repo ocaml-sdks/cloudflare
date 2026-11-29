@@ -216,6 +216,19 @@ module Bot_class_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_source ~description ~end_date ~event_type ~is_instantaneous
+      ~linked_url ~start_date ?tags () =
+    {
+      data_source;
+      description;
+      end_date;
+      event_type;
+      is_instantaneous;
+      linked_url;
+      start_date;
+      tags;
+    }
 end
 
 module Bot_class_result_meta_confidence_info = struct
@@ -236,6 +249,8 @@ module Bot_class_result_meta_confidence_info = struct
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~annotations ~level () = { annotations; level }
 end
 
 module Bot_class_result_meta_date_range_item = struct
@@ -249,6 +264,8 @@ module Bot_class_result_meta_date_range_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~start_time () = { end_time; start_time }
 end
 
 module Bot_class_result_meta_normalization = struct
@@ -301,6 +318,8 @@ module Bot_class_result_meta_units_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Bot_class_result_meta = struct
@@ -353,6 +372,17 @@ module Bot_class_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~agg_interval ~confidence_info ~date_range ~last_updated
+      ~normalization ~units () =
+    {
+      agg_interval;
+      confidence_info;
+      date_range;
+      last_updated;
+      normalization;
+      units;
+    }
 end
 
 module Bot_class_result_serie_0 = struct
@@ -374,6 +404,8 @@ module Bot_class_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bot ~human ~timestamps () = { bot; human; timestamps }
 end
 
 module Bot_class_result = struct
@@ -390,6 +422,8 @@ module Bot_class_result = struct
     |> Jsont.Object.mem "serie_0" Bot_class_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Bot_class_agg_interval = struct
@@ -586,6 +620,8 @@ module Browser_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamps () = { timestamps }
 end
 
 module Browser_result = struct
@@ -602,6 +638,8 @@ module Browser_result = struct
     |> Jsont.Object.mem "serie_0" Browser_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Browser_bot_class_item = struct
@@ -621,6 +659,8 @@ module Browser_bot_class_item = struct
     Jsont.map ~kind:"Browser_bot_class_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
+
+module Browser_family_result = Browser_result
 
 module Device_type_result_serie_0 = struct
   type t = {
@@ -651,6 +691,9 @@ module Device_type_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~desktop ~mobile ~other ~timestamps () =
+    { desktop; mobile; other; timestamps }
 end
 
 module Device_type_result = struct
@@ -667,6 +710,8 @@ module Device_type_result = struct
     |> Jsont.Object.mem "serie_0" Device_type_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Http_protocol_result_serie_0 = struct
@@ -688,6 +733,8 @@ module Http_protocol_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~http ~https ~timestamps () = { http; https; timestamps }
 end
 
 module Http_protocol_result = struct
@@ -704,6 +751,8 @@ module Http_protocol_result = struct
     |> Jsont.Object.mem "serie_0" Http_protocol_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Http_version_result_serie_0 = struct
@@ -735,6 +784,9 @@ module Http_version_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~http_1_x ~http_2 ~http_3 ~timestamps () =
+    { http_1_x; http_2; http_3; timestamps }
 end
 
 module Http_version_result = struct
@@ -751,6 +803,8 @@ module Http_version_result = struct
     |> Jsont.Object.mem "serie_0" Http_version_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Ip_version_result_serie_0 = struct
@@ -776,6 +830,8 @@ module Ip_version_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~i_pv4 ~i_pv6 ~timestamps () = { i_pv4; i_pv6; timestamps }
 end
 
 module Ip_version_result = struct
@@ -792,6 +848,8 @@ module Ip_version_result = struct
     |> Jsont.Object.mem "serie_0" Ip_version_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Os_result_serie_0 = struct
@@ -805,6 +863,8 @@ module Os_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamps () = { timestamps }
 end
 
 module Os_result = struct
@@ -817,6 +877,8 @@ module Os_result = struct
     |> Jsont.Object.mem "serie_0" Os_result_serie_0.jsont ~enc:(fun (r : t) ->
         r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Post_quantum_result_serie_0 = struct
@@ -843,6 +905,9 @@ module Post_quantum_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~not_supported ~supported ~timestamps () =
+    { not_supported; supported; timestamps }
 end
 
 module Post_quantum_result = struct
@@ -859,6 +924,8 @@ module Post_quantum_result = struct
     |> Jsont.Object.mem "serie_0" Post_quantum_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Tls_version_result_serie_0 = struct
@@ -900,6 +967,9 @@ module Tls_version_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~tls_1_0 ~tls_1_1 ~tls_1_2 ~tls_1_3 ~tls_quic ~timestamps () =
+    { tls_1_0; tls_1_1; tls_1_2; tls_1_3; tls_quic; timestamps }
 end
 
 module Tls_version_result = struct
@@ -916,6 +986,8 @@ module Tls_version_result = struct
     |> Jsont.Object.mem "serie_0" Tls_version_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 let bot_class ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
@@ -1047,7 +1119,7 @@ let browser_family ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Browser_result.jsont))
+         (Cloudflare_runtime.result_jsont Browser_family_result.jsont))
     ()
 
 let device_type ?agg_interval ?name ?date_range ?date_start ?date_end ?asn

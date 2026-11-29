@@ -25,6 +25,9 @@ Example: [GENERIC]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : manager:string -> tld:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -33,6 +36,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : tlds:List_result_tlds_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filters results by TLD type. GENERIC_RESTRICTED and SPONSORED are deprecated and return no results, as IANA consolidated them into GENERIC. INFRASTRUCTURE is deprecated, as IANA reclassified .arpa as SPECIAL_USE. *)
@@ -90,6 +96,9 @@ Example: [GENERIC]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : manager:string -> tld:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -98,6 +107,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : tld:Get_result_tld.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

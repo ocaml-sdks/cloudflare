@@ -16,6 +16,9 @@ module Target_environment_info = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.target_environment)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~display_name ~target_environment () =
+    { display_name; target_environment }
 end
 
 let list ~account_id () =

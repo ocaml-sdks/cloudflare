@@ -15,6 +15,8 @@ module Get_response_metadata = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.total_rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~fetched_at ~total_rules () = { fetched_at; total_rules }
 end
 
 module Get_response_rules_item = struct
@@ -29,6 +31,8 @@ module Get_response_rules_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~name () = { description; name }
 end
 
 module Get_response = struct
@@ -48,6 +52,8 @@ module Get_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~metadata ~rules () = { metadata; rules }
 end
 
 let get ~account_id () =

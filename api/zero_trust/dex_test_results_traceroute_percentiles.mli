@@ -19,6 +19,9 @@ module Percentiles : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?p50:float -> ?p90:float -> ?p95:float -> ?p99:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -31,6 +34,14 @@ module Traceroute_details_percentiles_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?hops_count:Percentiles.t ->
+    ?packet_loss_pct:Percentiles.t ->
+    ?round_trip_time_ms:Percentiles.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

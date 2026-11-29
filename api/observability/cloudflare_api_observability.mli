@@ -22,6 +22,16 @@ module Usage_result_breakdown_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bin:string ->
+    count:float ->
+    dataset:string ->
+    event_size:float ->
+    service:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-usage}. *)
@@ -35,6 +45,10 @@ module Usage_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    breakdown:Usage_result_breakdown_item.t list -> events:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

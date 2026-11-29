@@ -27,6 +27,9 @@ module Application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?application_type_id ?created_at ?id ?name () =
+    { application_type_id; created_at; id; name }
 end
 
 module Application_type = struct
@@ -54,6 +57,9 @@ module Application_type = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?description ?id ?name () =
+    { created_at; description; id; name }
 end
 
 module App_types = struct

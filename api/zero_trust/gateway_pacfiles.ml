@@ -39,6 +39,9 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?description ?id ?name ?slug ?updated_at ?url () =
+    { created_at; description; id; name; slug; updated_at; url }
 end
 
 module Create_body = struct
@@ -63,6 +66,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~contents ?description ~name ?slug () =
+    { contents; description; name; slug }
 end
 
 module Pacfile = struct
@@ -106,6 +112,10 @@ module Pacfile = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?contents ?created_at ?description ?id ?name ?slug ?updated_at ?url
+      () =
+    { contents; created_at; description; id; name; slug; updated_at; url }
 end
 
 module Update_body = struct
@@ -122,6 +132,8 @@ module Update_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~contents ~description ~name () = { contents; description; name }
 end
 
 let list ~account_id ?page ?per_page () =
@@ -163,7 +175,7 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Pacfile.jsont))
     ()
 
-let get ~pacfile_id ~account_id () =
+let get ~account_id ~pacfile_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -177,7 +189,7 @@ let get ~pacfile_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Pacfile.jsont))
     ()
 
-let update ~pacfile_id ~account_id ~body () =
+let update ~account_id ~pacfile_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -192,7 +204,7 @@ let update ~pacfile_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Pacfile.jsont))
     ()
 
-let delete ~pacfile_id ~account_id () =
+let delete ~account_id ~pacfile_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

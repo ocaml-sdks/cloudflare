@@ -43,6 +43,15 @@ module Search_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?entity_types:Search_body_entity_types_item.t list ->
+    ?include_analytics_datasets:bool ->
+    ?limit:int ->
+    query:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Search_result_items_item_Article : sig
@@ -55,6 +64,15 @@ module Search_result_items_item_Article : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    article_id:string ->
+    feed_id:string ->
+    ?published_at:string ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"article\"] in {!Search_result_items_item.t}."]
@@ -70,6 +88,15 @@ module Search_result_items_item_Actor : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actor_id:string ->
+    ?description:string ->
+    name:string ->
+    ?retrieval_score:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"actor\"] in {!Search_result_items_item.t}."]
@@ -79,6 +106,9 @@ module Search_result_items_item_Tag : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> tag_id:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"tag\"] in {!Search_result_items_item.t}."]
@@ -88,6 +118,9 @@ module Search_result_items_item_Event : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dataset_id:string -> event_id:string -> title:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"event\"] in {!Search_result_items_item.t}."]
@@ -98,6 +131,9 @@ module Search_result_items_item_Indicator_tags_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?category_name:string -> uuid:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Search_result_items_item_Indicator : sig
@@ -111,6 +147,16 @@ module Search_result_items_item_Indicator : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset_id:string ->
+    indicator_id:string ->
+    indicator_type:string ->
+    tags:Search_result_items_item_Indicator_tags_item.t list ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"indicator\"] in {!Search_result_items_item.t}."]
@@ -131,6 +177,9 @@ module Search_result_items_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [source] member of {!Search_result_sources_item.t}. *)
@@ -181,6 +230,13 @@ module Search_result_sources_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    source:Search_result_sources_item_source.t ->
+    status:Search_result_sources_item_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-search}. *)
@@ -194,6 +250,15 @@ module Search_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:int ->
+    items:Search_result_items_item.t list ->
+    partial:bool ->
+    sources:Search_result_sources_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

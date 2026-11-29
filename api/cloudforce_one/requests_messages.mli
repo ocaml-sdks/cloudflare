@@ -58,6 +58,19 @@ module List_response_messages_item_attachments_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content_type:string ->
+    downloadable:bool ->
+    file_name:string ->
+    file_size:int ->
+    id:string ->
+    is_cloudflare_team:bool ->
+    origin:List_response_messages_item_attachments_item_origin.t ->
+    state:List_response_messages_item_attachments_item_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tlp] member of {!List_response_messages_item.t}. *)
@@ -96,6 +109,20 @@ module List_response_messages_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attachments:List_response_messages_item_attachments_item.t list ->
+    content:string ->
+    created:string ->
+    id:int ->
+    is_cloudflare_team:bool ->
+    is_published:bool ->
+    ?published:string ->
+    tlp:List_response_messages_item_tlp.t ->
+    updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result_info] member of {!List_response.t}. *)
@@ -104,6 +131,10 @@ module List_response_result_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    has_more:bool -> page:int -> per_page:int -> total_count:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -115,6 +146,13 @@ module List_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    messages:List_response_messages_item.t list ->
+    result_info:List_response_result_info.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tlp] member of {!Create_body.t}. *)
@@ -151,6 +189,17 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attachment_asset_ids:string list ->
+    ?author_id:string ->
+    ?author_name:string ->
+    content:string ->
+    ?publish:bool ->
+    ?tlp:Create_body_tlp.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -169,7 +218,24 @@ module Create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attachments:List_response_messages_item_attachments_item.t list ->
+    content:string ->
+    created:string ->
+    id:int ->
+    is_cloudflare_team:bool ->
+    is_published:bool ->
+    ?published:string ->
+    tlp:List_response_messages_item_tlp.t ->
+    updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_response = Create_response
+(** Response of {!val-get}. *)
 
 (** Type of the [tlp] member of {!Update_body.t}. *)
 module Update_body_tlp : sig
@@ -203,6 +269,15 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attachment_asset_ids:string list ->
+    content:string ->
+    publish:bool ->
+    tlp:Update_body_tlp.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -211,6 +286,9 @@ module Update_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : message:Create_response.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -257,7 +335,7 @@ val get :
   request_id:string ->
   message_id:string ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Get_response.t Cloudflare_runtime.op
 (** Read a single message for an RFI request.
 
 Returns the details for a specific message belonging to an RFI request.

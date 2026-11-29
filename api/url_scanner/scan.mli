@@ -203,6 +203,16 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?country:Create_body_country.t ->
+    ?custom_headers:string Cloudflare_runtime.String_map.t ->
+    ?screenshots_resolutions:Create_body_screenshots_resolutions_item.t list ->
+    url:string ->
+    ?visibility:Create_body_visibility.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Submitted visibility status. *)
@@ -237,6 +247,15 @@ Example: [public]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    time:string ->
+    url:string ->
+    uuid:string ->
+    visibility:Create_result_visibility.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

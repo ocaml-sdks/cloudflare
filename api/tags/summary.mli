@@ -22,6 +22,9 @@ Example: [environment]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> values:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

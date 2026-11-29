@@ -50,6 +50,9 @@ module Ai_agents = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.openai_agent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?anthropic_agent ?google_agent ?instinct ?muse ?openai_agent () =
+    { anthropic_agent; google_agent; instinct; muse; openai_agent }
 end
 
 module Ai_bots_protection = struct
@@ -233,6 +236,18 @@ module Bot_fight_mode_config_stale_zone_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suppress_session_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?optimize_wordpress ?sbfm_definitely_automated ?sbfm_likely_automated
+      ?sbfm_static_resource_protection ?sbfm_verified_bots
+      ?suppress_session_score () =
+    {
+      optimize_wordpress;
+      sbfm_definitely_automated;
+      sbfm_likely_automated;
+      sbfm_static_resource_protection;
+      sbfm_verified_bots;
+      suppress_session_score;
+    }
 end
 
 module Bot_fight_mode_config = struct
@@ -348,6 +363,30 @@ module Bot_fight_mode_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stale_zone_configuration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_agents ?ai_bots_migration_opt_out ?ai_bots_protection ?ai_search
+      ?ai_training ?ai_user ?bot_preference_sync_enabled ?cf_robots_variant
+      ?content_bots_protection ?crawler_protection ?enable_js
+      ?is_robots_txt_managed ?jsd_api_results_enabled ?using_latest_model
+      ?fight_mode ?stale_zone_configuration () =
+    {
+      ai_agents;
+      ai_bots_migration_opt_out;
+      ai_bots_protection;
+      ai_search;
+      ai_training;
+      ai_user;
+      bot_preference_sync_enabled;
+      cf_robots_variant;
+      content_bots_protection;
+      crawler_protection;
+      enable_js;
+      is_robots_txt_managed;
+      jsd_api_results_enabled;
+      using_latest_model;
+      fight_mode;
+      stale_zone_configuration;
+    }
 end
 
 module Sbfm_definitely_automated = struct
@@ -395,6 +434,9 @@ module Sbfm_definitely_config_stale_zone_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sbfm_likely_automated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fight_mode ?sbfm_likely_automated () =
+    { fight_mode; sbfm_likely_automated }
 end
 
 module Sbfm_definitely_config = struct
@@ -531,6 +573,35 @@ module Sbfm_definitely_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stale_zone_configuration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_agents ?ai_bots_migration_opt_out ?ai_bots_protection ?ai_search
+      ?ai_training ?ai_user ?bot_preference_sync_enabled ?cf_robots_variant
+      ?content_bots_protection ?crawler_protection ?enable_js
+      ?is_robots_txt_managed ?jsd_api_results_enabled ?using_latest_model
+      ?optimize_wordpress ?sbfm_definitely_automated
+      ?sbfm_static_resource_protection ?sbfm_verified_bots
+      ?stale_zone_configuration () =
+    {
+      ai_agents;
+      ai_bots_migration_opt_out;
+      ai_bots_protection;
+      ai_search;
+      ai_training;
+      ai_user;
+      bot_preference_sync_enabled;
+      cf_robots_variant;
+      content_bots_protection;
+      crawler_protection;
+      enable_js;
+      is_robots_txt_managed;
+      jsd_api_results_enabled;
+      using_latest_model;
+      optimize_wordpress;
+      sbfm_definitely_automated;
+      sbfm_static_resource_protection;
+      sbfm_verified_bots;
+      stale_zone_configuration;
+    }
 end
 
 module Sbfm_likely_automated = struct
@@ -563,6 +634,8 @@ module Sbfm_likely_config_stale_zone_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fight_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fight_mode () = { fight_mode }
 end
 
 module Sbfm_likely_config = struct
@@ -706,6 +779,36 @@ module Sbfm_likely_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stale_zone_configuration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_agents ?ai_bots_migration_opt_out ?ai_bots_protection ?ai_search
+      ?ai_training ?ai_user ?bot_preference_sync_enabled ?cf_robots_variant
+      ?content_bots_protection ?crawler_protection ?enable_js
+      ?is_robots_txt_managed ?jsd_api_results_enabled ?using_latest_model
+      ?optimize_wordpress ?sbfm_definitely_automated ?sbfm_likely_automated
+      ?sbfm_static_resource_protection ?sbfm_verified_bots
+      ?stale_zone_configuration () =
+    {
+      ai_agents;
+      ai_bots_migration_opt_out;
+      ai_bots_protection;
+      ai_search;
+      ai_training;
+      ai_user;
+      bot_preference_sync_enabled;
+      cf_robots_variant;
+      content_bots_protection;
+      crawler_protection;
+      enable_js;
+      is_robots_txt_managed;
+      jsd_api_results_enabled;
+      using_latest_model;
+      optimize_wordpress;
+      sbfm_definitely_automated;
+      sbfm_likely_automated;
+      sbfm_static_resource_protection;
+      sbfm_verified_bots;
+      stale_zone_configuration;
+    }
 end
 
 module Bm_subscription_config_stale_zone_configuration = struct
@@ -756,6 +859,18 @@ module Bm_subscription_config_stale_zone_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sbfm_verified_bots)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fight_mode ?optimize_wordpress ?sbfm_definitely_automated
+      ?sbfm_likely_automated ?sbfm_static_resource_protection
+      ?sbfm_verified_bots () =
+    {
+      fight_mode;
+      optimize_wordpress;
+      sbfm_definitely_automated;
+      sbfm_likely_automated;
+      sbfm_static_resource_protection;
+      sbfm_verified_bots;
+    }
 end
 
 module Bm_subscription_config = struct
@@ -883,6 +998,33 @@ module Bm_subscription_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suppress_session_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_agents ?ai_bots_migration_opt_out ?ai_bots_protection ?ai_search
+      ?ai_training ?ai_user ?bot_preference_sync_enabled ?cf_robots_variant
+      ?content_bots_protection ?crawler_protection ?enable_js
+      ?is_robots_txt_managed ?jsd_api_results_enabled ?using_latest_model
+      ?auto_update_model ?bm_cookie_enabled ?stale_zone_configuration
+      ?suppress_session_score () =
+    {
+      ai_agents;
+      ai_bots_migration_opt_out;
+      ai_bots_protection;
+      ai_search;
+      ai_training;
+      ai_user;
+      bot_preference_sync_enabled;
+      cf_robots_variant;
+      content_bots_protection;
+      crawler_protection;
+      enable_js;
+      is_robots_txt_managed;
+      jsd_api_results_enabled;
+      using_latest_model;
+      auto_update_model;
+      bm_cookie_enabled;
+      stale_zone_configuration;
+      suppress_session_score;
+    }
 end
 
 module Get_result = struct
@@ -1145,6 +1287,8 @@ module Config_single = struct
     Jsont.map ~kind:"Config_single" ~dec ~enc Jsont.json
 end
 
+module Update_result = Get_result
+
 let get ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -1171,7 +1315,7 @@ let update ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Config_single.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 (** {1 Subgroups} *)

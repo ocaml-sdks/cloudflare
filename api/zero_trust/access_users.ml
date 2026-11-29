@@ -79,6 +79,22 @@ module Users_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_seat ?active_device_count ?created_at ?email ?gateway_seat
+      ?id ?last_successful_login ?name ?seat_uid ?uid ?updated_at () =
+    {
+      access_seat;
+      active_device_count;
+      created_at;
+      email;
+      gateway_seat;
+      id;
+      last_successful_login;
+      name;
+      seat_uid;
+      uid;
+      updated_at;
+    }
 end
 
 module Create_body = struct
@@ -92,6 +108,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ?name () = { email; name }
 end
 
 module Update_body = struct
@@ -104,6 +122,8 @@ module Update_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ~name () = { email; name }
 end
 
 module Revoke_body = struct
@@ -130,6 +150,9 @@ module Revoke_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warp_session_reauth)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?devices ~email ?user_uid ?warp_session_reauth () =
+    { devices; email; user_uid; warp_session_reauth }
 end
 
 module Revoke_account_or_zone = struct
@@ -192,7 +215,7 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Users_2.jsont))
     ()
 
-let get ~user_id ~account_id () =
+let get ~account_id ~user_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -206,7 +229,7 @@ let get ~user_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Users_2.jsont))
     ()
 
-let update ~user_id ~account_id ~body () =
+let update ~account_id ~user_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -221,7 +244,7 @@ let update ~user_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Users_2.jsont))
     ()
 
-let delete ~user_id ~account_id () =
+let delete ~account_id ~user_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

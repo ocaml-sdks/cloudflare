@@ -102,6 +102,9 @@ module Summarization_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.word_limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?summary_type ?text_format ?word_limit () =
+    { summary_type; text_format; word_limit }
 end
 
 module Transcription_config_language = struct
@@ -172,6 +175,9 @@ module Transcription_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.profanity_filter)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?keywords ?language ?profanity_filter () =
+    { keywords; language; profanity_filter }
 end
 
 module Ai_config = struct
@@ -192,6 +198,8 @@ module Ai_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.transcription)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?summarization ?transcription () = { summarization; transcription }
 end
 
 module Audio_config_channel = struct
@@ -236,6 +244,8 @@ module Audio_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.export_file)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?channel ?codec ?export_file () = { channel; codec; export_file }
 end
 
 module Livestreaming_config = struct
@@ -247,6 +257,8 @@ module Livestreaming_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rtmp_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?rtmp_url () = { rtmp_url }
 end
 
 module Realtimekit_bucket_config = struct
@@ -258,6 +270,8 @@ module Realtimekit_bucket_config = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
 module Storage_config_1 = struct
@@ -269,9 +283,11 @@ module Storage_config_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?type_ () = { type_ }
 end
 
-module Storage_config_2 = struct
+module Storage_config_with_secret = struct
   type t = {
     access_key : string;
     region : string;
@@ -280,7 +296,7 @@ module Storage_config_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Storage_config_2"
+    Jsont.Object.map ~kind:"Storage_config_with_secret"
       (fun access_key region secret type_ ->
         { access_key; region; secret; type_ })
     |> Jsont.Object.mem "access_key"
@@ -294,6 +310,9 @@ module Storage_config_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~access_key ~region ~secret ?type_ () =
+    { access_key; region; secret; type_ }
 end
 
 module Storage_config_3_type = struct
@@ -333,6 +352,8 @@ module Storage_config_3 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~access_key ~region ?type_ () = { access_key; region; type_ }
 end
 
 module Storage_config_4 = struct
@@ -392,6 +413,9 @@ module Storage_config_4 = struct
          Jsont.Object.Case.
            [ make case_KEY; make case_PASSWORD; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~access_key ~region ?type_ ~auth_method () =
+    { access_key; region; type_; auth_method }
 end
 
 module Storage_config_5 = struct
@@ -403,12 +427,14 @@ module Storage_config_5 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?type_ () = { type_ }
 end
 
 module Storage_config = struct
   type t =
     | Storage_config_1 of Storage_config_1.t
-    | Storage_config_2 of Storage_config_2.t
+    | With_secret of Storage_config_with_secret.t
     | Storage_config_3 of Storage_config_3.t
     | Storage_config_4 of Storage_config_4.t
     | Storage_config_5 of Storage_config_5.t
@@ -427,8 +453,8 @@ module Storage_config = struct
             (Cloudflare_runtime.Untagged.Object
                ( [ "access_key"; "region"; "secret"; "type" ],
                  [ "access_key"; "secret"; "region" ] ))
-            Storage_config_2.jsont
-            (fun x -> Storage_config_2 x);
+            Storage_config_with_secret.jsont
+            (fun x -> With_secret x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "access_key"; "region"; "type" ], [ "access_key"; "region" ]))
@@ -448,8 +474,8 @@ module Storage_config = struct
     let enc = function
       | Storage_config_1 x ->
           Cloudflare_runtime.Untagged.encode Storage_config_1.jsont x
-      | Storage_config_2 x ->
-          Cloudflare_runtime.Untagged.encode Storage_config_2.jsont x
+      | With_secret x ->
+          Cloudflare_runtime.Untagged.encode Storage_config_with_secret.jsont x
       | Storage_config_3 x ->
           Cloudflare_runtime.Untagged.encode Storage_config_3.jsont x
       | Storage_config_4 x ->
@@ -516,6 +542,8 @@ module Video_config_watermark_size = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?height ?width () = { height; width }
 end
 
 module Video_config_watermark = struct
@@ -539,6 +567,8 @@ module Video_config_watermark = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?position ?size ?url () = { position; size; url }
 end
 
 module Video_config = struct
@@ -570,6 +600,9 @@ module Video_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?codec ?export_file ?height ?watermark ?width () =
+    { codec; export_file; height; watermark; width }
 end
 
 module Recording_config = struct
@@ -627,6 +660,18 @@ module Recording_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.video_config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?audio_config ?file_name_prefix ?live_streaming_config ?max_seconds
+      ?realtimekit_bucket_config ?storage_config ?video_config () =
+    {
+      audio_config;
+      file_name_prefix;
+      live_streaming_config;
+      max_seconds;
+      realtimekit_bucket_config;
+      storage_config;
+      video_config;
+    }
 end
 
 module Create_body = struct
@@ -701,7 +746,25 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.transcribe_on_end)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_config ?enable_sip ?live_stream_on_start ?persist_chat
+      ?record_on_start ?recording_config ?session_keep_alive_time_in_secs
+      ?summarize_on_end ?title ?transcribe_on_end () =
+    {
+      ai_config;
+      enable_sip;
+      live_stream_on_start;
+      persist_chat;
+      record_on_start;
+      recording_config;
+      session_keep_alive_time_in_secs;
+      summarize_on_end;
+      title;
+      transcribe_on_end;
+    }
 end
+
+module Replace_body = Create_body
 
 module Edit_body_status = struct
   type t = ACTIVE | INACTIVE | Other of string
@@ -799,6 +862,23 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.transcribe_on_end)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_config ?enable_sip ?live_stream_on_start ?persist_chat
+      ?record_on_start ?recording_config ?session_keep_alive_time_in_secs
+      ?status ?summarize_on_end ?title ?transcribe_on_end () =
+    {
+      ai_config;
+      enable_sip;
+      live_stream_on_start;
+      persist_chat;
+      record_on_start;
+      recording_config;
+      session_keep_alive_time_in_secs;
+      status;
+      summarize_on_end;
+      title;
+      transcribe_on_end;
+    }
 end
 
 let list ~account_id ~app_id ?page_no ?per_page ?start_time ?end_time ?search
@@ -870,7 +950,7 @@ let replace ~account_id ~app_id ~meeting_id ~body () =
            "/meetings/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id meeting_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let edit ~account_id ~app_id ~meeting_id ~body () =

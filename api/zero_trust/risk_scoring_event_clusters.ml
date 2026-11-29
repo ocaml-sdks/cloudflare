@@ -51,6 +51,9 @@ module Risk_event = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?event_details ~id ~name ~points ~risk_level ~timestamp () =
+    { event_details; id; name; points; risk_level; timestamp }
 end
 
 module Max_risk_level = struct
@@ -132,6 +135,19 @@ module Risk_event_cluster = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~event_count ~events ~first_event_time ~highest_risk_level
+      ~last_event_time ~points ~start_time () =
+    {
+      end_time;
+      event_count;
+      events;
+      first_event_time;
+      highest_risk_level;
+      last_event_time;
+      points;
+      start_time;
+    }
 end
 
 module Risk_event_clusters = struct
@@ -172,6 +188,10 @@ module Risk_event_clusters = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risk_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clusters ~email ?last_reset_time ~name ~range_event_count
+      ?risk_level () =
+    { clusters; email; last_reset_time; name; range_event_count; risk_level }
 end
 
 let list ~account_id ~user_id ?timestamp_between ?time_zone ?page ?per_page () =

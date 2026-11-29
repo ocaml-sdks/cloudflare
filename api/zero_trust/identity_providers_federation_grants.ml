@@ -16,6 +16,8 @@ module Idp_federation_grant = struct
     |> Jsont.Object.mem "idp_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.idp_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?(id = "") ~idp_id () = { created_at; id; idp_id }
 end
 
 module Idp_federation_grant_create_request = struct
@@ -27,6 +29,8 @@ module Idp_federation_grant_create_request = struct
     |> Jsont.Object.mem "idp_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.idp_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~idp_id () = { idp_id }
 end
 
 module Delete_result = struct
@@ -38,6 +42,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_id () =

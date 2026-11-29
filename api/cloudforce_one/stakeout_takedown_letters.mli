@@ -30,6 +30,26 @@ module Generate_body_fields : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?discovery_date:string ->
+    ?domain:string ->
+    ?generation_date:string ->
+    ?jurisdiction:string ->
+    ?registrant_email:string ->
+    ?registrar:string ->
+    ?registrar_email:string ->
+    ?resolution_by_date:string ->
+    ?sender_company:string ->
+    ?sender_email:string ->
+    ?sender_name:string ->
+    ?sender_title:string ->
+    ?trademark_name:string ->
+    ?trademark_number:string ->
+    ?trademark_owner:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [format] member of {!Generate_body.t}. *)
@@ -78,6 +98,14 @@ module Generate_body_notice_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domain:string ->
+    ?query_id:int ->
+    ?status:Generate_body_notice_params_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-generate}. *)
@@ -92,6 +120,16 @@ module Generate_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?create_notice:bool ->
+    fields:Generate_body_fields.t ->
+    ?format:Generate_body_format.t ->
+    ?notice_params:Generate_body_notice_params.t ->
+    template_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [matchType] member of {!Generate_response_notice.t}. *)
@@ -145,6 +183,19 @@ module Generate_response_notice : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    domain:string ->
+    id:float ->
+    ?match_id:float ->
+    ?match_type:Generate_response_notice_match_type.t ->
+    ?query_id:float ->
+    status:Generate_response_notice_status.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-generate}. *)
@@ -157,6 +208,14 @@ module Generate_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    letter:string ->
+    ?letter_id:int ->
+    ?notice:Generate_response_notice.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [letters] member of {!List_response.t}. *)
@@ -171,6 +230,16 @@ module List_response_letters_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    id:float ->
+    letter_type:string ->
+    takedown_notice_id:float ->
+    template_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -179,6 +248,9 @@ module List_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : letters:List_response_letters_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -187,6 +259,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : fields:Generate_body_fields.t -> template_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -202,7 +277,21 @@ module Create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    id:float ->
+    letter_text:string ->
+    letter_type:string ->
+    takedown_notice_id:float ->
+    template_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_response = Create_response
+(** Response of {!val-get}. *)
 
 (** {1 Operations}
 
@@ -253,7 +342,7 @@ val get :
   notice_id:int ->
   letter_id:int ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Get_response.t Cloudflare_runtime.op
 (** Get takedown letter.
 
 Get a specific takedown letter by ID, including the rendered text.

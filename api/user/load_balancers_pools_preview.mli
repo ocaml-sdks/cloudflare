@@ -91,6 +91,27 @@ Example: [https]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_insecure:bool ->
+    ?consecutive_down:int ->
+    ?consecutive_up:int ->
+    ?description:string ->
+    ?expected_body:string ->
+    ?expected_codes:string ->
+    ?follow_redirects:bool ->
+    ?header:string list Cloudflare_runtime.String_map.t ->
+    ?interval:int ->
+    ?method_:string ->
+    ?path:string ->
+    ?port:int ->
+    ?probe_zone:string ->
+    ?retries:int ->
+    ?timeout:int ->
+    ?type_:Type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -108,6 +129,13 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?pools:string Cloudflare_runtime.String_map.t ->
+    ?preview_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

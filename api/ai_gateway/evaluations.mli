@@ -77,6 +77,14 @@ module List_result_item_datasets_item_filters_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:List_result_item_datasets_item_filters_item_key.t ->
+    operator:List_result_item_datasets_item_filters_item_operator.t ->
+    value:List_result_item_datasets_item_filters_item_value_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [datasets] member of {!List_result_item.t}. *)
@@ -98,6 +106,20 @@ Example: [my-gateway]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    account_tag:string ->
+    created_at:string ->
+    enable:bool ->
+    filters:List_result_item_datasets_item_filters_item.t list ->
+    gateway_id:string ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [results] member of {!List_result_item.t}. *)
@@ -116,6 +138,20 @@ module List_result_item_results_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    evaluation_id:string ->
+    evaluation_type_id:string ->
+    id:string ->
+    modified_at:string ->
+    result:string ->
+    status:float ->
+    status_description:string ->
+    total_logs:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -137,6 +173,20 @@ Example: [my-gateway]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    datasets:List_result_item_datasets_item.t list ->
+    gateway_id:string ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    processed:bool ->
+    results:List_result_item_results_item.t list ->
+    total_logs:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -149,6 +199,14 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset_ids:string list ->
+    evaluation_type_ids:string list ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -170,7 +228,27 @@ Example: [my-gateway]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    datasets:List_result_item_datasets_item.t list ->
+    gateway_id:string ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    processed:bool ->
+    results:List_result_item_results_item.t list ->
+    total_logs:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -201,8 +279,8 @@ Lists the evaluations run on an AI Gateway. Evaluations and datasets are depreca
 @param search Search by id, name *)
 
 val create :
-  gateway_id:string ->
   account_id:string ->
+  gateway_id:string ->
   body:Create_body.t ->
   unit ->
   Create_result.t Cloudflare_runtime.op
@@ -223,7 +301,7 @@ val get :
   gateway_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get an evaluation (deprecated).
 
 Retrieves an evaluation and its results. Evaluations and datasets are deprecated and unavailable to new accounts.
@@ -241,7 +319,7 @@ val delete :
   gateway_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete an evaluation (deprecated).
 
 Deletes an evaluation and its results. Evaluations and datasets are deprecated and unavailable to new accounts.

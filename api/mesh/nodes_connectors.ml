@@ -35,6 +35,9 @@ module Schemas_warp_connector_connection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origin_ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?client_version ?colo_name ?id ?opened_at ?origin_ip () =
+    { client_id; client_version; colo_name; id; opened_at; origin_ip }
 end
 
 module Ha_status = struct
@@ -95,6 +98,9 @@ module Tunnel_warp_connector_client = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?arch ?conns ?features ?ha_status ?id ?run_at ?version () =
+    { arch; conns; features; ha_status; id; run_at; version }
 end
 
 let get ~account_id ~tunnel_id ~connector_id () =

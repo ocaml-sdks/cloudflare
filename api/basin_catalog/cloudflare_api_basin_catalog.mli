@@ -78,6 +78,13 @@ Example: [enabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    state:Catalog_maintenance_state.t ->
+    target_size_mb:Catalog_target_file_size.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configures snapshot expiration settings. *)
@@ -103,6 +110,14 @@ Example: [enabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    max_snapshot_age:string ->
+    min_snapshots_to_keep:int64 ->
+    state:Catalog_maintenance_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configures maintenance for the catalog. *)
@@ -120,6 +135,14 @@ Example: [1h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?compaction:Catalog_compaction_config.t ->
+    ?interval:string ->
+    ?snapshot_expiration:Snapshot_expiration_config.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Indicates the status of the catalog. *)
@@ -176,6 +199,19 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bucket:string ->
+    ?catalog_uri:string ->
+    ?credential_status:Credential_status.t ->
+    id:string ->
+    ?jurisdiction:string ->
+    ?maintenance_config:Catalog_maintenance_config.t ->
+    name:string ->
+    status:Catalog_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the list of catalogs. *)
@@ -186,6 +222,9 @@ module Catalog_list : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : warehouses:Catalog.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains request to store catalog credentials. *)
@@ -199,6 +238,9 @@ Example: [your-cloudflare-api-token-here]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : token:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the optional request to enable a catalog. Send an empty body to keep the defaults. If you include [credential], the service checks that the token can access the bucket, then stores it as the catalog's maintenance credential, like the store credentials operation. *)
@@ -210,6 +252,9 @@ module Catalog_activation_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?credential:Catalog_credential_request.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains response from activating an R2 bucket as a catalog. *)
@@ -231,6 +276,9 @@ Example: [account123_my-bucket]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?catalog_uri:string -> id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

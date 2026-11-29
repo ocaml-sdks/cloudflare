@@ -19,6 +19,9 @@ module Request_expression_templates_fallthrough : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : hosts:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -36,6 +39,9 @@ Example: [Fallthrough Expression for [zone.domain.tld]]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : expression:string -> title:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

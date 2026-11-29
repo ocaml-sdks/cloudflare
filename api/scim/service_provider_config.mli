@@ -37,6 +37,17 @@ Example: [oauthbearertoken]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    ?documentation_uri:string ->
+    name:string ->
+    ?primary:bool ->
+    ?spec_uri:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration for SCIM bulk operations. *)
@@ -58,6 +69,10 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    max_operations:int -> max_payload_size:int -> supported:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Represents a simple supported/unsupported SCIM feature. *)
@@ -70,6 +85,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : supported:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration for SCIM filtering operations. *)
@@ -86,6 +104,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : max_results:int -> supported:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The SCIM 2.0 Service Provider configuration (RFC 7643 Section 5). Describes which optional SCIM features Cloudflare supports. IdPs use this to auto-configure their SCIM integration. *)
@@ -115,6 +136,20 @@ Example: [https://developers.cloudflare.com/fundamentals/account/account-securit
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    authentication_schemes:Scim_authentication_scheme.t list ->
+    bulk:Scim_bulk_feature.t ->
+    change_password:Scim_feature.t ->
+    ?documentation_uri:string ->
+    etag:Scim_feature.t ->
+    filter:Scim_filter_feature.t ->
+    patch:Scim_feature.t ->
+    schemas:string list ->
+    sort:Scim_feature.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

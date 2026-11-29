@@ -76,7 +76,7 @@ let list ~account_id ~app_id ~session_id ?search ?page_no ?per_page ?sort_order
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let get ~account_id ~app_id ~participant_id ~session_id ?include_peer_events ()
+let get ~account_id ~app_id ~session_id ~participant_id ?include_peer_events ()
     =
   Cloudflare_runtime.make ~meth:`GET
     ~path:

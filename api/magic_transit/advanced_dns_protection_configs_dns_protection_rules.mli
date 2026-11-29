@@ -34,6 +34,21 @@ module Dns_protection_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    block_any_queries:bool ->
+    burst_sensitivity:string ->
+    created_on:string ->
+    id:string ->
+    mode:string ->
+    modified_on:string ->
+    name:string ->
+    profile_sensitivity:string ->
+    rate_sensitivity:string ->
+    scope:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -57,6 +72,18 @@ module New_dns_protection_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?block_any_queries:bool ->
+    burst_sensitivity:string ->
+    mode:string ->
+    name:string ->
+    profile_sensitivity:string ->
+    rate_sensitivity:string ->
+    scope:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -76,6 +103,16 @@ module Dns_protection_rule_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?block_any_queries:bool ->
+    ?burst_sensitivity:string ->
+    ?mode:string ->
+    ?profile_sensitivity:string ->
+    ?rate_sensitivity:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

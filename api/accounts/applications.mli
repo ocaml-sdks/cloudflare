@@ -129,29 +129,59 @@ Example: [2025-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?application_confidence_score:float ->
+    ?application_score_composition:Jsont.json ->
+    ?application_source:string ->
+    ?application_type:string ->
+    ?application_type_description:string ->
+    ?category_id:int64 ->
+    ?created_at:string ->
+    ?gen_ai_score:float ->
+    ?hostnames:string list ->
+    ?human_id:string ->
+    id:int64 ->
+    ?ip_subnets:string list ->
+    ?name:string ->
+    ?port_protocols:string list ->
+    ?review_status:Application_list_item_review_status.t ->
+    ?support_domains:string list ->
+    ?supported:Application_supported_item.t list ->
+    ?updated_at:string ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_application_request.t}. *)
-module Create_application_request_1 : sig
+module Create_application_request_with_hostnames : sig
   type t = { hostnames : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : hostnames:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_application_request.t}. *)
-module Create_application_request_2 : sig
+module Create_application_request_with_ip_subnets : sig
   type t = { ip_subnets : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ip_subnets:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines a custom application. At least one hostname or IP subnet is required. Support domains and port/protocol pairs do not satisfy this requirement. A NUL character (U+0000) in any string value returns [400]. *)
 module Create_application_request : sig
   type t =
-    | Create_application_request_1 of Create_application_request_1.t
-    | Create_application_request_2 of Create_application_request_2.t
+    | With_hostnames of Create_application_request_with_hostnames.t
+    | With_ip_subnets of Create_application_request_with_ip_subnets.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -240,6 +270,29 @@ Example: [2025-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    application_confidence_score:float ->
+    ?application_score_composition:Jsont.json ->
+    application_source:string ->
+    application_type:string ->
+    application_type_description:string ->
+    category_id:int64 ->
+    created_at:string ->
+    gen_ai_score:float ->
+    hostnames:string list ->
+    human_id:string ->
+    id:int64 ->
+    ip_subnets:string list ->
+    name:string ->
+    port_protocols:string list ->
+    support_domains:string list ->
+    supported:Application_supported_item.t list ->
+    updated_at:string ->
+    version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-lookup}. *)
@@ -253,6 +306,9 @@ Example: [block access to Google Chat]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : lookup:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Update the network matchers for the application. The service preserves omitted matcher lists; send an empty array to clear a list. The resulting application must contain at least one hostname or IP subnet. Support domains and port/protocol pairs do not satisfy this requirement. A NUL character (U+0000) in any string value returns [400]. *)
@@ -282,6 +338,15 @@ module Update_application_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?hostnames:string list ->
+    ?ip_subnets:string list ->
+    ?port_protocols:string list ->
+    ?support_domains:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-references}. *)
@@ -303,6 +368,9 @@ Example: [Rule]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

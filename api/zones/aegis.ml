@@ -15,6 +15,8 @@ module Aegis_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pool_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?pool_id () = { enabled; pool_id }
 end
 
 module Get_result = struct
@@ -37,6 +39,9 @@ module Get_result = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Aegis_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on ~value () =
+    { editable; id; modified_on; value }
 end
 
 module Edit_body = struct
@@ -46,7 +51,11 @@ module Edit_body = struct
     Jsont.Object.map ~kind:"Edit_body" (fun value -> { value })
     |> Jsont.Object.mem "value" Aegis_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
+
+module Edit_result = Get_result
 
 module Delete_result = struct
   type t = {
@@ -70,6 +79,9 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on ?value () =
+    { editable; id; modified_on; value }
 end
 
 let get ~zone_id () =
@@ -98,7 +110,7 @@ let edit ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()
 
 let delete ~zone_id () =

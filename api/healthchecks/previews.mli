@@ -88,6 +88,19 @@ Example: [/health]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_insecure:bool ->
+    ?expected_body:string ->
+    ?expected_codes:string list ->
+    ?follow_redirects:bool ->
+    ?header:string list Cloudflare_runtime.String_map.t ->
+    ?method_:Http_config_method.t ->
+    ?path:string ->
+    ?port:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Parameters specific to TCP health check. *)
@@ -101,6 +114,9 @@ module Tcp_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?method_:string -> ?port:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -147,6 +163,24 @@ Example: [HTTPS]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    address:string ->
+    ?check_regions:Check_regions_item.t list ->
+    ?consecutive_fails:int ->
+    ?consecutive_successes:int ->
+    ?description:string ->
+    ?http_config:Http_config.t ->
+    ?interval:int ->
+    name:string ->
+    ?retries:int ->
+    ?suspended:bool ->
+    ?tcp_config:Tcp_config.t ->
+    ?timeout:int ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The current status of the origin server according to the health check. *)
@@ -226,6 +260,29 @@ Example: [HTTPS]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?address:string ->
+    ?check_regions:Check_regions_item.t list ->
+    ?consecutive_fails:int ->
+    ?consecutive_successes:int ->
+    ?created_on:string ->
+    ?description:string ->
+    ?failure_reason:string ->
+    ?http_config:Http_config.t ->
+    ?id:string ->
+    ?interval:int ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?retries:int ->
+    ?status:Status.t ->
+    ?suspended:bool ->
+    ?tcp_config:Tcp_config.t ->
+    ?timeout:int ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -239,6 +296,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -263,8 +323,8 @@ Create a new preview health check.
 @param zone_id Identifier *)
 
 val get :
-  healthcheck_id:string ->
   zone_id:string ->
+  healthcheck_id:string ->
   unit ->
   Healthchecks.t Cloudflare_runtime.op
 (** Health Check Preview Details.
@@ -277,13 +337,13 @@ Fetch a single configured health check preview.
 
 {b Plans:} business, enterprise, pro.
 
-@param healthcheck_id Identifier
+@param zone_id Identifier
 
-@param zone_id Identifier *)
+@param healthcheck_id Identifier *)
 
 val delete :
-  healthcheck_id:string ->
   zone_id:string ->
+  healthcheck_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Preview Health Check.
@@ -296,6 +356,6 @@ Delete a health check.
 
 {b Plans:} business, enterprise, pro.
 
-@param healthcheck_id Identifier
+@param zone_id Identifier
 
-@param zone_id Identifier *)
+@param healthcheck_id Identifier *)

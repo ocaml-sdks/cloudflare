@@ -17,6 +17,9 @@ module Get_result_rules_item_action_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : sampling_ratio:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Get_result.t}. *)
@@ -32,6 +35,16 @@ module Get_result_rules_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:string ->
+    action_parameters:Get_result_rules_item_action_parameters.t ->
+    description:string ->
+    enabled:bool ->
+    expression:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -43,7 +56,19 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : rules:Get_result_rules_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Get_result
+(** Request body of {!val-update}. *)
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Get_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -62,9 +87,9 @@ Retrieve the ordered sampling overrides for a zone's managed Cloudflare Traces r
 
 val update :
   zone_id:string ->
-  body:Get_result.t ->
+  body:Update_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Replace zone trace rules.
 
 Replace all sampling overrides in a zone's managed Cloudflare Traces ruleset. Rules are evaluated in the supplied order.
@@ -77,7 +102,7 @@ Replace all sampling overrides in a zone's managed Cloudflare Traces ruleset. Ru
 
 @param body Replace the ordered trace rules *)
 
-val delete : zone_id:string -> unit -> Get_result.t Cloudflare_runtime.op
+val delete : zone_id:string -> unit -> Delete_result.t Cloudflare_runtime.op
 (** Delete zone trace rules.
 
 Delete every sampling override from a zone's managed Cloudflare Traces ruleset.

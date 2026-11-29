@@ -43,6 +43,17 @@ module Ipam_delegations = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parent_prefix_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cidr ?created_at ?delegated_account_id ?id ?modified_at
+      ?parent_prefix_id () =
+    {
+      cidr;
+      created_at;
+      delegated_account_id;
+      id;
+      modified_at;
+      parent_prefix_id;
+    }
 end
 
 module Create_body = struct
@@ -57,6 +68,8 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.delegated_account_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cidr ~delegated_account_id () = { cidr; delegated_account_id }
 end
 
 module Delete_result = struct
@@ -68,9 +81,11 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
-let list ~prefix_id ~account_id () =
+let list ~account_id ~prefix_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -92,7 +107,7 @@ let list ~prefix_id ~account_id () =
          (Cloudflare_runtime.page_jsont Ipam_delegations.jsont))
     ()
 
-let create ~prefix_id ~account_id ~body () =
+let create ~account_id ~prefix_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -109,7 +124,7 @@ let create ~prefix_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Ipam_delegations.jsont))
     ()
 
-let delete ~delegation_id ~prefix_id ~account_id () =
+let delete ~account_id ~prefix_id ~delegation_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

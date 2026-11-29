@@ -14,6 +14,9 @@ module Query_string_matches_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?max_edit_distance:float -> pattern:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_account}. *)
@@ -28,6 +31,16 @@ module Query : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?max_time:string ->
+    ?min_time:string ->
+    ?scan:bool ->
+    ?string_matches:Query_string_matches_item.t list ->
+    ?tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [string_matches] member of {!Edit_body.t}. *)
@@ -40,6 +53,9 @@ module Edit_body_string_matches_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?max_edit_distance:float -> pattern:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -56,6 +72,15 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:int ->
+    ?scan:bool ->
+    ?string_matches:Edit_body_string_matches_item.t list ->
+    ?tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_account_2}. *)
@@ -64,6 +89,10 @@ module Query_bulk : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?queries:Jsont.json Cloudflare_runtime.String_map.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [string_matches] member of {!Get_result_1_item_parameters.t}. *)
@@ -72,6 +101,9 @@ module Get_result_1_item_parameters_string_matches_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : pattern:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [parameters] member of {!Get_result_1_item.t}. *)
@@ -84,6 +116,14 @@ module Get_result_1_item_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?max_time:string ->
+    ?min_time:string ->
+    string_matches:Get_result_1_item_parameters_string_matches_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_result.t}. *)
@@ -99,13 +139,24 @@ module Get_result_1_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string ->
+    ?parameters:Get_result_1_item_parameters.t ->
+    query_id:int ->
+    query_tag:string ->
+    scan:bool ->
+    updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_account_2}. *)
 module Get_result : sig
   type t =
     | List of Get_result_1_item.t list
-    | Get_result_1_item of Get_result_1_item.t
+    | With_created of Get_result_1_item.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -118,7 +169,13 @@ module Dismiss_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dismissed:bool -> domain_id:int -> query_id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Undismiss_result = Dismiss_result
+(** Response of {!val-undismiss_account_2}. *)
 
 (** {1 Operations}
 
@@ -256,7 +313,7 @@ val undismiss_account_2 :
   query_id:int ->
   domain_id:int ->
   unit ->
-  Dismiss_result.t Cloudflare_runtime.op
+  Undismiss_result.t Cloudflare_runtime.op
 (** Undismiss a domain match.
 
 Removes the dismissed status from a matched domain for one domain query. Undismissing a domain in one query does not affect other queries. Get [domain_id] from List domain matches with [include_domain_id=true]. Undismissing a match that is not dismissed succeeds. If the query or match does not exist, the request fails with error code 404.

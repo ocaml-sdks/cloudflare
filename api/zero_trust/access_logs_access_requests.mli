@@ -45,6 +45,20 @@ Example: [user@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:string ->
+    ?allowed:bool ->
+    ?app_domain:string ->
+    ?app_uid:string ->
+    ?connection:string ->
+    ?created_at:string ->
+    ?ip_address:string ->
+    ?ray_id:string ->
+    ?user_email:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [direction] parameter of {!val-list}. *)

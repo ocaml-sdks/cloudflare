@@ -43,6 +43,8 @@ module Traceroute_test_result_network_path_response_hops_item_location = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?city ?state ?zip () = { city; state; zip }
 end
 
 module Traceroute_test_result_network_path_response_hops_item_mile = struct
@@ -134,6 +136,10 @@ module Traceroute_test_result_network_path_response_hops_item = struct
     |> Jsont.Object.mem "ttl" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?asn ?aso ?ip_address ?location ?mile ?name ?packet_loss_pct ?rtt_ms
+      ~ttl () =
+    { asn; aso; ip_address; location; mile; name; packet_loss_pct; rtt_ms; ttl }
 end
 
 module Traceroute_test_result_network_path_response = struct
@@ -204,6 +210,20 @@ module Traceroute_test_result_network_path_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tunnel_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?colo ?device_name ?execution_context ~hops ~result_id ?test_id
+      ?test_name ?time_start ?tunnel_type () =
+    {
+      colo;
+      device_name;
+      execution_context;
+      hops;
+      result_id;
+      test_id;
+      test_name;
+      time_start;
+      tunnel_type;
+    }
 end
 
 let get ~account_id ~test_result_id () =

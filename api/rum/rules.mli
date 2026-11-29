@@ -25,6 +25,15 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?host:string ->
+    ?inclusive:bool ->
+    ?is_paused:bool ->
+    ?paths:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -55,6 +64,18 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?host:string ->
+    ?id:string ->
+    ?inclusive:bool ->
+    ?is_paused:bool ->
+    ?paths:string list ->
+    ?priority:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -68,6 +89,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ruleset] member of {!List_result.t}. *)
@@ -90,6 +114,15 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?id:string ->
+    ?zone_name:string ->
+    ?zone_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -101,6 +134,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rules:Rule.t list -> ?ruleset:Ruleset.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Modify_rules_request.t}. *)
@@ -118,6 +154,16 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?host:string ->
+    ?id:string ->
+    ?inclusive:bool ->
+    ?is_paused:bool ->
+    ?paths:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_create}. *)
@@ -131,7 +177,17 @@ module Modify_rules_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?delete_rules:string list ->
+    ?rules:Modify_rules_request_rules_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Bulk_create_result = List_result
+(** Response of {!val-bulk_create}. *)
 
 (** {1 Operations}
 
@@ -218,7 +274,7 @@ val bulk_create :
   ruleset_id:string ->
   body:Modify_rules_request.t ->
   unit ->
-  List_result.t Cloudflare_runtime.op
+  Bulk_create_result.t Cloudflare_runtime.op
 (** Update Web Analytics rules.
 
 Modifies one or more rules in a Web Analytics ruleset with a single request.

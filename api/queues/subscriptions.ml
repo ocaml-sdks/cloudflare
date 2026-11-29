@@ -38,6 +38,8 @@ module Event_destination = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Queues_queue; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~queue_id ~type_ () = { queue_id; type_ }
 end
 
 module Event_source_workers_ai_model = struct
@@ -50,6 +52,8 @@ module Event_source_workers_ai_model = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.model_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?model_name () = { model_name }
 end
 
 module Event_source_workers_builds_worker = struct
@@ -62,6 +66,8 @@ module Event_source_workers_builds_worker = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.worker_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?worker_name () = { worker_name }
 end
 
 module Event_source_workers_script = struct
@@ -74,6 +80,8 @@ module Event_source_workers_script = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.script_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?script_tag () = { script_tag }
 end
 
 module Event_source_workflows_workflow = struct
@@ -86,6 +94,8 @@ module Event_source_workflows_workflow = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.workflow_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?workflow_name () = { workflow_name }
 end
 
 module Event_source = struct
@@ -209,6 +219,8 @@ module Event_source = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Event_subscription = struct
@@ -257,6 +269,10 @@ module Event_subscription = struct
     |> Jsont.Object.mem "source" Event_source.jsont ~enc:(fun (r : t) ->
         r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~destination ~enabled ~events ~id ~modified_at ~name
+      ~source () =
+    { created_at; destination; enabled; events; id; modified_at; name; source }
 end
 
 module List_order = struct
@@ -320,6 +336,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destination ?enabled ?events ?name ?source () =
+    { destination; enabled; events; name; source }
 end
 
 module Edit_body = struct
@@ -347,6 +366,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destination ?enabled ?events ?name () =
+    { destination; enabled; events; name }
 end
 
 let list ~account_id ?queue_id ?page ?per_page ?order ?direction () =

@@ -79,6 +79,20 @@ Example: [0a679032-bbb2-4b7e-9acc-dd5c5cb27a17]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string ->
+    id:string ->
+    meta:Jsont.json ->
+    modified:string ->
+    resource_account_id:string ->
+    resource_id:string ->
+    resource_type:Resource_type.t ->
+    resource_version:int ->
+    status:Resource_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -98,6 +112,15 @@ Example: [0a679032-bbb2-4b7e-9acc-dd5c5cb27a17]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Jsont.json ->
+    resource_account_id:string ->
+    resource_id:string ->
+    resource_type:Resource_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -106,6 +129,9 @@ module Update_share_resource_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : meta:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

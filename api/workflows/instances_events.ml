@@ -14,9 +14,11 @@ module Send_result = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~instance_id ~timestamp () = { instance_id; timestamp }
 end
 
-let send ~workflow_name ~instance_id ~event_type ~account_id ~body () =
+let send ~account_id ~workflow_name ~instance_id ~event_type ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

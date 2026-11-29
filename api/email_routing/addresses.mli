@@ -41,6 +41,17 @@ Example: [2014-01-02T02:20:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?email:string ->
+    ?id:string ->
+    ?modified:string ->
+    ?tag:string ->
+    ?verified:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sorts results in an ascending or descending order. *)
@@ -71,6 +82,9 @@ Example: [user@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Destination address status. Non-admin callers may only set verified addresses back to unverified; setting to verified requires admin privileges. *)
@@ -101,6 +115,9 @@ Example: [verified]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:Update_destination_address_properties_status.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -153,8 +170,8 @@ Create a destination address to forward your emails to. Destination addresses ne
 @param account_id Identifier. *)
 
 val get :
-  destination_address_identifier:string ->
   account_id:string ->
+  destination_address_identifier:string ->
   unit ->
   Addresses.t Cloudflare_runtime.op
 (** Get a destination address.
@@ -167,13 +184,13 @@ Gets information for a specific destination email already created.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param destination_address_identifier Destination address identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param destination_address_identifier Destination address identifier. *)
 
 val edit :
-  destination_address_identifier:string ->
   account_id:string ->
+  destination_address_identifier:string ->
   body:Update_destination_address_properties.t ->
   unit ->
   Addresses.t Cloudflare_runtime.op
@@ -187,13 +204,13 @@ Updates the status of a specific destination address.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param destination_address_identifier Destination address identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param destination_address_identifier Destination address identifier. *)
 
 val delete :
-  destination_address_identifier:string ->
   account_id:string ->
+  destination_address_identifier:string ->
   unit ->
   Addresses.t Cloudflare_runtime.op
 (** Delete destination address.
@@ -206,6 +223,6 @@ Deletes a specific destination address.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param destination_address_identifier Destination address identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param destination_address_identifier Destination address identifier. *)

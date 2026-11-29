@@ -56,6 +56,18 @@ Example: [[83]]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content_adds:int list ->
+    ?content_removes:int list ->
+    ?indicator_type:Miscategorization_indicator_type.t ->
+    ?ip:string ->
+    ?security_adds:int list ->
+    ?security_removes:int list ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

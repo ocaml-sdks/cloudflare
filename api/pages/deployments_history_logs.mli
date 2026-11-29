@@ -14,6 +14,9 @@ module Deployment_log_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?line:string -> ?ts:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -26,6 +29,14 @@ module Deployment_log : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Deployment_log_data_item.t list ->
+    ?includes_container_logs:bool ->
+    ?total:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -33,9 +44,9 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  deployment_id:string ->
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
+  deployment_id:string ->
   unit ->
   Deployment_log.t Cloudflare_runtime.op
 (** Get Pages deployment logs.
@@ -46,8 +57,8 @@ Retrieve the build logs for a Cloudflare Pages deployment.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Metadata Read, Pages Read, Pages Write.
 
-@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations.
+@param account_id Identifier.
 
 @param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
-@param account_id Identifier. *)
+@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations. *)

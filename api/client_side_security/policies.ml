@@ -50,6 +50,9 @@ module Policy_with_id = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~description ~enabled ~expression ~value ?(id = "") () =
+    { action; description; enabled; expression; value; id }
 end
 
 module Policy = struct
@@ -78,6 +81,9 @@ module Policy = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~description ~enabled ~expression ~value () =
+    { action; description; enabled; expression; value }
 end
 
 module Update_body = struct
@@ -109,6 +115,9 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action ?description ?enabled ?expression ?value () =
+    { action; description; enabled; expression; value }
 end
 
 let list ~zone_id () =

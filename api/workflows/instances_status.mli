@@ -13,6 +13,9 @@ module Edit_body_Terminate : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rollback:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [status = \"terminate\"] in {!Edit_body.t}."]
 
@@ -44,6 +47,14 @@ module Edit_body_Restart_from : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?count:int64 ->
+    name:string ->
+    ?type_:Edit_body_Restart_from_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Edit_body_Restart : sig
@@ -53,6 +64,9 @@ module Edit_body_Restart : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?from:Edit_body_Restart_from.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [status = \"restart\"] in {!Edit_body.t}."]
 
@@ -71,6 +85,9 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Edit_result.t}. *)
@@ -107,6 +124,9 @@ module Edit_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:Edit_result_status.t -> timestamp:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -114,9 +134,9 @@ end
     Each function describes a request; run it with a transport. *)
 
 val edit :
+  account_id:string ->
   workflow_name:string ->
   instance_id:string ->
-  account_id:string ->
   body:Edit_body.t ->
   unit ->
   Edit_result.t Cloudflare_runtime.op

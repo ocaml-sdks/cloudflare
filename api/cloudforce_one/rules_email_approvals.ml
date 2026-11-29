@@ -87,6 +87,8 @@ module Email_rule_scalar_condition = struct
     |> Jsont.Object.mem "value" Email_rule_scalar_condition_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~operator ~value () = { field; operator; value }
 end
 
 module Email_rule_array_condition_conditions_item = struct
@@ -106,6 +108,8 @@ module Email_rule_array_condition_conditions_item = struct
     |> Jsont.Object.mem "value" Email_rule_scalar_condition_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operator ~subfield ~value () = { operator; subfield; value }
 end
 
 module Email_rule_array_condition_quantifier = struct
@@ -141,6 +145,8 @@ module Email_rule_array_condition = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.quantifier)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~conditions ~field ?quantifier () = { conditions; field; quantifier }
 end
 
 module Email_rule_header_condition_match_type = struct
@@ -212,6 +218,9 @@ module Email_rule_header_condition = struct
     |> Jsont.Object.mem "value" Email_rule_header_condition_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~header_name ~match_type ~operator ~value () =
+    { header_name; match_type; operator; value }
 end
 
 module Email_rule_condition_group_2_operator = struct
@@ -330,12 +339,14 @@ module Email_rule_condition_group_2 = struct
   include Email_rule_condition_group_2_rec
 
   let jsont = Lazy.force self
+  let make ~conditions ~operator () = { conditions; operator }
 end
 
 module Email_rule_condition = struct
   include Email_rule_condition_rec
 
   let jsont = Lazy.force self
+  let make ~type_ () = { type_ }
 end
 
 module Email_rule_condition_group = struct
@@ -357,6 +368,8 @@ module Email_rule_condition_group = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~conditions ~operator ~type_ () = { conditions; operator; type_ }
 end
 
 module Meta_input_entry_value = struct
@@ -398,6 +411,8 @@ module Meta_input_entry = struct
     |> Jsont.Object.mem "value" Meta_input_entry_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~value () = { key; value }
 end
 
 module Replace_body_status = struct
@@ -490,6 +505,9 @@ module Replace_body_strings_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~identifier ?match_type ?modifiers ~type_ ~value () =
+    { identifier; match_type; modifiers; type_; value }
 end
 
 module Replace_body = struct
@@ -529,6 +547,9 @@ module Replace_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.strings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~condition ?description ?enabled ?meta ~name ?status ?strings () =
+    { condition; description; enabled; meta; name; status; strings }
 end
 
 module Edit_approval_response_approval_change_type = struct
@@ -622,6 +643,21 @@ module Approval_proposed_changes_Create = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.structured_source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ~created_at ~created_by ~description ~enabled ~id ~is_public
+      ~namespaces ~path ?structured_source () =
+    {
+      content;
+      created_at;
+      created_by;
+      description;
+      enabled;
+      id;
+      is_public;
+      namespaces;
+      path;
+      structured_source;
+    }
 end
 
 module Approval_proposed_changes_Update = struct
@@ -678,6 +714,18 @@ module Approval_proposed_changes_Update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.structured_source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?description ?enabled ?is_public ?namespaces ?path
+      ?structured_source () =
+    {
+      content;
+      description;
+      enabled;
+      is_public;
+      namespaces;
+      path;
+      structured_source;
+    }
 end
 
 module Approval_proposed_changes_Delete = struct
@@ -688,6 +736,8 @@ module Approval_proposed_changes_Delete = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Approval_proposed_changes = struct
@@ -758,6 +808,9 @@ module Approval_proposed_changes = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ?name ?sync_message ?sync_source ~type_ () =
+    { name; sync_message; sync_source; type_ }
 end
 
 module Edit_approval_response_approval_reviewer_scope = struct
@@ -868,6 +921,8 @@ module Rule_meta_entry = struct
     |> Jsont.Object.mem "value" Rule_meta_entry_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~type_ ~value () = { key; type_; value }
 end
 
 module Pending_rule_change_type = struct
@@ -912,6 +967,9 @@ module Pending_rule_change = struct
     |> Jsont.Object.mem "type" Pending_rule_change_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~approval_id ~requested_at ~requested_by ~type_ () =
+    { approval_id; requested_at; requested_by; type_ }
 end
 
 module Rule_preview = struct
@@ -1019,6 +1077,28 @@ module Rule_preview = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ~created_at ~created_by ~description ~enabled ~id ~is_public
+      ?meta ~name ~namespaces ~path ?pending_approval_id ?pending_change
+      ?structured_source ~updated_at ~updated_by () =
+    {
+      content;
+      created_at;
+      created_by;
+      description;
+      enabled;
+      id;
+      is_public;
+      meta;
+      name;
+      namespaces;
+      path;
+      pending_approval_id;
+      pending_change;
+      structured_source;
+      updated_at;
+      updated_by;
+    }
 end
 
 module Edit_approval_response_approval_current_rule = struct
@@ -1217,6 +1297,38 @@ module Edit_approval_response_approval = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.current_rule)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~audit_log_id ~can_review ?cancelled_at ?cancelled_by
+      ~change_description ~change_type ?commit_message ~id ?proposed_changes
+      ?rejection_reason ~requested_at ~requested_by ?reviewed_at ?reviewed_by
+      ~reviewer_scope ~revision_number ~rule_id ~rule_name ?source_account_id
+      ~status ?superseded_by_approval_id ?supersedes_approval_id ?current_rule
+      () =
+    {
+      audit_log_id;
+      can_review;
+      cancelled_at;
+      cancelled_by;
+      change_description;
+      change_type;
+      commit_message;
+      id;
+      proposed_changes;
+      rejection_reason;
+      requested_at;
+      requested_by;
+      reviewed_at;
+      reviewed_by;
+      reviewer_scope;
+      revision_number;
+      rule_id;
+      rule_name;
+      source_account_id;
+      status;
+      superseded_by_approval_id;
+      supersedes_approval_id;
+      current_rule;
+    }
 end
 
 module Edit_approval_response = struct
@@ -1228,7 +1340,11 @@ module Edit_approval_response = struct
     |> Jsont.Object.mem "approval" Edit_approval_response_approval.jsont
          ~enc:(fun (r : t) -> r.approval)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~approval () = { approval }
 end
+
+module Resubmit_body = Replace_body
 
 module Resubmit_approval_response = struct
   type t = {
@@ -1270,6 +1386,16 @@ module Resubmit_approval_response = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.supersedes_approval_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~approval_id ~message ~requires_approval ~revision_number
+      ~supersedes_approval_id () =
+    {
+      approval_id;
+      message;
+      requires_approval;
+      revision_number;
+      supersedes_approval_id;
+    }
 end
 
 let replace ~account_id ~id ?module_ ~body () =
@@ -1302,5 +1428,5 @@ let resubmit ~account_id ~id ?module_ ~body () =
     ~query:
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.opt "module" Stdlib.Fun.id module_ ])
-    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Resubmit_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Resubmit_approval_response.jsont) ()

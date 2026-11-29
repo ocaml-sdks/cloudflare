@@ -40,6 +40,17 @@ Example: [66be4bf738797e01e1fca35a7bdecdcd]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?delete_recording_after_days:float ->
+    ?enabled:bool ->
+    ?meta:Jsont.json ->
+    ?modified:string ->
+    ?uid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -58,6 +69,14 @@ Example: [35586]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?live_inputs:Live_input_object_without_url.t list ->
+    ?range:int ->
+    ?total:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the recording behavior for the live input. Set this value to [off] to prevent a recording. Set the value to [automatic] to begin a recording and transition to on-demand after Stream Live stops receiving input. *)
@@ -105,6 +124,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_origins:string list ->
+    ?hide_live_viewer_count:bool ->
+    ?mode:Live_input_recording_mode.t ->
+    ?require_signed_ur_ls:bool ->
+    ?timeout_seconds:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -141,6 +170,17 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_creator:string ->
+    ?delete_recording_after_days:float ->
+    ?enabled:bool ->
+    ?meta:Jsont.json ->
+    ?prefer_low_latency:bool ->
+    ?recording:Live_input_recording_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Details for playing a live input's broadcast using the HLS or DASH manifests. URLs reference the live input ID. *)
@@ -158,6 +198,9 @@ Example: [https://customer-m033z5x00ks6nunl.cloudflarestream.com/66be4bf738797e0
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dash:string -> hls:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Details for streaming to an live input using RTMPS. *)
@@ -175,6 +218,9 @@ Example: [rtmps://live.cloudflare.com:443/live/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?stream_key:string -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Details for playback from an live input using RTMPS. *)
@@ -192,6 +238,9 @@ Example: [rtmps://live.cloudflare.com:443/live/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?stream_key:string -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Details for streaming to a live input using SRT. *)
@@ -213,6 +262,9 @@ Example: [srt://live.cloudflare.com:778]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?passphrase:string -> ?stream_id:string -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Details for playback from an live input using SRT. *)
@@ -234,6 +286,9 @@ Example: [rtmps://live.cloudflare.com:443/live/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?passphrase:string -> ?stream_id:string -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The connection status of a live input. *)
@@ -268,6 +323,9 @@ module Input_webrtc : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Details for playback from a live input using WebRTC. *)
@@ -278,6 +336,9 @@ module Playback_webrtc : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Details about a live input. *)
@@ -344,6 +405,28 @@ Example: [66be4bf738797e01e1fca35a7bdecdcd]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?delete_recording_after_days:float ->
+    ?enabled:bool ->
+    ?keys_rotated_at:string ->
+    ?meta:Jsont.json ->
+    ?modified:string ->
+    ?playback:Live_input_playback.t ->
+    ?prefer_low_latency:bool ->
+    ?recording:Live_input_recording_settings.t ->
+    ?rtmps:Input_rtmps.t ->
+    ?rtmps_playback:Playback_rtmps.t ->
+    ?srt:Input_srt.t ->
+    ?srt_playback:Playback_srt.t ->
+    ?status:Live_input_status.t ->
+    ?uid:string ->
+    ?web_rtc:Input_webrtc.t ->
+    ?web_rtc_playback:Playback_webrtc.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -380,6 +463,17 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_creator:string ->
+    ?delete_recording_after_days:float ->
+    ?enabled:bool ->
+    ?meta:Jsont.json ->
+    ?prefer_low_latency:bool ->
+    ?recording:Live_input_recording_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -422,8 +516,8 @@ Creates a live input, and returns credentials that you or your users can use to 
 @param idempotency_key Prevents duplicate live inputs from being created when retrying this request. The key is scoped to the account, may contain up to 255 bytes, and expires six hours after the live input is created. Reusing a key for a deleted input before expiry returns a 409 Conflict response. *)
 
 val get :
-  live_input_identifier:string ->
   account_id:string ->
+  live_input_identifier:string ->
   unit ->
   Live_input.t Cloudflare_runtime.op
 (** Retrieve a live input.
@@ -434,13 +528,13 @@ Retrieves details of an existing live input.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, Stream Write, Stream Read.
 
-@param live_input_identifier A unique identifier for a live input.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param live_input_identifier A unique identifier for a live input. *)
 
 val update :
-  live_input_identifier:string ->
   account_id:string ->
+  live_input_identifier:string ->
   body:Update_input_request.t ->
   unit ->
   Live_input.t Cloudflare_runtime.op
@@ -452,13 +546,13 @@ Updates a specified live input.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
-@param live_input_identifier A unique identifier for a live input.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param live_input_identifier A unique identifier for a live input. *)
 
 val delete :
-  live_input_identifier:string ->
   account_id:string ->
+  live_input_identifier:string ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Delete a live input.
@@ -469,13 +563,13 @@ Permanently delete a live input, making it inaccessible and blocking current and
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
-@param live_input_identifier A unique identifier for a live input.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param live_input_identifier A unique identifier for a live input. *)
 
 val disable :
-  live_input_identifier:string ->
   account_id:string ->
+  live_input_identifier:string ->
   unit ->
   Live_input.t Cloudflare_runtime.op
 (** Disable a live input.
@@ -484,13 +578,13 @@ Prevents a live input from being streamed to and terminates any active broadcast
 
 {b Request:} [POST /accounts/{account_id}/stream/live_inputs/{live_input_identifier}/disable]
 
-@param live_input_identifier A unique identifier for a live input.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param live_input_identifier A unique identifier for a live input. *)
 
 val enable :
-  live_input_identifier:string ->
   account_id:string ->
+  live_input_identifier:string ->
   unit ->
   Live_input.t Cloudflare_runtime.op
 (** Enable a live input.
@@ -499,13 +593,13 @@ Allows a disabled live input to start receiving broadcasts again.
 
 {b Request:} [POST /accounts/{account_id}/stream/live_inputs/{live_input_identifier}/enable]
 
-@param live_input_identifier A unique identifier for a live input.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param live_input_identifier A unique identifier for a live input. *)
 
 val rotate_keys :
-  live_input_identifier:string ->
   account_id:string ->
+  live_input_identifier:string ->
   unit ->
   Live_input.t Cloudflare_runtime.op
 (** Rotate keys for a live input.
@@ -514,9 +608,9 @@ Rotates the credentials for a live input without changing its identifier. Old cr
 
 {b Request:} [POST /accounts/{account_id}/stream/live_inputs/{live_input_identifier}/rotate_keys]
 
-@param live_input_identifier A unique identifier for a live input.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param live_input_identifier A unique identifier for a live input. *)
 
 (** {1 Subgroups} *)
 

@@ -68,6 +68,8 @@ module Create_index_response_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.preset)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dimensions ~metric ?preset () = { dimensions; metric; preset }
 end
 
 module Create_index_response = struct
@@ -100,6 +102,9 @@ module Create_index_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ?created_on ?description ?modified_on ?name () =
+    { config; created_on; description; modified_on; name }
 end
 
 module Index_dimension_configuration = struct
@@ -113,6 +118,8 @@ module Index_dimension_configuration = struct
     |> Jsont.Object.mem "metric" Index_metric.jsont ~enc:(fun (r : t) ->
         r.metric)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dimensions ~metric () = { dimensions; metric }
 end
 
 module Index_preset_configuration = struct
@@ -124,6 +131,8 @@ module Index_preset_configuration = struct
     |> Jsont.Object.mem "preset" Index_preset.jsont ~enc:(fun (r : t) ->
         r.preset)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~preset () = { preset }
 end
 
 module Index_configuration = struct
@@ -177,6 +186,8 @@ module Create_index_request = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config ?description ~name () = { config; description; name }
 end
 
 module Index_info_response = struct
@@ -214,6 +225,15 @@ module Index_info_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vector_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dimensions ?processed_up_to_datetime ?processed_up_to_mutation
+      ?vector_count () =
+    {
+      dimensions;
+      processed_up_to_datetime;
+      processed_up_to_mutation;
+      vector_count;
+    }
 end
 
 let list ~account_id () =

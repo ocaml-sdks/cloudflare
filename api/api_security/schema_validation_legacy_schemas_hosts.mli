@@ -21,6 +21,15 @@ Example: [petstore schema]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    hosts:string list ->
+    name:string ->
+    schema_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

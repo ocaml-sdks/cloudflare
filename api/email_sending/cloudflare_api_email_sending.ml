@@ -48,6 +48,10 @@ module Email_send_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.suppressed_recipients)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~delivered ~message_id ~permanent_bounces ~queued
+      ~suppressed_recipients () =
+    { delivered; message_id; permanent_bounces; queued; suppressed_recipients }
 end
 
 module Send_raw_request = struct
@@ -66,6 +70,9 @@ module Send_raw_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.recipients)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~from ~mime_message ~recipients () =
+    { from; mime_message; recipients }
 end
 
 let get ~account_id ~message_id () =

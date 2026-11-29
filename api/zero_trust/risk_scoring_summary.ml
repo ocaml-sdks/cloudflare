@@ -53,6 +53,9 @@ module User_risk_info = struct
     |> Jsont.Object.mem "user_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ~event_count ~last_event ~max_risk_level ~name ~user_id () =
+    { email; event_count; last_event; max_risk_level; name; user_id }
 end
 
 module Risk_summary = struct
@@ -65,6 +68,8 @@ module Risk_summary = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.users)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~users () = { users }
 end
 
 module Get_order_by = struct

@@ -30,6 +30,26 @@ module Crawler_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bot_management:bool ->
+    ?category:string ->
+    ?category_id:int ->
+    ?heuristic_id:int64 ->
+    ?info_url:string ->
+    ?managed:bool ->
+    ?name:string ->
+    ?onboarded:bool ->
+    ?operator:string ->
+    ?slug:string ->
+    ?testing_id:string ->
+    ?user_agent:string ->
+    ?verified_id:int64 ->
+    ?visible:bool ->
+    ?wba_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -38,6 +58,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?crawlers:Crawler_entry.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

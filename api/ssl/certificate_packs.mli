@@ -53,6 +53,10 @@ module Certificate_pack_certificate_geo_restrictions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?label:Certificate_pack_certificate_geo_restrictions_label.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An individual certificate within a certificate pack. *)
@@ -105,6 +109,23 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bundle_method:string ->
+    ?expires_on:string ->
+    ?geo_restrictions:Certificate_pack_certificate_geo_restrictions.t ->
+    hosts:string list ->
+    id:string ->
+    ?issuer:string ->
+    ?modified_on:string ->
+    ?priority:float ->
+    ?signature:string ->
+    status:string ->
+    ?uploaded_on:string ->
+    ?zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Certificate's required validation record. *)
@@ -148,6 +169,19 @@ Example: [810b7d5f01154524b961ba0cd578acc2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cname:string ->
+    ?cname_target:string ->
+    ?emails:string list ->
+    ?http_body:string ->
+    ?http_url:string ->
+    ?status:string ->
+    ?txt_name:string ->
+    ?txt_value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of certificate pack. *)
@@ -220,6 +254,9 @@ Example: [SERVFAIL looking up CAA for app.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Validation Method selected for the order. *)
@@ -289,6 +326,24 @@ Example: [txt]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?certificate_authority:Certificate_authority_2.t ->
+    certificates:Certificate_pack_certificate.t list ->
+    ?cloudflare_branding:bool ->
+    ?dcv_delegation_records:Validation_record.t list ->
+    hosts:string list ->
+    ?id:string ->
+    ?primary_certificate:string ->
+    status:Status_5.t ->
+    type_:Type_2.t ->
+    ?validation_errors:Certificate_pack_validation_errors_item.t list ->
+    ?validation_method:Validation_method.t ->
+    ?validation_records:Validation_record.t list ->
+    ?validity_days:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify the deployment environment for the certificate packs. *)
@@ -337,6 +392,17 @@ Example: [txt]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    certificate_authority:Certificate_authority_2.t ->
+    ?cloudflare_branding:bool ->
+    hosts:string list ->
+    type_:string ->
+    validation_method:Validation_method.t ->
+    validity_days:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A newly ordered certificate pack. Certificates are not included until they are issued; get the certificate pack to retrieve them. *)
@@ -372,6 +438,18 @@ Example: [txt]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?certificate_authority:Certificate_authority_2.t ->
+    hosts:string list ->
+    ?id:string ->
+    status:Status_5.t ->
+    type_:Type_2.t ->
+    ?validation_method:Validation_method.t ->
+    ?validity_days:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -385,6 +463,9 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cloudflare_branding:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -398,6 +479,9 @@ Example: [3822ff90-ea29-44df-9e55-21300bb9419b]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -450,8 +534,8 @@ For a given zone, order an advanced certificate pack.
 @param zone_id Identifier. *)
 
 val get :
-  certificate_pack_id:string ->
   zone_id:string ->
+  certificate_pack_id:string ->
   unit ->
   Certificate_pack.t Cloudflare_runtime.op
 (** Get Certificate Pack.
@@ -464,13 +548,13 @@ For a given zone, get a certificate pack.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param certificate_pack_id The unique identifier for a certificate_pack.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param certificate_pack_id The unique identifier for a certificate_pack. *)
 
 val edit :
-  certificate_pack_id:string ->
   zone_id:string ->
+  certificate_pack_id:string ->
   body:Edit_body.t ->
   unit ->
   Certificate_pack.t Cloudflare_runtime.op
@@ -484,13 +568,13 @@ For a given zone, restart validation or add cloudflare branding for an advanced 
 
 {b Plans:} business, enterprise, free, pro.
 
-@param certificate_pack_id The unique identifier for a certificate_pack.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param certificate_pack_id The unique identifier for a certificate_pack. *)
 
 val delete :
-  certificate_pack_id:string ->
   zone_id:string ->
+  certificate_pack_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Advanced Certificate Manager Certificate Pack.
@@ -503,9 +587,9 @@ For a given zone, delete an advanced certificate pack.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param certificate_pack_id The unique identifier for a certificate_pack.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param certificate_pack_id The unique identifier for a certificate_pack. *)
 
 (** {1 Subgroups} *)
 

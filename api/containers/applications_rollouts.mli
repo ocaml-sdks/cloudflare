@@ -41,6 +41,9 @@ module Rollout_step_request_step_size : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : percentage:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Steps defining the rollout process. *)
@@ -52,6 +55,13 @@ module Rollout_step_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    step_size:Rollout_step_request_step_size.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Containers_create_application_rollout_request_strategy : sig
@@ -88,6 +98,9 @@ module User_ssh_public_key : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> public_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An environment variable with a value set. *)
@@ -99,6 +112,9 @@ module Environment_variable : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Observability logging settings. *)
@@ -107,6 +123,9 @@ module Observability_logs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings for deployment observability such as logging. *)
@@ -117,6 +136,9 @@ module Deployment_observability : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?logs:Observability_logs.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** User-specified container configuration changes. *)
@@ -158,6 +180,18 @@ module Modify_user_deployment_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorized_keys:User_ssh_public_key.t list ->
+    ?command:string list ->
+    ?entrypoint:string list ->
+    ?environment_variables:Environment_variable.t list ->
+    ?image:string ->
+    ?instance_type:string ->
+    ?observability:Deployment_observability.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body to create a new rollout for a scheduler-backed application. *)
@@ -210,6 +244,18 @@ module Containers_create_application_rollout_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    ?kind:Containers_create_application_rollout_request_kind.t ->
+    ?percentage:int ->
+    ?step_percentage:int ->
+    ?steps:Rollout_step_request.t list ->
+    strategy:Containers_create_application_rollout_request_strategy.t ->
+    target_configuration:Modify_user_deployment_configuration.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Name of the event that describes the kind event that happened.
@@ -314,6 +360,18 @@ Example: [2021-04-01T12:32:41.488Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    details:Jsont.json ->
+    id:string ->
+    message:string ->
+    name:Event_name.t ->
+    status_change:Jsont.json ->
+    time:string ->
+    type_:Event_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Application_health.t}. *)
@@ -326,6 +384,9 @@ module Application_health_error : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : event:Placement_event.t -> instance_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Shows a count of application instance states. *)
@@ -351,6 +412,9 @@ module Application_health_instances : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : active:int -> assigned:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Application_health_summary : sig
@@ -403,6 +467,14 @@ module Application_health : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Application_health_error.t list ->
+    instances:Application_health_instances.t ->
+    ?summary:Application_health_summary.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Application_rollout_kind : sig
@@ -460,6 +532,15 @@ module Application_rollout_progress_version_distribution : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?current_version_instances:int ->
+    ?current_version_percentage:int ->
+    ?target_version_instances:int ->
+    ?target_version_percentage:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Progress details of an application rollout. *)
@@ -479,6 +560,16 @@ module Application_rollout_progress : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    current_step:int ->
+    total_instances:int ->
+    total_steps:int ->
+    updated_instances:int ->
+    ?version_distribution:Application_rollout_progress_version_distribution.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Current status of the rollout. *)
@@ -542,6 +633,18 @@ Example: [2021-04-01T12:32:41.488Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?completed_at:string ->
+    description:string ->
+    id:int ->
+    ?reason:string ->
+    ?started_at:string ->
+    status:Rollout_step_status.t ->
+    step_size:Rollout_step_request_step_size.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Application_rollout_strategy : sig
@@ -581,6 +684,10 @@ module Application_rollout_version_distribution : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    current_version_percentage:int -> target_version_percentage:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Version percentage distribution. Only present for \"new_instances\" \
@@ -652,6 +759,28 @@ Example: [2021-04-01T12:32:41.488Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    current_configuration:Modify_user_deployment_configuration.t ->
+    current_version:int ->
+    description:string ->
+    health:Application_health.t ->
+    id:string ->
+    kind:Application_rollout_kind.t ->
+    last_updated_at:string ->
+    ?percentage:int ->
+    ?progress:Application_rollout_progress.t ->
+    ?started_at:string ->
+    status:Application_rollout_status.t ->
+    ?steps:Rollout_step.t list ->
+    strategy:Application_rollout_strategy.t ->
+    target_configuration:Modify_user_deployment_configuration.t ->
+    target_version:int ->
+    ?version_distribution:Application_rollout_version_distribution.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Represents the status and metadata of a rollout process for an application. \

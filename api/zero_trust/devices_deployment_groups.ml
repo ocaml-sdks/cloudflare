@@ -14,6 +14,8 @@ module Version_config = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?target_environment ~version () = { target_environment; version }
 end
 
 module Deployment_group = struct
@@ -49,6 +51,9 @@ module Deployment_group = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.version_config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~id ~name ?policy_ids ~updated_at ~version_config () =
+    { created_at; id; name; policy_ids; updated_at; version_config }
 end
 
 module Deployment_group_create_request = struct
@@ -73,6 +78,9 @@ module Deployment_group_create_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.version_config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?policy_ids ~version_config () =
+    { name; policy_ids; version_config }
 end
 
 module Deployment_group_update_request = struct
@@ -98,6 +106,9 @@ module Deployment_group_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version_config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?policy_ids ?version_config () =
+    { name; policy_ids; version_config }
 end
 
 module Delete_result = struct
@@ -109,6 +120,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_id ?page ?per_page () =

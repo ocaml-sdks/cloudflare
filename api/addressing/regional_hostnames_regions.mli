@@ -22,6 +22,9 @@ Example: [Canada]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> ?label:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

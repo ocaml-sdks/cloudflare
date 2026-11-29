@@ -17,6 +17,8 @@ module Turn_key_object = struct
     |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~modified ~name ~uid () = { created; modified; name; uid }
 end
 
 module Turn_key_editable_fields = struct
@@ -28,6 +30,8 @@ module Turn_key_editable_fields = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name () = { name }
 end
 
 module Turn_key_with_key = struct
@@ -54,6 +58,9 @@ module Turn_key_with_key = struct
     |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~modified ~name ~secret ~uid () =
+    { created; modified; name; secret; uid }
 end
 
 let list ~account_id () =
@@ -86,7 +93,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Turn_key_with_key.jsont))
     ()
 
-let get ~key_id ~account_id () =
+let get ~account_id ~key_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -101,7 +108,7 @@ let get ~key_id ~account_id () =
          (Cloudflare_runtime.result_jsont Turn_key_object.jsont))
     ()
 
-let update ~key_id ~account_id ~body () =
+let update ~account_id ~key_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -117,7 +124,7 @@ let update ~key_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Turn_key_object.jsont))
     ()
 
-let delete ~key_id ~account_id () =
+let delete ~account_id ~key_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

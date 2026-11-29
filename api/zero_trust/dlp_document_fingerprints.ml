@@ -101,6 +101,21 @@ module Document_fingerprint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~description ~entry_id ?file_name ~id ~match_percent
+      ~name ~status ~updated_at ?version () =
+    {
+      created_at;
+      description;
+      entry_id;
+      file_name;
+      id;
+      match_percent;
+      name;
+      status;
+      updated_at;
+      version;
+    }
 end
 
 module New_document_fingerprint = struct
@@ -118,6 +133,9 @@ module New_document_fingerprint = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~match_percent ~name () =
+    { description; match_percent; name }
 end
 
 module Update_document_fingerprint = struct
@@ -141,6 +159,9 @@ module Update_document_fingerprint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?match_percent ?name () =
+    { description; match_percent; name }
 end
 
 module Document_fingerprint_upload = struct
@@ -207,12 +228,28 @@ module Document_fingerprint_upload = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~description ~entry_id ~file_name ~id ~match_percent
+      ~name ~status ~updated_at ~version () =
+    {
+      created_at;
+      description;
+      entry_id;
+      file_name;
+      id;
+      match_percent;
+      name;
+      status;
+      updated_at;
+      version;
+    }
 end
 
 module Upload_body = struct
   type t = { file : Cloudflare_runtime.Multipart.file }
 
   let to_parts (r : t) = Stdlib.List.concat [ [ ("file", r.file) ] ]
+  let make ~file () = { file }
 end
 
 let list ~account_id () =

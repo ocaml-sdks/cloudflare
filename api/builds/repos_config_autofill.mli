@@ -69,6 +69,17 @@ Example: [npm]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config_file:string ->
+    ?default_worker_name:string ->
+    ?deploy_tool:Config_autofill_response_deploy_tool.t ->
+    ?env_worker_names:string Cloudflare_runtime.String_map.t ->
+    ?package_manager:Package_manager.t ->
+    ?scripts:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Source control provider. *)

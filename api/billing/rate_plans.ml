@@ -28,6 +28,9 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?components ?currency ?id ?public_name () =
+    { components; currency; id; public_name }
 end
 
 let get ~public_key () =

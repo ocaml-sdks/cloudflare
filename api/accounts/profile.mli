@@ -20,6 +20,16 @@ module Profile : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    business_address:string ->
+    business_email:string ->
+    business_name:string ->
+    business_phone:string ->
+    external_metadata:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Partial business profile update. Omitted, empty, or null fields remain unchanged. At least one of business name, address, phone, or email must be non-empty. *)
@@ -34,6 +44,16 @@ module Modify_profile_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?business_address:string ->
+    ?business_email:string ->
+    ?business_name:string ->
+    ?business_phone:string ->
+    ?external_metadata:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

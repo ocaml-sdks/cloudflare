@@ -55,6 +55,13 @@ module List_item_custom_metadata_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_type:List_item_custom_metadata_item_data_type.t ->
+    field_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [fusion_method] member of {!List_item.t}. *)
@@ -80,6 +87,9 @@ module List_item_index_method : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : keyword:bool -> vector:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [keyword_tokenizer] member of {!List_item_indexing_options.t}. *)
@@ -110,6 +120,14 @@ module List_item_indexing_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?file_summary:bool ->
+    ?keyword_tokenizer:List_item_indexing_options_keyword_tokenizer.t ->
+    ?use_ocr:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!List_item_metadata_created_from_emdash_plugin.t}. *)
@@ -138,6 +156,13 @@ module List_item_metadata_created_from_emdash_plugin : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    type_:List_item_metadata_created_from_emdash_plugin_type.t ->
+    version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [metadata] member of {!List_item.t}. *)
@@ -151,6 +176,14 @@ module List_item_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_from_aisearch_wizard:bool ->
+    ?created_from_emdash_plugin:List_item_metadata_created_from_emdash_plugin.t ->
+    ?worker_domain:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [chat_completions_endpoint] member of {!List_item_public_endpoint_params.t}. *)
@@ -159,6 +192,9 @@ module List_item_public_endpoint_params_chat_completions_endpoint : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?disabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [mcp] member of {!List_item_public_endpoint_params.t}. *)
@@ -167,6 +203,9 @@ module List_item_public_endpoint_params_mcp : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> ?disabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [technique] member of {!List_item_public_endpoint_params_rate_limit.t}. *)
@@ -196,6 +235,14 @@ module List_item_public_endpoint_params_rate_limit : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?period_ms:int ->
+    ?requests:int ->
+    ?technique:List_item_public_endpoint_params_rate_limit_technique.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [public_endpoint_params] member of {!List_item.t}. *)
@@ -215,6 +262,21 @@ module List_item_public_endpoint_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorized_hosts:string list ->
+    ?chat_completions_endpoint:
+      List_item_public_endpoint_params_chat_completions_endpoint.t ->
+    ?custom_domains:string list ->
+    ?default_domain_enabled:bool ->
+    ?enabled:bool ->
+    ?mcp:List_item_public_endpoint_params_mcp.t ->
+    ?rate_limit:List_item_public_endpoint_params_rate_limit.t ->
+    ?search_endpoint:
+      List_item_public_endpoint_params_chat_completions_endpoint.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dataType] member of {!List_item_retrieval_options_boost_by_item.t}. *)
@@ -265,6 +327,14 @@ module List_item_retrieval_options_boost_by_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?data_type:List_item_retrieval_options_boost_by_item_data_type.t ->
+    ?direction:List_item_retrieval_options_boost_by_item_direction.t ->
+    field:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [keyword_match_mode] member of {!List_item_retrieval_options.t}. *)
@@ -293,6 +363,13 @@ module List_item_retrieval_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?boost_by:List_item_retrieval_options_boost_by_item.t list ->
+    ?keyword_match_mode:List_item_retrieval_options_keyword_match_mode.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** D1 source configuration of a d1 instance. *)
@@ -306,6 +383,9 @@ module List_item_source_params_d1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?query:string -> ?template:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [source] member of {!List_item_source_params_web_crawler_discover_options.t}. *)
@@ -341,6 +421,17 @@ module List_item_source_params_web_crawler_discover_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?depth:float ->
+    ?include_external_links:bool ->
+    ?include_subdomains:bool ->
+    ?limit:float ->
+    ?max_age:float ->
+    ?source:List_item_source_params_web_crawler_discover_options_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [browser_rendering_wait_until] member of {!List_item_source_params_web_crawler_parse_options.t}. *)
@@ -369,6 +460,9 @@ module List_item_source_params_web_crawler_parse_options_content_selector_item :
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : path:string -> selector:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [parse_options] member of {!List_item_source_params_web_crawler.t}. *)
@@ -390,6 +484,21 @@ module List_item_source_params_web_crawler_parse_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?browser_rendering_wait_until:
+      List_item_source_params_web_crawler_parse_options_browser_rendering_wait_until
+      .t ->
+    ?content_selector:
+      List_item_source_params_web_crawler_parse_options_content_selector_item.t
+      list ->
+    ?include_headers:string Cloudflare_runtime.String_map.t ->
+    ?include_images:bool ->
+    ?specific_sitemaps:string list ->
+    ?use_browser_rendering:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [parse_type] member of {!List_item_source_params_web_crawler.t}. *)
@@ -420,6 +529,14 @@ module List_item_source_params_web_crawler : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?discover_options:List_item_source_params_web_crawler_discover_options.t ->
+    ?parse_options:List_item_source_params_web_crawler_parse_options.t ->
+    ?parse_type:List_item_source_params_web_crawler_parse_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [source_params] member of {!List_item.t}. *)
@@ -436,6 +553,17 @@ module List_item_source_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?d1:List_item_source_params_d1.t ->
+    ?exclude_items:string list ->
+    ?include_items:string list ->
+    ?prefix:string ->
+    ?r2_jurisdiction:string ->
+    ?web_crawler:List_item_source_params_web_crawler.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!List_item.t}. *)
@@ -517,6 +645,56 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_gateway_id:string ->
+    ?ai_search_model:string ->
+    cache:bool ->
+    ?cache_threshold:List_item_cache_threshold.t ->
+    cache_ttl:float ->
+    chunk:bool ->
+    ?chunk_overlap:float ->
+    ?chunk_size:float ->
+    created_at:string ->
+    ?created_by:string ->
+    ?custom_metadata:List_item_custom_metadata_item.t list ->
+    ?embedding_model:string ->
+    enable:bool ->
+    engine_version:float ->
+    fusion_method:List_item_fusion_method.t ->
+    hybrid_search_enabled:bool ->
+    id:string ->
+    index_method:List_item_index_method.t ->
+    ?indexing_options:List_item_indexing_options.t ->
+    ?last_activity:string ->
+    ?max_num_results:float ->
+    ?metadata:List_item_metadata.t ->
+    modified_at:string ->
+    ?modified_by:string ->
+    namespace:string ->
+    paused:bool ->
+    ?public_endpoint_id:string ->
+    ?public_endpoint_params:List_item_public_endpoint_params.t ->
+    reranking:bool ->
+    ?reranking_model:string ->
+    ?retrieval_options:List_item_retrieval_options.t ->
+    ?rewrite_model:string ->
+    rewrite_query:bool ->
+    ?score_threshold:float ->
+    ?source:string ->
+    ?source_params:List_item_source_params.t ->
+    status:string ->
+    summarization:bool ->
+    ?summarization_model:string ->
+    sync_interval:float ->
+    ?system_prompt_ai_search:string ->
+    ?system_prompt_index_summarization:string ->
+    ?system_prompt_rewrite_query:string ->
+    ?token_id:string ->
+    ?type_:List_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Order direction. *)
@@ -564,6 +742,13 @@ module Create_body_custom_metadata_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_type:List_item_custom_metadata_item_data_type.t ->
+    field_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [fusion_method] member of {!Create_body.t}. *)
@@ -592,6 +777,9 @@ module Create_body_index_method : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : keyword:bool -> vector:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter. *)
@@ -624,6 +812,14 @@ module Create_body_indexing_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?file_summary:bool ->
+    ?keyword_tokenizer:Create_body_indexing_options_keyword_tokenizer.t ->
+    ?use_ocr:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [metadata] member of {!Create_body.t}. *)
@@ -637,6 +833,14 @@ module Create_body_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_from_aisearch_wizard:bool ->
+    ?created_from_emdash_plugin:List_item_metadata_created_from_emdash_plugin.t ->
+    ?worker_domain:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [chat_completions_endpoint] member of {!Create_body_public_endpoint_params.t}. *)
@@ -648,6 +852,9 @@ module Create_body_public_endpoint_params_chat_completions_endpoint : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?disabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [mcp] member of {!Create_body_public_endpoint_params.t}. *)
@@ -660,6 +867,9 @@ module Create_body_public_endpoint_params_mcp : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> ?disabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rate_limit] member of {!Create_body_public_endpoint_params.t}. *)
@@ -672,6 +882,14 @@ module Create_body_public_endpoint_params_rate_limit : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?period_ms:int ->
+    ?requests:int ->
+    ?technique:List_item_public_endpoint_params_rate_limit_technique.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [search_endpoint] member of {!Create_body_public_endpoint_params.t}. *)
@@ -683,6 +901,9 @@ module Create_body_public_endpoint_params_search_endpoint : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?disabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [public_endpoint_params] member of {!Create_body.t}. *)
@@ -704,6 +925,20 @@ module Create_body_public_endpoint_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorized_hosts:string list ->
+    ?chat_completions_endpoint:
+      Create_body_public_endpoint_params_chat_completions_endpoint.t ->
+    ?custom_domains:string list ->
+    ?default_domain_enabled:bool ->
+    ?enabled:bool ->
+    ?mcp:Create_body_public_endpoint_params_mcp.t ->
+    ?rate_limit:Create_body_public_endpoint_params_rate_limit.t ->
+    ?search_endpoint:Create_body_public_endpoint_params_search_endpoint.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional — defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. *)
@@ -738,6 +973,13 @@ Example: [timestamp]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?direction:Create_body_retrieval_options_boost_by_item_direction.t ->
+    field:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. *)
@@ -775,6 +1017,13 @@ module Create_body_retrieval_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?boost_by:Create_body_retrieval_options_boost_by_item.t list ->
+    ?keyword_match_mode:Create_body_retrieval_options_keyword_match_mode.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. *)
@@ -807,6 +1056,13 @@ module Create_body_source_params_d1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    query:string ->
+    ?template:Create_body_source_params_d1_template.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both. *)
@@ -859,6 +1115,17 @@ Example: [all]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?depth:float ->
+    ?include_external_links:bool ->
+    ?include_subdomains:bool ->
+    ?limit:float ->
+    ?max_age:float ->
+    ?source:Create_body_source_params_web_crawler_discover_options_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Page load event Browser Rendering waits for before capturing content. Defaults to [networkidle2] when omitted. Use [load] or [domcontentloaded] for pages that keep network connections open and never reach network idle. Ignored when [use_browser_rendering] is false. *)
@@ -896,6 +1163,9 @@ Example: [article div.post-body]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : path:string -> selector:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [parse_options] member of {!Create_body_source_params_web_crawler.t}. *)
@@ -940,6 +1210,22 @@ Example: [load]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?browser_rendering_wait_until:
+      Create_body_source_params_web_crawler_parse_options_browser_rendering_wait_until
+      .t ->
+    ?content_selector:
+      Create_body_source_params_web_crawler_parse_options_content_selector_item
+      .t
+      list ->
+    ?include_headers:string Cloudflare_runtime.String_map.t ->
+    ?include_images:bool ->
+    ?specific_sitemaps:string list ->
+    ?use_browser_rendering:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How the crawler finds URLs. 'sitemap' reads XML sitemaps; 'discover' follows links recursively and requires the source to belong to a Verified zone on this account. *)
@@ -975,6 +1261,14 @@ Example: [sitemap]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?discover_options:Create_body_source_params_web_crawler_discover_options.t ->
+    ?parse_options:Create_body_source_params_web_crawler_parse_options.t ->
+    ?parse_type:Create_body_source_params_web_crawler_parse_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [source_params] member of {!Create_body.t}. *)
@@ -1006,6 +1300,17 @@ module Create_body_source_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?d1:Create_body_source_params_d1.t ->
+    ?exclude_items:string list ->
+    ?include_items:string list ->
+    ?prefix:string ->
+    ?r2_jurisdiction:string ->
+    ?web_crawler:Create_body_source_params_web_crawler.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. *)
@@ -1076,6 +1381,40 @@ Example: [my-ai-search]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_gateway_id:string ->
+    ?ai_search_model:string ->
+    ?cache:bool ->
+    ?cache_threshold:Create_body_cache_threshold.t ->
+    ?cache_ttl:float ->
+    ?chunk:bool ->
+    ?chunk_overlap:int ->
+    ?chunk_size:int ->
+    ?custom_metadata:Create_body_custom_metadata_item.t list ->
+    ?embedding_model:string ->
+    ?fusion_method:Create_body_fusion_method.t ->
+    ?hybrid_search_enabled:bool ->
+    id:string ->
+    ?index_method:Create_body_index_method.t ->
+    ?indexing_options:Create_body_indexing_options.t ->
+    ?max_num_results:int ->
+    ?metadata:Create_body_metadata.t ->
+    ?public_endpoint_params:Create_body_public_endpoint_params.t ->
+    ?reranking:bool ->
+    ?reranking_model:string ->
+    ?retrieval_options:Create_body_retrieval_options.t ->
+    ?rewrite_model:string ->
+    ?rewrite_query:bool ->
+    ?score_threshold:float ->
+    ?source:string ->
+    ?source_params:Create_body_source_params.t ->
+    ?sync_interval:float ->
+    ?token_id:string ->
+    ?type_:Create_body_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create_account}. *)
@@ -1138,7 +1477,54 @@ Example: [my-ai-search]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_gateway_id:string ->
+    ?ai_search_model:string ->
+    ?cache:bool ->
+    ?cache_threshold:Create_body_cache_threshold.t ->
+    ?cache_ttl:float ->
+    ?chunk_overlap:int ->
+    ?chunk_size:int ->
+    ?created_at:string ->
+    ?created_by:string ->
+    ?custom_metadata:Create_body_custom_metadata_item.t list ->
+    ?embedding_model:string ->
+    ?enable:bool ->
+    ?engine_version:float ->
+    ?fusion_method:Create_body_fusion_method.t ->
+    ?hybrid_search_enabled:bool ->
+    id:string ->
+    ?index_method:Create_body_index_method.t ->
+    ?indexing_options:Create_body_indexing_options.t ->
+    ?last_activity:string ->
+    ?max_num_results:int ->
+    ?metadata:Create_body_metadata.t ->
+    ?modified_at:string ->
+    ?modified_by:string ->
+    ?namespace:string ->
+    ?paused:bool ->
+    ?public_endpoint_id:string ->
+    ?public_endpoint_params:Create_body_public_endpoint_params.t ->
+    ?reranking:bool ->
+    ?reranking_model:string ->
+    ?retrieval_options:Create_body_retrieval_options.t ->
+    ?rewrite_model:string ->
+    ?rewrite_query:bool ->
+    ?score_threshold:float ->
+    ?source:string ->
+    ?source_params:Create_body_source_params.t ->
+    ?status:string ->
+    ?sync_interval:float ->
+    ?token_id:string ->
+    ?type_:Create_body_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get_account}. *)
 
 (** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. Omit to keep the stored template. *)
 module Update_body_source_params_d1_template : sig
@@ -1170,6 +1556,13 @@ module Update_body_source_params_d1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?query:string ->
+    ?template:Update_body_source_params_d1_template.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [source_params] member of {!Update_body.t}. *)
@@ -1201,6 +1594,17 @@ module Update_body_source_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?d1:Update_body_source_params_d1.t ->
+    ?exclude_items:string list ->
+    ?include_items:string list ->
+    ?prefix:string ->
+    ?r2_jurisdiction:string ->
+    ?web_crawler:Create_body_source_params_web_crawler.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update_account}. *)
@@ -1258,7 +1662,50 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_gateway_id:string ->
+    ?ai_search_model:string ->
+    ?cache:bool ->
+    ?cache_threshold:Create_body_cache_threshold.t ->
+    ?cache_ttl:float ->
+    ?chunk:bool ->
+    ?chunk_overlap:int ->
+    ?chunk_size:int ->
+    ?custom_metadata:Create_body_custom_metadata_item.t list ->
+    ?embedding_model:string ->
+    ?fusion_method:Create_body_fusion_method.t ->
+    ?index_method:Create_body_index_method.t ->
+    ?indexing_options:Create_body_indexing_options.t ->
+    ?max_num_results:int ->
+    ?metadata:Create_body_metadata.t ->
+    ?paused:bool ->
+    ?public_endpoint_params:Create_body_public_endpoint_params.t ->
+    ?reranking:bool ->
+    ?reranking_model:string ->
+    ?retrieval_options:Create_body_retrieval_options.t ->
+    ?rewrite_model:string ->
+    ?rewrite_query:bool ->
+    ?score_threshold:float ->
+    ?source:string ->
+    ?source_params:Update_body_source_params.t ->
+    ?summarization:bool ->
+    ?summarization_model:string ->
+    ?sync_interval:float ->
+    ?system_prompt_ai_search:string ->
+    ?system_prompt_index_summarization:string ->
+    ?system_prompt_rewrite_query:string ->
+    ?token_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update_account}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete_account}. *)
 
 (** Type of the [cache_threshold] member of {!Chat_completions_body_ai_search_options_cache.t}. *)
 module Chat_completions_body_ai_search_options_cache_cache_threshold : sig
@@ -1289,6 +1736,14 @@ module Chat_completions_body_ai_search_options_cache : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cache_threshold:
+      Chat_completions_body_ai_search_options_cache_cache_threshold.t ->
+    ?enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [custom_metadata] member of {!Chat_completions_body_ai_search_options.t}. *)
@@ -1314,6 +1769,10 @@ module Chat_completions_body_ai_search_options_query_rewrite : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool -> ?model:string -> ?rewrite_prompt:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [reranking] member of {!Chat_completions_body_ai_search_options.t}. *)
@@ -1327,6 +1786,10 @@ module Chat_completions_body_ai_search_options_reranking : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool -> ?match_threshold:float -> ?model:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional — defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. *)
@@ -1364,6 +1827,15 @@ Example: [timestamp]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?direction:
+      Chat_completions_body_ai_search_options_retrieval_boost_by_item_direction
+      .t ->
+    field:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. *)
@@ -1431,6 +1903,23 @@ module Chat_completions_body_ai_search_options_retrieval : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?boost_by:
+      Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list ->
+    ?context_expansion:int ->
+    ?filters:Jsont.json ->
+    ?fusion_method:List_item_fusion_method.t ->
+    ?keyword_match_mode:
+      Chat_completions_body_ai_search_options_retrieval_keyword_match_mode.t ->
+    ?match_threshold:float ->
+    ?max_num_results:int ->
+    ?retrieval_type:
+      Chat_completions_body_ai_search_options_retrieval_retrieval_type.t ->
+    ?return_on_failure:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ai_search_options] member of {!Chat_completions_body.t}. *)
@@ -1455,6 +1944,18 @@ module Chat_completions_body_ai_search_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cache:Chat_completions_body_ai_search_options_cache.t ->
+    ?custom_metadata:
+      Chat_completions_body_ai_search_options_custom_metadata_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?query_rewrite:Chat_completions_body_ai_search_options_query_rewrite.t ->
+    ?reranking:Chat_completions_body_ai_search_options_reranking.t ->
+    ?retrieval:Chat_completions_body_ai_search_options_retrieval.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Chat_completions_body_messages_item_content_2_item_Text : sig
@@ -1462,6 +1963,9 @@ module Chat_completions_body_messages_item_content_2_item_Text : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"text\"] in \
@@ -1473,6 +1977,9 @@ module Chat_completions_body_messages_item_content_2_item_Image_url_image_url : 
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Chat_completions_body_messages_item_content_2_item_Image_url : sig
@@ -1483,6 +1990,13 @@ module Chat_completions_body_messages_item_content_2_item_Image_url : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    image_url:
+      Chat_completions_body_messages_item_content_2_item_Image_url_image_url.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"image_url\"] in \
@@ -1498,6 +2012,10 @@ module Chat_completions_body_messages_item_content_2_item_File_file : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?file_data:string -> ?file_id:string -> filename:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Chat_completions_body_messages_item_content_2_item_File : sig
@@ -1507,6 +2025,12 @@ module Chat_completions_body_messages_item_content_2_item_File : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    file:Chat_completions_body_messages_item_content_2_item_File_file.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"file\"] in \
@@ -1527,6 +2051,9 @@ module Chat_completions_body_messages_item_content_2_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [content] member of {!Chat_completions_body_messages_item.t}. *)
@@ -1570,6 +2097,13 @@ module Chat_completions_body_messages_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:Chat_completions_body_messages_item_content.t ->
+    role:Chat_completions_body_messages_item_role.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-chat_completions_account}. *)
@@ -1584,6 +2118,15 @@ module Chat_completions_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_search_options:Chat_completions_body_ai_search_options.t ->
+    messages:Chat_completions_body_messages_item.t list ->
+    ?model:string ->
+    ?stream:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [message] member of {!Chat_completions_response_choices_item.t}. *)
@@ -1595,6 +2138,13 @@ module Chat_completions_response_choices_item_message : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:Chat_completions_body_messages_item_content.t ->
+    role:Chat_completions_body_messages_item_role.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [choices] member of {!Chat_completions_response.t}. *)
@@ -1606,6 +2156,13 @@ module Chat_completions_response_choices_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?index:int ->
+    message:Chat_completions_response_choices_item_message.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [item] member of {!Chat_completions_response_chunks_item.t}. *)
@@ -1618,6 +2175,9 @@ module Chat_completions_response_chunks_item_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> ?metadata:Jsont.json -> ?timestamp:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [fusion_method] member of {!Chat_completions_response_chunks_item_scoring_details.t}. *)
@@ -1652,6 +2212,18 @@ module Chat_completions_response_chunks_item_scoring_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?fusion_method:
+      Chat_completions_response_chunks_item_scoring_details_fusion_method.t ->
+    ?keyword_rank:float ->
+    ?keyword_score:float ->
+    ?reranking_score:float ->
+    ?vector_rank:float ->
+    ?vector_score:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. *)
@@ -1692,6 +2264,20 @@ module Chat_completions_response_chunks_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?item:Chat_completions_response_chunks_item_item.t ->
+    ?media_end_ms:int ->
+    ?media_start_ms:int ->
+    score:float ->
+    ?scoring_details:Chat_completions_response_chunks_item_scoring_details.t ->
+    ?source_media_type:Chat_completions_response_chunks_item_source_media_type.t ->
+    text:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-chat_completions_account}. *)
@@ -1706,6 +2292,16 @@ module Chat_completions_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    choices:Chat_completions_response_choices_item.t list ->
+    chunks:Chat_completions_response_chunks_item.t list ->
+    ?id:string ->
+    ?model:string ->
+    ?object_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-search_account}. *)
@@ -1720,6 +2316,14 @@ module Search_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_search_options:Chat_completions_body_ai_search_options.t ->
+    ?messages:Chat_completions_body_messages_item.t list ->
+    ?query:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [query_kind] member of {!Search_result.t}. *)
@@ -1750,6 +2354,14 @@ module Search_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    chunks:Chat_completions_response_chunks_item.t list ->
+    query_kind:Search_result_query_kind.t ->
+    ?search_query:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** R2 bucket storage usage in bytes. *)
@@ -1762,6 +2374,14 @@ module Stats_result_engine_r2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    metadata_size_bytes:int ->
+    object_count:int ->
+    payload_size_bytes:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Vectorize index metadata (dimensions, vector count). *)
@@ -1770,6 +2390,9 @@ module Stats_result_engine_vectorize : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dimensions:int -> vectors_count:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Engine-specific metadata. Present only for managed (v3) instances. *)
@@ -1783,6 +2406,13 @@ module Stats_result_engine : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?r2:Stats_result_engine_r2.t ->
+    ?vectorize:Stats_result_engine_vectorize.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-stats_account}. *)
@@ -1805,7 +2435,29 @@ module Stats_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?completed:int ->
+    ?degraded:bool ->
+    ?engine:Stats_result_engine.t ->
+    ?error:int ->
+    ?file_embed_errors:Jsont.json ->
+    ?index_source_errors:Jsont.json ->
+    ?last_activity:string ->
+    ?outdated:int ->
+    ?queued:int ->
+    ?running:int ->
+    ?skipped:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result_2 = Create_result
+(** Response of {!val-get_account_2}. *)
+
+module Update_result_2 = Create_result
+(** Response of {!val-update_account_2}. *)
 
 (** Request body of {!val-move}. *)
 module Move_body : sig
@@ -1818,7 +2470,13 @@ Example: [staging]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : new_namespace:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Delete_result_2 = Create_result
+(** Response of {!val-delete_account_2}. *)
 
 (** Type of the [retrieval] member of {!Multi_chat_completions_body_ai_search_options.t}. *)
 module Multi_chat_completions_body_ai_search_options_retrieval : sig
@@ -1850,6 +2508,23 @@ module Multi_chat_completions_body_ai_search_options_retrieval : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?boost_by:
+      Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list ->
+    ?context_expansion:int ->
+    ?filters:Jsont.json ->
+    ?fusion_method:List_item_fusion_method.t ->
+    ?keyword_match_mode:
+      Chat_completions_body_ai_search_options_retrieval_keyword_match_mode.t ->
+    ?match_threshold:float ->
+    ?max_num_results:int ->
+    ?retrieval_type:
+      Chat_completions_body_ai_search_options_retrieval_retrieval_type.t ->
+    ?return_on_failure:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ai_search_options] member of {!Multi_chat_completions_body.t}. *)
@@ -1875,6 +2550,19 @@ module Multi_chat_completions_body_ai_search_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cache:Chat_completions_body_ai_search_options_cache.t ->
+    ?custom_metadata:
+      Chat_completions_body_ai_search_options_custom_metadata_value.t
+      Cloudflare_runtime.String_map.t ->
+    instance_ids:string list ->
+    ?query_rewrite:Chat_completions_body_ai_search_options_query_rewrite.t ->
+    ?reranking:Chat_completions_body_ai_search_options_reranking.t ->
+    ?retrieval:Multi_chat_completions_body_ai_search_options_retrieval.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-multi_chat_completions}. *)
@@ -1889,6 +2577,15 @@ module Multi_chat_completions_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ai_search_options:Multi_chat_completions_body_ai_search_options.t ->
+    messages:Chat_completions_body_messages_item.t list ->
+    ?model:string ->
+    ?stream:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [chunks] member of {!Multi_chat_completions_response.t}. *)
@@ -1913,6 +2610,21 @@ module Multi_chat_completions_response_chunks_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    instance_id:string ->
+    ?item:Chat_completions_response_chunks_item_item.t ->
+    ?media_end_ms:int ->
+    ?media_start_ms:int ->
+    score:float ->
+    ?scoring_details:Chat_completions_response_chunks_item_scoring_details.t ->
+    ?source_media_type:Chat_completions_response_chunks_item_source_media_type.t ->
+    text:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Multi_chat_completions_response.t}. *)
@@ -1921,6 +2633,9 @@ module Multi_chat_completions_response_errors_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : instance_id:string -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-multi_chat_completions}. *)
@@ -1936,6 +2651,17 @@ module Multi_chat_completions_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    choices:Chat_completions_response_choices_item.t list ->
+    chunks:Multi_chat_completions_response_chunks_item.t list ->
+    ?errors:Multi_chat_completions_response_errors_item.t list ->
+    ?id:string ->
+    ?model:string ->
+    ?object_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [retrieval] member of {!Multi_search_body_ai_search_options.t}. *)
@@ -1968,6 +2694,23 @@ module Multi_search_body_ai_search_options_retrieval : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?boost_by:
+      Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list ->
+    ?context_expansion:int ->
+    ?filters:Jsont.json ->
+    ?fusion_method:List_item_fusion_method.t ->
+    ?keyword_match_mode:
+      Chat_completions_body_ai_search_options_retrieval_keyword_match_mode.t ->
+    ?match_threshold:float ->
+    ?max_num_results:int ->
+    ?retrieval_type:
+      Chat_completions_body_ai_search_options_retrieval_retrieval_type.t ->
+    ?return_on_failure:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ai_search_options] member of {!Multi_search_body.t}. *)
@@ -1993,6 +2736,19 @@ module Multi_search_body_ai_search_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cache:Chat_completions_body_ai_search_options_cache.t ->
+    ?custom_metadata:
+      Chat_completions_body_ai_search_options_custom_metadata_value.t
+      Cloudflare_runtime.String_map.t ->
+    instance_ids:string list ->
+    ?query_rewrite:Chat_completions_body_ai_search_options_query_rewrite.t ->
+    ?reranking:Chat_completions_body_ai_search_options_reranking.t ->
+    ?retrieval:Multi_search_body_ai_search_options_retrieval.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-multi_search}. *)
@@ -2007,6 +2763,14 @@ module Multi_search_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ai_search_options:Multi_search_body_ai_search_options.t ->
+    ?messages:Chat_completions_body_messages_item.t list ->
+    ?query:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-multi_search}. *)
@@ -2020,6 +2784,15 @@ module Multi_search_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    chunks:Multi_chat_completions_response_chunks_item.t list ->
+    ?errors:Multi_chat_completions_response_errors_item.t list ->
+    query_kind:Search_result_query_kind.t ->
+    ?search_query:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -2085,10 +2858,7 @@ Deprecated: use /accounts/\{account_id\}/ai-search/namespaces/\{namespace\}/inst
 @deprecated *)
 
 val get_account :
-  account_id:string ->
-  id:string ->
-  unit ->
-  Create_result.t Cloudflare_runtime.op
+  account_id:string -> id:string -> unit -> Get_result.t Cloudflare_runtime.op
 (** Get an AI Search instance.
 
 Retrieve the configuration and status of an AI Search instance.
@@ -2108,7 +2878,7 @@ val update_account :
   id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update an AI Search instance.
 
 Updates the configuration of an AI Search instance.
@@ -2127,7 +2897,7 @@ val delete_account :
   account_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete an AI Search instance.
 
 Deletes an AI Search instance and all its indexed data permanently.
@@ -2143,8 +2913,8 @@ Deprecated: use /accounts/\{account_id\}/ai-search/namespaces/\{namespace\}/inst
 @deprecated *)
 
 val chat_completions_account :
-  id:string ->
   account_id:string ->
+  id:string ->
   body:Chat_completions_body.t ->
   unit ->
   Chat_completions_response.t Cloudflare_runtime.op
@@ -2165,8 +2935,8 @@ Deprecated: use /accounts/\{account_id\}/ai-search/namespaces/\{namespace\}/inst
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val search_account :
-  id:string ->
   account_id:string ->
+  id:string ->
   body:Search_body.t ->
   unit ->
   Search_result.t Cloudflare_runtime.op
@@ -2187,7 +2957,7 @@ Deprecated: use /accounts/\{account_id\}/ai-search/namespaces/\{namespace\}/inst
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val stats_account :
-  id:string -> account_id:string -> unit -> Stats_result.t Cloudflare_runtime.op
+  account_id:string -> id:string -> unit -> Stats_result.t Cloudflare_runtime.op
 (** Get instance statistics.
 
 Retrieve usage and indexing statistics for an AI Search instance.
@@ -2259,10 +3029,10 @@ Create a new AI Search instance with the given configuration. If type is omitted
 
 val get_account_2 :
   account_id:string ->
-  id:string ->
   namespace:string ->
+  id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result_2.t Cloudflare_runtime.op
 (** Get an AI Search instance.
 
 Retrieve the configuration and status of an AI Search instance.
@@ -2277,11 +3047,11 @@ Retrieve the configuration and status of an AI Search instance.
 
 val update_account_2 :
   account_id:string ->
-  id:string ->
   namespace:string ->
+  id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result_2.t Cloudflare_runtime.op
 (** Update an AI Search instance.
 
 Updates the configuration of an AI Search instance.
@@ -2317,10 +3087,10 @@ Moves an instance from its current namespace to the specified target namespace. 
 
 val delete_account_2 :
   account_id:string ->
-  id:string ->
   namespace:string ->
+  id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result_2.t Cloudflare_runtime.op
 (** Delete an AI Search instance.
 
 Deletes an AI Search instance and all its indexed data permanently.
@@ -2334,9 +3104,9 @@ Deletes an AI Search instance and all its indexed data permanently.
 @param namespace Namespace name. *)
 
 val chat_completions_account_2 :
-  id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
   body:Chat_completions_body.t ->
   unit ->
   Chat_completions_response.t Cloudflare_runtime.op
@@ -2350,14 +3120,14 @@ Performs a chat completion request against an AI Search instance, using indexed 
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val purge_cache :
   account_id:string ->
-  id:string ->
   namespace:string ->
+  id:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Purge search cache.
@@ -2370,14 +3140,14 @@ Purges all cached search results for an AI Search instance. A new internal cache
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val search_account_2 :
-  id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
   body:Search_body.t ->
   unit ->
   Search_result.t Cloudflare_runtime.op
@@ -2391,14 +3161,14 @@ Executes a semantic search query against an AI Search instance to find relevant 
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val stats_account_2 :
-  id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
   unit ->
   Stats_result.t Cloudflare_runtime.op
 (** Get instance statistics.
@@ -2411,9 +3181,9 @@ Retrieve usage and indexing statistics for an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val multi_chat_completions :
   account_id:string ->

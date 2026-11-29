@@ -62,6 +62,20 @@ module List_result_request_types_item = struct
     |> Jsont.Object.mem "source" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category ~description ~id ~message_tokens ~name ~request_tokens
+      ~response_tokens ?result ~source () =
+    {
+      category;
+      description;
+      id;
+      message_tokens;
+      name;
+      request_tokens;
+      response_tokens;
+      result;
+      source;
+    }
 end
 
 module List_result = struct
@@ -86,6 +100,9 @@ module List_result = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~project_type ~request_types ~total () =
+    { project_type; request_types; total }
 end
 
 let list ~account_id ~project_type () =

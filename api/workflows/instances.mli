@@ -68,6 +68,20 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_on:string ->
+    ?ended_on:string ->
+    id:string ->
+    modified_on:string ->
+    ?started_on:string ->
+    status:List_item_status.t ->
+    ?trigger_source:List_item_trigger_source.t ->
+    version_id:string ->
+    workflow_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [direction] parameter of {!val-list}. *)
@@ -121,6 +135,13 @@ module Create_body_instance_retention : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error_retention:Create_body_instance_retention_error_retention.t ->
+    ?success_retention:Create_body_instance_retention_success_retention.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [location_hint] member of {!Create_body.t}. *)
@@ -162,6 +183,15 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?instance_id:string ->
+    ?instance_retention:Create_body_instance_retention.t ->
+    ?location_hint:Create_body_location_hint.t ->
+    ?params:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -176,6 +206,16 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    status:List_item_status.t ->
+    ?trigger_source:List_item_trigger_source.t ->
+    version_id:string ->
+    workflow_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [error] member of {!Get_result_rollback.t}. *)
@@ -184,6 +224,9 @@ module Get_result_error : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : message:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [output] member of {!Get_result.t}. *)
@@ -223,6 +266,13 @@ module Get_result_rollback : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error:Get_result_error.t ->
+    outcome:Get_result_rollback_outcome.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [schedule] member of {!Get_result.t}. *)
@@ -231,10 +281,13 @@ module Get_result_schedule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : cron:string -> scheduled_time:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [attempts] member of {!Get_result_steps_item_1.t}. *)
-module Get_result_steps_item_1_attempts_item : sig
+(** Type of the [attempts] member of {!Get_result_steps_item_with_attempts.t}. *)
+module Get_result_steps_item_with_attempts_attempts_item : sig
   type t = {
     end_ : string option;
     error : Get_result_error.t option;
@@ -244,10 +297,19 @@ module Get_result_steps_item_1_attempts_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?end_:string ->
+    ?error:Get_result_error.t ->
+    start:string ->
+    ?success:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [backoff] member of {!Get_result_steps_item_1_config_retries.t}. *)
-module Get_result_steps_item_1_config_retries_backoff : sig
+(** Type of the [backoff] member of {!Get_result_steps_item_with_attempts_config_retries.t}. *)
+module Get_result_steps_item_with_attempts_config_retries_backoff : sig
   type t =
     | Constant
     | Linear
@@ -265,7 +327,7 @@ module Get_result_steps_item_1_config_retries_backoff : sig
 end
 
 (** Specifies the delay duration. The value '\[dynamic\]' means that a user-supplied function computes the delay. *)
-module Get_result_steps_item_1_config_retries_delay : sig
+module Get_result_steps_item_with_attempts_config_retries_delay : sig
   type t =
     | String of string
     | Number of float
@@ -275,21 +337,30 @@ module Get_result_steps_item_1_config_retries_delay : sig
   (** JSON codec. *)
 end
 
-(** Type of the [retries] member of {!Get_result_steps_item_1_config.t}. *)
-module Get_result_steps_item_1_config_retries : sig
+(** Type of the [retries] member of {!Get_result_steps_item_with_attempts_config.t}. *)
+module Get_result_steps_item_with_attempts_config_retries : sig
   type t = {
-    backoff : Get_result_steps_item_1_config_retries_backoff.t option;
-    delay : Get_result_steps_item_1_config_retries_delay.t;
+    backoff :
+      Get_result_steps_item_with_attempts_config_retries_backoff.t option;
+    delay : Get_result_steps_item_with_attempts_config_retries_delay.t;
         (** Specifies the delay duration. The value '\[dynamic\]' means that a user-supplied function computes the delay. *)
     limit : float;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?backoff:Get_result_steps_item_with_attempts_config_retries_backoff.t ->
+    delay:Get_result_steps_item_with_attempts_config_retries_delay.t ->
+    limit:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the timeout duration. *)
-module Get_result_steps_item_1_config_timeout : sig
+module Get_result_steps_item_with_attempts_config_timeout : sig
   type t =
     | String of string
     | Number of float
@@ -299,22 +370,30 @@ module Get_result_steps_item_1_config_timeout : sig
   (** JSON codec. *)
 end
 
-(** Type of the [config] member of {!Get_result_steps_item_1.t}. *)
-module Get_result_steps_item_1_config : sig
+(** Type of the [config] member of {!Get_result_steps_item_with_attempts.t}. *)
+module Get_result_steps_item_with_attempts_config : sig
   type t = {
-    retries : Get_result_steps_item_1_config_retries.t;
+    retries : Get_result_steps_item_with_attempts_config_retries.t;
     sensitive : string option;
         (** When set to 'output', step output is redacted from log and step output responses. *)
-    timeout : Get_result_steps_item_1_config_timeout.t;
+    timeout : Get_result_steps_item_with_attempts_config_timeout.t;
         (** Specifies the timeout duration. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    retries:Get_result_steps_item_with_attempts_config_retries.t ->
+    ?sensitive:string ->
+    timeout:Get_result_steps_item_with_attempts_config_timeout.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [type] member of {!Get_result_steps_item_1.t}. *)
-module Get_result_steps_item_1_type : sig
+(** Type of the [type] member of {!Get_result_steps_item_with_attempts.t}. *)
+module Get_result_steps_item_with_attempts_type : sig
   type t =
     | Step
     | Rollback
@@ -331,20 +410,33 @@ module Get_result_steps_item_1_type : sig
 end
 
 (** An alternative of {!Get_result_steps_item.t}. *)
-module Get_result_steps_item_1 : sig
+module Get_result_steps_item_with_attempts : sig
   type t = {
-    attempts : Get_result_steps_item_1_attempts_item.t list;
-    config : Get_result_steps_item_1_config.t;
+    attempts : Get_result_steps_item_with_attempts_attempts_item.t list;
+    config : Get_result_steps_item_with_attempts_config.t;
     end_ : string option;
     name : string;
     output : string option;
     start : string;
     success : bool option;
-    type_ : Get_result_steps_item_1_type.t;
+    type_ : Get_result_steps_item_with_attempts_type.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attempts:Get_result_steps_item_with_attempts_attempts_item.t list ->
+    config:Get_result_steps_item_with_attempts_config.t ->
+    ?end_:string ->
+    name:string ->
+    ?output:string ->
+    start:string ->
+    ?success:bool ->
+    type_:Get_result_steps_item_with_attempts_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_result_steps_item.t}. *)
@@ -360,26 +452,50 @@ module Get_result_steps_item_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    end_:string ->
+    ?error:Get_result_error.t ->
+    finished:bool ->
+    name:string ->
+    start:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [trigger] member of {!Get_result_steps_item_3.t}. *)
-module Get_result_steps_item_3_trigger : sig
+(** Type of the [trigger] member of {!Get_result_steps_item_with_trigger.t}. *)
+module Get_result_steps_item_with_trigger_trigger : sig
   type t = { source : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : source:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_result_steps_item.t}. *)
-module Get_result_steps_item_3 : sig
-  type t = { trigger : Get_result_steps_item_3_trigger.t; type_ : string }
+module Get_result_steps_item_with_trigger : sig
+  type t = {
+    trigger : Get_result_steps_item_with_trigger_trigger.t;
+    type_ : string;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    trigger:Get_result_steps_item_with_trigger_trigger.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_result_steps_item.t}. *)
-module Get_result_steps_item_4 : sig
+module Get_result_steps_item_with_event_type : sig
   type t = {
     end_ : string option;
     error : Get_result_error.t option;
@@ -393,15 +509,28 @@ module Get_result_steps_item_4 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?end_:string ->
+    ?error:Get_result_error.t ->
+    ?event_type:string ->
+    finished:bool ->
+    name:string ->
+    ?output:string ->
+    start:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [steps] member of {!Get_result.t}. *)
 module Get_result_steps_item : sig
   type t =
-    | Get_result_steps_item_1 of Get_result_steps_item_1.t
+    | With_attempts of Get_result_steps_item_with_attempts.t
     | Get_result_steps_item_2 of Get_result_steps_item_2.t
-    | Get_result_steps_item_3 of Get_result_steps_item_3.t
-    | Get_result_steps_item_4 of Get_result_steps_item_4.t
+    | With_trigger of Get_result_steps_item_with_trigger.t
+    | With_event_type of Get_result_steps_item_with_event_type.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -414,6 +543,9 @@ module Get_result_trigger : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : source:List_item_trigger_source.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -437,6 +569,25 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?end_:string ->
+    ?error:Get_result_error.t ->
+    output:Get_result_output.t ->
+    params:Jsont.json ->
+    queued:string ->
+    ?rollback:Get_result_rollback.t ->
+    ?schedule:Get_result_schedule.t ->
+    ?start:string ->
+    status:List_item_status.t ->
+    step_count:int64 ->
+    steps:Get_result_steps_item.t list ->
+    ?success:bool ->
+    trigger:Get_result_trigger.t ->
+    version_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [simple] parameter of {!val-get}. *)
@@ -483,6 +634,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : instance_id:string -> timestamp:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-subscribe_token}. *)
@@ -491,6 +645,9 @@ module Subscribe_token_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : token:string -> websocket_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -498,8 +655,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  workflow_name:string ->
   account_id:string ->
+  workflow_name:string ->
   ?page:float ->
   ?per_page:float ->
   ?cursor:string ->
@@ -530,8 +687,8 @@ Lists all instances of a workflow with their execution status.
 @param date_end Accepts ISO 8601 with no timezone offsets and in UTC. *)
 
 val create :
-  workflow_name:string ->
   account_id:string ->
+  workflow_name:string ->
   body:Create_body.t ->
   unit ->
   Create_result.t Cloudflare_runtime.op
@@ -546,9 +703,9 @@ Creates a new instance of a workflow, starting its execution.
 {b Plans:} business, enterprise, free, pro. *)
 
 val get :
+  account_id:string ->
   workflow_name:string ->
   instance_id:string ->
-  account_id:string ->
   ?simple:Get_simple.t ->
   ?order:Get_order.t ->
   unit ->
@@ -575,9 +732,9 @@ val get :
    (newest first)."]
 
 val delete :
+  account_id:string ->
   workflow_name:string ->
   instance_id:string ->
-  account_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete a workflow instance.
@@ -593,9 +750,9 @@ Deletes a workflow instance and its stored state.
 @param instance_id Instance identifier. User-created instances match [^[a-zA-Z0-9_][a-zA-Z0-9-_]*$] (max 100 characters); cron-triggered instances can use a longer, system-generated id derived from the cron expression. *)
 
 val subscribe_token :
+  account_id:string ->
   workflow_name:string ->
   instance_id:string ->
-  account_id:string ->
   unit ->
   Subscribe_token_result.t Cloudflare_runtime.op
 (** Create a workflow instance event subscription token.

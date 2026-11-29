@@ -44,6 +44,20 @@ module Relationship_edge : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confidence:int ->
+    created_at:string ->
+    dataset_id:string ->
+    entity_id:string ->
+    entity_type:Relationship_edge_entity_type.t ->
+    ?metadata:Jsont.json ->
+    relationship_uuid:string ->
+    type_:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -61,6 +75,19 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?counts:Jsont.json ->
+    ?cursor:string ->
+    ?entities:Jsont.json list ->
+    ?failed_shard_count:float ->
+    ?has_more:bool ->
+    ?hydration_errors:Jsont.json ->
+    ?partial_results:bool ->
+    ?relationships:Relationship_edge.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Search operator. 'exists' only valid for metadata.<key> fields. *)
@@ -127,6 +154,14 @@ module List_search_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:List_search_item_op.t ->
+    ?value:List_search_item_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_body_target_type : sig
@@ -168,6 +203,17 @@ Example: [attributed-to]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confidence:int ->
+    dataset_id:string ->
+    ?metadata:Jsont.json ->
+    target_id:string ->
+    target_type:Create_body_target_type.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -180,6 +226,10 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confidence:int -> ?metadata:Jsont.json -> ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -188,6 +238,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?deleted:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

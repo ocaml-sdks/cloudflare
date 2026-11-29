@@ -109,6 +109,14 @@ Example: [Content]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    observation:Observation_enum.t ->
+    product:Product_enum.t ->
+    type_:Finding_category_type_enum.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether the finding type is system-managed or customer-created. *)
@@ -177,6 +185,17 @@ Example: [Data exposure and potential compliance violations.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?frameworks:string list ->
+    guide:string ->
+    ?id:string ->
+    impact:string ->
+    ?locale:string ->
+    threat:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Basic finding type information. *)
@@ -238,6 +257,29 @@ Example: [Google Workspace]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?applies_to_all_integrations:bool ->
+    ?asset_class:string ->
+    ?asset_vendor:Finding_type_asset_vendor.t ->
+    category:Finding_type_category.t ->
+    ?created_at:string ->
+    ?description:string ->
+    ?expression:string ->
+    ?id:string ->
+    ?integration_ids:string list ->
+    ?match_count:int64 ->
+    name:string ->
+    ?origin:Finding_type_origin.t ->
+    ?quarantined:bool ->
+    severity:Finding_type_severity.t ->
+    ?updated_at:string ->
+    ?vendor:string ->
+    ?version:int ->
+    ?remediation:Finding_remediation.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Health status of integration credentials. *)
@@ -285,6 +327,18 @@ Example: [Google Workspace Standard Policy]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?compliance_level:string ->
+    ?dlp_enabled:bool ->
+    ?id:string ->
+    ?link:string ->
+    ?name:string ->
+    ?permissions:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Information about a vendor/service provider. *)
@@ -323,6 +377,19 @@ Example: [https://onprem.cloudflare.come/DetectionPack_Logos/GoogleWorkspace/g.p
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    display_name:string ->
+    id:string ->
+    logo:string ->
+    name:string ->
+    ?policies:Jsont.json list ->
+    static_logo:string ->
+    zt_enrollments:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Information about a Zero Trust product integration. *)
@@ -348,6 +415,15 @@ Example: [casb]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?display_name:string ->
+    ?enabled:bool ->
+    ?id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Summary information about an integration. *)
@@ -410,6 +486,26 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?credential_health_status:Credential_health_status_enum.t ->
+    ?credentials_expiry:string ->
+    ?id:string ->
+    ?is_paused:bool ->
+    ?last_hydrated:string ->
+    name:string ->
+    ?permissions:string list ->
+    policy:Integration_policy.t ->
+    ?status:string ->
+    ?updated:string ->
+    ?upgradable:bool ->
+    ?upgrade_dismissed:bool ->
+    vendor:Vendor.t ->
+    ?zt_enrollments:Zero_trust_product.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The severity level of a finding. *)
@@ -446,6 +542,9 @@ Example: [High]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : created_by:string -> severity:Severity_enum.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregated finding information with counts and metadata. This is optimized for list API queries and represents a finding along with its instance statistics. *)
@@ -486,6 +585,20 @@ Example: [2025-03-18T17:25:38.700131Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active_count:int ->
+    ?archived_count:int ->
+    finding:Finding_type.t ->
+    ?id:string ->
+    ?ignored:bool ->
+    ?instance_count:int ->
+    integration:Integration_summary.t ->
+    ?latest_affliction_date:string ->
+    ?severity_override:Finding_severity_override.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [direction] parameter of {!val-list}. *)
@@ -679,6 +792,13 @@ Example: [instance_count]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    direction:Direction_enum.t ->
+    name:Finding_export_order_filter_request_name.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filter by finding's category product. *)
@@ -753,6 +873,20 @@ Example: [public access]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ignored:bool ->
+    ?integration_id:string list ->
+    ?max_affliction_date:string ->
+    ?min_affliction_date:string ->
+    ?orders:Finding_export_order_filter_request.t list ->
+    ?product:Finding_export_filter_request_product.t ->
+    ?search:string ->
+    ?severities:Severities_enum.t list ->
+    ?vendors:Vendors_enum.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of an export job. *)
@@ -831,6 +965,19 @@ Example: [e7712d506b1ee4c5ede0802815f55a75]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?download_url:string ->
+    ?errors:string ->
+    ?file_name:string ->
+    ?file_path:string ->
+    id:string ->
+    status:Status_enum.t ->
+    type_:Export_job_type_enum.t ->
+    user_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for bulk actions on findings. *)
@@ -845,6 +992,9 @@ module Finding_bulk_action_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : checks:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for updating a finding's severity. *)
@@ -856,6 +1006,9 @@ module Tune_finding_severity_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : new_severity:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -34,6 +34,16 @@ Example: [12345]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?file_id:int ->
+    ?filename:string ->
+    ?poll_url:string ->
+    ?status:string ->
+    ?upload_id:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

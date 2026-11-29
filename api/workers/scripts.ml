@@ -54,6 +54,18 @@ module Search_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.service_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_on = "") ?environment_is_default ?environment_name ~id
+      ?(modified_on = "") ~script_name ?service_name () =
+    {
+      created_on;
+      environment_is_default;
+      environment_name;
+      id;
+      modified_on;
+      script_name;
+      service_name;
+    }
 end
 
 module Search_order_by = struct

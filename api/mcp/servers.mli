@@ -50,6 +50,9 @@ module Tool_call_analytics_result_series_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:int -> day:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-tool_call_analytics}. *)
@@ -67,6 +70,19 @@ module Tool_call_analytics_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    aggregate:bool ->
+    end_:int ->
+    granularity:Tool_call_analytics_result_granularity.t ->
+    response_status:Tool_call_analytics_result_response_status.t ->
+    series:Tool_call_analytics_result_series_item.t list ->
+    start:int ->
+    total:int ->
+    tz:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [granularity] parameter of {!val-tool_call_analytics}. *)
@@ -151,6 +167,16 @@ module List_result_item_auth_config_summary_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorization_endpoint:string ->
+    ?issuer:string ->
+    ?resource:string ->
+    ?revocation_endpoint:string ->
+    ?token_endpoint:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [registration_info] member of {!List_result_item_auth_config_summary.t}. *)
@@ -164,6 +190,15 @@ module List_result_item_auth_config_summary_registration_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?redirect_uris:string list ->
+    ?scope:string ->
+    ?token_endpoint_auth_method:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. *)
@@ -179,6 +214,16 @@ module List_result_item_auth_config_summary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_mode:List_result_item_auth_config_summary_auth_mode.t ->
+    ?client_secret_version:float ->
+    ?config:List_result_item_auth_config_summary_config.t ->
+    ?has_client_secret:bool ->
+    ?registration_info:List_result_item_auth_config_summary_registration_info.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Authentication method used to connect to the upstream MCP server. *)
@@ -233,6 +278,16 @@ module List_result_item_error_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cause:string ->
+    ?is_upstream:bool ->
+    ?mcp_code:float ->
+    ?retryable:bool ->
+    ?status_code:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Current sync state of the server *)
@@ -270,6 +325,15 @@ Example: [my-custom-alias]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alias:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -329,6 +393,34 @@ Example: [ready]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_config_summary:List_result_item_auth_config_summary.t ->
+    auth_type:List_result_item_auth_type.t ->
+    ?authentication_status:List_result_item_authentication_status.t ->
+    ?created_at:string ->
+    ?created_by:string ->
+    ?description:string ->
+    ?error:string ->
+    ?error_details:List_result_item_error_details.t ->
+    hostname:string ->
+    id:string ->
+    ?is_shared_oauth_callback_enabled:bool ->
+    ?last_successful_sync:string ->
+    ?last_synced:string ->
+    ?modified_at:string ->
+    ?modified_by:string ->
+    name:string ->
+    ?prompts:Jsont.json list ->
+    ?registered_at:string ->
+    ?secure_web_gateway:bool ->
+    ?status:List_result_item_status.t ->
+    ?tools:Jsont.json list ->
+    ?updated_prompts:List_result_item_updated_prompts_item.t list ->
+    ?updated_tools:List_result_item_updated_prompts_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -392,6 +484,22 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_credentials:string ->
+    auth_type:List_result_item_auth_type.t ->
+    ?client_secret:string ->
+    ?description:string ->
+    hostname:string ->
+    id:string ->
+    ?is_shared_oauth_callback_enabled:bool ->
+    name:string ->
+    ?secure_web_gateway:bool ->
+    ?updated_prompts:List_result_item_updated_prompts_item.t list ->
+    ?updated_tools:List_result_item_updated_prompts_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -451,7 +559,38 @@ Example: [ready]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_config_summary:List_result_item_auth_config_summary.t ->
+    auth_type:List_result_item_auth_type.t ->
+    ?authentication_status:List_result_item_authentication_status.t ->
+    ?created_at:string ->
+    ?created_by:string ->
+    ?description:string ->
+    ?error:string ->
+    ?error_details:List_result_item_error_details.t ->
+    hostname:string ->
+    id:string ->
+    ?is_shared_oauth_callback_enabled:bool ->
+    ?last_successful_sync:string ->
+    ?last_synced:string ->
+    ?modified_at:string ->
+    ?modified_by:string ->
+    name:string ->
+    ?prompts:Jsont.json list ->
+    ?registered_at:string ->
+    ?secure_web_gateway:bool ->
+    ?status:List_result_item_status.t ->
+    ?tools:Jsont.json list ->
+    ?updated_prompts:List_result_item_updated_prompts_item.t list ->
+    ?updated_tools:List_result_item_updated_prompts_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Read_result = Create_result
+(** Response of {!val-read}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -502,7 +641,26 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_credentials:string ->
+    ?client_secret:string ->
+    ?description:string ->
+    ?is_shared_oauth_callback_enabled:bool ->
+    ?name:string ->
+    ?secure_web_gateway:bool ->
+    ?updated_prompts:List_result_item_updated_prompts_item.t list ->
+    ?updated_tools:List_result_item_updated_prompts_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** Type of the [status] member of {!Sync_result.t}. *)
 module Sync_result_status : sig
@@ -533,6 +691,14 @@ module Sync_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error:string ->
+    ?error_details:List_result_item_error_details.t ->
+    ?status:Sync_result_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -598,10 +764,7 @@ Creates a new MCP server for connecting to an upstream MCP endpoint.
 {b Plans:} business, enterprise, free, pro. *)
 
 val read :
-  account_id:string ->
-  id:string ->
-  unit ->
-  Create_result.t Cloudflare_runtime.op
+  account_id:string -> id:string -> unit -> Read_result.t Cloudflare_runtime.op
 (** Read the details of an MCP Server.
 
 Retrieves an MCP server's configuration and capability sync state.
@@ -615,11 +778,11 @@ Retrieves an MCP server's configuration and capability sync state.
 @param id Unique identifier for the MCP server. *)
 
 val update :
-  id:string ->
   account_id:string ->
+  id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update an MCP Server.
 
 Updates an MCP server's configuration and credentials.
@@ -636,7 +799,7 @@ val delete :
   account_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete an MCP Server.
 
 Deletes an MCP server from the account.
@@ -650,7 +813,7 @@ Deletes an MCP server from the account.
 @param id Unique identifier for the MCP server. *)
 
 val sync :
-  id:string -> account_id:string -> unit -> Sync_result.t Cloudflare_runtime.op
+  account_id:string -> id:string -> unit -> Sync_result.t Cloudflare_runtime.op
 (** Sync MCP Server Capabilities.
 
 Syncs an MCP server's capabilities and returns the updated server state, including any connection errors.

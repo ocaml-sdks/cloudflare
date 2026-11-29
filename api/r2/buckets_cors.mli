@@ -41,6 +41,14 @@ module Cors_rule_allowed : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?headers:string list ->
+    methods:Cors_rule_allowed_methods_item.t list ->
+    origins:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Get_result.t}. *)
@@ -62,6 +70,15 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    allowed:Cors_rule_allowed.t ->
+    ?expose_headers:string list ->
+    ?id:string ->
+    ?max_age_seconds:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -70,6 +87,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rules:Cors_rule.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cf-r2-jurisdiction] parameter of {!val-get}. *)
@@ -92,13 +112,16 @@ module Get_cf_r2_jurisdiction : sig
   (** JSON codec. *)
 end
 
+module Update_body = Get_result
+(** Request body of {!val-update}. *)
+
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val get :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
   unit ->
   Get_result.t Cloudflare_runtime.op
@@ -108,17 +131,17 @@ Get the CORS policy for a bucket.
 
 {b Request:} [GET /accounts/{account_id}/r2/buckets/{bucket_name}/cors]
 
-@param bucket_name Name of the bucket.
-
 @param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
 val update :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
-  body:Get_result.t ->
+  body:Update_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Set Bucket CORS Policy.
@@ -127,15 +150,15 @@ Replaces the Cross-Origin Resource Sharing (CORS) rules for an R2 bucket. Rules 
 
 {b Request:} [PUT /accounts/{account_id}/r2/buckets/{bucket_name}/cors]
 
-@param bucket_name Name of the bucket.
-
 @param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
 val delete :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
   unit ->
   unit Cloudflare_runtime.op
@@ -145,8 +168,8 @@ Delete the CORS policy for a bucket.
 
 {b Request:} [DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/cors]
 
-@param bucket_name Name of the bucket.
-
 @param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)

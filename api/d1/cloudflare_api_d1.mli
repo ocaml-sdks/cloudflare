@@ -65,6 +65,19 @@ Example: [xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?file_size:float ->
+    ?jurisdiction:Jurisdiction_nullable.t ->
+    ?name:string ->
+    ?num_tables:float ->
+    ?recommendation_count:int ->
+    ?uuid:string ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [fields] parameter of {!val-list}. *)
@@ -157,6 +170,9 @@ Example: [auto]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:Read_replication_details_for_request_mode.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -179,6 +195,15 @@ Example: [wnam]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?jurisdiction:Jurisdiction.t ->
+    name:string ->
+    ?primary_location_hint:Primary_location_hint.t ->
+    ?read_replication:Read_replication_details_for_request.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The read replication mode for the database. Mode 'auto' denotes that D1 creates replicas and automatically places them around the world. Mode 'disabled' denotes that no database replicas are used. *)
@@ -209,6 +234,9 @@ Example: [auto]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:Read_replication_details_for_response_mode.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The details of the D1 database. *)
@@ -246,6 +274,19 @@ Example: [xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?file_size:float ->
+    ?jurisdiction:Jurisdiction_nullable.t ->
+    ?name:string ->
+    ?num_tables:float ->
+    ?read_replication:Read_replication_details_for_response.t ->
+    ?uuid:string ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [fields] parameter of {!val-get}. *)
@@ -281,6 +322,10 @@ module Database_update_request_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    read_replication:Read_replication_details_for_request.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -292,6 +337,10 @@ module Database_update_partial_request_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?read_replication:Read_replication_details_for_request.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Dump format. [d1] (the default) gives a dump that D1 can import. [sqlite3_cli_only] matches the output of the [sqlite3 .dump] command, including virtual tables such as FTS5 or R*Tree tables, but cannot be imported back into D1. *)
@@ -326,6 +375,15 @@ module Export_body_dump_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?compatibility:Export_body_dump_options_compatibility.t ->
+    ?no_data:bool ->
+    ?no_schema:bool ->
+    ?tables:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-export}. *)
@@ -340,6 +398,14 @@ module Export_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?current_bookmark:string ->
+    ?dump_options:Export_body_dump_options.t ->
+    output_format:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Only present when status = 'complete' *)
@@ -352,6 +418,9 @@ module Export_result_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?filename:string -> ?signed_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Export_result.t}. *)
@@ -388,6 +457,18 @@ module Export_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?at_bookmark:string ->
+    ?error:string ->
+    ?messages:string list ->
+    ?result:Export_result_result.t ->
+    ?status:Export_result_status.t ->
+    ?success:bool ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** init *)
@@ -399,6 +480,9 @@ module Import_body_Init : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : etag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** ingest *)
@@ -411,6 +495,9 @@ module Import_body_Ingest : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : etag:string -> filename:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** poll *)
@@ -422,6 +509,9 @@ module Import_body_Poll : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : current_bookmark:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-import}. *)
@@ -438,6 +528,9 @@ module Import_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : action:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Region location hint of the database instance that handled the query. *)
@@ -470,6 +563,9 @@ module Query_meta_timings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?sql_duration_ms:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Import_result_result.t}. *)
@@ -505,6 +601,22 @@ Example: [EEUR]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?changed_db:bool ->
+    ?changes:float ->
+    ?duration:float ->
+    ?last_row_id:float ->
+    ?rows_read:float ->
+    ?rows_written:float ->
+    ?served_by_colo:string ->
+    ?served_by_primary:bool ->
+    ?served_by_region:Served_by_region.t ->
+    ?size_after:float ->
+    ?timings:Query_meta_timings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Only present when status = 'complete' *)
@@ -519,6 +631,14 @@ module Import_result_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?final_bookmark:string ->
+    ?meta:Query_meta.t ->
+    ?num_queries:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-import}. *)
@@ -542,6 +662,20 @@ module Import_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?at_bookmark:string ->
+    ?error:string ->
+    ?filename:string ->
+    ?messages:string list ->
+    ?result:Import_result_result.t ->
+    ?status:Export_result_status.t ->
+    ?success:bool ->
+    ?type_:string ->
+    ?upload_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single query with or without parameters *)
@@ -557,6 +691,9 @@ Example: [SELECT * FROM myTable WHERE field = ? OR field = ?;]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?params:Jsont.json list -> sql:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Batch_query.t}. *)
@@ -565,6 +702,9 @@ module Batch_query_multiple_queries : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : batch:Single_query.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single query object or a batch query object *)
@@ -572,7 +712,7 @@ module Batch_query : sig
   type t =
     | Single_query of Single_query.t
         (** A single query with or without parameters *)
-    | Batch_query_multiple_queries of Batch_query_multiple_queries.t
+    | Multiple_queries of Batch_query_multiple_queries.t
         (** multiple queries *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -590,6 +730,10 @@ module Query_result_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?meta:Query_meta.t -> ?results:Jsont.json list -> ?success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rows] member of {!Raw_result_response_results.t}. *)
@@ -613,6 +757,13 @@ module Raw_result_response_results : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?columns:string list ->
+    ?rows:Raw_result_response_results_rows_item_item.t list list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-raw}. *)
@@ -625,6 +776,14 @@ module Raw_result_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?meta:Query_meta.t ->
+    ?results:Raw_result_response_results.t ->
+    ?success:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-undelete}. *)
@@ -638,6 +797,9 @@ Example: [my-database]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?new_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

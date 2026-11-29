@@ -14,6 +14,9 @@ module Signature_link_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?link:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -22,6 +25,9 @@ module Iron_clad_contract : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?body:string -> ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [event_type] parameter of {!val-send_signature_event}. *)

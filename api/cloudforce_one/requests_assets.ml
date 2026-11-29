@@ -13,6 +13,8 @@ module Request_asset_list = struct
     |> Jsont.Object.mem "per_page" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.per_page)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~page ~per_page () = { page; per_page }
 end
 
 module Request_asset_item = struct
@@ -42,6 +44,9 @@ module Request_asset_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?description ?file_type ~id ~name () =
+    { created; description; file_type; id; name }
 end
 
 module Request_asset_edit = struct
@@ -53,6 +58,8 @@ module Request_asset_edit = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?source () = { source }
 end
 
 module List_response_properties_assets_items_properties_description = struct
@@ -65,6 +72,8 @@ module List_response_properties_assets_items_properties_description = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module List_response_properties_assets_items_properties_downloadable = struct
@@ -80,6 +89,8 @@ module List_response_properties_assets_items_properties_downloadable = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~type_ () = { description; type_ }
 end
 
 module List_response_properties_assets_items_properties_expires_at = struct
@@ -94,6 +105,8 @@ module List_response_properties_assets_items_properties_expires_at = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~nullable ~type_ () = { nullable; type_ }
 end
 
 module List_response_properties_assets_items_properties_file_size = struct
@@ -106,6 +119,8 @@ module List_response_properties_assets_items_properties_file_size = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module List_response_properties_assets_items_properties_is_cloudflare_team =
@@ -123,6 +138,8 @@ struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~type_ () = { description; type_ }
 end
 
 module
@@ -138,6 +155,8 @@ struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module List_response_properties_assets_items_properties_metadata = struct
@@ -162,6 +181,9 @@ module List_response_properties_assets_items_properties_metadata = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~additional_properties ~nullable ~type_ () =
+    { additional_properties; nullable; type_ }
 end
 
 module List_response_properties_assets_items_properties_tlp = struct
@@ -178,6 +200,8 @@ module List_response_properties_assets_items_properties_tlp = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enum ~type_ () = { enum; type_ }
 end
 
 module List_response_properties_assets_items_properties_uploaded_by = struct
@@ -193,6 +217,8 @@ module List_response_properties_assets_items_properties_uploaded_by = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~type_ () = { description; type_ }
 end
 
 module List_response_properties_assets_items_properties = struct
@@ -295,6 +321,26 @@ module List_response_properties_assets_items_properties = struct
          List_response_properties_assets_items_properties_uploaded_by.jsont
          ~enc:(fun (r : t) -> r.uploaded_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~content_type ~downloadable ~expires_at ~file_name
+      ~file_size ~id ~is_cloudflare_team ~metadata ~origin ~state ~tlp
+      ~uploaded_at ~uploaded_by () =
+    {
+      description;
+      content_type;
+      downloadable;
+      expires_at;
+      file_name;
+      file_size;
+      id;
+      is_cloudflare_team;
+      metadata;
+      origin;
+      state;
+      tlp;
+      uploaded_at;
+      uploaded_by;
+    }
 end
 
 module List_response_properties_assets_items = struct
@@ -312,6 +358,8 @@ module List_response_properties_assets_items = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~properties ~type_ () = { properties; type_ }
 end
 
 module List_response_properties_assets = struct
@@ -325,6 +373,8 @@ module List_response_properties_assets = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~items ~type_ () = { items; type_ }
 end
 
 module List_response_properties = struct
@@ -342,6 +392,8 @@ module List_response_properties = struct
          List_response_properties_assets_items_properties_file_size.jsont
          ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~assets ~count () = { assets; count }
 end
 
 module List_response = struct
@@ -355,6 +407,8 @@ module List_response = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~properties ~type_ () = { properties; type_ }
 end
 
 module List_project_type = struct
@@ -420,6 +474,8 @@ module Upload_response_properties_downloadable = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~type_ () = { description; type_ }
 end
 
 module Upload_response_properties = struct
@@ -507,6 +563,23 @@ module Upload_response_properties = struct
          List_response_properties_assets_items_properties_description.jsont
          ~enc:(fun (r : t) -> r.uploaded_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content_type ~downloadable ~expires_at ~file_name ~file_size ~id
+      ~is_cloudflare_team ~metadata ~origin ~state ~tlp ~uploaded_at () =
+    {
+      content_type;
+      downloadable;
+      expires_at;
+      file_name;
+      file_size;
+      id;
+      is_cloudflare_team;
+      metadata;
+      origin;
+      state;
+      tlp;
+      uploaded_at;
+    }
 end
 
 module Upload_response = struct
@@ -520,6 +593,8 @@ module Upload_response = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~properties ~type_ () = { properties; type_ }
 end
 
 module Upload_body = struct
@@ -542,6 +617,9 @@ module Upload_body = struct
         (match r.file with Some v -> [ ("file", v) ] | None -> []);
         (match r.source with Some v -> [ ("source", v) ] | None -> []);
       ]
+
+  let make ?description ?file ?metadata ?source () =
+    { description; file; metadata; source }
 end
 
 let create ~account_id ~request_id ~body () =

@@ -15,6 +15,8 @@ module Global_warp_override = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disconnect ?timestamp () = { disconnect; timestamp }
 end
 
 module Global_warp_override_request = struct
@@ -30,6 +32,8 @@ module Global_warp_override_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.justification)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~disconnect ?justification () = { disconnect; justification }
 end
 
 let get ~account_id () =

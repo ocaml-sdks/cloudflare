@@ -15,6 +15,8 @@ module Zone_report_totals_bandwidth = struct
     |> Jsont.Object.mem "ingress" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.ingress)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~all ~egress ~ingress () = { all; egress; ingress }
 end
 
 module Zone_report_totals = struct
@@ -25,6 +27,8 @@ module Zone_report_totals = struct
     |> Jsont.Object.mem "bandwidth" Zone_report_totals_bandwidth.jsont
          ~enc:(fun (r : t) -> r.bandwidth)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bandwidth () = { bandwidth }
 end
 
 module Zone_report = struct
@@ -38,6 +42,8 @@ module Zone_report = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~totals ~zone_id () = { totals; zone_id }
 end
 
 let get ?since ?until ?cdn_traffic () =

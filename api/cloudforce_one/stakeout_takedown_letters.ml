@@ -103,6 +103,28 @@ module Generate_body_fields = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trademark_owner)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?discovery_date ?domain ?generation_date ?jurisdiction
+      ?registrant_email ?registrar ?registrar_email ?resolution_by_date
+      ?sender_company ?sender_email ?sender_name ?sender_title ?trademark_name
+      ?trademark_number ?trademark_owner () =
+    {
+      discovery_date;
+      domain;
+      generation_date;
+      jurisdiction;
+      registrant_email;
+      registrar;
+      registrar_email;
+      resolution_by_date;
+      sender_company;
+      sender_email;
+      sender_name;
+      sender_title;
+      trademark_name;
+      trademark_number;
+      trademark_owner;
+    }
 end
 
 module Generate_body_format = struct
@@ -158,6 +180,8 @@ module Generate_body_notice_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain ?query_id ?status () = { domain; query_id; status }
 end
 
 module Generate_body = struct
@@ -189,6 +213,9 @@ module Generate_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.template_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?create_notice ~fields ?format ?notice_params ~template_id () =
+    { create_notice; fields; format; notice_params; template_id }
 end
 
 module Generate_response_notice_match_type = struct
@@ -268,6 +295,19 @@ module Generate_response_notice = struct
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~domain ~id ?match_id ?match_type ?query_id ~status
+      ?updated_at () =
+    {
+      created_at;
+      domain;
+      id;
+      match_id;
+      match_type;
+      query_id;
+      status;
+      updated_at;
+    }
 end
 
 module Generate_response = struct
@@ -289,6 +329,8 @@ module Generate_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notice)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~letter ?letter_id ?notice () = { letter; letter_id; notice }
 end
 
 module List_response_letters_item = struct
@@ -318,6 +360,9 @@ module List_response_letters_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.template_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~id ~letter_type ~takedown_notice_id ~template_id () =
+    { created_at; id; letter_type; takedown_notice_id; template_id }
 end
 
 module List_response = struct
@@ -331,6 +376,8 @@ module List_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.letters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~letters () = { letters }
 end
 
 module Create_body = struct
@@ -345,6 +392,8 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.template_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~fields ~template_id () = { fields; template_id }
 end
 
 module Create_response = struct
@@ -386,7 +435,20 @@ module Create_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.template_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~id ~letter_text ~letter_type ~takedown_notice_id
+      ~template_id () =
+    {
+      created_at;
+      id;
+      letter_text;
+      letter_type;
+      takedown_notice_id;
+      template_id;
+    }
 end
+
+module Get_response = Create_response
 
 let generate ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -439,7 +501,7 @@ let get ~account_id ~notice_id ~letter_id () =
            "/letters/";
            Cloudflare_runtime.path_segment (Stdlib.string_of_int letter_id);
          ])
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
 let delete ~account_id ~notice_id ~letter_id () =
   Cloudflare_runtime.make ~meth:`DELETE

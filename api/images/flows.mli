@@ -13,6 +13,9 @@ module Get_result_flows_item_Provider : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : provider:string -> version:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"provider\"] in {!Get_result_flows_item.t}."]
@@ -23,6 +26,9 @@ module Get_result_flows_item_Custom_transformations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Get_result_flows_item_Custom_trigger_And : sig
@@ -30,6 +36,9 @@ module Get_result_flows_item_Custom_trigger_And : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : triggers:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"and\"] in \
@@ -40,6 +49,9 @@ module Get_result_flows_item_Custom_trigger_Or : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : triggers:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"or\"] in \
@@ -50,6 +62,9 @@ module Get_result_flows_item_Custom_trigger_Path : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : paths:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"path\"] in \
@@ -60,6 +75,9 @@ module Get_result_flows_item_Custom_trigger_Extension : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : extensions:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"extension\"] in \
@@ -70,6 +88,10 @@ module Get_result_flows_item_Custom_trigger_Query_param : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    params:Get_result_flows_item_Custom_transformations_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"query-param\"] in \
@@ -91,6 +113,9 @@ module Get_result_flows_item_Custom_trigger : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Get_result_flows_item_Custom : sig
@@ -102,6 +127,14 @@ module Get_result_flows_item_Custom : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    transformations:Get_result_flows_item_Custom_transformations_item.t list ->
+    trigger:Get_result_flows_item_Custom_trigger.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"custom\"] in {!Get_result_flows_item.t}."]
@@ -122,6 +155,9 @@ module Get_result_flows_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -134,7 +170,21 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    flows:Get_result_flows_item.t list ->
+    version:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Get_result
+(** Request body of {!val-update}. *)
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -151,9 +201,9 @@ Get the current transformation flows configuration for a zone.
 
 val update :
   zone_id:string ->
-  body:Get_result.t ->
+  body:Update_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update transformation flows.
 
 Replace the entire transformation flows configuration for a zone.

@@ -23,6 +23,13 @@ Example: [eyJvcmRlcl9pZCI6MTAwMX0=]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:string ->
+    ?headers:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-records}. *)
@@ -31,6 +38,9 @@ module K2_produce_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : records:K2_produce_record.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

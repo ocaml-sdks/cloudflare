@@ -25,6 +25,10 @@ Example: [2021-04-30]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?first_seen:string -> ?hostname:string -> ?last_seen:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -48,6 +52,15 @@ Example: [20]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?count:float ->
+    ?page:float ->
+    ?per_page:float ->
+    ?reverse_records:Passive_dns_by_ip_reverse_records_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [start_end_params] parameter of {!val-list}. *)
@@ -65,6 +78,9 @@ Example: [2021-04-01]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?end_:string -> ?start:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

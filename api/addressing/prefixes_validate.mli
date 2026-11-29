@@ -134,6 +134,31 @@ Example: [pending]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_id:string ->
+    ?advertised:bool ->
+    ?advertised_modified_at:string ->
+    ?approved:string ->
+    ?asn:int ->
+    ?asn_ownership_validation_state:Asn_ownership_validation_state.t ->
+    ?aspa_validation_state:Aspa_validation_state.t ->
+    ?cidr:string ->
+    ?created_at:string ->
+    ?delegate_loa_creation:bool ->
+    ?description:string ->
+    ?id:string ->
+    ?irr_validation_state:string ->
+    ?loa_document_id:string ->
+    ?modified_at:string ->
+    ?on_demand_enabled:bool ->
+    ?on_demand_locked:bool ->
+    ?ownership_validation_state:string ->
+    ?ownership_validation_token:string ->
+    ?rpki_validation_state:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -141,8 +166,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val create :
-  prefix_id:string ->
   account_id:string ->
+  prefix_id:string ->
   unit ->
   Ipam_prefixes.t Cloudflare_runtime.op
 (** Validate Prefix.
@@ -153,6 +178,6 @@ Triggers a new prefix validation. The checks run asynchronously and include IRR,
 
 {b Accepted API token permissions} (at least one required){b :} Magic Transit Write, IP Prefixes: Write.
 
-@param prefix_id Identifier of an IP Prefix.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param prefix_id Identifier of an IP Prefix. *)

@@ -11,6 +11,8 @@ module Get_bookmark_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bookmark)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bookmark () = { bookmark }
 end
 
 module Time_travel_restore_response = struct
@@ -34,6 +36,9 @@ module Time_travel_restore_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.previous_bookmark)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bookmark ?message ?previous_bookmark () =
+    { bookmark; message; previous_bookmark }
 end
 
 let get_bookmark ~account_id ~database_id ?timestamp () =

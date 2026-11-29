@@ -15,6 +15,8 @@ module Domain_history_categorizations_item_categories_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name () = { id; name }
 end
 
 module Domain_history_categorizations_item = struct
@@ -41,6 +43,8 @@ module Domain_history_categorizations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?categories ?end_ ?start () = { categories; end_; start }
 end
 
 module Domain_history = struct
@@ -60,6 +64,8 @@ module Domain_history = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?categorizations ?domain () = { categorizations; domain }
 end
 
 let get ~account_id ?domain () =

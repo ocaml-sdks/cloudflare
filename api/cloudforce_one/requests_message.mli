@@ -50,6 +50,17 @@ Example: [created]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?after:string ->
+    ?before:string ->
+    page:int ->
+    per_page:int ->
+    ?sort_by:string ->
+    ?sort_order:Request_message_list_sort_order.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -77,6 +88,17 @@ Example: [2022-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    author:string ->
+    content:string ->
+    ?created:string ->
+    id:int ->
+    is_follow_on_request:bool ->
+    updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -90,6 +112,9 @@ Example: [Can you elaborate on the type of DoS that occurred?]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?content:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -30,6 +30,9 @@ module Search_result_results_item = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~article_id ?dataset_id ?event_id ~feed_id ~score ~text () =
+    { article_id; dataset_id; event_id; feed_id; score; text }
 end
 
 module Search_result = struct
@@ -46,6 +49,8 @@ module Search_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~results () = { count; results }
 end
 
 let search ~account_id ~query ?max_results ?feed_id () =

@@ -49,6 +49,19 @@ Example: [1bedc50d-42b3-473c-b108-ff3d10c0d925]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_version:string ->
+    ?colo_name:string ->
+    ?id:string ->
+    ?is_pending_reconnect:bool ->
+    ?opened_at:string ->
+    ?origin_ip:string ->
+    ?uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A client (typically cloudflared) that maintains connections to a Cloudflare data center. *)
@@ -80,6 +93,18 @@ Example: [2022.7.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?arch:string ->
+    ?config_version:int ->
+    ?conns:Schemas_connection.t list ->
+    ?features:string list ->
+    ?id:string ->
+    ?run_at:string ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

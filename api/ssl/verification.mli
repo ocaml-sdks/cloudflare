@@ -119,6 +119,13 @@ Example: [6979be7e4cfc9e5c603e31df7efac9cc60fee82d.comodoca.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?record_name:Verification_info_record_name.t ->
+    ?record_target:Verification_info_record_target.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Method of verification. *)
@@ -172,6 +179,19 @@ Example: [cname]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?brand_check:bool ->
+    ?cert_pack_uuid:string ->
+    certificate_status:Certificate_status.t ->
+    ?signature:Signature_2.t ->
+    ?validation_method:Validation_method_2.t ->
+    ?verification_info:Verification_info.t ->
+    ?verification_status:bool ->
+    ?verification_type:Verification_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -180,6 +200,9 @@ module Ssl_verification_response_collection : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?result:Verification.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** SSL validation method. *)
@@ -212,6 +235,9 @@ Example: [txt]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?validation_method:Validation_method_definition.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-edit}. *)
@@ -229,6 +255,13 @@ Example: [txt]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?status:string ->
+    ?validation_method:Validation_method_definition.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -255,8 +288,8 @@ Get SSL Verification Info for a Zone.
 @param retry Immediately retry SSL Verification. *)
 
 val edit :
-  certificate_pack_id:string ->
   zone_id:string ->
+  certificate_pack_id:string ->
   body:Validation_method_3.t ->
   unit ->
   Edit_result.t Cloudflare_runtime.op
@@ -270,6 +303,6 @@ Update the configured SSL validation method for a Universal SSL certificate pack
 
 {b Plans:} business, enterprise, free, pro.
 
-@param certificate_pack_id Certificate Pack UUID.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param certificate_pack_id Certificate Pack UUID. *)

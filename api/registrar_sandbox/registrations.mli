@@ -27,6 +27,9 @@ module Domain_check_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domains:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provides annual pricing information for a given domain. The API returns all per-year prices as strings to preserve decimal precision.
@@ -53,6 +56,14 @@ Example: [8.57]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    currency:string ->
+    renewal_cost:string ->
+    registration_cost:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Appears only when [registrable] is [false] and explains the result.
@@ -142,6 +153,16 @@ Example: [standard]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?pricing:Pricing_registration.t ->
+    ?reason:Domain_check_result_reason.t ->
+    registrable:bool ->
+    ?tier:Domain_check_result_tier.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the availability check results. *)
@@ -153,6 +174,9 @@ module Check_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domains:Domain_check_result.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Appears only when [registrable] is [false] and explains the advisory search result. Use POST /domain-check for authoritative status.
@@ -242,6 +266,16 @@ Example: [standard]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?pricing:Pricing_registration.t ->
+    ?reason:Domain_search_result_reason.t ->
+    registrable:bool ->
+    ?tier:Domain_search_result_tier.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the search results. *)
@@ -253,6 +287,9 @@ module Search_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domains:Domain_search_result.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Current WHOIS privacy mode for the registration. *)
@@ -347,6 +384,18 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    auto_renew:bool ->
+    created_at:string ->
+    domain_name:string ->
+    ?expires_at:string ->
+    locked:bool ->
+    privacy_mode:Registration_privacy_mode.t ->
+    status:Registration_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [direction] parameter of {!val-list}. *)
@@ -409,6 +458,16 @@ Example: [123 Main St]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    city:string ->
+    country_code:string ->
+    postal_code:string ->
+    state:string ->
+    street:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Postal/mailing information for the contact. The [name] field is the complete contact name in one string. Some registries require a complete personal name, including a family or last name where applicable, but this API does not accept separate first-name and last-name fields for registration contacts. *)
@@ -428,6 +487,14 @@ Example: [Example Inc]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    address:Registration_contact_address.t ->
+    name:string ->
+    ?organization:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contact data for the domain registration. This information is submitted to the domain registry and, depending on extension and privacy settings, may appear in public WHOIS records. *)
@@ -451,6 +518,15 @@ Example: [+1.5555555555]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    email:string ->
+    ?fax:string ->
+    phone:string ->
+    postal_info:Registration_contact_postal_info.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provides contact data for the registration request.
@@ -474,6 +550,15 @@ module Registration_contacts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?administrator:Registration_contact.t ->
+    ?billing:Registration_contact.t ->
+    ?registrant:Registration_contact.t ->
+    ?technical:Registration_contact.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sets the WHOIS privacy mode for the registration. Defaults to [redaction].
@@ -553,6 +638,18 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?acknowledgements:Jsont.json ->
+    ?auto_renew:bool ->
+    ?contact_extensions:Jsont.json ->
+    ?contacts:Registration_contacts.t ->
+    domain_name:string ->
+    ?privacy_mode:Registration_create_request_privacy_mode.t ->
+    ?years:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provides error details when a workflow reaches the [failed] state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error [errors[].code] values in non-2xx responses. Surface [error.message] to the user for context. *)
@@ -570,6 +667,9 @@ Example: [Registry rejected the request.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:string -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [links] member of {!Workflow_status.t}. *)
@@ -587,6 +687,9 @@ Example: [/accounts/{account_id}/registrar/registrations/example.com/registratio
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?resource:string -> self:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Describes the workflow lifecycle state.
@@ -650,6 +753,18 @@ Example: [in_progress]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    completed:bool ->
+    ?context:Jsont.json ->
+    created_at:string ->
+    ?error:Workflow_error.t ->
+    links:Workflow_links.t ->
+    state:Workflow_status_state.t ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request to update an existing domain registration.
@@ -665,6 +780,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?auto_renew:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

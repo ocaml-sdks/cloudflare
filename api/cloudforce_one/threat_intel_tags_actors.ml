@@ -25,6 +25,9 @@ module List_response_pagination = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.total_pages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~page ~page_size ~total_count ~total_pages () =
+    { page; page_size; total_count; total_pages }
 end
 
 module List_response_tags_item_active_duration_annotated_tlp = struct
@@ -80,6 +83,8 @@ module List_response_tags_item_active_duration_annotated = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?tlp ~value () = { tlp; value }
 end
 
 module List_response_tags_item_actor_category_annotated = struct
@@ -103,6 +108,8 @@ module List_response_tags_item_actor_category_annotated = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?confidence ?tlp ~value () = { confidence; tlp; value }
 end
 
 module List_response_tags_item_aliases_item_tlp = struct
@@ -161,6 +168,8 @@ module List_response_tags_item_aliases_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?confidence ?tlp ~value () = { confidence; tlp; value }
 end
 
 module List_response_tags_item_external_references_item = struct
@@ -175,6 +184,8 @@ module List_response_tags_item_external_references_item = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~url () = { description; url }
 end
 
 module List_response_tags_item_external_references_annotated_item = struct
@@ -195,6 +206,8 @@ module List_response_tags_item_external_references_annotated_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?tlp ~value () = { tlp; value }
 end
 
 module List_response_tags_item_origin_country_iso_annotated = struct
@@ -219,6 +232,8 @@ module List_response_tags_item_origin_country_iso_annotated = struct
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?confidence ?tlp ?value () = { confidence; tlp; value }
 end
 
 module List_response_tags_item_priority_annotated = struct
@@ -238,6 +253,8 @@ module List_response_tags_item_priority_annotated = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?tlp ~value () = { tlp; value }
 end
 
 module List_response_tags_item_tlp = struct
@@ -535,6 +552,57 @@ module List_response_tags_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?active_duration ?active_duration_annotated ?actor_category
+      ?actor_category_annotated ?alias_group_names ?alias_group_names_internal
+      ?aliases ?attribution_organization ?attribution_organization_annotated
+      ?category_name ?category_uuid ?confidence ?created_at ?date_of_discovery
+      ?description ?external_reference_links ?external_references
+      ?external_references_annotated ?internal_aliases ?internal_description
+      ?last_seen ?motive ?motive_annotated ?opsec_level ?opsec_level_annotated
+      ?origin_country_iso ?origin_country_iso_annotated ?priority
+      ?priority_annotated ?properties ?sophistication_level
+      ?sophistication_level_annotated ?tlp ?updated_at ~uuid ~value ?version ()
+      =
+    {
+      active_duration;
+      active_duration_annotated;
+      actor_category;
+      actor_category_annotated;
+      alias_group_names;
+      alias_group_names_internal;
+      aliases;
+      attribution_organization;
+      attribution_organization_annotated;
+      category_name;
+      category_uuid;
+      confidence;
+      created_at;
+      date_of_discovery;
+      description;
+      external_reference_links;
+      external_references;
+      external_references_annotated;
+      internal_aliases;
+      internal_description;
+      last_seen;
+      motive;
+      motive_annotated;
+      opsec_level;
+      opsec_level_annotated;
+      origin_country_iso;
+      origin_country_iso_annotated;
+      priority;
+      priority_annotated;
+      properties;
+      sophistication_level;
+      sophistication_level_annotated;
+      tlp;
+      updated_at;
+      uuid;
+      value;
+      version;
+    }
 end
 
 module List_response = struct
@@ -554,6 +622,8 @@ module List_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~pagination ~tags () = { pagination; tags }
 end
 
 module List_filters_item_op = struct
@@ -679,6 +749,8 @@ module List_filters_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ?value () = { field; op; value }
 end
 
 let list ~account_id ?page ?page_size ?value ?filters () =

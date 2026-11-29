@@ -19,6 +19,10 @@ module Plan_properties_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?business:int -> ?enterprise:int -> ?free:int -> ?pro:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The number of tests available per plan. *)
@@ -29,6 +33,9 @@ module Availabilities_quota_quotas_per_plan : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Plan_properties_info.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The number of schedules available per plan. *)
@@ -39,6 +46,9 @@ module Availabilities_quota_schedule_quotas_per_plan : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Plan_properties_info.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [quota] member of {!Availabilities.t}. *)
@@ -64,6 +74,16 @@ Example: [30]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?plan:string ->
+    ?quotas_per_plan:Availabilities_quota_quotas_per_plan.t ->
+    ?remaining_schedules:float ->
+    ?remaining_tests:float ->
+    ?schedule_quotas_per_plan:Availabilities_quota_schedule_quotas_per_plan.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A test region. *)
@@ -113,6 +133,9 @@ Example: [us-central1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?label:string -> ?value:Region.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Available regions. *)
@@ -126,6 +149,15 @@ module Availabilities_regions_per_plan : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?business:Labeled_region.t list ->
+    ?enterprise:Labeled_region.t list ->
+    ?free:Labeled_region.t list ->
+    ?pro:Labeled_region.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -139,6 +171,14 @@ module Availabilities : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?quota:Availabilities_quota.t ->
+    ?regions:Labeled_region.t list ->
+    ?regions_per_plan:Availabilities_regions_per_plan.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

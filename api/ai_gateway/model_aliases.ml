@@ -15,6 +15,8 @@ module List_item_models_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.providers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~model ?providers () = { model; providers }
 end
 
 module List_item_routing_algorithm = struct
@@ -63,6 +65,8 @@ module List_item_routing = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?algorithm ?mode () = { algorithm; mode }
 end
 
 module List_item = struct
@@ -100,6 +104,9 @@ module List_item = struct
     |> Jsont.Object.mem "updated_at" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~gateway_id ~id ~models ~name ?routing ~updated_at () =
+    { created_at; gateway_id; id; models; name; routing; updated_at }
 end
 
 module Create_body = struct
@@ -123,6 +130,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.routing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~models ~name ?routing () = { models; name; routing }
 end
 
 module Create_result = struct
@@ -160,7 +169,15 @@ module Create_result = struct
     |> Jsont.Object.mem "updated_at" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~gateway_id ~id ~models ~name ?routing ~updated_at () =
+    { created_at; gateway_id; id; models; name; routing; updated_at }
 end
+
+module Get_result = Create_result
+module Update_body = Create_body
+module Update_result = Create_result
+module Delete_result = Create_result
 
 let list ~account_id ~gateway_id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
@@ -220,7 +237,7 @@ let get ~account_id ~gateway_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let update ~account_id ~gateway_id ~id ~body () =
@@ -235,10 +252,10 @@ let update ~account_id ~gateway_id ~id ~body () =
            "/model_aliases/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~gateway_id ~id () =
@@ -255,5 +272,5 @@ let delete ~account_id ~gateway_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

@@ -22,6 +22,9 @@ module Fallback_domain = struct
     |> Jsont.Object.mem "suffix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.suffix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?dns_server ~suffix () =
+    { description; dns_server; suffix }
 end
 
 let get ~account_id () =

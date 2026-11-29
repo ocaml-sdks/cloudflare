@@ -55,6 +55,16 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    expires_at:string ->
+    id:string ->
+    scope:List_item_scope.t ->
+    state:List_item_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [state] parameter of {!val-list}. *)

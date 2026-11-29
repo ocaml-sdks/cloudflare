@@ -43,6 +43,18 @@ Example: [app-server-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?address:string ->
+    ?changed:bool ->
+    ?enabled:bool ->
+    ?failure_reason:string ->
+    ?healthy:bool ->
+    ?ip:string ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -59,6 +71,15 @@ module Analytics : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:int ->
+    ?origins:Origin_analytics.t list ->
+    ?pool:Jsont.json ->
+    ?timestamp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

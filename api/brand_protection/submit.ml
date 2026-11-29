@@ -20,6 +20,8 @@ module Url_submit = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.submitted_urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?skipped_urls ?submitted_urls () = { skipped_urls; submitted_urls }
 end
 
 let create ~account_id () =

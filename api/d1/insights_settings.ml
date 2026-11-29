@@ -11,6 +11,8 @@ module Get_result = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.ai_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ai_enabled () = { ai_enabled }
 end
 
 module Update_body = struct
@@ -22,7 +24,11 @@ module Update_body = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.ai_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ai_enabled () = { ai_enabled }
 end
+
+module Update_result = Get_result
 
 let get ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -50,5 +56,5 @@ let update ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()

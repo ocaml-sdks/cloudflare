@@ -37,6 +37,17 @@ Example: [4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    load_balancers:int64 ->
+    max_origins_per_pool:int64 ->
+    minimum_monitor_interval:int64 ->
+    monitors:int64 ->
+    origins:int64 ->
+    pools:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

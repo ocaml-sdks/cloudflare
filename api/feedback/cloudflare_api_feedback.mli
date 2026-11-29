@@ -32,6 +32,16 @@ Example: [friction]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    method_:string ->
+    notes:string ->
+    path:string ->
+    schema_version:int ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-diagnose}. *)
@@ -49,6 +59,15 @@ Example: [2026-11-24T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    instructions:string ->
+    prompt_version:string ->
+    schema_version:int ->
+    submit:Feedback_diagnosis_submit.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [commands] member of {!Feedback_agent.t}. *)
@@ -62,6 +81,15 @@ module Feedback_agent_commands_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    command:string ->
+    ?duration_ms:int ->
+    ?exit_code:int ->
+    ?flags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Feedback_agent.t}. *)
@@ -75,6 +103,9 @@ module Feedback_agent_errors_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?code:string -> ?command:string -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Counts for the task. *)
@@ -88,6 +119,15 @@ module Feedback_agent_stats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?duration_ms:int ->
+    ?retries:int ->
+    ?tool_calls:int ->
+    ?turns:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A report from a coding agent, sent with [cf feedback --input-json] or the MCP server. *)
@@ -107,6 +147,19 @@ module Feedback_agent : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?commands:Feedback_agent_commands_item.t list ->
+    ?docs_urls:string list ->
+    ?errors:Feedback_agent_errors_item.t list ->
+    ?model:string ->
+    ?name:string ->
+    ?repro_steps:string list ->
+    ?stats:Feedback_agent_stats.t ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How the CLI was run. *)
@@ -138,6 +191,10 @@ module Feedback_client_error : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?message:string -> ?stack:string -> ?telemetry_message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How the command ended. *)
@@ -174,6 +231,18 @@ module Feedback_client_last_command : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?args_used:string list ->
+    ?command:string ->
+    ?error_codes:int list ->
+    ?error_type:string ->
+    ?exit_code:int ->
+    ?http_status:int ->
+    ?outcome:Feedback_client_last_command_outcome.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The package manager that installed the CLI. *)
@@ -224,6 +293,26 @@ module Feedback_client : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?agent_detected:string ->
+    ?agent_model_detected:string ->
+    ?arch:string ->
+    ?cli_delegated:bool ->
+    ?cli_mode:Feedback_client_cli_mode.t ->
+    ?cli_version:string ->
+    ?error:Feedback_client_error.t ->
+    ?is_ci:bool ->
+    ?is_interactive:bool ->
+    ?last_command:Feedback_client_last_command.t ->
+    ?node_major:int ->
+    ?os:string ->
+    ?os_release:string ->
+    ?package_manager:Feedback_client_package_manager.t ->
+    ?telemetry_enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How much it got in the way. *)
@@ -323,6 +412,29 @@ Example: [workers]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?actual:string ->
+    ?agent:Feedback_agent.t ->
+    ?attempted:string ->
+    ?client:Feedback_client.t ->
+    ?command:string ->
+    ?expected:string ->
+    ?fields:string Cloudflare_runtime.String_map.t ->
+    ?impact:Feedback_submission_impact.t ->
+    ?message:string ->
+    ?product:string ->
+    ?rating:int ->
+    schema_version:int ->
+    ?sent_at:string ->
+    ?sentiment:Feedback_submission_sentiment.t ->
+    submission_id:string ->
+    ?suggestion:string ->
+    ?task:string ->
+    ?type_:Feedback_submission_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Why the field was not stored as sent. *)
@@ -354,6 +466,10 @@ module Feedback_receipt_ignored_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    path:string -> reason:Feedback_receipt_ignored_item_reason.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-send}. *)
@@ -369,6 +485,15 @@ module Feedback_receipt : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ignored:Feedback_receipt_ignored_item.t list ->
+    ?notices:string list ->
+    status:string ->
+    submission_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -24,6 +24,19 @@ module Get_result_edges_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    relationship_type:string ->
+    source:string ->
+    source_id:string ->
+    source_type:string ->
+    target:string ->
+    target_id:string ->
+    target_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -37,6 +50,14 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    edges:Get_result_edges_item.t list ->
+    ?node:Jsont.json ->
+    nodes:Jsont.json list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -48,6 +48,27 @@ Example: [2021-09-28T15:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?custom_page_html:string ->
+    ?description:string ->
+    ?disable_session_renewal:bool ->
+    ?event_end_time:string ->
+    ?event_start_time:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?new_users_per_minute:int ->
+    ?prequeue_start_time:string ->
+    ?queueing_method:string ->
+    ?session_duration:int ->
+    ?shuffle_at_event_start:bool ->
+    ?suspended:bool ->
+    ?total_active_users:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -55,9 +76,9 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  event_id:string ->
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
+  event_id:string ->
   unit ->
   Event_details_result.t Cloudflare_runtime.op
 (** Preview active event details.

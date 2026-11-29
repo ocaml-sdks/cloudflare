@@ -77,6 +77,21 @@ Example: [us-east-1-vpc]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?created_at:string ->
+    ?deleted_at:string ->
+    ?id:string ->
+    ?network:string ->
+    ?tun_type:Tunnel_type.t ->
+    ?tunnel_id:string ->
+    ?tunnel_name:string ->
+    ?virtual_network_id:string ->
+    ?virtual_network_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -84,8 +99,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val resolve :
-  ip:string ->
   account_id:string ->
+  ip:string ->
   ?virtual_network_id:string ->
   ?default_virtual_network_fallback:bool ->
   unit ->

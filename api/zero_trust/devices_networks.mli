@@ -24,6 +24,9 @@ Example: [b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?sha256:string -> tls_sockaddr:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The configuration object containing information for the WARP client to detect the managed network. *)
@@ -62,6 +65,15 @@ Example: [tls]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:Schemas_config_response.t ->
+    ?name:string ->
+    ?network_id:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Schemas_config_request.t}. *)
@@ -80,6 +92,9 @@ Example: [b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?sha256:string -> tls_sockaddr:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The configuration object containing information for the WARP client to detect the managed network. *)
@@ -112,6 +127,10 @@ Example: [tls]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Schemas_config_request.t -> name:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -135,6 +154,14 @@ Example: [tls]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:Schemas_config_request.t ->
+    ?name:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -165,8 +192,8 @@ Creates a new device managed network.
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
 
 val get :
-  network_id:string ->
   account_id:string ->
+  network_id:string ->
   unit ->
   Device_managed_networks.t Cloudflare_runtime.op
 (** Get device managed network details.
@@ -178,8 +205,8 @@ Fetches details for a single managed network.
 @param network_id API UUID. *)
 
 val update :
-  network_id:string ->
   account_id:string ->
+  network_id:string ->
   body:Update_body.t ->
   unit ->
   Device_managed_networks.t Cloudflare_runtime.op
@@ -194,8 +221,8 @@ Updates a configured device managed network.
 @param network_id API UUID. *)
 
 val delete :
-  network_id:string ->
   account_id:string ->
+  network_id:string ->
   unit ->
   Device_managed_networks.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Delete a device managed network.

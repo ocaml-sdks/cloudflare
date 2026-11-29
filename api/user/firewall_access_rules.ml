@@ -40,6 +40,8 @@ module Ip_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Ipv6_configuration = struct
@@ -51,6 +53,8 @@ module Ipv6_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Cidr_configuration = struct
@@ -62,6 +66,8 @@ module Cidr_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Asn_configuration = struct
@@ -73,6 +79,8 @@ module Asn_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Country_configuration = struct
@@ -84,6 +92,8 @@ module Country_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Configuration = struct
@@ -152,6 +162,8 @@ module Configuration = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~target () = { target }
 end
 
 module Rule = struct
@@ -196,6 +208,10 @@ module Rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(allowed_modes = []) ~configuration ?created_on ?(id = "") ~mode
+      ?modified_on ?notes () =
+    { allowed_modes; configuration; created_on; id; mode; modified_on; notes }
 end
 
 module List_configuration_target = struct
@@ -276,6 +292,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~configuration ~mode ?notes () = { configuration; mode; notes }
 end
 
 module Edit_body = struct
@@ -290,6 +308,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mode ?notes () = { mode; notes }
 end
 
 module Delete_result = struct
@@ -301,6 +321,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ?mode ?configuration_target ?configuration_value ?notes ?match_ ?page

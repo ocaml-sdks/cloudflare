@@ -86,6 +86,20 @@ module Audit_log = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?changed_at ?changed_by ?current_value ?field_changed ?id ?issue_id
+      ?previous_value ?rationale ?zone_id () =
+    {
+      changed_at;
+      changed_by;
+      current_value;
+      field_changed;
+      id;
+      issue_id;
+      previous_value;
+      rationale;
+      zone_id;
+    }
 end
 
 module List_account_or_zone = struct

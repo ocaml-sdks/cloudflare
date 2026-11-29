@@ -74,6 +74,8 @@ module Catalog_compaction_config = struct
     |> Jsont.Object.mem "target_size_mb" Catalog_target_file_size.jsont
          ~enc:(fun (r : t) -> r.target_size_mb)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~state ~target_size_mb () = { state; target_size_mb }
 end
 
 module Snapshot_expiration_config = struct
@@ -96,6 +98,9 @@ module Snapshot_expiration_config = struct
     |> Jsont.Object.mem "state" Catalog_maintenance_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~max_snapshot_age ~min_snapshots_to_keep ~state () =
+    { max_snapshot_age; min_snapshots_to_keep; state }
 end
 
 module Catalog_maintenance_config = struct
@@ -121,6 +126,9 @@ module Catalog_maintenance_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.snapshot_expiration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?compaction ?interval ?snapshot_expiration () =
+    { compaction; interval; snapshot_expiration }
 end
 
 module Catalog_status = struct
@@ -197,6 +205,19 @@ module Catalog = struct
     |> Jsont.Object.mem "status" Catalog_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bucket ?catalog_uri ?credential_status ~id ?jurisdiction
+      ?maintenance_config ~name ~status () =
+    {
+      bucket;
+      catalog_uri;
+      credential_status;
+      id;
+      jurisdiction;
+      maintenance_config;
+      name;
+      status;
+    }
 end
 
 module Catalog_list = struct
@@ -209,6 +230,8 @@ module Catalog_list = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.warehouses)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~warehouses () = { warehouses }
 end
 
 module Catalog_credential_request = struct
@@ -219,6 +242,8 @@ module Catalog_credential_request = struct
     |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~token () = { token }
 end
 
 module Catalog_activation_request = struct
@@ -232,6 +257,8 @@ module Catalog_activation_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.credential)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?credential () = { credential }
 end
 
 module Catalog_activation_response = struct
@@ -248,6 +275,8 @@ module Catalog_activation_response = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?catalog_uri ~id ~name () = { catalog_uri; id; name }
 end
 
 let list ~account_id () =

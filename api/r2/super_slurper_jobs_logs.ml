@@ -93,6 +93,9 @@ module Job_log_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.object_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?job ?log_type ?message ?object_key () =
+    { created_at; job; log_type; message; object_key }
 end
 
 let list ~account_id ~job_id ?limit ?offset () =

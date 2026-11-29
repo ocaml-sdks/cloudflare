@@ -19,6 +19,9 @@ Example: [2021-01-02T02:20:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?expiry:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -36,6 +39,9 @@ Example: [https://upload.imagedelivery.net/FxUufywByo0m2v3xhKSiU8/e22e9e6b-c02b-
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?upload_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

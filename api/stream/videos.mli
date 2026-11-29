@@ -36,6 +36,9 @@ module Input : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?height:int -> ?width:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [playback] member of {!Videos.t}. *)
@@ -53,6 +56,9 @@ Example: [https://customer-m033z5x00ks6nunl.cloudflarestream.com/ea95132c1573241
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?dash:string -> ?hls:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Reports the current status of preview generation. This value is [null] when [encodingMode] is [default]. *)
@@ -93,6 +99,16 @@ module Videos_public_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?channel_link:string ->
+    ?logo:string ->
+    ?media_id:int ->
+    ?share_link:string ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the processing status for all quality levels for a video. *)
@@ -140,6 +156,15 @@ Example: [inprogress]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error_reason_code:string ->
+    ?error_reason_text:string ->
+    ?pct_complete:string ->
+    ?state:Media_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [watermark] member of {!Videos.t}. *)
@@ -187,6 +212,22 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?downloaded_from:string ->
+    ?height:int ->
+    ?name:string ->
+    ?opacity:float ->
+    ?padding:float ->
+    ?position:string ->
+    ?scale:float ->
+    ?size:float ->
+    ?uid:string ->
+    ?width:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -288,6 +329,39 @@ Example: [2014-01-02T02:20:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_origins:string list ->
+    ?clipped_from:string ->
+    ?created:string ->
+    ?creator:string ->
+    ?duration:float ->
+    ?encoding_mode:Encoding_mode.t ->
+    ?input:Input.t ->
+    ?live_input:string ->
+    ?max_duration_seconds:int ->
+    ?max_size_bytes:int64 ->
+    ?meta:Jsont.json ->
+    ?modified:string ->
+    ?playback:Playback.t ->
+    ?preview:string ->
+    ?preview_status:Preview_status.t ->
+    ?public_details:Videos_public_details.t ->
+    ?ready_to_stream:bool ->
+    ?ready_to_stream_at:string ->
+    ?require_signed_ur_ls:bool ->
+    ?scheduled_deletion:string ->
+    ?size:float ->
+    ?status:Media_status.t ->
+    ?thumbnail:string ->
+    ?thumbnail_timestamp_pct:float ->
+    ?uid:string ->
+    ?upload_expiry:string ->
+    ?uploaded:string ->
+    ?watermark:Watermarks.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [watermark] member of {!Video_clip_standard.t}. *)
@@ -301,6 +375,9 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?uid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-clip}. *)
@@ -357,6 +434,24 @@ Example: [https://example.com/myvideo.mp4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_origins:string list ->
+    clipped_from_video_uid:string ->
+    ?creator:string ->
+    end_time_seconds:int ->
+    ?input:string ->
+    ?meta:Jsont.json ->
+    ?name:string ->
+    ?require_signed_ur_ls:bool ->
+    ?scheduled_deletion:string ->
+    start_time_seconds:int ->
+    ?thumbnail_timestamp_pct:float ->
+    ?url:string ->
+    ?watermark:Watermark_at_upload.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Copy upload request. Provide [input] (preferred) or [url] (deprecated). *)
@@ -379,6 +474,15 @@ module Video_update_public_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?channel_link:string ->
+    ?logo:string ->
+    ?share_link:string ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -427,6 +531,21 @@ Example: [2014-01-02T02:20:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_origins:string list ->
+    ?creator:string ->
+    ?max_duration_seconds:int ->
+    ?meta:Jsont.json ->
+    ?public_details:Video_update_public_details.t ->
+    ?require_signed_ur_ls:bool ->
+    ?scheduled_deletion:string ->
+    ?thumbnail_timestamp_pct:float ->
+    ?uid:string ->
+    ?upload_expiry:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -509,6 +628,8 @@ Initiates a video upload using the TUS protocol. On success, the server responds
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
+@param account_id The account identifier tag.
+
 @param tus_resumable Specifies the TUS protocol version. This value must be included in every upload request. Notes: The only supported version of TUS protocol is 1.0.0.
 
 @param upload_creator A user-defined identifier for the media creator.
@@ -516,8 +637,6 @@ Initiates a video upload using the TUS protocol. On success, the server responds
 @param upload_length Indicates the size of the entire upload in bytes. The value must be a non-negative integer.
 
 @param upload_metadata Comma-separated key-value pairs following the TUS protocol specification. Values are Base-64 encoded. Supported keys: [name], [requiresignedurls], [allowedorigins], [thumbnailtimestamppct], [watermark], [scheduleddeletion], [maxdurationseconds], [encodingmode]. [encodingmode] accepts [default] or [previewFirst].
-
-@param account_id The account identifier tag.
 
 @param direct_user Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients. *)
 
@@ -555,8 +674,8 @@ Uploads a video to Stream from a provided URL.
 @param upload_creator A user-defined identifier for the media creator. *)
 
 val get :
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
   unit ->
   Videos.t Cloudflare_runtime.op
 (** Retrieve video details.
@@ -567,13 +686,13 @@ Fetches details for a single video.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
 
-@param identifier A Cloudflare-generated unique identifier for a media item.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
 
 val edit :
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
   body:Video_update.t ->
   unit ->
   Videos.t Cloudflare_runtime.op
@@ -583,12 +702,12 @@ Edit details for a single video.
 
 {b Request:} [POST /accounts/{account_id}/stream/{identifier}]
 
-@param identifier A Cloudflare-generated unique identifier for a media item.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
 
 val delete :
-  identifier:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> identifier:string -> unit -> unit Cloudflare_runtime.op
 (** Delete video.
 
 Deletes a video and its copies from Cloudflare Stream.
@@ -597,12 +716,12 @@ Deletes a video and its copies from Cloudflare Stream.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
-@param identifier A Cloudflare-generated unique identifier for a media item.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
 
 val embed :
-  identifier:string -> account_id:string -> unit -> string Cloudflare_runtime.op
+  account_id:string -> identifier:string -> unit -> string Cloudflare_runtime.op
 (** Deprecated: Retrieve legacy embed code HTML.
 
 Fetches the legacy HTML code snippet to embed a video in a web page delivered through Cloudflare. On success, returns an HTML fragment for use on web pages to display a video. On failure, returns a JSON response body.
@@ -611,9 +730,9 @@ Fetches the legacy HTML code snippet to embed a video in a web page delivered th
 
 {b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
 
-@param identifier A Cloudflare-generated unique identifier for a media item.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
 
 (** {1 Subgroups} *)
 

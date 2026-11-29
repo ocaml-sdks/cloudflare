@@ -14,6 +14,9 @@ module Environment_position : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?after:string -> ?before:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [environments] member of {!Environments_result.t}. *)
@@ -30,6 +33,18 @@ module Environment : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    expression:string ->
+    ?http_application_id:string ->
+    ?locked_on_deployment:bool ->
+    name:string ->
+    position:Environment_position.t ->
+    ref:string ->
+    ?version:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -38,6 +53,9 @@ module Environments_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : environments:Environment.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -46,6 +64,9 @@ module Environments_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : environments:Environment.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

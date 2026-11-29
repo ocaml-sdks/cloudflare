@@ -23,6 +23,9 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> ?ns_set:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

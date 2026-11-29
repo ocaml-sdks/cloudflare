@@ -35,6 +35,16 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?all:int64 ->
+    ?allow:int64 ->
+    ?ban:int64 ->
+    ?error:int64 ->
+    ?simulate:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Action counters for a single colo. *)
@@ -46,6 +56,9 @@ module Rate_limit_analytics_colo_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : actions:Rate_limit_analytics_action_counters.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Action totals and per-colo action counts for a particular rule. *)
@@ -63,6 +76,14 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:Rate_limit_analytics_action_counters.t ->
+    colos:Rate_limit_analytics_colo_entry.t Cloudflare_runtime.String_map.t ->
+    versions:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Analytics data for a single time segment. *)
@@ -77,6 +98,14 @@ module Rate_limit_analytics_timeseries_point : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    rules:Rate_limit_analytics_rule_rollup.t Cloudflare_runtime.String_map.t ->
+    since:string ->
+    until:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Rate limiting analytics for a zone. *)
@@ -105,6 +134,17 @@ Example: [123]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    labels:string Cloudflare_runtime.String_map.t ->
+    since:string ->
+    time_delta:int ->
+    timeseries:Rate_limit_analytics_timeseries_point.t list ->
+    until:string ->
+    ?zone_id:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

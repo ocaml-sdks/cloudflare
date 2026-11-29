@@ -18,6 +18,9 @@ module Port : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?number:float -> ?proto:string -> ?status:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_banners}. *)
@@ -26,7 +29,13 @@ module Get_banners_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : v1_1_1_1:Port.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Get_banners_result
+(** Response of {!val-get}. *)
 
 (** {1 Operations}
 
@@ -51,7 +60,7 @@ val get :
   account_id:string ->
   config_id:string ->
   unit ->
-  Get_banners_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get the Latest Scan Result.
 
 Retrieves the latest scan results for a Cloudforce One scan configuration, including discovered open ports.

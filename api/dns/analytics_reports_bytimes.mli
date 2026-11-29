@@ -17,6 +17,9 @@ module Report_bytime_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : metrics:float list list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Unit of time to group data by. *)
@@ -83,6 +86,19 @@ Example: [hour]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dimensions:string list ->
+    ?filters:string ->
+    limit:int ->
+    metrics:string list ->
+    since:string ->
+    ?sort:string list ->
+    until:string ->
+    time_delta:Time_delta.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -109,6 +125,19 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Report_bytime_data_item.t list ->
+    data_lag:float ->
+    max:Jsont.json ->
+    min:Jsont.json ->
+    query:Report_bytime_query.t ->
+    rows:float ->
+    totals:Jsont.json ->
+    time_intervals:string list list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -88,6 +88,19 @@ module Custom_trust_store = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate ?(expires_on = "") ?(id = "") ?(issuer = "")
+      ?(signature = "") ~status ?updated_at ?(uploaded_on = "") () =
+    {
+      certificate;
+      expires_on;
+      id;
+      issuer;
+      signature;
+      status;
+      updated_at;
+      uploaded_on;
+    }
 end
 
 module Create_body = struct
@@ -99,6 +112,8 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.certificate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate () = { certificate }
 end
 
 module Delete_result = struct
@@ -110,6 +125,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~zone_id ?page ?per_page ?limit ?offset () =
@@ -157,7 +174,7 @@ let create ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Custom_trust_store.jsont))
     ()
 
-let get ~custom_origin_trust_store_id ~zone_id () =
+let get ~zone_id ~custom_origin_trust_store_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -173,7 +190,7 @@ let get ~custom_origin_trust_store_id ~zone_id () =
          (Cloudflare_runtime.result_jsont Custom_trust_store.jsont))
     ()
 
-let delete ~custom_origin_trust_store_id ~zone_id () =
+let delete ~zone_id ~custom_origin_trust_store_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

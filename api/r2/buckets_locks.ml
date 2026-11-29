@@ -11,6 +11,8 @@ module Lock_rule_age_condition = struct
     |> Jsont.Object.mem "maxAgeSeconds" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.max_age_seconds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~max_age_seconds () = { max_age_seconds }
 end
 
 module Lock_rule_date_condition = struct
@@ -21,6 +23,8 @@ module Lock_rule_date_condition = struct
     |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~date () = { date }
 end
 
 module Bucket_lock_rule_condition = struct
@@ -77,6 +81,8 @@ module Bucket_lock_rule_condition = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Bucket_lock_rule = struct
@@ -100,6 +106,9 @@ module Bucket_lock_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~condition ~enabled ~id ?prefix () =
+    { condition; enabled; id; prefix }
 end
 
 module Bucket_lock_rule_config = struct
@@ -112,6 +121,8 @@ module Bucket_lock_rule_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?rules () = { rules }
 end
 
 module Get_cf_r2_jurisdiction = struct
@@ -148,9 +159,11 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?rules () = { rules }
 end
 
-let get ~bucket_name ~account_id ?cf_r2_jurisdiction () =
+let get ~account_id ~bucket_name ?cf_r2_jurisdiction () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -172,7 +185,7 @@ let get ~bucket_name ~account_id ?cf_r2_jurisdiction () =
          (Cloudflare_runtime.result_jsont Bucket_lock_rule_config.jsont))
     ()
 
-let update ~bucket_name ~account_id ?cf_r2_jurisdiction ~body () =
+let update ~account_id ~bucket_name ?cf_r2_jurisdiction ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -194,7 +207,7 @@ let update ~bucket_name ~account_id ?cf_r2_jurisdiction ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
 
-let delete ~bucket_name ~account_id ?cf_r2_jurisdiction () =
+let delete ~account_id ~bucket_name ?cf_r2_jurisdiction () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

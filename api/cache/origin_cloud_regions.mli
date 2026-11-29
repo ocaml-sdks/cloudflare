@@ -47,6 +47,15 @@ Example: [aws]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?modified_on:string ->
+    origin_ip:string ->
+    region:string ->
+    vendor:Origin_cloud_region_entry_vendor.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response result for a list of origin cloud region mappings. *)
@@ -62,6 +71,15 @@ module Origin_cloud_regions_list_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    editable:bool ->
+    id:string ->
+    ?modified_on:string ->
+    value:Origin_cloud_region_entry.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Cloud vendor hosting the origin. Must be one of the supported vendors. *)
@@ -102,6 +120,14 @@ Example: [aws]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ip:string ->
+    region:string ->
+    vendor:Origin_cloud_region_request_vendor.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response result for a single origin cloud region mapping. *)
@@ -117,6 +143,15 @@ module Origin_cloud_region_single_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    editable:bool ->
+    id:string ->
+    ?modified_on:string ->
+    value:Origin_cloud_region_entry.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Result for a single item in a batch operation. *)
@@ -140,6 +175,15 @@ Example: [aws]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error:string ->
+    origin_ip:string ->
+    ?region:string ->
+    ?vendor:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Origin_cloud_region_batch_result.t}. *)
@@ -153,6 +197,13 @@ module Origin_cloud_region_batch_result_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    failed:Origin_cloud_region_batch_item_result.t list ->
+    succeeded:Origin_cloud_region_batch_item_result.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response result for a batch origin cloud region operation. *)
@@ -168,6 +219,15 @@ module Origin_cloud_region_batch_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    editable:bool ->
+    id:string ->
+    ?modified_on:string ->
+    value:Origin_cloud_region_batch_result_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single supported cloud region with associated Tiered Cache upper-tier colocations. *)
@@ -187,6 +247,9 @@ Example: [us-east-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> upper_tier_colos:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Cloud vendors and their supported regions for origin cloud region mappings. *)
@@ -200,6 +263,13 @@ module Supported_cloud_regions_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    obtained_codes:bool ->
+    vendors:Supported_cloud_region.t list Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single origin IP-to-cloud-region mapping. *)
@@ -222,6 +292,15 @@ Example: [aws]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?modified_on:string ->
+    origin_ip:string ->
+    region:string ->
+    vendor:Origin_cloud_region_entry_vendor.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for creating or replacing an origin cloud region mapping. *)
@@ -243,6 +322,14 @@ Example: [aws]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    origin_ip:string ->
+    region:string ->
+    vendor:Origin_cloud_region_request_vendor.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Result for a single item in a batch operation. *)
@@ -266,6 +353,15 @@ Example: [aws]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error:string ->
+    origin_ip:string ->
+    ?region:string ->
+    ?vendor:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response result for a batch origin cloud region operation. *)
@@ -279,6 +375,13 @@ module Origin_cloud_region_v2_batch_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    failed:Origin_cloud_region_v2_batch_item_result.t list ->
+    succeeded:Origin_cloud_region_v2_batch_item_result.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response result for a delete operation. Identifies the deleted mapping. *)
@@ -292,6 +395,9 @@ Example: [192.0.2.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : origin_ip:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

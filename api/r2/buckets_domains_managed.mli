@@ -19,6 +19,9 @@ module Managed_domain_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : bucket_id:string -> domain:string -> enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cf-r2-jurisdiction] parameter of {!val-get}. *)
@@ -50,6 +53,9 @@ module Edit_managed_domain_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

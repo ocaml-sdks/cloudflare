@@ -11,6 +11,8 @@ module Edit_body_Terminate = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rollback)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?rollback () = { rollback }
 end
 
 module Edit_body_Restart_from_type = struct
@@ -52,6 +54,8 @@ module Edit_body_Restart_from = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count ~name ?type_ () = { count; name; type_ }
 end
 
 module Edit_body_Restart = struct
@@ -63,6 +67,8 @@ module Edit_body_Restart = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?from () = { from }
 end
 
 module Edit_body = struct
@@ -128,6 +134,8 @@ module Edit_body = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~status () = { status }
 end
 
 module Edit_result_status = struct
@@ -183,9 +191,11 @@ module Edit_result = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status ~timestamp () = { status; timestamp }
 end
 
-let edit ~workflow_name ~instance_id ~account_id ~body () =
+let edit ~account_id ~workflow_name ~instance_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""

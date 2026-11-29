@@ -18,6 +18,9 @@ module Post_data : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?domain:string -> ?hash:string -> ?sig_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-post_verify}. *)
@@ -26,6 +29,9 @@ module Http_status : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?status:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [template_spec] member of {!Needed_by_stratus.t}. *)
@@ -38,6 +44,10 @@ module Template_spec : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_tags:string list -> ?proxied:bool -> ?status:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_provider_configuration}. *)
@@ -50,6 +60,14 @@ module Needed_by_stratus : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?logo:string ->
+    ?template:Jsont.json ->
+    ?template_spec:Template_spec.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

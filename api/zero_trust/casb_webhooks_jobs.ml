@@ -18,6 +18,9 @@ module Create_webhook_jobs_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.webhook_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~finding_instance_ids ~webhook_ids () =
+    { finding_instance_ids; webhook_ids }
 end
 
 module Webhook_job_failure_reason_enum = struct
@@ -57,6 +60,8 @@ module Webhook_job_parameters = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.finding_instance_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~finding_instance_id () = { finding_instance_id }
 end
 
 module Webhook_job_status_enum = struct
@@ -178,6 +183,24 @@ module Webhook_job = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.webhook_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asset_data ~created_at ?failure_details ?failure_reason ~id
+      ~integration_id ~last_updated_at ~parameters ~status ~triggered_by_actor
+      ~triggered_by_id ~webhook_id () =
+    {
+      asset_data;
+      created_at;
+      failure_details;
+      failure_reason;
+      id;
+      integration_id;
+      last_updated_at;
+      parameters;
+      status;
+      triggered_by_actor;
+      triggered_by_id;
+      webhook_id;
+    }
 end
 
 module Webhook_job_failure = struct
@@ -196,6 +219,9 @@ module Webhook_job_failure = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.webhook_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~error ~finding_instance_id ~webhook_id () =
+    { error; finding_instance_id; webhook_id }
 end
 
 module Create_result = struct
@@ -213,6 +239,8 @@ module Create_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.failed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~failed () = { created; failed }
 end
 
 let create ~account_id ~body () =

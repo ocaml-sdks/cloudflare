@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-let delete ~user_id ~account_id ~authenticator_id () =
+let delete ~account_id ~user_id ~authenticator_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

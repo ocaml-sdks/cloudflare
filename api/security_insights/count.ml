@@ -15,6 +15,8 @@ module By_class_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count ?value () = { count; value }
 end
 
 module By_class_account_or_zone = struct
@@ -112,6 +114,8 @@ module By_partner_result = struct
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count () = { count }
 end
 
 let by_class ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class

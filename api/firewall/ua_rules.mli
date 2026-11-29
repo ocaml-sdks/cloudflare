@@ -23,6 +23,9 @@ Example: [Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1)]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?target:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The action to apply to a matched request. *)
@@ -65,6 +68,15 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    configuration:Ua_configuration.t ->
+    ?description:string ->
+    mode:Schemas_mode.t ->
+    ?paused:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -78,6 +90,9 @@ module Create_result : sig
   (** JSON codec. *)
 end
 
+module Get_result = Create_result
+(** Response of {!val-get}. *)
+
 (** An IP address configuration. *)
 module Ip_configuration : sig
   type t = {
@@ -89,6 +104,9 @@ Example: [198.51.100.4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An IPv6 address configuration. *)
@@ -102,6 +120,9 @@ Example: [2001:DB8:100::CF]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An IP address range configuration. *)
@@ -115,6 +136,9 @@ Example: [198.51.100.4/16]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An ASN configuration. *)
@@ -127,6 +151,9 @@ Example: [AS12345]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A country configuration. *)
@@ -140,6 +167,9 @@ Example: [US]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The rule configuration. *)
@@ -158,6 +188,9 @@ module Configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : target:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -184,7 +217,23 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    configuration:Configuration.t ->
+    ?description:string ->
+    ?id:string ->
+    mode:Schemas_mode.t ->
+    ?paused:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -239,10 +288,10 @@ Creates a new User Agent Blocking rule in a zone.
 @param zone_id Defines an identifier. *)
 
 val get :
-  ua_rule_id:string ->
   zone_id:string ->
+  ua_rule_id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get a User Agent Blocking rule.
 
 Fetches the details of a User Agent Blocking rule.
@@ -253,16 +302,16 @@ Fetches the details of a User Agent Blocking rule.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param ua_rule_id The unique identifier of the User Agent Blocking rule.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param ua_rule_id The unique identifier of the User Agent Blocking rule. *)
 
 val update :
-  ua_rule_id:string ->
   zone_id:string ->
+  ua_rule_id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update a User Agent Blocking rule.
 
 Updates an existing User Agent Blocking rule.
@@ -273,15 +322,15 @@ Updates an existing User Agent Blocking rule.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param ua_rule_id The unique identifier of the User Agent Blocking rule.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param ua_rule_id The unique identifier of the User Agent Blocking rule. *)
 
 val delete :
-  ua_rule_id:string ->
   zone_id:string ->
+  ua_rule_id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete a User Agent Blocking rule.
 
 Deletes an existing User Agent Blocking rule.
@@ -292,6 +341,6 @@ Deletes an existing User Agent Blocking rule.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param ua_rule_id The unique identifier of the User Agent Blocking rule.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param ua_rule_id The unique identifier of the User Agent Blocking rule. *)

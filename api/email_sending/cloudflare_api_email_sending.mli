@@ -44,6 +44,16 @@ Example: [[]]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    delivered:string list ->
+    message_id:string ->
+    permanent_bounces:string list ->
+    queued:string list ->
+    suppressed_recipients:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-send_raw}. *)
@@ -64,6 +74,10 @@ Example: [From: sender@example.com  To: recipient@example.com  Subject: Hello  C
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    from:string -> mime_message:string -> recipients:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

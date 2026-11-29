@@ -19,6 +19,9 @@ Example: [block]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?action:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify the type of content list entry to block. *)
@@ -63,6 +66,17 @@ Example: [cid]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    ?created_on:string ->
+    ?description:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?type_:Content_list_entry_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -76,6 +90,9 @@ Example: [block]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : action:string -> entries:Content_list_entry.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -83,8 +100,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  identifier:string ->
   zone_id:string ->
+  identifier:string ->
   unit ->
   Content_list_details.t Cloudflare_runtime.op
 (** IPFS Universal Path Gateway Content List Details.
@@ -97,13 +114,13 @@ Retrieves the IPFS Universal Path Gateway content list configuration for a Web3 
 
 {b Plans:} enterprise.
 
-@param identifier Specify the identifier of the hostname.
+@param zone_id Specify the identifier of the hostname.
 
-@param zone_id Specify the identifier of the hostname. *)
+@param identifier Specify the identifier of the hostname. *)
 
 val update :
-  identifier:string ->
   zone_id:string ->
+  identifier:string ->
   body:Content_list_update_request.t ->
   unit ->
   Content_list_details.t Cloudflare_runtime.op
@@ -117,9 +134,9 @@ Updates the IPFS Universal Path Gateway content list for a Web3 hostname.
 
 {b Plans:} enterprise.
 
-@param identifier Specify the identifier of the hostname.
+@param zone_id Specify the identifier of the hostname.
 
-@param zone_id Specify the identifier of the hostname. *)
+@param identifier Specify the identifier of the hostname. *)
 
 (** {1 Subgroups} *)
 

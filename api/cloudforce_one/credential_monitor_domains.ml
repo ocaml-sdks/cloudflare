@@ -16,6 +16,8 @@ module List_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~domain ~id () = { created_at; domain; id }
 end
 
 module Create_body = struct
@@ -26,6 +28,8 @@ module Create_body = struct
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain () = { domain }
 end
 
 module Create_result = struct
@@ -38,6 +42,8 @@ module Create_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain ~id () = { domain; id }
 end
 
 module Delete_result = struct
@@ -53,6 +59,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deleted ~domain ~id () = { deleted; domain; id }
 end
 
 let list ~account_id ?page ?per_page () =

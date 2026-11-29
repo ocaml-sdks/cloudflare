@@ -26,6 +26,9 @@ Example: [My Device]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?client_version:string -> id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The device settings profile assigned to this registration. *)
@@ -47,6 +50,16 @@ Example: [2025-02-14T13:17:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default:bool ->
+    deleted:bool ->
+    id:string ->
+    name:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The registration client type, derived from device_type. *)
@@ -85,6 +98,9 @@ Example: [John Appleseed]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?email:string -> ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A WARP configuration tied to a single user. Multiple registrations can be created from a single WARP device. *)
@@ -145,6 +161,26 @@ Example: [2606:4700:0cf1:1000::1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?deleted_at:string ->
+    device:Registration_device_details.t ->
+    id:string ->
+    key:string ->
+    ?key_type:string ->
+    last_seen_at:string ->
+    ?policy:Policy_summary.t ->
+    registration_type:Registration_type.t ->
+    ?revoked_at:string ->
+    ?tunnel_type:string ->
+    updated_at:string ->
+    ?user:User.t ->
+    ?virtual_ipv4:string ->
+    ?virtual_ipv6:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] parameter of {!val-list}. *)
@@ -295,8 +331,8 @@ Unrevokes a list of WARP registrations.
 @param id A list of registration IDs to unrevoke. *)
 
 val get :
-  registration_id:string ->
   account_id:string ->
+  registration_id:string ->
   ?include_:string ->
   unit ->
   Registration.t Cloudflare_runtime.op
@@ -309,8 +345,8 @@ val get :
    be included in the registration response. Supported values are: \"policy\"."]
 
 val delete :
-  registration_id:string ->
   account_id:string ->
+  registration_id:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete registration.

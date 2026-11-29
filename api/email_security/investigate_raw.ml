@@ -10,6 +10,8 @@ module Message_raw = struct
     |> Jsont.Object.mem "raw" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.raw)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~raw () = { raw }
 end
 
 let get ~account_id ~investigate_id () =

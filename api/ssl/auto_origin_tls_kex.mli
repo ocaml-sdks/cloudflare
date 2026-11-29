@@ -24,6 +24,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> ?id:string -> ?modified_on:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Update enablement of Auto-Origin TLS KEX selection. *)
@@ -37,6 +40,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

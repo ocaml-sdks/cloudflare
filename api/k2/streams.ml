@@ -12,6 +12,8 @@ module K2_stream_cors_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?origins () = { origins }
 end
 
 module K2_stream_http_input = struct
@@ -33,6 +35,8 @@ module K2_stream_http_input = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authentication ?cors ~enabled () = { authentication; cors; enabled }
 end
 
 module K2_stream_worker_binding_input = struct
@@ -44,6 +48,8 @@ module K2_stream_worker_binding_input = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
 module K2_stream = struct
@@ -100,6 +106,19 @@ module K2_stream = struct
     |> Jsont.Object.mem "worker_binding" K2_stream_worker_binding_input.jsont
          ~enc:(fun (r : t) -> r.worker_binding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~endpoint ~http ~id ~modified_at ~name ~retention_seconds
+      ~worker_binding () =
+    {
+      created_at;
+      endpoint;
+      http;
+      id;
+      modified_at;
+      name;
+      retention_seconds;
+      worker_binding;
+    }
 end
 
 module Create_k2_stream_request = struct
@@ -127,6 +146,9 @@ module Create_k2_stream_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.worker_binding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?http ~name ?retention_seconds ?worker_binding () =
+    { http; name; retention_seconds; worker_binding }
 end
 
 module Update_k2_stream_request = struct
@@ -151,6 +173,9 @@ module Update_k2_stream_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.worker_binding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?http ?retention_seconds ?worker_binding () =
+    { http; retention_seconds; worker_binding }
 end
 
 let list ~account_id ?name ?page ?per_page () =

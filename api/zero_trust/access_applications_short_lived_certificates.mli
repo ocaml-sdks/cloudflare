@@ -25,6 +25,9 @@ Example: [7eddae4619b50ab1361ba8ae9bd72269a432fea041529ed9]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?aud:string -> ?id:string -> ?public_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)
@@ -55,6 +58,9 @@ Example: [7eddae4619b50ab1361ba8ae9bd72269a432fea041529ed9]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -84,8 +90,8 @@ Lists short-lived certificate CAs and their public keys.
 
 val get :
   account_or_zone:List_account_or_zone.t ->
-  app_id:string ->
   account_or_zone_id:string ->
+  app_id:string ->
   unit ->
   Ca.t Cloudflare_runtime.op
 (** Get a short-lived certificate CA.
@@ -96,14 +102,14 @@ Fetches a short-lived certificate CA and its public key.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param app_id UUID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param app_id UUID. *)
 
 val create :
   account_or_zone:List_account_or_zone.t ->
-  app_id:string ->
   account_or_zone_id:string ->
+  app_id:string ->
   unit ->
   Ca.t Cloudflare_runtime.op
 (** Create a short-lived certificate CA.
@@ -114,14 +120,14 @@ Generates a new short-lived certificate CA and public key.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param app_id UUID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param app_id UUID. *)
 
 val delete :
   account_or_zone:List_account_or_zone.t ->
-  app_id:string ->
   account_or_zone_id:string ->
+  app_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete a short-lived certificate CA.
@@ -132,6 +138,6 @@ Deletes a short-lived certificate CA.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param app_id UUID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param app_id UUID. *)

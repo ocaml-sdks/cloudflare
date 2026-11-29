@@ -45,15 +45,19 @@ module Captions = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?generated ?label ?language ?status () =
+    { generated; label; language; status }
 end
 
 module Upload_body = struct
   type t = { file : Cloudflare_runtime.Multipart.file }
 
   let to_parts (r : t) = Stdlib.List.concat [ [ ("file", r.file) ] ]
+  let make ~file () = { file }
 end
 
-let get ~language ~identifier ~account_id () =
+let get ~account_id ~identifier ~language () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -69,7 +73,7 @@ let get ~language ~identifier ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Captions.jsont))
     ()
 
-let upload ~language ~identifier ~account_id ~body () =
+let upload ~account_id ~identifier ~language ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -86,7 +90,7 @@ let upload ~language ~identifier ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Captions.jsont))
     ()
 
-let delete ~language ~identifier ~account_id () =
+let delete ~account_id ~identifier ~language () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -103,7 +107,7 @@ let delete ~language ~identifier ~account_id () =
          (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
     ()
 
-let generate ~language ~identifier ~account_id () =
+let generate ~account_id ~identifier ~language () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

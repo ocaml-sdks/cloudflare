@@ -51,6 +51,9 @@ module Organization = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name ?permissions ?roles ?status () =
+    { id; name; permissions; roles; status }
 end
 
 module Get_result = struct
@@ -156,6 +159,28 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zipcode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?betas ?country ?(email = "") ?first_name ?has_business_zones
+      ?has_enterprise_zones ?has_pro_zones ?(id = "") ?last_name ?organizations
+      ?suspended ?telephone ?two_factor_authentication_enabled
+      ?two_factor_authentication_locked ?zipcode () =
+    {
+      betas;
+      country;
+      email;
+      first_name;
+      has_business_zones;
+      has_enterprise_zones;
+      has_pro_zones;
+      id;
+      last_name;
+      organizations;
+      suspended;
+      telephone;
+      two_factor_authentication_enabled;
+      two_factor_authentication_locked;
+      zipcode;
+    }
 end
 
 module Edit_body = struct
@@ -187,7 +212,12 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zipcode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?country ?first_name ?last_name ?telephone ?zipcode () =
+    { country; first_name; last_name; telephone; zipcode }
 end
+
+module Edit_result = Get_result
 
 let get () =
   Cloudflare_runtime.make ~meth:`GET
@@ -203,7 +233,7 @@ let edit ~body () =
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()
 
 (** {1 Subgroups} *)

@@ -29,6 +29,9 @@ Example: [{{#waitTimeKnown}} {{waitTime}} mins {{/waitTimeKnown}} {{^waitTimeKno
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : custom_html:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-preview}. *)
@@ -42,6 +45,9 @@ Example: [http://waitingrooms.dev/preview/35af8c12-6d68-4608-babb-b53435a5ddfb].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?preview_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

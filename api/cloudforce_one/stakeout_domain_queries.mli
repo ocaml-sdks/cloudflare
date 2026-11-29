@@ -14,6 +14,9 @@ module Create_body_string_matches_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : pattern:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -34,7 +37,22 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?max_time:string ->
+    ?min_time:string ->
+    ?scan:bool ->
+    ?scan_matches:bool ->
+    ?search_lookback:bool ->
+    string_matches:Create_body_string_matches_item.t list ->
+    tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -53,7 +71,7 @@ Creates a saved domain query that matches domain names against your brand patter
 val update :
   account_id:string ->
   query_id:string ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
   unit Cloudflare_runtime.op
 (** Update domain query.

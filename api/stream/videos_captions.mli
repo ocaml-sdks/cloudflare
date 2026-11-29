@@ -46,6 +46,15 @@ Example: [tr]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?generated:bool ->
+    ?label:string ->
+    ?language:string ->
+    ?status:Caption_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -53,8 +62,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
   unit ->
   Captions.t list Cloudflare_runtime.op
 (** List captions or subtitles.
@@ -65,9 +74,9 @@ Lists the available captions or subtitles for a specific video.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
 
-@param identifier A Cloudflare-generated unique identifier for a media item.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
 
 (** {1 Subgroups} *)
 

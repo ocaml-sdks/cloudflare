@@ -12,6 +12,8 @@ module Adaptive_routing = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.failover_across_pools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?failover_across_pools () = { failover_across_pools }
 end
 
 module Location_strategy_mode = struct
@@ -71,6 +73,8 @@ module Location_strategy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.prefer_ecs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mode ?prefer_ecs () = { mode; prefer_ecs }
 end
 
 module Fixed_response = struct
@@ -98,6 +102,9 @@ module Fixed_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status_code)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content_type ?location ?message_body ?status_code () =
+    { content_type; location; message_body; status_code }
 end
 
 module Topology_match = struct
@@ -123,6 +130,8 @@ module Topology_match = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.regions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?countries ?pops ?regions () = { countries; pops; regions }
 end
 
 module Match = struct
@@ -138,6 +147,8 @@ module Match = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.topology)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ?topology () = { default; topology }
 end
 
 module Steering_policy = struct
@@ -216,6 +227,10 @@ module Pool_set_overrides = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.steering_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fallback_pool ?pool_default_weight ?pool_weights ?pools
+      ?steering_policy () =
+    { fallback_pool; pool_default_weight; pool_weights; pools; steering_policy }
 end
 
 module Pool_set = struct
@@ -247,6 +262,9 @@ module Pool_set = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.overrides)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disabled ?fixed_response ?match_ ?name ?overrides () =
+    { disabled; fixed_response; match_; name; overrides }
 end
 
 module Random_steering = struct
@@ -266,6 +284,8 @@ module Random_steering = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pool_weights)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_weight ?pool_weights () = { default_weight; pool_weights }
 end
 
 module Rule_overrides_random_steering = struct
@@ -285,6 +305,8 @@ module Rule_overrides_random_steering = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pool_weights)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_weight ?pool_weights () = { default_weight; pool_weights }
 end
 
 module Session_affinity = struct
@@ -423,6 +445,17 @@ module Session_affinity_attributes = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zero_downtime_failover)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?drain_duration ?headers ?require_all_headers ?samesite ?secure
+      ?zero_downtime_failover () =
+    {
+      drain_duration;
+      headers;
+      require_all_headers;
+      samesite;
+      secure;
+      zero_downtime_failover;
+    }
 end
 
 module Rule_overrides = struct
@@ -541,6 +574,30 @@ module Rule_overrides = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?adaptive_routing ?country_pools ?default_pools ?fallback_pool
+      ?location_strategy ?pool_default_weight ?pool_weights ?pools ?pop_pools
+      ?random_steering ?region_pools ?session_affinity
+      ?session_affinity_attributes ?session_affinity_ttl ?steering_policy ?ttl
+      () =
+    {
+      adaptive_routing;
+      country_pools;
+      default_pools;
+      fallback_pool;
+      location_strategy;
+      pool_default_weight;
+      pool_weights;
+      pools;
+      pop_pools;
+      random_steering;
+      region_pools;
+      session_affinity;
+      session_affinity_attributes;
+      session_affinity_ttl;
+      steering_policy;
+      ttl;
+    }
 end
 
 module Rules_item = struct
@@ -589,6 +646,18 @@ module Rules_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.terminates)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?condition ?disabled ?fixed_response ?name ?overrides ?priority
+      ?terminates () =
+    {
+      condition;
+      disabled;
+      fixed_response;
+      name;
+      overrides;
+      priority;
+      terminates;
+    }
 end
 
 module Load_balancer = struct
@@ -755,6 +824,38 @@ module Load_balancer = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?adaptive_routing ?country_pools ?created_on ?default_pools
+      ?description ?enabled ?fallback_pool ?id ?location_strategy ?modified_on
+      ?name ?networks ?pool_sets ?pop_pools ?proxied ?random_steering
+      ?region_pools ?rules ?session_affinity ?session_affinity_attributes
+      ?session_affinity_ttl ?steering_policy ?ttl ?zone_name () =
+    {
+      adaptive_routing;
+      country_pools;
+      created_on;
+      default_pools;
+      description;
+      enabled;
+      fallback_pool;
+      id;
+      location_strategy;
+      modified_on;
+      name;
+      networks;
+      pool_sets;
+      pop_pools;
+      proxied;
+      random_steering;
+      region_pools;
+      rules;
+      session_affinity;
+      session_affinity_attributes;
+      session_affinity_ttl;
+      steering_policy;
+      ttl;
+      zone_name;
+    }
 end
 
 module List_account_or_zone = struct
@@ -914,7 +1015,37 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?adaptive_routing ?country_pools ~default_pools ?description ?enabled
+      ~fallback_pool ?location_strategy ~name ?networks ?pool_sets ?pop_pools
+      ?proxied ?random_steering ?region_pools ?rules ?session_affinity
+      ?session_affinity_attributes ?session_affinity_ttl ?steering_policy ?ttl
+      () =
+    {
+      adaptive_routing;
+      country_pools;
+      default_pools;
+      description;
+      enabled;
+      fallback_pool;
+      location_strategy;
+      name;
+      networks;
+      pool_sets;
+      pop_pools;
+      proxied;
+      random_steering;
+      region_pools;
+      rules;
+      session_affinity;
+      session_affinity_attributes;
+      session_affinity_ttl;
+      steering_policy;
+      ttl;
+    }
 end
+
+module Update_body = Create_body
 
 module Load_balancer_editable = struct
   type t = {
@@ -1056,6 +1187,34 @@ module Load_balancer_editable = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?adaptive_routing ?country_pools ?default_pools ?description ?enabled
+      ?fallback_pool ?location_strategy ?name ?networks ?pool_sets ?pop_pools
+      ?proxied ?random_steering ?region_pools ?rules ?session_affinity
+      ?session_affinity_attributes ?session_affinity_ttl ?steering_policy ?ttl
+      () =
+    {
+      adaptive_routing;
+      country_pools;
+      default_pools;
+      description;
+      enabled;
+      fallback_pool;
+      location_strategy;
+      name;
+      networks;
+      pool_sets;
+      pop_pools;
+      proxied;
+      random_steering;
+      region_pools;
+      rules;
+      session_affinity;
+      session_affinity_attributes;
+      session_affinity_ttl;
+      steering_policy;
+      ttl;
+    }
 end
 
 module Delete_result = struct
@@ -1067,6 +1226,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_or_zone ~account_or_zone_id () =
@@ -1141,7 +1302,7 @@ let update ~account_or_zone ~account_or_zone_id ~load_balancer_id ~body () =
            "/load_balancers/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id load_balancer_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Load_balancer.jsont))

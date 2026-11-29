@@ -309,6 +309,65 @@ Example: [4c231tkdlpcl]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?actions:string list ->
+    ?affected_asns:string list ->
+    ?affected_components:string list ->
+    ?affected_locations:string list ->
+    ?airport_code:string list ->
+    ?alert_trigger_preferences:string list ->
+    ?alert_trigger_preferences_long_window:string list ->
+    ?alert_trigger_preferences_minimum_threshold:string list ->
+    ?alert_trigger_preferences_operator:
+      Filters_alert_trigger_preferences_operator_item.t list ->
+    ?alert_trigger_preferences_short_window:string list ->
+    ?alert_trigger_preferences_value:string list ->
+    ?check_id:string list ->
+    ?enabled:string list ->
+    ?environment:string list ->
+    ?event:string list ->
+    ?event_source:string list ->
+    ?event_type:string list ->
+    ?execution_interval:string list ->
+    ?group_by:string list ->
+    ?health_check_id:string list ->
+    ?incident_impact:Filters_incident_impact_item.t list ->
+    ?input_id:string list ->
+    ?insight_class:string list ->
+    ?limit:string list ->
+    ?logo_tag:string list ->
+    ?megabits_per_second:string list ->
+    ?new_health:string list ->
+    ?new_status:string list ->
+    ?packets_per_second:string list ->
+    ?pool_id:string list ->
+    ?pop_names:string list ->
+    ?product:string list ->
+    ?project_id:string list ->
+    ?protocol:string list ->
+    ?query_id:string list ->
+    ?query_tag:string list ->
+    ?requests_per_second:string list ->
+    ?selectors:string list ->
+    ?services:string list ->
+    ?slo:string list ->
+    ?source:Filters_source_item.t list ->
+    ?status:string list ->
+    ?target_hostname:string list ->
+    ?target_ip:string list ->
+    ?target_zone_name:string list ->
+    ?token_id:string list ->
+    ?total_spend_dollars:string list ->
+    ?traffic_exclusions:string list ->
+    ?tunnel_id:string list ->
+    ?tunnel_name:string list ->
+    ?type_:string list ->
+    ?where:string list ->
+    ?zones:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [email] member of {!Mechanisms.t}. *)
@@ -317,6 +376,9 @@ module Mechanisms_email_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [pagerduty] member of {!Mechanisms.t}. *)
@@ -330,6 +392,9 @@ Example: [f174e90afafe4643bbbc4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. *)
@@ -342,6 +407,14 @@ module Mechanisms : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?email:Mechanisms_email_item.t list ->
+    ?pagerduty:Mechanisms_pagerduty_item.t list ->
+    ?webhooks:Mechanisms_pagerduty_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -386,6 +459,21 @@ Example: [SSL Notification Event Policy]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alert_interval:string ->
+    ?alert_type:Alert_type.t ->
+    ?created:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?filters:Filters.t ->
+    ?id:string ->
+    ?mechanisms:Mechanisms.t ->
+    ?modified:string ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -424,6 +512,18 @@ Example: [SSL Notification Event Policy]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alert_interval:string ->
+    alert_type:Alert_type.t ->
+    ?description:string ->
+    enabled:bool ->
+    ?filters:Filters.t ->
+    mechanisms:Mechanisms.t ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -437,6 +537,9 @@ Example: [f174e90afafe4643bbbc4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -475,7 +578,22 @@ Example: [SSL Notification Event Policy]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alert_interval:string ->
+    ?alert_type:Alert_type.t ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?filters:Filters.t ->
+    ?mechanisms:Mechanisms.t ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
 
 (** Request body of {!val-test}. *)
 module Test_body : sig
@@ -493,6 +611,15 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?severity:int ->
+    ?source:string ->
+    ?state_correlation_id:string ->
+    ?state_event:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -547,7 +674,7 @@ val update :
   policy_id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update a Notification policy.
 
 Update a Notification policy.

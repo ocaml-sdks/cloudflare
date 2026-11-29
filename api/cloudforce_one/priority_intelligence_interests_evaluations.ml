@@ -64,6 +64,20 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.window_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?as_of ?candidate_limit ?dataset_ids ?emerging_min_current_count
+      ?established_min_absolute_delta ?established_min_prior_count
+      ?established_min_relative_delta ?window_days () =
+    {
+      as_of;
+      candidate_limit;
+      dataset_ids;
+      emerging_min_current_count;
+      established_min_absolute_delta;
+      established_min_prior_count;
+      established_min_relative_delta;
+      window_days;
+    }
 end
 
 let create ~account_id ~body () =

@@ -49,6 +49,8 @@ module Filter = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~op ~values () = { name; op; values }
 end
 
 module Data_security_findings_summary_query = struct
@@ -66,6 +68,8 @@ module Data_security_findings_summary_query = struct
     |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~filters ~from ~to_ () = { filters; from; to_ }
 end
 
 module Summary_result = struct
@@ -83,6 +87,8 @@ module Summary_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.previous_total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~current_total ~previous_total () = { current_total; previous_total }
 end
 
 module Data_security_findings_timeseries_query = struct
@@ -100,6 +106,8 @@ module Data_security_findings_timeseries_query = struct
     |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~filters ~from ~to_ () = { filters; from; to_ }
 end
 
 module Data_security_findings_timeseries_result = struct
@@ -116,6 +124,8 @@ module Data_security_findings_timeseries_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.slots)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?resolution ~slots () = { resolution; slots }
 end
 
 let summary ~account_id ~body () =

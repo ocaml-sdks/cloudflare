@@ -31,6 +31,18 @@ Example: [login]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    description:string ->
+    last_updated:string ->
+    metadata:Jsont.json ->
+    name:string ->
+    source:string ->
+    ?mapped_resources:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

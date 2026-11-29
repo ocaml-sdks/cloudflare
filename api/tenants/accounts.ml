@@ -55,6 +55,15 @@ module Legacy_account_settings = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.use_account_custom_ns_by_default)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_approval_expiry ~api_access_enabled ~enforce_two_factor
+      ~use_account_custom_ns_by_default () =
+    {
+      access_approval_expiry;
+      api_access_enabled;
+      enforce_two_factor;
+      use_account_custom_ns_by_default;
+    }
 end
 
 module Legacy_account = struct
@@ -83,6 +92,10 @@ module Legacy_account = struct
     |> Jsont.Object.mem "settings" Legacy_account_settings.jsont
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_pubname ~account_tag ~account_type ~created_on ~settings ()
+      =
+    { account_pubname; account_tag; account_type; created_on; settings }
 end
 
 module List_status = struct

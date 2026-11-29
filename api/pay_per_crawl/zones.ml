@@ -14,6 +14,8 @@ module Daric_zone_can_be_enabled_update = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_be_enabled ~id () = { can_be_enabled; id }
 end
 
 module Zones_can_be_enabled_update_payload = struct
@@ -28,6 +30,8 @@ module Zones_can_be_enabled_update_payload = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zones () = { zones }
 end
 
 module Zones_can_be_enabled_query_payload = struct
@@ -41,6 +45,8 @@ module Zones_can_be_enabled_query_payload = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?zones () = { zones }
 end
 
 module Daric_zone_can_be_enabled = struct
@@ -63,6 +69,8 @@ module Daric_zone_can_be_enabled = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_be_enabled ?enabled ?id () = { can_be_enabled; enabled; id }
 end
 
 module Zones_can_be_enabled_payload = struct
@@ -76,6 +84,8 @@ module Zones_can_be_enabled_payload = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?zones () = { zones }
 end
 
 let set_can_be_enabled ~account_id ~body () =

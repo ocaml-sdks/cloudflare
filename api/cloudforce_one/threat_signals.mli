@@ -21,6 +21,17 @@ module Search_result_results_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    article_id:string ->
+    ?dataset_id:string ->
+    ?event_id:string ->
+    feed_id:string ->
+    score:float ->
+    text:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-search}. *)
@@ -33,6 +44,9 @@ module Search_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:int -> results:Search_result_results_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

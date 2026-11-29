@@ -15,6 +15,8 @@ module Environment_position = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.before)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?after ?before () = { after; before }
 end
 
 module Environment = struct
@@ -66,6 +68,18 @@ module Environment = struct
     |> Jsont.Object.mem "version" (Jsont.option Jsont.int64)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~expression ?http_application_id ?locked_on_deployment ~name
+      ~position ~ref ?version () =
+    {
+      expression;
+      http_application_id;
+      locked_on_deployment;
+      name;
+      position;
+      ref;
+      version;
+    }
 end
 
 module Environments_result = struct
@@ -79,6 +93,8 @@ module Environments_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.environments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~environments () = { environments }
 end
 
 module Environments_request = struct
@@ -92,6 +108,8 @@ module Environments_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.environments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~environments () = { environments }
 end
 
 let list ~zone_id () =

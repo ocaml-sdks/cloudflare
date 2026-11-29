@@ -84,6 +84,21 @@ Example: [created]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?completed_after:string ->
+    ?completed_before:string ->
+    ?created_after:string ->
+    ?created_before:string ->
+    page:int ->
+    per_page:int ->
+    ?request_type:string ->
+    ?sort_by:string ->
+    ?sort_order:Request_list_sort_order.t ->
+    ?status:Request_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [priority] member of {!Request_list_item.t}. *)
@@ -166,6 +181,23 @@ Example: [2022-04-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?completed:string ->
+    created:string ->
+    id:string ->
+    ?message_tokens:int ->
+    priority:Priority.t ->
+    ?readable_id:string ->
+    request:string ->
+    ?status:Request_status.t ->
+    summary:string ->
+    tlp:Tlp.t ->
+    ?tokens:int ->
+    updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-constants}. *)
@@ -184,6 +216,14 @@ module Request_constants : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?priority:Priority.t list ->
+    ?status:Request_status.t list ->
+    ?tlp:Tlp.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_account}. *)
@@ -210,6 +250,16 @@ Example: [DoS attack]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    ?priority:string ->
+    ?request_type:string ->
+    ?summary:string ->
+    ?tlp:Tlp.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create_account}. *)
@@ -251,6 +301,24 @@ Example: [16]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?completed:string ->
+    content:string ->
+    created:string ->
+    id:string ->
+    ?message_tokens:int ->
+    priority:string ->
+    ?readable_id:string ->
+    request:string ->
+    ?status:Request_status.t ->
+    summary:string ->
+    tlp:Tlp.t ->
+    ?tokens:int ->
+    updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-quota}. *)
@@ -275,6 +343,15 @@ Example: [64]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?anniversary_date:string ->
+    ?quarter_anniversary_date:string ->
+    ?quota:int ->
+    ?remaining:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list_account_2}. *)
@@ -295,6 +372,21 @@ module List_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    created_at:string ->
+    created_by:string ->
+    description:string ->
+    id:string ->
+    ?priority_id:int ->
+    project_type:string ->
+    status:string ->
+    title:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** RFI project type *)
@@ -403,6 +495,19 @@ Example: [amber]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?event_id:string ->
+    ?metadata:Jsont.json ->
+    ?priority:Create_body_priority.t ->
+    ?request_type:string ->
+    ?subtype_id:string ->
+    ?title:string ->
+    ?tlp:Create_body_tlp.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account] member of {!Create_response.t}. *)
@@ -423,6 +528,9 @@ Example: [JPMC]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : anniversary:string -> id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request priority *)
@@ -475,6 +583,18 @@ Example: [Indicators of Compromise]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    category:string ->
+    message_tokens:float ->
+    name:string ->
+    request_tokens:float ->
+    response_tokens:float ->
+    result:string ->
+    source:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** RFI status. Project-specific dashboard surfaces may return a narrowed customer-facing vocabulary. *)
@@ -580,7 +700,34 @@ Example: [2025-09-03T19:45:47.412319Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account:Create_response_account.t ->
+    ?assignee:string ->
+    ?completed:string ->
+    created:string ->
+    id:string ->
+    ?investigation_id:string ->
+    is_free_request:bool ->
+    message_tokens:float ->
+    priority:Create_response_priority.t ->
+    ?priority_id:int ->
+    readable_id:string ->
+    ?release_entitlements:string ->
+    report_id:string ->
+    request:Create_response_request.t ->
+    status:Create_response_status.t ->
+    summary:string ->
+    tlp:Create_response_tlp.t ->
+    tokens:float ->
+    updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_response = Create_response
+(** Response of {!val-get_account_2}. *)
 
 (** RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo *)
 module Get_project_type : sig
@@ -672,7 +819,23 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?event_id:string ->
+    ?priority:Update_body_priority.t ->
+    ?request_type:string ->
+    ?subtype_id:string ->
+    ?summary:string ->
+    ?title:string ->
+    ?tlp:Update_body_tlp.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_response = Create_response
+(** Response of {!val-update_account_2}. *)
 
 (** {1 Operations}
 
@@ -862,7 +1025,7 @@ val get_account_2 :
   project_type:Get_project_type.t ->
   request_id:string ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Get_response.t Cloudflare_runtime.op
 (** Get an RFI by ID.
 
 Retrieves a specific RFI by its UUID with related data.
@@ -883,7 +1046,7 @@ val update_account_2 :
   request_id:string ->
   body:Update_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update an RFI.
 
 Updates an existing RFI with the provided fields. Only provided fields will be updated.

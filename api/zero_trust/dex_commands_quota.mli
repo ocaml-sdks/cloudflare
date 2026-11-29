@@ -20,6 +20,9 @@ module Get_commands_quota_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : quota:float -> quota_usage:float -> reset_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

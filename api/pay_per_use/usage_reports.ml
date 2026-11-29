@@ -17,6 +17,9 @@ module Usage_report_created = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.submission_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~entry_count ~sha256 ~submission_id () =
+    { entry_count; sha256; submission_id }
 end
 
 let submit ~account_id ~body () =

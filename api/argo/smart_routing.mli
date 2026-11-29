@@ -41,6 +41,15 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    editable:bool ->
+    id:string ->
+    ?modified_on:string ->
+    value:Setting_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configures the enablement of Argo Smart Routing. *)
@@ -54,6 +63,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Setting_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

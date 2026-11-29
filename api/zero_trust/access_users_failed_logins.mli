@@ -14,6 +14,9 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?expiration:int -> ?metadata:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -21,8 +24,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  user_id:string ->
   account_id:string ->
+  user_id:string ->
   unit ->
   List_item.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Get failed logins.
@@ -33,6 +36,6 @@ Get all failed login attempts for a single user.
 
 {b Accepted API token permissions} (at least one required){b :} Access: Users Write, Access: Users Read, Access: Audit Logs Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
 
-@param user_id UUID.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param user_id UUID. *)

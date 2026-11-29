@@ -14,6 +14,9 @@ module Connector_interrupts_result_reboot : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?purge:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Interrupt action for a connector. *)
@@ -28,6 +31,16 @@ module Connector_interrupts_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?reboot:Connector_interrupts_result_reboot.t ->
+    ?restart:Connector_interrupts_result_reboot.t ->
+    ?shutdown:Connector_interrupts_result_reboot.t ->
+    submitted_at:string ->
+    ?triggered_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Interrupt action for a connector. *)
@@ -40,6 +53,14 @@ module Connector_interrupts_create_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?reboot:Connector_interrupts_result_reboot.t ->
+    ?restart:Connector_interrupts_result_reboot.t ->
+    ?shutdown:Connector_interrupts_result_reboot.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

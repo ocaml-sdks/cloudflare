@@ -52,8 +52,8 @@ Returns livestream session details for the given meeting ID. Retreive the meetin
 
 @param app_id The app identifier tag.
 
+@param meeting_id ID of the meeting
+
 @param page_no The page number from which you want your page search results to be displayed.
 
-@param per_page Number of results per page.
-
-@param meeting_id ID of the meeting *)
+@param per_page Number of results per page. *)

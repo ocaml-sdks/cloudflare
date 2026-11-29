@@ -277,6 +277,26 @@ module Output_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp_format)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cve_2021_44228 ?batch_prefix ?batch_suffix ?field_delimiter
+      ?field_names ?merge_subrequests ?output_type ?record_delimiter
+      ?record_prefix ?record_suffix ?record_template ?sample_rate
+      ?timestamp_format () =
+    {
+      cve_2021_44228;
+      batch_prefix;
+      batch_suffix;
+      field_delimiter;
+      field_names;
+      merge_subrequests;
+      output_type;
+      record_delimiter;
+      record_prefix;
+      record_suffix;
+      record_template;
+      sample_rate;
+      timestamp_format;
+    }
 end
 
 module Logpush_job = struct
@@ -392,6 +412,30 @@ module Logpush_job = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.output_options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dataset ?destination_conf ?destination_name ?enabled ?error_message
+      ?filter_attack_traffic ?frequency ?id ?kind ?last_complete ?last_error
+      ?logpull_options ?max_upload_bytes ?max_upload_interval_seconds
+      ?max_upload_records ?name ?output_options () =
+    {
+      dataset;
+      destination_conf;
+      destination_name;
+      enabled;
+      error_message;
+      filter_attack_traffic;
+      frequency;
+      id;
+      kind;
+      last_complete;
+      last_error;
+      logpull_options;
+      max_upload_bytes;
+      max_upload_interval_seconds;
+      max_upload_records;
+      name;
+      output_options;
+    }
 end
 
 module List_account_or_zone = struct
@@ -507,6 +551,27 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ownership_challenge)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dataset ~destination_conf ?enabled ?filter ?filter_attack_traffic
+      ?frequency ?kind ?logpull_options ?max_upload_bytes
+      ?max_upload_interval_seconds ?max_upload_records ?name ?output_options
+      ?ownership_challenge () =
+    {
+      dataset;
+      destination_conf;
+      enabled;
+      filter;
+      filter_attack_traffic;
+      frequency;
+      kind;
+      logpull_options;
+      max_upload_bytes;
+      max_upload_interval_seconds;
+      max_upload_records;
+      name;
+      output_options;
+      ownership_challenge;
+    }
 end
 
 module Update_body = struct
@@ -598,6 +663,25 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ownership_challenge)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destination_conf ?enabled ?filter ?filter_attack_traffic ?frequency
+      ?kind ?logpull_options ?max_upload_bytes ?max_upload_interval_seconds
+      ?max_upload_records ?name ?output_options ?ownership_challenge () =
+    {
+      destination_conf;
+      enabled;
+      filter;
+      filter_attack_traffic;
+      frequency;
+      kind;
+      logpull_options;
+      max_upload_bytes;
+      max_upload_interval_seconds;
+      max_upload_records;
+      name;
+      output_options;
+      ownership_challenge;
+    }
 end
 
 module Delete_result = struct
@@ -609,6 +693,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_or_zone ~account_or_zone_id () =
@@ -648,7 +734,7 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
             (Jsont.option Logpush_job.jsont)))
     ()
 
-let get ~account_or_zone ~job_id ~account_or_zone_id () =
+let get ~account_or_zone ~account_or_zone_id ~job_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -667,7 +753,7 @@ let get ~account_or_zone ~job_id ~account_or_zone_id () =
             (Jsont.option Logpush_job.jsont)))
     ()
 
-let update ~account_or_zone ~job_id ~account_or_zone_id ~body () =
+let update ~account_or_zone ~account_or_zone_id ~job_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -687,7 +773,7 @@ let update ~account_or_zone ~job_id ~account_or_zone_id ~body () =
             (Jsont.option Logpush_job.jsont)))
     ()
 
-let delete ~account_or_zone ~job_id ~account_or_zone_id () =
+let delete ~account_or_zone ~account_or_zone_id ~job_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

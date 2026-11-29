@@ -39,6 +39,15 @@ module Get_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    hash:string ->
+    mode:string ->
+    name:string ->
+    type_:Get_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

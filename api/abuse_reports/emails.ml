@@ -26,6 +26,9 @@ module Email_list_item = struct
     |> Jsont.Object.mem "subject" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subject)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~body ~id ~recipient ~sent_at ~subject () =
+    { body; id; recipient; sent_at; subject }
 end
 
 module List_submitted_result = struct
@@ -38,7 +41,11 @@ module List_submitted_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.emails)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~emails () = { emails }
 end
+
+module List_result = List_submitted_result
 
 let list_submitted ~account_id ~report_id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
@@ -81,5 +88,5 @@ let list ~account_id ~report_id ?page ?per_page () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_submitted_result.jsont))
+         (Cloudflare_runtime.result_jsont List_result.jsont))
     ()

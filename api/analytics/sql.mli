@@ -20,6 +20,10 @@ module Sql_query_statistics : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bytes_read:int64 -> elapsed_ms:int64 -> rows_read:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_response.t}. *)
@@ -33,6 +37,14 @@ module Sql_query_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Jsont.json list ->
+    rows:int64 ->
+    statistics:Sql_query_statistics.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Click_house_json_query_response.t}. *)
@@ -41,6 +53,9 @@ module Click_house_json_query_response_meta_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_response.t}. *)
@@ -56,6 +71,16 @@ module Click_house_json_query_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Jsont.json list ->
+    meta:Click_house_json_query_response_meta_item.t list ->
+    rows:int64 ->
+    rows_before_limit_at_least:int64 ->
+    statistics:Sql_query_statistics.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_response.t}. *)
@@ -68,6 +93,9 @@ module Log_explorer_query_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:Jsont.json list -> rows:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)

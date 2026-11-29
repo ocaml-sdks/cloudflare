@@ -21,6 +21,9 @@ module Event_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : a:float -> k:string -> n:float -> t:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -33,6 +36,10 @@ module Customer_events_list_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float -> ?cursor:string -> items:Event_metadata.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Event kind *)
@@ -118,6 +125,9 @@ module Event : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : k:Event_k.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Recorded Event *)
@@ -167,6 +177,9 @@ Event kinds:
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : e:Event.t -> n:float -> t:float -> ?v:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

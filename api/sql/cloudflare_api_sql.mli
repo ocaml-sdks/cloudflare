@@ -42,6 +42,9 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : account_tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Sql_query_scope.t}. *)
@@ -55,6 +58,9 @@ Example: [023e105f2fd349899d7634a245f8ca0f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zone_tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Account or zone scope applied to the query. Include exactly one scope tag. Do not include account or zone tenancy predicates in the SQL query when this field is present. *)
@@ -83,6 +89,9 @@ Example: [2026-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?end_:string -> start:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-query}. *)
@@ -100,6 +109,15 @@ module Sql_query_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?params:Sql_query_request_params.t ->
+    query:string ->
+    ?scope:Sql_query_scope.t ->
+    ?time_range:Sql_query_time_range.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [statistics] member of {!Sql_query_response.t}. *)
@@ -114,6 +132,10 @@ module Sql_query_statistics : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bytes_read:int64 -> elapsed_ms:int64 -> rows_read:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Query_response.t}. *)
@@ -127,6 +149,14 @@ module Sql_query_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Jsont.json list ->
+    rows:int64 ->
+    statistics:Sql_query_statistics.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Click_house_json_query_response.t}. *)
@@ -135,6 +165,9 @@ module Click_house_json_query_response_meta_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Query_response.t}. *)
@@ -150,6 +183,16 @@ module Click_house_json_query_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Jsont.json list ->
+    meta:Click_house_json_query_response_meta_item.t list ->
+    rows:int64 ->
+    rows_before_limit_at_least:int64 ->
+    statistics:Sql_query_statistics.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Query_response.t}. *)
@@ -162,6 +205,9 @@ module Log_explorer_query_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:Jsont.json list -> rows:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-query}. *)
@@ -188,6 +234,9 @@ Example: [String]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data_type:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [columns] member of {!Introspection_dataset.t}. *)
@@ -207,6 +256,15 @@ Example: [clientRequestPath]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_type:string ->
+    description:string ->
+    hidden:bool ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [custom_attributes] member of {!Introspection_dataset.t}. *)
@@ -221,6 +279,9 @@ Example: [String]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data_type:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether the dataset is enabled for the whole account or for a single zone. *)
@@ -253,6 +314,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : scope:Dataset_availability_scope.t -> ?zone:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether the dataset is sampled. [unsampled] means every row is recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. *)
@@ -281,6 +345,9 @@ module Introspection_dataset_kind_events : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : sampling:Introspection_sampling.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Row-per-log dataset intended for record retrieval. *)
@@ -292,6 +359,9 @@ module Introspection_dataset_kind_logs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : sampling:Introspection_sampling.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot/state dataset. Only [valid_aggregations] are valid aggregations for this dataset. *)
@@ -307,6 +377,13 @@ module Introspection_dataset_kind_states : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    sampling:Introspection_sampling.t ->
+    valid_aggregations:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** What kind of dataset this is. Determines aggregation rules and sampling behavior. Exactly one of [events], [states], or [logs] is present. *)
@@ -324,6 +401,15 @@ module Introspection_dataset_kind : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?availability:Dataset_availability.t list ->
+    ?events:Introspection_dataset_kind_events.t ->
+    ?logs:Introspection_dataset_kind_logs.t ->
+    ?states:Introspection_dataset_kind_states.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [datasets] member of {!Introspection_response.t}. *)
@@ -356,6 +442,20 @@ Example: [HTTP Requests]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attributes:Attribute.t list ->
+    category:string ->
+    ?columns:Introspection_column.t list ->
+    ?custom_attributes:Custom_attribute.t list ->
+    description:string ->
+    hidden:bool ->
+    kind:Introspection_dataset_kind.t ->
+    name:string ->
+    title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-datasets}. *)
@@ -367,6 +467,9 @@ module Introspection_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : datasets:Introspection_dataset.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

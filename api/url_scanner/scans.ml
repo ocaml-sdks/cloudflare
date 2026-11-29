@@ -97,6 +97,18 @@ module Bulk_create_body_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?agent_readiness ?custom_headers ?customagent ?referer
+      ?screenshots_resolutions ~url ?visibility () =
+    {
+      agent_readiness;
+      custom_headers;
+      customagent;
+      referer;
+      screenshots_resolutions;
+      url;
+      visibility;
+    }
 end
 
 module Bulk_create_response_item_options = struct
@@ -109,6 +121,8 @@ module Bulk_create_response_item_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.useragent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?useragent () = { useragent }
 end
 
 module Bulk_create_response_item_visibility = struct
@@ -158,6 +172,9 @@ module Bulk_create_response_item = struct
     |> Jsont.Object.mem "visibility" Bulk_create_response_item_visibility.jsont
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~api ?options ~result ~url ~uuid ~visibility () =
+    { api; options; result; url; uuid; visibility }
 end
 
 module Har_response_log_creator = struct
@@ -173,6 +190,8 @@ module Har_response_log_creator = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~comment ~name ~version () = { comment; name; version }
 end
 
 module Har_response_log_entries_item_request_headers_item = struct
@@ -186,6 +205,8 @@ module Har_response_log_entries_item_request_headers_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Har_response_log_entries_item_request = struct
@@ -220,6 +241,9 @@ module Har_response_log_entries_item_request = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~body_size ~headers ~headers_size ~http_version ~method_ ~url () =
+    { body_size; headers; headers_size; http_version; method_; url }
 end
 
 module Har_response_log_entries_item_response_content = struct
@@ -236,6 +260,8 @@ module Har_response_log_entries_item_response_content = struct
     |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?compression ~mime_type ~size () = { compression; mime_type; size }
 end
 
 module Har_response_log_entries_item_response_headers_item = struct
@@ -249,6 +275,8 @@ module Har_response_log_entries_item_response_headers_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Har_response_log_entries_item_response = struct
@@ -317,6 +345,20 @@ module Har_response_log_entries_item_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.status_text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~transfer_size ~body_size ~content ~headers ~headers_size
+      ~http_version ~redirect_url ~status ~status_text () =
+    {
+      transfer_size;
+      body_size;
+      content;
+      headers;
+      headers_size;
+      http_version;
+      redirect_url;
+      status;
+      status_text;
+    }
 end
 
 module Har_response_log_entries_item = struct
@@ -407,6 +449,26 @@ module Har_response_log_entries_item = struct
     |> Jsont.Object.mem "time" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~initial_priority ~initiator_type ~priority ~request_id ~request_time
+      ~resource_type ~cache ~connection ~pageref ~request ~response
+      ~server_ip_address ~started_date_time ~time () =
+    {
+      initial_priority;
+      initiator_type;
+      priority;
+      request_id;
+      request_time;
+      resource_type;
+      cache;
+      connection;
+      pageref;
+      request;
+      response;
+      server_ip_address;
+      started_date_time;
+      time;
+    }
 end
 
 module Har_response_log_pages_item_page_timings = struct
@@ -421,6 +483,8 @@ module Har_response_log_pages_item_page_timings = struct
     |> Jsont.Object.mem "onLoad" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.on_load)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~on_content_load ~on_load () = { on_content_load; on_load }
 end
 
 module Har_response_log_pages_item = struct
@@ -446,6 +510,9 @@ module Har_response_log_pages_item = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~page_timings ~started_date_time ~title () =
+    { id; page_timings; started_date_time; title }
 end
 
 module Har_response_log = struct
@@ -475,6 +542,9 @@ module Har_response_log = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~creator ~entries ~pages ~version () =
+    { creator; entries; pages; version }
 end
 
 module Har_response = struct
@@ -484,6 +554,8 @@ module Har_response = struct
     Jsont.Object.map ~kind:"Har_response" (fun log -> { log })
     |> Jsont.Object.mem "log" Har_response_log.jsont ~enc:(fun (r : t) -> r.log)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~log () = { log }
 end
 
 module Get_response_data_console_item_message = struct
@@ -501,6 +573,8 @@ module Get_response_data_console_item_message = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~level ~source ~text ~url () = { level; source; text; url }
 end
 
 module Get_response_data_console_item = struct
@@ -512,6 +586,8 @@ module Get_response_data_console_item = struct
     |> Jsont.Object.mem "message" Get_response_data_console_item_message.jsont
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
 end
 
 module Get_response_data_cookies_item = struct
@@ -593,6 +669,24 @@ module Get_response_data_cookies_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain ~expires ~http_only ~name ~path ~priority ~same_party ~secure
+      ~session ~size ~source_port ~source_scheme ~value () =
+    {
+      domain;
+      expires;
+      http_only;
+      name;
+      path;
+      priority;
+      same_party;
+      secure;
+      session;
+      size;
+      source_port;
+      source_scheme;
+      value;
+    }
 end
 
 module Get_response_data_globals_item = struct
@@ -606,6 +700,8 @@ module Get_response_data_globals_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~prop ~type_ () = { prop; type_ }
 end
 
 module Get_response_data_links_item = struct
@@ -619,6 +715,8 @@ module Get_response_data_links_item = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~href ~text () = { href; text }
 end
 
 module Get_response_data_performance_item = struct
@@ -642,6 +740,9 @@ module Get_response_data_performance_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~duration ~entry_type ~name ~start_time () =
+    { duration; entry_type; name; start_time }
 end
 
 module Get_response_data_requests_item_request_initiator = struct
@@ -657,6 +758,8 @@ module Get_response_data_requests_item_request_initiator = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~host ~type_ ~url () = { host; type_; url }
 end
 
 module
@@ -674,6 +777,8 @@ struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Get_response_data_requests_item_request_redirect_response = struct
@@ -756,6 +861,23 @@ module Get_response_data_requests_item_request_redirect_response = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~charset ?headers ~mime_type ~protocol ~remote_ip_address
+      ~remote_port ~security_headers ~security_state ~status ~status_text ~url
+      () =
+    {
+      charset;
+      headers;
+      mime_type;
+      protocol;
+      remote_ip_address;
+      remote_port;
+      security_headers;
+      security_state;
+      status;
+      status_text;
+      url;
+    }
 end
 
 module Get_response_data_requests_item_request_request = struct
@@ -809,6 +931,18 @@ module Get_response_data_requests_item_request_request = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?headers ~initial_priority ~is_same_site ~method_ ~mixed_content_type
+      ~referrer_policy ~url () =
+    {
+      headers;
+      initial_priority;
+      is_same_site;
+      method_;
+      mixed_content_type;
+      referrer_policy;
+      url;
+    }
 end
 
 module Get_response_data_requests_item_request = struct
@@ -894,6 +1028,24 @@ module Get_response_data_requests_item_request = struct
     |> Jsont.Object.mem "wallTime" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.wall_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~document_url ?frame_id ~has_user_gesture ~initiator ?loader_id
+      ?primary_request ~redirect_has_extra_info ?redirect_response ~request
+      ~request_id ~type_ ~wall_time () =
+    {
+      document_url;
+      frame_id;
+      has_user_gesture;
+      initiator;
+      loader_id;
+      primary_request;
+      redirect_has_extra_info;
+      redirect_response;
+      request;
+      request_id;
+      type_;
+      wall_time;
+    }
 end
 
 module Get_response_data_requests_item_requests_item_initiator = struct
@@ -906,6 +1058,8 @@ module Get_response_data_requests_item_requests_item_initiator = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Get_response_data_requests_item_requests_item_request_headers = struct
@@ -918,6 +1072,8 @@ module Get_response_data_requests_item_requests_item_request_headers = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
 end
 
 module Get_response_data_requests_item_requests_item_request = struct
@@ -972,6 +1128,18 @@ module Get_response_data_requests_item_requests_item_request = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~headers ~initial_priority ~is_same_site ~method_ ~mixed_content_type
+      ~referrer_policy ~url () =
+    {
+      headers;
+      initial_priority;
+      is_same_site;
+      method_;
+      mixed_content_type;
+      referrer_policy;
+      url;
+    }
 end
 
 module Get_response_data_requests_item_requests_item = struct
@@ -1040,6 +1208,21 @@ module Get_response_data_requests_item_requests_item = struct
     |> Jsont.Object.mem "wallTime" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.wall_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~document_url ~frame_id ~has_user_gesture ~initiator ~loader_id
+      ~redirect_has_extra_info ~request ~request_id ~type_ ~wall_time () =
+    {
+      document_url;
+      frame_id;
+      has_user_gesture;
+      initiator;
+      loader_id;
+      redirect_has_extra_info;
+      request;
+      request_id;
+      type_;
+      wall_time;
+    }
 end
 
 module Get_response_data_requests_item_response_asn = struct
@@ -1070,6 +1253,9 @@ module Get_response_data_requests_item_response_asn = struct
     |> Jsont.Object.mem "org" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.org)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~country ~description ~ip ~name ~org () =
+    { asn; country; description; ip; name; org }
 end
 
 module Get_response_data_requests_item_response_geoip = struct
@@ -1102,6 +1288,9 @@ module Get_response_data_requests_item_response_geoip = struct
     |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~city ~country ~country_name ~geoname_id ~ll ~region () =
+    { city; country; country_name; geoname_id; ll; region }
 end
 
 module Get_response_data_requests_item_response_response_security_details =
@@ -1191,6 +1380,26 @@ struct
     |> Jsont.Object.mem "validTo" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.valid_to)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate_id ~certificate_transparency_compliance ~cipher
+      ~encrypted_client_hello ~issuer ~key_exchange ~key_exchange_group
+      ~protocol ~san_list ~server_signature_algorithm ~subject_name ~valid_from
+      ~valid_to () =
+    {
+      certificate_id;
+      certificate_transparency_compliance;
+      cipher;
+      encrypted_client_hello;
+      issuer;
+      key_exchange;
+      key_exchange_group;
+      protocol;
+      san_list;
+      server_signature_algorithm;
+      subject_name;
+      valid_from;
+      valid_to;
+    }
 end
 
 module Get_response_data_requests_item_response_response = struct
@@ -1279,6 +1488,24 @@ module Get_response_data_requests_item_response_response = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~charset ?headers ~mime_type ~protocol ~remote_ip_address
+      ~remote_port ~security_details ~security_headers ~security_state ~status
+      ~status_text ~url () =
+    {
+      charset;
+      headers;
+      mime_type;
+      protocol;
+      remote_ip_address;
+      remote_port;
+      security_details;
+      security_headers;
+      security_state;
+      status;
+      status_text;
+      url;
+    }
 end
 
 module Get_response_data_requests_item_response = struct
@@ -1354,6 +1581,22 @@ module Get_response_data_requests_item_response = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ?content_available ~data_length ~encoded_data_length ~geoip
+      ~has_extra_info ?hash ~request_id ~response ~size ~type_ () =
+    {
+      asn;
+      content_available;
+      data_length;
+      encoded_data_length;
+      geoip;
+      has_extra_info;
+      hash;
+      request_id;
+      response;
+      size;
+      type_;
+    }
 end
 
 module Get_response_data_requests_item = struct
@@ -1377,6 +1620,8 @@ module Get_response_data_requests_item = struct
          Get_response_data_requests_item_response.jsont ~enc:(fun (r : t) ->
            r.response)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~request ?requests ~response () = { request; requests; response }
 end
 
 module Get_response_data = struct
@@ -1424,6 +1669,9 @@ module Get_response_data = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.requests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~console ~cookies ~globals ~links ~performance ~requests () =
+    { console; cookies; globals; links; performance; requests }
 end
 
 module Get_response_lists_certificates_item = struct
@@ -1448,6 +1696,9 @@ module Get_response_lists_certificates_item = struct
     |> Jsont.Object.mem "validTo" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.valid_to)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~issuer ~subject_name ~valid_from ~valid_to () =
+    { issuer; subject_name; valid_from; valid_to }
 end
 
 module Get_response_lists = struct
@@ -1532,6 +1783,21 @@ module Get_response_lists = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asns ~certificates ~continents ~countries ~domains ~hashes ~ips
+      ~link_domains ~servers ~urls () =
+    {
+      asns;
+      certificates;
+      continents;
+      countries;
+      domains;
+      hashes;
+      ips;
+      link_domains;
+      servers;
+      urls;
+    }
 end
 
 module
@@ -1549,6 +1815,8 @@ struct
     |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~outcome ~summary () = { outcome; summary }
 end
 
 module
@@ -1569,6 +1837,8 @@ struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?headers ~method_ ~url () = { headers; method_; url }
 end
 
 module
@@ -1607,6 +1877,10 @@ struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.status_text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?body_preview ?body_size ?headers ?redirected_to ~status ~status_text
+      () =
+    { body_preview; body_size; headers; redirected_to; status; status_text }
 end
 
 module
@@ -1658,6 +1932,9 @@ struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.response)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ?finding ~label ?request ?response () =
+    { action; finding; label; request; response }
 end
 
 module
@@ -1676,6 +1953,8 @@ struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.params)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ?params () = { code; params }
 end
 
 module
@@ -1728,6 +2007,9 @@ struct
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?details ?duration_ms ?evidence ?message ?message_ref ~status () =
+    { details; duration_ms; evidence; message; message_ref; status }
 end
 
 module
@@ -1780,6 +2062,9 @@ struct
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?details ?duration_ms ?evidence ?message ?message_ref ~status () =
+    { details; duration_ms; evidence; message; message_ref; status }
 end
 
 module Get_response_meta_processors_agent_readiness_checks_bot_access_control =
@@ -1812,6 +2097,9 @@ struct
          Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
          .jsont ~enc:(fun (r : t) -> r.web_bot_auth)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content_signals ~robots_txt_ai_rules ~web_bot_auth () =
+    { content_signals; robots_txt_ai_rules; web_bot_auth }
 end
 
 module Get_response_meta_processors_agent_readiness_checks_commerce = struct
@@ -1853,6 +2141,8 @@ module Get_response_meta_processors_agent_readiness_checks_commerce = struct
          Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
          .jsont ~enc:(fun (r : t) -> r.x402)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~acp ~ap2 ~mpp ~ucp ~x402 () = { acp; ap2; mpp; ucp; x402 }
 end
 
 module Get_response_meta_processors_agent_readiness_checks_content_accessibility =
@@ -1872,6 +2162,8 @@ struct
          Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
          .jsont ~enc:(fun (r : t) -> r.markdown_negotiation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~markdown_negotiation () = { markdown_negotiation }
 end
 
 module Get_response_meta_processors_agent_readiness_checks_discoverability =
@@ -1910,6 +2202,9 @@ struct
          Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
          .jsont ~enc:(fun (r : t) -> r.sitemap)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dns_aid ~link_headers ~robots_txt ~sitemap () =
+    { dns_aid; link_headers; robots_txt; sitemap }
 end
 
 module Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp =
@@ -1961,6 +2256,9 @@ struct
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?details ?duration_ms ?evidence ?message ?message_ref ~status () =
+    { details; duration_ms; evidence; message; message_ref; status }
 end
 
 module Get_response_meta_processors_agent_readiness_checks_discovery = struct
@@ -2054,6 +2352,22 @@ module Get_response_meta_processors_agent_readiness_checks_discovery = struct
          Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp
          .jsont ~enc:(fun (r : t) -> r.web_mcp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~a2a_agent_card ~agent_skills ~api_catalog ~ard ~auth_md
+      ~mcp_server_card ~oauth_discovery ~oauth_protected_resource
+      ~personal_agent_protocol ~web_mcp () =
+    {
+      a2a_agent_card;
+      agent_skills;
+      api_catalog;
+      ard;
+      auth_md;
+      mcp_server_card;
+      oauth_discovery;
+      oauth_protected_resource;
+      personal_agent_protocol;
+      web_mcp;
+    }
 end
 
 module Get_response_meta_processors_agent_readiness_checks = struct
@@ -2101,6 +2415,16 @@ module Get_response_meta_processors_agent_readiness_checks = struct
          Get_response_meta_processors_agent_readiness_checks_discovery.jsont
          ~enc:(fun (r : t) -> r.discovery)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bot_access_control ~commerce ~content_accessibility ~discoverability
+      ~discovery () =
+    {
+      bot_access_control;
+      commerce;
+      content_accessibility;
+      discoverability;
+      discovery;
+    }
 end
 
 module Get_response_meta_processors_agent_readiness_next_level_requirements_item =
@@ -2133,6 +2457,9 @@ struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.spec_urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~check ~description ~prompt ~skill_url ~spec_urls () =
+    { check; description; prompt; skill_url; spec_urls }
 end
 
 module Get_response_meta_processors_agent_readiness_next_level = struct
@@ -2161,6 +2488,8 @@ module Get_response_meta_processors_agent_readiness_next_level = struct
     |> Jsont.Object.mem "target" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~requirements ~target () = { name; requirements; target }
 end
 
 module Get_response_meta_processors_agent_readiness = struct
@@ -2198,6 +2527,10 @@ module Get_response_meta_processors_agent_readiness = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~checks ?commerce_signals ?is_commerce ~level ~level_name ?next_level
+      () =
+    { checks; commerce_signals; is_commerce; level; level_name; next_level }
 end
 
 module Get_response_meta_processors_asn_data_item = struct
@@ -2225,6 +2558,9 @@ module Get_response_meta_processors_asn_data_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~country ~description ~ip ~name () =
+    { asn; country; description; ip; name }
 end
 
 module Get_response_meta_processors_asn = struct
@@ -2239,6 +2575,8 @@ module Get_response_meta_processors_asn = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data () = { data }
 end
 
 module Get_response_meta_processors_dns_data_item = struct
@@ -2263,6 +2601,9 @@ module Get_response_meta_processors_dns_data_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ~dnssec_valid ~name ~type_ () =
+    { address; dnssec_valid; name; type_ }
 end
 
 module Get_response_meta_processors_dns = struct
@@ -2277,6 +2618,8 @@ module Get_response_meta_processors_dns = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data () = { data }
 end
 
 module Get_response_meta_processors_domain_categories_data_item = struct
@@ -2293,6 +2636,8 @@ module Get_response_meta_processors_domain_categories_data_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~inherited ~is_primary ~name () = { inherited; is_primary; name }
 end
 
 module Get_response_meta_processors_domain_categories = struct
@@ -2310,6 +2655,8 @@ module Get_response_meta_processors_domain_categories = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data () = { data }
 end
 
 module Get_response_meta_processors_geoip_data_item_geoip = struct
@@ -2339,6 +2686,9 @@ module Get_response_meta_processors_geoip_data_item_geoip = struct
     |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~city ~country ~country_name ~ll ~region () =
+    { city; country; country_name; ll; region }
 end
 
 module Get_response_meta_processors_geoip_data_item = struct
@@ -2356,6 +2706,8 @@ module Get_response_meta_processors_geoip_data_item = struct
     |> Jsont.Object.mem "ip" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~geoip ~ip () = { geoip; ip }
 end
 
 module Get_response_meta_processors_geoip = struct
@@ -2370,6 +2722,8 @@ module Get_response_meta_processors_geoip = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data () = { data }
 end
 
 module Get_response_meta_processors_phishing = struct
@@ -2383,6 +2737,8 @@ module Get_response_meta_processors_phishing = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data () = { data }
 end
 
 module Get_response_meta_processors_radar_rank_data_item = struct
@@ -2399,6 +2755,8 @@ module Get_response_meta_processors_radar_rank_data_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rank)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bucket ~hostname ?rank () = { bucket; hostname; rank }
 end
 
 module Get_response_meta_processors_radar_rank = struct
@@ -2413,6 +2771,8 @@ module Get_response_meta_processors_radar_rank = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data () = { data }
 end
 
 module
@@ -2439,6 +2799,8 @@ struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_input ?ai_train ?search () = { ai_input; ai_train; search }
 end
 
 module Get_response_meta_processors_robots_txt_data_item_rules_value = struct
@@ -2475,6 +2837,9 @@ module Get_response_meta_processors_robots_txt_data_item_rules_value = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.disallow)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~allow ?content_signal ?crawl_delay ~disallow () =
+    { allow; content_signal; crawl_delay; disallow }
 end
 
 module Get_response_meta_processors_robots_txt_data_item = struct
@@ -2504,6 +2869,8 @@ module Get_response_meta_processors_robots_txt_data_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.sitemaps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hash ~rules ~sitemaps () = { hash; rules; sitemaps }
 end
 
 module Get_response_meta_processors_robots_txt = struct
@@ -2518,6 +2885,8 @@ module Get_response_meta_processors_robots_txt = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data () = { data }
 end
 
 module Get_response_meta_processors_url_categories_data_item_content_item =
@@ -2536,6 +2905,8 @@ struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.super_category_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~super_category_id () = { id; name; super_category_id }
 end
 
 module Get_response_meta_processors_url_categories_data_item_inherited = struct
@@ -2568,6 +2939,8 @@ module Get_response_meta_processors_url_categories_data_item_inherited = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.risks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ~from ~risks () = { content; from; risks }
 end
 
 module Get_response_meta_processors_url_categories_data_item = struct
@@ -2605,6 +2978,9 @@ module Get_response_meta_processors_url_categories_data_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.risks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ~inherited ~name ~risks () =
+    { content; inherited; name; risks }
 end
 
 module Get_response_meta_processors_url_categories = struct
@@ -2622,6 +2998,8 @@ module Get_response_meta_processors_url_categories = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data () = { data }
 end
 
 module Get_response_meta_processors_wappa_data_item_categories_item = struct
@@ -2636,6 +3014,8 @@ module Get_response_meta_processors_wappa_data_item_categories_item = struct
     |> Jsont.Object.mem "priority" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~priority () = { name; priority }
 end
 
 module Get_response_meta_processors_wappa_data_item_confidence_item = struct
@@ -2662,6 +3042,9 @@ module Get_response_meta_processors_wappa_data_item_confidence_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.pattern_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~confidence ~name ~pattern ~pattern_type () =
+    { confidence; name; pattern; pattern_type }
 end
 
 module Get_response_meta_processors_wappa_data_item = struct
@@ -2704,6 +3087,9 @@ module Get_response_meta_processors_wappa_data_item = struct
     |> Jsont.Object.mem "website" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.website)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~app ~categories ~confidence ~confidence_total ~icon ~website () =
+    { app; categories; confidence; confidence_total; icon; website }
 end
 
 module Get_response_meta_processors_wappa = struct
@@ -2718,6 +3104,8 @@ module Get_response_meta_processors_wappa = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data () = { data }
 end
 
 module Get_response_meta_processors = struct
@@ -2796,6 +3184,22 @@ module Get_response_meta_processors = struct
     |> Jsont.Object.mem "wappa" Get_response_meta_processors_wappa.jsont
          ~enc:(fun (r : t) -> r.wappa)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?agent_readiness ~asn ~dns ~domain_categories ~geoip ~phishing
+      ?phishing_v2 ~radar_rank ?robots_txt ?url_categories ~wappa () =
+    {
+      agent_readiness;
+      asn;
+      dns;
+      domain_categories;
+      geoip;
+      phishing;
+      phishing_v2;
+      radar_rank;
+      robots_txt;
+      url_categories;
+      wappa;
+    }
 end
 
 module Get_response_meta = struct
@@ -2807,6 +3211,8 @@ module Get_response_meta = struct
     |> Jsont.Object.mem "processors" Get_response_meta_processors.jsont
          ~enc:(fun (r : t) -> r.processors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~processors () = { processors }
 end
 
 module Get_response_page_screenshot = struct
@@ -2824,6 +3230,8 @@ module Get_response_page_screenshot = struct
     |> Jsont.Object.mem "phash" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.phash)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dhash ~mm3_hash ~name ~phash () = { dhash; mm3_hash; name; phash }
 end
 
 module Get_response_page = struct
@@ -2928,6 +3336,29 @@ module Get_response_page = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~apex_domain ~asn ~asnname ~city ~country ~domain ~ip ~mime_type
+      ?screenshot ~server ~status ~title ~tls_age_days ~tls_issuer
+      ~tls_valid_days ~tls_valid_from ~url () =
+    {
+      apex_domain;
+      asn;
+      asnname;
+      city;
+      country;
+      domain;
+      ip;
+      mime_type;
+      screenshot;
+      server;
+      status;
+      title;
+      tls_age_days;
+      tls_issuer;
+      tls_valid_days;
+      tls_valid_from;
+      url;
+    }
 end
 
 module Get_response_scanner = struct
@@ -2941,6 +3372,8 @@ module Get_response_scanner = struct
     |> Jsont.Object.mem "country" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~colo ~country () = { colo; country }
 end
 
 module Get_response_stats_domain_stats_item = struct
@@ -3006,6 +3439,20 @@ module Get_response_stats_domain_stats_item = struct
     |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~countries ~domain ~encoded_size ~index ~initiators ~ips
+      ~redirects ~size () =
+    {
+      count;
+      countries;
+      domain;
+      encoded_size;
+      index;
+      initiators;
+      ips;
+      redirects;
+      size;
+    }
 end
 
 module Get_response_stats_ip_stats_item = struct
@@ -3086,6 +3533,23 @@ module Get_response_stats_ip_stats_item = struct
     |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ?count ~countries ~domains ~encoded_size ~geoip ~index ~ip ~ipv6
+      ~redirects ~requests ~size () =
+    {
+      asn;
+      count;
+      countries;
+      domains;
+      encoded_size;
+      geoip;
+      index;
+      ip;
+      ipv6;
+      redirects;
+      requests;
+      size;
+    }
 end
 
 module Get_response_stats_protocol_stats_item = struct
@@ -3120,6 +3584,9 @@ module Get_response_stats_protocol_stats_item = struct
     |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~countries ~encoded_size ~ips ~protocol ~size () =
+    { count; countries; encoded_size; ips; protocol; size }
 end
 
 module Get_response_stats_resource_stats_item = struct
@@ -3171,6 +3638,19 @@ module Get_response_stats_resource_stats_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~compression ~count ~countries ~encoded_size ~ips ~percentage ~size
+      ~type_ () =
+    {
+      compression;
+      count;
+      countries;
+      encoded_size;
+      ips;
+      percentage;
+      size;
+      type_;
+    }
 end
 
 module Get_response_stats_server_stats_item = struct
@@ -3205,6 +3685,9 @@ module Get_response_stats_server_stats_item = struct
     |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~countries ~encoded_size ~ips ~server ~size () =
+    { count; countries; encoded_size; ips; server; size }
 end
 
 module Get_response_stats_tls_stats_item_protocols = struct
@@ -3217,6 +3700,8 @@ module Get_response_stats_tls_stats_item_protocols = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.tls_1_3_aes_128_gcm)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~tls_1_3_aes_128_gcm () = { tls_1_3_aes_128_gcm }
 end
 
 module Get_response_stats_tls_stats_item = struct
@@ -3256,6 +3741,10 @@ module Get_response_stats_tls_stats_item = struct
     |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~countries ~encoded_size ~ips ~protocols ~security_state ~size
+      () =
+    { count; countries; encoded_size; ips; protocols; security_state; size }
 end
 
 module Get_response_stats = struct
@@ -3357,6 +3846,25 @@ module Get_response_stats = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.uniq_countries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~i_pv6_percentage ~domain_stats ~ip_stats ~malicious ~protocol_stats
+      ~resource_stats ~secure_percentage ~secure_requests ~server_stats
+      ~tls_stats ~total_links ~uniq_as_ns ~uniq_countries () =
+    {
+      i_pv6_percentage;
+      domain_stats;
+      ip_stats;
+      malicious;
+      protocol_stats;
+      resource_stats;
+      secure_percentage;
+      secure_requests;
+      server_stats;
+      tls_stats;
+      total_links;
+      uniq_as_ns;
+      uniq_countries;
+    }
 end
 
 module Get_response_task_options = struct
@@ -3377,6 +3885,9 @@ module Get_response_task_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.screenshots_resolutions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?custom_headers ?screenshots_resolutions () =
+    { custom_headers; screenshots_resolutions }
 end
 
 module Get_response_task = struct
@@ -3458,6 +3969,24 @@ module Get_response_task = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~apex_domain ~dom_url ~domain ~method_ ~options ~report_url
+      ~screenshot_url ~source ~success ~time ~url ~uuid ~visibility () =
+    {
+      apex_domain;
+      dom_url;
+      domain;
+      method_;
+      options;
+      report_url;
+      screenshot_url;
+      source;
+      success;
+      time;
+      url;
+      uuid;
+      visibility;
+    }
 end
 
 module Get_response_verdicts_overall = struct
@@ -3487,6 +4016,9 @@ module Get_response_verdicts_overall = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~categories ~has_verdicts ~malicious ~tags () =
+    { categories; has_verdicts; malicious; tags }
 end
 
 module Get_response_verdicts = struct
@@ -3497,6 +4029,8 @@ module Get_response_verdicts = struct
     |> Jsont.Object.mem "overall" Get_response_verdicts_overall.jsont
          ~enc:(fun (r : t) -> r.overall)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~overall () = { overall }
 end
 
 module Get_response = struct
@@ -3532,6 +4066,9 @@ module Get_response = struct
     |> Jsont.Object.mem "verdicts" Get_response_verdicts.jsont
          ~enc:(fun (r : t) -> r.verdicts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~lists ~meta ~page ~scanner ~stats ~task ~verdicts () =
+    { data; lists; meta; page; scanner; stats; task; verdicts }
 end
 
 module Create_body_country = struct
@@ -3999,6 +4536,19 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?agent_readiness ?country ?custom_headers ?customagent ?referer
+      ?screenshots_resolutions ~url ?visibility () =
+    {
+      agent_readiness;
+      country;
+      custom_headers;
+      customagent;
+      referer;
+      screenshots_resolutions;
+      url;
+      visibility;
+    }
 end
 
 module Create_response = struct
@@ -4033,6 +4583,9 @@ module Create_response = struct
     |> Jsont.Object.mem "visibility" Bulk_create_response_item_visibility.jsont
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~api ~message ?options ~result ~url ~uuid ~visibility () =
+    { api; message; options; result; url; uuid; visibility }
 end
 
 module Screenshot_resolution = struct
@@ -4070,6 +4623,8 @@ module List_response_results_item_page = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~country ~ip ~url () = { asn; country; ip; url }
 end
 
 module List_response_results_item_stats = struct
@@ -4095,6 +4650,9 @@ module List_response_results_item_stats = struct
     |> Jsont.Object.mem "uniqIPs" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.uniq_i_ps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_length ~requests ~uniq_countries ~uniq_i_ps () =
+    { data_length; requests; uniq_countries; uniq_i_ps }
 end
 
 module List_response_results_item_task = struct
@@ -4113,6 +4671,8 @@ module List_response_results_item_task = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~time ~url ~uuid ~visibility () = { time; url; uuid; visibility }
 end
 
 module List_response_results_item_verdicts = struct
@@ -4125,6 +4685,8 @@ module List_response_results_item_verdicts = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.malicious)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~malicious () = { malicious }
 end
 
 module List_response_results_item = struct
@@ -4154,6 +4716,9 @@ module List_response_results_item = struct
     |> Jsont.Object.mem "verdicts" List_response_results_item_verdicts.jsont
          ~enc:(fun (r : t) -> r.verdicts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~page ~result ~stats ~task ~verdicts () =
+    { id; page; result; stats; task; verdicts }
 end
 
 module List_response = struct
@@ -4167,6 +4732,8 @@ module List_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~results () = { results }
 end
 
 let bulk_create ~account_id ~body () =
@@ -4185,7 +4752,7 @@ let bulk_create ~account_id ~body () =
       (Cloudflare_runtime.Json (Jsont.list Bulk_create_response_item.jsont))
     ()
 
-let dom ~scan_id ~account_id () =
+let dom ~account_id ~scan_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -4197,7 +4764,7 @@ let dom ~scan_id ~account_id () =
          ])
     ~response:Cloudflare_runtime.Text ()
 
-let har ~scan_id ~account_id () =
+let har ~account_id ~scan_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -4209,7 +4776,7 @@ let har ~scan_id ~account_id () =
          ])
     ~response:(Cloudflare_runtime.Json Har_response.jsont) ()
 
-let get ~scan_id ~account_id () =
+let get ~account_id ~scan_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -4233,7 +4800,7 @@ let create ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
 
-let screenshot ~scan_id ~account_id ?resolution () =
+let screenshot ~account_id ~scan_id ?resolution () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

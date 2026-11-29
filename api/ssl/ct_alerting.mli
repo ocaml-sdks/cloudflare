@@ -26,6 +26,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?emails:string list -> enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for updating CT alerting subscription settings. *)
@@ -46,6 +49,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?emails:string list -> enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

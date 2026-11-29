@@ -16,6 +16,9 @@ module Dns_settings_account_response_internal_dns : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : reference_zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of the zone's SOA record. *)
@@ -53,6 +56,18 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    expire:float ->
+    min_ttl:float ->
+    ?mname:string ->
+    refresh:float ->
+    retry:float ->
+    rname:string ->
+    ttl:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether the zone mode is a regular or CDN/DNS only zone. *)
@@ -104,6 +119,9 @@ Example: [cloudflare.standard]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:Dns_settings_account_response_nameservers_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Default settings for new zones created in this account. *)
@@ -137,6 +155,19 @@ Example: [dns_only]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    flatten_all_cnames:bool ->
+    internal_dns:Dns_settings_account_response_internal_dns.t ->
+    multi_provider:bool ->
+    ns_ttl:float ->
+    secondary_overrides:bool ->
+    soa:Dns_settings_account_response_soa.t ->
+    zone_mode:Zone_mode.t ->
+    nameservers:Dns_settings_account_response_nameservers.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -152,6 +183,13 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enforce_dns_only:bool ->
+    zone_defaults:Dns_settings_account_response.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get}. *)
@@ -179,6 +217,9 @@ module Internal_dns_base : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?reference_zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of the zone's SOA record. *)
@@ -216,6 +257,18 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?expire:float ->
+    ?min_ttl:float ->
+    ?mname:string ->
+    ?refresh:float ->
+    ?retry:float ->
+    ?rname:string ->
+    ?ttl:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings determining the nameservers through which the zone should be available. *)
@@ -229,6 +282,10 @@ Example: [cloudflare.standard]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?type_:Dns_settings_account_response_nameservers_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Default settings for new zones created in this account. *)
@@ -263,6 +320,19 @@ Example: [dns_only]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?flatten_all_cnames:bool ->
+    ?internal_dns:Internal_dns_base.t ->
+    ?multi_provider:bool ->
+    ?ns_ttl:float ->
+    ?secondary_overrides:bool ->
+    ?soa:Soa_base.t ->
+    ?zone_mode:Zone_mode.t ->
+    ?nameservers:Dns_settings_account_patch_nameservers.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -278,6 +348,13 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enforce_dns_only:bool ->
+    ?zone_defaults:Dns_settings_account_patch.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

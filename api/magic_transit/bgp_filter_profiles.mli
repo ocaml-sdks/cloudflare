@@ -52,6 +52,18 @@ Example: [Allowed On-Prem Imports]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    description:string ->
+    ?id:string ->
+    match_action:Bgp_filter_match_action.t ->
+    ?modified_on:string ->
+    name:string ->
+    targets:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -75,6 +87,15 @@ Example: [Allowed On-Prem Imports]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    match_action:Bgp_filter_match_action.t ->
+    name:string ->
+    targets:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Update_bgp_filter_profile_request : sig
@@ -97,6 +118,15 @@ Example: [Allowed On-Prem Imports]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?match_action:Bgp_filter_match_action.t ->
+    ?name:string ->
+    ?targets:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Partial update for a BGP filter profile. At least one property must be \

@@ -35,6 +35,18 @@ Example: [My Website]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app_launcher_visible:bool ->
+    ?created_at:string ->
+    ?domain:string ->
+    ?id:string ->
+    ?logo_url:string ->
+    ?name:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -48,6 +60,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -69,8 +84,8 @@ Lists Bookmark applications.
 @deprecated *)
 
 val get :
-  bookmark_id:string ->
   account_id:string ->
+  bookmark_id:string ->
   unit ->
   Bookmarks.t Cloudflare_runtime.op
 (** Get a Bookmark application.
@@ -86,8 +101,8 @@ Fetches a single Bookmark application.
 @param bookmark_id UUID. *)
 
 val create :
-  bookmark_id:string ->
   account_id:string ->
+  bookmark_id:string ->
   unit ->
   Bookmarks.t Cloudflare_runtime.op
 (** Create a Bookmark application.
@@ -101,8 +116,8 @@ Create a new Bookmark application.
 @param bookmark_id UUID. *)
 
 val update :
-  bookmark_id:string ->
   account_id:string ->
+  bookmark_id:string ->
   unit ->
   Bookmarks.t Cloudflare_runtime.op
 (** Update a Bookmark application.
@@ -118,8 +133,8 @@ Updates a configured Bookmark application.
 @param bookmark_id UUID. *)
 
 val delete :
-  bookmark_id:string ->
   account_id:string ->
+  bookmark_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete a Bookmark application.

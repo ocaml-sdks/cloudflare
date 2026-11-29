@@ -40,6 +40,8 @@ module Downloads = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~percent_complete ~status ?url () = { percent_complete; status; url }
 end
 
 module Create_result = struct
@@ -55,6 +57,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?audio ?default () = { audio; default }
 end
 
 module Download_type = struct
@@ -74,7 +78,7 @@ module Download_type = struct
     Jsont.map ~kind:"Download_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-let create ~identifier ~account_id ~download_type () =
+let create ~account_id ~identifier ~download_type () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -92,7 +96,7 @@ let create ~identifier ~account_id ~download_type () =
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let delete ~identifier ~account_id ~download_type () =
+let delete ~account_id ~identifier ~download_type () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

@@ -18,6 +18,10 @@ module Object_size_metrics : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?metadata_size:float -> ?objects:float -> ?payload_size:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metrics based on what state they are in(uploaded or published). *)
@@ -31,6 +35,13 @@ module Class_based_metrics : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?published:Object_size_metrics.t ->
+    ?uploaded:Object_size_metrics.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metrics based on the class they belong to. *)
@@ -44,6 +55,13 @@ module Account_level_metrics : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?infrequent_access:Class_based_metrics.t ->
+    ?standard:Class_based_metrics.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

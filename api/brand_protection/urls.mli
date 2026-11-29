@@ -23,6 +23,19 @@ module Get_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?country:string ->
+    ?malicious:bool ->
+    ?scan_success:bool ->
+    ?scanned_url:string ->
+    submitted_at:string ->
+    url:string ->
+    url_id:string ->
+    ?visibility:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [skipped_urls] member of {!Submit_result_item.t}. *)
@@ -31,6 +44,9 @@ module Submit_result_item_skipped_urls_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : url:string -> url_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-submit}. *)
@@ -42,6 +58,13 @@ module Submit_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    skipped_urls:Submit_result_item_skipped_urls_item.t list ->
+    submitted_urls:Submit_result_item_skipped_urls_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

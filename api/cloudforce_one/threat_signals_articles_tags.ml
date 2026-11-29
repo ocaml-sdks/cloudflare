@@ -43,6 +43,9 @@ module Generate_result_tags_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~applied_by ?category_id ~uuid ~value () =
+    { applied_by; category_id; uuid; value }
 end
 
 module Generate_result = struct
@@ -63,6 +66,8 @@ module Generate_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~tag_skill_version ~tags () = { tag_skill_version; tags }
 end
 
 module Add_body = struct
@@ -73,6 +78,8 @@ module Add_body = struct
     |> Jsont.Object.mem "tag_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tag_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~tag_id () = { tag_id }
 end
 
 module Add_result = struct
@@ -96,7 +103,12 @@ module Add_result = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~applied_by ?category_id ~uuid ~value () =
+    { applied_by; category_id; uuid; value }
 end
+
+module Remove_result = Add_result
 
 let generate ~account_id ~article_id () =
   Cloudflare_runtime.make ~meth:`POST
@@ -145,5 +157,5 @@ let remove ~account_id ~article_id ~tag_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Add_result.jsont))
+         (Cloudflare_runtime.result_jsont Remove_result.jsont))
     ()

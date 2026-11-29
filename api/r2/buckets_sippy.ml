@@ -27,6 +27,9 @@ module Sippy_destination = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provider)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_key_id ?account ?bucket ?provider () =
+    { access_key_id; account; bucket; provider }
 end
 
 module Sippy_source_provider = struct
@@ -80,6 +83,9 @@ module Sippy_source = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bucket ?bucket_url ?container ?provider ?region () =
+    { bucket; bucket_url; container; provider; region }
 end
 
 module Sippy = struct
@@ -102,6 +108,8 @@ module Sippy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destination ?enabled ?source () = { destination; enabled; source }
 end
 
 module Get_cf_r2_jurisdiction = struct
@@ -149,6 +157,9 @@ module Enable_sippy_aws_destination = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_access_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_key_id ?provider ?secret_access_key () =
+    { access_key_id; provider; secret_access_key }
 end
 
 module Enable_sippy_aws_source = struct
@@ -180,6 +191,9 @@ module Enable_sippy_aws_source = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_access_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_key_id ?bucket ?provider ?region ?secret_access_key () =
+    { access_key_id; bucket; provider; region; secret_access_key }
 end
 
 module Enable_sippy_aws = struct
@@ -199,6 +213,8 @@ module Enable_sippy_aws = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destination ?source () = { destination; source }
 end
 
 module Enable_sippy_gcs_destination = struct
@@ -222,6 +238,9 @@ module Enable_sippy_gcs_destination = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_access_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_key_id ?provider ?secret_access_key () =
+    { access_key_id; provider; secret_access_key }
 end
 
 module Enable_sippy_gcs_source = struct
@@ -249,6 +268,9 @@ module Enable_sippy_gcs_source = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provider)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bucket ?client_email ?private_key ?provider () =
+    { bucket; client_email; private_key; provider }
 end
 
 module Enable_sippy_gcs = struct
@@ -268,6 +290,8 @@ module Enable_sippy_gcs = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destination ?source () = { destination; source }
 end
 
 module Enable_sippy_s3_source = struct
@@ -295,6 +319,9 @@ module Enable_sippy_s3_source = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_access_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_key_id ?bucket_url ?provider ?secret_access_key () =
+    { access_key_id; bucket_url; provider; secret_access_key }
 end
 
 module Enable_sippy_s3 = struct
@@ -314,6 +341,8 @@ module Enable_sippy_s3 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destination ?source () = { destination; source }
 end
 
 module Enable_sippy_azure_source = struct
@@ -345,6 +374,9 @@ module Enable_sippy_azure_source = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sas_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_key ?account_name ?container ?provider ?sas_token () =
+    { account_key; account_name; container; provider; sas_token }
 end
 
 module Enable_sippy_azure = struct
@@ -364,6 +396,8 @@ module Enable_sippy_azure = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destination ?source () = { destination; source }
 end
 
 module Enable_body = struct
@@ -420,6 +454,8 @@ module Disable_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 let get ~account_id ~bucket_name ?cf_r2_jurisdiction () =
@@ -465,7 +501,7 @@ let enable ~account_id ~bucket_name ?cf_r2_jurisdiction ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Sippy.jsont))
     ()
 
-let disable ~bucket_name ~account_id ?cf_r2_jurisdiction () =
+let disable ~account_id ~bucket_name ?cf_r2_jurisdiction () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

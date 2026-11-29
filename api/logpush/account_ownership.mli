@@ -19,6 +19,9 @@ Example: [s3://mybucket/logs?region=us-west-2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : destination_conf:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -31,6 +34,9 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?filename:string -> ?message:string -> ?valid:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-create}. *)

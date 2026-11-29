@@ -49,6 +49,17 @@ module Build_config = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.web_analytics_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?build_caching ?build_command ?destination_dir ?root_dir
+      ?web_analytics_tag ?web_analytics_token () =
+    {
+      build_caching;
+      build_command;
+      destination_dir;
+      root_dir;
+      web_analytics_tag;
+      web_analytics_token;
+    }
 end
 
 module Deployment_deployment_trigger_metadata = struct
@@ -75,6 +86,9 @@ module Deployment_deployment_trigger_metadata = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.commit_message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~branch ~commit_dirty ~commit_hash ~commit_message () =
+    { branch; commit_dirty; commit_hash; commit_message }
 end
 
 module Deployment_deployment_trigger_type = struct
@@ -111,6 +125,8 @@ module Deployment_deployment_trigger = struct
     |> Jsont.Object.mem "type" Deployment_deployment_trigger_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~metadata ~type_ () = { metadata; type_ }
 end
 
 module Plain_text_env_var = struct
@@ -121,6 +137,8 @@ module Plain_text_env_var = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Secret_text_env_var = struct
@@ -131,6 +149,8 @@ module Secret_text_env_var = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Env_vars_value = struct
@@ -174,6 +194,8 @@ module Env_vars_value = struct
          Jsont.Object.Case.
            [ make case_Plain_text; make case_Secret_text; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Deployment_environment = struct
@@ -268,6 +290,9 @@ module Stage = struct
     |> Jsont.Object.mem "status" Stage_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ended_on ~name ?started_on ~status () =
+    { ended_on; name; started_on; status }
 end
 
 module Deployment_skip_reason = struct
@@ -415,6 +440,26 @@ module Source_config = struct
     |> Jsont.Object.mem "repo_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.repo_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deployments_enabled ~owner ~owner_id ~path_excludes ~path_includes
+      ~pr_comments_enabled ~preview_branch_excludes ~preview_branch_includes
+      ~preview_deployment_setting ~production_branch
+      ~production_deployments_enabled ~repo_id ~repo_name () =
+    {
+      deployments_enabled;
+      owner;
+      owner_id;
+      path_excludes;
+      path_includes;
+      pr_comments_enabled;
+      preview_branch_excludes;
+      preview_branch_includes;
+      preview_deployment_setting;
+      production_branch;
+      production_deployments_enabled;
+      repo_id;
+      repo_name;
+    }
 end
 
 module Source_type = struct
@@ -443,6 +488,8 @@ module Source = struct
         r.config)
     |> Jsont.Object.mem "type" Source_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config ~type_ () = { config; type_ }
 end
 
 module Deployment = struct
@@ -559,6 +606,31 @@ module Deployment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uses_functions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?aliases ~build_config ?(created_on = "") ~deployment_trigger
+      ?env_vars ~environment ?(id = "") ?(is_skipped = false) ~latest_stage
+      ?(modified_on = "") ?(project_id = "") ~project_name ?(short_id = "")
+      ?skip_reason ~source ?(stages = []) ?(url = "") ?uses_functions () =
+    {
+      aliases;
+      build_config;
+      created_on;
+      deployment_trigger;
+      env_vars;
+      environment;
+      id;
+      is_skipped;
+      latest_stage;
+      modified_on;
+      project_id;
+      project_name;
+      short_id;
+      skip_reason;
+      source;
+      stages;
+      url;
+      uses_functions;
+    }
 end
 
 module List_env = struct
@@ -650,9 +722,29 @@ module Create_body = struct
         | Some v -> [ ("functions-filepath-routing-config.json", v) ]
         | None -> []);
       ]
+
+  let make ?headers ?redirects ?routes_json ?worker_bundle ?worker_js ?branch
+      ?commit_dirty ?commit_hash ?commit_message
+      ?functions_filepath_routing_config_json ?manifest ?pages_build_output_dir
+      ?wrangler_config_hash () =
+    {
+      headers;
+      redirects;
+      routes_json;
+      worker_bundle;
+      worker_js;
+      branch;
+      commit_dirty;
+      commit_hash;
+      commit_message;
+      functions_filepath_routing_config_json;
+      manifest;
+      pages_build_output_dir;
+      wrangler_config_hash;
+    }
 end
 
-let list ~project_name ~account_id ?env ?page ?per_page () =
+let list ~account_id ~project_name ?env ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -680,7 +772,7 @@ let list ~project_name ~account_id ?env ?page ?per_page () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Deployment.jsont))
     ()
 
-let create ~project_name ~account_id ~body () =
+let create ~account_id ~project_name ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -697,7 +789,7 @@ let create ~project_name ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Deployment.jsont))
     ()
 
-let get ~deployment_id ~project_name ~account_id () =
+let get ~account_id ~project_name ~deployment_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -714,7 +806,7 @@ let get ~deployment_id ~project_name ~account_id () =
          (Cloudflare_runtime.result_jsont Deployment.jsont))
     ()
 
-let delete ~deployment_id ~project_name ~account_id ?force () =
+let delete ~account_id ~project_name ~deployment_id ?force () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -731,7 +823,7 @@ let delete ~deployment_id ~project_name ~account_id ?force () =
          [ Cloudflare_runtime.Query.opt "force" Stdlib.string_of_bool force ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let retry ~deployment_id ~project_name ~account_id () =
+let retry ~account_id ~project_name ~deployment_id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -749,7 +841,7 @@ let retry ~deployment_id ~project_name ~account_id () =
          (Cloudflare_runtime.result_jsont Deployment.jsont))
     ()
 
-let rollback ~deployment_id ~project_name ~account_id () =
+let rollback ~account_id ~project_name ~deployment_id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

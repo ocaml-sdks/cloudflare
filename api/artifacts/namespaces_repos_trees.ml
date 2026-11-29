@@ -44,6 +44,8 @@ module Get_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "type" Get_item_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hash ~mode ~name ~type_ () = { hash; mode; name; type_ }
 end
 
 let get ~account_id ~namespace ~name ~hash () =

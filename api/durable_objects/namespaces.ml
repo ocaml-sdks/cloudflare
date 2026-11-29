@@ -30,6 +30,9 @@ module Namespace = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.use_sqlite)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?class_ ?id ?name ?script ?use_sqlite () =
+    { class_; id; name; script; use_sqlite }
 end
 
 module Export_jurisdiction = struct
@@ -86,6 +89,8 @@ module Query = struct
     |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?params ~sql () = { params; sql }
 end
 
 module Query_by_id = struct
@@ -102,6 +107,8 @@ module Query_by_id = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.queries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~durable_object_id ~queries () = { durable_object_id; queries }
 end
 
 module Query_by_name = struct
@@ -125,6 +132,9 @@ module Query_by_name = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.queries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~durable_object_name ~jurisdiction ~queries () =
+    { durable_object_name; jurisdiction; queries }
 end
 
 module Query_body = struct
@@ -174,6 +184,8 @@ module Query_result_results_item_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rows_written)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?rows_read ?rows_written () = { rows_read; rows_written }
 end
 
 module Query_value = struct
@@ -227,6 +239,8 @@ module Query_result_results_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~columns ~meta ~rows () = { columns; meta; rows }
 end
 
 module Query_result = struct
@@ -244,6 +258,8 @@ module Query_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error ~results () = { error; results }
 end
 
 let list ~account_id ?page ?per_page () =

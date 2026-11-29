@@ -94,6 +94,20 @@ module Settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?(enabled = false) ?(id = "") ?modified ~name ?skip_wizard
+      ?status ?support_subaddress ?tag () =
+    {
+      created;
+      enabled;
+      id;
+      modified;
+      name;
+      skip_wizard;
+      status;
+      support_subaddress;
+      tag;
+    }
 end
 
 module Email_setting_dns_request_body = struct
@@ -106,6 +120,8 @@ module Email_setting_dns_request_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name () = { name }
 end
 
 let disable_zone ~zone_id () =

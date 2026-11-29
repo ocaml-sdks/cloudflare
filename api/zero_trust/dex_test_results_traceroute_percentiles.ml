@@ -26,6 +26,8 @@ module Percentiles = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.p99)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?p50 ?p90 ?p95 ?p99 () = { p50; p90; p95; p99 }
 end
 
 module Traceroute_details_percentiles_response = struct
@@ -49,6 +51,9 @@ module Traceroute_details_percentiles_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.round_trip_time_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hops_count ?packet_loss_pct ?round_trip_time_ms () =
+    { hops_count; packet_loss_pct; round_trip_time_ms }
 end
 
 let get ~account_id ~test_id ?device_id ~from ~to_ ?colo () =

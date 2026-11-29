@@ -104,6 +104,10 @@ module Export_job = struct
     |> Jsont.Object.mem "user_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?download_url ?errors ?file_name ?file_path ~id ~status ~type_
+      ~user_id () =
+    { download_url; errors; file_name; file_path; id; status; type_; user_id }
 end
 
 let list ~account_id ?page ?per_page ?status () =

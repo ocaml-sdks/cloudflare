@@ -29,6 +29,15 @@ Example: [http_alert_origin_error]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?display_name:string ->
+    ?filter_options:Jsont.json list ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

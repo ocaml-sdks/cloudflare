@@ -31,6 +31,14 @@ module Key_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_key_rotation_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?days_until_next_rotation ?key_rotation_interval_days
+      ?last_key_rotation_at () =
+    {
+      days_until_next_rotation;
+      key_rotation_interval_days;
+      last_key_rotation_at;
+    }
 end
 
 module Update_body = struct
@@ -43,6 +51,8 @@ module Update_body = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.key_rotation_interval_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key_rotation_interval_days () = { key_rotation_interval_days }
 end
 
 let get ~account_id () =

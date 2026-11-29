@@ -72,6 +72,8 @@ module Create_body = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dimension ?enabled ~value () = { dimension; enabled; value }
 end
 
 module Update_body = struct
@@ -87,6 +89,8 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?value () = { enabled; value }
 end
 
 let list ~account_id ?page ?per_page ?enabled () =

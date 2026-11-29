@@ -15,6 +15,8 @@ module Cpu_pct_by_app = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cpu_pct ?name () = { cpu_pct; name }
 end
 
 module Schemas_ip_info_location = struct
@@ -42,6 +44,9 @@ module Schemas_ip_info_location = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?city ?country_iso ?state_iso ?zip () =
+    { city; country_iso; state_iso; zip }
 end
 
 module Schemas_ip_info = struct
@@ -81,6 +86,9 @@ module Schemas_ip_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?address ?asn ?aso ?location ?name ?netmask ?version () =
+    { address; asn; aso; location; name; netmask; version }
 end
 
 module Ram_used_pct_by_app = struct
@@ -96,6 +104,8 @@ module Ram_used_pct_by_app = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ram_used_pct)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?ram_used_pct () = { name; ram_used_pct }
 end
 
 module Directional_stat = struct
@@ -111,6 +121,8 @@ module Directional_stat = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upstream)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?downstream ?upstream () = { downstream; upstream }
 end
 
 module Rtt_stats = struct
@@ -133,6 +145,9 @@ module Rtt_stats = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rtt_var_us)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?min_rtt_us ?rtt_us ?rtt_var_us () =
+    { min_rtt_us; rtt_us; rtt_var_us }
 end
 
 module Tunnel_stats = struct
@@ -202,6 +217,21 @@ module Tunnel_stats = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stats_window_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bytes_lost ?bytes_received ?bytes_retransmitted ?bytes_sent
+      ?packets_lost ?packets_received ?packets_retransmitted ?packets_sent
+      ?stats_window_ms () =
+    {
+      bytes_lost;
+      bytes_received;
+      bytes_retransmitted;
+      bytes_sent;
+      packets_lost;
+      packets_received;
+      packets_retransmitted;
+      packets_sent;
+      stats_window_ms;
+    }
 end
 
 module Device = struct
@@ -468,6 +498,61 @@ module Device = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wifi_strength_dbm)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?always_on ?battery_charging ?battery_cycles ?battery_pct ~colo
+      ?connection_type ?cpu_pct ?cpu_pct_by_app ~device_id ?device_ipv4
+      ?device_ipv6 ?device_name ?device_registration ?disk_read_bps
+      ?disk_usage_pct ?disk_write_bps ?doh_subdomain ?estimated_loss_pct
+      ?firewall_enabled ?gateway_ipv4 ?gateway_ipv6 ?handshake_latency_ms
+      ?isp_ipv4 ?isp_ipv6 ?metal ~mode ?network_rcvd_bps ?network_sent_bps
+      ?network_ssid ?person_email ~platform ?ram_available_kb ?ram_used_pct
+      ?ram_used_pct_by_app ?registration_id ?rtt ~status ?switch_locked
+      ~timestamp ?tunnel_stats ?tunnel_type ~version ?wifi_strength_dbm () =
+    {
+      always_on;
+      battery_charging;
+      battery_cycles;
+      battery_pct;
+      colo;
+      connection_type;
+      cpu_pct;
+      cpu_pct_by_app;
+      device_id;
+      device_ipv4;
+      device_ipv6;
+      device_name;
+      device_registration;
+      disk_read_bps;
+      disk_usage_pct;
+      disk_write_bps;
+      doh_subdomain;
+      estimated_loss_pct;
+      firewall_enabled;
+      gateway_ipv4;
+      gateway_ipv6;
+      handshake_latency_ms;
+      isp_ipv4;
+      isp_ipv6;
+      metal;
+      mode;
+      network_rcvd_bps;
+      network_sent_bps;
+      network_ssid;
+      person_email;
+      platform;
+      ram_available_kb;
+      ram_used_pct;
+      ram_used_pct_by_app;
+      registration_id;
+      rtt;
+      status;
+      switch_locked;
+      timestamp;
+      tunnel_stats;
+      tunnel_type;
+      version;
+      wifi_strength_dbm;
+    }
 end
 
 module Sort_by = struct

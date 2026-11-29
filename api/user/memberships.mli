@@ -14,6 +14,9 @@ module Messages_item_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?pointer:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Collection_membership_response.t}. *)
@@ -27,6 +30,15 @@ module Messages_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    code:int ->
+    ?documentation_url:string ->
+    message:string ->
+    ?source:Messages_item_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result_info] member of {!Collection_membership_response.t}. *)
@@ -52,6 +64,15 @@ Example: [2000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?count:float ->
+    ?page:float ->
+    ?per_page:float ->
+    ?total_count:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Enterprise zone quota for standard and enterprise accounts. Accounts without a quota have a maximum of 0. *)
@@ -73,6 +94,9 @@ Example: [250]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?available:int -> ?current:int -> ?maximum:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Legacy account flags. *)
@@ -85,6 +109,12 @@ module Schemas_account_legacy_flags : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enterprise_zone_quota:Schemas_account_legacy_flags_enterprise_zone_quota.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Parent container details *)
@@ -110,6 +140,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?parent_org_id:string ->
+    ?parent_org_name:string ->
+    ?root_org_id:string ->
+    ?should_display_parent_orgs:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Account settings *)
@@ -123,6 +162,9 @@ module Schemas_account_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?abuse_contact_email:string -> ?enforce_twofactor:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Schemas_account.t}. *)
@@ -167,6 +209,18 @@ Example: [Demo Account]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    id:string ->
+    ?legacy_flags:Schemas_account_legacy_flags.t ->
+    ?managed_by:Schemas_account_managed_by.t ->
+    name:string ->
+    ?settings:Schemas_account_settings.t ->
+    type_:Account_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [analytics] member of {!Permissions.t}. *)
@@ -178,6 +232,9 @@ module Grants : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?read:bool -> ?write:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [permissions] member of {!Membership.t}. *)
@@ -211,6 +268,23 @@ module Permissions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?analytics:Grants.t ->
+    ?billing:Grants.t ->
+    ?cache_purge:Grants.t ->
+    ?dns:Grants.t ->
+    ?dns_records:Grants.t ->
+    ?lb:Grants.t ->
+    ?logs:Grants.t ->
+    ?organization:Grants.t ->
+    ?ssl:Grants.t ->
+    ?waf:Grants.t ->
+    ?zone_settings:Grants.t ->
+    ?zones:Grants.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of this membership. *)
@@ -258,6 +332,17 @@ Example: [accepted]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account:Schemas_account.t ->
+    ?api_access_enabled:bool ->
+    ?id:string ->
+    ?permissions:Permissions.t ->
+    ?roles:string list ->
+    ?status:Schemas_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_response.t}. *)
@@ -275,6 +360,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Messages_item.t list ->
+    messages:Messages_item.t list ->
+    success:bool ->
+    ?result_info:Result_info.t ->
+    ?result:Membership.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Allow or deny operations against the resources. *)
@@ -316,6 +411,19 @@ module Permission_group_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category:string ->
+    ?deprecated:string ->
+    ?description:string ->
+    ?editable:string ->
+    ?eol_at:string ->
+    ?label:string ->
+    ?scopes:string ->
+    ?visibility:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A named group of permissions that map to a group of operations against resources. *)
@@ -338,6 +446,10 @@ Example: [Load Balancer]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string -> ?meta:Permission_group_meta.t -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Attributes associated to the resource group. *)
@@ -346,6 +458,9 @@ module Resource_group_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A scope object represents any resource that can have actions applied against invite. *)
@@ -359,6 +474,9 @@ Example: [com.cloudflare.api.account.zone.23f8d65290b24279ba6f44721b3eaad5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A scope is a combination of scope objects which provides additional context. *)
@@ -374,6 +492,9 @@ Example: [com.cloudflare.api.account.eb78d65290b24279ba6f44721b3ea3c4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> objects:Scope_object.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A group of scoped resources. *)
@@ -396,6 +517,15 @@ Example: [com.cloudflare.api.account.eb78d65290b24279ba6f44721b3ea3c4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?meta:Resource_group_meta.t ->
+    ?name:string ->
+    scope:Scope.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [policies] member of {!Membership_with_policies.t}. *)
@@ -417,6 +547,15 @@ Example: [f267e341f3dd4697bd3b9f71dd96247f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access:Access.t ->
+    ?id:string ->
+    ?permission_groups:Permission_group.t list ->
+    ?resource_groups:Resource_group.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_legacy}. *)
@@ -448,6 +587,18 @@ Example: [accepted]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account:Schemas_account.t ->
+    ?api_access_enabled:bool ->
+    ?id:string ->
+    ?permissions:Permissions.t ->
+    ?policies:List_member_policy.t list ->
+    ?roles:string list ->
+    ?status:Schemas_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_response.t}. *)
@@ -465,6 +616,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Messages_item.t list ->
+    messages:Messages_item.t list ->
+    success:bool ->
+    ?result_info:Result_info.t ->
+    ?result:Membership_with_policies.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -562,6 +723,9 @@ Example: [accepted]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:Update_body_status.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -575,6 +739,9 @@ Example: [4536bcfad5faccb111b47003c79917fa]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

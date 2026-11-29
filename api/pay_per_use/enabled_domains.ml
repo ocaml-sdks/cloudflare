@@ -43,6 +43,10 @@ module Enabled_domain = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain ?license_expires_at ~license_status ~price_usd_microcents ()
+      =
+    { domain; license_expires_at; license_status; price_usd_microcents }
 end
 
 module Enabled_domains_result = struct
@@ -58,6 +62,8 @@ module Enabled_domains_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cursor ~domains () = { cursor; domains }
 end
 
 let list ~account_id ?cursor ?per_page () =

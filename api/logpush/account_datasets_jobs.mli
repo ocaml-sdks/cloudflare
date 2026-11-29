@@ -171,6 +171,24 @@ Example: [ndjson]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cve_2021_44228:bool ->
+    ?batch_prefix:string ->
+    ?batch_suffix:string ->
+    ?field_delimiter:string ->
+    ?field_names:string list ->
+    ?merge_subrequests:bool ->
+    ?output_type:Output_options_output_type.t ->
+    ?record_delimiter:string ->
+    ?record_prefix:string ->
+    ?record_suffix:string ->
+    ?record_template:string ->
+    ?sample_rate:float ->
+    ?timestamp_format:Output_options_timestamp_format.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -239,6 +257,28 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dataset:Dataset.t ->
+    ?destination_conf:string ->
+    ?destination_name:string ->
+    ?enabled:bool ->
+    ?error_message:string ->
+    ?filter_attack_traffic:bool ->
+    ?frequency:Frequency.t ->
+    ?id:int ->
+    ?kind:Kind.t ->
+    ?last_complete:string ->
+    ?last_error:string ->
+    ?logpull_options:string ->
+    ?max_upload_bytes:int ->
+    ?max_upload_interval_seconds:int ->
+    ?max_upload_records:int ->
+    ?name:string ->
+    ?output_options:Output_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get}. *)
@@ -264,8 +304,8 @@ end
 
 val get :
   account_or_zone:Get_account_or_zone.t ->
-  dataset_id:Dataset.t ->
   account_or_zone_id:string ->
+  dataset_id:Dataset.t ->
   unit ->
   Logpush_job.t list Cloudflare_runtime.op
 (** List Logpush jobs for a dataset.
@@ -280,6 +320,6 @@ Lists Logpush jobs for an account or zone for a dataset.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param dataset_id Name of the dataset. A list of supported datasets can be found on the {{:https://developers.cloudflare.com/logs/reference/log-fields/} Developer Docs}.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param dataset_id Name of the dataset. A list of supported datasets can be found on the {{:https://developers.cloudflare.com/logs/reference/log-fields/} Developer Docs}. *)

@@ -27,6 +27,9 @@ module Browser_extension_config = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?min_extension_version ~team_domain ~created_at ~updated_at () =
+    { min_extension_version; team_domain; created_at; updated_at }
 end
 
 module Browser_extension_config_input = struct
@@ -42,6 +45,9 @@ module Browser_extension_config_input = struct
     |> Jsont.Object.mem "team_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.team_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?min_extension_version ~team_name () =
+    { min_extension_version; team_name }
 end
 
 module Create_config_request = struct
@@ -52,6 +58,8 @@ module Create_config_request = struct
     |> Jsont.Object.mem "config" Browser_extension_config_input.jsont
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config () = { config }
 end
 
 module Update_config_request = struct
@@ -62,6 +70,8 @@ module Update_config_request = struct
     |> Jsont.Object.mem "config" Browser_extension_config_input.jsont
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config () = { config }
 end
 
 let get ~account_id () =

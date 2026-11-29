@@ -68,6 +68,23 @@ Example: [John Doe]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?created_at:string ->
+    ?directory_id:int ->
+    ?directory_node_id:int ->
+    ?email:string ->
+    ?external_directory_node_id:string ->
+    ?id:string ->
+    ?is_email_regex:bool ->
+    ?last_modified:string ->
+    ?modified_at:string ->
+    ?name:string ->
+    ?provenance:Provenance.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)
@@ -146,6 +163,23 @@ Example: [John Doe]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?created_at:string ->
+    ?directory_id:int ->
+    ?directory_node_id:int ->
+    ?email:string ->
+    ?external_directory_node_id:string ->
+    ?id:string ->
+    ?is_email_regex:bool ->
+    ?last_modified:string ->
+    ?modified_at:string ->
+    ?name:string ->
+    ?provenance:Provenance.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An impersonation registry entry. *)
@@ -189,6 +223,23 @@ Example: [John Doe]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?created_at:string ->
+    ?directory_id:int ->
+    ?directory_node_id:int ->
+    ?email:string ->
+    ?external_directory_node_id:string ->
+    ?id:string ->
+    ?is_email_regex:bool ->
+    ?last_modified:string ->
+    ?modified_at:string ->
+    ?name:string ->
+    ?provenance:Provenance.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -202,6 +253,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

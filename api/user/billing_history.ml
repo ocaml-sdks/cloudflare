@@ -11,6 +11,8 @@ module Schemas_zone = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name () = { name }
 end
 
 module Billing_history = struct
@@ -47,6 +49,10 @@ module Billing_history = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "zone" Schemas_zone.jsont ~enc:(fun (r : t) -> r.zone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(action = "") ?(amount = 0.) ?(currency = "") ?(description = "")
+      ?(id = "") ?(occurred_at = "") ?(type_ = "") ~zone () =
+    { action; amount; currency; description; id; occurred_at; type_; zone }
 end
 
 module List_order = struct

@@ -101,6 +101,21 @@ module Upload_status = struct
     |> Jsont.Object.mem "upload_id" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.upload_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attempts ?created_at ?error ~feed_id ~filename ~poll_after_seconds
+      ?stage ~status ?updated_at ~upload_id () =
+    {
+      attempts;
+      created_at;
+      error;
+      feed_id;
+      filename;
+      poll_after_seconds;
+      stage;
+      status;
+      updated_at;
+      upload_id;
+    }
 end
 
 let get ~account_id ~feed_id ~upload_id () =

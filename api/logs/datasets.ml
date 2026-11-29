@@ -75,6 +75,19 @@ module Dataset_summary = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_at = "") ~dataset ?(dataset_id = "") ~deletion_protection
+      ~enabled ?(object_id = "") ~object_type ?(updated_at = "") () =
+    {
+      created_at;
+      dataset;
+      dataset_id;
+      deletion_protection;
+      enabled;
+      object_id;
+      object_type;
+      updated_at;
+    }
 end
 
 module List_account_or_zone = struct
@@ -105,6 +118,8 @@ module Log_field = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ~name () = { enabled; name }
 end
 
 module Create_dataset_request = struct
@@ -132,6 +147,9 @@ module Create_dataset_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter_attack_traffic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset ?fields ?filter ?filter_attack_traffic () =
+    { dataset; fields; filter; filter_attack_traffic }
 end
 
 module Dataset_response = struct
@@ -208,6 +226,23 @@ module Dataset_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter_attack_traffic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_at = "") ~dataset ?(dataset_id = "") ~deletion_protection
+      ~enabled ?(object_id = "") ~object_type ?(updated_at = "") ~fields ?filter
+      ?filter_attack_traffic () =
+    {
+      created_at;
+      dataset;
+      dataset_id;
+      deletion_protection;
+      enabled;
+      object_id;
+      object_type;
+      updated_at;
+      fields;
+      filter;
+      filter_attack_traffic;
+    }
 end
 
 module Available_destination_object_type = struct
@@ -249,6 +284,8 @@ module Available_destination_schema = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?properties ?required ?type_ () = { properties; required; type_ }
 end
 
 module Available_destination = struct
@@ -273,6 +310,9 @@ module Available_destination = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.timestamp_field)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset ~object_type ~schema ~timestamp_field () =
+    { dataset; object_type; schema; timestamp_field }
 end
 
 module Update_dataset_request = struct
@@ -304,6 +344,10 @@ module Update_dataset_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter_attack_traffic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deletion_protection ~enabled ?fields ?filter ?filter_attack_traffic
+      () =
+    { deletion_protection; enabled; fields; filter; filter_attack_traffic }
 end
 
 let list ~account_or_zone ~account_or_zone_id ?include_zones () =

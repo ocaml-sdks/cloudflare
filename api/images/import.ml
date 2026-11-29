@@ -166,6 +166,24 @@ module Sourcingkit_migration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?conflict_behaviour ?created_at ?ended_at ?excluded_content_types ?id
+      ?images_path_prefix ?log_stopped ?path_prefix ?root_directory ?source_id
+      ?started_at ?status () =
+    {
+      conflict_behaviour;
+      created_at;
+      ended_at;
+      excluded_content_types;
+      id;
+      images_path_prefix;
+      log_stopped;
+      path_prefix;
+      root_directory;
+      source_id;
+      started_at;
+      status;
+    }
 end
 
 module List_result = struct
@@ -178,6 +196,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.migrations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?migrations () = { migrations }
 end
 
 module Sourcingkit_migration_create_request = struct
@@ -222,6 +242,16 @@ module Sourcingkit_migration_create_request = struct
     |> Jsont.Object.mem "sourceId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.source_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?conflict_behaviour ?excluded_content_types ?path_prefix
+      ?root_directory ~source_id () =
+    {
+      conflict_behaviour;
+      excluded_content_types;
+      path_prefix;
+      root_directory;
+      source_id;
+    }
 end
 
 module Progress_result = struct
@@ -322,6 +352,29 @@ module Progress_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ended_at ?import_errors_count ?import_success_count ?is_accurate
+      ?scanned_count ?skipped_conflict_count
+      ?skipped_excluded_content_type_count ?skipped_invalid_media_count
+      ?skipped_invalid_name_count ?skipped_oversize_count
+      ?skipped_storage_class_count ?skipped_unsupported_content_type_count
+      ?started_at ?status () =
+    {
+      ended_at;
+      import_errors_count;
+      import_success_count;
+      is_accurate;
+      scanned_count;
+      skipped_conflict_count;
+      skipped_excluded_content_type_count;
+      skipped_invalid_media_count;
+      skipped_invalid_name_count;
+      skipped_oversize_count;
+      skipped_storage_class_count;
+      skipped_unsupported_content_type_count;
+      started_at;
+      status;
+    }
 end
 
 module Sourcingkit_migration_log_type = struct
@@ -398,6 +451,8 @@ module Sourcingkit_migration_log = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.msg)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?log_type ?msg () = { created_at; log_type; msg }
 end
 
 module Logs_result = struct
@@ -410,6 +465,8 @@ module Logs_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?logs () = { logs }
 end
 
 let list ~account_id ?offset ?limit () =

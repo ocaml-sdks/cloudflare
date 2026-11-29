@@ -27,6 +27,9 @@ Example: [92573]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?all:int -> ?cached:int -> ?uncached:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Breakdown of request totals for a time period. *)
@@ -39,6 +42,9 @@ Example: [51440]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?all:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The (inclusive) beginning of the requested time frame. This value can be a negative integer representing the number of minutes in the past relative to time the request is made, or can be an absolute timestamp that conforms to RFC 3339. At this point in time, it cannot exceed a time in the past greater than one year.
@@ -100,6 +106,15 @@ Example: [2015-01-02T12:23:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bandwidth:User_period_bandwidth.t ->
+    ?requests:User_period_requests.t ->
+    ?since:Since.t ->
+    ?until:Until.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Analytics data for a single zone owned by the user. *)
@@ -117,6 +132,14 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?timeseries:User_period.t list ->
+    ?totals:User_period.t ->
+    ?zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

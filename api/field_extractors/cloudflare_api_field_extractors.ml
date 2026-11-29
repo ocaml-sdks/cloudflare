@@ -14,6 +14,8 @@ module Field_output = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~expression ~name () = { expression; name }
 end
 
 module Rule_output = struct
@@ -36,6 +38,8 @@ module Rule_output = struct
     |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~fields ~ref () = { description; fields; ref }
 end
 
 module Extractor_result = struct
@@ -51,6 +55,8 @@ module Extractor_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(extractor = "") ~rules () = { extractor; rules }
 end
 
 module Update_body_rules_item_fields_item = struct
@@ -65,6 +71,8 @@ module Update_body_rules_item_fields_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~expression ~name () = { expression; name }
 end
 
 module Update_body_rules_item = struct
@@ -88,6 +96,8 @@ module Update_body_rules_item = struct
     |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~fields ~ref () = { description; fields; ref }
 end
 
 module Update_body = struct
@@ -101,6 +111,8 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~rules () = { rules }
 end
 
 let get ~account_id ~extractor () =

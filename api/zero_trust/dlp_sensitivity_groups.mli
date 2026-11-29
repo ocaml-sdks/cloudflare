@@ -20,6 +20,16 @@ module Sensitivity_level : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?description:string ->
+    id:string ->
+    name:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -36,6 +46,18 @@ module Sensitivity_group : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?description:string ->
+    id:string ->
+    levels:Sensitivity_level.t list ->
+    name:string ->
+    ?template_id:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [levels] member of {!New_sensitivity_group.t}. *)
@@ -44,6 +66,9 @@ module New_sensitivity_level : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -58,6 +83,15 @@ module New_sensitivity_group : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?levels:New_sensitivity_level.t list ->
+    name:string ->
+    ?template_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [levels] member of {!Sensitivity_group_update.t}. *)
@@ -71,6 +105,9 @@ module Sensitivity_group_level_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> ?name:string -> ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -89,6 +126,14 @@ module Sensitivity_group_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?levels:Sensitivity_group_level_update.t list ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The ordered list of level IDs for a sensitivity group. Used to get and set the ordering of levels independently of level attributes. *)
@@ -97,6 +142,9 @@ module Sensitivity_level_order : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : level_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

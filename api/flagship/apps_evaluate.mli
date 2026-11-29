@@ -65,6 +65,16 @@ module Evaluation_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    flag_key:string ->
+    ?metadata:Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t ->
+    reason:Evaluation_result_reason.t ->
+    ?value:Json_value.t ->
+    variant:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

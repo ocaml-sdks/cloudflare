@@ -10,6 +10,8 @@ module Subdomain_2 = struct
     |> Jsont.Object.mem "subdomain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subdomain)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~subdomain () = { subdomain }
 end
 
 let get ~account_id () =

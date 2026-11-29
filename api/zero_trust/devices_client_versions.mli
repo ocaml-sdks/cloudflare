@@ -35,6 +35,16 @@ Example: [2024.11.309.0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?package_size:int64 ->
+    ?package_url:string ->
+    release_date:string ->
+    ?release_notes:string ->
+    version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [release_track] parameter of {!val-list}. *)

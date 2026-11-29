@@ -29,6 +29,9 @@ module Expression_filter = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ~expression ~id ~mode ~modified_on () =
+    { created_on; expression; id; mode; modified_on }
 end
 
 module New_expression_filter = struct
@@ -43,6 +46,8 @@ module New_expression_filter = struct
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~expression ~mode () = { expression; mode }
 end
 
 module Expression_filter_update = struct
@@ -58,6 +63,8 @@ module Expression_filter_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expression ?mode () = { expression; mode }
 end
 
 let list ~account_id ?mode ?page ?per_page ?order ?direction () =

@@ -32,6 +32,9 @@ module Peer = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tsig_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ?ip ?ixfr_enable ~name ?port ?tsig_id () =
+    { id; ip; ixfr_enable; name; port; tsig_id }
 end
 
 module Create_body = struct
@@ -42,6 +45,8 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
 end
 
 module Delete_result = struct
@@ -53,6 +58,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_id () =
@@ -88,7 +95,7 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Peer.jsont))
     ()
 
-let get ~peer_id ~account_id () =
+let get ~account_id ~peer_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -102,7 +109,7 @@ let get ~peer_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Peer.jsont))
     ()
 
-let update ~peer_id ~account_id ~body () =
+let update ~account_id ~peer_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -117,7 +124,7 @@ let update ~peer_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Peer.jsont))
     ()
 
-let delete ~peer_id ~account_id () =
+let delete ~account_id ~peer_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

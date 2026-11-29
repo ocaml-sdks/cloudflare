@@ -77,6 +77,14 @@ module List_result_item_filters_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:List_result_item_filters_item_key.t ->
+    operator:List_result_item_filters_item_operator.t ->
+    value:List_result_item_filters_item_value_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -96,6 +104,18 @@ Example: [my-gateway]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    enable:bool ->
+    filters:List_result_item_filters_item.t list ->
+    gateway_id:string ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -108,6 +128,14 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    enable:bool ->
+    filters:List_result_item_filters_item.t list ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -127,7 +155,31 @@ Example: [my-gateway]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    enable:bool ->
+    filters:List_result_item_filters_item.t list ->
+    gateway_id:string ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -158,8 +210,8 @@ Lists the datasets defined for an AI Gateway. Evaluations and datasets are depre
 @param search Search by id, name, filters *)
 
 val create :
-  gateway_id:string ->
   account_id:string ->
+  gateway_id:string ->
   body:Create_body.t ->
   unit ->
   Create_result.t Cloudflare_runtime.op
@@ -180,7 +232,7 @@ val get :
   gateway_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get a dataset (deprecated).
 
 Retrieves a dataset and its log filters. Evaluations and datasets are deprecated and unavailable to new accounts.
@@ -197,9 +249,9 @@ val update :
   account_id:string ->
   gateway_id:string ->
   id:string ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update a dataset (deprecated).
 
 Replaces the name, log filters, and enabled state of a dataset. Evaluations and datasets are deprecated and unavailable to new accounts.
@@ -217,7 +269,7 @@ val delete :
   gateway_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete a dataset (deprecated).
 
 Deletes a dataset. Evaluations and datasets are deprecated and unavailable to new accounts.

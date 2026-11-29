@@ -22,6 +22,10 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    aud_tag:string list -> ?required:bool -> team_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration parameters for the public hostname specific connection settings between cloudflared and origin server. *)
@@ -81,6 +85,26 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access:Origin_request_access.t ->
+    ?ca_pool:string ->
+    ?connect_timeout:int ->
+    ?disable_chunked_encoding:bool ->
+    ?http2_origin:bool ->
+    ?http_host_header:string ->
+    ?keep_alive_connections:int ->
+    ?keep_alive_timeout:int ->
+    ?match_sn_ito_host:bool ->
+    ?no_happy_eyeballs:bool ->
+    ?no_tls_verify:bool ->
+    ?origin_server_name:string ->
+    ?proxy_type:string ->
+    ?tcp_keep_alive:int ->
+    ?tls_timeout:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Public hostname *)
@@ -104,6 +128,15 @@ Example: [https://localhost:8001]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    hostname:string ->
+    ?origin_request:Origin_request.t ->
+    ?path:string ->
+    service:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Enable private network access from WARP users to private network routes. This is enabled if the tunnel has an assigned route. *)
@@ -112,6 +145,9 @@ module Config_warp_routing : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The tunnel configuration and ingress rules. *)
@@ -129,6 +165,14 @@ module Config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ingress:Ingress_rule.t list ->
+    ?origin_request:Origin_request.t ->
+    ?warp_routing:Config_warp_routing.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Indicates if this is a locally or remotely configured tunnel. If [local], manage the tunnel using a YAML file on the origin machine. If [cloudflare], manage the tunnel's configuration on the Zero Trust dashboard. *)
@@ -171,6 +215,17 @@ Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_id:string ->
+    ?config:Config.t ->
+    ?created_at:string ->
+    ?source:Config_src_2.t ->
+    ?tunnel_id:string ->
+    ?version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -181,6 +236,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?config:Config.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)

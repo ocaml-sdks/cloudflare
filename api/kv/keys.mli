@@ -52,6 +52,17 @@ Example: [Some string]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?base64:bool ->
+    ?expiration:float ->
+    ?expiration_ttl:float ->
+    key:string ->
+    ?metadata:List_metadata.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_put}. *)
@@ -67,6 +78,10 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?successful_key_count:float -> ?unsuccessful_keys:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Return values as strings with [text], or parse stored JSON values with [json]. *)
@@ -98,6 +113,14 @@ module Bulk_get_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    keys:string list ->
+    ?type_:Bulk_get_body_type.t ->
+    ?with_metadata:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The value associated with the key. *)
@@ -125,6 +148,12 @@ module Bulk_get_result_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?values:Bulk_get_result_2_values_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [values] member of {!Bulk_get_result_with_metadata.t}. *)
@@ -140,6 +169,9 @@ Example: [1578435000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?expiration:float -> metadata:Any.t -> value:Any.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Bulk_get_result.t}. *)
@@ -154,6 +186,14 @@ module Bulk_get_result_with_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?values:
+      Bulk_get_result_with_metadata_values_value.t
+      Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_get}. *)
@@ -183,6 +223,10 @@ Example: [My-Key]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?expiration:float -> ?metadata:List_metadata.t -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [metadata] part of {!Put_multipart_body.t}. *)
@@ -209,6 +253,10 @@ A byte sequence to be stored, up to 25 MiB in length. *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    ?metadata:Metadata.t -> value:Cloudflare_runtime.Multipart.file -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -216,8 +264,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val bulk_put :
-  namespace_id:string ->
   account_id:string ->
+  namespace_id:string ->
   body:Bulk_write_item.t list ->
   unit ->
   Bulk_result.t Cloudflare_runtime.op
@@ -229,13 +277,13 @@ Writes up to 10,000 key-value pairs to the specified Workers KV namespace from a
 
 {b Accepted API token permissions} (at least one required){b :} Workers KV Storage Write.
 
-@param namespace_id ID of the Workers KV namespace.
+@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
 
-@param account_id ID of the Cloudflare account that owns the Workers KV namespaces. *)
+@param namespace_id ID of the Workers KV namespace. *)
 
 val bulk_delete :
-  namespace_id:string ->
   account_id:string ->
+  namespace_id:string ->
   body:string list ->
   unit ->
   Bulk_result.t Cloudflare_runtime.op
@@ -247,13 +295,13 @@ Deletes up to 10,000 key-value pairs from the specified Workers KV namespace. Se
 
 {b Accepted API token permissions} (at least one required){b :} Workers KV Storage Write.
 
-@param namespace_id ID of the Workers KV namespace.
+@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
 
-@param account_id ID of the Cloudflare account that owns the Workers KV namespaces. *)
+@param namespace_id ID of the Workers KV namespace. *)
 
 val bulk_get :
-  namespace_id:string ->
   account_id:string ->
+  namespace_id:string ->
   body:Bulk_get_body.t ->
   unit ->
   Bulk_get_result.t Cloudflare_runtime.op
@@ -265,13 +313,13 @@ Retrieves the text-based values of up to 100 keys from the specified Workers KV 
 
 {b Accepted API token permissions} (at least one required){b :} Workers KV Storage Write, Workers KV Storage Read.
 
-@param namespace_id ID of the Workers KV namespace.
+@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
 
-@param account_id ID of the Cloudflare account that owns the Workers KV namespaces. *)
+@param namespace_id ID of the Workers KV namespace. *)
 
 val list :
-  namespace_id:string ->
   account_id:string ->
+  namespace_id:string ->
   ?limit:float ->
   ?prefix:string ->
   ?cursor:string ->
@@ -285,9 +333,9 @@ Lists key names in the specified Workers KV namespace, with expiration times and
 
 {b Accepted API token permissions} (at least one required){b :} Workers KV Storage Write, Workers KV Storage Read.
 
-@param namespace_id ID of the Workers KV namespace.
-
 @param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
+
+@param namespace_id ID of the Workers KV namespace.
 
 @param limit Maximum number of keys to return in one response. Pass [result_info.cursor] from the response as [cursor] to request the next page.
 
@@ -296,9 +344,9 @@ Lists key names in the specified Workers KV namespace, with expiration times and
 @param cursor Opaque pagination token from [result_info.cursor] in the previous response. Pass it unchanged to request the next page of keys. *)
 
 val get :
-  key_name:string ->
-  namespace_id:string ->
   account_id:string ->
+  namespace_id:string ->
+  key_name:string ->
   unit ->
   string Cloudflare_runtime.op
 (** Get a key's value.
@@ -309,16 +357,16 @@ Returns the value stored under the specified key in the Workers KV namespace as 
 
 {b Accepted API token permissions} (at least one required){b :} Workers KV Storage Write, Workers KV Storage Read.
 
-@param key_name A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL.
+@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
 
 @param namespace_id ID of the Workers KV namespace.
 
-@param account_id ID of the Cloudflare account that owns the Workers KV namespaces. *)
+@param key_name A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL. *)
 
 val put :
-  key_name:string ->
-  namespace_id:string ->
   account_id:string ->
+  namespace_id:string ->
+  key_name:string ->
   ?expiration:float ->
   ?expiration_ttl:float ->
   body:string ->
@@ -332,20 +380,20 @@ Writes a value under the specified key in the Workers KV namespace, creating the
 
 {b Accepted API token permissions} (at least one required){b :} Workers KV Storage Write.
 
-@param key_name A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL.
+@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
 
 @param namespace_id ID of the Workers KV namespace.
 
-@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
+@param key_name A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL.
 
 @param expiration Expires the key at a certain time, measured in number of seconds since the UNIX epoch.
 
 @param expiration_ttl Number of seconds until the key expires. Must be at least 60. Takes precedence over [expiration] when both are specified. *)
 
 val put_multipart :
-  key_name:string ->
-  namespace_id:string ->
   account_id:string ->
+  namespace_id:string ->
+  key_name:string ->
   ?expiration:float ->
   ?expiration_ttl:float ->
   body:Put_multipart_body.t ->
@@ -361,20 +409,20 @@ Writes a value under the specified key in the Workers KV namespace, creating the
 
 {b Accepted API token permissions} (at least one required){b :} Workers KV Storage Write.
 
-@param key_name A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL.
+@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
 
 @param namespace_id ID of the Workers KV namespace.
 
-@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
+@param key_name A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL.
 
 @param expiration Expires the key at a certain time, measured in number of seconds since the UNIX epoch.
 
 @param expiration_ttl Number of seconds until the key expires. Must be at least 60. Takes precedence over [expiration] when both are specified. *)
 
 val delete :
-  key_name:string ->
-  namespace_id:string ->
   account_id:string ->
+  namespace_id:string ->
+  key_name:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete a key-value pair.
@@ -385,8 +433,8 @@ Deletes the specified key and its value from the Workers KV namespace. Use URL-e
 
 {b Accepted API token permissions} (at least one required){b :} Workers KV Storage Write.
 
-@param key_name A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL.
+@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
 
 @param namespace_id ID of the Workers KV namespace.
 
-@param account_id ID of the Cloudflare account that owns the Workers KV namespaces. *)
+@param key_name A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL. *)

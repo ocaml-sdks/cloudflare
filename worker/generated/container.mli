@@ -11,6 +11,9 @@ module Exec_output : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : stdout:string -> stderr:string -> exit_code:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Start_resources : sig
@@ -18,6 +21,9 @@ module Start_resources : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : vcpu:float -> memory_mib:float -> disk_mb:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Startup_options_instance_2 : sig
@@ -55,6 +61,9 @@ module Directory_snapshot_restore_params_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?snapshot:Jsont.json -> mount_point:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Directory_snapshot : sig
@@ -62,6 +71,9 @@ module Directory_snapshot : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> size:float -> dir:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Directory_snapshot_restore_params_2 : sig
@@ -69,6 +81,9 @@ module Directory_snapshot_restore_params_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : snapshot:Directory_snapshot.t -> ?mount_point:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Directory_snapshot_restore_params : sig
@@ -97,6 +112,19 @@ module Startup_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?entrypoint:string list ->
+    ?enable_internet:bool ->
+    ?env:string Cloudflare_runtime.String_map.t ->
+    ?instance:Startup_options_instance.t ->
+    ?labels:string Cloudflare_runtime.String_map.t ->
+    ?directory_snapshots:Directory_snapshot_restore_params.t list ->
+    ?image:string ->
+    ?container_snapshot:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Snapshot_options : sig
@@ -104,6 +132,9 @@ module Snapshot_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Snapshot : sig
@@ -111,6 +142,9 @@ module Snapshot : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> size:float -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Exec_pty_options : sig
@@ -118,6 +152,9 @@ module Exec_pty_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cols:float -> ?rows:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Exec_options_pty : sig
@@ -177,6 +214,19 @@ module Exec_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cwd:string ->
+    ?env:string Cloudflare_runtime.String_map.t ->
+    ?user:string ->
+    ?signal:Jsont.json ->
+    ?pty:Exec_options_pty.t ->
+    ?stdin:Jsont.json ->
+    ?stdout:Exec_options_stdout.t ->
+    ?stderr:Exec_options_stderr.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Info : sig
@@ -184,6 +234,10 @@ module Info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    labels:string Cloudflare_runtime.String_map.t -> image:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [ExecProcess]. *)

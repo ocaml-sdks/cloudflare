@@ -32,6 +32,15 @@ module Ip_location : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?city:string ->
+    ?country_iso:string ->
+    ?state_iso:string ->
+    ?zip:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Geographic location information. All fields are returned as the literal \
@@ -72,6 +81,18 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?address:string ->
+    ?asn:int ->
+    ?aso:string ->
+    ?location:Ip_location.t ->
+    ?name:string ->
+    ?netmask:string ->
+    ?version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "IP address information for the ISP hop. Fields marked as PII-gated ([name], \
@@ -106,6 +127,15 @@ Example: [2024-06-01T12:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ip:Ip_info.t ->
+    test_id:string ->
+    test_result_id:string ->
+    time_start:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -114,6 +144,9 @@ module Device_isps_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : isps:Device_isp.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [sort_order] parameter of {!val-list}. *)

@@ -19,6 +19,9 @@ Example: [examplebucket.s3.eu-north-1.amazonaws.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Cloud Provider type *)
@@ -58,6 +61,17 @@ Example: [aws_s3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?enabled:bool ->
+    ?expression:string ->
+    ?id:string ->
+    ?parameters:Rule_parameters.t ->
+    ?provider:Provider.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

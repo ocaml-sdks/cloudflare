@@ -51,6 +51,8 @@ module Credentials_jwt_key_rsa = struct
     |> Jsont.Object.mem "n" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.n)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kid ~alg ~e ~kty ~n () = { kid; alg; e; kty; n }
 end
 
 module Credentials_jwt_key_ec_es256 = struct
@@ -79,6 +81,8 @@ module Credentials_jwt_key_ec_es256 = struct
     |> Jsont.Object.mem "crv" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.crv)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kid ~kty ~x ~y ~alg ~crv () = { kid; kty; x; y; alg; crv }
 end
 
 module Credentials_jwt_key_ec_es384 = struct
@@ -107,6 +111,8 @@ module Credentials_jwt_key_ec_es384 = struct
     |> Jsont.Object.mem "crv" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.crv)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kid ~kty ~x ~y ~alg ~crv () = { kid; kty; x; y; alg; crv }
 end
 
 module Credentials_jwt_key_oct_request_alg = struct
@@ -149,6 +155,8 @@ module Credentials_jwt_key_oct_request = struct
     |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kid ~alg ~k ~kty () = { kid; alg; k; kty }
 end
 
 module Credentials_jwt_key_request = struct
@@ -217,6 +225,8 @@ module Credentials_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~keys () = { keys }
 end
 
 module Credentials_jwt_key_oct_response = struct
@@ -236,6 +246,8 @@ module Credentials_jwt_key_oct_response = struct
     |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kid ~alg ~kty () = { kid; alg; kty }
 end
 
 module Credentials_jwt_key_response = struct
@@ -304,6 +316,8 @@ module Credentials = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~keys () = { keys }
 end
 
 module Credentials_jwt_key_oct_patch_request = struct
@@ -327,6 +341,8 @@ module Credentials_jwt_key_oct_patch_request = struct
     |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kid ~alg ?k ~kty () = { kid; alg; k; kty }
 end
 
 module Credentials_jwt_key_patch_request = struct
@@ -396,6 +412,8 @@ module Credentials_patch_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~keys () = { keys }
 end
 
 let update ~zone_id ~config_id ~body () =

@@ -96,6 +96,9 @@ module Create_body_parameters_calculations_item_1 = struct
          Create_body_parameters_calculations_item_1_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alias ?key ?key_type ~operator () =
+    { alias; key; key_type; operator }
 end
 
 module Create_body_parameters_calculations_item_2_operator = struct
@@ -245,6 +248,9 @@ module Create_body_parameters_calculations_item_2 = struct
          Create_body_parameters_calculations_item_2_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alias ~key ?key_type ~operator () =
+    { alias; key; key_type; operator }
 end
 
 module Create_body_parameters_calculations_item = struct
@@ -505,6 +511,8 @@ module Filter_leaf = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~operation ~type_ ?value () = { key; operation; type_; value }
 end
 
 module rec Filter_node_Group_rec : sig
@@ -594,12 +602,14 @@ module Filter_node_Group = struct
   include Filter_node_Group_rec
 
   let jsont = Lazy.force self
+  let make ~filter_combination ~filters () = { filter_combination; filters }
 end
 
 module Filter_node = struct
   include Filter_node_rec
 
   let jsont = Lazy.force self
+  let make ~kind () = { kind }
 end
 
 module Create_body_parameters_filters_item_Group = struct
@@ -620,6 +630,8 @@ module Create_body_parameters_filters_item_Group = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~filter_combination ~filters () = { filter_combination; filters }
 end
 
 module Create_body_parameters_filters_item = struct
@@ -664,6 +676,8 @@ module Create_body_parameters_filters_item = struct
          Jsont.Object.Case.
            [ make case_Group; make case_Filter; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~kind () = { kind }
 end
 
 module Create_body_parameters_group_bys_item_type = struct
@@ -700,6 +714,8 @@ module Create_body_parameters_group_bys_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ~value () = { type_; value }
 end
 
 module Create_body_parameters_havings_item_operation = struct
@@ -746,6 +762,8 @@ module Create_body_parameters_havings_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~operation ~value () = { key; operation; value }
 end
 
 module Create_body_parameters_needle_value = struct
@@ -796,6 +814,8 @@ module Create_body_parameters_needle = struct
     |> Jsont.Object.mem "value" Create_body_parameters_needle_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?is_regex ?match_case ~value () = { is_regex; match_case; value }
 end
 
 module Create_body_parameters_order_by_order = struct
@@ -825,6 +845,8 @@ module Create_body_parameters_order_by = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?order ~value () = { order; value }
 end
 
 module Create_body_parameters = struct
@@ -901,6 +923,20 @@ module Create_body_parameters = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.order_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?calculations ?datasets ?filter_combination ?filters ?group_bys
+      ?havings ?limit ?needle ?order_by () =
+    {
+      calculations;
+      datasets;
+      filter_combination;
+      filters;
+      group_bys;
+      havings;
+      limit;
+      needle;
+      order_by;
+    }
 end
 
 module Create_body_timeframe = struct
@@ -914,6 +950,8 @@ module Create_body_timeframe = struct
     |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~from ~to_ () = { from; to_ }
 end
 
 module Create_body_view = struct
@@ -1049,6 +1087,27 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.view)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?chart ?chart_type ?compare ?distribution_scale ?dry ?granularity
+      ?ignore_series ?limit ?offset ?offset_by ?offset_direction ?parameters
+      ~query_id ~timeframe ?view () =
+    {
+      chart;
+      chart_type;
+      compare;
+      distribution_scale;
+      dry;
+      granularity;
+      ignore_series;
+      limit;
+      offset;
+      offset_by;
+      offset_direction;
+      parameters;
+      query_id;
+      timeframe;
+      view;
+    }
 end
 
 module Create_result = struct
@@ -1059,6 +1118,8 @@ module Create_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Query_results_agents_item_status = struct
@@ -1186,6 +1247,28 @@ module Query_results_agents_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.trace_start_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?agent_id ?agent_name ?conversation_id ~errors ~id ?input_tokens
+      ~models ?output_tokens ~providers ~services ~spans ~status
+      ~trace_duration_ms ~trace_end_ms ~trace_id ~trace_start_ms () =
+    {
+      agent_id;
+      agent_name;
+      conversation_id;
+      errors;
+      id;
+      input_tokens;
+      models;
+      output_tokens;
+      providers;
+      services;
+      spans;
+      status;
+      trace_duration_ms;
+      trace_end_ms;
+      trace_id;
+      trace_start_ms;
+    }
 end
 
 module Query_results_calculations_item_aggregates_item_groups_item_value =
@@ -1236,6 +1319,8 @@ module Query_results_calculations_item_aggregates_item_groups_item = struct
          Query_results_calculations_item_aggregates_item_groups_item_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~value () = { key; value }
 end
 
 module Query_results_calculations_item_aggregates_item = struct
@@ -1268,6 +1353,9 @@ module Query_results_calculations_item_aggregates_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ?groups ~interval ~sample_interval ~value () =
+    { count; groups; interval; sample_interval; value }
 end
 
 module Query_results_calculations_item_series_item_data_item = struct
@@ -1317,6 +1405,10 @@ module Query_results_calculations_item_series_item_data_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ?first_seen ?groups ~interval ?last_seen ~sample_interval
+      ~value () =
+    { count; first_seen; groups; interval; last_seen; sample_interval; value }
 end
 
 module Query_results_calculations_item_series_item = struct
@@ -1337,6 +1429,8 @@ module Query_results_calculations_item_series_item = struct
     |> Jsont.Object.mem "time" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~time () = { data; time }
 end
 
 module Query_results_calculations_item = struct
@@ -1368,6 +1462,9 @@ module Query_results_calculations_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.series)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~aggregates ?alias ~calculation ~series () =
+    { aggregates; alias; calculation; series }
 end
 
 module Distribution_result_bucket_mode = struct
@@ -1413,6 +1510,9 @@ module Distribution_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.matrix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bins ~bucket_boundaries ~bucket_mode ~buckets ~matrix () =
+    { bins; bucket_boundaries; bucket_mode; buckets; matrix }
 end
 
 module Telemetry_event_metadata_span_status = struct
@@ -1674,6 +1774,54 @@ module Telemetry_event_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account ?cloud_service ?cold_start ?cost ?duration ?end_time
+      ?end_time_ns ?error ?error_template ?event_size ?fingerprint ~id ?level
+      ?message ?message_template ?metric_name ?origin ?parent_span_id ?provider
+      ?ray_id ?region ?request_id ?service ?span_id ?span_name ?span_status
+      ?span_status_message ?stack_id ?start_time ?start_time_ns ?status_code
+      ?timestamp_ns ?trace_duration ?trace_id ?transaction_name ?trigger ?type_
+      ?url () =
+    {
+      account;
+      cloud_service;
+      cold_start;
+      cost;
+      duration;
+      end_time;
+      end_time_ns;
+      error;
+      error_template;
+      event_size;
+      fingerprint;
+      id;
+      level;
+      message;
+      message_template;
+      metric_name;
+      origin;
+      parent_span_id;
+      provider;
+      ray_id;
+      region;
+      request_id;
+      service;
+      span_id;
+      span_name;
+      span_status;
+      span_status_message;
+      stack_id;
+      start_time;
+      start_time_ns;
+      status_code;
+      timestamp_ns;
+      trace_duration;
+      trace_id;
+      transaction_name;
+      trigger;
+      type_;
+      url;
+    }
 end
 
 module Telemetry_event_workers_1_event_type = struct
@@ -1754,6 +1902,8 @@ module Telemetry_event_workers_1_gateway = struct
     |> Jsont.Object.mem "requestId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.request_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~request_id () = { request_id }
 end
 
 module Telemetry_event_workers_1_preview = struct
@@ -1772,6 +1922,8 @@ module Telemetry_event_workers_1_preview = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name ?slug () = { id; name; slug }
 end
 
 module Telemetry_event_workers_1_script_version = struct
@@ -1790,6 +1942,8 @@ module Telemetry_event_workers_1_script_version = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?message ?tag () = { id; message; tag }
 end
 
 module Telemetry_event_workers_1 = struct
@@ -1890,14 +2044,36 @@ module Telemetry_event_workers_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.truncated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?durable_object_id ?entrypoint ?event ~event_type ?execution_model
+      ?gateway ?outcome ?preview ?request_id ~script_name ?script_version
+      ?span_id ?trace_id ?truncated () =
+    {
+      durable_object_id;
+      entrypoint;
+      event;
+      event_type;
+      execution_model;
+      gateway;
+      outcome;
+      preview;
+      request_id;
+      script_name;
+      script_version;
+      span_id;
+      trace_id;
+      truncated;
+    }
 end
 
-module Telemetry_event_workers_2_diagnostics_channel_events_item = struct
+module Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item =
+struct
   type t = { channel : string; message : string; timestamp : float }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Telemetry_event_workers_2_diagnostics_channel_events_item"
+      ~kind:
+        "Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item"
       (fun channel message timestamp -> { channel; message; timestamp })
     |> Jsont.Object.mem "channel" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.channel)
@@ -1906,13 +2082,17 @@ module Telemetry_event_workers_2_diagnostics_channel_events_item = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~channel ~message ~timestamp () = { channel; message; timestamp }
 end
 
-module Telemetry_event_workers_2 = struct
+module Telemetry_event_workers_with_cpu_time_ms = struct
   type t = {
     cpu_time_ms : float;
     diagnostics_channel_events :
-      Telemetry_event_workers_2_diagnostics_channel_events_item.t list option;
+      Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item.t
+      list
+      option;
     dispatch_namespace : string option;
     durable_object_id : string option;
     entrypoint : string option;
@@ -1932,7 +2112,7 @@ module Telemetry_event_workers_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Telemetry_event_workers_2"
+    Jsont.Object.map ~kind:"Telemetry_event_workers_with_cpu_time_ms"
       (fun
         cpu_time_ms
         diagnostics_channel_events
@@ -1978,7 +2158,8 @@ module Telemetry_event_workers_2 = struct
     |> Jsont.Object.mem "diagnosticsChannelEvents"
          (Jsont.option
             (Jsont.list
-               Telemetry_event_workers_2_diagnostics_channel_events_item.jsont))
+               Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item
+               .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.diagnostics_channel_events)
     |> Jsont.Object.mem "dispatchNamespace" (Jsont.option Jsont.string)
@@ -2032,12 +2213,37 @@ module Telemetry_event_workers_2 = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.wall_time_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cpu_time_ms ?diagnostics_channel_events ?dispatch_namespace
+      ?durable_object_id ?entrypoint ?event ~event_type ?execution_model
+      ?gateway ~outcome ?preview ?request_id ~script_name ?script_version
+      ?span_id ?trace_id ?truncated ~wall_time_ms () =
+    {
+      cpu_time_ms;
+      diagnostics_channel_events;
+      dispatch_namespace;
+      durable_object_id;
+      entrypoint;
+      event;
+      event_type;
+      execution_model;
+      gateway;
+      outcome;
+      preview;
+      request_id;
+      script_name;
+      script_version;
+      span_id;
+      trace_id;
+      truncated;
+      wall_time_ms;
+    }
 end
 
 module Telemetry_event_workers = struct
   type t =
     | Telemetry_event_workers_1 of Telemetry_event_workers_1.t
-    | Telemetry_event_workers_2 of Telemetry_event_workers_2.t
+    | With_cpu_time_ms of Telemetry_event_workers_with_cpu_time_ms.t
     | Other of Jsont.json
 
   let jsont =
@@ -2095,15 +2301,16 @@ module Telemetry_event_workers = struct
                    "wallTimeMs";
                    "cpuTimeMs";
                  ] ))
-            Telemetry_event_workers_2.jsont
-            (fun x -> Telemetry_event_workers_2 x);
+            Telemetry_event_workers_with_cpu_time_ms.jsont
+            (fun x -> With_cpu_time_ms x);
         ]
     in
     let enc = function
       | Telemetry_event_workers_1 x ->
           Cloudflare_runtime.Untagged.encode Telemetry_event_workers_1.jsont x
-      | Telemetry_event_workers_2 x ->
-          Cloudflare_runtime.Untagged.encode Telemetry_event_workers_2.jsont x
+      | With_cpu_time_ms x ->
+          Cloudflare_runtime.Untagged.encode
+            Telemetry_event_workers_with_cpu_time_ms.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Telemetry_event_workers" ~dec ~enc Jsont.json
@@ -2160,6 +2367,9 @@ module Telemetry_event = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?containers ~metadata ?workers ~dataset ~source ~timestamp () =
+    { containers; metadata; workers; dataset; source; timestamp }
 end
 
 module Query_results_events_fields_item = struct
@@ -2173,6 +2383,8 @@ module Query_results_events_fields_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~type_ () = { key; type_ }
 end
 
 module Query_results_events_series_item_data_item_aggregates = struct
@@ -2203,6 +2415,9 @@ module Query_results_events_series_item_data_item_aggregates = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bin)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ?first_seen ~interval ?last_seen ?bin () =
+    { count; first_seen; interval; last_seen; bin }
 end
 
 module Query_results_events_series_item_data_item = struct
@@ -2243,6 +2458,9 @@ module Query_results_events_series_item_data_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.sample_interval)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~aggregates ~count ?errors ?groups ~interval ~sample_interval () =
+    { aggregates; count; errors; groups; interval; sample_interval }
 end
 
 module Query_results_events_series_item = struct
@@ -2262,6 +2480,8 @@ module Query_results_events_series_item = struct
     |> Jsont.Object.mem "time" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~time () = { data; time }
 end
 
 module Query_results_events = struct
@@ -2291,6 +2511,8 @@ module Query_results_events = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.series)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count ?events ?fields ?series () = { count; events; fields; series }
 end
 
 module Query_run_query_parameters_calculations_item_1_key_type = struct
@@ -2350,6 +2572,9 @@ module Query_run_query_parameters_calculations_item_1 = struct
          Query_run_query_parameters_calculations_item_1_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alias ?key ?key_type ~operator () =
+    { alias; key; key_type; operator }
 end
 
 module Query_run_query_parameters_calculations_item_2_operator = struct
@@ -2500,6 +2725,9 @@ module Query_run_query_parameters_calculations_item_2 = struct
          Query_run_query_parameters_calculations_item_2_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alias ~key ?key_type ~operator () =
+    { alias; key; key_type; operator }
 end
 
 module Query_run_query_parameters_calculations_item = struct
@@ -2577,6 +2805,8 @@ module Query_run_query_parameters_group_bys_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ~value () = { type_; value }
 end
 
 module Query_run_query_parameters_havings_item_operation = struct
@@ -2623,6 +2853,8 @@ module Query_run_query_parameters_havings_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~operation ~value () = { key; operation; value }
 end
 
 module Query_run_query_parameters_needle_value = struct
@@ -2674,6 +2906,8 @@ module Query_run_query_parameters_needle = struct
     |> Jsont.Object.mem "value" Query_run_query_parameters_needle_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?is_regex ?match_case ~value () = { is_regex; match_case; value }
 end
 
 module Query_run_query_parameters_order_by_order = struct
@@ -2703,6 +2937,8 @@ module Query_run_query_parameters_order_by = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?order ~value () = { order; value }
 end
 
 module Query_run_query_parameters = struct
@@ -2781,6 +3017,20 @@ module Query_run_query_parameters = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.order_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?calculations ?datasets ?filter_combination ?filters ?group_bys
+      ?havings ?limit ?needle ?order_by () =
+    {
+      calculations;
+      datasets;
+      filter_combination;
+      filters;
+      group_bys;
+      havings;
+      limit;
+      needle;
+      order_by;
+    }
 end
 
 module Query_run_query = struct
@@ -2839,6 +3089,20 @@ module Query_run_query = struct
     |> Jsont.Object.mem "updatedBy" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~adhoc ~created ~created_by ?description ~id ~name ~parameters
+      ~updated ~updated_by () =
+    {
+      adhoc;
+      created;
+      created_by;
+      description;
+      id;
+      name;
+      parameters;
+      updated;
+      updated_by;
+    }
 end
 
 module Query_run_statistics = struct
@@ -2864,6 +3128,9 @@ module Query_run_statistics = struct
     |> Jsont.Object.mem "rows_read" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.rows_read)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?abr_level ~bytes_read ~elapsed ~rows_read () =
+    { abr_level; bytes_read; elapsed; rows_read }
 end
 
 module Query_run_status = struct
@@ -2894,6 +3161,8 @@ module Query_run_timeframe = struct
     |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~from ~to_ () = { from; to_ }
 end
 
 module Query_run = struct
@@ -2966,6 +3235,22 @@ module Query_run = struct
     |> Jsont.Object.mem "userId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ?created ~dry ~granularity ~id ~query ?statistics ~status
+      ~timeframe ?updated ~user_id () =
+    {
+      account_id;
+      created;
+      dry;
+      granularity;
+      id;
+      query;
+      statistics;
+      status;
+      timeframe;
+      updated;
+      user_id;
+    }
 end
 
 module Performance_information = struct
@@ -2991,6 +3276,9 @@ module Performance_information = struct
     |> Jsont.Object.mem "rows_read" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.rows_read)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?abr_level ~bytes_read ~elapsed ~rows_read () =
+    { abr_level; bytes_read; elapsed; rows_read }
 end
 
 module Query_results_traces_item = struct
@@ -3058,6 +3346,20 @@ module Query_results_traces_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.trace_start_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?errors ~root_span_name ~root_transaction_name ~service ~spans
+      ~trace_duration_ms ~trace_end_ms ~trace_id ~trace_start_ms () =
+    {
+      errors;
+      root_span_name;
+      root_transaction_name;
+      service;
+      spans;
+      trace_duration_ms;
+      trace_end_ms;
+      trace_id;
+      trace_start_ms;
+    }
 end
 
 module Query_results = struct
@@ -3128,6 +3430,20 @@ module Query_results = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?agents ?calculations ?compare ?distribution ?events ?invocations
+      ~run ~statistics ?traces () =
+    {
+      agents;
+      calculations;
+      compare;
+      distribution;
+      events;
+      invocations;
+      run;
+      statistics;
+      traces;
+    }
 end
 
 module Get_view = struct

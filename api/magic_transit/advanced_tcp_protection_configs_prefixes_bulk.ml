@@ -15,6 +15,8 @@ module New_prefix = struct
     |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~comment ~excluded ~prefix () = { comment; excluded; prefix }
 end
 
 module Prefix = struct
@@ -46,6 +48,9 @@ module Prefix = struct
     |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~comment ~created_on ~excluded ~id ~modified_on ~prefix () =
+    { comment; created_on; excluded; id; modified_on; prefix }
 end
 
 let create ~account_id ~body () =

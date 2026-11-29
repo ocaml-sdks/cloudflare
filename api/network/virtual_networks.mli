@@ -39,6 +39,17 @@ Example: [us-east-1-vpc]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    comment:string ->
+    ?created_at:string ->
+    ?deleted_at:string ->
+    id:string ->
+    is_default_network:bool ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -66,6 +77,15 @@ Example: [us-east-1-vpc]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?is_default:bool ->
+    ?is_default_network:bool ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -87,6 +107,10 @@ Example: [us-east-1-vpc]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string -> ?is_default_network:bool -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -177,8 +201,8 @@ Updates an existing virtual network.
 @param virtual_network_id UUID of the virtual network. *)
 
 val delete :
-  virtual_network_id:string ->
   account_id:string ->
+  virtual_network_id:string ->
   unit ->
   Virtual_network.t Cloudflare_runtime.op
 (** Delete a virtual network.
@@ -189,6 +213,6 @@ Deletes an existing virtual network.
 
 {b Accepted API token permissions} (at least one required){b :} Cloudflare One Networks Write, Cloudflare Tunnel Write.
 
-@param virtual_network_id UUID of the virtual network.
+@param account_id Cloudflare account ID
 
-@param account_id Cloudflare account ID *)
+@param virtual_network_id UUID of the virtual network. *)

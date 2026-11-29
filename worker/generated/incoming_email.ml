@@ -10,6 +10,8 @@ module Send_result = struct
     |> Jsont.Object.mem "messageId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message_id () = { message_id }
 end
 
 module Address = struct
@@ -22,6 +24,8 @@ module Address = struct
     |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~email () = { name; email }
 end
 
 module Reply_message_builder_from = struct
@@ -82,6 +86,8 @@ module Attachment_Attachment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content_id () = { content_id }
 end
 
 module Attachment_Inline = struct
@@ -93,6 +99,8 @@ module Attachment_Inline = struct
     |> Jsont.Object.mem "contentId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content_id () = { content_id }
 end
 
 module Attachment = struct
@@ -149,6 +157,9 @@ module Attachment = struct
          Jsont.Object.Case.
            [ make case_Attachment; make case_Inline; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~filename ~type_ ~content ~disposition () =
+    { filename; type_; content; disposition }
 end
 
 module Reply_message_builder = struct
@@ -189,6 +200,9 @@ module Reply_message_builder = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attachments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~from ~subject ?reply_to ?headers ?text ?html ?attachments () =
+    { from; subject; reply_to; headers; text; html; attachments }
 end
 
 type t = Js_of_ocaml.Js.Unsafe.any

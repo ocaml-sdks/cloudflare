@@ -61,6 +61,19 @@ module Schemas_connection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?client_version ?colo_name ?id ?is_pending_reconnect
+      ?opened_at ?origin_ip ?uuid () =
+    {
+      client_id;
+      client_version;
+      colo_name;
+      id;
+      is_pending_reconnect;
+      opened_at;
+      origin_ip;
+      uuid;
+    }
 end
 
 module Tunnel_client = struct
@@ -102,6 +115,9 @@ module Tunnel_client = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?arch ?config_version ?conns ?features ?id ?run_at ?version () =
+    { arch; config_version; conns; features; id; run_at; version }
 end
 
 let list ~account_id ~tunnel_id () =

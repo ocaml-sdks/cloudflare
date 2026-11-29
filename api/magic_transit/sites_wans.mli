@@ -49,6 +49,15 @@ Example: [192.0.2.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    address:string ->
+    gateway_address:string ->
+    ?secondary_address:string ->
+    ?secondary_gateway_address:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -88,6 +97,22 @@ Example: [42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?health_check_rate:Wan_health_check_rate.t ->
+    ?id:string ->
+    ?load_balance_inner_flows:bool ->
+    ?name:string ->
+    ?physport:int ->
+    ?priority:int ->
+    ?provisioned_download_kbps:int ->
+    ?provisioned_upload_kbps:int ->
+    ?site_id:string ->
+    ?static_addressing:Wan_static_addressing.t ->
+    ?vlan_tag:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Static addressing configuration for a WAN. Omit to use DHCP. Submit secondary_address when the site is in high availability mode. *)
@@ -113,6 +138,15 @@ Example: [192.0.2.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    address:string ->
+    gateway_address:string ->
+    ?secondary_address:string ->
+    ?secondary_gateway_address:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -144,6 +178,20 @@ Example: [42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?health_check_rate:Wan_health_check_rate.t ->
+    ?load_balance_inner_flows:bool ->
+    ?name:string ->
+    physport:int ->
+    ?priority:int ->
+    ?provisioned_download_kbps:int ->
+    ?provisioned_upload_kbps:int ->
+    ?static_addressing:Wan_static_addressing_create_request.t ->
+    ?vlan_tag:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Magic WAN health check rate for tunnels created on this link. *)
@@ -187,6 +235,15 @@ Example: [192.0.2.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?address:string ->
+    ?gateway_address:string ->
+    ?secondary_address:string ->
+    ?secondary_gateway_address:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -218,6 +275,20 @@ Example: [42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?health_check_rate:Wan_update_request_health_check_rate.t ->
+    ?load_balance_inner_flows:bool ->
+    ?name:string ->
+    ?physport:int ->
+    ?priority:int ->
+    ?provisioned_download_kbps:int ->
+    ?provisioned_upload_kbps:int ->
+    ?static_addressing:Wan_static_addressing_update.t ->
+    ?vlan_tag:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -264,8 +335,8 @@ Creates a new Site WAN.
 @param site_id Identifier *)
 
 val get :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   wan_id:string ->
   unit ->
   Wan.t Cloudflare_runtime.op
@@ -279,15 +350,15 @@ Get a specific Site WAN.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param wan_id Identifier *)
 
 val update :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   wan_id:string ->
   body:Wan_update_request.t ->
   unit ->
@@ -302,15 +373,15 @@ Update a specific Site WAN.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param wan_id Identifier *)
 
 val edit :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   wan_id:string ->
   body:Wan_update_request.t ->
   unit ->
@@ -325,15 +396,15 @@ Patch a specific Site WAN.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param wan_id Identifier *)
 
 val delete :
-  site_id:string ->
   account_id:string ->
+  site_id:string ->
   wan_id:string ->
   unit ->
   Wan.t Cloudflare_runtime.op
@@ -347,8 +418,8 @@ Remove a specific Site WAN.
 
 {b Plans:} enterprise.
 
-@param site_id Identifier
-
 @param account_id Identifier
+
+@param site_id Identifier
 
 @param wan_id Identifier *)

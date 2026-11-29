@@ -94,6 +94,9 @@ module Bulk_job_action_params_MOVE = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expected_disposition)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destination ?expected_disposition () =
+    { destination; expected_disposition }
 end
 
 module Bulk_job_action_params = struct
@@ -139,6 +142,8 @@ module Bulk_job_action_params = struct
          Jsont.Object.Case.
            [ make case_MOVE; make case_RELEASE; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Bulk_job_detail_action_type = struct
@@ -340,6 +345,30 @@ module Bulk_search_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.submissions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action_log ?alert_id ?delivery_status ?detections_only ?domain ?end_
+      ?exact_subject ?final_disposition ?message_action ?message_id ?metric
+      ?query ?recipient ?sender ?smtp_helo_ip ?start ?subject ?submissions () =
+    {
+      action_log;
+      alert_id;
+      delivery_status;
+      detections_only;
+      domain;
+      end_;
+      exact_subject;
+      final_disposition;
+      message_action;
+      message_id;
+      metric;
+      query;
+      recipient;
+      sender;
+      smtp_helo_ip;
+      start;
+      subject;
+      submissions;
+    }
 end
 
 module Bulk_job_status = struct
@@ -476,6 +505,29 @@ module Bulk_job_detail = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.total_messages_discovered)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action_params ~action_type ?comment ?completed_at ~created_at
+      ~job_id ~messages_cancelled ~messages_failed ~messages_pending
+      ~messages_skipped ~messages_successful ~search_params ?started_at ~status
+      ?status_message ~total_messages_discovered () =
+    {
+      action_params;
+      action_type;
+      comment;
+      completed_at;
+      created_at;
+      job_id;
+      messages_cancelled;
+      messages_failed;
+      messages_pending;
+      messages_skipped;
+      messages_successful;
+      search_params;
+      started_at;
+      status;
+      status_message;
+      total_messages_discovered;
+    }
 end
 
 module Bulk_action_request_action = struct
@@ -524,6 +576,10 @@ module Bulk_action_request = struct
     |> Jsont.Object.mem "search_params" Bulk_search_params.jsont
          ~enc:(fun (r : t) -> r.search_params)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ?comment ?destination ?expected_disposition ~search_params ()
+      =
+    { action; comment; destination; expected_disposition; search_params }
 end
 
 module Delete_result = struct
@@ -534,6 +590,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?page ?per_page ?action_type ?status () =

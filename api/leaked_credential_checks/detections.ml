@@ -22,6 +22,8 @@ module Custom_detection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.username)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?password ?username () = { id; password; username }
 end
 
 module Delete_result = struct

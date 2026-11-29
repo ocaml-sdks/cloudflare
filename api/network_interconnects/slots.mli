@@ -14,6 +14,9 @@ module Facility_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string list -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -30,6 +33,18 @@ module Slot_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account:string ->
+    ?ccr_device_name:string ->
+    facility:Facility_info.t ->
+    id:string ->
+    occupied:bool ->
+    site:string ->
+    speed:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -38,6 +53,9 @@ module Slot_list : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : items:Slot_info.t list -> ?next:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -62,18 +80,18 @@ Lists all available infrastructure slots for the account, showing allocation sta
 
 {b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
 
+@param account_id Customer account tag
+
 @param address_contains If specified, only show slots with the given text in their address field
 
 @param site If specified, only show slots located at the given site
 
 @param speed If specified, only show slots that support the given speed
 
-@param occupied If specified, only show slots with a specific occupied/unoccupied state
-
-@param account_id Customer account tag *)
+@param occupied If specified, only show slots with a specific occupied/unoccupied state *)
 
 val get :
-  slot:string -> account_id:string -> unit -> Slot_info.t Cloudflare_runtime.op
+  account_id:string -> slot:string -> unit -> Slot_info.t Cloudflare_runtime.op
 (** Get information about the specified slot.
 
 Gets information about a specific infrastructure slot allocation.

@@ -30,6 +30,22 @@ Example: [my-gateway]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    alias:string ->
+    default_config:bool ->
+    gateway_id:string ->
+    id:string ->
+    ?last_used_at:string ->
+    modified_at:string ->
+    provider_slug:string ->
+    ?rate_limit:float ->
+    ?rate_limit_period:float ->
+    secret_id:string ->
+    secret_preview:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -47,6 +63,18 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    alias:string ->
+    default_config:bool ->
+    provider_slug:string ->
+    ?rate_limit:float ->
+    ?rate_limit_period:float ->
+    ?secret:string ->
+    ?secret_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -71,7 +99,26 @@ Example: [my-gateway]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    alias:string ->
+    default_config:bool ->
+    gateway_id:string ->
+    id:string ->
+    ?last_used_at:string ->
+    modified_at:string ->
+    provider_slug:string ->
+    ?rate_limit:float ->
+    ?rate_limit_period:float ->
+    secret_id:string ->
+    secret_preview:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -82,7 +129,16 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : secret:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** Type of the [reason] member of {!Test_result.t}. *)
 module Test_result_reason : sig
@@ -133,6 +189,15 @@ module Test_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?http_status:float ->
+    provider_slug:string ->
+    ?reason:Test_result_reason.t ->
+    status:Test_result_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -179,7 +244,7 @@ val get :
   gateway_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get a provider key.
 
 Retrieves a provider key configuration for an AI Gateway. The response shows a masked preview of the key, never the key itself.
@@ -196,7 +261,7 @@ val update :
   id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Rotate a provider key.
 
 Replaces the stored API key of a provider key configuration. Only the key can change.
@@ -214,7 +279,7 @@ val delete :
   gateway_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete a provider key.
 
 Deletes a provider key configuration from an AI Gateway and deletes its secret from the Secrets Store.

@@ -96,6 +96,9 @@ module Evaluation_result = struct
     |> Jsont.Object.mem "variant" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.variant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~flag_key ?metadata ~reason ?value ~variant () =
+    { flag_key; metadata; reason; value; variant }
 end
 
 let get ~account_id ~app_id ~flag_key ?targeting_key () =

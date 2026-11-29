@@ -37,6 +37,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    enabled:bool ->
+    endpoint:string ->
+    hide_original_ip:bool ->
+    measurement_id:string ->
+    ?set_up_tag:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Google Tag Gateway configuration for a zone. *)
@@ -68,6 +78,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    enabled:bool ->
+    endpoint:string ->
+    ?hide_original_ip:bool ->
+    measurement_id:string ->
+    ?set_up_tag:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

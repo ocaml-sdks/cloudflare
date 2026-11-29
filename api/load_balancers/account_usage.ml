@@ -46,6 +46,17 @@ module List_result = struct
     |> Jsont.Object.mem "pools" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.pools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~load_balancers ~max_origins_per_pool ~minimum_monitor_interval
+      ~monitors ~origins ~pools () =
+    {
+      load_balancers;
+      max_origins_per_pool;
+      minimum_monitor_interval;
+      monitors;
+      origins;
+      pools;
+    }
 end
 
 let list ~account_id () =

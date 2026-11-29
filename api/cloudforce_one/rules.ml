@@ -68,6 +68,8 @@ module Rule_meta_entry = struct
     |> Jsont.Object.mem "value" Rule_meta_entry_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~type_ ~value () = { key; type_; value }
 end
 
 module Pending_rule_change_type = struct
@@ -112,6 +114,9 @@ module Pending_rule_change = struct
     |> Jsont.Object.mem "type" Pending_rule_change_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~approval_id ~requested_at ~requested_by ~type_ () =
+    { approval_id; requested_at; requested_by; type_ }
 end
 
 module Rule_preview = struct
@@ -219,6 +224,28 @@ module Rule_preview = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ~created_at ~created_by ~description ~enabled ~id ~is_public
+      ?meta ~name ~namespaces ~path ?pending_approval_id ?pending_change
+      ?structured_source ~updated_at ~updated_by () =
+    {
+      content;
+      created_at;
+      created_by;
+      description;
+      enabled;
+      id;
+      is_public;
+      meta;
+      name;
+      namespaces;
+      path;
+      pending_approval_id;
+      pending_change;
+      structured_source;
+      updated_at;
+      updated_by;
+    }
 end
 
 module Rules_preview_list_response = struct
@@ -234,6 +261,8 @@ module Rules_preview_list_response = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~rules ~total () = { rules; total }
 end
 
 module List_namespace = struct
@@ -368,6 +397,9 @@ module Rule_action = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action_config ~action_type ?enabled () =
+    { action_config; action_type; enabled }
 end
 
 module Meta_input_entry_value = struct
@@ -409,6 +441,8 @@ module Meta_input_entry = struct
     |> Jsont.Object.mem "value" Meta_input_entry_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~value () = { key; value }
 end
 
 module Create_rule = struct
@@ -482,6 +516,21 @@ module Create_rule = struct
     |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?actions ?commit_message ~content ?description ?enabled ?is_public
+      ?meta ~name ?namespaces ~path () =
+    {
+      actions;
+      commit_message;
+      content;
+      description;
+      enabled;
+      is_public;
+      meta;
+      name;
+      namespaces;
+      path;
+    }
 end
 
 module Rule = struct
@@ -588,6 +637,28 @@ module Rule = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ~created_at ~created_by ~description ~enabled ~id ~is_public
+      ?meta ~name ~namespaces ~path ?pending_approval_id ?pending_change
+      ?structured_source ~updated_at ~updated_by () =
+    {
+      content;
+      created_at;
+      created_by;
+      description;
+      enabled;
+      id;
+      is_public;
+      meta;
+      name;
+      namespaces;
+      path;
+      pending_approval_id;
+      pending_change;
+      structured_source;
+      updated_at;
+      updated_by;
+    }
 end
 
 module Delete_all_response = struct
@@ -598,6 +669,8 @@ module Delete_all_response = struct
     |> Jsont.Object.mem "deleted" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.deleted)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deleted () = { deleted }
 end
 
 module Rules_search_response_interpreted = struct
@@ -617,6 +690,8 @@ module Rules_search_response_interpreted = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.retrieval_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?filters ~retrieval_type () = { filters; retrieval_type }
 end
 
 module Rule_search_result_scoring_details = struct
@@ -666,6 +741,17 @@ module Rule_search_result_scoring_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vector_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fusion_method ?keyword_rank ?keyword_score ?reranking_score
+      ?vector_rank ?vector_score () =
+    {
+      fusion_method;
+      keyword_rank;
+      keyword_score;
+      reranking_score;
+      vector_rank;
+      vector_score;
+    }
 end
 
 module Rule_search_result = struct
@@ -786,6 +872,30 @@ module Rule_search_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scoring_details)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ~created_at ~created_by ~description ~enabled ~id ~is_public
+      ?meta ~name ~namespaces ~path ?pending_approval_id ?pending_change
+      ?structured_source ~updated_at ~updated_by ?score ?scoring_details () =
+    {
+      content;
+      created_at;
+      created_by;
+      description;
+      enabled;
+      id;
+      is_public;
+      meta;
+      name;
+      namespaces;
+      path;
+      pending_approval_id;
+      pending_change;
+      structured_source;
+      updated_at;
+      updated_by;
+      score;
+      scoring_details;
+    }
 end
 
 module Rules_search_response = struct
@@ -817,6 +927,9 @@ module Rules_search_response = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fallback ?interpreted ~mode ~results ~total () =
+    { fallback; interpreted; mode; results; total }
 end
 
 module Search_mode = struct
@@ -878,6 +991,9 @@ module Validate_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ?exclude_rule_id ~name ?namespaces ?path () =
+    { content; exclude_rule_id; name; namespaces; path }
 end
 
 module Validation_response = struct
@@ -892,6 +1008,8 @@ module Validation_response = struct
     |> Jsont.Object.mem "valid" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.valid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error ~valid () = { error; valid }
 end
 
 module Update_rule = struct
@@ -961,6 +1079,20 @@ module Update_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?commit_message ?content ?description ?enabled ?is_public ?meta ?name
+      ?namespaces ?path () =
+    {
+      commit_message;
+      content;
+      description;
+      enabled;
+      is_public;
+      meta;
+      name;
+      namespaces;
+      path;
+    }
 end
 
 module Delete_rule_body = struct
@@ -973,6 +1105,8 @@ module Delete_rule_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.commit_message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?commit_message () = { commit_message }
 end
 
 let list ~account_id ?namespace ?path ?recursive ?search ?is_public ?limit

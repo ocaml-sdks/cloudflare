@@ -22,7 +22,12 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provider_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?gateway_tag ?id ?provider_name () =
+    { gateway_tag; id; provider_name }
 end
+
+module Create_result = List_result
 
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -49,7 +54,7 @@ let create ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_result.jsont))
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
 (** {1 Subgroups} *)

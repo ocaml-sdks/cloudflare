@@ -17,6 +17,9 @@ module Worker_transformations_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_origins ~enabled ?(id = "") () =
+    { allowed_origins; enabled; id }
 end
 
 module Worker_transformations = struct
@@ -32,6 +35,8 @@ module Worker_transformations = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_origins ~enabled () = { allowed_origins; enabled }
 end
 
 let get ~account_id ~script_name () =

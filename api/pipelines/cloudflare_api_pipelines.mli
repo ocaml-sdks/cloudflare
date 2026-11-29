@@ -20,6 +20,10 @@ module Legacy_create_body_destination_batch : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?max_bytes:int -> ?max_duration_s:float -> ?max_rows:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the desired compression algorithm and format. *)
@@ -51,6 +55,10 @@ Example: [gzip]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?type_:Legacy_create_body_destination_compression_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [credentials] member of {!Legacy_create_body_destination.t}. *)
@@ -72,6 +80,14 @@ Example: [<secret key>]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    access_key_id:string ->
+    endpoint:string ->
+    secret_access_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [path] member of {!Legacy_create_body_destination.t}. *)
@@ -97,6 +113,15 @@ Example: [base]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bucket:string ->
+    ?filename:string ->
+    ?filepath:string ->
+    ?prefix:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [destination] member of {!Legacy_create_body.t}. *)
@@ -113,6 +138,17 @@ module Legacy_create_body_destination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    batch:Legacy_create_body_destination_batch.t ->
+    compression:Legacy_create_body_destination_compression.t ->
+    credentials:Legacy_create_body_destination_credentials.t ->
+    format:string ->
+    path:Legacy_create_body_destination_path.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cors] member of {!Workers_pipelines_http_source.t}. *)
@@ -126,6 +162,9 @@ module Workers_pipelines_http_source_cors : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?origins:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** \[DEPRECATED\] HTTP source configuration. Use the new streams API instead. *)
@@ -140,6 +179,15 @@ module Workers_pipelines_http_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authentication:bool ->
+    ?cors:Workers_pipelines_http_source_cors.t ->
+    format:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** \[DEPRECATED\] Worker binding source configuration. Use the new streams API instead. *)
@@ -151,6 +199,9 @@ module Workers_pipelines_binding_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : format:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [source] member of {!Legacy_create_body.t}. *)
@@ -179,6 +230,14 @@ Example: [sample_pipeline]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    destination:Legacy_create_body_destination.t ->
+    name:string ->
+    source:Legacy_create_body_source_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [batch] member of {!Workers_pipelines_pipeline_destination.t}. *)
@@ -192,6 +251,9 @@ module Workers_pipelines_pipeline_destination_batch : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : max_bytes:int -> max_duration_s:float -> max_rows:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [compression] member of {!Workers_pipelines_pipeline_destination.t}. *)
@@ -205,6 +267,10 @@ Example: [gzip]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    type_:Legacy_create_body_destination_compression_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [destination] member of {!Workers_pipelines_pipeline.t}. *)
@@ -220,6 +286,16 @@ module Workers_pipelines_pipeline_destination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    batch:Workers_pipelines_pipeline_destination_batch.t ->
+    compression:Workers_pipelines_pipeline_destination_compression.t ->
+    format:string ->
+    path:Legacy_create_body_destination_path.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** \[DEPRECATED\] Describes the configuration of a pipeline. Use the new streams/sinks/pipelines API instead. *)
@@ -247,6 +323,17 @@ Example: [2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    destination:Workers_pipelines_pipeline_destination.t ->
+    endpoint:string ->
+    id:string ->
+    name:string ->
+    source:Legacy_create_body_source_item.t list ->
+    version:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -271,6 +358,17 @@ Example: [insert into sink select * from source;]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    sql:string ->
+    status:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -288,6 +386,9 @@ Example: [insert into sink select * from source;]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> sql:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -312,6 +413,17 @@ Example: [insert into sink select * from source;]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    sql:string ->
+    status:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the connection. *)
@@ -357,6 +469,16 @@ Example: [4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    latest:int ->
+    name:string ->
+    type_:Pipeline_extended_tables_item_type.t ->
+    version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -389,6 +511,20 @@ Example: [insert into sink select * from source;]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?failure_reason:string ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    outdated:bool ->
+    sql:string ->
+    status:string ->
+    tables:Pipeline_extended_tables_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-validate_sql}. *)
@@ -402,6 +538,9 @@ Example: [insert into sink select * from source;]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : sql:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [edges] member of {!Pipeline_graph.t}. *)
@@ -416,6 +555,16 @@ module Pipeline_edge : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dest_id:int ->
+    edge_type:string ->
+    key_type:string ->
+    src_id:int ->
+    value_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [nodes] member of {!Pipeline_graph.t}. *)
@@ -429,6 +578,15 @@ module Pipeline_node : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    node_id:int ->
+    operator:string ->
+    parallelism:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Indicates the processing flow to implement the SQL. *)
@@ -437,6 +595,10 @@ module Pipeline_graph : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    edges:Pipeline_edge.t list -> nodes:Pipeline_node.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tables] member of {!Validate_sql_result.t}. *)
@@ -445,6 +607,10 @@ module Validate_sql_result_tables_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string -> name:string -> type_:string -> version:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-validate_sql}. *)
@@ -458,6 +624,13 @@ module Validate_sql_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?graph:Pipeline_graph.t ->
+    tables:Validate_sql_result_tables_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [destination] member of {!Legacy_update_body.t}. *)
@@ -474,6 +647,17 @@ module Legacy_update_body_destination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    batch:Legacy_create_body_destination_batch.t ->
+    compression:Legacy_create_body_destination_compression.t ->
+    ?credentials:Legacy_create_body_destination_credentials.t ->
+    format:string ->
+    path:Legacy_create_body_destination_path.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-legacy_update}. *)
@@ -489,6 +673,14 @@ Example: [sample_pipeline]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    destination:Legacy_update_body_destination.t ->
+    name:string ->
+    source:Legacy_create_body_source_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

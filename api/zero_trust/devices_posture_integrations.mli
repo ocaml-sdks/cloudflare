@@ -27,6 +27,9 @@ Example: [example client id]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : api_url:string -> auth_url:string -> client_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The configuration object containing third-party integration information. *)
@@ -88,6 +91,16 @@ Example: [workspace_one]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:Config_response.t ->
+    ?id:string ->
+    ?interval:string ->
+    ?name:string ->
+    ?type_:Schemas_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Config_request.t}. *)
@@ -113,6 +126,15 @@ Example: [example client secret]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    api_url:string ->
+    auth_url:string ->
+    client_id:string ->
+    client_secret:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Config_request.t}. *)
@@ -138,6 +160,15 @@ Example: [example customer id]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    api_url:string ->
+    client_id:string ->
+    client_secret:string ->
+    customer_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Config_request.t}. *)
@@ -162,6 +193,15 @@ Example: [example customer id]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    api_url:string ->
+    client_key:string ->
+    client_secret:string ->
+    customer_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Config_request.t}. *)
@@ -183,6 +223,10 @@ Example: [example customer id]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    client_id:string -> client_secret:string -> customer_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Config_request.t}. *)
@@ -200,6 +244,9 @@ Example: [example client secret]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : client_id:string -> client_secret:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Config_request.t}. *)
@@ -225,6 +272,15 @@ Example: [example client secret]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_client_id:string ->
+    ?access_client_secret:string ->
+    api_url:string ->
+    client_secret:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Config_request.t}. *)
@@ -242,6 +298,9 @@ Example: [example client secret]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : api_url:string -> client_secret:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Config_request.t}. *)
@@ -263,6 +322,14 @@ Example: [https://example.custom-s2s.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    access_client_id:string ->
+    access_client_secret:string ->
+    api_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The configuration object containing third-party integration information. *)
@@ -307,6 +374,15 @@ Example: [workspace_one]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Config_request.t ->
+    interval:string ->
+    name:string ->
+    type_:Schemas_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -330,6 +406,15 @@ Example: [workspace_one]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:Config_request.t ->
+    ?interval:string ->
+    ?name:string ->
+    ?type_:Schemas_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -360,8 +445,8 @@ Create a new device posture integration.
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
 
 val get :
-  integration_id:string ->
   account_id:string ->
+  integration_id:string ->
   unit ->
   Device_posture_integrations.t Cloudflare_runtime.op
 (** Get posture integration.
@@ -373,8 +458,8 @@ Fetches details for a single device posture integration.
 @param integration_id API UUID. *)
 
 val update :
-  integration_id:string ->
   account_id:string ->
+  integration_id:string ->
   body:Update_body.t ->
   unit ->
   Device_posture_integrations.t Cloudflare_runtime.op
@@ -389,8 +474,8 @@ Updates a configured device posture integration.
 @param integration_id API UUID. *)
 
 val delete :
-  integration_id:string ->
   account_id:string ->
+  integration_id:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete posture integration.

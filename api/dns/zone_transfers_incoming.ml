@@ -62,6 +62,19 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.soa_serial)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auto_refresh_seconds ?checked_time ?created_time ?id ?modified_time
+      ?name ?peers ?soa_serial () =
+    {
+      auto_refresh_seconds;
+      checked_time;
+      created_time;
+      id;
+      modified_time;
+      name;
+      peers;
+      soa_serial;
+    }
 end
 
 module Dns_secondary_secondary_zone = struct
@@ -88,7 +101,13 @@ module Dns_secondary_secondary_zone = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.peers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~auto_refresh_seconds ?(id = "") ~name ~peers () =
+    { auto_refresh_seconds; id; name; peers }
 end
+
+module Create_result = Get_result
+module Update_result = Get_result
 
 module Delete_result = struct
   type t = { id : string option }
@@ -99,6 +118,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let get ~zone_id () =
@@ -128,7 +149,7 @@ let create ~zone_id ~body () =
       (Cloudflare_runtime.Json_body (Dns_secondary_secondary_zone.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
 let update ~zone_id ~body () =
@@ -144,7 +165,7 @@ let update ~zone_id ~body () =
       (Cloudflare_runtime.Json_body (Dns_secondary_secondary_zone.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~zone_id () =

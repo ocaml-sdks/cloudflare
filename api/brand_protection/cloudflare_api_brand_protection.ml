@@ -23,6 +23,9 @@ module Submit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.top_k)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~image_data ?score_threshold ?top_k () =
+    { image_data; score_threshold; top_k }
 end
 
 module Submit_response_matches_item = struct
@@ -108,6 +111,24 @@ module Submit_response_matches_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vector_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?content_type ?domain ?image_data ?query_id ?r2_path
+      ~similarity_score ?similarity_threshold ?tag ?timestamp ?url_scan_id
+      ?vector_id () =
+    {
+      account_id;
+      content_type;
+      domain;
+      image_data;
+      query_id;
+      r2_path;
+      similarity_score;
+      similarity_threshold;
+      tag;
+      timestamp;
+      url_scan_id;
+      vector_id;
+    }
 end
 
 module Submit_response = struct
@@ -121,6 +142,8 @@ module Submit_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.matches)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~matches () = { matches }
 end
 
 module Url_info_response_item = struct
@@ -132,6 +155,8 @@ module Url_info_response_item = struct
     |> Jsont.Object.mem "total_queries" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_queries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~total_queries () = { total_queries }
 end
 
 let submit ~account_id ?show_historic ?download ~body () =

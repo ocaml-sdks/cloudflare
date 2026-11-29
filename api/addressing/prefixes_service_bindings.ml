@@ -35,6 +35,8 @@ module Provisioning = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?state () = { state }
 end
 
 module Service_binding = struct
@@ -66,6 +68,9 @@ module Service_binding = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.service_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cidr ?id ?provisioning ?service_id ?service_name () =
+    { cidr; id; provisioning; service_id; service_name }
 end
 
 module Create_binding_request = struct
@@ -80,6 +85,8 @@ module Create_binding_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.service_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cidr ~service_id () = { cidr; service_id }
 end
 
 let list ~account_id ~prefix_id () =

@@ -14,6 +14,9 @@ module List_item_models_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : model:string -> ?providers:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [algorithm] member of {!List_item_routing.t}. *)
@@ -59,6 +62,13 @@ module List_item_routing : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?algorithm:List_item_routing_algorithm.t ->
+    ?mode:List_item_routing_mode.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -75,6 +85,18 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:int ->
+    gateway_id:string ->
+    id:string ->
+    models:List_item_models_item.t list ->
+    name:string ->
+    ?routing:List_item_routing.t ->
+    updated_at:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -87,6 +109,14 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    models:List_item_models_item.t list ->
+    name:string ->
+    ?routing:List_item_routing.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -103,7 +133,31 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:int ->
+    gateway_id:string ->
+    id:string ->
+    models:List_item_models_item.t list ->
+    name:string ->
+    ?routing:List_item_routing.t ->
+    updated_at:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -147,7 +201,7 @@ val get :
   gateway_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get a model alias.
 
 Retrieves a model alias configured on a gateway.
@@ -162,9 +216,9 @@ val update :
   account_id:string ->
   gateway_id:string ->
   id:string ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update a model alias.
 
 Replaces a model alias. Omitting [routing] clears any previously stored routing options.
@@ -180,7 +234,7 @@ val delete :
   gateway_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete a model alias.
 
 Deletes a model alias from a gateway.

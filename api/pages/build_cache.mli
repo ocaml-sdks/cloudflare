@@ -13,8 +13,8 @@
     Each function describes a request; run it with a transport. *)
 
 val purge :
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
   unit ->
   Jsont.json option Cloudflare_runtime.op
 (** Purge the Pages build cache.
@@ -25,6 +25,6 @@ Remove cached build artifacts so subsequent builds run without the project's exi
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. *)

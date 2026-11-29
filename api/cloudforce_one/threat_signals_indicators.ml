@@ -55,6 +55,19 @@ module List_result_indicators_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~article_id ?article_title ?dataset_id ?feed_display_name ~feed_id
+      ~id ~type_ ~value () =
+    {
+      article_id;
+      article_title;
+      dataset_id;
+      feed_display_name;
+      feed_id;
+      id;
+      type_;
+      value;
+    }
 end
 
 module List_result_pagination = struct
@@ -97,6 +110,18 @@ module List_result_pagination = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.total_count_is_exact)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ?cursor ~has_more ~page ~per_page ?total_count
+      ~total_count_is_exact () =
+    {
+      count;
+      cursor;
+      has_more;
+      page;
+      per_page;
+      total_count;
+      total_count_is_exact;
+    }
 end
 
 module List_result = struct
@@ -116,6 +141,8 @@ module List_result = struct
     |> Jsont.Object.mem "pagination" List_result_pagination.jsont
          ~enc:(fun (r : t) -> r.pagination)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~indicators ~pagination () = { indicators; pagination }
 end
 
 let list ~account_id ?feed_id ?article_id ?search ?per_page ?sort ?include_total

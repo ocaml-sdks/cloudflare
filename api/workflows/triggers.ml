@@ -47,6 +47,9 @@ module Get_result_triggers_item_targets_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.workflow_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~script_name ~type_ ~workflow_name () =
+    { script_name; type_; workflow_name }
 end
 
 module Get_result_triggers_item = struct
@@ -75,6 +78,8 @@ module Get_result_triggers_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?filter ~targets ~type_ () = { filter; targets; type_ }
 end
 
 module Get_result = struct
@@ -92,7 +97,12 @@ module Get_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.triggers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~script_name ~triggers () = { script_name; triggers }
 end
+
+module Replace_result = Get_result
+module Add_result = Get_result
 
 module Delete_result = struct
   type t = { deleted : int64 }
@@ -102,9 +112,11 @@ module Delete_result = struct
     |> Jsont.Object.mem "deleted" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.deleted)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deleted () = { deleted }
 end
 
-let get ~script_name ~account_id () =
+let get ~account_id ~script_name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -119,7 +131,7 @@ let get ~script_name ~account_id () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let replace ~script_name ~account_id ~body () =
+let replace ~account_id ~script_name ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -134,10 +146,10 @@ let replace ~script_name ~account_id ~body () =
          (Jsont.list Get_result_triggers_item.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Replace_result.jsont))
     ()
 
-let add ~script_name ~account_id ~body () =
+let add ~account_id ~script_name ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -152,10 +164,10 @@ let add ~script_name ~account_id ~body () =
          (Jsont.list Get_result_triggers_item.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Add_result.jsont))
     ()
 
-let delete ~script_name ~account_id () =
+let delete ~account_id ~script_name () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

@@ -40,6 +40,9 @@ Example: [CNAME]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?type_:Dns_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The IP versions supported for inbound connections on Spectrum anycast IPs. *)
@@ -70,6 +73,9 @@ Example: [all]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?connectivity:Edge_ips_Dynamic_connectivity.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"dynamic\"] in {!Edge_ips.t}."]
 
@@ -84,6 +90,9 @@ module Edge_ips_Static : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ips:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"static\"] in {!Edge_ips.t}."]
 
@@ -100,6 +109,9 @@ module Edge_ips : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Origin_dns_type : sig
@@ -141,6 +153,9 @@ Example: [origin.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?ttl:int -> ?type_:Origin_dns_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Origin_port : sig
@@ -335,6 +350,30 @@ Example: [aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_on:string ->
+    id:string ->
+    modified_on:string ->
+    ?argo_smart_routing:bool ->
+    dns:Dns.t ->
+    ?edge_alpn_protocols:string list ->
+    ?edge_ips:Edge_ips.t ->
+    ?ip_firewall:bool ->
+    ?origin_direct:string list ->
+    ?origin_dns:Origin_dns.t ->
+    ?origin_port:Origin_port.t ->
+    ?origin_worker_id:string ->
+    ?origin_worker_name:string ->
+    ?origin_worker_status:Origin_worker_status.t ->
+    protocol:string ->
+    ?proxy_protocol:Proxy_protocol.t ->
+    ?tls:Tls.t ->
+    traffic_type:Traffic_type.t ->
+    ?virtual_network_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_result.t}. *)
@@ -382,6 +421,21 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_on:string ->
+    id:string ->
+    modified_on:string ->
+    dns:Dns.t ->
+    ?origin_direct:string list ->
+    ?origin_worker_id:string ->
+    ?origin_worker_name:string ->
+    ?origin_worker_status:Origin_worker_status.t ->
+    protocol:string ->
+    ?traffic_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -454,6 +508,12 @@ module Create_result : sig
   (** JSON codec. *)
 end
 
+module Get_result = Create_result
+(** Response of {!val-get}. *)
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
 (** Response of {!val-delete}. *)
 module Delete_result : sig
   type t = {
@@ -465,6 +525,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -513,10 +576,7 @@ Creates a new Spectrum application from a configuration using a name for the ori
 @param zone_id Identifier. *)
 
 val get :
-  app_id:string ->
-  zone_id:string ->
-  unit ->
-  Create_result.t Cloudflare_runtime.op
+  zone_id:string -> app_id:string -> unit -> Get_result.t Cloudflare_runtime.op
 (** Get Spectrum application configuration.
 
 Gets the application configuration of a specific application inside a zone.
@@ -525,16 +585,16 @@ Gets the application configuration of a specific application inside a zone.
 
 {b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Settings Read.
 
-@param app_id Identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param app_id Identifier. *)
 
 val update :
-  app_id:string ->
   zone_id:string ->
+  app_id:string ->
   body:Update_app_config.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update Spectrum application configuration using a name for the origin.
 
 Updates a previously existing application's configuration that uses a name for the origin.
@@ -543,13 +603,13 @@ Updates a previously existing application's configuration that uses a name for t
 
 {b Accepted API token permissions} (at least one required){b :} Zone Settings Write.
 
-@param app_id Identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param app_id Identifier. *)
 
 val delete :
-  app_id:string ->
   zone_id:string ->
+  app_id:string ->
   unit ->
   Delete_result.t option Cloudflare_runtime.op
 (** Delete Spectrum application.
@@ -560,6 +620,6 @@ Deletes a previously existing application.
 
 {b Accepted API token permissions} (at least one required){b :} Zone Settings Write.
 
-@param app_id Identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param app_id Identifier. *)

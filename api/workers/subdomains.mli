@@ -14,6 +14,9 @@ module Subdomain_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : subdomain:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

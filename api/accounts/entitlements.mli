@@ -28,11 +28,14 @@ module Allocation_type : sig
   (** JSON codec. *)
 end
 
-module Allocation_value_5 : sig
+module Allocation_value_with_max : sig
   type t = { max : int; min : int }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : max:int -> min:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the allocation value whose concrete type the [type] field determines: bool yields a boolean, max_count yields an integer, enum_number yields an array of numbers, range yields an object with [min] and [max], and string yields a string. *)
@@ -59,6 +62,9 @@ Example: [25]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:Allocation_type.t -> value:Allocation_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Describes a product feature associated with an entitlement. *)
@@ -83,6 +89,10 @@ Example: [Page Rules]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    feature_set:string -> id:int64 -> key:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single entitlement record for a zone or account. *)
@@ -112,6 +122,17 @@ Example: [page_rules]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    allocation:Allocation.t ->
+    created_date:string ->
+    deleted_date:string ->
+    edited_date:string ->
+    feature:Feature.t ->
+    id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get}. *)

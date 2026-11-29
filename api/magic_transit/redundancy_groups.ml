@@ -32,6 +32,8 @@ module Redundancy_member_data = struct
     |> Jsont.Object.mem "type" Redundancy_member_data_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~type_ () = { data; type_ }
 end
 
 module Redundancy_group_with_members = struct
@@ -68,6 +70,9 @@ module Redundancy_group_with_members = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.member_data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?description ?id ?modified_on ?name ?member_data () =
+    { created_on; description; id; modified_on; name; member_data }
 end
 
 module List_result = struct
@@ -81,6 +86,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.redundancy_groups)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?redundancy_groups () = { redundancy_groups }
 end
 
 module Redundancy_member_request_type = struct
@@ -114,6 +121,8 @@ module Redundancy_member_request = struct
     |> Jsont.Object.mem "type" Redundancy_member_request_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~type_ () = { id; type_ }
 end
 
 module Create_redundancy_group_request = struct
@@ -136,6 +145,8 @@ module Create_redundancy_group_request = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?members ~name () = { description; members; name }
 end
 
 module Redundancy_group = struct
@@ -167,6 +178,9 @@ module Redundancy_group = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?description ?id ?modified_on ?name () =
+    { created_on; description; id; modified_on; name }
 end
 
 module Delete_result = struct
@@ -181,6 +195,9 @@ module Delete_result = struct
     |> Jsont.Object.mem "deleted_redundancy_group" Redundancy_group.jsont
          ~enc:(fun (r : t) -> r.deleted_redundancy_group)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deleted ~deleted_redundancy_group () =
+    { deleted; deleted_redundancy_group }
 end
 
 let list ~account_id () =

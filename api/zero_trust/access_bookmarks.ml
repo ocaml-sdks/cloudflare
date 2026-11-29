@@ -47,6 +47,10 @@ module Bookmarks = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?app_launcher_visible ?created_at ?domain ?id ?logo_url ?name
+      ?updated_at () =
+    { app_launcher_visible; created_at; domain; id; logo_url; name; updated_at }
 end
 
 module Delete_result = struct
@@ -58,6 +62,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_id () =
@@ -79,7 +85,7 @@ let list ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Bookmarks.jsont))
     ()
 
-let get ~bookmark_id ~account_id () =
+let get ~account_id ~bookmark_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -93,7 +99,7 @@ let get ~bookmark_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Bookmarks.jsont))
     ()
 
-let create ~bookmark_id ~account_id () =
+let create ~account_id ~bookmark_id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -107,7 +113,7 @@ let create ~bookmark_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Bookmarks.jsont))
     ()
 
-let update ~bookmark_id ~account_id () =
+let update ~account_id ~bookmark_id () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -121,7 +127,7 @@ let update ~bookmark_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Bookmarks.jsont))
     ()
 
-let delete ~bookmark_id ~account_id () =
+let delete ~account_id ~bookmark_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

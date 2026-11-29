@@ -88,6 +88,17 @@ module Pir_organization_type : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    id:string ->
+    label:string ->
+    sectors:Pir_organization_type_sectors_item.t list ->
+    suggested_protected_targets:
+      Pir_organization_type_suggested_protected_targets_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [topic_families] member of {!List_result.t}. *)
@@ -99,6 +110,9 @@ module Pir_topic_family : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> label:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [actor_types] member of {!Pir_topic.t}. *)
@@ -150,6 +164,10 @@ module Pir_topic_coverage_notes_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    message:string -> source:Pir_topic_coverage_notes_item_source.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [event_rules] member of {!Pir_topic.t}. *)
@@ -158,6 +176,9 @@ module Pir_topic_event_rules_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : explanation:string -> id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [motivations] member of {!Pir_topic.t}. *)
@@ -228,6 +249,15 @@ module Pir_topic_relevance_criteria_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    band:Pir_topic_relevance_criteria_item_band.t ->
+    default_selected:bool ->
+    id:string ->
+    text:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [suggested_actors] member of {!Pir_topic.t}. *)
@@ -241,6 +271,15 @@ module Pir_topic_suggested_actors_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?alias:string ->
+    default_selected:bool ->
+    id:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [topics] member of {!List_result.t}. *)
@@ -269,6 +308,26 @@ module Pir_topic : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actor_types:Pir_topic_actor_types_item.t list ->
+    coverage_notes:Pir_topic_coverage_notes_item.t list ->
+    event_rules:Pir_topic_event_rules_item.t list ->
+    family:string ->
+    filter_revision:int ->
+    intent_revision:int ->
+    motivations:Pir_topic_motivations_item.t list ->
+    presentation_revision:int ->
+    profile_context:Pir_topic_profile_context_item.t list ->
+    question_template:string ->
+    recommended_sectors:Pir_organization_type_sectors_item.t list ->
+    relevance_criteria:Pir_topic_relevance_criteria_item.t list ->
+    suggested_actors:Pir_topic_suggested_actors_item.t list ->
+    title:string ->
+    topic_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -283,6 +342,14 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    organization_types:Pir_organization_type.t list ->
+    topic_families:Pir_topic_family.t list ->
+    topics:Pir_topic.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

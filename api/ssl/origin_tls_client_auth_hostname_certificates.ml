@@ -96,6 +96,19 @@ module Certificate_object_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?certificate ?expires_on ?id ?issuer ?serial_number ?signature
+      ?status ?uploaded_on () =
+    {
+      certificate;
+      expires_on;
+      id;
+      issuer;
+      serial_number;
+      signature;
+      status;
+      uploaded_on;
+    }
 end
 
 module Create_body = struct
@@ -111,6 +124,8 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.private_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate ~private_key () = { certificate; private_key }
 end
 
 let list ~zone_id ?page ?per_page ?limit ?offset () =
@@ -156,7 +171,7 @@ let create ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Certificate_object_2.jsont))
     ()
 
-let get ~certificate_id ~zone_id () =
+let get ~zone_id ~certificate_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -171,7 +186,7 @@ let get ~certificate_id ~zone_id () =
          (Cloudflare_runtime.result_jsont Certificate_object_2.jsont))
     ()
 
-let delete ~certificate_id ~zone_id () =
+let delete ~zone_id ~certificate_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

@@ -23,6 +23,9 @@ Example: [my-acl-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ip_range:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -39,6 +42,9 @@ Example: [my-acl-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ip_range:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -49,6 +55,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -82,7 +91,7 @@ Create ACL.
 {b Plans:} enterprise. *)
 
 val get :
-  acl_id:string -> account_id:string -> unit -> Acl.t Cloudflare_runtime.op
+  account_id:string -> acl_id:string -> unit -> Acl.t Cloudflare_runtime.op
 (** ACL Details.
 
 Get ACL.
@@ -94,8 +103,8 @@ Get ACL.
 {b Plans:} enterprise. *)
 
 val update :
-  acl_id:string ->
   account_id:string ->
+  acl_id:string ->
   body:Acl.t ->
   unit ->
   Acl.t Cloudflare_runtime.op
@@ -110,8 +119,8 @@ Modify ACL.
 {b Plans:} enterprise. *)
 
 val delete :
-  acl_id:string ->
   account_id:string ->
+  acl_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete ACL.

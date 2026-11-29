@@ -41,6 +41,15 @@ module Domain_verification_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?last_checked_at:string ->
+    ?status:Domain_status.t ->
+    ?txt_record_name:string ->
+    ?txt_record_value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

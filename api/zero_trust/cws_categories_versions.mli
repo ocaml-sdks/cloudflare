@@ -33,6 +33,20 @@ module Category_version_summary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bundle_format:string ->
+    ?bundle_hash:string ->
+    ?category_count:int64 ->
+    ?created_at:string ->
+    ?definition_count:int64 ->
+    ?group_count:int64 ->
+    ?id:string ->
+    ?metadata:Json_value.t Cloudflare_runtime.String_map.t ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [scope] member of {!Bundle_group.t}. *)
@@ -41,6 +55,9 @@ module Bundle_scope : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> kind:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [groups] member of {!Category_bundle.t}. *)
@@ -58,6 +75,19 @@ module Bundle_group : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?id:string ->
+    kind:string ->
+    ?legacy_id:int64 ->
+    member_ids:string list ->
+    ?metadata:Json_value.t Cloudflare_runtime.String_map.t ->
+    name:string ->
+    scope:Bundle_scope.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [definitions] member of {!Bundle_category.t}. *)
@@ -71,6 +101,15 @@ module Bundle_definition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?metadata:Json_value.t Cloudflare_runtime.String_map.t ->
+    ?name:string ->
+    spec:Json_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [root] member of {!Category_bundle.t}. *)
@@ -89,6 +128,20 @@ module Bundle_category : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?children:t list ->
+    definitions:Bundle_definition.t list ->
+    ?description:string ->
+    ?id:string ->
+    key:string ->
+    kind:string ->
+    ?legacy_id:int64 ->
+    ?metadata:Json_value.t Cloudflare_runtime.String_map.t ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [bundle] member of {!Category_version.t}. *)
@@ -101,6 +154,14 @@ module Category_bundle : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?format:string ->
+    ?groups:Bundle_group.t list ->
+    root:Bundle_category.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_latest}. *)
@@ -120,6 +181,21 @@ module Category_version : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bundle:Category_bundle.t ->
+    ?bundle_format:string ->
+    ?bundle_hash:string ->
+    ?category_count:int64 ->
+    ?created_at:string ->
+    ?definition_count:int64 ->
+    ?group_count:int64 ->
+    ?id:string ->
+    ?metadata:Json_value.t Cloudflare_runtime.String_map.t ->
+    ?version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -138,11 +214,11 @@ Lists immutable category bundle versions for an application.
 
 {b Request:} [GET /cws/categories/applications/{application_key}/versions]
 
+@param application_key Stable application key.
+
 @param cursor Pagination cursor from previous response
 
-@param per_page Number of items per page (1-100, default 20)
-
-@param application_key Stable application key. *)
+@param per_page Number of items per page (1-100, default 20) *)
 
 val get_latest :
   application_key:string ->

@@ -35,6 +35,16 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active_timeout:int ->
+    collector_ip:string ->
+    ?collector_port:int ->
+    ?inactive_timeout:int ->
+    ?sampling_rate:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -64,6 +74,16 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active_timeout:int ->
+    ?collector_ip:string ->
+    ?collector_port:int ->
+    ?inactive_timeout:int ->
+    ?sampling_rate:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

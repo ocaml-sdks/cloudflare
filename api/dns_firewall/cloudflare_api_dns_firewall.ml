@@ -16,6 +16,9 @@ module Attack_mitigation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.only_when_upstream_unhealthy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?only_when_upstream_unhealthy () =
+    { enabled; only_when_upstream_unhealthy }
 end
 
 module Dns_firewall_cluster_response = struct
@@ -106,6 +109,25 @@ module Dns_firewall_cluster_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attack_mitigation ~deprecate_any_requests ~ecs_fallback
+      ~maximum_cache_ttl ~minimum_cache_ttl ~name ?negative_cache_ttl ?ratelimit
+      ~retries ~upstream_ips ~dns_firewall_ips ~id ~modified_on () =
+    {
+      attack_mitigation;
+      deprecate_any_requests;
+      ecs_fallback;
+      maximum_cache_ttl;
+      minimum_cache_ttl;
+      name;
+      negative_cache_ttl;
+      ratelimit;
+      retries;
+      upstream_ips;
+      dns_firewall_ips;
+      id;
+      modified_on;
+    }
 end
 
 module Dns_firewall_cluster_post = struct
@@ -186,6 +208,23 @@ module Dns_firewall_cluster_post = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dns_firewall_ip_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attack_mitigation ?deprecate_any_requests ?ecs_fallback
+      ?maximum_cache_ttl ?minimum_cache_ttl ~name ?negative_cache_ttl ?ratelimit
+      ?retries ~upstream_ips ?dns_firewall_ip_count () =
+    {
+      attack_mitigation;
+      deprecate_any_requests;
+      ecs_fallback;
+      maximum_cache_ttl;
+      minimum_cache_ttl;
+      name;
+      negative_cache_ttl;
+      ratelimit;
+      retries;
+      upstream_ips;
+      dns_firewall_ip_count;
+    }
 end
 
 module Dns_firewall_cluster_patch = struct
@@ -261,6 +300,22 @@ module Dns_firewall_cluster_patch = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upstream_ips)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attack_mitigation ?deprecate_any_requests ?ecs_fallback
+      ?maximum_cache_ttl ?minimum_cache_ttl ?name ?negative_cache_ttl ?ratelimit
+      ?retries ?upstream_ips () =
+    {
+      attack_mitigation;
+      deprecate_any_requests;
+      ecs_fallback;
+      maximum_cache_ttl;
+      minimum_cache_ttl;
+      name;
+      negative_cache_ttl;
+      ratelimit;
+      retries;
+      upstream_ips;
+    }
 end
 
 module Delete_result = struct
@@ -272,6 +327,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_id ?page ?per_page () =
@@ -317,7 +374,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Dns_firewall_cluster_response.jsont))
     ()
 
-let get ~dns_firewall_id ~account_id () =
+let get ~account_id ~dns_firewall_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -332,7 +389,7 @@ let get ~dns_firewall_id ~account_id () =
          (Cloudflare_runtime.result_jsont Dns_firewall_cluster_response.jsont))
     ()
 
-let edit ~dns_firewall_id ~account_id ~body () =
+let edit ~account_id ~dns_firewall_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -349,7 +406,7 @@ let edit ~dns_firewall_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Dns_firewall_cluster_response.jsont))
     ()
 
-let delete ~dns_firewall_id ~account_id () =
+let delete ~account_id ~dns_firewall_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

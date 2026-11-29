@@ -36,6 +36,9 @@ module Usage_limit_limit : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : daily:float -> unit:Usage_limit_limit_unit.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** free: the account has no Workers Paid or Enterprise plan. paid: it has one of them. *)
@@ -103,6 +106,16 @@ Example: [0.01]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    limit:Usage_limit_limit.t ->
+    plan:Usage_limit_plan.t ->
+    ?resets_at:string ->
+    sample_rate:float ->
+    status:Usage_limit_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -17,6 +17,9 @@ module Kick_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : participant_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-mute}. *)
@@ -28,6 +31,9 @@ module Mute_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : participant_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-mute_all}. *)
@@ -41,6 +47,9 @@ module Mute_all_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?allow_unmute:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

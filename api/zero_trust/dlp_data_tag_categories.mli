@@ -20,6 +20,16 @@ module Data_tag : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?description:string ->
+    id:string ->
+    name:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -36,6 +46,18 @@ module Data_tag_category : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?description:string ->
+    id:string ->
+    name:string ->
+    tags:Data_tag.t list ->
+    ?template_id:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tags] member of {!New_data_tag_category.t}. *)
@@ -44,6 +66,9 @@ module New_data_tag : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -58,6 +83,15 @@ module New_data_tag_category : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    name:string ->
+    ?tags:New_data_tag.t list ->
+    ?template_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tags] member of {!Data_tag_category_update.t}. *)
@@ -71,6 +105,9 @@ module Data_tag_category_tag_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> ?name:string -> ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -89,6 +126,14 @@ module Data_tag_category_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?name:string ->
+    ?tags:Data_tag_category_tag_update.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -14,6 +14,9 @@ module Create_body_elements_item_Start_outputs_next : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : element_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [outputs] member of {!Create_body_elements_item_Start.t}. *)
@@ -22,6 +25,9 @@ module Create_body_elements_item_Start_outputs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : next:Create_body_elements_item_Start_outputs_next.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_body_elements_item_Start : sig
@@ -29,6 +35,9 @@ module Create_body_elements_item_Start : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : outputs:Create_body_elements_item_Start_outputs.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"start\"] in {!Create_body_elements_item.t}."]
@@ -42,6 +51,13 @@ module Create_body_elements_item_Conditional_outputs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    false_:Create_body_elements_item_Start_outputs_next.t ->
+    true_:Create_body_elements_item_Start_outputs_next.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!Create_body_elements_item_Conditional.t}. *)
@@ -50,6 +66,9 @@ module Create_body_elements_item_Conditional_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?conditions:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_body_elements_item_Conditional : sig
@@ -60,6 +79,13 @@ module Create_body_elements_item_Conditional : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    outputs:Create_body_elements_item_Conditional_outputs.t ->
+    properties:Create_body_elements_item_Conditional_properties.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"conditional\"] in \
@@ -71,6 +97,9 @@ module Create_body_elements_item_Percentage_outputs_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : element_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_body_elements_item_Percentage : sig
@@ -82,6 +111,14 @@ module Create_body_elements_item_Percentage : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    outputs:
+      Create_body_elements_item_Percentage_outputs_value.t
+      Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"percentage\"] in \
@@ -96,6 +133,13 @@ module Create_body_elements_item_Rate_outputs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    fallback:Create_body_elements_item_Start_outputs_next.t ->
+    success:Create_body_elements_item_Start_outputs_next.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [limitType] member of {!Create_body_elements_item_Rate_properties.t}. *)
@@ -126,6 +170,15 @@ module Create_body_elements_item_Rate_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    limit:float ->
+    limit_type:Create_body_elements_item_Rate_properties_limit_type.t ->
+    window:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_body_elements_item_Rate : sig
@@ -136,6 +189,13 @@ module Create_body_elements_item_Rate : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    outputs:Create_body_elements_item_Rate_outputs.t ->
+    properties:Create_body_elements_item_Rate_properties.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"rate\"] in {!Create_body_elements_item.t}."]
@@ -151,6 +211,15 @@ module Create_body_elements_item_Model_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    model:string ->
+    provider:string ->
+    retries:float ->
+    timeout:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_body_elements_item_Model : sig
@@ -161,6 +230,13 @@ module Create_body_elements_item_Model : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    outputs:Create_body_elements_item_Rate_outputs.t ->
+    properties:Create_body_elements_item_Model_properties.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"model\"] in {!Create_body_elements_item.t}."]
@@ -174,6 +250,14 @@ module Create_body_elements_item_End : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    outputs:
+      Create_body_elements_item_Percentage_outputs_value.t
+      Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"end\"] in {!Create_body_elements_item.t}."]
@@ -198,6 +282,9 @@ module Create_body_elements_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -206,6 +293,10 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    elements:Create_body_elements_item.t list -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [deployment] member of {!Create_result.t}. *)
@@ -214,6 +305,10 @@ module Create_result_deployment : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string -> deployment_id:string -> version_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [active] member of {!Create_result_version.t}. *)
@@ -245,6 +340,16 @@ module Create_result_version : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    active:Create_result_version_active.t ->
+    created_at:string ->
+    data:string ->
+    ?is_valid:bool ->
+    version_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -262,7 +367,23 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    deployment:Create_result_deployment.t ->
+    elements:Create_body_elements_item.t list ->
+    gateway_id:string ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    version:Create_result_version.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -270,6 +391,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -285,6 +409,17 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    elements:Create_body_elements_item.t list ->
+    gateway_id:string ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -333,7 +468,7 @@ val get :
   gateway_id:string ->
   id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get a dynamic route.
 
 Retrieves a dynamic route with its routing elements, active version, and current deployment.

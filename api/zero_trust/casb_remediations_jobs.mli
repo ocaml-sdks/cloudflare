@@ -58,6 +58,14 @@ Example: [Google Workspace]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    service:string ->
+    type_:string ->
+    vendor:Vendors_display_name_enum.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field value (can be string, number, or boolean). *)
@@ -90,6 +98,14 @@ Example: [sensitive-document.xlsx]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?link:string ->
+    name:string ->
+    value:Remediation_job_asset_field_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Asset information for a remediation job. *)
@@ -119,6 +135,17 @@ Example: [Microsoft File Publicly Accessible]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    category:Remediation_job_asset_category.t ->
+    external_id:string ->
+    fields:Remediation_job_asset_field.t list ->
+    id:string ->
+    ?link:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of a remediation job. *)
@@ -221,6 +248,25 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asset:Remediation_job_asset.t ->
+    created_at:string ->
+    finding_id:string ->
+    finding_instance_id:string ->
+    finding_type_id:string ->
+    finding_type_name:string ->
+    id:string ->
+    integration_name:string ->
+    last_updated:string ->
+    remediation_type:string ->
+    status:Remediation_job_status_enum.t ->
+    ?triggered_by_actor:Remediation_job_triggered_by_actor.t ->
+    ?triggered_by_id:string ->
+    triggered_by_user:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of actor that triggered the remediation job. *)
@@ -295,6 +341,10 @@ Example: [5a7d9e2f-1b3c-4d5e-8f6a-7b8c9d0e1f2a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    finding_instance_ids:string list -> remediation_type_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Information about a failed remediation job creation. *)
@@ -312,6 +362,9 @@ Example: [2e6b4c8a-9d1f-4e3b-8c7a-5f9e2d1a6b4c]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : error:string -> finding_instance_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -325,6 +378,13 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:Remediation_job.t list ->
+    failed:Remediation_job_failure.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sort direction. *)
@@ -379,6 +439,13 @@ Example: [last_updated_at]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    direction:Direction_enum.t ->
+    name:Remediation_jobs_export_order_filter_request_name.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filter specification for remediation jobs export. *)
@@ -409,6 +476,17 @@ Example: [public access]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?integration_id:string list ->
+    ?max_updated_at:string ->
+    ?min_updated_at:string ->
+    ?orders:Remediation_jobs_export_order_filter_request.t list ->
+    ?search:string ->
+    ?status:Remediation_job_status_enum.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of an export job. *)
@@ -487,6 +565,19 @@ Example: [e7712d506b1ee4c5ede0802815f55a75]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?download_url:string ->
+    ?errors:string ->
+    ?file_name:string ->
+    ?file_path:string ->
+    id:string ->
+    status:Status_enum.t ->
+    type_:Export_job_type_enum.t ->
+    user_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

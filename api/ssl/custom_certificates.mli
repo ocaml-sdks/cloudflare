@@ -50,6 +50,9 @@ module Geo_restrictions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?label:Geo_restrictions_label.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of the Keyless SSL. *)
@@ -84,6 +87,9 @@ Example: [7365377a-85a4-4390-9480-531ef7dc7a3c]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : private_ip:string -> vnet_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [keyless_server] member of {!Custom_certificate.t}. *)
@@ -130,6 +136,21 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?enabled:bool ->
+    host:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?permissions:string list ->
+    port:float ->
+    status:Status_2.t ->
+    ?tunnel:Keyless_tunnel.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of the zone's custom SSL. *)
@@ -217,6 +238,26 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bundle_method:Bundle_method.t ->
+    ?custom_csr_id:string ->
+    ?expires_on:string ->
+    ?geo_restrictions:Geo_restrictions.t ->
+    ?hosts:string list ->
+    ?id:string ->
+    ?issuer:string ->
+    ?keyless_server:Keyless_certificate.t ->
+    ?modified_on:string ->
+    ?policy_restrictions:string ->
+    ?priority:float ->
+    ?signature:string ->
+    ?status:Status.t ->
+    ?uploaded_on:string ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether to match all search requirements or at least one (any). *)
@@ -334,6 +375,19 @@ Example: [sni_custom]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bundle_method:Bundle_method.t ->
+    certificate:string ->
+    ?custom_csr_id:string ->
+    ?deploy:Deploy.t ->
+    ?geo_restrictions:Geo_restrictions.t ->
+    ?policy:string ->
+    ?private_key:string ->
+    ?type_:Type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -376,6 +430,18 @@ Example: [staging]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bundle_method:Bundle_method.t ->
+    ?certificate:string ->
+    ?custom_csr_id:string ->
+    ?deploy:Deploy.t ->
+    ?geo_restrictions:Geo_restrictions.t ->
+    ?policy:string ->
+    ?private_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -389,6 +455,9 @@ Example: [2458ce5a-0c35-4c7f-82c7-8e9487d3ff60]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -441,8 +510,8 @@ Upload a new SSL certificate for a zone.
 @param zone_id Identifier. *)
 
 val get :
-  custom_certificate_id:string ->
   zone_id:string ->
+  custom_certificate_id:string ->
   unit ->
   Custom_certificate.t Cloudflare_runtime.op
 (** SSL Configuration Details.
@@ -455,13 +524,13 @@ Retrieves details for a specific custom SSL certificate, including certificate m
 
 {b Plans:} business, enterprise.
 
-@param custom_certificate_id Custom certificate identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param custom_certificate_id Custom certificate identifier tag. *)
 
 val edit :
-  custom_certificate_id:string ->
   zone_id:string ->
+  custom_certificate_id:string ->
   body:Edit_body.t ->
   unit ->
   Custom_certificate.t Cloudflare_runtime.op
@@ -475,13 +544,13 @@ Upload a new private key and/or PEM/CRT for the SSL certificate. Note: PATCHing 
 
 {b Plans:} business, enterprise.
 
-@param custom_certificate_id Custom certificate identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param custom_certificate_id Custom certificate identifier tag. *)
 
 val delete :
-  custom_certificate_id:string ->
   zone_id:string ->
+  custom_certificate_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete SSL Configuration.
@@ -494,9 +563,9 @@ Remove a SSL certificate from a zone.
 
 {b Plans:} business, enterprise.
 
-@param custom_certificate_id Custom certificate identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param custom_certificate_id Custom certificate identifier tag. *)
 
 (** {1 Subgroups} *)
 

@@ -25,6 +25,9 @@ module Tag = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?app_count ?created_at ~name ?updated_at () =
+    { app_count; created_at; name; updated_at }
 end
 
 module Create_body = struct
@@ -36,6 +39,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name () = { name }
 end
 
 module Tag_without_app_count = struct
@@ -57,7 +62,11 @@ module Tag_without_app_count = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~name ?updated_at () = { created_at; name; updated_at }
 end
+
+module Delete_result = Create_body
 
 let list ~account_id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
@@ -139,5 +148,5 @@ let delete ~account_id ~tag_name () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_body.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

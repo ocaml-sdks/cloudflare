@@ -42,6 +42,19 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_id:string ->
+    ?auto_generated:bool ->
+    ?created:string ->
+    ?filename:string ->
+    ?id:string ->
+    ?size_bytes:int ->
+    ?verified:bool ->
+    ?verified_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -78,6 +91,19 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_id:string ->
+    ?auto_generated:bool ->
+    ?created:string ->
+    ?filename:string ->
+    ?id:string ->
+    ?size_bytes:int ->
+    ?verified:bool ->
+    ?verified_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}.
@@ -93,6 +119,9 @@ LOA document to upload. *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make : loa_document:Cloudflare_runtime.Multipart.file -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -129,8 +158,8 @@ Submit LOA document (pdf format) under the account.
 @param account_id Identifier of a Cloudflare account. *)
 
 val get :
-  loa_document_id:string ->
   account_id:string ->
+  loa_document_id:string ->
   unit ->
   string Cloudflare_runtime.op
 (** Download LOA Document.
@@ -141,6 +170,6 @@ Download specified LOA document under the account.
 
 {b Accepted API token permissions} (at least one required){b :} Magic Transit Read, Magic Transit Write, IP Prefixes: Write.
 
-@param loa_document_id Identifier for the uploaded LOA document.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param loa_document_id Identifier for the uploaded LOA document. *)

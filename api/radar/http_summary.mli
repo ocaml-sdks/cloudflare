@@ -88,6 +88,21 @@ module Bot_class_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:
+      Bot_class_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:
+      Bot_class_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Bot_class_result_meta.t}. *)
@@ -100,6 +115,13 @@ module Bot_class_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Bot_class_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Bot_class_result_meta.t}. *)
@@ -117,6 +139,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -151,6 +176,9 @@ module Bot_class_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -167,6 +195,16 @@ module Bot_class_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    confidence_info:Bot_class_result_meta_confidence_info.t ->
+    date_range:Bot_class_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Bot_class_result_meta_normalization.t ->
+    units:Bot_class_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [summary_0] member of {!Bot_class_result.t}. *)
@@ -182,6 +220,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : bot:string -> human:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bot_class}. *)
@@ -193,6 +234,13 @@ module Bot_class_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    summary_0:Bot_class_result_summary_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [deviceType] parameter of {!val-bot_class}. *)
@@ -359,6 +407,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : desktop:string -> mobile:string -> other:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-device_type}. *)
@@ -370,6 +421,13 @@ module Device_type_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    summary_0:Device_type_result_summary_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [botClass] parameter of {!val-device_type}. *)
@@ -402,6 +460,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : http:string -> https:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-http_protocol}. *)
@@ -413,6 +474,13 @@ module Http_protocol_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    summary_0:Http_protocol_result_summary_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [summary_0] member of {!Http_version_result.t}. *)
@@ -431,6 +499,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : http_1_x:string -> http_2:string -> http_3:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-http_version}. *)
@@ -442,6 +513,13 @@ module Http_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    summary_0:Http_version_result_summary_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [summary_0] member of {!Ip_version_result.t}. *)
@@ -457,6 +535,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : i_pv4:string -> i_pv6:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ip_version}. *)
@@ -468,6 +549,13 @@ module Ip_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    summary_0:Ip_version_result_summary_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [summary_0] member of {!Os_result.t}. *)
@@ -483,6 +571,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : android:string -> ios:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-os}. *)
@@ -494,6 +585,10 @@ module Os_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t -> summary_0:Os_result_summary_0.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [summary_0] member of {!Post_quantum_result.t}. *)
@@ -509,6 +604,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : not_supported:string -> supported:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-post_quantum}. *)
@@ -520,6 +618,13 @@ module Post_quantum_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    summary_0:Post_quantum_result_summary_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [summary_0] member of {!Tls_version_result.t}. *)
@@ -544,6 +649,16 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    tls_1_0:string ->
+    tls_1_1:string ->
+    tls_1_2:string ->
+    tls_1_3:string ->
+    tls_quic:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-tls_version}. *)
@@ -555,6 +670,13 @@ module Tls_version_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Bot_class_result_meta.t ->
+    summary_0:Tls_version_result_summary_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

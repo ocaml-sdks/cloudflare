@@ -37,6 +37,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.certificate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bundle_method ?certificate () = { bundle_method; certificate }
 end
 
 let create ~zone_id ~body () =

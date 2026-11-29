@@ -12,6 +12,8 @@ module Custom_topic = struct
     |> Jsont.Object.mem "topic" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.topic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~label ~topic () = { label; topic }
 end
 
 module Custom_topics = struct
@@ -24,6 +26,8 @@ module Custom_topics = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.topics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?topics () = { topics }
 end
 
 let get ~zone_id () =

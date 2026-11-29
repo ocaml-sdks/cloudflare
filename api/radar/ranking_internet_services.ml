@@ -11,6 +11,8 @@ module Categories_result_categories_0_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
 end
 
 module Categories_result = struct
@@ -25,6 +27,8 @@ module Categories_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.categories_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~categories_0 () = { categories_0 }
 end
 
 module Categories_format = struct
@@ -257,6 +261,19 @@ module Timeseries_groups_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_source ~description ~end_date ~event_type ~is_instantaneous
+      ~linked_url ~start_date ?tags () =
+    {
+      data_source;
+      description;
+      end_date;
+      event_type;
+      is_instantaneous;
+      linked_url;
+      start_date;
+      tags;
+    }
 end
 
 module Timeseries_groups_result_meta_confidence_info = struct
@@ -279,6 +296,8 @@ module Timeseries_groups_result_meta_confidence_info = struct
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~annotations ~level () = { annotations; level }
 end
 
 module Timeseries_groups_result_meta_date_range_item = struct
@@ -292,6 +311,8 @@ module Timeseries_groups_result_meta_date_range_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~start_time () = { end_time; start_time }
 end
 
 module Timeseries_groups_result_meta_normalization = struct
@@ -344,6 +365,8 @@ module Timeseries_groups_result_meta_units_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Timeseries_groups_result_meta = struct
@@ -397,6 +420,17 @@ module Timeseries_groups_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~agg_interval ~confidence_info ~date_range ~last_updated
+      ~normalization ~units () =
+    {
+      agg_interval;
+      confidence_info;
+      date_range;
+      last_updated;
+      normalization;
+      units;
+    }
 end
 
 module Timeseries_groups_result_serie_0 = struct
@@ -410,6 +444,8 @@ module Timeseries_groups_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamps () = { timestamps }
 end
 
 module Timeseries_groups_result = struct
@@ -426,6 +462,8 @@ module Timeseries_groups_result = struct
     |> Jsont.Object.mem "serie_0" Timeseries_groups_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Top_result_meta_confidence_info = struct
@@ -448,6 +486,8 @@ module Top_result_meta_confidence_info = struct
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~annotations ~level () = { annotations; level }
 end
 
 module Top_result_meta_top_0 = struct
@@ -462,6 +502,8 @@ module Top_result_meta_top_0 = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.service_category)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~date ~service_category () = { date; service_category }
 end
 
 module Top_result_meta = struct
@@ -507,6 +549,10 @@ module Top_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?confidence_info ~date_range ~last_updated ~normalization ~top_0
+      ~units () =
+    { confidence_info; date_range; last_updated; normalization; top_0; units }
 end
 
 module Top_result_top_0_item = struct
@@ -520,6 +566,8 @@ module Top_result_top_0_item = struct
     |> Jsont.Object.mem "service" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~rank ~service () = { rank; service }
 end
 
 module Top_result = struct
@@ -535,6 +583,8 @@ module Top_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.top_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~top_0 () = { meta; top_0 }
 end
 
 let categories ?limit ?name ?date ?format () =

@@ -49,6 +49,8 @@ module Attached_entry = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "type" Entry_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~type_ () = { id; name; type_ }
 end
 
 module Validator_references = struct
@@ -64,6 +66,8 @@ module Validator_references = struct
     |> Jsont.Object.mem "entry_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.entry_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~entries ~entry_count () = { entries; entry_count }
 end
 
 module Proximity_weight = struct
@@ -97,6 +101,8 @@ module Proximity_word = struct
     |> Jsont.Object.mem "word" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.word)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~weight ~word () = { weight; word }
 end
 
 module Proximity_word_validator = struct
@@ -130,6 +136,9 @@ module Proximity_word_validator = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.words)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~id ~name ~referenced_by ~updated_at ~words () =
+    { created_at; id; name; referenced_by; updated_at; words }
 end
 
 module Proximity_word_validator_write = struct
@@ -145,6 +154,8 @@ module Proximity_word_validator_write = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.words)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~words () = { name; words }
 end
 
 let list ~account_id () =

@@ -62,6 +62,15 @@ Example: [ip.src]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:Access_rules_action.t ->
+    ?country:string list ->
+    ?ip:string list ->
+    ?type_:Access_rules_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Optional flags for the signed token. *)
@@ -73,6 +82,9 @@ module Signed_token_request_flags : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?original:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -98,6 +110,18 @@ Example: [ab0d4ef71g4425f8dcba9041231813000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_rules:Access_rules.t list ->
+    ?downloadable:bool ->
+    ?exp:int ->
+    ?flags:Signed_token_request_flags.t ->
+    ?id:string ->
+    ?nbf:int ->
+    ?pem:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -109,6 +133,9 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?token:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -116,8 +143,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val create :
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
   body:Signed_token_request.t ->
   unit ->
   Create_result.t Cloudflare_runtime.op
@@ -127,6 +154,6 @@ Creates a signed URL token for a video. If a body is not provided in the request
 
 {b Request:} [POST /accounts/{account_id}/stream/{identifier}/token]
 
-@param identifier A Cloudflare-generated unique identifier for a media item.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param identifier A Cloudflare-generated unique identifier for a media item. *)

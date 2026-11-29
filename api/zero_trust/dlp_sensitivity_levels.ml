@@ -29,6 +29,9 @@ module Sensitivity_level = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~id ~name ~updated_at () =
+    { created_at; description; id; name; updated_at }
 end
 
 module New_sensitivity_level = struct
@@ -43,6 +46,8 @@ module New_sensitivity_level = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~name () = { description; name }
 end
 
 module Sensitivity_level_update = struct
@@ -58,6 +63,8 @@ module Sensitivity_level_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?name () = { description; name }
 end
 
 let list ~account_id ~sensitivity_group_id () =

@@ -34,6 +34,9 @@ module Get_result = struct
     |> Jsont.Object.mem "value" Cache_reserve_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on ~value () =
+    { editable; id; modified_on; value }
 end
 
 module Edit_body = struct
@@ -44,7 +47,11 @@ module Edit_body = struct
     |> Jsont.Object.mem "value" Cache_reserve_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
+
+module Edit_result = Get_result
 
 module Cache_reserve_clear_state = struct
   type t = In_progress | Completed | Other of string
@@ -90,7 +97,12 @@ module Status_result = struct
     |> Jsont.Object.mem "state" Cache_reserve_clear_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?modified_on ?end_ts ~start_ts ~state () =
+    { id; modified_on; end_ts; start_ts; state }
 end
+
+module Clear_result = Status_result
 
 let get ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -118,7 +130,7 @@ let edit ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()
 
 let status ~zone_id () =
@@ -146,5 +158,5 @@ let clear ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Status_result.jsont))
+         (Cloudflare_runtime.result_jsont Clear_result.jsont))
     ()

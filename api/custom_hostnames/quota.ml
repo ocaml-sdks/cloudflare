@@ -23,6 +23,9 @@ module Custom_hostname_quota = struct
     |> Jsont.Object.mem "used" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.used)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~allocated ~exceeded ~hard_cap ~used () =
+    { allocated; exceeded; hard_cap; used }
 end
 
 let get ~zone_id () =

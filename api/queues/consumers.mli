@@ -35,6 +35,16 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?batch_size:float ->
+    ?max_concurrency:float ->
+    ?max_retries:float ->
+    ?max_wait_time_ms:float ->
+    ?retry_delay:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Worker_consumer_response : sig
@@ -48,6 +58,13 @@ Example: [my-consumer-worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?script_name:string ->
+    ?settings:Worker_consumer_response_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"worker\"] in {!Consumer_response.t}."]
@@ -75,6 +92,15 @@ Example: [6000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?batch_size:float ->
+    ?max_retries:float ->
+    ?retry_delay:float ->
+    ?visibility_timeout_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Http_consumer_response : sig
@@ -82,6 +108,9 @@ module Http_consumer_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?settings:Http_consumer_response_settings.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"http_pull\"] in {!Consumer_response.t}."]
@@ -109,6 +138,16 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?consumer_id:string ->
+    ?created_on:string ->
+    ?dead_letter_queue:string ->
+    ?queue_name:string ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Worker_consumer_request : sig
@@ -122,6 +161,13 @@ Example: [my-consumer-worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    script_name:string ->
+    ?settings:Worker_consumer_response_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"worker\"] in {!Consumer_request.t}."]
@@ -131,6 +177,9 @@ module Http_consumer_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?settings:Http_consumer_response_settings.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"http_pull\"] in {!Consumer_request.t}."]
@@ -151,6 +200,9 @@ module Consumer_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?dead_letter_queue:string -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -158,8 +210,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
   unit ->
   Consumer_response.t list Cloudflare_runtime.op
 (** List Queue Consumers.
@@ -170,13 +222,13 @@ Returns the consumers configured for a Queue.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Metadata Read, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val create :
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
   body:Consumer_request.t ->
   unit ->
   Consumer_response.t Cloudflare_runtime.op
@@ -188,14 +240,14 @@ Creates a consumer for a Queue.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Admin, Queues Write, Workers Scripts Write.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val get :
-  consumer_id:string ->
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
+  consumer_id:string ->
   unit ->
   Consumer_response.t Cloudflare_runtime.op
 (** Get Queue Consumer.
@@ -206,16 +258,16 @@ Returns a Queue consumer by identifier.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Metadata Read, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
 
-@param consumer_id A Resource identifier.
+@param account_id A Resource identifier.
 
 @param queue_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param consumer_id A Resource identifier. *)
 
 val update :
-  consumer_id:string ->
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
+  consumer_id:string ->
   body:Consumer_request.t ->
   unit ->
   Consumer_response.t Cloudflare_runtime.op
@@ -227,16 +279,16 @@ Replaces a Queue consumer, or creates it if it does not exist.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Admin, Queues Write, Workers Scripts Write.
 
-@param consumer_id A Resource identifier.
+@param account_id A Resource identifier.
 
 @param queue_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param consumer_id A Resource identifier. *)
 
 val delete :
-  consumer_id:string ->
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
+  consumer_id:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete Queue Consumer.
@@ -247,8 +299,8 @@ Deletes a consumer from a Queue.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Admin, Queues Write, Workers Scripts Write.
 
-@param consumer_id A Resource identifier.
+@param account_id A Resource identifier.
 
 @param queue_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param consumer_id A Resource identifier. *)

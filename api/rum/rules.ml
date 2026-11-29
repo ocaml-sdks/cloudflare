@@ -28,6 +28,9 @@ module Create_rule_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.paths)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?host ?inclusive ?is_paused ?paths () =
+    { host; inclusive; is_paused; paths }
 end
 
 module Rule = struct
@@ -68,6 +71,9 @@ module Rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?host ?id ?inclusive ?is_paused ?paths ?priority () =
+    { created; host; id; inclusive; is_paused; paths; priority }
 end
 
 module Delete_result = struct
@@ -79,6 +85,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Ruleset = struct
@@ -105,6 +113,9 @@ module Ruleset = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?id ?zone_name ?zone_tag () =
+    { enabled; id; zone_name; zone_tag }
 end
 
 module List_result = struct
@@ -121,6 +132,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ruleset)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?rules ?ruleset () = { rules; ruleset }
 end
 
 module Modify_rules_request_rules_item = struct
@@ -153,6 +166,9 @@ module Modify_rules_request_rules_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.paths)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?host ?id ?inclusive ?is_paused ?paths () =
+    { host; id; inclusive; is_paused; paths }
 end
 
 module Modify_rules_request = struct
@@ -173,7 +189,11 @@ module Modify_rules_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?delete_rules ?rules () = { delete_rules; rules }
 end
+
+module Bulk_create_result = List_result
 
 let create ~account_id ~ruleset_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -255,5 +275,5 @@ let bulk_create ~account_id ~ruleset_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Modify_rules_request.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_result.jsont))
+         (Cloudflare_runtime.result_jsont Bulk_create_result.jsont))
     ()

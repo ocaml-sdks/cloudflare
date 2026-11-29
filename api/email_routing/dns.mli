@@ -67,6 +67,16 @@ Example: [NS]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    ?name:string ->
+    ?priority:float ->
+    ?ttl:float ->
+    ?type_:Dns_record_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-unlock}. *)
@@ -79,6 +89,9 @@ Example: [example.net]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Show the state of your account, and the type or configuration error. *)
@@ -145,6 +158,20 @@ Example: [75610dab9e69410a82cf7e400a09ecec].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?enabled:bool ->
+    ?id:string ->
+    ?modified:string ->
+    name:string ->
+    ?skip_wizard:bool ->
+    ?status:Email_setting_status.t ->
+    ?support_subaddress:bool ->
+    ?tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

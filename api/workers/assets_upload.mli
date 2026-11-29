@@ -19,6 +19,9 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?jwt:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [manifest] member of {!Create_assets_upload_session_object.t}. *)
@@ -30,6 +33,9 @@ module Manifest_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : hash:string -> size:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_session}. *)
@@ -41,6 +47,10 @@ module Create_assets_upload_session_object : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    manifest:Manifest_value.t Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create_session}. *)
@@ -54,6 +64,9 @@ module Create_session_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?buckets:string list list -> ?jwt:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}.
@@ -71,6 +84,9 @@ module Create_body : sig
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make : ?files:Cloudflare_runtime.Multipart.part list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

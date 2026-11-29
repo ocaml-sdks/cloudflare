@@ -177,38 +177,69 @@ module Application_list_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?application_confidence_score ?application_score_composition
+      ?application_source ?application_type ?application_type_description
+      ?category_id ?created_at ?gen_ai_score ?hostnames ?human_id ~id
+      ?ip_subnets ?name ?port_protocols ?review_status ?support_domains
+      ?supported ?updated_at ?version () =
+    {
+      application_confidence_score;
+      application_score_composition;
+      application_source;
+      application_type;
+      application_type_description;
+      category_id;
+      created_at;
+      gen_ai_score;
+      hostnames;
+      human_id;
+      id;
+      ip_subnets;
+      name;
+      port_protocols;
+      review_status;
+      support_domains;
+      supported;
+      updated_at;
+      version;
+    }
 end
 
-module Create_application_request_1 = struct
+module Create_application_request_with_hostnames = struct
   type t = { hostnames : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_application_request_1" (fun hostnames ->
-        { hostnames })
+    Jsont.Object.map ~kind:"Create_application_request_with_hostnames"
+      (fun hostnames -> { hostnames })
     |> Jsont.Object.mem "hostnames"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.hostnames)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hostnames () = { hostnames }
 end
 
-module Create_application_request_2 = struct
+module Create_application_request_with_ip_subnets = struct
   type t = { ip_subnets : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_application_request_2" (fun ip_subnets ->
-        { ip_subnets })
+    Jsont.Object.map ~kind:"Create_application_request_with_ip_subnets"
+      (fun ip_subnets -> { ip_subnets })
     |> Jsont.Object.mem "ip_subnets"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.ip_subnets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ip_subnets () = { ip_subnets }
 end
 
 module Create_application_request = struct
   type t =
-    | Create_application_request_1 of Create_application_request_1.t
-    | Create_application_request_2 of Create_application_request_2.t
+    | With_hostnames of Create_application_request_with_hostnames.t
+    | With_ip_subnets of Create_application_request_with_ip_subnets.t
     | Other of Jsont.json
 
   let jsont =
@@ -219,22 +250,22 @@ module Create_application_request = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "hostnames" ], [ "hostnames" ]))
-            Create_application_request_1.jsont
-            (fun x -> Create_application_request_1 x);
+            Create_application_request_with_hostnames.jsont
+            (fun x -> With_hostnames x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "ip_subnets" ], [ "ip_subnets" ]))
-            Create_application_request_2.jsont
-            (fun x -> Create_application_request_2 x);
+            Create_application_request_with_ip_subnets.jsont
+            (fun x -> With_ip_subnets x);
         ]
     in
     let enc = function
-      | Create_application_request_1 x ->
-          Cloudflare_runtime.Untagged.encode Create_application_request_1.jsont
-            x
-      | Create_application_request_2 x ->
-          Cloudflare_runtime.Untagged.encode Create_application_request_2.jsont
-            x
+      | With_hostnames x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_application_request_with_hostnames.jsont x
+      | With_ip_subnets x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_application_request_with_ip_subnets.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Create_application_request" ~dec ~enc Jsont.json
@@ -362,6 +393,32 @@ module Application = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~application_confidence_score ?application_score_composition
+      ~application_source ~application_type ~application_type_description
+      ~category_id ~created_at ~gen_ai_score ~hostnames ~human_id ~id
+      ~ip_subnets ~name ~port_protocols ~support_domains ~supported ~updated_at
+      ~version () =
+    {
+      application_confidence_score;
+      application_score_composition;
+      application_source;
+      application_type;
+      application_type_description;
+      category_id;
+      created_at;
+      gen_ai_score;
+      hostnames;
+      human_id;
+      id;
+      ip_subnets;
+      name;
+      port_protocols;
+      support_domains;
+      supported;
+      updated_at;
+      version;
+    }
 end
 
 module Lookup_applications_request = struct
@@ -373,6 +430,8 @@ module Lookup_applications_request = struct
     |> Jsont.Object.mem "lookup" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.lookup)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~lookup () = { lookup }
 end
 
 module Update_application_request = struct
@@ -404,6 +463,9 @@ module Update_application_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.support_domains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hostnames ?ip_subnets ?port_protocols ?support_domains () =
+    { hostnames; ip_subnets; port_protocols; support_domains }
 end
 
 module Application_reference = struct
@@ -419,6 +481,8 @@ module Application_reference = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~type_ () = { id; name; type_ }
 end
 
 let list ~account_id ?filter ?limit ?offset ?cursor ?order_by ?search ?lookup

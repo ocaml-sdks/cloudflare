@@ -15,6 +15,8 @@ module Permissions_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.feed_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_tag ?feed_id () = { account_tag; feed_id }
 end
 
 module Permissions_update = struct
@@ -26,6 +28,8 @@ module Permissions_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?success () = { success }
 end
 
 module Permission_list_item = struct
@@ -61,6 +65,10 @@ module Permission_list_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?id ?is_attributable ?is_downloadable ?is_public ?name
+      () =
+    { description; id; is_attributable; is_downloadable; is_public; name }
 end
 
 let grant ~account_id ~body () =

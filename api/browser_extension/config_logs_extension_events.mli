@@ -84,6 +84,14 @@ module Extension_event_filter : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:Extension_event_field.t ->
+    op:Extension_event_filter_operator.t ->
+    value:Extension_event_filter_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-search}. *)
@@ -100,6 +108,18 @@ module Extension_events_search_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?fields:Extension_event_field.t list ->
+    ?filters:Extension_event_filter.t list ->
+    from:string ->
+    ?include_total:bool ->
+    ?limit:int ->
+    ?page:int ->
+    to_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-search}. *)
@@ -123,6 +143,24 @@ module Extension_event_log_row : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:string ->
+    ?duration_ms:float ->
+    ?event_id:string ->
+    ?event_name:string ->
+    ?inventory_extension_id:string ->
+    ?inventory_extension_name:string ->
+    ?inventory_extension_version:string ->
+    ?matched_dlp_profiles:string list ->
+    ?policy_id:string ->
+    ?registration_id:string ->
+    ?timestamp:string ->
+    ?url:string ->
+    ?user_email:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [groupBy] member of {!Extension_events_timeseries_request.t}. *)
@@ -160,6 +198,17 @@ Example: [1 hours]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?filters:Extension_event_filter.t list ->
+    from:string ->
+    ?group_by:Extension_events_timeseries_request_group_by_item.t list ->
+    ?resolution:string ->
+    ?stats:string list ->
+    to_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [slots] member of {!Extension_events_timeseries_result.t}. *)
@@ -174,6 +223,15 @@ module Extension_events_timeseries_slot : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:string ->
+    ?event_name:string ->
+    events_total:int ->
+    timestamp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-timeseries}. *)
@@ -188,6 +246,13 @@ Example: [1 hours]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    resolution:string ->
+    slots:Extension_events_timeseries_slot.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

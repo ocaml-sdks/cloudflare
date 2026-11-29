@@ -18,6 +18,9 @@ module Policy_set_policy : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enforce:bool -> policy_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -40,6 +43,20 @@ module Policy_set : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?description:string ->
+    ?exclude_workload_ids:string list ->
+    ?id:string ->
+    ?include_workload_ids:string list ->
+    name:string ->
+    ?policies:Policy_set_policy.t list ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to order results by (default: created_at) *)
@@ -87,6 +104,9 @@ module Policy_set_policy_input : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enforce:bool -> policy_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -106,6 +126,17 @@ module Create_policy_set_input_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?exclude_workload_ids:string list ->
+    ?include_workload_ids:string list ->
+    name:string ->
+    ?policies:Policy_set_policy_input.t list ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -125,6 +156,17 @@ module Update_policy_set_input_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?exclude_workload_ids:string list ->
+    ?include_workload_ids:string list ->
+    name:string ->
+    ?policies:Policy_set_policy_input.t list ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -133,6 +175,9 @@ module Deleted_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

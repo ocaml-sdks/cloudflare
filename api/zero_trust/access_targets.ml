@@ -15,6 +15,8 @@ module Ip_info_ipv4 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_network_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ip_addr ?virtual_network_id () = { ip_addr; virtual_network_id }
 end
 
 module Ip_info_ipv6 = struct
@@ -30,6 +32,8 @@ module Ip_info_ipv6 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_network_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ip_addr ?virtual_network_id () = { ip_addr; virtual_network_id }
 end
 
 module Ip_info = struct
@@ -44,6 +48,8 @@ module Ip_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ipv6)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ipv4 ?ipv6 () = { ipv4; ipv6 }
 end
 
 module Target = struct
@@ -76,6 +82,9 @@ module Target = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~hostname ~id ~ip ~modified_at ?tags () =
+    { created_at; hostname; id; ip; modified_at; tags }
 end
 
 module List_order = struct
@@ -124,6 +133,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hostname ~ip ?tags () = { hostname; ip; tags }
 end
 
 module Bulk_create_body_item = struct
@@ -144,6 +155,8 @@ module Bulk_create_body_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hostname ~ip ?tags () = { hostname; ip; tags }
 end
 
 module Bulk_delete_deprecated_body = struct
@@ -157,7 +170,11 @@ module Bulk_delete_deprecated_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.target_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~target_ids () = { target_ids }
 end
+
+module Bulk_delete_body = Bulk_delete_deprecated_body
 
 module Batch_replace_target_tags_item = struct
   type t = { tags : string Cloudflare_runtime.String_map.t; target_id : string }
@@ -173,6 +190,8 @@ module Batch_replace_target_tags_item = struct
     |> Jsont.Object.mem "target_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.target_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~tags ~target_id () = { tags; target_id }
 end
 
 module Bulk_replace_tags_body = struct
@@ -186,7 +205,11 @@ module Bulk_replace_tags_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~items () = { items }
 end
+
+module Update_body = Create_body
 
 let list ~account_id ?hostname ?hostname_contains ?virtual_network_id ?ip_v4
     ?ip_v6 ?created_before ?created_after ?modified_before ?modified_after ?ips
@@ -296,8 +319,7 @@ let bulk_delete ~account_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/infrastructure/targets/batch_delete";
          ])
-    ~body:
-      (Cloudflare_runtime.Json_body (Bulk_delete_deprecated_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Bulk_delete_body.jsont, body))
     ~response:Cloudflare_runtime.Empty ()
 
 let bulk_replace_tags ~account_id ~body () =
@@ -339,7 +361,7 @@ let update ~account_id ~target_id ~body () =
            "/infrastructure/targets/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id target_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Target.jsont))
     ()

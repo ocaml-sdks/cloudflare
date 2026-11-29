@@ -30,6 +30,8 @@ module M0rtt = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" M0rtt_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Advanced_ddos_value = struct
@@ -62,6 +64,8 @@ module Advanced_ddos = struct
     |> Jsont.Object.mem "value" Advanced_ddos_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Cache_rules_aegis_value = struct
@@ -77,6 +81,8 @@ module Cache_rules_aegis_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pool_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?pool_id () = { enabled; pool_id }
 end
 
 module Cache_rules_aegis = struct
@@ -95,6 +101,8 @@ module Cache_rules_aegis = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified_on ?value () = { modified_on; value }
 end
 
 module Always_online_value = struct
@@ -127,6 +135,8 @@ module Always_online = struct
     |> Jsont.Object.mem "value" Always_online_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Always_use_https_value = struct
@@ -159,6 +169,8 @@ module Always_use_https_2 = struct
     |> Jsont.Object.mem "value" Always_use_https_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Automatic_https_rewrites_value = struct
@@ -191,6 +203,8 @@ module Automatic_https_rewrites_2 = struct
     |> Jsont.Object.mem "value" Automatic_https_rewrites_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Brotli_value = struct
@@ -221,6 +235,8 @@ module Brotli = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Brotli_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Browser_cache_ttl_2 = struct
@@ -238,6 +254,8 @@ module Browser_cache_ttl_2 = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Browser_check_value = struct
@@ -270,6 +288,8 @@ module Browser_check_2 = struct
     |> Jsont.Object.mem "value" Browser_check_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Cache_level_value = struct
@@ -311,6 +331,8 @@ module Cache_level_2 = struct
     |> Jsont.Object.mem "value" Cache_level_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Challenge_ttl = struct
@@ -332,6 +354,8 @@ module Challenge_ttl = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Ciphers = struct
@@ -355,6 +379,8 @@ module Ciphers = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Content_converter_value = struct
@@ -387,6 +413,8 @@ module Content_converter = struct
     |> Jsont.Object.mem "value" Content_converter_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Cname_flattening_value = struct
@@ -426,6 +454,8 @@ module Cname_flattening = struct
     |> Jsont.Object.mem "value" Cname_flattening_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Development_mode_value = struct
@@ -463,6 +493,9 @@ module Development_mode = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_remaining)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value ?time_remaining () =
+    { editable; modified_on; value; time_remaining }
 end
 
 module Early_hints_value = struct
@@ -495,6 +528,8 @@ module Early_hints = struct
     |> Jsont.Object.mem "value" Early_hints_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Edge_cache_ttl_2 = struct
@@ -516,6 +551,8 @@ module Edge_cache_ttl_2 = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Email_obfuscation_value = struct
@@ -548,6 +585,8 @@ module Email_obfuscation_2 = struct
     |> Jsont.Object.mem "value" Email_obfuscation_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module H2_prioritization_value = struct
@@ -589,6 +628,8 @@ module H2_prioritization = struct
     |> Jsont.Object.mem "value" H2_prioritization_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Hotlink_protection_value = struct
@@ -621,6 +662,8 @@ module Hotlink_protection = struct
     |> Jsont.Object.mem "value" Hotlink_protection_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Http2_value = struct
@@ -651,6 +694,8 @@ module Http2 = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Http2_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Http3_value = struct
@@ -681,6 +726,8 @@ module Http3 = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Http3_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Image_resizing_value = struct
@@ -722,6 +769,8 @@ module Image_resizing = struct
     |> Jsont.Object.mem "value" Image_resizing_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Ip_geolocation_value = struct
@@ -754,6 +803,8 @@ module Ip_geolocation_2 = struct
     |> Jsont.Object.mem "value" Ip_geolocation_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Ipv6_value = struct
@@ -784,6 +835,8 @@ module Ipv6 = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Ipv6_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Max_upload = struct
@@ -801,6 +854,8 @@ module Max_upload = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Min_tls_version_value = struct
@@ -844,6 +899,8 @@ module Min_tls_version = struct
     |> Jsont.Object.mem "value" Min_tls_version_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Mirage_value = struct
@@ -874,6 +931,8 @@ module Mirage_2 = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Mirage_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Nel_value = struct
@@ -885,6 +944,8 @@ module Nel_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Nel = struct
@@ -905,6 +966,8 @@ module Nel = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Nel_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Opportunistic_encryption_value = struct
@@ -937,6 +1000,8 @@ module Opportunistic_encryption_2 = struct
     |> Jsont.Object.mem "value" Opportunistic_encryption_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Opportunistic_onion_value = struct
@@ -969,6 +1034,8 @@ module Opportunistic_onion = struct
     |> Jsont.Object.mem "value" Opportunistic_onion_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Orange_to_orange_value = struct
@@ -1001,6 +1068,8 @@ module Orange_to_orange = struct
     |> Jsont.Object.mem "value" Orange_to_orange_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Origin_error_page_pass_thru_value = struct
@@ -1033,6 +1102,8 @@ module Origin_error_page_pass_thru_2 = struct
     |> Jsont.Object.mem "value" Origin_error_page_pass_thru_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Cache_rules_origin_h2_max_streams = struct
@@ -1048,6 +1119,8 @@ module Cache_rules_origin_h2_max_streams = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified_on ?value () = { modified_on; value }
 end
 
 module Cache_rules_origin_max_http_version_value = struct
@@ -1078,6 +1151,8 @@ module Cache_rules_origin_max_http_version = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified_on ?value () = { modified_on; value }
 end
 
 module Polish_value = struct
@@ -1117,6 +1192,8 @@ module Polish_2 = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Polish_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Prefetch_preload_value = struct
@@ -1149,6 +1226,8 @@ module Prefetch_preload = struct
     |> Jsont.Object.mem "value" Prefetch_preload_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Pre_render_value = struct
@@ -1181,6 +1260,8 @@ module Pre_render = struct
     |> Jsont.Object.mem "value" Pre_render_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Privacy_pass_value = struct
@@ -1213,6 +1294,8 @@ module Privacy_pass = struct
     |> Jsont.Object.mem "value" Privacy_pass_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Proxy_read_timeout_value = struct
@@ -1256,6 +1339,8 @@ module Proxy_read_timeout = struct
     |> Jsont.Object.mem "value" Proxy_read_timeout_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Pseudo_ipv4_value = struct
@@ -1297,6 +1382,8 @@ module Pseudo_ipv4 = struct
     |> Jsont.Object.mem "value" Pseudo_ipv4_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Redirects_for_ai_training_value = struct
@@ -1329,6 +1416,8 @@ module Redirects_for_ai_training = struct
     |> Jsont.Object.mem "value" Redirects_for_ai_training_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Replace_insecure_js_value = struct
@@ -1361,6 +1450,8 @@ module Replace_insecure_js = struct
     |> Jsont.Object.mem "value" Replace_insecure_js_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Response_buffering_value = struct
@@ -1393,6 +1484,8 @@ module Response_buffering_2 = struct
     |> Jsont.Object.mem "value" Response_buffering_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Rocket_loader_value = struct
@@ -1425,6 +1518,8 @@ module Rocket_loader_2 = struct
     |> Jsont.Object.mem "value" Rocket_loader_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Automatic_platform_optimization = struct
@@ -1459,6 +1554,10 @@ module Automatic_platform_optimization = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.wp_plugin)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cache_by_device_type ~cf ~enabled ~hostnames ~wordpress ~wp_plugin
+      () =
+    { cache_by_device_type; cf; enabled; hostnames; wordpress; wp_plugin }
 end
 
 module Schemas_automatic_platform_optimization = struct
@@ -1480,6 +1579,8 @@ module Schemas_automatic_platform_optimization = struct
     |> Jsont.Object.mem "value" Automatic_platform_optimization.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Search_for_agents_value = struct
@@ -1512,6 +1613,8 @@ module Search_for_agents = struct
     |> Jsont.Object.mem "value" Search_for_agents_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Security_header_value_strict_transport_security = struct
@@ -1543,6 +1646,9 @@ module Security_header_value_strict_transport_security = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.preload)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?include_subdomains ?max_age ?nosniff ?preload () =
+    { enabled; include_subdomains; max_age; nosniff; preload }
 end
 
 module Security_header_value = struct
@@ -1559,6 +1665,8 @@ module Security_header_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.strict_transport_security)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?strict_transport_security () = { strict_transport_security }
 end
 
 module Security_header = struct
@@ -1580,6 +1688,8 @@ module Security_header = struct
     |> Jsont.Object.mem "value" Security_header_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Security_level_value = struct
@@ -1634,6 +1744,8 @@ module Security_level_2 = struct
     |> Jsont.Object.mem "value" Security_level_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Server_side_exclude_value = struct
@@ -1666,6 +1778,8 @@ module Server_side_exclude = struct
     |> Jsont.Object.mem "value" Server_side_exclude_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Sha1_support_value = struct
@@ -1698,6 +1812,8 @@ module Sha1_support = struct
     |> Jsont.Object.mem "value" Sha1_support_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Sort_query_string_for_cache_value = struct
@@ -1730,6 +1846,8 @@ module Sort_query_string_for_cache_2 = struct
     |> Jsont.Object.mem "value" Sort_query_string_for_cache_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Ssl_value = struct
@@ -1771,6 +1889,8 @@ module Ssl_2 = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Ssl_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Ssl_recommender = struct
@@ -1782,6 +1902,8 @@ module Ssl_recommender = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Tls_1_2_only_value = struct
@@ -1814,6 +1936,8 @@ module Tls_1_2_only = struct
     |> Jsont.Object.mem "value" Tls_1_2_only_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Tls_1_3_value = struct
@@ -1854,6 +1978,8 @@ module Tls_1_3 = struct
     |> Jsont.Object.mem "value" Tls_1_3_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Tls_client_auth_value = struct
@@ -1886,6 +2012,8 @@ module Tls_client_auth = struct
     |> Jsont.Object.mem "value" Tls_client_auth_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Transformations = struct
@@ -1907,6 +2035,8 @@ module Transformations = struct
     |> Jsont.Object.mem "value" Image_resizing_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Transformations_allowed_origins = struct
@@ -1928,6 +2058,8 @@ module Transformations_allowed_origins = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module True_client_ip_header_value = struct
@@ -1960,6 +2092,8 @@ module True_client_ip_header_2 = struct
     |> Jsont.Object.mem "value" True_client_ip_header_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Waf_value = struct
@@ -1990,6 +2124,8 @@ module Waf_2 = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Waf_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Webmcp_enabled_value = struct
@@ -2022,6 +2158,8 @@ module Webmcp_enabled = struct
     |> Jsont.Object.mem "value" Webmcp_enabled_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Webmcp_mcp_url = struct
@@ -2043,6 +2181,8 @@ module Webmcp_mcp_url = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Webmcp_packs = struct
@@ -2064,6 +2204,8 @@ module Webmcp_packs = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Webp_value = struct
@@ -2094,6 +2236,8 @@ module Webp = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Webp_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Avif_value = struct
@@ -2124,6 +2268,8 @@ module Avif = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Avif_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Websockets_value = struct
@@ -2156,6 +2302,8 @@ module Websockets = struct
     |> Jsont.Object.mem "value" Websockets_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module List_result_item = struct
@@ -2766,6 +2914,8 @@ module List_result_item = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module China_network_enabled_value = struct
@@ -2798,6 +2948,8 @@ module China_network_enabled = struct
     |> Jsont.Object.mem "value" China_network_enabled_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?modified_on ~value () = { editable; modified_on; value }
 end
 
 module Multiple_settings_item = struct
@@ -3390,6 +3542,8 @@ module Multiple_settings_item = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Setting = struct
@@ -4009,18 +4163,22 @@ module Setting = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
-module Zone_settings_single_request_1 = struct
+module Zone_settings_single_request_with_enabled = struct
   type t = { enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone_settings_single_request_1" (fun enabled ->
-        { enabled })
+    Jsont.Object.map ~kind:"Zone_settings_single_request_with_enabled"
+      (fun enabled -> { enabled })
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Setting_value = struct
@@ -4500,22 +4658,24 @@ module Setting_value = struct
     Jsont.map ~kind:"Setting_value" ~dec ~enc Jsont.json
 end
 
-module Zone_settings_single_request_2 = struct
+module Zone_settings_single_request_with_value = struct
   type t = { value : Setting_value.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Zone_settings_single_request_2" (fun value ->
-        { value })
+    Jsont.Object.map ~kind:"Zone_settings_single_request_with_value"
+      (fun value -> { value })
     |> Jsont.Object.mem "value" (Jsont.option Setting_value.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Zone_settings_single_request = struct
   type t =
-    | Zone_settings_single_request_1 of Zone_settings_single_request_1.t
-    | Zone_settings_single_request_2 of Zone_settings_single_request_2.t
+    | With_enabled of Zone_settings_single_request_with_enabled.t
+    | With_value of Zone_settings_single_request_with_value.t
     | Other of Jsont.json
 
   let jsont =
@@ -4525,21 +4685,21 @@ module Zone_settings_single_request = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "enabled" ], []))
-            Zone_settings_single_request_1.jsont
-            (fun x -> Zone_settings_single_request_1 x);
+            Zone_settings_single_request_with_enabled.jsont
+            (fun x -> With_enabled x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "value" ], []))
-            Zone_settings_single_request_2.jsont
-            (fun x -> Zone_settings_single_request_2 x);
+            Zone_settings_single_request_with_value.jsont
+            (fun x -> With_value x);
         ]
     in
     let enc = function
-      | Zone_settings_single_request_1 x ->
+      | With_enabled x ->
           Cloudflare_runtime.Untagged.encode
-            Zone_settings_single_request_1.jsont x
-      | Zone_settings_single_request_2 x ->
+            Zone_settings_single_request_with_enabled.jsont x
+      | With_value x ->
           Cloudflare_runtime.Untagged.encode
-            Zone_settings_single_request_2.jsont x
+            Zone_settings_single_request_with_value.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Zone_settings_single_request" ~dec ~enc Jsont.json

@@ -15,6 +15,8 @@ module Live_stat = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?unique_devices_total ?value () = { unique_devices_total; value }
 end
 
 module Get_result_device_stats = struct
@@ -63,6 +65,17 @@ module Get_result_device_stats = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unique_devices_total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?by_colo ?by_mode ?by_platform ?by_status ?by_version
+      ?unique_devices_total () =
+    {
+      by_colo;
+      by_mode;
+      by_platform;
+      by_status;
+      by_version;
+      unique_devices_total;
+    }
 end
 
 module Get_result = struct
@@ -75,6 +88,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.device_stats)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?device_stats () = { device_stats }
 end
 
 let get ~account_id ~since_minutes () =

@@ -49,6 +49,21 @@ module Jit_request_log : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app_aud:string ->
+    ?app_hostname:string ->
+    ?approvals_received:int ->
+    ?approver_emails:string list ->
+    ?created_at:string ->
+    ?expires_at:string ->
+    ?knock_request_id:string ->
+    ?purpose_justification:string ->
+    ?requester_email:string ->
+    ?status:Jit_request_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Jit_request_event.t}. *)
@@ -88,6 +103,20 @@ module Jit_request_event : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?actor_email:string ->
+    ?actor_idp:string ->
+    ?actor_uuid:string ->
+    ?decision_outcome:string ->
+    ?ray_id:string ->
+    ?session_duration_seconds:int ->
+    ?success:bool ->
+    ?timestamp:string ->
+    ?type_:Jit_request_event_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -112,6 +141,22 @@ module Jit_request_log_detail : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app_aud:string ->
+    ?app_hostname:string ->
+    ?approvals_received:int ->
+    ?approver_emails:string list ->
+    ?created_at:string ->
+    ?expires_at:string ->
+    ?knock_request_id:string ->
+    ?purpose_justification:string ->
+    ?requester_email:string ->
+    ?status:Jit_request_status.t ->
+    ?events:Jit_request_event.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

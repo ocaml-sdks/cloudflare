@@ -22,6 +22,8 @@ module Account_legacy_flags_enterprise_zone_quota = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.maximum)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?available ?current ?maximum () = { available; current; maximum }
 end
 
 module Account_legacy_flags = struct
@@ -37,6 +39,8 @@ module Account_legacy_flags = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enterprise_zone_quota)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enterprise_zone_quota () = { enterprise_zone_quota }
 end
 
 module Account_managed_by = struct
@@ -70,6 +74,10 @@ module Account_managed_by = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.should_display_parent_orgs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?parent_org_id ?parent_org_name ?root_org_id
+      ?should_display_parent_orgs () =
+    { parent_org_id; parent_org_name; root_org_id; should_display_parent_orgs }
 end
 
 module Account_settings = struct
@@ -89,6 +97,9 @@ module Account_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enforce_twofactor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?abuse_contact_email ?enforce_twofactor () =
+    { abuse_contact_email; enforce_twofactor }
 end
 
 module Account_type = struct
@@ -141,6 +152,9 @@ module Account = struct
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ~id ?legacy_flags ?managed_by ~name ?settings ~type_ () =
+    { created_on; id; legacy_flags; managed_by; name; settings; type_ }
 end
 
 module List_direction = struct
@@ -162,6 +176,8 @@ module Create_account_unit = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Create_account = struct
@@ -187,6 +203,8 @@ module Create_account = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?standalone ?type_ ?unit () = { name; standalone; type_; unit }
 end
 
 module Components_schemas_account = struct
@@ -222,6 +240,9 @@ module Components_schemas_account = struct
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ~id ?legacy_flags ?managed_by ~name ?settings ~type_ () =
+    { created_on; id; legacy_flags; managed_by; name; settings; type_ }
 end
 
 module Delete_result = struct
@@ -232,6 +253,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Move_body = struct
@@ -244,6 +267,8 @@ module Move_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.destination_organization_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destination_organization_id () = { destination_organization_id }
 end
 
 module Move_account_result = struct
@@ -267,6 +292,9 @@ module Move_account_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.source_organization_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~destination_organization_id ~source_organization_id () =
+    { account_id; destination_organization_id; source_organization_id }
 end
 
 let list ?name ?page ?per_page ?direction () =

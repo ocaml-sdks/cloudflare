@@ -26,6 +26,9 @@ module Trace_line = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?lineno ?logged_at ?message ?ts () =
+    { lineno; logged_at; message; ts }
 end
 
 module Message_trace_inbound = struct
@@ -42,6 +45,8 @@ module Message_trace_inbound = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pending)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?lines ?pending () = { lines; pending }
 end
 
 module Message_trace = struct
@@ -58,6 +63,8 @@ module Message_trace = struct
     |> Jsont.Object.mem "outbound" Message_trace_inbound.jsont
          ~enc:(fun (r : t) -> r.outbound)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~inbound ~outbound () = { inbound; outbound }
 end
 
 let get ~account_id ~investigate_id () =

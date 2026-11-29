@@ -17,6 +17,9 @@ module K2_stream_cors_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?origins:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configures the HTTP endpoint. Disabling HTTP keeps [authentication] and [cors], so enabling it again restores them. *)
@@ -30,6 +33,14 @@ module K2_stream_http_input : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authentication:bool ->
+    ?cors:K2_stream_cors_options.t ->
+    enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configures whether Workers bindings can produce records to the stream. *)
@@ -41,6 +52,9 @@ module K2_stream_worker_binding_input : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -72,6 +86,19 @@ Example: [604800]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    endpoint:string ->
+    http:K2_stream_http_input.t ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    retention_seconds:int ->
+    worker_binding:K2_stream_worker_binding_input.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -91,6 +118,15 @@ Example: [my_k2_stream]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?http:K2_stream_http_input.t ->
+    name:string ->
+    ?retention_seconds:int ->
+    ?worker_binding:K2_stream_worker_binding_input.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -106,6 +142,14 @@ module Update_k2_stream_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?http:K2_stream_http_input.t ->
+    ?retention_seconds:int ->
+    ?worker_binding:K2_stream_worker_binding_input.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

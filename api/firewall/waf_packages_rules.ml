@@ -14,6 +14,8 @@ module Anomaly_rule_group = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name () = { id; name }
 end
 
 module Mode_anomaly = struct
@@ -59,6 +61,10 @@ module Anomaly_rule = struct
          ~enc:(fun (r : t) -> r.allowed_modes)
     |> Jsont.Object.mem "mode" Mode_anomaly.jsont ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(description = "") ~group ?(id = "") ?(package_id = "")
+      ?(priority = "") ?(allowed_modes = []) ~mode () =
+    { description; group; id; package_id; priority; allowed_modes; mode }
 end
 
 module Mode_deny_traditional = struct
@@ -162,6 +168,19 @@ module Traditional_deny_rule = struct
     |> Jsont.Object.mem "mode" Mode_deny_traditional.jsont ~enc:(fun (r : t) ->
         r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(description = "") ~group ?(id = "") ?(package_id = "")
+      ?(priority = "") ?(allowed_modes = []) ~default_mode ~mode () =
+    {
+      description;
+      group;
+      id;
+      package_id;
+      priority;
+      allowed_modes;
+      default_mode;
+      mode;
+    }
 end
 
 module Mode_allow_traditional = struct
@@ -210,6 +229,10 @@ module Traditional_allow_rule = struct
     |> Jsont.Object.mem "mode" Mode_allow_traditional.jsont ~enc:(fun (r : t) ->
         r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(description = "") ~group ?(id = "") ?(package_id = "")
+      ?(priority = "") ?(allowed_modes = []) ~mode () =
+    { description; group; id; package_id; priority; allowed_modes; mode }
 end
 
 module Rule = struct
@@ -410,6 +433,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mode () = { mode }
 end
 
 module Edit_result = struct
@@ -506,7 +531,7 @@ module Edit_result = struct
     Jsont.map ~kind:"Edit_result" ~dec ~enc Jsont.json
 end
 
-let list ~package_id ~zone_id ?mode ?group_id ?page ?per_page ?order ?direction
+let list ~zone_id ~package_id ?mode ?group_id ?page ?per_page ?order ?direction
     ?match_ ?description ?priority () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -544,7 +569,7 @@ let list ~package_id ~zone_id ?mode ?group_id ?page ?per_page ?order ?direction
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Rule.jsont))
     ()
 
-let get ~rule_id ~package_id ~zone_id () =
+let get ~zone_id ~package_id ~rule_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -560,7 +585,7 @@ let get ~rule_id ~package_id ~zone_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
 
-let edit ~rule_id ~package_id ~zone_id ~body () =
+let edit ~zone_id ~package_id ~rule_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""

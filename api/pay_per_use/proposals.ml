@@ -26,6 +26,9 @@ module Ppu_proposal = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~price_id ~price_usd_microcents ?zone_name () =
+    { created_at; price_id; price_usd_microcents; zone_name }
 end
 
 module Ppu_proposals = struct
@@ -38,6 +41,8 @@ module Ppu_proposals = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.proposals)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~proposals () = { proposals }
 end
 
 module Ppu_operator_proposal_action_request_action = struct
@@ -73,6 +78,8 @@ module Ppu_operator_proposal_action_request = struct
     |> Jsont.Object.mem "price_id" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.price_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~price_id () = { action; price_id }
 end
 
 module Ppu_price_status = struct
@@ -123,6 +130,10 @@ module Ppu_price = struct
     |> Jsont.Object.mem "status" Ppu_price_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?effective_at ?expires_at ~price_usd_microcents ~status
+      () =
+    { created_at; effective_at; expires_at; price_usd_microcents; status }
 end
 
 let list ~account_id ?page ?per_page () =

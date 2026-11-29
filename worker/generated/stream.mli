@@ -40,6 +40,16 @@ module Videos_list_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?limit:float ->
+    ?before:string ->
+    ?before_comp:Pagination_comparison.t ->
+    ?after:string ->
+    ?after_comp:Pagination_comparison.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Video_status : sig
@@ -53,6 +63,16 @@ module Video_status : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    state:string ->
+    ?step:string ->
+    ?pct_complete:string ->
+    error_reason_code:string ->
+    error_reason_text:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Video_input : sig
@@ -63,6 +83,9 @@ module Video_input : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : width:float -> height:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Watermark_position : sig
@@ -119,6 +142,22 @@ module Watermark : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    size:float ->
+    height:float ->
+    width:float ->
+    created:string ->
+    ?downloaded_from:string ->
+    name:string ->
+    opacity:float ->
+    padding:float ->
+    scale:float ->
+    position:Watermark_position.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Public_details : sig
@@ -131,6 +170,15 @@ module Public_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?title:string ->
+    ?share_link:string ->
+    ?channel_link:string ->
+    ?logo:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Video : sig
@@ -187,6 +235,39 @@ module Video : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?creator:string ->
+    thumbnail:string ->
+    thumbnail_timestamp_pct:float ->
+    ready_to_stream:bool ->
+    ?ready_to_stream_at:string ->
+    status:Video_status.t ->
+    meta:string Cloudflare_runtime.String_map.t ->
+    created:string ->
+    modified:string ->
+    ?scheduled_deletion:string ->
+    size:float ->
+    ?preview:string ->
+    allowed_origins:string list ->
+    ?require_signed_ur_ls:bool ->
+    ?uploaded:string ->
+    ?upload_expiry:string ->
+    ?max_size_bytes:float ->
+    ?max_duration_seconds:float ->
+    duration:float ->
+    input:Video_input.t ->
+    hls_playback_url:string ->
+    dash_playback_url:string ->
+    ?watermark:Watermark.t ->
+    ?live_input_id:string ->
+    ?clipped_from_id:string ->
+    ?public_details:Public_details.t ->
+    customer_code:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of a generated caption. *)
@@ -218,6 +299,15 @@ module Caption : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?generated:bool ->
+    label:string ->
+    language:string ->
+    ?status:Caption_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Download_type : sig
@@ -263,6 +353,14 @@ module Download : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    percent_complete:float ->
+    status:Download_status.t ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An object with download type keys. Each key is optional and only present if
@@ -279,6 +377,9 @@ module Download_get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?audio:Download.t -> ?default:Download.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Update_video_params : sig
@@ -316,6 +417,18 @@ module Update_video_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_origins:string list ->
+    ?creator:string ->
+    ?max_duration_seconds:float ->
+    ?meta:string Cloudflare_runtime.String_map.t ->
+    ?require_signed_ur_ls:bool ->
+    ?scheduled_deletion:string ->
+    ?thumbnail_timestamp_pct:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Signing_key : sig
@@ -328,6 +441,9 @@ module Signing_key : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> pem:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Access_rule_action : sig
@@ -353,6 +469,9 @@ module Access_rule_Ip_geoip_country : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : country:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Access_rule_Ip_src : sig
@@ -360,6 +479,9 @@ module Access_rule_Ip_src : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ip:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Access_rule : sig
@@ -378,6 +500,9 @@ module Access_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : action:Access_rule_action.t -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Signed_token_flags : sig
@@ -389,6 +514,9 @@ module Signed_token_flags : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?original:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Signed_token_options : sig
@@ -416,6 +544,17 @@ module Signed_token_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?signing_key:Signing_key.t ->
+    ?expires_at:Jsont.json ->
+    ?not_before:Jsont.json ->
+    ?downloadable:bool ->
+    ?access_rules:Access_rule.t list ->
+    ?flags:Signed_token_flags.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Watermark_create_params : sig
@@ -441,6 +580,16 @@ module Watermark_create_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    ?opacity:float ->
+    ?padding:float ->
+    ?scale:float ->
+    ?position:Watermark_position.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Url_upload_params : sig
@@ -475,6 +624,18 @@ module Url_upload_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_origins:string list ->
+    ?creator:string ->
+    ?meta:string Cloudflare_runtime.String_map.t ->
+    ?require_signed_ur_ls:bool ->
+    ?scheduled_deletion:string ->
+    ?thumbnail_timestamp_pct:float ->
+    ?watermark_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Direct_upload_watermark : sig
@@ -484,6 +645,9 @@ module Direct_upload_watermark : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Direct_upload_create_params : sig
@@ -514,6 +678,20 @@ module Direct_upload_create_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    max_duration_seconds:float ->
+    ?expiry:string ->
+    ?creator:string ->
+    ?meta:string Cloudflare_runtime.String_map.t ->
+    ?allowed_origins:string list ->
+    ?require_signed_ur_ls:bool ->
+    ?thumbnail_timestamp_pct:float ->
+    ?scheduled_deletion:string ->
+    ?watermark:Direct_upload_watermark.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Direct_upload : sig
@@ -531,6 +709,15 @@ module Direct_upload : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    upload_url:string ->
+    id:string ->
+    ?watermark:Watermark.t ->
+    ?scheduled_deletion:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Clip_params : sig
@@ -546,6 +733,9 @@ module Clip_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : start_time_seconds:float -> end_time_seconds:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [StreamVideos]. *)

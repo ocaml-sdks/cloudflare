@@ -30,6 +30,8 @@ module Sending_limits_properties_quota = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?unit ?value () = { unit; value }
 end
 
 module Sending_limits_properties_recipient_mode = struct
@@ -70,6 +72,8 @@ module Sending_limits_properties_usage = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?over_quota ?resets_at ?sent () = { over_quota; resets_at; sent }
 end
 
 module Sending_limits_properties = struct
@@ -95,6 +99,8 @@ module Sending_limits_properties = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?quota ?recipient_mode ?usage () = { quota; recipient_mode; usage }
 end
 
 let get ~account_id () =

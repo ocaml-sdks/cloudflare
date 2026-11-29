@@ -19,6 +19,9 @@ module Images_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.preserve_content_credentials)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?flexible_variants ?preserve_content_credentials () =
+    { flexible_variants; preserve_content_credentials }
 end
 
 module Images_config_edit_request = struct
@@ -38,6 +41,9 @@ module Images_config_edit_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.preserve_content_credentials)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?flexible_variants ?preserve_content_credentials () =
+    { flexible_variants; preserve_content_credentials }
 end
 
 let get ~account_id () =

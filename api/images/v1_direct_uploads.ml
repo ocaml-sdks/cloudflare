@@ -12,6 +12,8 @@ module Image_direct_upload_request_v1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expiry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expiry () = { expiry }
 end
 
 module Create_result = struct
@@ -27,6 +29,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upload_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?upload_url () = { id; upload_url }
 end
 
 let create ~account_id ~body () =

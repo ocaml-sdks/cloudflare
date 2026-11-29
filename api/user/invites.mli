@@ -73,6 +73,22 @@ Example: [accepted]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?expires_on:string ->
+    ?id:string ->
+    ?invited_by:string ->
+    ?invited_member_email:string ->
+    ?invited_member_id:string ->
+    ?invited_on:string ->
+    ?organization_id:string ->
+    ?organization_is_enforcing_twofactor:bool ->
+    ?organization_name:string ->
+    ?roles:string list ->
+    ?status:User_invite_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of your response to the invitation (rejected or accepted). *)
@@ -103,6 +119,9 @@ Example: [accepted]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:Respond_body_status.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

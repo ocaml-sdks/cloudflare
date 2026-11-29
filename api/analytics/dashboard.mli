@@ -17,6 +17,9 @@ module Bandwidth_ssl : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?encrypted:int -> ?unencrypted:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A breakdown of requests by their SSL protocol. *)
@@ -31,6 +34,16 @@ module Bandwidth_ssl_protocols : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?tl_sv1:int ->
+    ?tl_sv1_1:int ->
+    ?tl_sv1_2:int ->
+    ?tl_sv1_3:int ->
+    ?none:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Breakdown of totals for bandwidth in the form of bytes. *)
@@ -63,6 +76,18 @@ module Bandwidth : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?all:int ->
+    ?cached:int ->
+    ?content_type:Jsont.json ->
+    ?country:Jsont.json ->
+    ?ssl:Bandwidth_ssl.t ->
+    ?ssl_protocols:Bandwidth_ssl_protocols.t ->
+    ?uncached:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Breakdown of totals for pageviews. *)
@@ -80,6 +105,9 @@ module Pageviews : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?all:int -> ?search_engine:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A break down of requests served over HTTPS. *)
@@ -91,6 +119,9 @@ module Requests_ssl : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?encrypted:int -> ?unencrypted:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Breakdown of totals for requests. *)
@@ -126,6 +157,19 @@ module Requests : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?all:int ->
+    ?cached:int ->
+    ?content_type:Jsont.json ->
+    ?country:Jsont.json ->
+    ?http_status:Jsont.json ->
+    ?ssl:Requests_ssl.t ->
+    ?ssl_protocols:Bandwidth_ssl_protocols.t ->
+    ?uncached:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The (inclusive) beginning of the requested time frame. This value can be a negative integer representing the number of minutes in the past relative to time the request is made, or can be an absolute timestamp that conforms to RFC 3339. At this point in time, it cannot exceed a time in the past greater than one year.
@@ -169,6 +213,9 @@ module Threats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?all:int -> ?country:Jsont.json -> ?type_:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [uniques] member of {!Timeseries_item.t}. *)
@@ -180,6 +227,9 @@ module Uniques : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?all:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The (exclusive) end of the requested time frame. This value can be a negative integer representing the number of minutes in the past relative to time the request is made, or can be an absolute timestamp that conforms to RFC 3339. If omitted, the time of the request is used. *)
@@ -223,6 +273,18 @@ Example: [2015-01-02T12:23:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bandwidth:Bandwidth.t ->
+    ?pageviews:Pageviews.t ->
+    ?requests:Requests.t ->
+    ?since:Since.t ->
+    ?threats:Threats.t ->
+    ?uniques:Uniques.t ->
+    ?until:Until.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Breakdown of totals by data type. *)
@@ -255,6 +317,18 @@ Example: [2015-01-02T12:23:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bandwidth:Bandwidth.t ->
+    ?pageviews:Pageviews.t ->
+    ?requests:Requests.t ->
+    ?since:Since.t ->
+    ?threats:Threats.t ->
+    ?uniques:Uniques.t ->
+    ?until:Until.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Totals and timeseries data. *)
@@ -267,6 +341,9 @@ module Dashboard : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?timeseries:Timeseries_item.t list -> ?totals:Totals.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The (inclusive) beginning of the requested time frame. This value can be a negative integer representing the number of minutes in the past relative to time the request is made, or can be an absolute timestamp that conforms to RFC 3339. At this point in time, it cannot exceed a time in the past greater than one year.

@@ -23,6 +23,9 @@ Example: [2026-10-01T09:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?expires_on:string -> ?not_before:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-revoke}. *)
@@ -33,6 +36,9 @@ module Revoke_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : token:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

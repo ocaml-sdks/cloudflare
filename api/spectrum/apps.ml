@@ -31,6 +31,8 @@ module Dns = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?type_ () = { name; type_ }
 end
 
 module Edge_ips_Dynamic_connectivity = struct
@@ -64,6 +66,8 @@ module Edge_ips_Dynamic = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.connectivity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?connectivity () = { connectivity }
 end
 
 module Edge_ips_Static = struct
@@ -76,6 +80,8 @@ module Edge_ips_Static = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ips)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ips () = { ips }
 end
 
 module Edge_ips = struct
@@ -119,6 +125,8 @@ module Edge_ips = struct
          Jsont.Object.Case.
            [ make case_Dynamic; make case_Static; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Origin_dns_type = struct
@@ -162,6 +170,8 @@ module Origin_dns = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?ttl ?type_ () = { name; ttl; type_ }
 end
 
 module Origin_port = struct
@@ -391,6 +401,32 @@ module App_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_network_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ~id ~modified_on ?argo_smart_routing ~dns
+      ?edge_alpn_protocols ?edge_ips ?ip_firewall ?origin_direct ?origin_dns
+      ?origin_port ?origin_worker_id ?origin_worker_name ?origin_worker_status
+      ~protocol ?proxy_protocol ?tls ~traffic_type ?virtual_network_id () =
+    {
+      created_on;
+      id;
+      modified_on;
+      argo_smart_routing;
+      dns;
+      edge_alpn_protocols;
+      edge_ips;
+      ip_firewall;
+      origin_direct;
+      origin_dns;
+      origin_port;
+      origin_worker_id;
+      origin_worker_name;
+      origin_worker_status;
+      protocol;
+      proxy_protocol;
+      tls;
+      traffic_type;
+      virtual_network_id;
+    }
 end
 
 module Paygo_app_config = struct
@@ -462,6 +498,21 @@ module Paygo_app_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traffic_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ~id ~modified_on ~dns ?origin_direct ?origin_worker_id
+      ?origin_worker_name ?origin_worker_status ~protocol ?traffic_type () =
+    {
+      created_on;
+      id;
+      modified_on;
+      dns;
+      origin_direct;
+      origin_worker_id;
+      origin_worker_name;
+      origin_worker_status;
+      protocol;
+      traffic_type;
+    }
 end
 
 module List_result = struct
@@ -676,6 +727,9 @@ module Create_result = struct
     Jsont.map ~kind:"Create_result" ~dec ~enc Jsont.json
 end
 
+module Get_result = Create_result
+module Update_result = Create_result
+
 module Delete_result = struct
   type t = { id : string }
 
@@ -684,6 +738,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~zone_id ?page ?per_page ?direction ?order () =
@@ -726,7 +782,7 @@ let create ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let get ~app_id ~zone_id () =
+let get ~zone_id ~app_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -738,10 +794,10 @@ let get ~app_id ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~app_id ~zone_id ~body () =
+let update ~zone_id ~app_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -754,10 +810,10 @@ let update ~app_id ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_app_config.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
-let delete ~app_id ~zone_id () =
+let delete ~zone_id ~app_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

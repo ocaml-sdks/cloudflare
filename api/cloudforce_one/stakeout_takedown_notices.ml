@@ -79,6 +79,19 @@ module List_response_notices_item = struct
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~domain ~id ?match_id ?match_type ?query_id ~status
+      ?updated_at () =
+    {
+      created_at;
+      domain;
+      id;
+      match_id;
+      match_type;
+      query_id;
+      status;
+      updated_at;
+    }
 end
 
 module List_response = struct
@@ -92,6 +105,8 @@ module List_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.notices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~notices () = { notices }
 end
 
 module Create_body_match_type = struct
@@ -155,6 +170,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain ?match_id ?match_type ?query_id ?status () =
+    { domain; match_id; match_type; query_id; status }
 end
 
 module Create_response = struct
@@ -201,6 +219,19 @@ module Create_response = struct
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~domain ~id ?match_id ?match_type ?query_id ~status
+      ?updated_at () =
+    {
+      created_at;
+      domain;
+      id;
+      match_id;
+      match_type;
+      query_id;
+      status;
+      updated_at;
+    }
 end
 
 module Lookup_body = struct
@@ -225,6 +256,8 @@ module Lookup_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domains ?query_id ?query_ids () = { domains; query_id; query_ids }
 end
 
 module Lookup_response_notices_item_notice = struct
@@ -271,6 +304,19 @@ module Lookup_response_notices_item_notice = struct
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~domain ~id ?match_id ?match_type ?query_id ~status
+      ?updated_at () =
+    {
+      created_at;
+      domain;
+      id;
+      match_id;
+      match_type;
+      query_id;
+      status;
+      updated_at;
+    }
 end
 
 module Lookup_response_notices_item = struct
@@ -291,6 +337,8 @@ module Lookup_response_notices_item = struct
     |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domain ?notice ?query_id () = { domain; notice; query_id }
 end
 
 module Lookup_response = struct
@@ -304,7 +352,11 @@ module Lookup_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.notices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~notices () = { notices }
 end
+
+module Get_response = Create_response
 
 module Update_body = struct
   type t = {
@@ -337,7 +389,12 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?domain ?match_id ?match_type ?query_id ?status () =
+    { domain; match_id; match_type; query_id; status }
 end
+
+module Update_response = Create_response
 
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -384,7 +441,7 @@ let get ~account_id ~notice_id () =
            "/cloudforce-one/v2/brand-protection/takedown-notices/";
            Cloudflare_runtime.path_segment (Stdlib.string_of_int notice_id);
          ])
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
 let update ~account_id ~notice_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
@@ -397,7 +454,7 @@ let update ~account_id ~notice_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.string_of_int notice_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
 
 let delete ~account_id ~notice_id () =
   Cloudflare_runtime.make ~meth:`DELETE

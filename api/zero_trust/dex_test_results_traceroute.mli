@@ -21,6 +21,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : default:bool -> id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [slots] member of {!Test_stat_pct_over_time.t}. *)
@@ -32,6 +35,9 @@ module Test_stat_pct_over_time_slots_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamp:string -> value:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [availabilityPct] member of {!Traceroute_details_response_traceroute_stats.t}. *)
@@ -45,6 +51,15 @@ module Test_stat_pct_over_time : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?avg:float ->
+    ?max:float ->
+    ?min:float ->
+    slots:Test_stat_pct_over_time_slots_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [slots] member of {!Test_stat_over_time.t}. *)
@@ -56,6 +71,9 @@ module Test_stat_over_time_slots_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamp:string -> value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [hopsCount] member of {!Traceroute_details_response_traceroute_stats.t}. *)
@@ -69,6 +87,15 @@ module Test_stat_over_time : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?avg:int ->
+    ?max:int ->
+    ?min:int ->
+    slots:Test_stat_over_time_slots_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tracerouteStats] member of {!Traceroute_details_response.t}. *)
@@ -86,6 +113,16 @@ Example: [57]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    availability_pct:Test_stat_pct_over_time.t ->
+    hops_count:Test_stat_over_time.t ->
+    packet_loss_pct:Test_stat_pct_over_time.t ->
+    round_trip_time_ms:Test_stat_over_time.t ->
+    unique_devices_total:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tracerouteStatsByColo] member of {!Traceroute_details_response.t}. *)
@@ -104,6 +141,17 @@ Example: [57]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    availability_pct:Test_stat_pct_over_time.t ->
+    colo:string ->
+    hops_count:Test_stat_over_time.t ->
+    packet_loss_pct:Test_stat_pct_over_time.t ->
+    round_trip_time_ms:Test_stat_over_time.t ->
+    unique_devices_total:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -132,6 +180,20 @@ Example: [Atlassian Sign In Page]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    host:string ->
+    interval:string ->
+    kind:string ->
+    name:string ->
+    ?target_policies:Traceroute_details_response_target_policies_item.t list ->
+    ?targeted:bool ->
+    ?traceroute_stats:Traceroute_details_response_traceroute_stats.t ->
+    ?traceroute_stats_by_colo:
+      Traceroute_details_response_traceroute_stats_by_colo_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [interval] parameter of {!val-get}. *)

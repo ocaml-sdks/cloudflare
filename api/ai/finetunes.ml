@@ -32,6 +32,9 @@ module List_result = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~id ~model ~modified_at ~name () =
+    { created_at; description; id; model; modified_at; name }
 end
 
 module Create_body = struct
@@ -56,6 +59,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~model ~name ?public () =
+    { description; model; name; public }
 end
 
 module Create_result = struct
@@ -91,6 +97,9 @@ module Create_result = struct
     |> Jsont.Object.mem "public" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.public)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~id ~model ~modified_at ~name ~public () =
+    { created_at; description; id; model; modified_at; name; public }
 end
 
 module Delete_result = struct
@@ -103,6 +112,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name () = { id; name }
 end
 
 let list ~account_id () =

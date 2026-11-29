@@ -31,6 +31,9 @@ module Update_feed = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upload_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?file_id ?filename ?poll_url ?status ?upload_id () =
+    { file_id; filename; poll_url; status; upload_id }
 end
 
 let get ~account_id ~feed_id () =

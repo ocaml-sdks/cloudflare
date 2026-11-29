@@ -14,6 +14,8 @@ module Auth_method_summary = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~display_name ~id () = { display_name; id }
 end
 
 module Application_list_id = struct
@@ -119,6 +121,8 @@ module Permission = struct
     |> Jsont.Object.mem "severity" Permission_severity.jsont
          ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~display_name ~scope ~severity () = { display_name; scope; severity }
 end
 
 module Use_case_summary = struct
@@ -133,6 +137,8 @@ module Use_case_summary = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~display_name ~id () = { display_name; id }
 end
 
 module Application_list = struct
@@ -207,6 +213,21 @@ module Application_list = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.use_cases)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~auth_methods ~category ~description ~display_name ~dlp_enabled ~id
+      ?logo ~permissions ~supported_environments ~use_cases () =
+    {
+      auth_methods;
+      category;
+      description;
+      display_name;
+      dlp_enabled;
+      id;
+      logo;
+      permissions;
+      supported_environments;
+      use_cases;
+    }
 end
 
 module List_environment = struct
@@ -252,6 +273,9 @@ module Auth_method = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.supported_environments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~display_name ~id ~is_default ~supported_environments () =
+    { display_name; id; is_default; supported_environments }
 end
 
 module Application_detail_id = struct
@@ -342,6 +366,9 @@ module Feature_scope = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~display_name ~id ~scopes () =
+    { description; display_name; id; scopes }
 end
 
 module Use_case_detail = struct
@@ -374,6 +401,9 @@ module Use_case_detail = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~base_scopes ~description ~display_name ~features ~id () =
+    { base_scopes; description; display_name; features; id }
 end
 
 module Application_detail = struct
@@ -439,6 +469,20 @@ module Application_detail = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.use_cases)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~auth_methods ~category ~description ~display_name ~dlp_enabled ~id
+      ?instructions ?logo ~use_cases () =
+    {
+      auth_methods;
+      category;
+      description;
+      display_name;
+      dlp_enabled;
+      id;
+      instructions;
+      logo;
+      use_cases;
+    }
 end
 
 module Get_application_id = struct

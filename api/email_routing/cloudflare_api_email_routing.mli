@@ -72,6 +72,20 @@ Example: [75610dab9e69410a82cf7e400a09ecec].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?enabled:bool ->
+    ?id:string ->
+    ?modified:string ->
+    name:string ->
+    ?skip_wizard:bool ->
+    ?status:Email_setting_status.t ->
+    ?support_subaddress:bool ->
+    ?tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-enable_zone}. *)
@@ -84,6 +98,9 @@ Example: [example.net]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

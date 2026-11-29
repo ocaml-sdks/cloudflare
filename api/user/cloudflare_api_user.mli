@@ -47,6 +47,16 @@ Example: [member]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?name:string ->
+    ?permissions:string list ->
+    ?roles:string list ->
+    ?status:Components_schemas_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -96,6 +106,26 @@ Example: [12345]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?betas:string list ->
+    ?country:string ->
+    ?email:string ->
+    ?first_name:string ->
+    ?has_business_zones:bool ->
+    ?has_enterprise_zones:bool ->
+    ?has_pro_zones:bool ->
+    ?id:string ->
+    ?last_name:string ->
+    ?organizations:Organization.t list ->
+    ?suspended:bool ->
+    ?telephone:string ->
+    ?two_factor_authentication_enabled:bool ->
+    ?two_factor_authentication_locked:bool ->
+    ?zipcode:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -123,7 +153,20 @@ Example: [12345]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?country:string ->
+    ?first_name:string ->
+    ?last_name:string ->
+    ?telephone:string ->
+    ?zipcode:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -140,7 +183,7 @@ Retrieves detailed information about the currently authenticated user, including
 
 {b Plans:} business, enterprise, free, pro. *)
 
-val edit : body:Edit_body.t -> unit -> Get_result.t Cloudflare_runtime.op
+val edit : body:Edit_body.t -> unit -> Edit_result.t Cloudflare_runtime.op
 (** Edit User.
 
 Edit part of your user details.

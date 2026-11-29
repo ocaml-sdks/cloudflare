@@ -29,6 +29,15 @@ Example: [100.64.0.0/12]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?is_default_network:bool ->
+    name:string ->
+    network:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** IP capacity information for the subnet. *)
@@ -46,6 +55,9 @@ Example: [42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?total:int -> ?used:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The type of subnet. *)
@@ -105,6 +117,20 @@ Example: [cloudflare_source]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?capacity:Subnet_capacity.t ->
+    ?comment:string ->
+    ?created_at:string ->
+    ?deleted_at:string ->
+    ?id:string ->
+    ?is_default_network:bool ->
+    ?name:string ->
+    ?network:string ->
+    ?subnet_type:Subnet_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -124,6 +150,10 @@ Example: [IPv4 Cloudflare Source IPs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string -> ?is_default_network:bool -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -165,6 +195,20 @@ Example: [cloudflare_source]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?capacity:Subnet_capacity.t ->
+    ?comment:string ->
+    ?created_at:string ->
+    ?deleted_at:string ->
+    ?id:string ->
+    ?is_default_network:bool ->
+    ?name:string ->
+    ?network:string ->
+    ?subnet_type:Subnet_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

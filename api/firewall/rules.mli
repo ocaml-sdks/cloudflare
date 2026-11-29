@@ -83,6 +83,16 @@ Example: [FIL-100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?expression:string ->
+    ?id:string ->
+    ?paused:bool ->
+    ?ref:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Filter_rule_response_filter.t}. *)
@@ -100,6 +110,9 @@ Example: [372e67954025e0ba6aaa6d586b9e0b61]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : deleted:bool -> ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [filter] member of {!Filter_rule_response.t}. *)
@@ -146,6 +159,19 @@ Example: [MIR-31]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:Schemas_action.t ->
+    ?description:string ->
+    ?id:string ->
+    ?paused:bool ->
+    ?priority:float ->
+    ?products:Products_item.t list ->
+    ?ref:string ->
+    ?filter:Filter_rule_response_filter.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The action to perform. *)
@@ -169,7 +195,7 @@ module Mode : sig
 end
 
 (** An alternative of {!Custom_response.t}. *)
-module Custom_response_1 : sig
+module Custom_response_with_body : sig
   type t = {
     body : string option;
         (** The response body to return. The value must conform to the configured content type.
@@ -183,11 +209,14 @@ Example: [text/xml]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?body:string -> ?content_type:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Custom_response : sig
   type t =
-    | Custom_response_1 of Custom_response_1.t
+    | With_body of Custom_response_with_body.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -203,7 +232,7 @@ end
    object."]
 
 (** An alternative of {!Action.t}. *)
-module Action_1 : sig
+module Action_with_mode : sig
   type t = {
     mode : Mode.t option;  (** The action to perform.
 
@@ -231,12 +260,16 @@ Example: [challenge]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?mode:Mode.t -> ?response:Custom_response.t -> ?timeout:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The action to perform when the threshold of matched traffic within the configured period is exceeded. *)
 module Action : sig
   type t =
-    | Action_1 of Action_1.t
+    | With_mode of Action_with_mode.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -253,6 +286,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : action:Action.t -> filter:Filter.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_update}. *)
@@ -261,7 +297,13 @@ module Bulk_update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Bulk_edit_body = Bulk_update_body
+(** Request body of {!val-bulk_edit}. *)
 
 (** Request body of {!val-bulk_delete}. *)
 module Bulk_delete_body : sig
@@ -274,6 +316,9 @@ Example: [372e67954025e0ba6aaa6d586b9e0b60]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -290,6 +335,9 @@ Example: [de677e5818985db1285d0e80225f06e5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : action:Action.t -> filter:Filter.t -> ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -303,6 +351,9 @@ Example: [de677e5818985db1285d0e80225f06e5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-delete}. *)
@@ -314,6 +365,9 @@ module Delete_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?delete_filter_if_unused:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -402,7 +456,7 @@ Updates one or more existing firewall rules.
 
 val bulk_edit :
   zone_id:string ->
-  body:Bulk_update_body.t ->
+  body:Bulk_edit_body.t ->
   unit ->
   Filter_rule_response.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Update priority of firewall rules.
@@ -443,8 +497,8 @@ Deletes existing firewall rules.
 @param zone_id Defines an identifier. *)
 
 val get :
-  rule_id:string ->
   zone_id:string ->
+  rule_id:string ->
   ?id:string ->
   unit ->
   Filter_rule_response.t Cloudflare_runtime.op
@@ -462,15 +516,15 @@ Fetches the details of a firewall rule.
 
 @deprecated
 
-@param rule_id The unique identifier of the firewall rule.
-
 @param zone_id Defines an identifier.
+
+@param rule_id The unique identifier of the firewall rule.
 
 @param id The unique identifier of the firewall rule. *)
 
 val update :
-  rule_id:string ->
   zone_id:string ->
+  rule_id:string ->
   body:Update_body.t ->
   unit ->
   Filter_rule_response.t Cloudflare_runtime.op
@@ -488,13 +542,13 @@ Updates an existing firewall rule.
 
 @deprecated
 
-@param rule_id The unique identifier of the firewall rule.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param rule_id The unique identifier of the firewall rule. *)
 
 val edit :
-  rule_id:string ->
   zone_id:string ->
+  rule_id:string ->
   body:Edit_body.t ->
   unit ->
   Filter_rule_response.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -512,13 +566,13 @@ Updates the priority of an existing firewall rule.
 
 @deprecated
 
-@param rule_id The unique identifier of the firewall rule.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param rule_id The unique identifier of the firewall rule. *)
 
 val delete :
-  rule_id:string ->
   zone_id:string ->
+  rule_id:string ->
   body:Delete_body.t ->
   unit ->
   Filter_rule_response.t Cloudflare_runtime.op
@@ -536,6 +590,6 @@ Deletes an existing firewall rule.
 
 @deprecated
 
-@param rule_id The unique identifier of the firewall rule.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param rule_id The unique identifier of the firewall rule. *)

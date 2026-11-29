@@ -38,6 +38,10 @@ module Workload = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_at = "") ?description ~filter ?(id = "") ~name ~tags
+      ?(updated_at = "") () =
+    { created_at; description; filter; id; name; tags; updated_at }
 end
 
 module List_order = struct
@@ -92,6 +96,9 @@ module Create_workload_input_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~filter ~name ?tags () =
+    { description; filter; name; tags }
 end
 
 module Update_workload_input_body = struct
@@ -117,6 +124,9 @@ module Update_workload_input_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~filter ~name ?tags () =
+    { description; filter; name; tags }
 end
 
 module Deleted_result = struct
@@ -127,6 +137,8 @@ module Deleted_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?cursor ?per_page ?order ?direction ?name ?policy_set_id ()

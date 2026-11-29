@@ -28,6 +28,9 @@ module Namespace_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~namespace ~namespace_uuid ?updated_at () =
+    { created_at; namespace; namespace_uuid; updated_at }
 end
 
 module Namespace_list_response = struct
@@ -58,6 +61,9 @@ module Namespace_list_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_page_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?details ?namespace_uuids ~namespaces ?next_page_token () =
+    { details; namespace_uuids; namespaces; next_page_token }
 end
 
 let list ~account_id ~bucket_name ?page_token ?page_size ?parent ?return_uuids

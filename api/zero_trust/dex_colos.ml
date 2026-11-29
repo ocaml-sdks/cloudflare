@@ -18,6 +18,9 @@ module Colos_response_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.country_code)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~airport_code ~city ~country_code () =
+    { airport_code; city; country_code }
 end
 
 module List_sort_by = struct

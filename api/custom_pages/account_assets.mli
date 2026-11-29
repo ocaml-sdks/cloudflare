@@ -32,6 +32,16 @@ Example: [https://example.com/error.html]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?last_updated:string ->
+    ?name:string ->
+    ?size_bytes:int ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)
@@ -70,6 +80,9 @@ Example: [https://example.com/error.html]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> name:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -87,6 +100,9 @@ Example: [https://example.com/error.html]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -136,8 +152,8 @@ Creates a custom asset for an account or zone.
 
 val get :
   account_or_zone:List_account_or_zone.t ->
-  asset_name:string ->
   account_or_zone_id:string ->
+  asset_name:string ->
   unit ->
   Custom_asset.t Cloudflare_runtime.op
 (** Get a custom asset.
@@ -150,14 +166,14 @@ Returns a custom asset for an account or zone.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param asset_name The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_).
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param asset_name The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). *)
 
 val update :
   account_or_zone:List_account_or_zone.t ->
-  asset_name:string ->
   account_or_zone_id:string ->
+  asset_name:string ->
   body:Update_body.t ->
   unit ->
   Custom_asset.t Cloudflare_runtime.op
@@ -171,14 +187,14 @@ Updates a custom asset for an account or zone.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param asset_name The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_).
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param asset_name The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). *)
 
 val delete :
   account_or_zone:List_account_or_zone.t ->
-  asset_name:string ->
   account_or_zone_id:string ->
+  asset_name:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete a custom asset.
@@ -191,6 +207,6 @@ Deletes a custom asset from an account or zone.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param asset_name The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_).
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param asset_name The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). *)

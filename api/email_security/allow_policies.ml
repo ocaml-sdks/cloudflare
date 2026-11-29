@@ -129,6 +129,29 @@ module Allow_policy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verify_sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?(created_at = "") ?expires_at ?(id = "")
+      ?is_acceptable_sender ?is_exempt_recipient ?is_recipient ?is_regex
+      ?is_sender ?is_spoof ?is_trusted_sender ?(last_modified = "") ?modified_at
+      ?pattern ?pattern_type ?verify_sender () =
+    {
+      comments;
+      created_at;
+      expires_at;
+      id;
+      is_acceptable_sender;
+      is_exempt_recipient;
+      is_recipient;
+      is_regex;
+      is_sender;
+      is_spoof;
+      is_trusted_sender;
+      last_modified;
+      modified_at;
+      pattern;
+      pattern_type;
+      verify_sender;
+    }
 end
 
 module List_order = struct
@@ -264,6 +287,29 @@ module Create_allow_policy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verify_sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?(created_at = "") ?expires_at ?(id = "")
+      ?is_acceptable_sender ?is_exempt_recipient ?is_recipient ?is_regex
+      ?is_sender ?is_spoof ?is_trusted_sender ?(last_modified = "") ?modified_at
+      ?pattern ?pattern_type ?verify_sender () =
+    {
+      comments;
+      created_at;
+      expires_at;
+      id;
+      is_acceptable_sender;
+      is_exempt_recipient;
+      is_recipient;
+      is_regex;
+      is_sender;
+      is_spoof;
+      is_trusted_sender;
+      last_modified;
+      modified_at;
+      pattern;
+      pattern_type;
+      verify_sender;
+    }
 end
 
 module Bulk_apply_body_deletes_item = struct
@@ -274,6 +320,8 @@ module Bulk_apply_body_deletes_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Bulk_apply_body_patches_item = struct
@@ -382,6 +430,29 @@ module Bulk_apply_body_patches_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verify_sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?(created_at = "") ?expires_at ~id ?is_acceptable_sender
+      ?is_exempt_recipient ?is_recipient ?is_regex ?is_sender ?is_spoof
+      ?is_trusted_sender ?(last_modified = "") ?modified_at ?pattern
+      ?pattern_type ?verify_sender () =
+    {
+      comments;
+      created_at;
+      expires_at;
+      id;
+      is_acceptable_sender;
+      is_exempt_recipient;
+      is_recipient;
+      is_regex;
+      is_sender;
+      is_spoof;
+      is_trusted_sender;
+      last_modified;
+      modified_at;
+      pattern;
+      pattern_type;
+      verify_sender;
+    }
 end
 
 module Bulk_apply_body_puts_item = struct
@@ -490,6 +561,29 @@ module Bulk_apply_body_puts_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verify_sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?(created_at = "") ?expires_at ~id ?is_acceptable_sender
+      ?is_exempt_recipient ?is_recipient ?is_regex ?is_sender ?is_spoof
+      ?is_trusted_sender ?(last_modified = "") ?modified_at ?pattern
+      ?pattern_type ?verify_sender () =
+    {
+      comments;
+      created_at;
+      expires_at;
+      id;
+      is_acceptable_sender;
+      is_exempt_recipient;
+      is_recipient;
+      is_regex;
+      is_sender;
+      is_spoof;
+      is_trusted_sender;
+      last_modified;
+      modified_at;
+      pattern;
+      pattern_type;
+      verify_sender;
+    }
 end
 
 module Bulk_apply_body = struct
@@ -523,6 +617,8 @@ module Bulk_apply_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.puts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deletes ~patches ~posts ~puts () = { deletes; patches; posts; puts }
 end
 
 module Deleted_allow_policy = struct
@@ -533,6 +629,8 @@ module Deleted_allow_policy = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Bulk_apply_result = struct
@@ -563,6 +661,8 @@ module Bulk_apply_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.puts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deletes ?patches ?posts ?puts () = { deletes; patches; posts; puts }
 end
 
 module Update_allow_policy = struct
@@ -671,6 +771,29 @@ module Update_allow_policy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verify_sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?(created_at = "") ?expires_at ?(id = "")
+      ?is_acceptable_sender ?is_exempt_recipient ?is_recipient ?is_regex
+      ?is_sender ?is_spoof ?is_trusted_sender ?(last_modified = "") ?modified_at
+      ?pattern ?pattern_type ?verify_sender () =
+    {
+      comments;
+      created_at;
+      expires_at;
+      id;
+      is_acceptable_sender;
+      is_exempt_recipient;
+      is_recipient;
+      is_regex;
+      is_sender;
+      is_spoof;
+      is_trusted_sender;
+      last_modified;
+      modified_at;
+      pattern;
+      pattern_type;
+      verify_sender;
+    }
 end
 
 let list ~account_id ?page ?per_page ?search ?order ?direction

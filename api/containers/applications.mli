@@ -17,6 +17,9 @@ module User_ssh_public_key : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> public_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An environment variable with a value set. *)
@@ -28,6 +31,9 @@ module Environment_variable : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Observability logging settings. *)
@@ -36,6 +42,9 @@ module Observability_logs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings for deployment observability such as logging. *)
@@ -46,6 +55,9 @@ module Deployment_observability : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?logs:Observability_logs.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** User-specified container configuration. *)
@@ -87,6 +99,18 @@ module User_deployment_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorized_keys:User_ssh_public_key.t list ->
+    ?command:string list ->
+    ?entrypoint:string list ->
+    ?environment_variables:Environment_variable.t list ->
+    image:string ->
+    ?instance_type:string ->
+    ?observability:Deployment_observability.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [constraints] member of {!Scheduled_application.t}. *)
@@ -103,6 +127,9 @@ module Application_constraints : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?jurisdiction:string -> ?regions:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Durable object configuration using a namespace ID. *)
@@ -116,6 +143,9 @@ Example: [14758f1afd44c09b7992073ccf00b43d]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : namespace_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Durable object configuration stored on and returned from a Cloudchamber application. *)
@@ -232,6 +262,18 @@ Example: [2021-04-01T12:32:41.488Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    details:Jsont.json ->
+    id:string ->
+    message:string ->
+    name:Event_name.t ->
+    status_change:Jsont.json ->
+    time:string ->
+    type_:Event_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Application_health.t}. *)
@@ -244,6 +286,9 @@ module Application_health_error : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : event:Placement_event.t -> instance_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Shows a count of application instance states. *)
@@ -269,6 +314,9 @@ module Application_health_instances : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : active:int -> assigned:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Application_health_summary : sig
@@ -321,6 +369,14 @@ module Application_health : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:Application_health_error.t list ->
+    instances:Application_health_instances.t ->
+    ?summary:Application_health_summary.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings for application observability such as logging. Supported fields depend on the application's scheduling policy. Durable Object-managed applications accept only [logs.enabled]. *)
@@ -331,6 +387,9 @@ module Application_observability : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?logs:Observability_logs.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The Containers scheduler manages this application's instances, configuration, versions, and rollouts. *)
@@ -356,6 +415,21 @@ module Scheduled_application : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active_rollout_id:string ->
+    configuration:User_deployment_configuration.t ->
+    ?constraints:Application_constraints.t ->
+    ?durable_objects:Application_durable_objects_configuration.t ->
+    ?health:Application_health.t ->
+    instances:int ->
+    ?max_instances:int ->
+    ?observability:Application_observability.t ->
+    ?rollout_active_grace_period:int ->
+    version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration properties for connecting with SSH to a container using Wrangler. *)
@@ -364,6 +438,9 @@ module Wrangler_ssh_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> ?port:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Application-wide settings for a Durable Object-managed application. *)
@@ -376,6 +453,13 @@ module Durable_object_application_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorized_keys:User_ssh_public_key.t list ->
+    ?wrangler_ssh:Wrangler_ssh_config.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [jurisdiction] member of {!Durable_object_application_constraints.t}. *)
@@ -404,6 +488,12 @@ module Durable_object_application_constraints : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    jurisdiction:Durable_object_application_constraints_jurisdiction.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Counts of observed non-terminal instances. *)
@@ -416,6 +506,9 @@ module Durable_object_application_health_instances : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : active:int -> starting:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregate current activity for the latest observed placement of each instance. Runtime snapshots feed periodic background sweeps. Counts refresh after each complete sweep. Instance listings retain their separate three-month history for failure discovery. *)
@@ -429,6 +522,13 @@ module Durable_object_application_health : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    instances:Durable_object_application_health_instances.t ->
+    ?summary:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Application-wide logging settings. *)
@@ -437,6 +537,9 @@ module Durable_object_application_observability_logs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Application-wide logging settings for a Durable Object-managed application. The application publishes these settings to its runtime metadata. Updating them does not create a deployment or rollout. *)
@@ -448,6 +551,9 @@ module Durable_object_application_observability : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?logs:Durable_object_application_observability_logs.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Each Durable Object creates and manages the lifecycle of its container instance. *)
@@ -467,6 +573,16 @@ module Durable_object_application : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?configuration:Durable_object_application_configuration.t ->
+    ?constraints:Durable_object_application_constraints.t ->
+    durable_objects:Durable_objects_configuration_namespace_id.t ->
+    ?health:Durable_object_application_health.t ->
+    ?observability:Durable_object_application_observability.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The public Containers API returns an application. *)
@@ -497,6 +613,17 @@ Example: [2021-04-01T12:32:41.488Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    created_at:string ->
+    id:string ->
+    name:string ->
+    updated_at:string ->
+    scheduling_policy:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Durable object configuration using script and class names. *)
@@ -509,6 +636,9 @@ module Durable_objects_configuration_script_and_class : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : class_name:string -> script_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Set of properties to configure a Durable Object-backed application. *)
@@ -545,6 +675,18 @@ module Containers_create_scheduled_application_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    configuration:User_deployment_configuration.t ->
+    ?constraints:Application_constraints.t ->
+    ?durable_objects:Durable_objects_configuration.t ->
+    instances:int ->
+    max_instances:int ->
+    ?observability:Application_observability.t ->
+    ?rollout_active_grace_period:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Create a Durable Object-managed Containers application. Each Durable Object creates and manages the lifecycle of its container instance. Supply [name], [scheduling_policy], and [durable_objects], with optional [configuration] and top-level [observability] settings. [constraints.jurisdiction] selects the jurisdiction of the application's primary control-plane object at creation time. Deployment configuration, instance counts, scaling, other placement constraints, versions, and rollouts do not apply. *)
@@ -562,6 +704,15 @@ module Containers_create_durable_object_application_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?configuration:Durable_object_application_configuration.t ->
+    ?constraints:Durable_object_application_constraints.t ->
+    durable_objects:Durable_objects_configuration.t ->
+    ?observability:Durable_object_application_observability.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Create a Containers application. Set [scheduling_policy] to [default] for a scheduler-backed application with deployment configuration, instance counts, constraints, versions, and rollouts. Set it to [durable_object] for a Durable Object-managed application where each Durable Object creates and manages the lifecycle of its container instance. For [durable_object] requests, supply [name], [scheduling_policy], and [durable_objects], with optional [configuration] and top-level [observability] settings. *)
@@ -581,6 +732,9 @@ module Containers_create_application_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> scheduling_policy:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Application configuration fields you can change without creating a rollout. *)
@@ -593,6 +747,13 @@ module Containers_modify_application_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorized_keys:User_ssh_public_key.t list ->
+    ?wrangler_ssh:Wrangler_ssh_config.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for modifying a Containers application without replacing its instances. Durable Object-managed applications support only top-level observability.logs.enabled. The other fields apply to scheduler-backed applications, where deployment configuration changes such as image, resource allocation, command, and environment variables require an application rollout. *)
@@ -611,6 +772,16 @@ module Containers_modify_application_request_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?configuration:Containers_modify_application_configuration.t ->
+    ?constraints:Application_constraints.t ->
+    ?max_instances:int ->
+    ?observability:Application_observability.t ->
+    ?rollout_active_grace_period:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Result of starting asynchronous deletion for a Containers application. *)
@@ -619,6 +790,9 @@ module Containers_delete_application_response_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -33,6 +33,17 @@ Example: [https://example\\.com/.*]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?last_modified:string ->
+    ?modified_at:string ->
+    pattern:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Creates a URL ignore pattern that exempts matching URLs from rewriting. *)
@@ -50,6 +61,9 @@ Example: [https://example\\.com/.*]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?comments:string -> pattern:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [deletes] member of {!Bulk_apply_body.t}. *)
@@ -63,6 +77,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Updates a URL rewrite ignore pattern; modifies only the provided fields. *)
@@ -84,6 +101,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?comments:string -> ?pattern:string -> id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Creates a URL ignore pattern that exempts matching URLs from rewriting. *)
@@ -105,6 +125,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?comments:string -> pattern:string -> id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_apply}. *)
@@ -122,6 +145,15 @@ module Bulk_apply_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deletes:Bulk_apply_body_deletes_item.t list ->
+    patches:Bulk_apply_body_patches_item.t list ->
+    posts:Create_url_ignore_pattern.t list ->
+    puts:Bulk_apply_body_puts_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -135,6 +167,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_apply}. *)
@@ -148,6 +183,15 @@ module Bulk_apply_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deletes:Deleted_url_ignore_pattern.t list ->
+    patches:Url_ignore_pattern.t list ->
+    posts:Url_ignore_pattern.t list ->
+    puts:Url_ignore_pattern.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Updates a URL rewrite ignore pattern; modifies only the provided fields. *)
@@ -165,6 +209,9 @@ Example: [https://example\\.com/.*]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?comments:string -> ?pattern:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

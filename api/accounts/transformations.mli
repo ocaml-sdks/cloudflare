@@ -34,6 +34,16 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cf_zone_tag:string ->
+    ?editable:bool ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -19,6 +19,8 @@ module Logo_match = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?matches ?total () = { matches; total }
 end
 
 module Get_response_matches_item = struct
@@ -80,6 +82,20 @@ module Get_response_matches_item = struct
     |> Jsont.Object.mem "url_scan_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url_scan_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content_type ?domain ~id ?image_data ?matched_at ~query_id
+      ?registrar ~similarity_score ?url_scan_id () =
+    {
+      content_type;
+      domain;
+      id;
+      image_data;
+      matched_at;
+      query_id;
+      registrar;
+      similarity_score;
+      url_scan_id;
+    }
 end
 
 module Get_response = struct
@@ -96,6 +112,8 @@ module Get_response = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~matches ~total () = { matches; total }
 end
 
 module Get_order_by = struct

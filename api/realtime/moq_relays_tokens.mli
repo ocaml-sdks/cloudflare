@@ -52,6 +52,17 @@ Example: [eyJhbGciOiJFZDI1NTE5...]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string ->
+    expires:string ->
+    jti:string ->
+    ?label:string ->
+    operations:Cloudflare_jwt_token_operations_item.t list ->
+    ?secret:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** One arm of the discriminated-union token collection. *)
@@ -71,6 +82,14 @@ module Issuer : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cloudflare_tokens:Cloudflare_jwt_token.t list ->
+    type_:string ->
+    issuer:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A relay's token collection, keyed on issuer [type] (a discriminated union). V1 ships exactly one arm ([cloudflare_jwt]). Clients iterate [issuers], switch on [type], and ignore unknown types — that contract is what makes adding or removing an arm non-breaking. *)
@@ -79,6 +98,9 @@ module Tokens_envelope : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : issuers:Issuer.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -101,6 +123,14 @@ Example: [primary-encoder]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?expires:string ->
+    ?label:string ->
+    operations:Cloudflare_jwt_token_operations_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

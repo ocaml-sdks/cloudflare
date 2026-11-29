@@ -173,6 +173,44 @@ module Usage_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~billed_cost ~billing_account_id ?billing_account_name
+      ~billing_currency ~billing_period_start ~charge_category ?charge_class
+      ?charge_description ~charge_period_end ~charge_period_start
+      ~consumed_quantity ~consumed_unit ~contracted_cost
+      ~cumulated_contracted_cost ~cumulated_pricing_quantity ~effective_cost
+      ~host_provider_name ~invoice_issuer_name ~list_cost ~pricing_quantity
+      ~pricing_unit ?service_family_name ~service_name ~service_provider_name
+      ?subscription_id ?zone_id ?zone_name () =
+    {
+      billed_cost;
+      billing_account_id;
+      billing_account_name;
+      billing_currency;
+      billing_period_start;
+      charge_category;
+      charge_class;
+      charge_description;
+      charge_period_end;
+      charge_period_start;
+      consumed_quantity;
+      consumed_unit;
+      contracted_cost;
+      cumulated_contracted_cost;
+      cumulated_pricing_quantity;
+      effective_cost;
+      host_provider_name;
+      invoice_issuer_name;
+      list_cost;
+      pricing_quantity;
+      pricing_unit;
+      service_family_name;
+      service_name;
+      service_provider_name;
+      subscription_id;
+      zone_id;
+      zone_name;
+    }
 end
 
 module Get_info_v1_result_subscriptions_item = struct
@@ -199,6 +237,10 @@ module Get_info_v1_result_subscriptions_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.start_timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~billing_cycle_anchor_timestamp ?end_timestamp ~id ~start_timestamp
+      () =
+    { billing_cycle_anchor_timestamp; end_timestamp; id; start_timestamp }
 end
 
 module Get_info_v1_result = struct
@@ -218,6 +260,8 @@ module Get_info_v1_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.subscriptions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~covered ~subscriptions () = { covered; subscriptions }
 end
 
 module Cost_and_usage_data_tags_value = struct
@@ -472,6 +516,55 @@ module Cost_and_usage_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.x_zone_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?billed_cost ?billing_account_id ?billing_account_name
+      ?billing_currency ?billing_period_end ?billing_period_start
+      ~charge_category ?charge_class ~charge_description ~charge_frequency
+      ~charge_period_end ~charge_period_start ?consumed_quantity ~consumed_unit
+      ?contracted_cost ?contracted_unit_price ?effective_cost
+      ~host_provider_name ~invoice_issuer_name ?list_cost ?list_unit_price
+      ?pricing_quantity ?pricing_unit ?region_id ?region_name
+      ~service_provider_name ?sub_account_id ?sub_account_name ?tags
+      ~x_billable_metric_id ?x_billable_metric_name ?x_product_category_name
+      ?x_product_family_id ?x_product_family_name ?x_zone_id ?x_zone_name () =
+    {
+      billed_cost;
+      billing_account_id;
+      billing_account_name;
+      billing_currency;
+      billing_period_end;
+      billing_period_start;
+      charge_category;
+      charge_class;
+      charge_description;
+      charge_frequency;
+      charge_period_end;
+      charge_period_start;
+      consumed_quantity;
+      consumed_unit;
+      contracted_cost;
+      contracted_unit_price;
+      effective_cost;
+      host_provider_name;
+      invoice_issuer_name;
+      list_cost;
+      list_unit_price;
+      pricing_quantity;
+      pricing_unit;
+      region_id;
+      region_name;
+      service_provider_name;
+      sub_account_id;
+      sub_account_name;
+      tags;
+      x_billable_metric_id;
+      x_billable_metric_name;
+      x_product_category_name;
+      x_product_family_id;
+      x_product_family_name;
+      x_zone_id;
+      x_zone_name;
+    }
 end
 
 module V2_tag_filter = struct
@@ -486,6 +579,8 @@ module V2_tag_filter = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~values () = { key; values }
 end
 
 module V2_filter_by = struct
@@ -512,6 +607,9 @@ module V2_filter_by = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?billable_metric_ids ?product_family_ids ?tags () =
+    { billable_metric_ids; product_family_ids; tags }
 end
 
 module V2_usage_query_granularity = struct
@@ -560,6 +658,8 @@ module V2_group_by = struct
     |> Jsont.Object.mem "Type" V2_group_by_type.jsont ~enc:(fun (r : t) ->
         r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~type_ () = { key; type_ }
 end
 
 module V2_usage_query_metric = struct
@@ -585,6 +685,8 @@ module V2_time_period = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?from ?to_ () = { from; to_ }
 end
 
 module V2_usage_query = struct
@@ -618,6 +720,9 @@ module V2_usage_query = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_period)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?filter_by ?granularity ?group_by ?metric ?time_period () =
+    { filter_by; granularity; group_by; metric; time_period }
 end
 
 module V2_product_category = struct
@@ -630,6 +735,8 @@ module V2_product_category = struct
     |> Jsont.Object.mem "Name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name () = { id; name }
 end
 
 module V2_product_family = struct
@@ -642,6 +749,8 @@ module V2_product_family = struct
     |> Jsont.Object.mem "Name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name () = { id; name }
 end
 
 module V2_account_billable_metric = struct
@@ -679,6 +788,10 @@ module V2_account_billable_metric = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tag_keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dimension_keys ~id ~name ~product_category ~product_family ~tag_keys
+      () =
+    { dimension_keys; id; name; product_category; product_family; tag_keys }
 end
 
 module Billing_usage_data_point = struct
@@ -752,6 +865,23 @@ module Billing_usage_data_point = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.workers_requests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?argo_accelerated_bytes ?image_resizing_requests
+      ?load_balancing_queries ?media_unique_transformations
+      ?rate_limiting_requests_allowed ?spectrum_bytes_transferred
+      ?stream_minutes_viewed ?ts ?workers_kv_reads ?workers_requests () =
+    {
+      argo_accelerated_bytes;
+      image_resizing_requests;
+      load_balancing_queries;
+      media_unique_transformations;
+      rate_limiting_requests_allowed;
+      spectrum_bytes_transferred;
+      stream_minutes_viewed;
+      ts;
+      workers_kv_reads;
+      workers_requests;
+    }
 end
 
 module Get_time_delta = struct

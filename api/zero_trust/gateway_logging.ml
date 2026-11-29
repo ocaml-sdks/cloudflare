@@ -15,6 +15,8 @@ module Account_log_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_blocks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?log_all ?log_blocks () = { log_all; log_blocks }
 end
 
 module Gateway_account_logging_settings_settings_by_rule_type = struct
@@ -38,6 +40,8 @@ module Gateway_account_logging_settings_settings_by_rule_type = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.l4)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dns ?http ?l4 () = { dns; http; l4 }
 end
 
 module Gateway_account_logging_settings = struct
@@ -60,6 +64,9 @@ module Gateway_account_logging_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings_by_rule_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?redact_pii ?settings_by_rule_type () =
+    { redact_pii; settings_by_rule_type }
 end
 
 let get ~account_id () =

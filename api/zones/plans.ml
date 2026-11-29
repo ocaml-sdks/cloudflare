@@ -89,6 +89,20 @@ module Available_rate_plan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.price)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?can_subscribe ?currency ?externally_managed ?frequency ?id
+      ?is_subscribed ?legacy_id ?name ?price () =
+    {
+      can_subscribe;
+      currency;
+      externally_managed;
+      frequency;
+      id;
+      is_subscribed;
+      legacy_id;
+      name;
+      price;
+    }
 end
 
 let list ~zone_id () =
@@ -111,7 +125,7 @@ let list ~zone_id () =
          (Cloudflare_runtime.page_jsont Available_rate_plan.jsont))
     ()
 
-let get ~plan_identifier ~zone_id () =
+let get ~zone_id ~plan_identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

@@ -26,6 +26,9 @@ module Account_exemptions = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.worker_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~namespace ~tag_match ~worker_name () =
+    { namespace; tag_match; worker_name }
 end
 
 module Partial_account_exemptions = struct
@@ -52,6 +55,9 @@ module Partial_account_exemptions = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.worker_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?namespace ?tag_match ?worker_name () =
+    { namespace; tag_match; worker_name }
 end
 
 module Exemption_update_entry = struct
@@ -67,6 +73,8 @@ module Exemption_update_entry = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.old_pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~new_pattern ~old_pattern () = { new_pattern; old_pattern }
 end
 
 module Update_account_exemptions_body = struct
@@ -93,6 +101,9 @@ module Update_account_exemptions_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.worker_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?namespace ?tag_match ?worker_name () =
+    { namespace; tag_match; worker_name }
 end
 
 let get ~account_id () =

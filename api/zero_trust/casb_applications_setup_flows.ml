@@ -21,6 +21,9 @@ module Feature_auth_override = struct
     |> Jsont.Object.mem "feature" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.feature)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorization_url ?client_id ~feature () =
+    { authorization_url; client_id; feature }
 end
 
 module Auth_config = struct
@@ -73,6 +76,17 @@ module Auth_config = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.url_placeholders)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorization_url ?client_id ~feature_overrides ~requires_pkce
+      ~scopes ~url_placeholders () =
+    {
+      authorization_url;
+      client_id;
+      feature_overrides;
+      requires_pkce;
+      scopes;
+      url_placeholders;
+    }
 end
 
 module Dynamic_content_type = struct
@@ -116,6 +130,9 @@ module Dynamic_content = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value_from)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~label ~type_ ?url_template ?value_from () =
+    { label; type_; url_template; value_from }
 end
 
 module Form_field_type = struct
@@ -212,6 +229,23 @@ module Form_field = struct
     |> Jsont.Object.mem "type" Form_field_type.jsont ~enc:(fun (r : t) ->
         r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_value ?description ~is_used_in_create ~is_used_in_update
+      ~label ~name ?placeholder ?readonly ~required ?supported_file_types ~type_
+      () =
+    {
+      default_value;
+      description;
+      is_used_in_create;
+      is_used_in_update;
+      label;
+      name;
+      placeholder;
+      readonly;
+      required;
+      supported_file_types;
+      type_;
+    }
 end
 
 module Setup_flow_step_type = struct
@@ -314,6 +348,21 @@ module Setup_flow_step = struct
     |> Jsont.Object.mem "type" Setup_flow_step_type.jsont ~enc:(fun (r : t) ->
         r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?component_id ?description ?dynamic_content ?form_fields ?is_required
+      ~is_used_in_create ~is_used_in_update ?parameters ?title ~type_ () =
+    {
+      component_id;
+      description;
+      dynamic_content;
+      form_fields;
+      is_required;
+      is_used_in_create;
+      is_used_in_update;
+      parameters;
+      title;
+      type_;
+    }
 end
 
 module Setup_flow = struct
@@ -361,6 +410,18 @@ module Setup_flow = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.supported_environments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_config ~default ~description ~id ~name ~steps
+      ~supported_environments () =
+    {
+      auth_config;
+      default;
+      description;
+      id;
+      name;
+      steps;
+      supported_environments;
+    }
 end
 
 module List_application_id = struct

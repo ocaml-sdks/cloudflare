@@ -25,6 +25,9 @@ module List_namespaces_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~id ~name ~updated_at () =
+    { created_at; id; name; updated_at }
 end
 
 module List_namespaces_order = struct
@@ -57,6 +60,8 @@ module Create_namespace_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
 end
 
 module Create_namespace_result = struct
@@ -82,7 +87,12 @@ module Create_namespace_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~id ~name ~updated_at () =
+    { created_at; id; name; updated_at }
 end
+
+module Get_namespace_result = Create_namespace_result
 
 module List_profiles_item = struct
   type t = { created_at : string; name : string }
@@ -95,6 +105,8 @@ module List_profiles_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~name () = { created_at; name }
 end
 
 module Ingest_body_messages_item_role = struct
@@ -135,6 +147,8 @@ module Ingest_body_messages_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ~role ?timestamp () = { content; role; timestamp }
 end
 
 module Ingest_body = struct
@@ -155,6 +169,8 @@ module Ingest_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~messages ?session_id () = { messages; session_id }
 end
 
 module List_memories_item_type = struct
@@ -206,6 +222,9 @@ module List_memories_item = struct
     |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~id ?session_id ~summary ~type_ ~updated_at () =
+    { created_at; id; session_id; summary; type_; updated_at }
 end
 
 module List_memories_type = struct
@@ -260,7 +279,12 @@ module Get_memory_result = struct
     |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ~created_at ~id ?session_id ~summary ~type_ ~updated_at () =
+    { content; created_at; id; session_id; summary; type_; updated_at }
 end
+
+module Delete_memory_result = Get_memory_result
 
 module Recall_body_response_length = struct
   type t = Short | Medium | Long | Other of string
@@ -328,6 +352,9 @@ module Recall_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.thinking_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~query ?reference_date ?response_length ?thinking_level () =
+    { query; reference_date; response_length; thinking_level }
 end
 
 module Recall_result_candidates_item = struct
@@ -350,6 +377,9 @@ module Recall_result_candidates_item = struct
     |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~score ?session_id ~summary () =
+    { id; score; session_id; summary }
 end
 
 module Recall_result = struct
@@ -373,6 +403,8 @@ module Recall_result = struct
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?answer ~candidates ~count () = { answer; candidates; count }
 end
 
 module Remember_body = struct
@@ -387,7 +419,11 @@ module Remember_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ?session_id () = { content; session_id }
 end
+
+module Remember_result = Get_memory_result
 
 module Summary_body = struct
   type t = { session_id : string option }
@@ -398,6 +434,8 @@ module Summary_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?session_id () = { session_id }
 end
 
 module Summary_result = struct
@@ -408,6 +446,8 @@ module Summary_result = struct
     |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~summary () = { summary }
 end
 
 let list_namespaces ~account_id ?per_page ?order ?direction ?cursor () =
@@ -467,7 +507,7 @@ let get_namespace ~account_id ~namespace_name () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_namespace_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_namespace_result.jsont))
     ()
 
 let delete_namespace ~account_id ~namespace_name () =
@@ -613,7 +653,7 @@ let delete_memory ~account_id ~namespace_name ~profile_name ~memory_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_memory_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_memory_result.jsont))
     ()
 
 let recall ~account_id ~namespace_name ~profile_name ~body () =
@@ -651,7 +691,7 @@ let remember ~account_id ~namespace_name ~profile_name ~body () =
     ~body:(Cloudflare_runtime.Json_body (Remember_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_memory_result.jsont))
+         (Cloudflare_runtime.result_jsont Remember_result.jsont))
     ()
 
 let delete_session ~account_id ~namespace_name ~profile_name ~session_id () =

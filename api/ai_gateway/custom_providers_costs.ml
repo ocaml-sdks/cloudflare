@@ -110,6 +110,25 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.weight)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_provider_id ?changed_by ?cost_in ?cost_out ?cost_type
+      ~created_at ?enable ~id ~model ?model_rule ~modified_at ?token_pricing
+      ?weight () =
+    {
+      account_provider_id;
+      changed_by;
+      cost_in;
+      cost_out;
+      cost_type;
+      created_at;
+      enable;
+      id;
+      model;
+      model_rule;
+      modified_at;
+      token_pricing;
+      weight;
+    }
 end
 
 module Create_body_token_pricing = struct
@@ -196,6 +215,25 @@ module Create_body_token_pricing = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_tokens)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?input_audio_tokens ?input_cache_creation_tokens ?input_cached_tokens
+      ?input_image_count ?input_image_tokens ?input_text_tokens ?input_tokens
+      ?input_video_tokens ?output_image_count ?output_reasoning_tokens
+      ?output_tokens ?total_tokens () =
+    {
+      input_audio_tokens;
+      input_cache_creation_tokens;
+      input_cached_tokens;
+      input_image_count;
+      input_image_tokens;
+      input_text_tokens;
+      input_tokens;
+      input_video_tokens;
+      output_image_count;
+      output_reasoning_tokens;
+      output_tokens;
+      total_tokens;
+    }
 end
 
 module Create_body = struct
@@ -258,6 +296,19 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_pricing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_provider_id ?cost_in ?cost_out ?cost_type ?enable ~model
+      ?model_rule ?token_pricing () =
+    {
+      account_provider_id;
+      cost_in;
+      cost_out;
+      cost_type;
+      enable;
+      model;
+      model_rule;
+      token_pricing;
+    }
 end
 
 module Create_result = struct
@@ -348,7 +399,28 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.weight)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_provider_id ?changed_by ?cost_in ?cost_out ?cost_type
+      ~created_at ?enable ~id ~model ?model_rule ~modified_at ?token_pricing
+      ?weight () =
+    {
+      account_provider_id;
+      changed_by;
+      cost_in;
+      cost_out;
+      cost_type;
+      created_at;
+      enable;
+      id;
+      model;
+      model_rule;
+      modified_at;
+      token_pricing;
+      weight;
+    }
 end
+
+module Get_result = Create_result
 
 module Update_body = struct
   type t = {
@@ -397,7 +469,14 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_pricing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cost_in ?cost_out ?cost_type ?enable ?model ?model_rule
+      ?token_pricing () =
+    { cost_in; cost_out; cost_type; enable; model; model_rule; token_pricing }
 end
+
+module Update_result = Create_result
+module Delete_result = Create_result
 
 let list ~account_id ?page ?per_page ?enable ?account_provider_id ?model_rule
     ?cost_type ?search () =
@@ -455,7 +534,7 @@ let get ~account_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let update ~account_id ~id ~body () =
@@ -471,7 +550,7 @@ let update ~account_id ~id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~id () =
@@ -486,5 +565,5 @@ let delete ~account_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

@@ -48,6 +48,10 @@ module Image = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.variants)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?creator ?filename ?id ?meta ?require_signed_ur_ls ?uploaded
+      ?variants () =
+    { creator; filename; id; meta; require_signed_ur_ls; uploaded; variants }
 end
 
 module Images_stats_count = struct
@@ -63,6 +67,8 @@ module Images_stats_count = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.current)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed ?current () = { allowed; current }
 end
 
 module Images_stats = struct
@@ -74,6 +80,8 @@ module Images_stats = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count () = { count }
 end
 
 module Image_patch_request = struct
@@ -97,6 +105,9 @@ module Image_patch_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_signed_ur_ls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?creator ?metadata ?require_signed_ur_ls () =
+    { creator; metadata; require_signed_ur_ls }
 end
 
 module List_result = struct
@@ -113,6 +124,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.images)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?continuation_token ?images () = { continuation_token; images }
 end
 
 module List_sort_order = struct
@@ -138,6 +151,8 @@ module Direct_upload_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upload_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?upload_url () = { id; upload_url }
 end
 
 module Create_body = struct
@@ -175,6 +190,9 @@ module Create_body = struct
         | None -> []);
         (match r.file with Some v -> [ ("file", v) ] | None -> []);
       ]
+
+  let make ?creator ?file ?id ?metadata ?require_signed_ur_ls ?url () =
+    { creator; file; id; metadata; require_signed_ur_ls; url }
 end
 
 module Direct_upload_body = struct
@@ -210,6 +228,9 @@ module Direct_upload_body = struct
             ]
         | None -> []);
       ]
+
+  let make ?creator ?expiry ?id ?metadata ?require_signed_ur_ls () =
+    { creator; expiry; id; metadata; require_signed_ur_ls }
 end
 
 let create ~account_id ~body () =
@@ -240,7 +261,7 @@ let stats ~account_id () =
          (Cloudflare_runtime.result_jsont Images_stats.jsont))
     ()
 
-let get ~image_id ~account_id () =
+let get ~account_id ~image_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -254,7 +275,7 @@ let get ~image_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Image.jsont))
     ()
 
-let edit ~image_id ~account_id ~body () =
+let edit ~account_id ~image_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -269,7 +290,7 @@ let edit ~image_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Image.jsont))
     ()
 
-let delete ~image_id ~account_id () =
+let delete ~account_id ~image_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -281,7 +302,7 @@ let delete ~image_id ~account_id () =
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let get_blob ~image_id ~account_id () =
+let get_blob ~account_id ~image_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

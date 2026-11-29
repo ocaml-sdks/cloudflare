@@ -23,6 +23,9 @@ Example: [windows]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : display_name:string -> target_environment:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

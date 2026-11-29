@@ -65,6 +65,13 @@ module Bulk_job_action_params_MOVE : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    destination:Mailbox_destination.t ->
+    ?expected_disposition:Disposition_label.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"MOVE\"] in {!Bulk_job_action_params.t}."]
@@ -82,6 +89,9 @@ module Bulk_job_action_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_type] parameter of {!val-list}. *)
@@ -188,6 +198,29 @@ Example: [2022-06-25T14:30:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_log:bool ->
+    ?alert_id:string ->
+    ?delivery_status:Message_delivery_status.t ->
+    ?detections_only:bool ->
+    ?domain:string ->
+    ?end_:string ->
+    ?exact_subject:string ->
+    ?final_disposition:Disposition_label.t ->
+    ?message_action:Bulk_search_params_message_action.t ->
+    ?message_id:string ->
+    ?metric:string ->
+    ?query:string ->
+    ?recipient:string ->
+    ?sender:string ->
+    ?smtp_helo_ip:string ->
+    ?start:string ->
+    ?subject:string ->
+    ?submissions:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of a bulk action job. *)
@@ -236,6 +269,27 @@ module Bulk_job_detail : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action_params:Bulk_job_action_params.t ->
+    action_type:Bulk_job_detail_action_type.t ->
+    ?comment:string ->
+    ?completed_at:string ->
+    created_at:string ->
+    job_id:string ->
+    messages_cancelled:int ->
+    messages_failed:int ->
+    messages_pending:int ->
+    messages_skipped:int ->
+    messages_successful:int ->
+    search_params:Bulk_search_params.t ->
+    ?started_at:string ->
+    status:Bulk_job_status.t ->
+    ?status_message:string ->
+    total_messages_discovered:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The action the job performs on every message matching the search parameters. *)
@@ -272,6 +326,16 @@ module Bulk_action_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Bulk_action_request_action.t ->
+    ?comment:string ->
+    ?destination:Mailbox_destination.t ->
+    ?expected_disposition:Disposition_label.t ->
+    search_params:Bulk_search_params.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -280,6 +344,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

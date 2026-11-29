@@ -37,6 +37,9 @@ Example: [provisioning]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?state:Provisioning_state.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -64,6 +67,16 @@ Example: [Magic Transit]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cidr:string ->
+    ?id:string ->
+    ?provisioning:Provisioning.t ->
+    ?service_id:string ->
+    ?service_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -81,6 +94,9 @@ Example: [2db684ee7ca04e159946fd05b99e1bcd]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : cidr:string -> service_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

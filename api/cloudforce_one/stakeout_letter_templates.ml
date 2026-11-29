@@ -43,6 +43,9 @@ module List_response_templates_item = struct
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~category ?created_at ?description ~id ~name ~source ?updated_at () =
+    { category; created_at; description; id; name; source; updated_at }
 end
 
 module List_response = struct
@@ -56,6 +59,8 @@ module List_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.templates)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~templates () = { templates }
 end
 
 module Create_body = struct
@@ -79,6 +84,9 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~body ~category ?description ~name () =
+    { body; category; description; name }
 end
 
 module Create_response = struct
@@ -123,6 +131,10 @@ module Create_response = struct
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~body ~category ?created_at ?description ~id ~name ~source
+      ?updated_at () =
+    { body; category; created_at; description; id; name; source; updated_at }
 end
 
 module Examples_response_templates_item = struct
@@ -167,6 +179,10 @@ module Examples_response_templates_item = struct
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~body ~category ?created_at ?description ~id ~name ~source
+      ?updated_at () =
+    { body; category; created_at; description; id; name; source; updated_at }
 end
 
 module Examples_response = struct
@@ -180,7 +196,11 @@ module Examples_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.templates)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~templates () = { templates }
 end
+
+module Get_response = Create_response
 
 module Update_body = struct
   type t = {
@@ -206,7 +226,12 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?body ?category ?description ?name () =
+    { body; category; description; name }
 end
+
+module Update_response = Create_response
 
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -252,7 +277,7 @@ let get ~account_id ~template_id () =
            "/cloudforce-one/v2/brand-protection/letter/templates/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id template_id);
          ])
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
 let update ~account_id ~template_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
@@ -265,7 +290,7 @@ let update ~account_id ~template_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id template_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
 
 let delete ~account_id ~template_id () =
   Cloudflare_runtime.make ~meth:`DELETE

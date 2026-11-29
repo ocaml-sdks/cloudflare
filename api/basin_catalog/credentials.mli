@@ -19,6 +19,9 @@ Example: [your-cloudflare-api-token-here]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : token:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Shows the verified credential status probed against the catalog. *)
@@ -50,6 +53,9 @@ Example: [valid]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:Credential_probe_status.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -14,6 +14,9 @@ module Job_response_source_S3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?endpoint:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [jurisdiction] member of {!Job_response_source_R2.t}. *)
@@ -41,6 +44,9 @@ module Job_response_source_R2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?jurisdiction:Jurisdiction.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [source] member of {!Job_response.t}. *)
@@ -62,6 +68,15 @@ module Job_response_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bucket:string ->
+    ?keys:string list ->
+    ?path_prefix:string ->
+    vendor:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Job_response.t}. *)
@@ -93,6 +108,14 @@ module Job_response_target : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bucket:string ->
+    ?jurisdiction:Jurisdiction.t ->
+    ?vendor:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -109,6 +132,18 @@ module Job_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?finished_at:string ->
+    ?id:string ->
+    ?overwrite:bool ->
+    ?source:Job_response_source.t ->
+    ?status:Job_status.t ->
+    ?target:Job_response_target.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [secret] member of {!S3_source_schema.t}. *)
@@ -117,6 +152,9 @@ module S3_like_creds_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : access_key_id:string -> secret_access_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module S3_source_schema : sig
@@ -129,6 +167,14 @@ module S3_source_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?endpoint:string ->
+    ?region:string ->
+    secret:S3_like_creds_schema.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [vendor = \"s3\"] in {!Source_job_schema.t}."]
 
@@ -138,6 +184,9 @@ module Gcs_like_creds_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : client_email:string -> private_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Gcs_source_schema : sig
@@ -145,6 +194,9 @@ module Gcs_source_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : secret:Gcs_like_creds_schema.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [vendor = \"gcs\"] in {!Source_job_schema.t}."]
@@ -157,6 +209,10 @@ module R2_source_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?jurisdiction:Jurisdiction.t -> secret:S3_like_creds_schema.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [vendor = \"r2\"] in {!Source_job_schema.t}."]
 
@@ -179,6 +235,15 @@ module Source_job_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bucket:string ->
+    ?keys:string list ->
+    ?path_prefix:string ->
+    vendor:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [target] member of {!Create_job_request.t}. *)
@@ -192,6 +257,15 @@ module R2_target_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bucket:string ->
+    ?jurisdiction:Jurisdiction.t ->
+    secret:S3_like_creds_schema.t ->
+    vendor:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -204,6 +278,14 @@ module Create_job_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?overwrite:bool ->
+    ?source:Source_job_schema.t ->
+    ?target:R2_target_schema.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -212,6 +294,9 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-progress}. *)
@@ -228,6 +313,18 @@ module Job_progress_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?failed_objects:int ->
+    ?id:string ->
+    ?objects:int ->
+    ?skipped_objects:int ->
+    ?status:Job_status.t ->
+    ?transferred_objects:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

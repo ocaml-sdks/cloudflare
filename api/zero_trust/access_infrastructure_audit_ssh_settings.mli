@@ -25,6 +25,15 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?public_key:string ->
+    ?seed_id:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -38,6 +47,9 @@ Example: [1pyl6I1tL7xfJuFYVzXlUW8uXXlpxegHXBzGCBKaSFA=]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : public_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

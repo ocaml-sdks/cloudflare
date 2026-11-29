@@ -14,6 +14,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?schemas:Jsont.json list -> ?timestamp:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [feature] parameter of {!val-list}. *)

@@ -125,6 +125,38 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    billed_cost:float ->
+    billing_account_id:string ->
+    ?billing_account_name:string ->
+    billing_currency:string ->
+    billing_period_start:string ->
+    charge_category:string ->
+    ?charge_class:string ->
+    ?charge_description:string ->
+    charge_period_end:string ->
+    charge_period_start:string ->
+    consumed_quantity:float ->
+    consumed_unit:string ->
+    contracted_cost:float ->
+    cumulated_contracted_cost:float ->
+    cumulated_pricing_quantity:int ->
+    effective_cost:float ->
+    host_provider_name:string ->
+    invoice_issuer_name:string ->
+    list_cost:float ->
+    pricing_quantity:int ->
+    pricing_unit:string ->
+    ?service_family_name:string ->
+    service_name:string ->
+    service_provider_name:string ->
+    ?subscription_id:string ->
+    ?zone_id:string ->
+    ?zone_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Represents a single billable usage record.\n\n\
@@ -175,6 +207,15 @@ Example: [2023-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    billing_cycle_anchor_timestamp:string ->
+    ?end_timestamp:string ->
+    id:string ->
+    start_timestamp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the usage info. *)
@@ -190,6 +231,13 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    covered:bool ->
+    subscriptions:Get_info_v1_result_subscriptions_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [Tags] member of {!Cost_and_usage_data.t}. *)
@@ -361,6 +409,47 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?billed_cost:float ->
+    ?billing_account_id:string ->
+    ?billing_account_name:string ->
+    ?billing_currency:string ->
+    ?billing_period_end:string ->
+    ?billing_period_start:string ->
+    charge_category:string ->
+    ?charge_class:string ->
+    charge_description:string ->
+    charge_frequency:string ->
+    charge_period_end:string ->
+    charge_period_start:string ->
+    ?consumed_quantity:float ->
+    consumed_unit:string ->
+    ?contracted_cost:float ->
+    ?contracted_unit_price:float ->
+    ?effective_cost:float ->
+    host_provider_name:string ->
+    invoice_issuer_name:string ->
+    ?list_cost:float ->
+    ?list_unit_price:float ->
+    ?pricing_quantity:float ->
+    ?pricing_unit:string ->
+    ?region_id:string ->
+    ?region_name:string ->
+    service_provider_name:string ->
+    ?sub_account_id:string ->
+    ?sub_account_name:string ->
+    ?tags:Cost_and_usage_data_tags_value.t Cloudflare_runtime.String_map.t ->
+    x_billable_metric_id:string ->
+    ?x_billable_metric_name:string ->
+    ?x_product_category_name:string ->
+    ?x_product_family_id:string ->
+    ?x_product_family_name:string ->
+    ?x_zone_id:string ->
+    ?x_zone_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Values accepted for one resource-tag key. *)
@@ -378,6 +467,9 @@ Example: [team]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> values:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Usage filters. Filters of different kinds are combined with AND, so a record must match every filter present to be returned. *)
@@ -404,6 +496,14 @@ module V2_filter_by : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?billable_metric_ids:string list ->
+    ?product_family_ids:string list ->
+    ?tags:V2_tag_filter.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Optional time bucket to sum records over. [DAILY] returns one record per day. [PERIOD] returns one record for the whole time period. When set with [Metric] [cost], cost is summed across pricing tiers into one record per billable metric per bucket. When omitted, records are not summed: [usage] returns daily records and [cost] returns one record per rated breakdown. Available only on [POST] account usage. *)
@@ -454,6 +554,9 @@ Example: [DIMENSION]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> type_:V2_group_by_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of cost/usage records to retrieve. [usage] returns unrated usage quantities. [cost] returns rated usage with cost and pricing fields; it is available only on [POST] account usage and only when the underlying usage data source is ClickHouse (other sources return an empty result set). Requests that combine [cost] with [GroupBy] or [FilterBy.Tags] return HTTP 400. Unrelated to [FilterBy.BillableMetricIds]. Defaults to [usage] when omitted. *)
@@ -488,6 +591,9 @@ Example: [2025-05-31T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?from:string -> ?to_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filter criteria for a usage query. Every field is optional; an empty object is equivalent to omitting the body entirely. Unknown fields are rejected. *)
@@ -511,6 +617,16 @@ Example: [usage]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?filter_by:V2_filter_by.t ->
+    ?granularity:V2_usage_query_granularity.t ->
+    ?group_by:V2_group_by.t list ->
+    ?metric:V2_usage_query_metric.t ->
+    ?time_period:V2_time_period.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ProductCategory] member of {!V2_account_billable_metric.t}. *)
@@ -519,6 +635,9 @@ module V2_product_category : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ProductFamily] member of {!V2_account_billable_metric.t}. *)
@@ -527,6 +646,9 @@ module V2_product_family : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_account_billable_metrics}. *)
@@ -557,6 +679,17 @@ module V2_account_billable_metric : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dimension_keys:string list ->
+    id:string ->
+    name:string ->
+    product_category:V2_product_category.t list ->
+    product_family:V2_product_family.t list ->
+    tag_keys:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single billing usage data point for a time period, containing metrics for all billable products. *)
@@ -606,6 +739,21 @@ Example: [200000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?argo_accelerated_bytes:int64 ->
+    ?image_resizing_requests:int64 ->
+    ?load_balancing_queries:int64 ->
+    ?media_unique_transformations:int64 ->
+    ?rate_limiting_requests_allowed:int64 ->
+    ?spectrum_bytes_transferred:int64 ->
+    ?stream_minutes_viewed:int64 ->
+    ?ts:int64 ->
+    ?workers_kv_reads:int64 ->
+    ?workers_requests:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [time_delta] parameter of {!val-get}. *)

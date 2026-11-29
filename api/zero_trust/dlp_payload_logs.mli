@@ -51,6 +51,14 @@ module Payload_log_setting : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?masking_level:Payload_log_masking_level.t ->
+    ?public_key:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request model for the legacy payload log settings endpoint. *)
@@ -84,6 +92,13 @@ For all other customers:
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?masking_level:Payload_log_masking_level.t ->
+    ?public_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

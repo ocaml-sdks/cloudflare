@@ -22,6 +22,15 @@ module Trace_line : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?lineno:int ->
+    ?logged_at:string ->
+    ?message:string ->
+    ?ts:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [inbound] member of {!Message_trace.t}. *)
@@ -30,6 +39,9 @@ module Message_trace_inbound : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?lines:Trace_line.t list -> ?pending:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -41,6 +53,13 @@ module Message_trace : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    inbound:Message_trace_inbound.t ->
+    outbound:Message_trace_inbound.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

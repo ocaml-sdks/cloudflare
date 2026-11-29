@@ -67,6 +67,20 @@ module Trusted_domain = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?created_at ?id ?is_recent ?is_regex ?is_similarity
+      ?last_modified ?modified_at ?pattern () =
+    {
+      comments;
+      created_at;
+      id;
+      is_recent;
+      is_regex;
+      is_similarity;
+      last_modified;
+      modified_at;
+      pattern;
+    }
 end
 
 module List_order = struct
@@ -161,6 +175,20 @@ module Create_trusted_domain = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?created_at ?id ?is_recent ?is_regex ?is_similarity
+      ?last_modified ?modified_at ?pattern () =
+    {
+      comments;
+      created_at;
+      id;
+      is_recent;
+      is_regex;
+      is_similarity;
+      last_modified;
+      modified_at;
+      pattern;
+    }
 end
 
 module Bulk_apply_body_deletes_item = struct
@@ -171,6 +199,8 @@ module Bulk_apply_body_deletes_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Bulk_apply_body_patches_item = struct
@@ -237,6 +267,20 @@ module Bulk_apply_body_patches_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?created_at ~id ?is_recent ?is_regex ?is_similarity
+      ?last_modified ?modified_at ?pattern () =
+    {
+      comments;
+      created_at;
+      id;
+      is_recent;
+      is_regex;
+      is_similarity;
+      last_modified;
+      modified_at;
+      pattern;
+    }
 end
 
 module Bulk_apply_body_puts_item = struct
@@ -303,6 +347,20 @@ module Bulk_apply_body_puts_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?created_at ~id ?is_recent ?is_regex ?is_similarity
+      ?last_modified ?modified_at ?pattern () =
+    {
+      comments;
+      created_at;
+      id;
+      is_recent;
+      is_regex;
+      is_similarity;
+      last_modified;
+      modified_at;
+      pattern;
+    }
 end
 
 module Bulk_apply_body = struct
@@ -337,6 +395,8 @@ module Bulk_apply_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.puts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deletes ~patches ~posts ~puts () = { deletes; patches; posts; puts }
 end
 
 module Deleted_trusted_domain = struct
@@ -347,6 +407,8 @@ module Deleted_trusted_domain = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Bulk_apply_result = struct
@@ -377,6 +439,8 @@ module Bulk_apply_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.puts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deletes ?patches ?posts ?puts () = { deletes; patches; posts; puts }
 end
 
 module Update_trusted_domain = struct
@@ -444,6 +508,20 @@ module Update_trusted_domain = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?created_at ?id ?is_recent ?is_regex ?is_similarity
+      ?last_modified ?modified_at ?pattern () =
+    {
+      comments;
+      created_at;
+      id;
+      is_recent;
+      is_regex;
+      is_similarity;
+      last_modified;
+      modified_at;
+      pattern;
+    }
 end
 
 let list ~account_id ?page ?per_page ?search ?order ?direction ?is_recent

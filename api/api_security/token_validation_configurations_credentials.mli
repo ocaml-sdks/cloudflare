@@ -41,6 +41,16 @@ module Credentials_jwt_key_rsa : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kid:string ->
+    alg:Credentials_jwt_key_rsa_alg.t ->
+    e:string ->
+    kty:string ->
+    n:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** JSON representation of an ES256 key *)
@@ -56,6 +66,17 @@ module Credentials_jwt_key_ec_es256 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kid:string ->
+    kty:string ->
+    x:string ->
+    y:string ->
+    alg:string ->
+    crv:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** JSON representation of an ES384 key *)
@@ -71,6 +92,17 @@ module Credentials_jwt_key_ec_es384 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kid:string ->
+    kty:string ->
+    x:string ->
+    y:string ->
+    alg:string ->
+    crv:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Algorithm *)
@@ -103,6 +135,15 @@ module Credentials_jwt_key_oct_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kid:string ->
+    alg:Credentials_jwt_key_oct_request_alg.t ->
+    k:string ->
+    kty:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** JSON representation of a JWKS key for create and PUT requests. *)
@@ -128,6 +169,9 @@ module Credentials_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : keys:Credentials_jwt_key_request.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** JSON representation of a symmetric verification key in API responses (secret material is redacted). *)
@@ -140,6 +184,14 @@ module Credentials_jwt_key_oct_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kid:string ->
+    alg:Credentials_jwt_key_oct_request_alg.t ->
+    kty:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** JSON representation of a JWKS key. *)
@@ -165,6 +217,9 @@ module Credentials : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : keys:Credentials_jwt_key_response.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** JSON representation of a symmetric key for PATCH requests. *)
@@ -179,6 +234,15 @@ module Credentials_jwt_key_oct_patch_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    kid:string ->
+    alg:Credentials_jwt_key_oct_request_alg.t ->
+    ?k:string ->
+    kty:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** JSON representation of a JWKS key for PATCH credentials requests. *)
@@ -205,6 +269,9 @@ module Credentials_patch_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : keys:Credentials_jwt_key_patch_request.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

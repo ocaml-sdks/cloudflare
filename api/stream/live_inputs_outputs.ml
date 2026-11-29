@@ -26,6 +26,8 @@ module Output = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?stream_key ?uid ?url () = { enabled; stream_key; uid; url }
 end
 
 module Create_output_request = struct
@@ -42,6 +44,8 @@ module Create_output_request = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ~stream_key ~url () = { enabled; stream_key; url }
 end
 
 module Update_output_request = struct
@@ -52,9 +56,11 @@ module Update_output_request = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
-let list ~live_input_identifier ~account_id () =
+let list ~account_id ~live_input_identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -70,7 +76,7 @@ let list ~live_input_identifier ~account_id () =
          (Cloudflare_runtime.result_jsont ~zero:[] (Jsont.list Output.jsont)))
     ()
 
-let create ~live_input_identifier ~account_id ~body () =
+let create ~account_id ~live_input_identifier ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -86,7 +92,7 @@ let create ~live_input_identifier ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Output.jsont))
     ()
 
-let update ~output_identifier ~live_input_identifier ~account_id ~body () =
+let update ~account_id ~live_input_identifier ~output_identifier ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -103,7 +109,7 @@ let update ~output_identifier ~live_input_identifier ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Output.jsont))
     ()
 
-let delete ~output_identifier ~live_input_identifier ~account_id () =
+let delete ~account_id ~live_input_identifier ~output_identifier () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

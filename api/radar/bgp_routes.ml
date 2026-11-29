@@ -63,6 +63,21 @@ module Ases_result_asns_item = struct
     |> Jsont.Object.mem "rpkiValid" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.rpki_valid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~cone_size ~country ~ipv4_count ~ipv6_count ~name ~pfxs_count
+      ~rpki_invalid ~rpki_unknown ~rpki_valid () =
+    {
+      asn;
+      cone_size;
+      country;
+      ipv4_count;
+      ipv6_count;
+      name;
+      pfxs_count;
+      rpki_invalid;
+      rpki_unknown;
+      rpki_valid;
+    }
 end
 
 module Ases_result_meta = struct
@@ -79,6 +94,9 @@ module Ases_result_meta = struct
     |> Jsont.Object.mem "totalPeers" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_peers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_time ~query_time ~total_peers () =
+    { data_time; query_time; total_peers }
 end
 
 module Ases_result = struct
@@ -94,6 +112,8 @@ module Ases_result = struct
     |> Jsont.Object.mem "meta" Ases_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asns ~meta () = { asns; meta }
 end
 
 module Ases_sort_by = struct
@@ -166,6 +186,9 @@ module Moas_result_meta = struct
     |> Jsont.Object.mem "total_peers" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_peers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_time ~query_time ~total_peers () =
+    { data_time; query_time; total_peers }
 end
 
 module Moas_result_moas_item_origins_item = struct
@@ -183,6 +206,9 @@ module Moas_result_moas_item_origins_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.rpki_validation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~origin ~peer_count ~rpki_validation () =
+    { origin; peer_count; rpki_validation }
 end
 
 module Moas_result_moas_item = struct
@@ -202,6 +228,8 @@ module Moas_result_moas_item = struct
     |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~origins ~prefix () = { origins; prefix }
 end
 
 module Moas_result = struct
@@ -217,6 +245,8 @@ module Moas_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.moas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~moas () = { meta; moas }
 end
 
 module Pfx2as_result_prefix_origins_item = struct
@@ -241,6 +271,9 @@ module Pfx2as_result_prefix_origins_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.rpki_validation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~origin ~peer_count ~prefix ~rpki_validation () =
+    { origin; peer_count; prefix; rpki_validation }
 end
 
 module Pfx2as_result = struct
@@ -260,6 +293,8 @@ module Pfx2as_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.prefix_origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~prefix_origins () = { meta; prefix_origins }
 end
 
 module Pfx2as_rpki_status = struct
@@ -307,6 +342,9 @@ module Realtime_result_meta_asn_info_item = struct
     |> Jsont.Object.mem "org_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.org_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~as_name ~asn ~country_code ~org_id ~org_name () =
+    { as_name; asn; country_code; org_id; org_name }
 end
 
 module Realtime_result_meta_collectors_item = struct
@@ -360,6 +398,18 @@ module Realtime_result_meta_collectors_item = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.peers_v6_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~collector ~latest_realtime_ts ~latest_rib_ts ~latest_updates_ts
+      ~peers_count ~peers_v4_count ~peers_v6_count () =
+    {
+      collector;
+      latest_realtime_ts;
+      latest_rib_ts;
+      latest_updates_ts;
+      peers_count;
+      peers_v4_count;
+      peers_v6_count;
+    }
 end
 
 module Realtime_result_meta_prefix_origins_item = struct
@@ -398,6 +448,10 @@ module Realtime_result_meta_prefix_origins_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~origin ~prefix ~rpki_validation ~total_peers ~total_visible
+      ~visibility () =
+    { origin; prefix; rpki_validation; total_peers; total_visible; visibility }
 end
 
 module Realtime_result_meta = struct
@@ -434,6 +488,9 @@ module Realtime_result_meta = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.query_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn_info ~collectors ~data_time ~prefix_origins ~query_time () =
+    { asn_info; collectors; data_time; prefix_origins; query_time }
 end
 
 module Realtime_result_routes_item = struct
@@ -464,6 +521,9 @@ module Realtime_result_routes_item = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~as_path ~collector ~communities ~prefix ~timestamp () =
+    { as_path; collector; communities; prefix; timestamp }
 end
 
 module Realtime_result = struct
@@ -483,6 +543,8 @@ module Realtime_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.routes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~routes () = { meta; routes }
 end
 
 module Stats_result_stats = struct
@@ -602,6 +664,33 @@ module Stats_result_stats = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.routes_valid_ipv6)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~distinct_origins ~distinct_origins_ipv4 ~distinct_origins_ipv6
+      ~distinct_prefixes ~distinct_prefixes_ipv4 ~distinct_prefixes_ipv6
+      ~routes_invalid ~routes_invalid_ipv4 ~routes_invalid_ipv6 ~routes_total
+      ~routes_total_ipv4 ~routes_total_ipv6 ~routes_unknown ~routes_unknown_ipv4
+      ~routes_unknown_ipv6 ~routes_valid ~routes_valid_ipv4 ~routes_valid_ipv6
+      () =
+    {
+      distinct_origins;
+      distinct_origins_ipv4;
+      distinct_origins_ipv6;
+      distinct_prefixes;
+      distinct_prefixes_ipv4;
+      distinct_prefixes_ipv6;
+      routes_invalid;
+      routes_invalid_ipv4;
+      routes_invalid_ipv6;
+      routes_total;
+      routes_total_ipv4;
+      routes_total_ipv6;
+      routes_unknown;
+      routes_unknown_ipv4;
+      routes_unknown_ipv6;
+      routes_valid;
+      routes_valid_ipv4;
+      routes_valid_ipv6;
+    }
 end
 
 module Stats_result = struct
@@ -614,6 +703,8 @@ module Stats_result = struct
     |> Jsont.Object.mem "stats" Stats_result_stats.jsont ~enc:(fun (r : t) ->
         r.stats)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~stats () = { meta; stats }
 end
 
 let ases ?location ?limit ?sort_by ?sort_order ?format () =

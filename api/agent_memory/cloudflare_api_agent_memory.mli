@@ -30,6 +30,15 @@ Example: [2025-09-21T14:30:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:string ->
+    name:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to order the results by. *)
@@ -74,6 +83,9 @@ Example: [support-agent]. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create_namespace}. *)
@@ -98,7 +110,19 @@ Example: [2025-09-21T14:30:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:string ->
+    name:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_namespace_result = Create_namespace_result
+(** Response of {!val-get_namespace}. *)
 
 (** Response of {!val-list_profiles}. *)
 module List_profiles_item : sig
@@ -114,6 +138,9 @@ Example: [my-profile]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : created_at:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Author role of the message. *)
@@ -153,6 +180,14 @@ Example: [2025-09-21T14:30:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:string ->
+    role:Ingest_body_messages_item_role.t ->
+    ?timestamp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-ingest}. *)
@@ -168,6 +203,10 @@ Example: [chat-session-42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    messages:Ingest_body_messages_item.t list -> ?session_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Classification of a memory: 'fact', 'event', 'instruction', or 'task'. *)
@@ -220,6 +259,17 @@ Example: [2025-09-21T14:30:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:string ->
+    ?session_id:string ->
+    summary:string ->
+    type_:List_memories_item_type.t ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Memory type for filtering. *)
@@ -276,7 +326,22 @@ Example: [2025-09-21T14:30:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:string ->
+    created_at:string ->
+    id:string ->
+    ?session_id:string ->
+    summary:string ->
+    type_:List_memories_item_type.t ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Delete_memory_result = Get_memory_result
+(** Response of {!val-delete_memory}. *)
 
 (** Verbosity of the synthesized answer. Defaults to 'medium'. *)
 module Recall_body_response_length : sig
@@ -337,6 +402,15 @@ Example: [medium]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    query:string ->
+    ?reference_date:string ->
+    ?response_length:Recall_body_response_length.t ->
+    ?thinking_level:Recall_body_thinking_level.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [candidates] member of {!Recall_result.t}. *)
@@ -362,6 +436,15 @@ Example: [User prefers dark mode in the dashboard.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    score:float ->
+    ?session_id:string ->
+    summary:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-recall}. *)
@@ -381,6 +464,14 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?answer:string ->
+    candidates:Recall_result_candidates_item.t list ->
+    count:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-remember}. *)
@@ -398,7 +489,13 @@ Example: [chat-session-42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : content:string -> ?session_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Remember_result = Get_memory_result
+(** Response of {!val-remember}. *)
 
 (** Request body of {!val-summary}. *)
 module Summary_body : sig
@@ -411,6 +508,9 @@ Example: [chat-session-42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?session_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-summary}. *)
@@ -424,6 +524,9 @@ Example: [Profile context as of 2 January 2025. ðŸ”´ (fact) Prefers dark mode ðŸ
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : summary:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -471,7 +574,7 @@ val get_namespace :
   account_id:string ->
   namespace_name:string ->
   unit ->
-  Create_namespace_result.t Cloudflare_runtime.op
+  Get_namespace_result.t Cloudflare_runtime.op
 (** Get a namespace.
 
 Gets a namespace by name.
@@ -612,7 +715,7 @@ val delete_memory :
   profile_name:string ->
   memory_id:string ->
   unit ->
-  Get_memory_result.t Cloudflare_runtime.op
+  Delete_memory_result.t Cloudflare_runtime.op
 (** Delete a memory.
 
 Deletes a memory by ID. Removes the memory and any source messages linked to it. Returns the deleted memory.
@@ -652,7 +755,7 @@ val remember :
   profile_name:string ->
   body:Remember_body.t ->
   unit ->
-  Get_memory_result.t Cloudflare_runtime.op
+  Remember_result.t Cloudflare_runtime.op
 (** Remember a memory.
 
 Stores a single memory explicitly.

@@ -131,6 +131,20 @@ module Share_resource_object = struct
     |> Jsont.Object.mem "status" Resource_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~id ~meta ~modified ~resource_account_id ~resource_id
+      ~resource_type ~resource_version ~status () =
+    {
+      created;
+      id;
+      meta;
+      modified;
+      resource_account_id;
+      resource_id;
+      resource_type;
+      resource_version;
+      status;
+    }
 end
 
 module Share_status = struct
@@ -274,6 +288,29 @@ module Share_object = struct
     |> Jsont.Object.mem "target_type" Share_target_type.jsont
          ~enc:(fun (r : t) -> r.target_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~account_name ?associated_recipient_count
+      ?associating_recipient_count ~created ?disassociated_recipient_count
+      ?disassociating_recipient_count ~id ?kind ~modified ~name ~organization_id
+      ?resources ~status ?tags ~target_type () =
+    {
+      account_id;
+      account_name;
+      associated_recipient_count;
+      associating_recipient_count;
+      created;
+      disassociated_recipient_count;
+      disassociating_recipient_count;
+      id;
+      kind;
+      modified;
+      name;
+      organization_id;
+      resources;
+      status;
+      tags;
+      target_type;
+    }
 end
 
 module List_order = struct

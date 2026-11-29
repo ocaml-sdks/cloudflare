@@ -18,6 +18,9 @@ module Bulk_delete_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : deleted_count:int -> ?missing_uui_ds:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [relatedEvents] member of {!Bulk_create_body_indicators_item.t}. *)
@@ -29,22 +32,27 @@ module Bulk_create_body_indicators_item_related_events_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dataset_id:string -> event_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Bulk_create_body_indicators_item_tags_item.t}. *)
-module Bulk_create_body_indicators_item_tags_item_2 : sig
+module Bulk_create_body_indicators_item_tags_item_with_value : sig
   type t = { category_name : string option; value : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?category_name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tags] member of {!Bulk_create_body_indicators_item.t}. *)
 module Bulk_create_body_indicators_item_tags_item : sig
   type t =
     | String of string
-    | Bulk_create_body_indicators_item_tags_item_2 of
-        Bulk_create_body_indicators_item_tags_item_2.t
+    | With_value of Bulk_create_body_indicators_item_tags_item_with_value.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -69,6 +77,17 @@ Example: [AMBER]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auto_create_type:bool ->
+    indicator_type:string ->
+    ?related_events:Bulk_create_body_indicators_item_related_events_item.t list ->
+    ?tags:Bulk_create_body_indicators_item_tags_item.t list ->
+    ?tlp:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_create}. *)
@@ -81,6 +100,13 @@ module Bulk_create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auto_create_type:bool ->
+    indicators:Bulk_create_body_indicators_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -101,6 +127,17 @@ Example: [AMBER]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auto_create_type:bool ->
+    indicator_type:string ->
+    ?related_events:Bulk_create_body_indicators_item_related_events_item.t list ->
+    ?tags:Bulk_create_body_indicators_item_tags_item.t list ->
+    ?tlp:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [relatedEvents] member of {!Create_response.t}. *)
@@ -116,6 +153,10 @@ Example: [2024-06-15T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset_id:string -> ?event_date:string -> event_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tags] member of {!Create_response.t}. *)
@@ -130,6 +171,15 @@ module Create_response_tags_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category_id:string ->
+    ?category_name:string ->
+    ?uuid:string ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -157,7 +207,25 @@ Example: [AMBER]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?dataset_id:string ->
+    indicator_type:string ->
+    ?related_events:Create_response_related_events_item.t list ->
+    ?related_events_has_more:bool ->
+    ?tags:Create_response_tags_item.t list ->
+    ?tlp:string ->
+    updated_at:string ->
+    uuid:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_response = Create_response
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -175,7 +243,20 @@ Example: [RED]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?indicator_type:string ->
+    ?related_events:Bulk_create_body_indicators_item_related_events_item.t list ->
+    ?tags:Bulk_create_body_indicators_item_tags_item.t list ->
+    ?tlp:string ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_response = Create_response
+(** Response of {!val-update}. *)
 
 (** Type of the [complete] member of {!List_response_properties_completeness_properties.t}. *)
 module List_response_properties_completeness_properties_complete : sig
@@ -183,6 +264,9 @@ module List_response_properties_completeness_properties_complete : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [items] member of {!List_response_properties_completeness_properties_failed_datasets.t}. *)
@@ -191,6 +275,9 @@ module List_response_properties_completeness_properties_failed_datasets_items : 
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [failedDatasets] member of {!List_response_properties_completeness_properties.t}. *)
@@ -203,6 +290,14 @@ module List_response_properties_completeness_properties_failed_datasets : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    items:
+      List_response_properties_completeness_properties_failed_datasets_items.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [datasetId] member of {!List_response_properties_completeness_properties_failed_shards_items_properties.t}. *)
@@ -212,6 +307,9 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!List_response_properties_completeness_properties_failed_shards_items.t}. *)
@@ -228,6 +326,17 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset_id:
+      List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id
+      .t ->
+    shard_id:
+      List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [items] member of {!List_response_properties_completeness_properties_failed_shards.t}. *)
@@ -241,6 +350,15 @@ module List_response_properties_completeness_properties_failed_shards_items : si
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    properties:
+      List_response_properties_completeness_properties_failed_shards_items_properties
+      .t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [failedShards] member of {!List_response_properties_completeness_properties.t}. *)
@@ -253,6 +371,13 @@ module List_response_properties_completeness_properties_failed_shards : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    items:List_response_properties_completeness_properties_failed_shards_items.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!List_response_properties_completeness.t}. *)
@@ -269,6 +394,17 @@ module List_response_properties_completeness_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    complete:List_response_properties_completeness_properties_complete.t ->
+    failed_datasets:
+      List_response_properties_completeness_properties_failed_datasets.t ->
+    failed_shards:
+      List_response_properties_completeness_properties_failed_shards.t ->
+    warnings:List_response_properties_completeness_properties_failed_datasets.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [completeness] member of {!List_response_properties.t}. *)
@@ -280,6 +416,13 @@ module List_response_properties_completeness : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    properties:List_response_properties_completeness_properties.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [sources] member of {!List_response_properties_indicators_items.t}. *)
@@ -294,6 +437,15 @@ module List_response_properties_indicators_items_sources_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    resource_id:string ->
+    resource_type:string ->
+    system:string ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [items] member of {!List_response_properties_indicators.t}. *)
@@ -323,6 +475,22 @@ Example: [AMBER]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?dataset_id:string ->
+    indicator_type:string ->
+    ?related_events:Create_response_related_events_item.t list ->
+    ?related_events_has_more:bool ->
+    sources:List_response_properties_indicators_items_sources_item.t list ->
+    ?tags:Create_response_tags_item.t list ->
+    ?tlp:string ->
+    updated_at:string ->
+    uuid:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [indicators] member of {!List_response_properties.t}. *)
@@ -334,6 +502,13 @@ module List_response_properties_indicators : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    items:List_response_properties_indicators_items.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [count] member of {!List_response_properties_pagination_properties.t}. *)
@@ -342,6 +517,9 @@ module List_response_properties_pagination_properties_count : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cursor] member of {!List_response_properties_pagination_properties.t}. *)
@@ -354,6 +532,9 @@ module List_response_properties_pagination_properties_cursor : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> nullable:bool -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [has_more] member of {!List_response_properties_pagination_properties.t}. *)
@@ -366,6 +547,9 @@ module List_response_properties_pagination_properties_has_more : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [total_count] member of {!List_response_properties_pagination_properties.t}. *)
@@ -379,6 +563,9 @@ module List_response_properties_pagination_properties_total_count : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> nullable:bool -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [total_count_is_exact] member of {!List_response_properties_pagination_properties.t}. *)
@@ -391,6 +578,9 @@ module List_response_properties_pagination_properties_total_count_is_exact : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!List_response_properties_pagination.t}. *)
@@ -408,6 +598,19 @@ module List_response_properties_pagination_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:List_response_properties_pagination_properties_count.t ->
+    cursor:List_response_properties_pagination_properties_cursor.t ->
+    has_more:List_response_properties_pagination_properties_has_more.t ->
+    page:List_response_properties_pagination_properties_count.t ->
+    per_page:List_response_properties_pagination_properties_count.t ->
+    total_count:List_response_properties_pagination_properties_total_count.t ->
+    total_count_is_exact:
+      List_response_properties_pagination_properties_total_count_is_exact.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [pagination] member of {!List_response_properties.t}. *)
@@ -419,6 +622,13 @@ module List_response_properties_pagination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    properties:List_response_properties_pagination_properties.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!List_response.t}. *)
@@ -431,6 +641,14 @@ module List_response_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    completeness:List_response_properties_completeness.t ->
+    indicators:List_response_properties_indicators.t ->
+    pagination:List_response_properties_pagination.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -442,6 +660,9 @@ module List_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : properties:List_response_properties.t -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The indicator field to search on. Allowed: value, indicatorType, uuid. *)
@@ -517,6 +738,14 @@ Example: [contains]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:List_search_item_field.t ->
+    op:List_search_item_op.t ->
+    value:List_search_item_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Tag mirror field to filter on. Allowed: value, categoryId, actorCategory, aliasGroupNames, attributionConfidence, attributionOrganization, motive, opsecLevel, originCountryISO, sophisticationLevel, priority, analyticPriority. Filters operate against the per-dataset IndicatorTag mirror (which is kept in sync with the Tags SoT by the tag-propagation workflow). *)
@@ -625,6 +854,14 @@ Example: [originCountryISO]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:List_tag_search_item_field.t ->
+    op:List_tag_search_item_op.t ->
+    ?value:List_tag_search_item_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Output format for indicator data. 'json' returns the default format, 'stix2' returns STIX 2.1 Indicator SDOs, 'taxii' returns a TAXII 2.1 Envelope with Content-Type application/taxii+json;version=2.1. *)
@@ -710,7 +947,7 @@ val get :
   dataset_id:string ->
   indicator_id:string ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Get_response.t Cloudflare_runtime.op
 (** Get an indicator.
 
 Returns an indicator by its UUID.
@@ -731,7 +968,7 @@ val update :
   indicator_id:string ->
   body:Update_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update an indicator.
 
 Updates the given fields of an indicator and leaves the other fields unchanged.

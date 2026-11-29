@@ -12,6 +12,8 @@ module Dns_settings_account_response_internal_dns = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.reference_zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~reference_zone_id () = { reference_zone_id }
 end
 
 module Dns_settings_account_response_soa = struct
@@ -44,6 +46,9 @@ module Dns_settings_account_response_soa = struct
     |> Jsont.Object.mem "ttl" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~expire ~min_ttl ?mname ~refresh ~retry ~rname ~ttl () =
+    { expire; min_ttl; mname; refresh; retry; rname; ttl }
 end
 
 module Zone_mode = struct
@@ -105,6 +110,8 @@ module Dns_settings_account_response_nameservers = struct
          Dns_settings_account_response_nameservers_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Dns_settings_account_response = struct
@@ -163,6 +170,19 @@ module Dns_settings_account_response = struct
          Dns_settings_account_response_nameservers.jsont ~enc:(fun (r : t) ->
            r.nameservers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~flatten_all_cnames ~internal_dns ~multi_provider ~ns_ttl
+      ~secondary_overrides ~soa ~zone_mode ~nameservers () =
+    {
+      flatten_all_cnames;
+      internal_dns;
+      multi_provider;
+      ns_ttl;
+      secondary_overrides;
+      soa;
+      zone_mode;
+      nameservers;
+    }
 end
 
 module Account_settings = struct
@@ -181,6 +201,9 @@ module Account_settings = struct
     |> Jsont.Object.mem "zone_defaults" Dns_settings_account_response.jsont
          ~enc:(fun (r : t) -> r.zone_defaults)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enforce_dns_only ~zone_defaults () =
+    { enforce_dns_only; zone_defaults }
 end
 
 module Get_account_or_zone = struct
@@ -211,6 +234,8 @@ module Internal_dns_base = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reference_zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?reference_zone_id () = { reference_zone_id }
 end
 
 module Soa_base = struct
@@ -250,6 +275,9 @@ module Soa_base = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expire ?min_ttl ?mname ?refresh ?retry ?rname ?ttl () =
+    { expire; min_ttl; mname; refresh; retry; rname; ttl }
 end
 
 module Dns_settings_account_patch_nameservers = struct
@@ -263,6 +291,8 @@ module Dns_settings_account_patch_nameservers = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?type_ () = { type_ }
 end
 
 module Dns_settings_account_patch = struct
@@ -325,6 +355,19 @@ module Dns_settings_account_patch = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.nameservers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?flatten_all_cnames ?internal_dns ?multi_provider ?ns_ttl
+      ?secondary_overrides ?soa ?zone_mode ?nameservers () =
+    {
+      flatten_all_cnames;
+      internal_dns;
+      multi_provider;
+      ns_ttl;
+      secondary_overrides;
+      soa;
+      zone_mode;
+      nameservers;
+    }
 end
 
 module Account_settings_patch = struct
@@ -345,6 +388,9 @@ module Account_settings_patch = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_defaults)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enforce_dns_only ?zone_defaults () =
+    { enforce_dns_only; zone_defaults }
 end
 
 let get ~account_or_zone ~account_or_zone_id () =

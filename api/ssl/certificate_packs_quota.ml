@@ -14,6 +14,8 @@ module Quota = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.used)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allocated ?used () = { allocated; used }
 end
 
 module Get_result = struct
@@ -25,6 +27,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advanced)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?advanced () = { advanced }
 end
 
 let get ~zone_id () =

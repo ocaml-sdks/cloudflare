@@ -23,6 +23,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : access_application_id:string -> zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response for api_gateway_operation resources *)
@@ -36,6 +39,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response for custom_certificate resources *)
@@ -49,6 +55,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response for custom_hostname resources *)
@@ -62,6 +71,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response for dns_record resources *)
@@ -75,6 +87,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response for healthcheck resources *)
@@ -88,6 +103,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response for load_balancer resources *)
@@ -101,6 +119,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response for managed_client_certificate resources *)
@@ -114,6 +135,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Read-only routing metadata resolved from EWC using the account and immutable namespace Worker ID. Returned only by tagged-resource lists requested with include_navigation=true. Omitted when lookup is unavailable or the child has been deleted. Never supplied on tag writes or stored as extra_data. *)
@@ -126,6 +150,14 @@ module Namespace_worker_navigation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    namespace_id:string ->
+    namespace_name:string ->
+    script_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response for namespace_worker resources *)
@@ -137,6 +169,9 @@ module Tagged_resource_object_namespace_worker : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?navigation:Namespace_worker_navigation.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response for worker_route resources *)
@@ -150,6 +185,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response for worker_version resources *)
@@ -163,6 +201,9 @@ Example: [3f72a691-44b3-4c11-8642-c18a88ddaa5e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : worker_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response for zone resources *)
@@ -176,6 +217,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response for zone_ruleset resources *)
@@ -189,6 +233,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -281,6 +328,17 @@ Example: [2024-01-15T10:30:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    id:string ->
+    name:string ->
+    tags:string Cloudflare_runtime.String_map.t ->
+    ?tags_updated_at:string ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get}. *)
@@ -377,6 +435,15 @@ Example: [3f72a691-44b3-4c11-8642-c18a88ddaa5e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    resource_id:string ->
+    resource_type:string ->
+    worker_id:string ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Enum for base account-level resource types (those with no extra required fields). *)
@@ -451,6 +518,14 @@ Example: [worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    resource_id:string ->
+    resource_type:Account_resource_type_base_enum.t ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body schema for setting tags on account-level resources. *)

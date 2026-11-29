@@ -29,6 +29,9 @@ module Get_by_path_response = struct
     |> Jsont.Object.mem "tlp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~created ~data ~id ~source ~tlp () =
+    { account_id; created; data; id; source; tlp }
 end
 
 module Get_response = struct
@@ -57,6 +60,9 @@ module Get_response = struct
     |> Jsont.Object.mem "tlp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~created ~data ~id ~source ~tlp () =
+    { account_id; created; data; id; source; tlp }
 end
 
 module Replace_body = struct
@@ -79,6 +85,8 @@ module Replace_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?data ?source ?tlp () = { data; source; tlp }
 end
 
 module Replace_response = struct
@@ -90,9 +98,14 @@ module Replace_response = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~id () = { data; id }
 end
 
-let get_by_path ~account_id ~event_id ~dataset_id () =
+module Update_body = Replace_body
+module Update_response = Replace_response
+
+let get_by_path ~account_id ~dataset_id ~event_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -147,5 +160,5 @@ let update ~account_id ~event_id ~raw_id ~body () =
            "/raw/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id raw_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Replace_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()

@@ -100,6 +100,9 @@ module Inspect_error = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ?details ~domain ~message () =
+    { code; details; domain; message }
 end
 
 module rec Spf_component_rec : sig
@@ -189,12 +192,18 @@ module Spf_component = struct
   include Spf_component_rec
 
   let jsont = Lazy.force self
+
+  let make ~lookup_count ?nested ~result ~type_ ~value () =
+    { lookup_count; nested; result; type_; value }
 end
 
 module Spf_tree = struct
   include Spf_tree_rec
 
   let jsont = Lazy.force self
+
+  let make ~components ~domain ?errors ~record ~total_lookups () =
+    { components; domain; errors; record; total_lookups }
 end
 
 let inspect ~zone_id ~id () =

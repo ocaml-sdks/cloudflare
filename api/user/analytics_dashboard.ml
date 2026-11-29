@@ -18,6 +18,8 @@ module User_period_bandwidth = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uncached)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?all ?cached ?uncached () = { all; cached; uncached }
 end
 
 module User_period_requests = struct
@@ -29,6 +31,8 @@ module User_period_requests = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.all)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?all () = { all }
 end
 
 module Since = struct
@@ -99,6 +103,9 @@ module User_period = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bandwidth ?requests ?since ?until () =
+    { bandwidth; requests; since; until }
 end
 
 module User_zone = struct
@@ -122,6 +129,8 @@ module User_zone = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?timeseries ?totals ?zone_id () = { timeseries; totals; zone_id }
 end
 
 let get ?since ?until ?continuous () =

@@ -43,6 +43,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?certificate_authority:Certificate_authority_3.t ->
+    ?enabled:bool ->
+    ?validity_period:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -60,7 +68,17 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?certificate_authority:Certificate_authority_3.t ->
+    enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -83,7 +101,7 @@ val edit :
   zone_id:string ->
   body:Edit_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Enable or Disable Total TLS.
 
 Set Total TLS Settings or disable the feature for a Zone.

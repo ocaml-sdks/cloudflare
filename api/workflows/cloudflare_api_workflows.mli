@@ -32,6 +32,9 @@ module List_item_schedules_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : cron:string -> next_instance:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -54,6 +57,22 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    class_name:string ->
+    created_on:string ->
+    id:string ->
+    instances:float Cloudflare_runtime.String_map.t ->
+    ?jurisdiction:List_item_jurisdiction.t ->
+    modified_on:string ->
+    name:string ->
+    ?schedules:List_item_schedules_item.t list ->
+    ?script_deleted:bool ->
+    script_name:string ->
+    ?triggered_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -76,6 +95,22 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    class_name:string ->
+    created_on:string ->
+    id:string ->
+    instances:float Cloudflare_runtime.String_map.t ->
+    ?jurisdiction:List_item_jurisdiction.t ->
+    modified_on:string ->
+    name:string ->
+    ?schedules:List_item_schedules_item.t list ->
+    ?script_deleted:bool ->
+    script_name:string ->
+    ?triggered_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [concurrency] member of {!Update_body.t}. *)
@@ -87,6 +122,9 @@ module Update_body_concurrency : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?limit:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the duration in milliseconds or as a string like '5 minutes'. *)
@@ -111,6 +149,13 @@ module Update_body_default_retention : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error_retention:Update_body_default_retention_error_retention.t ->
+    ?success_retention:Update_body_default_retention_error_retention.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Jurisdiction where instances of this workflow run and store data. Can only be set when the workflow is created and cannot be changed afterwards; omit it to keep the existing jurisdiction. *)
@@ -137,6 +182,9 @@ module Update_body_limits : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?steps:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [schedules] member of {!Update_body.t}. *)
@@ -145,6 +193,9 @@ module Update_body_schedules_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : cron:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -163,6 +214,18 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    class_name:string ->
+    ?concurrency:Update_body_concurrency.t ->
+    ?default_retention:Update_body_default_retention.t ->
+    ?jurisdiction:Update_body_jurisdiction.t ->
+    ?limits:Update_body_limits.t ->
+    ?schedules:Update_body_schedules_item.t list ->
+    script_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -184,6 +247,22 @@ module Update_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    class_name:string ->
+    created_on:string ->
+    id:string ->
+    is_deleted:float ->
+    ?jurisdiction:List_item_jurisdiction.t ->
+    modified_on:string ->
+    name:string ->
+    script_name:string ->
+    terminator_running:float ->
+    ?triggered_on:string ->
+    version_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -192,6 +271,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:string -> ?success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -218,8 +300,8 @@ Lists all workflows configured for the account.
 @param search Allows filtering workflows` name. *)
 
 val get :
-  workflow_name:string ->
   account_id:string ->
+  workflow_name:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get Workflow details.
@@ -233,8 +315,8 @@ Retrieves configuration and metadata for a specific workflow.
 {b Plans:} business, enterprise, free, pro. *)
 
 val update :
-  workflow_name:string ->
   account_id:string ->
+  workflow_name:string ->
   body:Update_body.t ->
   unit ->
   Update_result.t Cloudflare_runtime.op
@@ -249,8 +331,8 @@ Creates a new workflow or updates an existing workflow definition.
 {b Plans:} business, enterprise, free, pro. *)
 
 val delete :
-  workflow_name:string ->
   account_id:string ->
+  workflow_name:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Deletes a Workflow.

@@ -96,6 +96,29 @@ Example: [random]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?custom_page_html:string ->
+    ?description:string ->
+    ?disable_session_renewal:bool ->
+    ?event_end_time:string ->
+    ?event_start_time:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?new_users_per_minute:int64 ->
+    ?prequeue_start_time:string ->
+    ?queueing_method:string ->
+    ?session_duration:int ->
+    ?shuffle_at_event_start:bool ->
+    ?suspended:bool ->
+    ?total_active_users:int64 ->
+    ?turnstile_action:Event_turnstile_action.t ->
+    ?turnstile_mode:Event_turnstile_mode.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -147,6 +170,26 @@ Example: [random]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?custom_page_html:string ->
+    ?description:string ->
+    ?disable_session_renewal:bool ->
+    event_end_time:string ->
+    event_start_time:string ->
+    name:string ->
+    ?new_users_per_minute:int64 ->
+    ?prequeue_start_time:string ->
+    ?queueing_method:string ->
+    ?session_duration:int ->
+    ?shuffle_at_event_start:bool ->
+    ?suspended:bool ->
+    ?total_active_users:int64 ->
+    ?turnstile_action:Event_turnstile_action.t ->
+    ?turnstile_mode:Event_turnstile_mode.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -157,6 +200,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -164,8 +210,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
   ?page:float ->
   ?per_page:float ->
   unit ->
@@ -187,8 +233,8 @@ Lists events for a waiting room.
 @param per_page Maximum number of results per page. Must be a multiple of 5. *)
 
 val create :
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
   body:Query_event.t ->
   unit ->
   Event_result.t Cloudflare_runtime.op
@@ -203,9 +249,9 @@ Only available for the Waiting Room Advanced subscription. Creates an event for 
 @param zone_id Identifier. *)
 
 val get :
-  event_id:string ->
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
+  event_id:string ->
   unit ->
   Event_result.t Cloudflare_runtime.op
 (** Event details.
@@ -221,9 +267,9 @@ Fetches a single configured event for a waiting room.
 @param zone_id Identifier. *)
 
 val update :
-  event_id:string ->
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
+  event_id:string ->
   body:Query_event.t ->
   unit ->
   Event_result.t Cloudflare_runtime.op
@@ -240,9 +286,9 @@ Updates a configured event for a waiting room.
 @param zone_id Identifier. *)
 
 val edit :
-  event_id:string ->
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
+  event_id:string ->
   body:Query_event.t ->
   unit ->
   Event_result.t Cloudflare_runtime.op
@@ -259,9 +305,9 @@ Patches a configured event for a waiting room.
 @param zone_id Identifier. *)
 
 val delete :
-  event_id:string ->
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
+  event_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete event.

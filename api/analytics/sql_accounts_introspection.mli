@@ -20,6 +20,9 @@ Example: [String]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data_type:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [columns] member of {!Introspection_dataset.t}. *)
@@ -39,6 +42,15 @@ Example: [clientRequestPath]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_type:string ->
+    description:string ->
+    hidden:bool ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [custom_attributes] member of {!Introspection_dataset.t}. *)
@@ -53,6 +65,9 @@ Example: [String]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data_type:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether the dataset is enabled for the whole account or for a single zone. *)
@@ -85,6 +100,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : scope:Dataset_availability_scope.t -> ?zone:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether the dataset is sampled. [unsampled] means every row is recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. *)
@@ -113,6 +131,9 @@ module Introspection_dataset_kind_events : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : sampling:Introspection_sampling.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Row-per-log dataset intended for record retrieval. *)
@@ -124,6 +145,9 @@ module Introspection_dataset_kind_logs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : sampling:Introspection_sampling.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Snapshot/state dataset. Only [valid_aggregations] are valid aggregations for this dataset. *)
@@ -139,6 +163,13 @@ module Introspection_dataset_kind_states : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    sampling:Introspection_sampling.t ->
+    valid_aggregations:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** What kind of dataset this is. Determines aggregation rules and sampling behavior. Exactly one of [events], [states], or [logs] is present. *)
@@ -156,6 +187,15 @@ module Introspection_dataset_kind : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?availability:Dataset_availability.t list ->
+    ?events:Introspection_dataset_kind_events.t ->
+    ?logs:Introspection_dataset_kind_logs.t ->
+    ?states:Introspection_dataset_kind_states.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [datasets] member of {!Introspection_response.t}. *)
@@ -188,6 +228,20 @@ Example: [HTTP Requests]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attributes:Attribute.t list ->
+    category:string ->
+    ?columns:Introspection_column.t list ->
+    ?custom_attributes:Custom_attribute.t list ->
+    description:string ->
+    hidden:bool ->
+    kind:Introspection_dataset_kind.t ->
+    name:string ->
+    title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -199,6 +253,9 @@ module Introspection_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : datasets:Introspection_dataset.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

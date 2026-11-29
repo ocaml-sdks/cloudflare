@@ -94,6 +94,25 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?algorithm:string ->
+    ?digest:string ->
+    ?digest_algorithm:string ->
+    ?digest_type:string ->
+    ?dnssec_multi_signer:bool ->
+    ?dnssec_presigned:bool ->
+    ?dnssec_use_nsec3:bool ->
+    ?ds:string ->
+    ?flags:float ->
+    ?key_tag:float ->
+    ?key_type:string ->
+    ?modified_on:string ->
+    ?public_key:string ->
+    ?status:Status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of DNSSEC, based on user-desired state and presence of necessary records. *)
@@ -142,6 +161,15 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dnssec_multi_signer:bool ->
+    ?dnssec_presigned:bool ->
+    ?dnssec_use_nsec3:bool ->
+    ?status:Edit_body_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

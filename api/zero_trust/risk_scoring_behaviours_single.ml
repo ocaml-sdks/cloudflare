@@ -48,6 +48,9 @@ module Behavior = struct
     |> Jsont.Object.mem "risk_level" Risk_level.jsont ~enc:(fun (r : t) ->
         r.risk_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~enabled ~name ~points ~risk_level () =
+    { description; enabled; name; points; risk_level }
 end
 
 module Get_behavior_id = struct
@@ -137,6 +140,8 @@ module Update_behavior = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risk_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ?points ?risk_level () = { enabled; points; risk_level }
 end
 
 let get ~account_id ~behavior_id () =

@@ -13,6 +13,8 @@ module Summary_result_meta_domain_categories_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Summary_result_meta_normalization = struct
@@ -65,6 +67,8 @@ module Summary_result_meta_units_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Summary_result_meta = struct
@@ -121,6 +125,18 @@ module Summary_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~date ~domain_categories ~last_updated ~normalization
+      ~successful_domains ~total_domains ~units () =
+    {
+      date;
+      domain_categories;
+      last_updated;
+      normalization;
+      successful_domains;
+      total_domains;
+      units;
+    }
 end
 
 module Summary_result = struct
@@ -140,6 +156,8 @@ module Summary_result = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 module Summary_format = struct

@@ -14,7 +14,7 @@ module List_metadata = struct
   let jsont = Jsont.json
 end
 
-let get ~key_name ~namespace_id ~account_id () =
+let get ~account_id ~namespace_id ~key_name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

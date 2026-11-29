@@ -31,6 +31,9 @@ module Unsubscribe_email = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?email ?id ?name ?token () =
+    { account_id; email; id; name; token }
 end
 
 module Unsubscribe_email_post = struct
@@ -53,6 +56,8 @@ module Unsubscribe_email_post = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?email ?id () = { account_id; email; id }
 end
 
 let details ~account_id ~policy_id ~email ~token () =

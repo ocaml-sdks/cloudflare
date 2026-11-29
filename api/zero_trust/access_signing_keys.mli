@@ -27,6 +27,14 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?days_until_next_rotation:float ->
+    ?key_rotation_interval_days:float ->
+    ?last_key_rotation_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -40,6 +48,9 @@ Example: [30]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key_rotation_interval_days:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

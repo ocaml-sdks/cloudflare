@@ -23,6 +23,19 @@ module Organization_flags : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_creation:string ->
+    account_creation_applies_tenant_defaults:string ->
+    account_deletion:string ->
+    account_migration:string ->
+    account_mobility:string ->
+    enterprise_capability:string ->
+    member_management:string ->
+    sub_org_creation:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Organization.t}. *)
@@ -39,6 +52,16 @@ module Organization_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?are_child_accounts_accessible_by_org_members:bool ->
+    ?hierarchy_tags:string list ->
+    ?managed_by:string ->
+    ?tenant_flags:Organization_flags.t ->
+    ?tenant_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [parent] member of {!Organization.t}. *)
@@ -50,6 +73,9 @@ module Organization_parent : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [profile] member of {!Organization.t}. *)
@@ -64,6 +90,16 @@ module Profile : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    business_address:string ->
+    business_email:string ->
+    business_name:string ->
+    business_phone:string ->
+    external_metadata:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** References an Organization in the Cloudflare data model. *)
@@ -79,6 +115,17 @@ module Organization : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?create_time:string ->
+    ?id:string ->
+    meta:Organization_meta.t ->
+    name:string ->
+    ?parent:Organization_parent.t ->
+    ?profile:Profile.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [direction] parameter of {!val-list}. *)
@@ -104,6 +151,9 @@ module Create_organization_request_parent : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is ignored. *)
@@ -118,6 +168,16 @@ module Create_organization_profile_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?business_address:string ->
+    ?business_email:string ->
+    ?business_name:string ->
+    ?business_phone:string ->
+    ?external_metadata:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -131,6 +191,14 @@ module Create_organization_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?parent:Create_organization_request_parent.t ->
+    ?profile:Create_organization_profile_request.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -146,6 +214,9 @@ Example: [a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?parent_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -154,6 +225,9 @@ module Delete_organization_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

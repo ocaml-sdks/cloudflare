@@ -15,6 +15,8 @@ module Update_body_certificates_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?priority () = { id; priority }
 end
 
 module Update_body = struct
@@ -28,6 +30,8 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.certificates)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificates () = { certificates }
 end
 
 module Bundle_method = struct
@@ -78,6 +82,8 @@ module Geo_restrictions = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?label () = { label }
 end
 
 module Status_2 = struct
@@ -109,6 +115,8 @@ module Keyless_tunnel = struct
     |> Jsont.Object.mem "vnet_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.vnet_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~private_ip ~vnet_id () = { private_ip; vnet_id }
 end
 
 module Keyless_certificate = struct
@@ -176,6 +184,22 @@ module Keyless_certificate = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_on = "") ?(enabled = false) ~host ?(id = "")
+      ?(modified_on = "") ?(name = "") ?(permissions = []) ~port ~status ?tunnel
+      () =
+    {
+      created_on;
+      enabled;
+      host;
+      id;
+      modified_on;
+      name;
+      permissions;
+      port;
+      status;
+      tunnel;
+    }
 end
 
 module Status = struct
@@ -308,6 +332,27 @@ module Custom_certificate = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bundle_method ?custom_csr_id ?expires_on ?geo_restrictions ?hosts
+      ?(id = "") ?issuer ?keyless_server ?modified_on ?policy_restrictions
+      ?priority ?signature ?status ?uploaded_on ~zone_id () =
+    {
+      bundle_method;
+      custom_csr_id;
+      expires_on;
+      geo_restrictions;
+      hosts;
+      id;
+      issuer;
+      keyless_server;
+      modified_on;
+      policy_restrictions;
+      priority;
+      signature;
+      status;
+      uploaded_on;
+      zone_id;
+    }
 end
 
 let update ~zone_id ~body () =

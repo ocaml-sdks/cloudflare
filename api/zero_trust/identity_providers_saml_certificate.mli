@@ -29,6 +29,15 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    is_current:bool ->
+    not_after:string ->
+    public_certificate:string ->
+    uid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A SAML encryption certificate set containing current and optionally previous certificates for encryption key rotation. *)
@@ -54,6 +63,16 @@ Example: [2026-05-07T19:16:19.821162Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?current_certificate:Saml_certificate.t ->
+    ?previous_certificate:Jsont.json ->
+    uid:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

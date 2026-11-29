@@ -14,6 +14,9 @@ module Integration_v2_list_item_auth_method : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : display_name:string -> id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [groups] member of {!Selected_git_lab_integration_configuration.t}. *)
@@ -27,6 +30,9 @@ module Selected_git_lab_resource : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : display_name:string -> id:string -> path:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Selected GitLab groups and projects returned by the API. *)
@@ -40,6 +46,13 @@ module Selected_git_lab_integration_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    groups:Selected_git_lab_resource.t list ->
+    projects:Selected_git_lab_resource.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Vendor-specific integration configuration returned by the API. *)
@@ -51,6 +64,9 @@ module Integration_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?gitlab:Selected_git_lab_integration_configuration.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Serializer for v2 integration list responses. *)
@@ -72,6 +88,21 @@ module Integration_v2_list_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?application:string Cloudflare_runtime.String_map.t ->
+    ?auth_method:Integration_v2_list_item_auth_method.t ->
+    config:Integration_config.t ->
+    ?created:string ->
+    ?id:string ->
+    ?is_paused:bool ->
+    ?name:string ->
+    status:string ->
+    ?updated:string ->
+    ?use_cases:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [direction] parameter of {!val-list}. *)
@@ -236,6 +267,18 @@ module Integration_v2_create_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    application:Integration_v2_create_request_application.t ->
+    ?auth_method:string ->
+    credentials:Jsont.json ->
+    ?dlp_profiles:string list ->
+    name:string ->
+    ?permissions:string list ->
+    use_cases:Integration_v2_create_request_use_cases_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Authorization link for the integration. *)
@@ -244,6 +287,9 @@ module Integration_v2_detail_authorization_link : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?components:Jsont.json -> ?link:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Serializer for v2 integration detail response with use cases. *)
@@ -273,6 +319,26 @@ module Integration_v2_detail : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?application:string Cloudflare_runtime.String_map.t ->
+    ?auth_method:string Cloudflare_runtime.String_map.t ->
+    ?authorization_link:Integration_v2_detail_authorization_link.t ->
+    config:Integration_config.t ->
+    ?created:string ->
+    ?credentials_expiry:string ->
+    ?dlp_profiles:string list ->
+    ?health_details:Jsont.json list ->
+    ?id:string ->
+    ?is_paused:bool ->
+    ?last_hydrated:string ->
+    ?name:string ->
+    status:string ->
+    ?updated:string ->
+    ?use_cases:Jsont.json list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Selected GitLab groups and projects. *)
@@ -286,6 +352,9 @@ module Git_lab_integration_configuration_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?group_ids:string list -> ?project_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Vendor-specific integration configuration accepted during updates. *)
@@ -297,6 +366,9 @@ module Update_integration_config_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?gitlab:Git_lab_integration_configuration_request.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Serializer for v2 integration PATCH requests. *)
@@ -317,6 +389,17 @@ module Patched_update_integration_v2_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:Update_integration_config_request.t ->
+    ?credentials:Jsont.json ->
+    ?dlp_profiles:string list ->
+    ?name:string ->
+    ?permissions:string list ->
+    ?use_cases:Integration_v2_create_request_use_cases_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

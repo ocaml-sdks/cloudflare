@@ -43,6 +43,16 @@ module Netflow_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sampling_rate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?active_timeout ~collector_ip ?collector_port ?inactive_timeout
+      ?sampling_rate () =
+    {
+      active_timeout;
+      collector_ip;
+      collector_port;
+      inactive_timeout;
+      sampling_rate;
+    }
 end
 
 module Netflow_config_request = struct
@@ -86,6 +96,16 @@ module Netflow_config_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sampling_rate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?active_timeout ?collector_ip ?collector_port ?inactive_timeout
+      ?sampling_rate () =
+    {
+      active_timeout;
+      collector_ip;
+      collector_port;
+      inactive_timeout;
+      sampling_rate;
+    }
 end
 
 let get ~account_id ~site_id () =

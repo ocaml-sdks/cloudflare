@@ -22,6 +22,9 @@ module Snippet = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.snippet_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ?modified_on ~snippet_name () =
+    { created_on; modified_on; snippet_name }
 end
 
 module Update_body_metadata = struct
@@ -34,6 +37,8 @@ module Update_body_metadata = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.main_module)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~main_module () = { main_module }
 end
 
 module Update_body = struct
@@ -51,6 +56,8 @@ module Update_body = struct
         ];
         r.files;
       ]
+
+  let make ~metadata ?(files = []) () = { metadata; files }
 end
 
 let list ~zone_id ?page ?per_page () =

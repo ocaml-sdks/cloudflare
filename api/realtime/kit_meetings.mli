@@ -79,6 +79,14 @@ module Summarization_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?summary_type:Summarization_config_summary_type.t ->
+    ?text_format:Summarization_config_text_format.t ->
+    ?word_limit:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the language code for transcription to ensure accurate results. If omitted, the language is auto-detected for post-meeting (Whisper) transcription. *)
@@ -119,6 +127,14 @@ module Transcription_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?keywords:string list ->
+    ?language:Transcription_config_language.t ->
+    ?profanity_filter:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The AI Config allows you to customize the behavior of meeting transcriptions and summaries *)
@@ -131,6 +147,13 @@ module Ai_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?summarization:Summarization_config.t ->
+    ?transcription:Transcription_config.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Audio signal pathway within an audio file that carries a specific sound source. *)
@@ -180,6 +203,14 @@ module Audio_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?channel:Audio_config_channel.t ->
+    ?codec:Audio_config_codec.t ->
+    ?export_file:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [live_streaming_config] member of {!Recording_config.t}. *)
@@ -193,6 +224,9 @@ Example: [rtmp://a.rtmp.youtube.com/live2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rtmp_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [realtimekit_bucket_config] member of {!Recording_config.t}. *)
@@ -204,6 +238,9 @@ module Realtimekit_bucket_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Storage_config.t}. *)
@@ -212,10 +249,13 @@ module Storage_config_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Storage_config.t}. *)
-module Storage_config_2 : sig
+module Storage_config_with_secret : sig
   type t = {
     access_key : string;
     region : string;
@@ -225,6 +265,15 @@ module Storage_config_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    access_key:string ->
+    region:string ->
+    secret:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Storage_config_3.t}. *)
@@ -254,6 +303,14 @@ module Storage_config_3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    access_key:string ->
+    region:string ->
+    ?type_:Storage_config_3_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Storage_config.t}. *)
@@ -274,6 +331,15 @@ module Storage_config_4 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    access_key:string ->
+    region:string ->
+    ?type_:string ->
+    auth_method:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Storage_config.t}. *)
@@ -282,13 +348,16 @@ module Storage_config_5 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [storage_config] member of {!Recording_config.t}. *)
 module Storage_config : sig
   type t =
     | Storage_config_1 of Storage_config_1.t
-    | Storage_config_2 of Storage_config_2.t
+    | With_secret of Storage_config_with_secret.t
     | Storage_config_3 of Storage_config_3.t
     | Storage_config_4 of Storage_config_4.t
     | Storage_config_5 of Storage_config_5.t
@@ -344,6 +413,9 @@ module Video_config_watermark_size : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?height:int -> ?width:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Watermark to be added to the recording *)
@@ -357,6 +429,14 @@ module Video_config_watermark : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?position:Video_config_watermark_position.t ->
+    ?size:Video_config_watermark_size.t ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [video_config] member of {!Recording_config.t}. *)
@@ -380,6 +460,16 @@ Example: [1280]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?codec:Video_config_codec.t ->
+    ?export_file:bool ->
+    ?height:int ->
+    ?watermark:Video_config_watermark.t ->
+    ?width:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Recording Configurations to be used for this meeting. This level of configs takes higher preference over App level configs on the RealtimeKit developer portal. *)
@@ -399,6 +489,18 @@ module Recording_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?audio_config:Audio_config.t ->
+    ?file_name_prefix:string ->
+    ?live_streaming_config:Livestreaming_config.t ->
+    ?max_seconds:float ->
+    ?realtimekit_bucket_config:Realtimekit_bucket_config.t ->
+    ?storage_config:Storage_config.t ->
+    ?video_config:Video_config.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -427,7 +529,25 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_config:Ai_config.t ->
+    ?enable_sip:bool ->
+    ?live_stream_on_start:bool ->
+    ?persist_chat:bool ->
+    ?record_on_start:bool ->
+    ?recording_config:Recording_config.t ->
+    ?session_keep_alive_time_in_secs:float ->
+    ?summarize_on_end:bool ->
+    ?title:string ->
+    ?transcribe_on_end:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Replace_body = Create_body
+(** Request body of {!val-replace}. *)
 
 (** Whether the meeting is [ACTIVE] or [INACTIVE]. Users will not be able to join an [INACTIVE] meeting. *)
 module Edit_body_status : sig
@@ -476,6 +596,22 @@ Example: [INACTIVE]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_config:Ai_config.t ->
+    ?enable_sip:bool ->
+    ?live_stream_on_start:bool ->
+    ?persist_chat:bool ->
+    ?record_on_start:bool ->
+    ?recording_config:Recording_config.t ->
+    ?session_keep_alive_time_in_secs:float ->
+    ?status:Edit_body_status.t ->
+    ?summarize_on_end:bool ->
+    ?title:string ->
+    ?transcribe_on_end:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -562,7 +698,7 @@ val replace :
   account_id:string ->
   app_id:string ->
   meeting_id:string ->
-  body:Create_body.t ->
+  body:Replace_body.t ->
   unit ->
   unit Cloudflare_runtime.op
 (** Replace a meeting.

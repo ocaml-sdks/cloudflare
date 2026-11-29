@@ -14,6 +14,8 @@ module Audit_logs_v2_account = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name () = { id; name }
 end
 
 module Audit_log_action = struct
@@ -41,6 +43,9 @@ module Audit_log_action = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?result ?time ?type_ () =
+    { description; result; time; type_ }
 end
 
 module Audit_logs_v2_actor_context = struct
@@ -144,6 +149,9 @@ module Audit_logs_v2_actor = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?context ?email ?id ?ip_address ?token_id ?token_name ?type_ () =
+    { context; email; id; ip_address; token_id; token_name; type_ }
 end
 
 module Audit_log_raw = struct
@@ -175,6 +183,9 @@ module Audit_log_raw = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_agent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cf_ray_id ?method_ ?status_code ?uri ?user_agent () =
+    { cf_ray_id; method_; status_code; uri; user_agent }
 end
 
 module Audit_logs_v2_resource = struct
@@ -210,6 +221,9 @@ module Audit_logs_v2_resource = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?product ?request ?response ?scope ?type_ () =
+    { id; product; request; response; scope; type_ }
 end
 
 module Audit_logs_v2_zone = struct
@@ -224,6 +238,8 @@ module Audit_logs_v2_zone = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name () = { id; name }
 end
 
 module Audit_logs_v2 = struct
@@ -263,6 +279,9 @@ module Audit_logs_v2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account ?action ?actor ?id ?raw ?resource ?zone () =
+    { account; action; actor; id; raw; resource; zone }
 end
 
 module List_action_result_item = struct
@@ -413,6 +432,8 @@ module Audit_logs_v2_product_category_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?label ?value () = { label; value }
 end
 
 module Audit_logs_v2_product_category = struct
@@ -436,6 +457,8 @@ module Audit_logs_v2_product_category = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?label ?products ?value () = { label; products; value }
 end
 
 let list ~account_id ?account_name ?action_result ?action_type ?actor_context

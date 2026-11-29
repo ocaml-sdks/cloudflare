@@ -12,6 +12,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hostnames)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hostnames () = { hostnames }
 end
 
 module Hostname_association = struct
@@ -31,7 +33,12 @@ module Hostname_association = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mtls_certificate_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hostnames ?mtls_certificate_id () =
+    { hostnames; mtls_certificate_id }
 end
+
+module Update_result = Get_result
 
 let get ~zone_id ?mtls_certificate_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -65,5 +72,5 @@ let update ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Hostname_association.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()

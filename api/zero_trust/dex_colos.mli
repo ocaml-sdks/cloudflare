@@ -24,6 +24,10 @@ Example: [US]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    airport_code:string -> city:string -> country_code:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [sortBy] parameter of {!val-list}. *)

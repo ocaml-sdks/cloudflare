@@ -19,6 +19,14 @@ module Feature_auth_override : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorization_url:string ->
+    ?client_id:string ->
+    feature:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** OAuth configuration for setup flows that use OAuth. *)
@@ -37,6 +45,17 @@ module Auth_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorization_url:string ->
+    ?client_id:string ->
+    feature_overrides:Feature_auth_override.t list ->
+    requires_pkce:bool ->
+    scopes:string list ->
+    url_placeholders:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Content type.
@@ -78,6 +97,15 @@ module Dynamic_content : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    label:string ->
+    type_:Dynamic_content_type.t ->
+    ?url_template:string ->
+    ?value_from:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field input type.
@@ -136,6 +164,22 @@ module Form_field : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_value:string ->
+    ?description:string ->
+    is_used_in_create:bool ->
+    is_used_in_update:bool ->
+    label:string ->
+    name:string ->
+    ?placeholder:string ->
+    ?readonly:bool ->
+    required:bool ->
+    ?supported_file_types:string list ->
+    type_:Form_field_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Step type.
@@ -195,6 +239,21 @@ module Setup_flow_step : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?component_id:string ->
+    ?description:string ->
+    ?dynamic_content:Dynamic_content.t list ->
+    ?form_fields:Form_field.t list ->
+    ?is_required:bool ->
+    is_used_in_create:bool ->
+    is_used_in_update:bool ->
+    ?parameters:string Cloudflare_runtime.String_map.t ->
+    ?title:string ->
+    type_:Setup_flow_step_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Setup flow for an application auth method. *)
@@ -214,6 +273,18 @@ module Setup_flow : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_config:Auth_config.t ->
+    default:bool ->
+    description:string ->
+    id:string ->
+    name:string ->
+    steps:Setup_flow_step.t list ->
+    supported_environments:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [application_id] parameter of {!val-list}. *)

@@ -31,6 +31,15 @@ Example: [50]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    allocated:int64 ->
+    exceeded:bool ->
+    hard_cap:int64 ->
+    used:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

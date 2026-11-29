@@ -51,6 +51,17 @@ Example: [1717459200000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:int ->
+    gateway_id:string ->
+    hostname:string ->
+    modified_at:int ->
+    ?ssl_hostname_id:string ->
+    status:List_result_item_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [minTLS] member of {!Create_body.t}. *)
@@ -88,6 +99,14 @@ Example: [395566f4c8a5b9d2a5fc0d457b007c44]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domain:string ->
+    ?min_tls:Create_body_min_tls.t ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Create_result.t}. *)
@@ -127,6 +146,17 @@ Example: [1717459200000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cname_target:string ->
+    created_at:int ->
+    gateway_id:string ->
+    hostname:string ->
+    modified_at:int ->
+    status:Create_result_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -152,7 +182,21 @@ Example: [1717459200000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:int ->
+    gateway_id:string ->
+    hostname:string ->
+    modified_at:int ->
+    ?ssl_hostname_id:string ->
+    status:List_result_item_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Delete_result = Get_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -224,7 +268,7 @@ val delete :
   gateway_id:string ->
   hostname:string ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete a custom domain.
 
 Deletes a custom domain from an AI Gateway and removes its Cloudflare for SaaS custom hostname.

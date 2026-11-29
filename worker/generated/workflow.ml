@@ -12,6 +12,8 @@ module Instance_terminate_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rollback)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?rollback () = { rollback }
 end
 
 module Instance_restart_options_from_type = struct
@@ -54,6 +56,8 @@ module Instance_restart_options_from = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?count ?type_ () = { name; count; type_ }
 end
 
 module Instance_restart_options = struct
@@ -66,6 +70,8 @@ module Instance_restart_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?from () = { from }
 end
 
 module Instance_status_status = struct
@@ -124,6 +130,8 @@ module Instance_status_error = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~message () = { name; message }
 end
 
 module Instance_status = struct
@@ -145,6 +153,8 @@ module Instance_status = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.output)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status ?error ?output () = { status; error; output }
 end
 
 module Send_event_type_payload = struct
@@ -157,6 +167,8 @@ module Send_event_type_payload = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "payload" Jsont.json ~enc:(fun (r : t) -> r.payload)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ~payload () = { type_; payload }
 end
 
 module Instance_subscribe_options = struct
@@ -173,6 +185,8 @@ module Instance_subscribe_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cursor ?filter () = { cursor; filter }
 end
 
 module Create_options_retention = struct
@@ -192,6 +206,9 @@ module Create_options_retention = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?success_retention ?error_retention () =
+    { success_retention; error_retention }
 end
 
 module Instance_location_hint = struct
@@ -269,6 +286,9 @@ module Create_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.location_hint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?params ?retention ?location_hint () =
+    { id; params; retention; location_hint }
 end
 
 module Create_batch_options_1_retention = struct
@@ -288,6 +308,9 @@ module Create_batch_options_1_retention = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?success_retention ?error_retention () =
+    { success_retention; error_retention }
 end
 
 module Create_batch_options_1 = struct
@@ -320,6 +343,9 @@ module Create_batch_options_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.instances)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ?params ?retention ?location_hint ?instances () =
+    { count; params; retention; location_hint; instances }
 end
 
 module Create_batch_options_2 = struct
@@ -352,6 +378,9 @@ module Create_batch_options_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.location_hint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~instances ?count ?params ?retention ?location_hint () =
+    { instances; count; params; retention; location_hint }
 end
 
 module Create_batch_options = struct
@@ -405,6 +434,8 @@ module Batch_create_result_errors_item = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~index ?id ~code ~message () = { index; id; code; message }
 end
 
 module Batch_create_result = struct
@@ -426,6 +457,8 @@ module Batch_create_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~errors () = { created; errors }
 end
 
 module Batch_delete_result_deleted_item = struct
@@ -436,6 +469,8 @@ module Batch_delete_result_deleted_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Batch_delete_result_errors_item = struct
@@ -451,6 +486,8 @@ module Batch_delete_result_errors_item = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~code ~message () = { id; code; message }
 end
 
 module Batch_delete_result = struct
@@ -473,6 +510,8 @@ module Batch_delete_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deleted ~errors () = { deleted; errors }
 end
 
 module Instance = struct

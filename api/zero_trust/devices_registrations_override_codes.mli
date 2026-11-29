@@ -14,6 +14,10 @@ module Override_codes : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?disable_for_time:string Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

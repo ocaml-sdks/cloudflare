@@ -788,6 +788,76 @@ module Filters = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?actions ?affected_asns ?affected_components ?affected_locations
+      ?airport_code ?alert_trigger_preferences
+      ?alert_trigger_preferences_long_window
+      ?alert_trigger_preferences_minimum_threshold
+      ?alert_trigger_preferences_operator
+      ?alert_trigger_preferences_short_window ?alert_trigger_preferences_value
+      ?check_id ?enabled ?environment ?event ?event_source ?event_type
+      ?execution_interval ?group_by ?health_check_id ?incident_impact ?input_id
+      ?insight_class ?limit ?logo_tag ?megabits_per_second ?new_health
+      ?new_status ?packets_per_second ?pool_id ?pop_names ?product ?project_id
+      ?protocol ?query_id ?query_tag ?requests_per_second ?selectors ?services
+      ?slo ?source ?status ?target_hostname ?target_ip ?target_zone_name
+      ?token_id ?total_spend_dollars ?traffic_exclusions ?tunnel_id ?tunnel_name
+      ?type_ ?where ?zones () =
+    {
+      actions;
+      affected_asns;
+      affected_components;
+      affected_locations;
+      airport_code;
+      alert_trigger_preferences;
+      alert_trigger_preferences_long_window;
+      alert_trigger_preferences_minimum_threshold;
+      alert_trigger_preferences_operator;
+      alert_trigger_preferences_short_window;
+      alert_trigger_preferences_value;
+      check_id;
+      enabled;
+      environment;
+      event;
+      event_source;
+      event_type;
+      execution_interval;
+      group_by;
+      health_check_id;
+      incident_impact;
+      input_id;
+      insight_class;
+      limit;
+      logo_tag;
+      megabits_per_second;
+      new_health;
+      new_status;
+      packets_per_second;
+      pool_id;
+      pop_names;
+      product;
+      project_id;
+      protocol;
+      query_id;
+      query_tag;
+      requests_per_second;
+      selectors;
+      services;
+      slo;
+      source;
+      status;
+      target_hostname;
+      target_ip;
+      target_zone_name;
+      token_id;
+      total_spend_dollars;
+      traffic_exclusions;
+      tunnel_id;
+      tunnel_name;
+      type_;
+      where;
+      zones;
+    }
 end
 
 module Mechanisms_email_item = struct
@@ -799,6 +869,8 @@ module Mechanisms_email_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Mechanisms_pagerduty_item = struct
@@ -810,6 +882,8 @@ module Mechanisms_pagerduty_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Mechanisms = struct
@@ -835,6 +909,8 @@ module Mechanisms = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.webhooks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?email ?pagerduty ?webhooks () = { email; pagerduty; webhooks }
 end
 
 module Policies = struct
@@ -908,6 +984,21 @@ module Policies = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alert_interval ?alert_type ?created ?description ?enabled ?filters
+      ?id ?mechanisms ?modified ?name () =
+    {
+      alert_interval;
+      alert_type;
+      created;
+      description;
+      enabled;
+      filters;
+      id;
+      mechanisms;
+      modified;
+      name;
+    }
 end
 
 module Create_body = struct
@@ -952,6 +1043,18 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alert_interval ~alert_type ?description ~enabled ?filters
+      ~mechanisms ~name () =
+    {
+      alert_interval;
+      alert_type;
+      description;
+      enabled;
+      filters;
+      mechanisms;
+      name;
+    }
 end
 
 module Create_result = struct
@@ -963,6 +1066,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Update_body = struct
@@ -1011,7 +1116,21 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alert_interval ?alert_type ?description ?enabled ?filters
+      ?mechanisms ?name () =
+    {
+      alert_interval;
+      alert_type;
+      description;
+      enabled;
+      filters;
+      mechanisms;
+      name;
+    }
 end
+
+module Update_result = Create_result
 
 module Test_body = struct
   type t = {
@@ -1038,6 +1157,9 @@ module Test_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state_event)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?severity ?source ?state_correlation_id ?state_event () =
+    { severity; source; state_correlation_id; state_event }
 end
 
 let list ~account_id () =
@@ -1096,7 +1218,7 @@ let update ~account_id ~policy_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~policy_id () =

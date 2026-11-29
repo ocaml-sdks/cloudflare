@@ -10,6 +10,8 @@ module Catalog_credential_request = struct
     |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~token () = { token }
 end
 
 module Credential_probe_status = struct
@@ -40,6 +42,8 @@ module Status_result = struct
     |> Jsont.Object.mem "status" Credential_probe_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status () = { status }
 end
 
 let create ~account_id ~bucket_name ~body () =

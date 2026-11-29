@@ -15,6 +15,8 @@ module List_response_item_result_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~alpha2 ~alpha3 ~name () = { alpha2; alpha3; name }
 end
 
 module List_response_item = struct
@@ -31,6 +33,8 @@ module List_response_item = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~result ~success () = { result; success }
 end
 
 let list ~account_id () =

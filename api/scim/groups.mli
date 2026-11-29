@@ -19,6 +19,9 @@ Example: [Group]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?resource_type:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A SCIM 2.0 Group resource as returned in list responses. Does not include members; use the individual GET endpoint to retrieve members. *)
@@ -45,6 +48,16 @@ Example: [cloudflare-v1-023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    display_name:string ->
+    ?external_id:string ->
+    ?id:string ->
+    ?meta:Scim_group_meta.t ->
+    schemas:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** SCIM ListResponse envelope for Group resources (RFC 7644 Section 3.4.2). *)
@@ -70,6 +83,16 @@ Example: [5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    resources:Scim_group_summary.t list ->
+    ?items_per_page:int ->
+    schemas:string list ->
+    ?start_index:int ->
+    total_results:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for creating a SCIM Group. The [displayName] must not be empty and must not begin with [CF] (reserved for system groups). *)
@@ -87,6 +110,9 @@ Example: [idp-group-456]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : display_name:string -> ?external_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [members] member of {!Scim_group.t}. *)
@@ -104,6 +130,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?display:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A SCIM 2.0 Group resource representing an account user group (RFC 7643 Section 4.2). May be a system group (backed by a Cloudflare permission group, read-only except for member management) or a custom user group (full CRUD). *)
@@ -136,6 +165,17 @@ Example: [cloudflare-v1-023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    display_name:string ->
+    ?external_id:string ->
+    ?id:string ->
+    ?members:Scim_group_members_item.t list ->
+    ?meta:Scim_group_meta.t ->
+    schemas:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A member value object used in Group PATCH operations. *)
@@ -149,6 +189,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for replacing a SCIM Group (PUT). *)
@@ -172,6 +215,15 @@ Example: [idp-group-456]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    display_name:string ->
+    ?external_id:string ->
+    ?members:Scim_group_patch_member_value.t list ->
+    schemas:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The operation to perform. *)
@@ -226,6 +278,14 @@ Example: [add]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    op:Scim_group_patch_operation_op.t ->
+    ?path:string ->
+    ?value:Scim_group_patch_operation_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for a SCIM PATCH operation on a Group resource (RFC 7644 Section 3.5.2). *)
@@ -243,6 +303,13 @@ module Scim_group_patch_op_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operations:Scim_group_patch_operation.t list ->
+    schemas:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

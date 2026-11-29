@@ -142,6 +142,36 @@ module Agent_trace_summary = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.last_activity_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~error_count ?errors ?input_tokens ~llm_call_count ~llm_error_count
+      ~models ?output_tokens ~providers ~root_span_name ~root_transaction_name
+      ~services ~spans ~tool_call_count ~tool_error_count ?total_tokens
+      ~trace_duration_ms ~trace_end_ms ~trace_id ~trace_start_ms ~agents
+      ~conversation_ids ~last_activity_ms () =
+    {
+      error_count;
+      errors;
+      input_tokens;
+      llm_call_count;
+      llm_error_count;
+      models;
+      output_tokens;
+      providers;
+      root_span_name;
+      root_transaction_name;
+      services;
+      spans;
+      tool_call_count;
+      tool_error_count;
+      total_tokens;
+      trace_duration_ms;
+      trace_end_ms;
+      trace_id;
+      trace_start_ms;
+      agents;
+      conversation_ids;
+      last_activity_ms;
+    }
 end
 
 module Telemetry_event_metadata_span_status = struct
@@ -403,6 +433,54 @@ module Telemetry_event_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account ?cloud_service ?cold_start ?cost ?duration ?end_time
+      ?end_time_ns ?error ?error_template ?event_size ?fingerprint ~id ?level
+      ?message ?message_template ?metric_name ?origin ?parent_span_id ?provider
+      ?ray_id ?region ?request_id ?service ?span_id ?span_name ?span_status
+      ?span_status_message ?stack_id ?start_time ?start_time_ns ?status_code
+      ?timestamp_ns ?trace_duration ?trace_id ?transaction_name ?trigger ?type_
+      ?url () =
+    {
+      account;
+      cloud_service;
+      cold_start;
+      cost;
+      duration;
+      end_time;
+      end_time_ns;
+      error;
+      error_template;
+      event_size;
+      fingerprint;
+      id;
+      level;
+      message;
+      message_template;
+      metric_name;
+      origin;
+      parent_span_id;
+      provider;
+      ray_id;
+      region;
+      request_id;
+      service;
+      span_id;
+      span_name;
+      span_status;
+      span_status_message;
+      stack_id;
+      start_time;
+      start_time_ns;
+      status_code;
+      timestamp_ns;
+      trace_duration;
+      trace_id;
+      transaction_name;
+      trigger;
+      type_;
+      url;
+    }
 end
 
 module Telemetry_event_workers_1_event_type = struct
@@ -483,6 +561,8 @@ module Telemetry_event_workers_1_gateway = struct
     |> Jsont.Object.mem "requestId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.request_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~request_id () = { request_id }
 end
 
 module Telemetry_event_workers_1_preview = struct
@@ -501,6 +581,8 @@ module Telemetry_event_workers_1_preview = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?name ?slug () = { id; name; slug }
 end
 
 module Telemetry_event_workers_1_script_version = struct
@@ -519,6 +601,8 @@ module Telemetry_event_workers_1_script_version = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?message ?tag () = { id; message; tag }
 end
 
 module Telemetry_event_workers_1 = struct
@@ -619,14 +703,36 @@ module Telemetry_event_workers_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.truncated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?durable_object_id ?entrypoint ?event ~event_type ?execution_model
+      ?gateway ?outcome ?preview ?request_id ~script_name ?script_version
+      ?span_id ?trace_id ?truncated () =
+    {
+      durable_object_id;
+      entrypoint;
+      event;
+      event_type;
+      execution_model;
+      gateway;
+      outcome;
+      preview;
+      request_id;
+      script_name;
+      script_version;
+      span_id;
+      trace_id;
+      truncated;
+    }
 end
 
-module Telemetry_event_workers_2_diagnostics_channel_events_item = struct
+module Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item =
+struct
   type t = { channel : string; message : string; timestamp : float }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Telemetry_event_workers_2_diagnostics_channel_events_item"
+      ~kind:
+        "Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item"
       (fun channel message timestamp -> { channel; message; timestamp })
     |> Jsont.Object.mem "channel" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.channel)
@@ -635,13 +741,17 @@ module Telemetry_event_workers_2_diagnostics_channel_events_item = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~channel ~message ~timestamp () = { channel; message; timestamp }
 end
 
-module Telemetry_event_workers_2 = struct
+module Telemetry_event_workers_with_cpu_time_ms = struct
   type t = {
     cpu_time_ms : float;
     diagnostics_channel_events :
-      Telemetry_event_workers_2_diagnostics_channel_events_item.t list option;
+      Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item.t
+      list
+      option;
     dispatch_namespace : string option;
     durable_object_id : string option;
     entrypoint : string option;
@@ -661,7 +771,7 @@ module Telemetry_event_workers_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Telemetry_event_workers_2"
+    Jsont.Object.map ~kind:"Telemetry_event_workers_with_cpu_time_ms"
       (fun
         cpu_time_ms
         diagnostics_channel_events
@@ -707,7 +817,8 @@ module Telemetry_event_workers_2 = struct
     |> Jsont.Object.mem "diagnosticsChannelEvents"
          (Jsont.option
             (Jsont.list
-               Telemetry_event_workers_2_diagnostics_channel_events_item.jsont))
+               Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item
+               .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.diagnostics_channel_events)
     |> Jsont.Object.mem "dispatchNamespace" (Jsont.option Jsont.string)
@@ -761,12 +872,37 @@ module Telemetry_event_workers_2 = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.wall_time_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cpu_time_ms ?diagnostics_channel_events ?dispatch_namespace
+      ?durable_object_id ?entrypoint ?event ~event_type ?execution_model
+      ?gateway ~outcome ?preview ?request_id ~script_name ?script_version
+      ?span_id ?trace_id ?truncated ~wall_time_ms () =
+    {
+      cpu_time_ms;
+      diagnostics_channel_events;
+      dispatch_namespace;
+      durable_object_id;
+      entrypoint;
+      event;
+      event_type;
+      execution_model;
+      gateway;
+      outcome;
+      preview;
+      request_id;
+      script_name;
+      script_version;
+      span_id;
+      trace_id;
+      truncated;
+      wall_time_ms;
+    }
 end
 
 module Telemetry_event_workers = struct
   type t =
     | Telemetry_event_workers_1 of Telemetry_event_workers_1.t
-    | Telemetry_event_workers_2 of Telemetry_event_workers_2.t
+    | With_cpu_time_ms of Telemetry_event_workers_with_cpu_time_ms.t
     | Other of Jsont.json
 
   let jsont =
@@ -824,15 +960,16 @@ module Telemetry_event_workers = struct
                    "wallTimeMs";
                    "cpuTimeMs";
                  ] ))
-            Telemetry_event_workers_2.jsont
-            (fun x -> Telemetry_event_workers_2 x);
+            Telemetry_event_workers_with_cpu_time_ms.jsont
+            (fun x -> With_cpu_time_ms x);
         ]
     in
     let enc = function
       | Telemetry_event_workers_1 x ->
           Cloudflare_runtime.Untagged.encode Telemetry_event_workers_1.jsont x
-      | Telemetry_event_workers_2 x ->
-          Cloudflare_runtime.Untagged.encode Telemetry_event_workers_2.jsont x
+      | With_cpu_time_ms x ->
+          Cloudflare_runtime.Untagged.encode
+            Telemetry_event_workers_with_cpu_time_ms.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Telemetry_event_workers" ~dec ~enc Jsont.json
@@ -889,6 +1026,9 @@ module Telemetry_event = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?containers ~metadata ?workers ~dataset ~source ~timestamp () =
+    { containers; metadata; workers; dataset; source; timestamp }
 end
 
 let list ~account_id ?service ?agent ?from ?to_ ?per_page ?cursor () =

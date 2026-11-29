@@ -13,6 +13,8 @@ module Get_result_flows_item_Provider = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~provider ~version () = { provider; version }
 end
 
 module Get_result_flows_item_Custom_transformations_item = struct
@@ -26,6 +28,8 @@ module Get_result_flows_item_Custom_transformations_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~value () = { key; value }
 end
 
 module Get_result_flows_item_Custom_trigger_And = struct
@@ -39,6 +43,8 @@ module Get_result_flows_item_Custom_trigger_And = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.triggers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~triggers () = { triggers }
 end
 
 module Get_result_flows_item_Custom_trigger_Or = struct
@@ -52,6 +58,8 @@ module Get_result_flows_item_Custom_trigger_Or = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.triggers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~triggers () = { triggers }
 end
 
 module Get_result_flows_item_Custom_trigger_Path = struct
@@ -65,6 +73,8 @@ module Get_result_flows_item_Custom_trigger_Path = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.paths)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~paths () = { paths }
 end
 
 module Get_result_flows_item_Custom_trigger_Extension = struct
@@ -78,6 +88,8 @@ module Get_result_flows_item_Custom_trigger_Extension = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.extensions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~extensions () = { extensions }
 end
 
 module Get_result_flows_item_Custom_trigger_Query_param = struct
@@ -92,6 +104,8 @@ module Get_result_flows_item_Custom_trigger_Query_param = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.params)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~params () = { params }
 end
 
 module Get_result_flows_item_Custom_trigger = struct
@@ -163,6 +177,8 @@ module Get_result_flows_item_Custom_trigger = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Get_result_flows_item_Custom = struct
@@ -185,6 +201,9 @@ module Get_result_flows_item_Custom = struct
     |> Jsont.Object.mem "trigger" Get_result_flows_item_Custom_trigger.jsont
          ~enc:(fun (r : t) -> r.trigger)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~transformations ~trigger () =
+    { name; transformations; trigger }
 end
 
 module Get_result_flows_item = struct
@@ -231,6 +250,8 @@ module Get_result_flows_item = struct
          Jsont.Object.Case.
            [ make case_Provider; make case_Custom; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~enabled ~type_ () = { enabled; type_ }
 end
 
 module Get_result = struct
@@ -254,7 +275,12 @@ module Get_result = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?etag ~flows ~version () = { etag; flows; version }
 end
+
+module Update_body = Get_result
+module Update_result = Get_result
 
 let get ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -279,8 +305,8 @@ let update ~zone_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/images/v1/flows";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Get_result.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()

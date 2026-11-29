@@ -35,6 +35,9 @@ module List_result_item = struct
     |> Jsont.Object.mem "public" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.public)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~id ~model ~modified_at ~name ~public () =
+    { created_at; description; id; model; modified_at; name; public }
 end
 
 let list ~account_id ?limit ?offset ?order_by () =

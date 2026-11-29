@@ -19,6 +19,14 @@ module Get_model_schema_result_input : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    additional_properties:bool ->
+    description:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [output] member of {!Get_model_schema_result.t}. *)
@@ -32,6 +40,14 @@ module Get_model_schema_result_output : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    additional_properties:bool ->
+    description:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_model_schema}. *)
@@ -43,6 +59,13 @@ module Get_model_schema_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    input:Get_model_schema_result_input.t ->
+    output:Get_model_schema_result_output.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [gateway] member of {!Run_body_options.t}. *)
@@ -60,6 +83,9 @@ Example: [my-gateway]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cache_ttl:float -> ?id:string -> ?skip_cache:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [options] member of {!Run_body.t}. *)
@@ -72,6 +98,13 @@ module Run_body_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?extra_headers:string Cloudflare_runtime.String_map.t ->
+    ?gateway:Run_body_options_gateway.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-run}. *)
@@ -92,6 +125,10 @@ Example: [openai/gpt-5.5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    input:Jsont.json -> model:string -> ?options:Run_body_options.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body.t}. *)
@@ -100,6 +137,9 @@ module Run_model_body_text_classification : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body.t}. *)
@@ -129,6 +169,22 @@ module Run_model_body_text_to_image : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?guidance:float ->
+    ?height:int ->
+    ?image:float list ->
+    ?image_b64:string ->
+    ?mask:float list ->
+    ?negative_prompt:string ->
+    ?num_steps:int ->
+    prompt:string ->
+    ?seed:int ->
+    ?strength:float ->
+    ?width:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body.t}. *)
@@ -141,6 +197,9 @@ module Run_model_body_text_to_speech : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?lang:string -> prompt:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [text] member of {!Run_model_body_text_embeddings.t}. *)
@@ -160,10 +219,13 @@ module Run_model_body_text_embeddings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : text:Run_model_body_text_embeddings_text.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body.t}. *)
-module Run_model_body_6 : sig
+module Run_model_body_with_audio : sig
   type t = {
     audio : float list;
         (** An array of integers that represent the audio data constrained to 8-bit unsigned integer values *)
@@ -174,6 +236,10 @@ module Run_model_body_6 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    audio:float list -> ?source_lang:string -> ?target_lang:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body.t}. *)
@@ -185,6 +251,9 @@ module Run_model_body_8 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : image:float list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body.t}. *)
@@ -196,6 +265,9 @@ module Run_model_body_10 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?image:float list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Run_model_body_prompt_response_format.t}. *)
@@ -224,6 +296,13 @@ module Run_model_body_prompt_response_format : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?json_schema:Jsont.json ->
+    ?type_:Run_model_body_prompt_response_format_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body.t}. *)
@@ -258,6 +337,24 @@ module Run_model_body_prompt : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?frequency_penalty:float ->
+    ?lora:string ->
+    ?max_tokens:int ->
+    ?presence_penalty:float ->
+    prompt:string ->
+    ?raw:bool ->
+    ?repetition_penalty:float ->
+    ?response_format:Run_model_body_prompt_response_format.t ->
+    ?seed:int64 ->
+    ?stream:bool ->
+    ?temperature:float ->
+    ?top_k:int ->
+    ?top_p:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [functions] member of {!Run_model_body_messages.t}. *)
@@ -266,6 +363,9 @@ module Run_model_body_messages_functions_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body_messages_messages_item_content.t}. *)
@@ -277,6 +377,9 @@ module Run_model_body_messages_messages_item_content_2_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?text:string -> ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [content] member of {!Run_model_body_messages_messages_item.t}. *)
@@ -301,10 +404,18 @@ module Run_model_body_messages_messages_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:Run_model_body_messages_messages_item_content.t ->
+    role:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [properties] member of {!Run_model_body_messages_tools_item_1_parameters.t}. *)
-module Run_model_body_messages_tools_item_1_parameters_properties_value : sig
+(** Type of the [properties] member of {!Run_model_body_messages_tools_item_with_description_parameters.t}. *)
+module
+  Run_model_body_messages_tools_item_with_description_parameters_properties_value : sig
   type t = {
     description : string;  (** A description of the expected parameter. *)
     type_ : string;  (** The data type of the parameter. *)
@@ -312,13 +423,17 @@ module Run_model_body_messages_tools_item_1_parameters_properties_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Schema defining the parameters accepted by the tool. *)
-module Run_model_body_messages_tools_item_1_parameters : sig
+module Run_model_body_messages_tools_item_with_description_parameters : sig
   type t = {
     properties :
-      Run_model_body_messages_tools_item_1_parameters_properties_value.t
+      Run_model_body_messages_tools_item_with_description_parameters_properties_value
+      .t
       Cloudflare_runtime.String_map.t;
         (** Definitions of each parameter. *)
     required : string list option;  (** List of required parameter names. *)
@@ -327,26 +442,47 @@ module Run_model_body_messages_tools_item_1_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    properties:
+      Run_model_body_messages_tools_item_with_description_parameters_properties_value
+      .t
+      Cloudflare_runtime.String_map.t ->
+    ?required:string list ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body_messages_tools_item.t}. *)
-module Run_model_body_messages_tools_item_1 : sig
+module Run_model_body_messages_tools_item_with_description : sig
   type t = {
     description : string;  (** A brief description of what the tool does. *)
     name : string;  (** The name of the tool. More descriptive the better. *)
-    parameters : Run_model_body_messages_tools_item_1_parameters.t;
+    parameters :
+      Run_model_body_messages_tools_item_with_description_parameters.t;
         (** Schema defining the parameters accepted by the tool. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    name:string ->
+    parameters:Run_model_body_messages_tools_item_with_description_parameters.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Schema defining the parameters accepted by the function. *)
-module Run_model_body_messages_tools_item_2_function_parameters : sig
+module Run_model_body_messages_tools_item_with_function_function_parameters : sig
   type t = {
     properties :
-      Run_model_body_messages_tools_item_1_parameters_properties_value.t
+      Run_model_body_messages_tools_item_with_description_parameters_properties_value
+      .t
       Cloudflare_runtime.String_map.t;
         (** Definitions of each parameter. *)
     required : string list option;  (** List of required parameter names. *)
@@ -355,40 +491,66 @@ module Run_model_body_messages_tools_item_2_function_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    properties:
+      Run_model_body_messages_tools_item_with_description_parameters_properties_value
+      .t
+      Cloudflare_runtime.String_map.t ->
+    ?required:string list ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Details of the function tool. *)
-module Run_model_body_messages_tools_item_2_function : sig
+module Run_model_body_messages_tools_item_with_function_function : sig
   type t = {
     description : string;  (** A brief description of what the function does. *)
     name : string;  (** The name of the function. *)
-    parameters : Run_model_body_messages_tools_item_2_function_parameters.t;
+    parameters :
+      Run_model_body_messages_tools_item_with_function_function_parameters.t;
         (** Schema defining the parameters accepted by the function. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    name:string ->
+    parameters:
+      Run_model_body_messages_tools_item_with_function_function_parameters.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body_messages_tools_item.t}. *)
-module Run_model_body_messages_tools_item_2 : sig
+module Run_model_body_messages_tools_item_with_function : sig
   type t = {
-    function_ : Run_model_body_messages_tools_item_2_function.t;
+    function_ : Run_model_body_messages_tools_item_with_function_function.t;
         (** Details of the function tool. *)
     type_ : string;  (** Specifies the type of tool (e.g., 'function'). *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    function_:Run_model_body_messages_tools_item_with_function_function.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tools] member of {!Run_model_body_messages.t}. *)
 module Run_model_body_messages_tools_item : sig
   type t =
-    | Run_model_body_messages_tools_item_1 of
-        Run_model_body_messages_tools_item_1.t
-    | Run_model_body_messages_tools_item_2 of
-        Run_model_body_messages_tools_item_2.t
+    | With_description of Run_model_body_messages_tools_item_with_description.t
+    | With_function of Run_model_body_messages_tools_item_with_function.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -428,6 +590,25 @@ module Run_model_body_messages : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?frequency_penalty:float ->
+    ?functions:Run_model_body_messages_functions_item.t list ->
+    ?max_tokens:int ->
+    messages:Run_model_body_messages_messages_item.t list ->
+    ?presence_penalty:float ->
+    ?raw:bool ->
+    ?repetition_penalty:float ->
+    ?response_format:Run_model_body_prompt_response_format.t ->
+    ?seed:int64 ->
+    ?stream:bool ->
+    ?temperature:float ->
+    ?tools:Run_model_body_messages_tools_item.t list ->
+    ?top_k:int ->
+    ?top_p:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body.t}. *)
@@ -442,6 +623,10 @@ module Run_model_body_translation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?source_lang:string -> target_lang:string -> text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body.t}. *)
@@ -454,6 +639,9 @@ module Run_model_body_summarization : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : input_text:string -> ?max_length:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [image] member of {!Run_model_body_16.t}. *)
@@ -496,6 +684,22 @@ module Run_model_body_16 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?frequency_penalty:float ->
+    image:Run_model_body_16_image.t ->
+    ?max_tokens:int ->
+    ?presence_penalty:float ->
+    ?prompt:string ->
+    ?raw:bool ->
+    ?repetition_penalty:float ->
+    ?seed:float ->
+    ?temperature:float ->
+    ?top_k:float ->
+    ?top_p:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body.t}. *)
@@ -526,6 +730,22 @@ module Run_model_body_17 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?frequency_penalty:float ->
+    ?ignore_eos:bool ->
+    image:string ->
+    ?max_tokens:int ->
+    ?presence_penalty:float ->
+    prompt:string ->
+    ?repetition_penalty:float ->
+    ?seed:float ->
+    ?temperature:float ->
+    ?top_k:float ->
+    ?top_p:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Image URL object (when type is 'image_url'). *)
@@ -537,6 +757,9 @@ module Run_model_body_18_messages_item_content_2_item_image_url : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body_18_messages_item_content.t}. *)
@@ -551,6 +774,14 @@ module Run_model_body_18_messages_item_content_2_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?image_url:Run_model_body_18_messages_item_content_2_item_image_url.t ->
+    ?text:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [content] member of {!Run_model_body_18_messages_item.t}. *)
@@ -575,6 +806,13 @@ module Run_model_body_18_messages_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:Run_model_body_18_messages_item_content.t ->
+    role:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body.t}. *)
@@ -605,6 +843,22 @@ module Run_model_body_18 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?frequency_penalty:float ->
+    ?ignore_eos:bool ->
+    image:string ->
+    ?max_tokens:int ->
+    messages:Run_model_body_18_messages_item.t list ->
+    ?presence_penalty:float ->
+    ?repetition_penalty:float ->
+    ?seed:float ->
+    ?temperature:float ->
+    ?top_k:float ->
+    ?top_p:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_body.t}. *)
@@ -616,37 +870,36 @@ module Run_model_body_multimodal_embeddings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?image:string -> ?text:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-run_model}. *)
 module Run_model_body : sig
   type t =
-    | Run_model_body_text_classification of Run_model_body_text_classification.t
+    | Text_classification of Run_model_body_text_classification.t
         (** Text Classification *)
-    | Run_model_body_text_to_image of Run_model_body_text_to_image.t
-        (** Text To Image *)
-    | Run_model_body_text_to_speech of Run_model_body_text_to_speech.t
-        (** Text To Speech *)
-    | Run_model_body_text_embeddings of Run_model_body_text_embeddings.t
+    | Text_to_image of Run_model_body_text_to_image.t  (** Text To Image *)
+    | Text_to_speech of Run_model_body_text_to_speech.t  (** Text To Speech *)
+    | Text_embeddings of Run_model_body_text_embeddings.t
         (** Text Embeddings *)
     | String of string
-    | Run_model_body_6 of Run_model_body_6.t
+    | With_audio of Run_model_body_with_audio.t
     | String_2 of string  (** The image to classify *)
     | Run_model_body_8 of Run_model_body_8.t
     | String_3 of string  (** The image to use for detection *)
     | Run_model_body_10 of Run_model_body_10.t
-    | Run_model_body_prompt of Run_model_body_prompt.t  (** Prompt *)
-    | Run_model_body_messages of Run_model_body_messages.t  (** Messages *)
-    | Run_model_body_translation of Run_model_body_translation.t
-        (** Translation *)
-    | Run_model_body_summarization of Run_model_body_summarization.t
-        (** Summarization *)
+    | Prompt of Run_model_body_prompt.t  (** Prompt *)
+    | Messages of Run_model_body_messages.t  (** Messages *)
+    | Translation of Run_model_body_translation.t  (** Translation *)
+    | Summarization of Run_model_body_summarization.t  (** Summarization *)
     | String_4 of string  (** Binary string representing the image contents. *)
     | Run_model_body_16 of Run_model_body_16.t
     | Run_model_body_17 of Run_model_body_17.t
     | Run_model_body_18 of Run_model_body_18.t
-    | Run_model_body_multimodal_embeddings of
-        Run_model_body_multimodal_embeddings.t  (** Multimodal Embeddings *)
+    | Multimodal_embeddings of Run_model_body_multimodal_embeddings.t
+        (** Multimodal Embeddings *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -664,10 +917,13 @@ module Run_model_response_result_text_classification_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?label:string -> ?score:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_response_result.t}. *)
-module Run_model_response_result_3 : sig
+module Run_model_response_result_with_audio : sig
   type t = {
     audio : string option;
         (** The generated audio in MP3 format, base64-encoded *)
@@ -675,6 +931,9 @@ module Run_model_response_result_3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?audio:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_response_result.t}. *)
@@ -687,6 +946,9 @@ module Run_model_response_result_text_embeddings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?data:float list list -> ?shape:float list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [words] member of {!Run_model_response_result_automatic_speech_recognition.t}. *)
@@ -699,6 +961,9 @@ module Run_model_response_result_automatic_speech_recognition_words_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?end_:float -> ?start:float -> ?word:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_response_result.t}. *)
@@ -714,6 +979,16 @@ module Run_model_response_result_automatic_speech_recognition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    text:string ->
+    ?vtt:string ->
+    ?word_count:float ->
+    ?words:
+      Run_model_response_result_automatic_speech_recognition_words_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_response_result.t}. *)
@@ -727,6 +1002,9 @@ module Run_model_response_result_image_classification_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?label:string -> ?score:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Coordinates defining the bounding box around the detected object *)
@@ -744,6 +1022,10 @@ module Run_model_response_result_object_detection_item_box : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?xmax:float -> ?xmin:float -> ?ymax:float -> ?ymin:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_response_result.t}. *)
@@ -759,10 +1041,18 @@ module Run_model_response_result_object_detection_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?box:Run_model_response_result_object_detection_item_box.t ->
+    ?label:string ->
+    ?score:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [tool_calls] member of {!Run_model_response_result_9.t}. *)
-module Run_model_response_result_9_tool_calls_item : sig
+(** Type of the [tool_calls] member of {!Run_model_response_result_with_response.t}. *)
+module Run_model_response_result_with_response_tool_calls_item : sig
   type t = {
     arguments : Jsont.json option;
         (** The arguments passed to be passed to the tool call request *)
@@ -771,10 +1061,13 @@ module Run_model_response_result_9_tool_calls_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?arguments:Jsont.json -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Usage statistics for the inference request *)
-module Run_model_response_result_9_usage : sig
+module Run_model_response_result_with_response_usage : sig
   type t = {
     completion_tokens : float option;  (** Total number of tokens in output *)
     prompt_tokens : float option;  (** Total number of tokens in input *)
@@ -783,20 +1076,37 @@ module Run_model_response_result_9_usage : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?completion_tokens:float ->
+    ?prompt_tokens:float ->
+    ?total_tokens:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_response_result.t}. *)
-module Run_model_response_result_9 : sig
+module Run_model_response_result_with_response : sig
   type t = {
     response : string;  (** The generated text response from the model *)
-    tool_calls : Run_model_response_result_9_tool_calls_item.t list option;
+    tool_calls :
+      Run_model_response_result_with_response_tool_calls_item.t list option;
         (** An array of tool calls requests made during the response generation *)
-    usage : Run_model_response_result_9_usage.t option;
+    usage : Run_model_response_result_with_response_usage.t option;
         (** Usage statistics for the inference request *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    response:string ->
+    ?tool_calls:Run_model_response_result_with_response_tool_calls_item.t list ->
+    ?usage:Run_model_response_result_with_response_usage.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_response_result.t}. *)
@@ -808,6 +1118,9 @@ module Run_model_response_result_translation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?translated_text:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_response_result.t}. *)
@@ -818,6 +1131,9 @@ module Run_model_response_result_summarization : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?summary:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_response_result.t}. *)
@@ -826,6 +1142,9 @@ module Run_model_response_result_image_to_text : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_response_result.t}. *)
@@ -834,6 +1153,9 @@ module Run_model_response_result_image_text_to_text : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Run_model_response_result.t}. *)
@@ -842,38 +1164,40 @@ module Run_model_response_result_multimodal_embeddings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?data:float list list -> ?shape:float list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result] member of {!Run_model_response.t}. *)
 module Run_model_response_result : sig
   type t =
-    | List of Run_model_response_result_text_classification_item.t list
+    | Text_classification of
+        Run_model_response_result_text_classification_item.t list
         (** An array of classification results for the input text *)
-    | String of string  (** The generated image in PNG format *)
-    | Run_model_response_result_3 of Run_model_response_result_3.t
-    | String_2 of string  (** The generated audio in MP3 format *)
-    | Run_model_response_result_text_embeddings of
-        Run_model_response_result_text_embeddings.t  (** Text Embeddings *)
-    | Run_model_response_result_automatic_speech_recognition of
+    | Text_to_image of string  (** The generated image in PNG format *)
+    | With_audio of Run_model_response_result_with_audio.t
+    | String of string  (** The generated audio in MP3 format *)
+    | Text_embeddings of Run_model_response_result_text_embeddings.t
+        (** Text Embeddings *)
+    | Automatic_speech_recognition of
         Run_model_response_result_automatic_speech_recognition.t
         (** Automatic Speech Recognition *)
-    | List_2 of Run_model_response_result_image_classification_item.t list
+    | Image_classification of
+        Run_model_response_result_image_classification_item.t list
         (** Image Classification *)
-    | List_3 of Run_model_response_result_object_detection_item.t list
+    | Object_detection of Run_model_response_result_object_detection_item.t list
         (** An array of detected objects within the input image *)
-    | Run_model_response_result_9 of Run_model_response_result_9.t
-    | String_3 of string
-    | Run_model_response_result_translation of
-        Run_model_response_result_translation.t  (** Translation *)
-    | Run_model_response_result_summarization of
-        Run_model_response_result_summarization.t  (** Summarization *)
-    | Run_model_response_result_image_to_text of
-        Run_model_response_result_image_to_text.t  (** Image To Text *)
-    | Run_model_response_result_image_text_to_text of
-        Run_model_response_result_image_text_to_text.t
+    | With_response of Run_model_response_result_with_response.t
+    | String_2 of string
+    | Translation of Run_model_response_result_translation.t  (** Translation *)
+    | Summarization of Run_model_response_result_summarization.t
+        (** Summarization *)
+    | Image_to_text of Run_model_response_result_image_to_text.t
+        (** Image To Text *)
+    | Image_text_to_text of Run_model_response_result_image_text_to_text.t
         (** Image Text To Text *)
-    | Run_model_response_result_multimodal_embeddings of
-        Run_model_response_result_multimodal_embeddings.t
+    | Multimodal_embeddings of Run_model_response_result_multimodal_embeddings.t
         (** Multimodal Embeddings *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -887,6 +1211,9 @@ module Run_model_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?result:Run_model_response_result.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-to_markdown}. *)
@@ -901,6 +1228,16 @@ module To_markdown_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:string ->
+    format:string ->
+    mime_type:string ->
+    name:string ->
+    tokens:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list_markdown_supported_formats}. *)
@@ -909,6 +1246,9 @@ module List_markdown_supported_formats_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : extension:string -> mime_type:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [gateway] member of {!Websearch_body_options.t}. *)
@@ -917,6 +1257,9 @@ module Websearch_body_options_gateway : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [options] member of {!Websearch_body.t}. *)
@@ -925,6 +1268,9 @@ module Websearch_body_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : gateway:Websearch_body_options_gateway.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-websearch}. *)
@@ -939,6 +1285,16 @@ module Websearch_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?byok_alias:string ->
+    ?limit:int ->
+    options:Websearch_body_options.t ->
+    ?provider:string ->
+    query:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [items] member of {!Websearch_response.t}. *)
@@ -954,6 +1310,17 @@ module Websearch_response_items_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?favicon_url:string ->
+    ?image_url:string ->
+    ?last_modified_date:string ->
+    title:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [metadata] member of {!Websearch_response.t}. *)
@@ -962,6 +1329,9 @@ module Websearch_response_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : latency_ms:float -> query:string -> request_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-websearch}. *)
@@ -973,6 +1343,13 @@ module Websearch_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    items:Websearch_response_items_item.t list ->
+    metadata:Websearch_response_metadata.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-to_markdown}.
@@ -988,6 +1365,9 @@ Files to convert, supplied as multipart file uploads. *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make : ?files:Cloudflare_runtime.Multipart.file list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

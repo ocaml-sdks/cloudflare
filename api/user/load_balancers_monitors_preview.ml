@@ -134,6 +134,28 @@ module Monitor_editable = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_insecure ?consecutive_down ?consecutive_up ?description
+      ?expected_body ?expected_codes ?follow_redirects ?header ?interval
+      ?method_ ?path ?port ?probe_zone ?retries ?timeout ?type_ () =
+    {
+      allow_insecure;
+      consecutive_down;
+      consecutive_up;
+      description;
+      expected_body;
+      expected_codes;
+      follow_redirects;
+      header;
+      interval;
+      method_;
+      path;
+      port;
+      probe_zone;
+      retries;
+      timeout;
+      type_;
+    }
 end
 
 module Create_result = struct
@@ -153,6 +175,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.preview_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?pools ?preview_id () = { pools; preview_id }
 end
 
 let create ~monitor_id ~body () =

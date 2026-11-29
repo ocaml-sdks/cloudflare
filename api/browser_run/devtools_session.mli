@@ -27,6 +27,22 @@ module List_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?close_reason:float ->
+    ?close_reason_text:string ->
+    ?connection_end_time:float ->
+    ?connection_id:string ->
+    ?connection_start_time:float ->
+    ?devtools_frontend_url:string ->
+    ?end_time:float ->
+    ?last_updated:float ->
+    session_id:string ->
+    ?start_time:float ->
+    ?web_socket_debugger_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -48,6 +64,22 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?close_reason:float ->
+    ?close_reason_text:string ->
+    ?connection_end_time:float ->
+    ?connection_id:string ->
+    ?connection_start_time:float ->
+    ?devtools_frontend_url:string ->
+    ?end_time:float ->
+    ?last_updated:float ->
+    session_id:string ->
+    ?start_time:float ->
+    ?web_socket_debugger_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -30,6 +30,18 @@ Example: [Allow devs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?associated_hostnames:string list ->
+    ?created_at:string ->
+    ?expires_on:string ->
+    ?fingerprint:string ->
+    ?id:string ->
+    ?name:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)
@@ -62,6 +74,14 @@ Example: [Allow devs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?associated_hostnames:string list ->
+    certificate:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -77,6 +97,9 @@ Example: [Allow devs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : associated_hostnames:string list -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -90,6 +113,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -135,8 +161,8 @@ Adds a new mTLS root certificate to Access.
 
 val get :
   account_or_zone:List_account_or_zone.t ->
-  certificate_id:string ->
   account_or_zone_id:string ->
+  certificate_id:string ->
   unit ->
   Certificates.t Cloudflare_runtime.op
 (** Get an mTLS certificate.
@@ -147,14 +173,14 @@ Fetches a single mTLS certificate.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param certificate_id UUID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param certificate_id UUID. *)
 
 val update :
   account_or_zone:List_account_or_zone.t ->
-  certificate_id:string ->
   account_or_zone_id:string ->
+  certificate_id:string ->
   body:Update_body.t ->
   unit ->
   Certificates.t Cloudflare_runtime.op
@@ -166,14 +192,14 @@ Updates a configured mTLS certificate.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param certificate_id UUID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param certificate_id UUID. *)
 
 val delete :
   account_or_zone:List_account_or_zone.t ->
-  certificate_id:string ->
   account_or_zone_id:string ->
+  certificate_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete an mTLS certificate.
@@ -184,9 +210,9 @@ Deletes an mTLS certificate.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param certificate_id UUID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param certificate_id UUID. *)
 
 (** {1 Subgroups} *)
 

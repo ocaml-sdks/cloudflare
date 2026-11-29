@@ -12,6 +12,8 @@ module Unique_devices_response = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.unique_devices_total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~unique_devices_total () = { unique_devices_total }
 end
 
 let get ~account_id ?test_name ?device_id () =

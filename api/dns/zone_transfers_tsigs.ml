@@ -17,6 +17,8 @@ module Tsig = struct
     |> Jsont.Object.mem "secret" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~algo ?(id = "") ~name ~secret () = { algo; id; name; secret }
 end
 
 module Delete_result = struct
@@ -28,6 +30,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_id () =
@@ -63,7 +67,7 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Tsig.jsont))
     ()
 
-let get ~tsig_id ~account_id () =
+let get ~account_id ~tsig_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -77,7 +81,7 @@ let get ~tsig_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Tsig.jsont))
     ()
 
-let update ~tsig_id ~account_id ~body () =
+let update ~account_id ~tsig_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -92,7 +96,7 @@ let update ~tsig_id ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Tsig.jsont))
     ()
 
-let delete ~tsig_id ~account_id () =
+let delete ~account_id ~tsig_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

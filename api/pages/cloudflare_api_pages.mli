@@ -39,6 +39,17 @@ Example: [021e1057c18547eca7b79f2516f06o7x]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_caching:bool ->
+    ?build_command:string ->
+    ?destination_dir:string ->
+    ?root_dir:string ->
+    ?web_analytics_tag:string ->
+    ?web_analytics_token:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. [build_image_major_version] in [deployment_configs] then reports the version the builds run on. *)
@@ -56,6 +67,9 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?from_version:int -> ?to_version:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Additional info about the trigger. *)
@@ -80,6 +94,15 @@ Example: [Update index.html]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    branch:string ->
+    commit_dirty:bool ->
+    commit_hash:string ->
+    commit_message:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** What caused the deployment. *)
@@ -113,6 +136,13 @@ Example: [ad_hoc]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    metadata:Project_canonical_deployment_deployment_trigger_metadata.t ->
+    type_:Project_canonical_deployment_deployment_trigger_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A plaintext environment variable. *)
@@ -121,6 +151,9 @@ module Plain_text_env_var : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An encrypted environment variable. *)
@@ -129,6 +162,9 @@ module Secret_text_env_var : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [env_vars] member of {!Project_canonical_deployment.t}. *)
@@ -144,6 +180,9 @@ module Env_vars_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of deploy. *)
@@ -226,6 +265,15 @@ Example: [success]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ended_on:string ->
+    name:Stage_name.t ->
+    ?started_on:string ->
+    status:Stage_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Why the deployment was skipped. *)
@@ -309,6 +357,24 @@ Example: [my-repo]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deployments_enabled:bool ->
+    owner:string ->
+    owner_id:string ->
+    path_excludes:string list ->
+    path_includes:string list ->
+    pr_comments_enabled:bool ->
+    preview_branch_excludes:string list ->
+    preview_branch_includes:string list ->
+    preview_deployment_setting:Source_config_preview_deployment_setting.t ->
+    production_branch:string ->
+    production_deployments_enabled:bool ->
+    repo_id:string ->
+    repo_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The source control management provider. *)
@@ -340,6 +406,9 @@ Example: [github]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : config:Source_config.t -> type_:Source_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Most recent production deployment of the project. *)
@@ -403,6 +472,29 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aliases:string list ->
+    build_config:Build_config.t ->
+    ?created_on:string ->
+    deployment_trigger:Project_canonical_deployment_deployment_trigger.t ->
+    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    environment:Project_canonical_deployment_environment.t ->
+    ?id:string ->
+    ?is_skipped:bool ->
+    latest_stage:Stage.t ->
+    ?modified_on:string ->
+    ?project_id:string ->
+    project_name:string ->
+    ?short_id:string ->
+    ?skip_reason:Project_canonical_deployment_skip_reason.t ->
+    source:Source.t ->
+    ?stages:Stage.t list ->
+    ?url:string ->
+    ?uses_functions:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** AI binding. *)
@@ -411,6 +503,9 @@ module Deployment_config_values_ai_bindings_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : project_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Analytics Engine binding. *)
@@ -423,6 +518,9 @@ Example: [api_analytics]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dataset:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** D1 binding. *)
@@ -436,6 +534,9 @@ Example: [445e2955-951a-43f8-a35b-a4d0c8138f63]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Durable Object binding. *)
@@ -449,6 +550,9 @@ Example: [5eb63bbbe01eeed093cb22bb8f5acdc3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : namespace_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Hyperdrive binding. *)
@@ -457,6 +561,9 @@ module Deployment_config_values_hyperdrive_bindings_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** KV namespace binding. *)
@@ -470,6 +577,9 @@ Example: [5eb63bbbe01eeed093cb22bb8f5acdc3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : namespace_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Limits for Pages Functions. *)
@@ -482,6 +592,9 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : cpu_ms:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** mTLS binding. *)
@@ -493,6 +606,9 @@ module Deployment_config_values_mtls_certificates_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificate_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Placement setting used for Pages Functions. *)
@@ -503,6 +619,9 @@ Example: [smart]. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Queue Producer binding. *)
@@ -513,6 +632,9 @@ Example: [some-queue]. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** R2 binding. *)
@@ -529,6 +651,9 @@ Example: [some-bucket]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?jurisdiction:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Service binding. *)
@@ -541,6 +666,10 @@ module Deployment_config_values_services_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?entrypoint:string -> environment:string -> service:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The usage model for Pages Functions. *)
@@ -567,6 +696,9 @@ module Deployment_config_values_vectorize_bindings_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : index_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [preview] member of {!Project_deployment_configs.t}. *)
@@ -702,6 +834,54 @@ Example: [abc123def456]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_bindings:
+      Deployment_config_values_ai_bindings_value.t
+      Cloudflare_runtime.String_map.t ->
+    always_use_latest_compatibility_date:bool ->
+    ?analytics_engine_datasets:
+      Deployment_config_values_analytics_engine_datasets_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?browsers:Jsont.json Cloudflare_runtime.String_map.t ->
+    build_image_major_version:int ->
+    compatibility_date:string ->
+    compatibility_flags:string list ->
+    ?d1_databases:
+      Deployment_config_values_d1_databases_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?durable_object_namespaces:
+      Deployment_config_values_durable_object_namespaces_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    fail_open:bool ->
+    ?hyperdrive_bindings:
+      Deployment_config_values_hyperdrive_bindings_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?kv_namespaces:
+      Deployment_config_values_kv_namespaces_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?limits:Deployment_config_values_limits.t ->
+    ?mtls_certificates:
+      Deployment_config_values_mtls_certificates_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?placement:Deployment_config_values_placement.t ->
+    ?queue_producers:
+      Deployment_config_values_queue_producers_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?r2_buckets:
+      Deployment_config_values_r2_buckets_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?services:
+      Deployment_config_values_services_value.t Cloudflare_runtime.String_map.t ->
+    usage_model:Deployment_config_values_usage_model.t ->
+    ?vectorize_bindings:
+      Deployment_config_values_vectorize_bindings_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?wrangler_config_hash:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configs for deployments in a project. *)
@@ -714,6 +894,13 @@ module Project_deployment_configs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    preview:Deployment_config_values.t ->
+    production:Deployment_config_values.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Most recent deployment of the project. *)
@@ -777,6 +964,29 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aliases:string list ->
+    build_config:Build_config.t ->
+    ?created_on:string ->
+    deployment_trigger:Project_canonical_deployment_deployment_trigger.t ->
+    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    environment:Project_canonical_deployment_environment.t ->
+    ?id:string ->
+    ?is_skipped:bool ->
+    latest_stage:Stage.t ->
+    ?modified_on:string ->
+    ?project_id:string ->
+    project_name:string ->
+    ?short_id:string ->
+    ?skip_reason:Project_canonical_deployment_skip_reason.t ->
+    source:Source.t ->
+    ?stages:Stage.t list ->
+    ?url:string ->
+    ?uses_functions:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -831,6 +1041,28 @@ Example: [helloworld.pages.dev]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_config:Build_config.t ->
+    ?build_image_auto_upgrade:Project_build_image_auto_upgrade.t ->
+    canonical_deployment:Project_canonical_deployment.t ->
+    ?created_on:string ->
+    deployment_configs:Project_deployment_configs.t ->
+    ?domains:string list ->
+    ?framework:string ->
+    ?framework_version:string ->
+    ?id:string ->
+    latest_deployment:Project_latest_deployment.t ->
+    name:string ->
+    ?preview_script_name:string ->
+    production_branch:string ->
+    ?production_script_name:string ->
+    ?source:Source.t ->
+    ?subdomain:string ->
+    ?uses_functions:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configs for the project build process. *)
@@ -864,6 +1096,17 @@ Example: [021e1057c18547eca7b79f2516f06o7x]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_caching:bool ->
+    ?build_command:string ->
+    ?destination_dir:string ->
+    ?root_dir:string ->
+    ?web_analytics_tag:string ->
+    ?web_analytics_token:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** AI binding. *)
@@ -872,6 +1115,9 @@ module Deployment_config_values_request_ai_bindings_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : project_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Analytics Engine binding. *)
@@ -884,6 +1130,9 @@ Example: [api_analytics]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dataset:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** D1 binding. *)
@@ -897,6 +1146,9 @@ Example: [445e2955-951a-43f8-a35b-a4d0c8138f63]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Durable Object binding. *)
@@ -910,6 +1162,9 @@ Example: [5eb63bbbe01eeed093cb22bb8f5acdc3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : namespace_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Hyperdrive binding. *)
@@ -918,6 +1173,9 @@ module Deployment_config_values_request_hyperdrive_bindings_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** KV namespace binding. *)
@@ -931,6 +1189,9 @@ Example: [5eb63bbbe01eeed093cb22bb8f5acdc3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : namespace_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** mTLS binding. *)
@@ -942,6 +1203,9 @@ module Deployment_config_values_request_mtls_certificates_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificate_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Queue Producer binding. *)
@@ -952,6 +1216,9 @@ Example: [some-queue]. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** R2 binding. *)
@@ -968,6 +1235,9 @@ Example: [some-bucket]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?jurisdiction:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Service binding. *)
@@ -980,6 +1250,10 @@ module Deployment_config_values_request_services_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?entrypoint:string -> ?environment:string -> service:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The usage model for Pages Functions. *)
@@ -1006,6 +1280,9 @@ module Deployment_config_values_request_vectorize_bindings_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : index_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [preview] member of {!Create_body_deployment_configs.t}. *)
@@ -1142,6 +1419,55 @@ Example: [abc123def456]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_bindings:
+      Deployment_config_values_request_ai_bindings_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?always_use_latest_compatibility_date:bool ->
+    ?analytics_engine_datasets:
+      Deployment_config_values_request_analytics_engine_datasets_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?browsers:Jsont.json Cloudflare_runtime.String_map.t ->
+    ?build_image_major_version:int ->
+    ?compatibility_date:string ->
+    ?compatibility_flags:string list ->
+    ?d1_databases:
+      Deployment_config_values_request_d1_databases_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?durable_object_namespaces:
+      Deployment_config_values_request_durable_object_namespaces_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    ?fail_open:bool ->
+    ?hyperdrive_bindings:
+      Deployment_config_values_request_hyperdrive_bindings_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?kv_namespaces:
+      Deployment_config_values_request_kv_namespaces_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?limits:Deployment_config_values_limits.t ->
+    ?mtls_certificates:
+      Deployment_config_values_request_mtls_certificates_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?placement:Deployment_config_values_placement.t ->
+    ?queue_producers:
+      Deployment_config_values_request_queue_producers_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?r2_buckets:
+      Deployment_config_values_request_r2_buckets_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?services:
+      Deployment_config_values_request_services_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?usage_model:Deployment_config_values_request_usage_model.t ->
+    ?vectorize_bindings:
+      Deployment_config_values_request_vectorize_bindings_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?wrangler_config_hash:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configs for deployments in a project. *)
@@ -1155,6 +1481,13 @@ module Create_body_deployment_configs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?preview:Deployment_config_values_request.t ->
+    ?production:Deployment_config_values_request.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Create_body_source.t}. *)
@@ -1202,6 +1535,24 @@ Example: [my-repo]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?deployments_enabled:bool ->
+    ?owner:string ->
+    ?owner_id:string ->
+    ?path_excludes:string list ->
+    ?path_includes:string list ->
+    ?pr_comments_enabled:bool ->
+    ?preview_branch_excludes:string list ->
+    ?preview_branch_includes:string list ->
+    ?preview_deployment_setting:Source_config_preview_deployment_setting.t ->
+    ?production_branch:string ->
+    ?production_deployments_enabled:bool ->
+    ?repo_id:string ->
+    ?repo_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The source control management provider. *)
@@ -1233,6 +1584,13 @@ Example: [github]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Create_body_source_config.t ->
+    type_:Create_body_source_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -1256,6 +1614,16 @@ Example: [main]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_config:Create_body_build_config.t ->
+    ?deployment_configs:Create_body_deployment_configs.t ->
+    name:string ->
+    production_branch:string ->
+    ?source:Create_body_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -1279,6 +1647,16 @@ Example: [main]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_config:Create_body_build_config.t ->
+    ?deployment_configs:Create_body_deployment_configs.t ->
+    ?name:string ->
+    ?production_branch:string ->
+    ?source:Create_body_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -1321,8 +1699,8 @@ Create a Cloudflare Pages project for configuring and deploying a site or applic
 @param account_id Identifier. *)
 
 val get :
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
   unit ->
   Project.t Cloudflare_runtime.op
 (** Get a Cloudflare Pages project.
@@ -1333,13 +1711,13 @@ Retrieve the configuration and deployment settings for a Cloudflare Pages projec
 
 {b Accepted API token permissions} (at least one required){b :} Pages Metadata Read, Pages Read, Pages Write.
 
-@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. *)
 
 val edit :
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
   body:Edit_body.t ->
   unit ->
   Project.t Cloudflare_runtime.op
@@ -1351,12 +1729,12 @@ Update the build, deployment, source, or environment settings for a Cloudflare P
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. *)
 
 val delete :
-  project_name:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> project_name:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a Cloudflare Pages project.
 
 Permanently delete a Cloudflare Pages project and its deployments.
@@ -1365,9 +1743,9 @@ Permanently delete a Cloudflare Pages project and its deployments.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. *)
 
 (** {1 Subgroups} *)
 

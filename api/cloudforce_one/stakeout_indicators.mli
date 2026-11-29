@@ -14,6 +14,9 @@ module Aggregate_response_aggregations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-aggregate}. *)
@@ -30,6 +33,15 @@ module Aggregate_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    aggregate_by:string ->
+    aggregations:Aggregate_response_aggregations_item.t list ->
+    failed_datasets:float ->
+    total:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** What to count per group: 'indicators' (catalog rows, default) or 'relationships' (linked events per indicator). Use 'relationships' for 'top indicator by event activity'. *)

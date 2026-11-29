@@ -19,6 +19,9 @@ Example: [4Njp3P0STMz2c02Q-2024-01-05T10:00:00-12345678]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-generate}. *)
@@ -29,6 +32,9 @@ module Message_preview : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : screenshot:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -18,7 +18,13 @@ module Day_report_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cidr:string -> ?date:string -> ?offense_count:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Full_report_result = Day_report_result
+(** Response of {!val-full_report}. *)
 
 (** {1 Operations}
 
@@ -44,7 +50,7 @@ val full_report :
   account_id:string ->
   asn_id:int ->
   unit ->
-  Day_report_result.t Cloudflare_runtime.op
+  Full_report_result.t Cloudflare_runtime.op
 (** Get full report.
 
 Gets all the data the botnet threat feed tracking database has for a given ASN registered to user account.

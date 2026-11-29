@@ -14,6 +14,9 @@ module Get_result_error : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : message:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Get_result.t}. *)
@@ -54,6 +57,15 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error:Get_result_error.t ->
+    ?event_type:string ->
+    ?output:Jsont.json ->
+    status:Get_result_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] parameter of {!val-get}. *)
@@ -78,9 +90,9 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
+  account_id:string ->
   workflow_name:string ->
   instance_id:string ->
-  account_id:string ->
   name:string ->
   type_:Get_type.t ->
   ?attempt:int64 ->

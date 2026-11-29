@@ -17,6 +17,13 @@ module Query_match : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?matches:Jsont.json Cloudflare_runtime.String_map.t list ->
+    ?total:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ai_verdict] member of {!Get_response_matches_item_match_details_item.t}. *)
@@ -73,6 +80,19 @@ module Get_response_matches_item_match_details_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_verdict:Get_response_matches_item_ai_verdict.t ->
+    dismissed:bool ->
+    ?edit_distance:int ->
+    ?match_category:string ->
+    match_id:int ->
+    quality:Get_response_matches_item_match_details_item_quality.t ->
+    query_id:int ->
+    ?query_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [public_scans] member of {!Get_response_matches_item.t}. *)
@@ -81,6 +101,9 @@ module Get_response_matches_item_public_scans : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : submission_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [matches] member of {!Get_response.t}. *)
@@ -109,6 +132,25 @@ module Get_response_matches_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_verdict:Get_response_matches_item_ai_verdict.t ->
+    ?dismissed:bool ->
+    domain:string ->
+    ?domain_id:int ->
+    ?edit_distance:int ->
+    first_seen:string ->
+    ?match_category:string ->
+    ?match_details:Get_response_matches_item_match_details_item.t list ->
+    ?public_scans:Get_response_matches_item_public_scans.t ->
+    quality:Get_response_matches_item_match_details_item_quality.t ->
+    ?registrar:string ->
+    scan_status:string ->
+    ?scan_submission_id:int ->
+    ?source:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_account_3}. *)
@@ -121,6 +163,9 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : matches:Get_response_matches_item.t list -> total:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filter matches by quality. Options: 'high' or 'low' *)
@@ -202,6 +247,9 @@ module Bulk_dismiss_body_matches_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domain_id:int -> query_id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_dismiss}. *)
@@ -217,6 +265,14 @@ module Bulk_dismiss_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Bulk_dismiss_body_action.t ->
+    ?match_ids:int list ->
+    ?matches:Bulk_dismiss_body_matches_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [results] member of {!Bulk_dismiss_response_1_result.t}. *)
@@ -232,6 +288,10 @@ module Bulk_dismiss_response_1_result_results_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    domain_id:int -> ?error:string -> query_id:int -> success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result] member of {!Bulk_dismiss_response_1.t}. *)
@@ -240,6 +300,10 @@ module Bulk_dismiss_response_1_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    results:Bulk_dismiss_response_1_result_results_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Bulk_dismiss_response.t}. *)
@@ -248,6 +312,10 @@ module Bulk_dismiss_response_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    result:Bulk_dismiss_response_1_result.t -> success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [results] member of {!Bulk_dismiss_response_2_result.t}. *)
@@ -256,6 +324,9 @@ module Bulk_dismiss_response_2_result_results_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?error:string -> match_id:int -> success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result] member of {!Bulk_dismiss_response_2.t}. *)
@@ -264,6 +335,10 @@ module Bulk_dismiss_response_2_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    results:Bulk_dismiss_response_2_result_results_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Bulk_dismiss_response.t}. *)
@@ -272,6 +347,10 @@ module Bulk_dismiss_response_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    result:Bulk_dismiss_response_2_result.t -> success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_dismiss}. *)

@@ -27,6 +27,9 @@ module Transformations_allowed_origins_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?id ?modified_on ?value () =
+    { editable; id; modified_on; value }
 end
 
 module Edit_body = struct
@@ -37,6 +40,8 @@ module Edit_body = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 let get ~zone_id () =

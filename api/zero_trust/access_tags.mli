@@ -24,6 +24,15 @@ Example: [engineers]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app_count:int ->
+    ?created_at:string ->
+    name:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -36,6 +45,9 @@ Example: [engineers]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A tag *)
@@ -50,7 +62,14 @@ Example: [engineers]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string -> name:string -> ?updated_at:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Delete_result = Create_body
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -124,7 +143,7 @@ val delete :
   account_id:string ->
   tag_name:string ->
   unit ->
-  Create_body.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete a tag.
 
 Delete a tag

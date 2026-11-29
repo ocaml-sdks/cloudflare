@@ -19,6 +19,8 @@ module Ofrep_evaluation_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.context)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?context () = { context }
 end
 
 module Ofrep_evaluation_success_metadata_value = struct
@@ -113,6 +115,9 @@ module Ofrep_evaluation_success = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.variant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ?metadata ~reason ?value ?variant () =
+    { key; metadata; reason; value; variant }
 end
 
 module Ofrep_evaluation_failure_error_code = struct
@@ -170,6 +175,9 @@ module Ofrep_evaluation_failure = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~error_code ?error_details ?key () =
+    { error_code; error_details; key }
 end
 
 module Ofrep_bulk_evaluation_response_flags_item = struct
@@ -219,6 +227,8 @@ module Ofrep_bulk_evaluation_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.flags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~flags () = { flags }
 end
 
 let evaluate_all ~account_id ~app_id ?if_none_match ~body () =

@@ -44,6 +44,14 @@ Example: [accepted]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?email:string ->
+    ?id:string ->
+    ?status:User_group_member_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The sort order of returned user group members by email. *)
@@ -73,6 +81,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Details of the user associated with this membership. *)
@@ -96,6 +107,15 @@ Example: [Smith]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?email:string ->
+    ?first_name:string ->
+    ?id:string ->
+    ?last_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Detailed member information for a User Group member. *)
@@ -123,6 +143,16 @@ Example: [accepted]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?email:string ->
+    ?id:string ->
+    ?status:User_group_member_status.t ->
+    ?user:User_group_member_detailed_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

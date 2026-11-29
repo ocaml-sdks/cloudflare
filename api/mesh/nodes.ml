@@ -61,6 +61,19 @@ module Schemas_connection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?client_version ?colo_name ?id ?is_pending_reconnect
+      ?opened_at ?origin_ip ?uuid () =
+    {
+      client_id;
+      client_version;
+      colo_name;
+      id;
+      is_pending_reconnect;
+      opened_at;
+      origin_ip;
+      uuid;
+    }
 end
 
 module Status = struct
@@ -197,6 +210,22 @@ module Warp_connector_tunnel = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tun_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_tag ?connections ?conns_active_at ?conns_inactive_at
+      ?created_at ?deleted_at ?id ?metadata ?name ?status ?tun_type () =
+    {
+      account_tag;
+      connections;
+      conns_active_at;
+      conns_inactive_at;
+      created_at;
+      deleted_at;
+      id;
+      metadata;
+      name;
+      status;
+      tun_type;
+    }
 end
 
 module Create_body = struct
@@ -210,6 +239,8 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ha ~name () = { ha; name }
 end
 
 module Edit_body = struct
@@ -225,6 +256,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tunnel_secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?tunnel_secret () = { name; tunnel_secret }
 end
 
 module Failover_body = struct
@@ -235,6 +268,8 @@ module Failover_body = struct
     |> Jsont.Object.mem "client_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.client_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~client_id () = { client_id }
 end
 
 let list ~account_id ?name ?is_deleted ?existed_at ?uuid ?was_active_at

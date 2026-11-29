@@ -45,6 +45,21 @@ module List_result_skills_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:string ->
+    created_at:string ->
+    id:string ->
+    is_active:int ->
+    name:string ->
+    ?output_schema:string ->
+    prompt:string ->
+    source:List_result_skills_item_source.t ->
+    type_:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -61,6 +76,17 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:int ->
+    custom_skills_available:bool ->
+    page:int ->
+    per_page:int ->
+    skills:List_result_skills_item.t list ->
+    total_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_body_type : sig
@@ -97,6 +123,15 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    output_schema:string ->
+    prompt:string ->
+    ?type_:Create_body_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -119,7 +154,25 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:string ->
+    created_at:string ->
+    id:string ->
+    is_active:int ->
+    name:string ->
+    ?output_schema:string ->
+    prompt:string ->
+    source:List_result_skills_item_source.t ->
+    type_:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -137,7 +190,23 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?config:string ->
+    ?is_active:bool ->
+    ?name:string ->
+    ?output_schema:string ->
+    ?prompt:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -178,7 +247,7 @@ val get :
   account_id:string ->
   skill_id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get Threat Signals skill.
 
 Retrieves a Managed Default Skill or Custom Skill. Managed catalog definitions are readable. Free Threat Signals accounts cannot read Custom Skills.
@@ -194,7 +263,7 @@ val update :
   skill_id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update Threat Signals skill.
 
 Updates a Custom Skill. Managed Default Skills cannot be updated. Free Threat Signals accounts cannot update Custom Skills. Activating an inactive skill ([is_active] true) returns 403 with [errors[0].reason] [threat_signals_skill_limit] when the account is at its active Custom Skill limit, or [threat_signals_feed_skill_limit] (with [errors[0].feed_id], [errors[0].feed_custom_skill_limit], and [errors[0].feed_custom_skill_count]) when a feed it is assigned to is at its per-feed limit.
@@ -209,7 +278,7 @@ val delete :
   account_id:string ->
   skill_id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete Threat Signals skill.
 
 Deletes a Custom Skill. The skill's stored outputs on articles are deleted with it. Managed Default Skills cannot be deleted. Free Threat Signals accounts cannot delete Custom Skills.

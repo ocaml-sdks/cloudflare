@@ -131,6 +131,8 @@ module List_result_item_datasets_item_filters_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~operator ~value () = { key; operator; value }
 end
 
 module List_result_item_datasets_item = struct
@@ -197,6 +199,20 @@ module List_result_item_datasets_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~account_tag ~created_at ~enable ~filters ~gateway_id ~id
+      ~modified_at ~name () =
+    {
+      account_id;
+      account_tag;
+      created_at;
+      enable;
+      filters;
+      gateway_id;
+      id;
+      modified_at;
+      name;
+    }
 end
 
 module List_result_item_results_item = struct
@@ -261,6 +277,20 @@ module List_result_item_results_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.total_logs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~evaluation_id ~evaluation_type_id ~id ~modified_at
+      ~result ~status ~status_description ~total_logs () =
+    {
+      created_at;
+      evaluation_id;
+      evaluation_type_id;
+      id;
+      modified_at;
+      result;
+      status;
+      status_description;
+      total_logs;
+    }
 end
 
 module List_result_item = struct
@@ -330,6 +360,20 @@ module List_result_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.total_logs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~datasets ~gateway_id ~id ~modified_at ~name ~processed
+      ~results ~total_logs () =
+    {
+      created_at;
+      datasets;
+      gateway_id;
+      id;
+      modified_at;
+      name;
+      processed;
+      results;
+      total_logs;
+    }
 end
 
 module Create_body = struct
@@ -354,6 +398,9 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_ids ~evaluation_type_ids ~name () =
+    { dataset_ids; evaluation_type_ids; name }
 end
 
 module Create_result = struct
@@ -423,7 +470,24 @@ module Create_result = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.total_logs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~datasets ~gateway_id ~id ~modified_at ~name ~processed
+      ~results ~total_logs () =
+    {
+      created_at;
+      datasets;
+      gateway_id;
+      id;
+      modified_at;
+      name;
+      processed;
+      results;
+      total_logs;
+    }
 end
+
+module Get_result = Create_result
+module Delete_result = Create_result
 
 let list ~account_id ~gateway_id ?page ?per_page ?name ?processed ?search () =
   Cloudflare_runtime.make ~meth:`GET
@@ -452,7 +516,7 @@ let list ~account_id ~gateway_id ?page ?per_page ?name ?processed ?search () =
             (Jsont.list List_result_item.jsont)))
     ()
 
-let create ~gateway_id ~account_id ~body () =
+let create ~account_id ~gateway_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -483,7 +547,7 @@ let get ~account_id ~gateway_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let delete ~account_id ~gateway_id ~id () =
@@ -500,5 +564,5 @@ let delete ~account_id ~gateway_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

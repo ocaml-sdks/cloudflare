@@ -40,6 +40,10 @@ Example: [in]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string -> op:string -> values:Filter_values_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines fields that all query types share. *)
@@ -71,6 +75,16 @@ Example: [2024-11-06T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    filters:Filter.t list ->
+    from:string ->
+    group_by:string list ->
+    stats:string list ->
+    to_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-summary}. *)
@@ -89,6 +103,10 @@ module Summary_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    current_total:Jsont.json list -> previous_total:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines fields that all query types share. *)
@@ -124,6 +142,17 @@ Example: [hour]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    filters:Filter.t list ->
+    from:string ->
+    group_by:string list ->
+    stats:string list ->
+    to_:string ->
+    resolution:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-timeseries}. *)
@@ -143,6 +172,9 @@ Example: [hour]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : resolution:string -> slots:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines fields that all query types share. *)
@@ -181,6 +213,18 @@ Example: [attemptsTotal]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    filters:Filter.t list ->
+    from:string ->
+    group_by:string list ->
+    stats:string list ->
+    to_:string ->
+    n:int64 ->
+    order_by:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

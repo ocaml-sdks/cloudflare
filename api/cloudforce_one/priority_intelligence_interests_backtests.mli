@@ -24,6 +24,20 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?as_of:string ->
+    ?backtest_days:int ->
+    ?candidate_limit:int ->
+    ?dataset_ids:string list ->
+    ?emerging_min_current_count:int ->
+    ?established_min_absolute_delta:int ->
+    ?established_min_prior_count:int ->
+    ?established_min_relative_delta:float ->
+    ?window_days:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

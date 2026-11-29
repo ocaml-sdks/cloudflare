@@ -53,6 +53,17 @@ Example: [workers-sdk]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    branch:string ->
+    provider_account_id:string ->
+    provider_account_name:string ->
+    provider_type:Create_worker_git_repository_funfetti_input_provider_type.t ->
+    repo_id:string ->
+    repo_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [provider_type] member of {!Create_worker_git_repository_grant_input.t}. *)
@@ -104,6 +115,18 @@ Example: [workers-sdk]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    branch:string ->
+    grant_id:string ->
+    provider_account_id:string ->
+    provider_account_name:string ->
+    provider_type:Create_worker_git_repository_grant_input_provider_type.t ->
+    repo_id:string ->
+    repo_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [git_repository] member of {!Create_worker_request.t}. *)
@@ -136,6 +159,9 @@ Example: [production]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : is_secret:bool -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Build and deploy settings when creating a Worker build configuration *)
@@ -178,6 +204,20 @@ Example: [/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_caching_enabled:bool ->
+    build_command:string ->
+    build_token_uuid:string ->
+    deploy_command:string ->
+    ?environment_variables:
+      Environment_variables_request_value.t Cloudflare_runtime.String_map.t ->
+    ?path_excludes:string list ->
+    ?path_includes:string list ->
+    ?root_directory:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for creating a Worker build configuration. *)
@@ -200,6 +240,16 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    git_repository:Create_worker_git_repository_input.t ->
+    previews_base_config:Create_worker_build_settings_input.t ->
+    previews_enabled:bool ->
+    production_settings:Create_worker_build_settings_input.t ->
+    script_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Source control provider. *)
@@ -254,6 +304,18 @@ Example: [workers-sdk]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?branch:string ->
+    ?grant_id:string ->
+    ?provider_account_id:string ->
+    ?provider_account_name:string ->
+    ?provider_type:Scm_provider_type.t ->
+    ?repo_id:string ->
+    ?repo_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [environment_variables] member of {!Worker_build_settings.t}. *)
@@ -269,6 +331,9 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : created_on:string -> is_secret:bool -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Build and deploy settings for a Worker script environment *)
@@ -309,6 +374,21 @@ Example: [/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_caching_enabled:bool ->
+    ?build_command:string ->
+    ?build_token_uuid:string ->
+    ?deploy_command:string ->
+    ?environment_variables:
+      Environment_variables_response_value.t Cloudflare_runtime.String_map.t ->
+    ?path_excludes:string list ->
+    ?path_includes:string list ->
+    ?proposed_deploy_command:string ->
+    ?root_directory:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Worker build configuration including git repository linkage, production settings, and Preview settings *)
@@ -332,6 +412,16 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?git_repository:Worker_git_repository.t ->
+    ?previews_base_config:Worker_build_settings.t ->
+    ?previews_enabled:bool ->
+    ?production_settings:Worker_build_settings.t ->
+    ?script_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Git repository settings to update *)
@@ -345,6 +435,9 @@ Example: [main]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?branch:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [environment_variables] member of {!Update_worker_build_settings_input.t}. *)
@@ -360,6 +453,9 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : is_secret:bool -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Partial build settings for updating a Worker build configuration *)
@@ -398,6 +494,21 @@ Example: [/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_caching_enabled:bool ->
+    ?build_command:string ->
+    ?build_token_uuid:string ->
+    ?deploy_command:string ->
+    ?environment_variables:
+      Update_worker_build_settings_input_environment_variables_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?path_excludes:string list ->
+    ?path_includes:string list ->
+    ?root_directory:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for updating a Worker build configuration. At least one field must be provided. *)
@@ -417,6 +528,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?git_repository:Update_worker_request_git_repository.t ->
+    ?previews_base_config:Update_worker_build_settings_input.t ->
+    ?previews_enabled:bool ->
+    ?production_settings:Update_worker_build_settings_input.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [patch_existing_previews] parameter of {!val-edit}. *)
@@ -447,6 +567,9 @@ Example: [npx wrangler preview]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?deploy_command:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-purge_cache}. *)

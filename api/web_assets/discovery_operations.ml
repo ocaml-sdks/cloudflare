@@ -18,6 +18,9 @@ module Traffic_stats_traffic_stats = struct
     |> Jsont.Object.mem "requests" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.requests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~last_updated ?(period_seconds = 0) ?(requests = 0.) () =
+    { last_updated; period_seconds; requests }
 end
 
 module Traffic_stats = struct
@@ -31,6 +34,8 @@ module Traffic_stats = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traffic_stats)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?traffic_stats () = { traffic_stats }
 end
 
 module Api_discovery_origin = struct
@@ -150,6 +155,10 @@ module Discovery_operation = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.mem "method" Method.jsont ~enc:(fun (r : t) -> r.method_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?features ~id ~last_updated ~origin ~state ~endpoint ~host ~method_
+      () =
+    { features; id; last_updated; origin; state; endpoint; host; method_ }
 end
 
 module List_direction = struct
@@ -219,6 +228,8 @@ module Api_discovery_patch_multiple_request_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?state () = { state }
 end
 
 module Edit_body = struct
@@ -230,6 +241,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?state () = { state }
 end
 
 module Edit_result = struct
@@ -241,6 +254,8 @@ module Edit_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?state () = { state }
 end
 
 let list ~zone_id ?page ?per_page ?host ?method_ ?endpoint ?direction ?order

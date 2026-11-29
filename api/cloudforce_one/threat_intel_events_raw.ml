@@ -29,9 +29,12 @@ module Get_response = struct
     |> Jsont.Object.mem "tlp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~created ~data ~id ~source ~tlp () =
+    { account_id; created; data; id; source; tlp }
 end
 
-let get ~account_id ~event_id ~dataset_id () =
+let get ~account_id ~dataset_id ~event_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

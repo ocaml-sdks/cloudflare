@@ -65,7 +65,7 @@ module Make (R : Rt.RUNNER) = struct
   let query_op ?(params = []) t row sql = body_op t (Api.Batch_query.Single_query (single (sql, params))) row
 
   let batch_op t stmts =
-    body_op t (Api.Batch_query.Batch_query_multiple_queries { batch = List.map single stmts }) Jsont.ignore
+    body_op t (Api.Batch_query.Multiple_queries { batch = List.map single stmts }) Jsont.ignore
 
   let expect_one results =
     match results with

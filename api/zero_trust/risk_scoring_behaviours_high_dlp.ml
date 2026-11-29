@@ -14,6 +14,8 @@ module Dlp_behavior_config = struct
     |> Jsont.Object.mem "hits" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.hits)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~duration_secs ~hits () = { duration_secs; hits }
 end
 
 module Risk_level = struct
@@ -65,6 +67,9 @@ module High_dlp_behavior = struct
     |> Jsont.Object.mem "risk_level" Risk_level.jsont ~enc:(fun (r : t) ->
         r.risk_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config ~description ~enabled ~name ~points ~risk_level () =
+    { config; description; enabled; name; points; risk_level }
 end
 
 module Update_high_dlp_behavior = struct
@@ -91,6 +96,9 @@ module Update_high_dlp_behavior = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risk_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ~enabled ?points ?risk_level () =
+    { config; enabled; points; risk_level }
 end
 
 let get ~account_id () =

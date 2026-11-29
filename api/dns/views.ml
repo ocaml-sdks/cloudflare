@@ -30,6 +30,9 @@ module Dns_view_response = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_time = "") ?(modified_time = "") ~name ~zones ~id () =
+    { created_time; modified_time; name; zones; id }
 end
 
 module Match = struct
@@ -94,6 +97,9 @@ module Dns_view_post = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_time ?modified_time ?name ?zones () =
+    { created_time; modified_time; name; zones }
 end
 
 module Dns_view_patch = struct
@@ -122,6 +128,9 @@ module Dns_view_patch = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_time ?modified_time ?name ?zones () =
+    { created_time; modified_time; name; zones }
 end
 
 module Delete_response_result = struct
@@ -133,6 +142,8 @@ module Delete_response_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Delete_response = struct
@@ -144,6 +155,8 @@ module Delete_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?result () = { result }
 end
 
 let list ~account_id ?name ?name_exact ?name_contains ?name_startswith

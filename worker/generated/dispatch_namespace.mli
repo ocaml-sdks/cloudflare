@@ -14,6 +14,9 @@ module Dynamic_dispatch_limits : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cpu_ms:float -> ?sub_requests:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Dynamic_dispatch_options : sig
@@ -26,6 +29,13 @@ module Dynamic_dispatch_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?limits:Dynamic_dispatch_limits.t ->
+    ?outbound:Jsont.json Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 [DispatchNamespace]} *)

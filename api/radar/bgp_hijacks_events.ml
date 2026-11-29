@@ -16,6 +16,8 @@ module List_result_asn_info_item = struct
     |> Jsont.Object.mem "org_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.org_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~country_code ~org_name () = { asn; country_code; org_name }
 end
 
 module List_result_events_item_tags_item = struct
@@ -29,6 +31,8 @@ module List_result_events_item_tags_item = struct
     |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~score () = { name; score }
 end
 
 module List_result_events_item = struct
@@ -150,6 +154,31 @@ module List_result_events_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.victim_countries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~confidence_score ~duration ~event_type ~hijack_msgs_count
+      ~hijacker_asn ~hijacker_country ~id ~is_stale ~max_hijack_ts ~max_msg_ts
+      ~min_hijack_ts ~on_going_count ~peer_asns ~peer_ip_count ~prefixes ~tags
+      ~victim_asns ~victim_countries () =
+    {
+      confidence_score;
+      duration;
+      event_type;
+      hijack_msgs_count;
+      hijacker_asn;
+      hijacker_country;
+      id;
+      is_stale;
+      max_hijack_ts;
+      max_msg_ts;
+      min_hijack_ts;
+      on_going_count;
+      peer_asns;
+      peer_ip_count;
+      prefixes;
+      tags;
+      victim_asns;
+      victim_countries;
+    }
 end
 
 module List_result = struct
@@ -176,6 +205,9 @@ module List_result = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.total_monitors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn_info ~events ~total_monitors () =
+    { asn_info; events; total_monitors }
 end
 
 module List_sort_by = struct

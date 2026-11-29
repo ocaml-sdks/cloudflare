@@ -23,6 +23,9 @@ Example: [c77b744e-acc8-428f-9257-6878c046ed55]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ip_addr:string -> ?virtual_network_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The target's IPv6 address *)
@@ -40,6 +43,9 @@ Example: [c77b744e-acc8-428f-9257-6878c046ed55]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ip_addr:string -> ?virtual_network_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The IPv4/IPv6 address that identifies where to reach a target *)
@@ -51,6 +57,9 @@ module Ip_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ipv4:Ip_info_ipv4.t -> ?ipv6:Ip_info_ipv6.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -80,6 +89,17 @@ Example: [2019-08-24T14:15:22Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    hostname:string ->
+    id:string ->
+    ip:Ip_info.t ->
+    modified_at:string ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)
@@ -131,6 +151,14 @@ Example: [infra-access-target]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    hostname:string ->
+    ip:Ip_info.t ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_create}. *)
@@ -148,6 +176,14 @@ Example: [infra-access-target]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    hostname:string ->
+    ip:Ip_info.t ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_delete_deprecated}. *)
@@ -158,7 +194,13 @@ module Bulk_delete_deprecated_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : target_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Bulk_delete_body = Bulk_delete_deprecated_body
+(** Request body of {!val-bulk_delete}. *)
 
 (** Type of the [items] member of {!Bulk_replace_tags_body.t}. *)
 module Batch_replace_target_tags_item : sig
@@ -172,6 +214,10 @@ Example: [0191dce4-9ab4-7fce-b660-8e5dec5172da]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    tags:string Cloudflare_runtime.String_map.t -> target_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_replace_tags}. *)
@@ -180,7 +226,13 @@ module Bulk_replace_tags_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : items:Batch_replace_target_tags_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -312,7 +364,7 @@ Removes one or more targets.
 
 val bulk_delete :
   account_id:string ->
-  body:Bulk_delete_deprecated_body.t ->
+  body:Bulk_delete_body.t ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete targets.
@@ -358,7 +410,7 @@ Fetches a single infrastructure access target by its ID.
 val update :
   account_id:string ->
   target_id:string ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
   Target.t Cloudflare_runtime.op
 (** Update target.

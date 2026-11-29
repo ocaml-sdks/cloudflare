@@ -52,6 +52,20 @@ Example: [2025-03-18T17:25:38.695977Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?deleted:string ->
+    entry_ids:string list ->
+    ?id:string ->
+    ?match_context_max_extent:int64 ->
+    ?match_context_min_extent:int64 ->
+    ?match_context_payload:Jsont.json ->
+    profile_id:string ->
+    ?updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Health status of integration credentials. *)
@@ -99,6 +113,18 @@ Example: [Google Workspace Standard Policy]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?compliance_level:string ->
+    ?dlp_enabled:bool ->
+    ?id:string ->
+    ?link:string ->
+    ?name:string ->
+    ?permissions:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Information about a vendor/service provider. *)
@@ -137,6 +163,19 @@ Example: [https://onprem.cloudflare.come/DetectionPack_Logos/GoogleWorkspace/g.p
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    display_name:string ->
+    id:string ->
+    logo:string ->
+    name:string ->
+    ?policies:Jsont.json list ->
+    static_logo:string ->
+    zt_enrollments:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Information about a Zero Trust product integration. *)
@@ -162,6 +201,15 @@ Example: [casb]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?display_name:string ->
+    ?enabled:bool ->
+    ?id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Summary information about an integration. *)
@@ -224,6 +272,26 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?credential_health_status:Credential_health_status_enum.t ->
+    ?credentials_expiry:string ->
+    ?id:string ->
+    ?is_paused:bool ->
+    ?last_hydrated:string ->
+    name:string ->
+    ?permissions:string list ->
+    policy:Integration_policy.t ->
+    ?status:string ->
+    ?updated:string ->
+    ?upgradable:bool ->
+    ?upgrade_dismissed:bool ->
+    vendor:Vendor.t ->
+    ?zt_enrollments:Zero_trust_product.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Content asset with DLP information. *)
@@ -257,6 +325,18 @@ Example: [2024-10-18T19:53:57.626659Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asset_id:string ->
+    asset_name:string ->
+    dlp_contexts:Dlp_context.t list ->
+    dlp_profile_count:int ->
+    dlp_profile_ids:string list ->
+    integration:Integration_summary.t ->
+    latest_affliction_date:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [direction] parameter of {!val-list}. *)
@@ -346,6 +426,9 @@ Example: [e91a2360-da51-4fdf-9711-bcdecd462614]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> profile_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** DLP profile configuration. *)
@@ -365,6 +448,10 @@ Example: [Financial Information]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    entries:Dlp_profile_entry.t list -> id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sort direction. *)
@@ -417,6 +504,10 @@ Example: [asset_name]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    direction:Direction_enum.t -> name:Content_order_name.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for creating content exports. *)
@@ -453,6 +544,19 @@ Example: [sensitive]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dlp_profile_id:string list ->
+    dlp_profile_information:Dlp_profile.t list ->
+    ?integration_id:string list ->
+    ?max_affliction_date:string ->
+    ?min_affliction_date:string ->
+    ?orders:Content_order.t list ->
+    ?search:string ->
+    ?vendors:Vendors_enum.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of an export job. *)
@@ -531,6 +635,19 @@ Example: [e7712d506b1ee4c5ede0802815f55a75]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?download_url:string ->
+    ?errors:string ->
+    ?file_name:string ->
+    ?file_path:string ->
+    id:string ->
+    status:Status_enum.t ->
+    type_:Export_job_type_enum.t ->
+    user_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

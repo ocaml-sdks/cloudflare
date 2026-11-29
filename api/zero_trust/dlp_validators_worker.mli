@@ -51,6 +51,9 @@ module Attached_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> type_:Entry_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** What currently uses a validator. Deleting a validator that is still in use returns [409], so check this first.
@@ -68,6 +71,9 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : entries:Attached_entry.t list -> entry_count:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A customer Worker registered as a validator. *)
@@ -93,6 +99,18 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?default:Worker_default.t ->
+    id:string ->
+    name:string ->
+    referenced_by:Validator_references.t ->
+    script_tag:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The attributes of a worker validator. *)
@@ -111,6 +129,10 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default:Worker_default.t -> name:string -> script_tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

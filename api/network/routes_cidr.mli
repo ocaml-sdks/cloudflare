@@ -77,6 +77,21 @@ Example: [us-east-1-vpc]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?created_at:string ->
+    ?deleted_at:string ->
+    ?id:string ->
+    ?network:string ->
+    ?tun_type:Tunnel_type.t ->
+    ?tunnel_id:string ->
+    ?tunnel_name:string ->
+    ?virtual_network_id:string ->
+    ?virtual_network_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_account}. *)
@@ -102,6 +117,15 @@ Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    network:string ->
+    ?tunnel_id:string ->
+    ?virtual_network_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create_account}. *)
@@ -139,6 +163,18 @@ Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?created_at:string ->
+    ?deleted_at:string ->
+    ?id:string ->
+    ?network:string ->
+    ?tunnel_id:string ->
+    ?virtual_network_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_account_2}. *)
@@ -160,6 +196,14 @@ Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?tunnel_id:string ->
+    ?virtual_network_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit_account_2}. *)
@@ -185,6 +229,15 @@ Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?network:string ->
+    ?tunnel_id:string ->
+    ?virtual_network_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -254,8 +307,8 @@ Routes a private network through a Cloudflare Tunnel.
 @param account_id Cloudflare account ID *)
 
 val create_account_2 :
-  ip_network_encoded:string ->
   account_id:string ->
+  ip_network_encoded:string ->
   body:Create_body_2.t ->
   unit ->
   Route.t Cloudflare_runtime.op
@@ -269,13 +322,13 @@ Routes a private network through a Cloudflare Tunnel. The CIDR in [ip_network_en
 
 @deprecated
 
-@param ip_network_encoded IP/CIDR range in URL-encoded format
+@param account_id Cloudflare account ID
 
-@param account_id Cloudflare account ID *)
+@param ip_network_encoded IP/CIDR range in URL-encoded format *)
 
 val edit_account :
-  ip_network_encoded:string ->
   account_id:string ->
+  ip_network_encoded:string ->
   unit ->
   Route.t Cloudflare_runtime.op
 (** Update a tunnel route (CIDR Endpoint).
@@ -288,13 +341,13 @@ Updates an existing private network route in an account. The CIDR in [ip_network
 
 @deprecated
 
-@param ip_network_encoded IP/CIDR range in URL-encoded format
+@param account_id Cloudflare account ID
 
-@param account_id Cloudflare account ID *)
+@param ip_network_encoded IP/CIDR range in URL-encoded format *)
 
 val delete_account :
-  ip_network_encoded:string ->
   account_id:string ->
+  ip_network_encoded:string ->
   ?virtual_network_id:string ->
   ?tun_type:Tunnel_type.t ->
   ?tunnel_id:string ->
@@ -310,9 +363,9 @@ Deletes a private network route from an account. The CIDR in [ip_network_encoded
 
 @deprecated
 
-@param ip_network_encoded IP/CIDR range in URL-encoded format
-
 @param account_id Cloudflare account ID
+
+@param ip_network_encoded IP/CIDR range in URL-encoded format
 
 @param virtual_network_id UUID of the virtual network.
 
@@ -333,8 +386,8 @@ Get a private network route in an account.
 @param route_id UUID of the route. *)
 
 val edit_account_2 :
-  route_id:string ->
   account_id:string ->
+  route_id:string ->
   body:Edit_body.t ->
   unit ->
   Route.t Cloudflare_runtime.op
@@ -346,12 +399,12 @@ Updates an existing private network route in an account. The fields that are mea
 
 {b Accepted API token permissions} (at least one required){b :} Cloudflare One Networks Write, Cloudflare Tunnel Write.
 
-@param route_id UUID of the route.
+@param account_id Cloudflare account ID
 
-@param account_id Cloudflare account ID *)
+@param route_id UUID of the route. *)
 
 val delete_account_2 :
-  route_id:string -> account_id:string -> unit -> Route.t Cloudflare_runtime.op
+  account_id:string -> route_id:string -> unit -> Route.t Cloudflare_runtime.op
 (** Delete a tunnel route.
 
 Deletes a private network route from an account.
@@ -360,6 +413,6 @@ Deletes a private network route from an account.
 
 {b Accepted API token permissions} (at least one required){b :} Cloudflare One Networks Write, Cloudflare Tunnel Write.
 
-@param route_id UUID of the route.
+@param account_id Cloudflare account ID
 
-@param account_id Cloudflare account ID *)
+@param route_id UUID of the route. *)

@@ -29,7 +29,7 @@ module Mode : sig
 end
 
 (** An alternative of {!Custom_response.t}. *)
-module Custom_response_1 : sig
+module Custom_response_with_body : sig
   type t = {
     body : string option;
         (** The response body to return. The value must conform to the configured content type.
@@ -43,11 +43,14 @@ Example: [text/xml]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?body:string -> ?content_type:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Custom_response : sig
   type t =
-    | Custom_response_1 of Custom_response_1.t
+    | With_body of Custom_response_with_body.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -63,7 +66,7 @@ end
    object."]
 
 (** An alternative of {!Action.t}. *)
-module Action_1 : sig
+module Action_with_mode : sig
   type t = {
     mode : Mode.t option;  (** The action to perform.
 
@@ -91,12 +94,16 @@ Example: [challenge]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?mode:Mode.t -> ?response:Custom_response.t -> ?timeout:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The action to perform when the threshold of matched traffic within the configured period is exceeded. *)
 module Action : sig
   type t =
-    | Action_1 of Action_1.t
+    | With_mode of Action_with_mode.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -122,8 +129,8 @@ end
   "The operator used when matching: [eq] means \"equal\" and [ne] means \"not \
    equal\"."]
 
-(** Type of the [headers] member of {!Match_1.t}. *)
-module Match_1_headers_item : sig
+(** Type of the [headers] member of {!Match_with_headers.t}. *)
+module Match_with_headers_headers_item : sig
   type t = {
     name : string option;
         (** The name of the response header to match.
@@ -142,6 +149,9 @@ Example: [HIT]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?op:Header_op.t -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An HTTP method or [_ALL_] to indicate all methods. *)
@@ -166,8 +176,8 @@ module Methods_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [request] member of {!Match_1.t}. *)
-module Match_1_request : sig
+(** Type of the [request] member of {!Match_with_headers.t}. *)
+module Match_with_headers_request : sig
   type t = {
     methods : Methods_item.t list option;
         [@ocaml.doc
@@ -189,10 +199,18 @@ Example: [*.example.org/path*]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?methods:Methods_item.t list ->
+    ?schemes:string list ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [response] member of {!Match_1.t}. *)
-module Match_1_response : sig
+(** Type of the [response] member of {!Match_with_headers.t}. *)
+module Match_with_headers_response : sig
   type t = {
     origin_traffic : bool option;
         [@ocaml.doc
@@ -207,24 +225,35 @@ module Match_1_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?origin_traffic:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Match.t}. *)
-module Match_1 : sig
+module Match_with_headers : sig
   type t = {
-    headers : Match_1_headers_item.t list option;
-    request : Match_1_request.t option;
-    response : Match_1_response.t option;
+    headers : Match_with_headers_headers_item.t list option;
+    request : Match_with_headers_request.t option;
+    response : Match_with_headers_response.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?headers:Match_with_headers_headers_item.t list ->
+    ?request:Match_with_headers_request.t ->
+    ?response:Match_with_headers_response.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Determines which traffic the rate limit counts towards the threshold. *)
 module Match : sig
   type t =
-    | Match_1 of Match_1.t
+    | With_headers of Match_with_headers.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -250,7 +279,19 @@ Example: [60]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Action.t ->
+    match_:Match.t ->
+    period:float ->
+    threshold:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_body = Create_body
+(** Request body of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -297,7 +338,7 @@ val create :
 @param zone_id Defines an identifier. *)
 
 val get :
-  rate_limit_id:string -> zone_id:string -> unit -> unit Cloudflare_runtime.op
+  zone_id:string -> rate_limit_id:string -> unit -> unit Cloudflare_runtime.op
 (** Get a rate limit.
 
 {b Deprecated}: This endpoint returns 410 Gone. Please use the Rulesets API instead.
@@ -310,14 +351,14 @@ val get :
 
 @deprecated
 
-@param rate_limit_id Defines the unique identifier of the rate limit.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param rate_limit_id Defines the unique identifier of the rate limit. *)
 
 val edit :
-  rate_limit_id:string ->
   zone_id:string ->
-  body:Create_body.t ->
+  rate_limit_id:string ->
+  body:Edit_body.t ->
   unit ->
   unit Cloudflare_runtime.op
 (** Update a rate limit.
@@ -332,12 +373,12 @@ val edit :
 
 @deprecated
 
-@param rate_limit_id Defines the unique identifier of the rate limit.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param rate_limit_id Defines the unique identifier of the rate limit. *)
 
 val delete :
-  rate_limit_id:string -> zone_id:string -> unit -> unit Cloudflare_runtime.op
+  zone_id:string -> rate_limit_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a rate limit.
 
 {b Deprecated}: This endpoint returns 410 Gone. Please use the Rulesets API instead.
@@ -350,6 +391,6 @@ val delete :
 
 @deprecated
 
-@param rate_limit_id Defines the unique identifier of the rate limit.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param rate_limit_id Defines the unique identifier of the rate limit. *)

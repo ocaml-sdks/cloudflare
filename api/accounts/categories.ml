@@ -24,6 +24,9 @@ module Category = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~description ~id ~name () =
+    { created_at; description; id; name }
 end
 
 let list ~account_id ?limit ?offset ?cursor () =

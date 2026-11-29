@@ -12,6 +12,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?filters () = { filters }
 end
 
 module Tail = struct
@@ -25,9 +27,11 @@ module Tail = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ?url () = { id; url }
 end
 
-let create ~deployment_id ~project_name ~account_id ~body () =
+let create ~account_id ~project_name ~deployment_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -45,7 +49,7 @@ let create ~deployment_id ~project_name ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Tail.jsont))
     ()
 
-let delete ~tail_id ~deployment_id ~project_name ~account_id () =
+let delete ~account_id ~project_name ~deployment_id ~tail_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

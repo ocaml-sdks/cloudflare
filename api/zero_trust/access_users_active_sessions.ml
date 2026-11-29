@@ -26,6 +26,8 @@ module List_item_metadata_apps_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hostname ?name ?type_ ?uid () = { hostname; name; type_; uid }
 end
 
 module List_item_metadata = struct
@@ -59,6 +61,9 @@ module List_item_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?apps ?expires ?iat ?nonce ?ttl () =
+    { apps; expires; iat; nonce; ttl }
 end
 
 module List_item = struct
@@ -81,6 +86,8 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expiration ?metadata ?name () = { expiration; metadata; name }
 end
 
 module Device_posture_check = struct
@@ -96,6 +103,8 @@ module Device_posture_check = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?exists ?path () = { exists; path }
 end
 
 module Device_posture_rule_2 = struct
@@ -153,6 +162,20 @@ module Device_posture_rule_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?check ?data ?description ?error ?id ?rule_name ?success ?timestamp
+      ?type_ () =
+    {
+      check;
+      data;
+      description;
+      error;
+      id;
+      rule_name;
+      success;
+      timestamp;
+      type_;
+    }
 end
 
 module Device_session = struct
@@ -165,6 +188,8 @@ module Device_session = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_authenticated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?last_authenticated () = { last_authenticated }
 end
 
 module Geo = struct
@@ -176,6 +201,8 @@ module Geo = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.country)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?country () = { country }
 end
 
 module Get_result_idp = struct
@@ -190,6 +217,8 @@ module Get_result_idp = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?type_ () = { id; type_ }
 end
 
 module Get_result_mtls_auth = struct
@@ -228,6 +257,16 @@ module Get_result_mtls_auth = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cert_serial)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_status ?cert_issuer_dn ?cert_issuer_ski ?cert_presented
+      ?cert_serial () =
+    {
+      auth_status;
+      cert_issuer_dn;
+      cert_issuer_ski;
+      cert_presented;
+      cert_serial;
+    }
 end
 
 module Get_result = struct
@@ -358,9 +397,35 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_active)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?auth_status ?common_name ?device_posture ?device_id
+      ?device_sessions ?email ?geo ?iat ?idp ?ip ?is_gateway ?is_warp ?mtls_auth
+      ?service_token_id ?service_token_status ?user_uuid ?version ?is_active ()
+      =
+    {
+      account_id;
+      auth_status;
+      common_name;
+      device_posture;
+      device_id;
+      device_sessions;
+      email;
+      geo;
+      iat;
+      idp;
+      ip;
+      is_gateway;
+      is_warp;
+      mtls_auth;
+      service_token_id;
+      service_token_status;
+      user_uuid;
+      version;
+      is_active;
+    }
 end
 
-let list ~user_id ~account_id () =
+let list ~account_id ~user_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -381,7 +446,7 @@ let list ~user_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
 
-let get ~user_id ~account_id ~nonce () =
+let get ~account_id ~user_id ~nonce () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

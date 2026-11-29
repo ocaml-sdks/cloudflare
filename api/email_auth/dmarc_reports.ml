@@ -58,6 +58,10 @@ module Approved_source_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?created_at ?domain ?ips ?modified ?modified_at ?name ?slug
+      ?tag () =
+    { created; created_at; domain; ips; modified; modified_at; name; slug; tag }
 end
 
 module Dns_record_info = struct
@@ -94,6 +98,9 @@ module Dns_record_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?id ?name ?resolved ?ttl ?type_ () =
+    { content; id; name; resolved; ttl; type_ }
 end
 
 module Resolved_dmarc_record = struct
@@ -109,6 +116,8 @@ module Resolved_dmarc_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?name () = { content; name }
 end
 
 module Zone_dns_records = struct
@@ -178,6 +187,20 @@ module Zone_dns_records = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spf_records)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bimi_records ?cname_dkim_records ?cname_dmarc_records
+      ?cname_spf_records ?dkim_records ?dmarc_records ?resolved_dmarc_records
+      ?spf_records () =
+    {
+      bimi_records;
+      cname_dkim_records;
+      cname_dmarc_records;
+      cname_spf_records;
+      dkim_records;
+      dmarc_records;
+      resolved_dmarc_records;
+      spf_records;
+    }
 end
 
 module Dmarc_status = struct
@@ -293,6 +316,23 @@ module Dmarc_report_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?approved_sources ?created ?created_at ?enabled ?modified
+      ?modified_at ?records ?rua_prefix ?skip_wizard ?status ?tag ?zone_id () =
+    {
+      approved_sources;
+      created;
+      created_at;
+      enabled;
+      modified;
+      modified_at;
+      records;
+      rua_prefix;
+      skip_wizard;
+      status;
+      tag;
+      zone_id;
+    }
 end
 
 module Configure_dmarc_reports_request = struct
@@ -308,6 +348,8 @@ module Configure_dmarc_reports_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.skip_wizard)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?skip_wizard () = { enabled; skip_wizard }
 end
 
 let get ~zone_id () =

@@ -22,6 +22,8 @@ module Create_body_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.plain_text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?base64 ?json ?plain_text () = { base64; json; plain_text }
 end
 
 module Create_body_context_geoloc = struct
@@ -95,6 +97,21 @@ module Create_body_context_geoloc = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timezone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?city ?continent ?is_eu_country ?iso_code ?latitude ?longitude
+      ?postal_code ?region_code ?subdivision_2_iso_code ?timezone () =
+    {
+      city;
+      continent;
+      is_eu_country;
+      iso_code;
+      latitude;
+      longitude;
+      postal_code;
+      region_code;
+      subdivision_2_iso_code;
+      timezone;
+    }
 end
 
 module Create_body_context = struct
@@ -122,6 +139,9 @@ module Create_body_context = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.threat_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bot_score ?geoloc ?skip_challenge ?threat_score () =
+    { bot_score; geoloc; skip_challenge; threat_score }
 end
 
 module Create_body = struct
@@ -174,6 +194,10 @@ module Create_body = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?body ?context ?cookies ?headers ~method_ ?protocol ?skip_response
+      ~url () =
+    { body; context; cookies; headers; method_; protocol; skip_response; url }
 end
 
 module Trace_item = struct
@@ -251,6 +275,21 @@ module Trace_item = struct
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
   let jsont = Lazy.force self
+
+  let make ?action ?action_parameters ?description ?expression ?kind ?matched
+      ?name ?step_name ?trace ?type_ () =
+    {
+      action;
+      action_parameters;
+      description;
+      expression;
+      kind;
+      matched;
+      name;
+      step_name;
+      trace;
+      type_;
+    }
 end
 
 module Create_result = struct
@@ -267,6 +306,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trace)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?status_code ?trace () = { status_code; trace }
 end
 
 let create ~account_id ~body () =

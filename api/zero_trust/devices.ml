@@ -27,6 +27,9 @@ module Policy_summary = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default ~deleted ~id ~name ~updated_at () =
+    { default; deleted; id; name; updated_at }
 end
 
 module Registration_details = struct
@@ -38,6 +41,8 @@ module Registration_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?policy () = { policy }
 end
 
 module User = struct
@@ -55,6 +60,8 @@ module User = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?email ?id ?name () = { email; id; name }
 end
 
 module Physical_device = struct
@@ -194,6 +201,35 @@ module Physical_device = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~active_registrations ?client_version ~created_at ?deleted_at
+      ?device_type ?hardware_id ~id ?last_seen_at ?last_seen_registration
+      ?last_seen_user ?mac_address ?manufacturer ?model ?multiuser ~name
+      ?os_version ?os_version_extra ?public_ip ?serial_number ~tags ~updated_at
+      () =
+    {
+      active_registrations;
+      client_version;
+      created_at;
+      deleted_at;
+      device_type;
+      hardware_id;
+      id;
+      last_seen_at;
+      last_seen_registration;
+      last_seen_user;
+      mac_address;
+      manufacturer;
+      model;
+      multiuser;
+      name;
+      os_version;
+      os_version_extra;
+      public_ip;
+      serial_number;
+      tags;
+      updated_at;
+    }
 end
 
 module List_sort_by = struct
@@ -290,6 +326,8 @@ module Physical_device_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?tags () = { tags }
 end
 
 let list ~account_id ?cursor ?sort_by ?sort_order ?last_seen_user_email
@@ -339,7 +377,7 @@ let list ~account_id ?cursor ?sort_by ?sort_order ?last_seen_user_email
          (Cloudflare_runtime.page_jsont Physical_device.jsont))
     ()
 
-let get ~device_id ~account_id ?include_ () =
+let get ~account_id ~device_id ?include_ () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -357,7 +395,7 @@ let get ~device_id ~account_id ?include_ () =
          (Cloudflare_runtime.result_jsont Physical_device.jsont))
     ()
 
-let update ~device_id ~account_id ~body () =
+let update ~account_id ~device_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -374,7 +412,7 @@ let update ~device_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Physical_device.jsont))
     ()
 
-let delete ~device_id ~account_id () =
+let delete ~account_id ~device_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

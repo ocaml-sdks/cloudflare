@@ -21,6 +21,10 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?successful_key_count:float -> ?unsuccessful_keys:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -28,8 +32,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val delete :
-  namespace_id:string ->
   account_id:string ->
+  namespace_id:string ->
   body:string list ->
   unit ->
   Bulk_result.t Cloudflare_runtime.op
@@ -43,6 +47,6 @@ Remove multiple KV pairs from the namespace. Body should be an array of up to 10
 
 @deprecated
 
-@param namespace_id ID of the Workers KV namespace.
+@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
 
-@param account_id ID of the Cloudflare account that owns the Workers KV namespaces. *)
+@param namespace_id ID of the Workers KV namespace. *)

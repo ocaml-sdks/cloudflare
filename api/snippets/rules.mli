@@ -38,6 +38,17 @@ Example: [my_snippet]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?enabled:bool ->
+    expression:string ->
+    ?id:string ->
+    ?last_updated:string ->
+    snippet_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Define a snippet rules object. *)
@@ -46,6 +57,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : rules:Snippet_rules_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

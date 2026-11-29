@@ -29,6 +29,15 @@ Example: [42]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dead_glue:bool ->
+    ?is_glue:bool ->
+    ?shadowed_by:string list ->
+    ?shadowed_records_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings for the DNS record. *)
@@ -46,6 +55,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ipv4_only:bool -> ?ipv6_only:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A Record *)
@@ -64,6 +76,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?private_routing:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** AAAA Record *)
@@ -82,6 +102,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?private_routing:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings for the DNS record. *)
@@ -103,6 +131,10 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ipv4_only:bool -> ?ipv6_only:bool -> ?flatten_cname:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** CNAME Record *)
@@ -115,6 +147,9 @@ module Cname_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?settings:Cname_record_settings.t -> ?content:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** MX Record *)
@@ -133,6 +168,10 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t -> ?content:string -> ?priority:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** NS Record *)
@@ -147,6 +186,9 @@ Example: [ns1.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?settings:Settings.t -> ?content:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** OPENPGPKEY Record *)
@@ -159,6 +201,9 @@ module Openpgpkey_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?settings:Settings.t -> ?content:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** PTR Record *)
@@ -173,6 +218,9 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?settings:Settings.t -> ?content:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** TXT Record *)
@@ -193,6 +241,9 @@ module Txt_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?settings:Settings.t -> ?content:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of a CAA record. *)
@@ -211,6 +262,9 @@ Example: [issue]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?flags:float -> ?tag:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** CAA Record *)
@@ -224,6 +278,14 @@ module Caa_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Caa_record_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of a CERT record. *)
@@ -243,6 +305,15 @@ Example: [9]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?algorithm:float ->
+    ?certificate:string ->
+    ?key_tag:float ->
+    ?type_:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** CERT Record *)
@@ -256,6 +327,14 @@ module Cert_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Cert_record_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of a DNSKEY record. *)
@@ -275,6 +354,15 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?algorithm:float ->
+    ?flags:float ->
+    ?protocol:float ->
+    ?public_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** DNSKEY Record *)
@@ -288,6 +376,14 @@ module Dnskey_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Dnskey_record_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of a DS record. *)
@@ -307,6 +403,15 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?algorithm:float ->
+    ?digest:string ->
+    ?digest_type:float ->
+    ?key_tag:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** DS Record *)
@@ -320,6 +425,14 @@ module Ds_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Ds_record_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of a HTTPS record. *)
@@ -339,6 +452,9 @@ Example: [.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?priority:float -> ?target:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** HTTPS Record *)
@@ -352,6 +468,14 @@ module Https_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Https_record_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Latitude direction. *)
@@ -436,6 +560,23 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?altitude:float ->
+    ?lat_degrees:float ->
+    ?lat_direction:Loc_record_data_lat_direction.t ->
+    ?lat_minutes:float ->
+    ?lat_seconds:float ->
+    ?long_degrees:float ->
+    ?long_direction:Loc_record_data_long_direction.t ->
+    ?long_minutes:float ->
+    ?long_seconds:float ->
+    ?precision_horz:float ->
+    ?precision_vert:float ->
+    ?size:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** LOC Record *)
@@ -451,6 +592,14 @@ Example: [IN LOC 37 46 46 N 122 23 35 W 0m 100m 0m 0m]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Loc_record_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of a NAPTR record. *)
@@ -470,6 +619,17 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?flags:string ->
+    ?order:float ->
+    ?preference:float ->
+    ?regex:string ->
+    ?replacement:string ->
+    ?service:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** NAPTR Record *)
@@ -483,6 +643,14 @@ module Naptr_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Naptr_record_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of a SMIMEA record. *)
@@ -502,6 +670,15 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?certificate:string ->
+    ?matching_type:float ->
+    ?selector:float ->
+    ?usage:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** SMIMEA Record *)
@@ -515,6 +692,14 @@ module Smimea_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Smimea_record_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of a SRV record. *)
@@ -537,6 +722,15 @@ Example: [5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?port:float ->
+    ?priority:float ->
+    ?target:string ->
+    ?weight:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** SRV Record *)
@@ -552,6 +746,14 @@ Example: [10 IN SRV 5 8806 example.com.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Srv_record_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of a SSHFP record. *)
@@ -568,6 +770,10 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?algorithm:float -> ?fingerprint:string -> ?type_:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** SSHFP Record *)
@@ -581,6 +787,14 @@ module Sshfp_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Sshfp_record_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of a SVCB record. *)
@@ -600,6 +814,9 @@ Example: [.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?priority:float -> ?target:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** SVCB Record *)
@@ -613,6 +830,14 @@ module Svcb_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Svcb_record_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of a TLSA record. *)
@@ -632,6 +857,15 @@ Example: [0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?certificate:string ->
+    ?matching_type:float ->
+    ?selector:float ->
+    ?usage:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** TLSA Record *)
@@ -645,6 +879,14 @@ module Tlsa_record : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Tlsa_record_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Components of a URI record. *)
@@ -661,6 +903,9 @@ Example: [20]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?target:string -> ?weight:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** URI Record *)
@@ -678,6 +923,15 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Settings.t ->
+    ?content:string ->
+    ?data:Uri_record_data.t ->
+    ?priority:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -758,6 +1012,24 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment_modified_on:string ->
+    ?created_on:string ->
+    id:string ->
+    meta:Dns_record_response_meta.t ->
+    ?modified_on:string ->
+    ?proxiable:bool ->
+    ?tags_modified_on:string ->
+    ?comment:string ->
+    name:string ->
+    proxied:bool ->
+    tags:string list ->
+    ttl:float ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Record type. *)
@@ -921,6 +1193,17 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?tags:string list ->
+    ?ttl:float ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [deletes] member of {!Dns_request_batch_object.t}. *)
@@ -934,6 +1217,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [patches] member of {!Dns_request_batch_object.t}. *)
@@ -992,6 +1278,18 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?tags:string list ->
+    ?ttl:float ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [posts] member of {!Dns_request_batch_object.t}. *)
@@ -1046,6 +1344,17 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?tags:string list ->
+    ?ttl:float ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [puts] member of {!Dns_request_batch_object.t}. *)
@@ -1104,6 +1413,18 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?tags:string list ->
+    ?ttl:float ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_apply}. *)
@@ -1117,6 +1438,15 @@ module Dns_request_batch_object : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?deletes:Dns_record_batch_delete.t list ->
+    ?patches:Dns_record_batch_patch.t list ->
+    ?posts:Dns_record_batch_post.t list ->
+    ?puts:Dns_record_batch_put.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_apply}. *)
@@ -1130,6 +1460,15 @@ module Dns_response_batch_object : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?deletes:Dns_record_response.t list ->
+    ?patches:Dns_record_response.t list ->
+    ?posts:Dns_record_response.t list ->
+    ?puts:Dns_record_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-import}. *)
@@ -1147,7 +1486,13 @@ Example: [5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?recs_added:float -> ?total_records_parsed:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Scan_result = Import_result
+(** Response of {!val-scan}. *)
 
 (** Type of the [accepts] member of {!Dns_request_review_scan_object.t}. *)
 module Dns_record_scan_batch_accept : sig
@@ -1201,6 +1546,17 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?tags:string list ->
+    ?ttl:float ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rejects] member of {!Dns_request_review_scan_object.t}. *)
@@ -1214,6 +1570,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-scan_review}. *)
@@ -1225,6 +1584,13 @@ module Dns_request_review_scan_object : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?accepts:Dns_record_scan_batch_accept.t list ->
+    ?rejects:Dns_record_scan_batch_reject.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-scan_review}. *)
@@ -1236,6 +1602,10 @@ module Dns_response_review_scan_object : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?accepts:Dns_record_response.t list -> ?rejects:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -1290,6 +1660,17 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?name:string ->
+    ?proxied:bool ->
+    ?tags:string list ->
+    ?ttl:float ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result] member of {!Delete_response.t}. *)
@@ -1303,6 +1684,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -1311,6 +1695,9 @@ module Delete_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?result:Delete_response_result.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-import}.
@@ -1336,6 +1723,10 @@ Example: [true]. *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    file:Cloudflare_runtime.Multipart.file -> ?proxied:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -1691,7 +2082,7 @@ See {{:https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-an
 
 @param zone_id Identifier. *)
 
-val scan : zone_id:string -> unit -> Import_result.t Cloudflare_runtime.op
+val scan : zone_id:string -> unit -> Scan_result.t Cloudflare_runtime.op
 (** Scan DNS Records.
 
 Scan for common DNS records on your domain and automatically add them to your zone. Useful if you haven't updated your nameservers yet.
@@ -1753,8 +2144,8 @@ Initiates an asynchronous scan for common DNS records on your domain. Note that 
 @param zone_id Identifier. *)
 
 val get :
-  dns_record_id:string ->
   zone_id:string ->
+  dns_record_id:string ->
   ?include_shadow_metadata:bool ->
   unit ->
   Dns_record_response.t Cloudflare_runtime.op
@@ -1768,15 +2159,15 @@ Retrieves details for a specific DNS record in the zone.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param dns_record_id Identifier.
-
 @param zone_id Identifier.
+
+@param dns_record_id Identifier.
 
 @param include_shadow_metadata Whether to include shadow metadata in the [meta] field of each record in the response. See {{:https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records} Shadowed records}. *)
 
 val update :
-  dns_record_id:string ->
   zone_id:string ->
+  dns_record_id:string ->
   ?include_shadow_metadata:bool ->
   body:Dns_record_post.t ->
   unit ->
@@ -1798,15 +2189,15 @@ Notes:
 
 {b Plans:} business, enterprise, free, pro.
 
-@param dns_record_id Identifier.
-
 @param zone_id Identifier.
+
+@param dns_record_id Identifier.
 
 @param include_shadow_metadata Whether to include shadow metadata in the [meta] field of each record in the response. See {{:https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records} Shadowed records}. *)
 
 val edit :
-  dns_record_id:string ->
   zone_id:string ->
+  dns_record_id:string ->
   ?include_shadow_metadata:bool ->
   body:Dns_record_patch.t ->
   unit ->
@@ -1828,15 +2219,15 @@ Notes:
 
 {b Plans:} business, enterprise, free, pro.
 
-@param dns_record_id Identifier.
-
 @param zone_id Identifier.
+
+@param dns_record_id Identifier.
 
 @param include_shadow_metadata Whether to include shadow metadata in the [meta] field of each record in the response. See {{:https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records} Shadowed records}. *)
 
 val delete :
-  dns_record_id:string ->
   zone_id:string ->
+  dns_record_id:string ->
   unit ->
   Delete_response.t Cloudflare_runtime.op
 (** Delete DNS Record.
@@ -1849,6 +2240,6 @@ Permanently removes a DNS record from the zone.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param dns_record_id Identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param dns_record_id Identifier. *)

@@ -41,6 +41,15 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    editable:bool ->
+    id:string ->
+    ?modified_on:string ->
+    value:Tiered_cache_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Enables or disables Tiered Cache. *)
@@ -70,7 +79,13 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -88,7 +103,7 @@ Retrieves whether Tiered Cache is enabled for a zone. Tiered Cache reduces origi
 @param zone_id Identifier. *)
 
 val edit :
-  zone_id:string -> body:Patch.t -> unit -> Get_result.t Cloudflare_runtime.op
+  zone_id:string -> body:Patch.t -> unit -> Edit_result.t Cloudflare_runtime.op
 (** Update Tiered Cache.
 
 Enables or disables Tiered Cache for a zone. Tiered Cache reduces origin traffic by serving lower-tier cache misses from upper-tier data centers before requesting content from your origin.

@@ -50,6 +50,16 @@ Example: [Education]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?beta:bool ->
+    ?class_:Class.t ->
+    ?description:string ->
+    ?id:int ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -76,6 +86,17 @@ Example: [Education]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?beta:bool ->
+    ?class_:Class.t ->
+    ?description:string ->
+    ?id:int ->
+    ?name:string ->
+    ?subcategories:Subcategory.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -25,6 +25,9 @@ module Create_body = struct
     |> Jsont.Object.mem "network" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.network)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?is_default_network ~name ~network () =
+    { comment; is_default_network; name; network }
 end
 
 module Subnet_capacity = struct
@@ -39,6 +42,8 @@ module Subnet_capacity = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.used)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?total ?used () = { total; used }
 end
 
 module Subnet_type = struct
@@ -125,6 +130,20 @@ module Subnet = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subnet_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?capacity ?comment ?created_at ?deleted_at ?id ?is_default_network
+      ?name ?network ?subnet_type () =
+    {
+      capacity;
+      comment;
+      created_at;
+      deleted_at;
+      id;
+      is_default_network;
+      name;
+      network;
+      subnet_type;
+    }
 end
 
 module Edit_body = struct
@@ -147,6 +166,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?is_default_network ?name () =
+    { comment; is_default_network; name }
 end
 
 module Delete_result = struct
@@ -214,6 +236,20 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subnet_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?capacity ?comment ?created_at ?deleted_at ?id ?is_default_network
+      ?name ?network ?subnet_type () =
+    {
+      capacity;
+      comment;
+      created_at;
+      deleted_at;
+      id;
+      is_default_network;
+      name;
+      network;
+      subnet_type;
+    }
 end
 
 let create ~account_id ~body () =

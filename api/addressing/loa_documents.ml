@@ -61,6 +61,19 @@ module Loa_document = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?auto_generated ?created ?filename ?id ?size_bytes
+      ?verified ?verified_at () =
+    {
+      account_id;
+      auto_generated;
+      created;
+      filename;
+      id;
+      size_bytes;
+      verified;
+      verified_at;
+    }
 end
 
 module Create_result = struct
@@ -122,6 +135,19 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?auto_generated ?created ?filename ?id ?size_bytes
+      ?verified ?verified_at () =
+    {
+      account_id;
+      auto_generated;
+      created;
+      filename;
+      id;
+      size_bytes;
+      verified;
+      verified_at;
+    }
 end
 
 module Create_body = struct
@@ -129,6 +155,8 @@ module Create_body = struct
 
   let to_parts (r : t) =
     Stdlib.List.concat [ [ ("loa_document", r.loa_document) ] ]
+
+  let make ~loa_document () = { loa_document }
 end
 
 let list ~account_id () =
@@ -166,7 +194,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let get ~loa_document_id ~account_id () =
+let get ~account_id ~loa_document_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

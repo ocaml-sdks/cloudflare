@@ -17,6 +17,9 @@ module Report_data_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : metrics:float list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [query] member of {!Report.t}. *)
@@ -54,6 +57,18 @@ Example: [2023-11-11T13:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dimensions:string list ->
+    ?filters:string ->
+    limit:int ->
+    metrics:string list ->
+    since:string ->
+    ?sort:string list ->
+    until:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -78,6 +93,18 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Report_data_item.t list ->
+    data_lag:float ->
+    max:Jsont.json ->
+    min:Jsont.json ->
+    query:Query.t ->
+    rows:float ->
+    totals:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -85,8 +112,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  dns_firewall_id:string ->
   account_id:string ->
+  dns_firewall_id:string ->
   ?metrics:string ->
   ?dimensions:string ->
   ?since:string ->
@@ -108,9 +135,9 @@ See {{:https://developers.cloudflare.com/dns/reference/analytics-api-properties/
 
 @deprecated
 
-@param dns_firewall_id Identifier.
-
 @param account_id Identifier.
+
+@param dns_firewall_id Identifier.
 
 @param metrics A comma-separated list of metrics to query.
 

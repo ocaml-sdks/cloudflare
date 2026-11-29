@@ -50,6 +50,17 @@ Example: [cid]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    ?created_on:string ->
+    ?description:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?type_:Content_list_entry_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -61,6 +72,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?entries:Content_list_entry.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -82,6 +96,14 @@ Example: [cid]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:string ->
+    ?description:string ->
+    type_:Content_list_entry_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -95,6 +117,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -102,8 +127,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  identifier:string ->
   zone_id:string ->
+  identifier:string ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** List IPFS Universal Path Gateway Content List Entries.
@@ -116,13 +141,13 @@ Lists entries in an IPFS Universal Path Gateway content list.
 
 {b Plans:} enterprise.
 
-@param identifier Specify the identifier of the hostname.
+@param zone_id Specify the identifier of the hostname.
 
-@param zone_id Specify the identifier of the hostname. *)
+@param identifier Specify the identifier of the hostname. *)
 
 val create :
-  identifier:string ->
   zone_id:string ->
+  identifier:string ->
   body:Content_list_entry_create_request.t ->
   unit ->
   Content_list_entry.t Cloudflare_runtime.op
@@ -134,14 +159,14 @@ Creates a new entry in an IPFS Universal Path Gateway content list.
 
 {b Plans:} enterprise.
 
-@param identifier Specify the identifier of the hostname.
+@param zone_id Specify the identifier of the hostname.
 
-@param zone_id Specify the identifier of the hostname. *)
+@param identifier Specify the identifier of the hostname. *)
 
 val get :
-  content_list_entry_identifier:string ->
-  identifier:string ->
   zone_id:string ->
+  identifier:string ->
+  content_list_entry_identifier:string ->
   unit ->
   Content_list_entry.t Cloudflare_runtime.op
 (** IPFS Universal Path Gateway Content List Entry Details.
@@ -154,16 +179,16 @@ Retrieves details for a specific IPFS Universal Path Gateway content list entry.
 
 {b Plans:} enterprise.
 
-@param content_list_entry_identifier Specify the identifier of the hostname.
+@param zone_id Specify the identifier of the hostname.
 
 @param identifier Specify the identifier of the hostname.
 
-@param zone_id Specify the identifier of the hostname. *)
+@param content_list_entry_identifier Specify the identifier of the hostname. *)
 
 val update :
-  content_list_entry_identifier:string ->
-  identifier:string ->
   zone_id:string ->
+  identifier:string ->
+  content_list_entry_identifier:string ->
   body:Content_list_entry_create_request.t ->
   unit ->
   Content_list_entry.t Cloudflare_runtime.op
@@ -177,16 +202,16 @@ Updates an IPFS Universal Path Gateway content list entry.
 
 {b Plans:} enterprise.
 
-@param content_list_entry_identifier Specify the identifier of the hostname.
+@param zone_id Specify the identifier of the hostname.
 
 @param identifier Specify the identifier of the hostname.
 
-@param zone_id Specify the identifier of the hostname. *)
+@param content_list_entry_identifier Specify the identifier of the hostname. *)
 
 val delete :
-  content_list_entry_identifier:string ->
-  identifier:string ->
   zone_id:string ->
+  identifier:string ->
+  content_list_entry_identifier:string ->
   unit ->
   Delete_result.t option Cloudflare_runtime.op
 (** Delete IPFS Universal Path Gateway Content List Entry.
@@ -199,8 +224,8 @@ Deletes an entry from an IPFS Universal Path Gateway content list.
 
 {b Plans:} enterprise.
 
-@param content_list_entry_identifier Specify the identifier of the hostname.
+@param zone_id Specify the identifier of the hostname.
 
 @param identifier Specify the identifier of the hostname.
 
-@param zone_id Specify the identifier of the hostname. *)
+@param content_list_entry_identifier Specify the identifier of the hostname. *)

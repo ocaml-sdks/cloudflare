@@ -49,6 +49,18 @@ module Limits = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.used_document_fingerprints)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~max_custom_regex_entries ~max_dataset_cells
+      ~max_document_fingerprints ~used_custom_regex_entries ~used_dataset_cells
+      ~used_document_fingerprints () =
+    {
+      max_custom_regex_entries;
+      max_dataset_cells;
+      max_document_fingerprints;
+      used_custom_regex_entries;
+      used_dataset_cells;
+      used_document_fingerprints;
+    }
 end
 
 let list ~account_id () =

@@ -11,6 +11,8 @@ module Aggregate_response_aggregations_item = struct
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count () = { count }
 end
 
 module Aggregate_response = struct
@@ -39,6 +41,9 @@ module Aggregate_response = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~aggregate_by ~aggregations ~failed_datasets ~total () =
+    { aggregate_by; aggregations; failed_datasets; total }
 end
 
 module Aggregate_measure = struct

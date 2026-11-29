@@ -38,6 +38,10 @@ module Worker_consumer_response_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_delay)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?batch_size ?max_concurrency ?max_retries ?max_wait_time_ms
+      ?retry_delay () =
+    { batch_size; max_concurrency; max_retries; max_wait_time_ms; retry_delay }
 end
 
 module Worker_consumer_response = struct
@@ -57,6 +61,8 @@ module Worker_consumer_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?script_name ?settings () = { script_name; settings }
 end
 
 module Http_consumer_response_settings = struct
@@ -84,6 +90,9 @@ module Http_consumer_response_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility_timeout_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?batch_size ?max_retries ?retry_delay ?visibility_timeout_ms () =
+    { batch_size; max_retries; retry_delay; visibility_timeout_ms }
 end
 
 module Http_consumer_response = struct
@@ -97,6 +106,8 @@ module Http_consumer_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings () = { settings }
 end
 
 module Consumer_response = struct
@@ -160,6 +171,9 @@ module Consumer_response = struct
          Jsont.Object.Case.
            [ make case_Worker; make case_Http_pull; make case_other ]
     |> Jsont.Object.finish
+
+  let make ?consumer_id ?created_on ?dead_letter_queue ?queue_name ~type_ () =
+    { consumer_id; created_on; dead_letter_queue; queue_name; type_ }
 end
 
 module Worker_consumer_request = struct
@@ -179,6 +193,8 @@ module Worker_consumer_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~script_name ?settings () = { script_name; settings }
 end
 
 module Http_consumer_request = struct
@@ -192,6 +208,8 @@ module Http_consumer_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings () = { settings }
 end
 
 module Consumer_request = struct
@@ -239,9 +257,11 @@ module Consumer_request = struct
          Jsont.Object.Case.
            [ make case_Worker; make case_Http_pull; make case_other ]
     |> Jsont.Object.finish
+
+  let make ?dead_letter_queue ~type_ () = { dead_letter_queue; type_ }
 end
 
-let list ~queue_id ~account_id () =
+let list ~account_id ~queue_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -258,7 +278,7 @@ let list ~queue_id ~account_id () =
             (Jsont.list Consumer_response.jsont)))
     ()
 
-let create ~queue_id ~account_id ~body () =
+let create ~account_id ~queue_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -275,7 +295,7 @@ let create ~queue_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Consumer_response.jsont))
     ()
 
-let get ~consumer_id ~queue_id ~account_id () =
+let get ~account_id ~queue_id ~consumer_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -292,7 +312,7 @@ let get ~consumer_id ~queue_id ~account_id () =
          (Cloudflare_runtime.result_jsont Consumer_response.jsont))
     ()
 
-let update ~consumer_id ~queue_id ~account_id ~body () =
+let update ~account_id ~queue_id ~consumer_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -310,7 +330,7 @@ let update ~consumer_id ~queue_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Consumer_response.jsont))
     ()
 
-let delete ~consumer_id ~queue_id ~account_id () =
+let delete ~account_id ~queue_id ~consumer_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

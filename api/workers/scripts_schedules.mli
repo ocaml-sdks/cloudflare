@@ -18,6 +18,10 @@ module Schedule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string -> cron:string -> ?modified_on:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -26,7 +30,13 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : schedules:Schedule.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -54,7 +64,7 @@ val update :
   script_name:string ->
   body:Schedule.t list ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update Worker Script Schedules (Cron Triggers).
 
 Update the schedules (Cron Triggers) for a Worker script.

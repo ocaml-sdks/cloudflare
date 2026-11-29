@@ -72,6 +72,14 @@ module Content_signal : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_input:Content_signal_ai_input.t ->
+    ?ai_train:Content_signal_ai_train.t ->
+    ?search:Content_signal_search.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Parsed rules for a specific user-agent. *)
@@ -86,6 +94,15 @@ module User_agent_rules : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    allow:string list ->
+    ?content_signals:Content_signal.t ->
+    ?crawl_delay:float ->
+    disallow:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Parsed robots.txt rules for a single domain. *)
@@ -101,6 +118,14 @@ module Robots_rules : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?sitemaps:string list ->
+    ?status:int ->
+    user_agents:User_agent_rules.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

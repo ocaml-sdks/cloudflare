@@ -68,6 +68,8 @@ module Rule_meta_entry = struct
     |> Jsont.Object.mem "value" Rule_meta_entry_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~type_ ~value () = { key; type_; value }
 end
 
 module Pending_rule_change_type = struct
@@ -112,6 +114,9 @@ module Pending_rule_change = struct
     |> Jsont.Object.mem "type" Pending_rule_change_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~approval_id ~requested_at ~requested_by ~type_ () =
+    { approval_id; requested_at; requested_by; type_ }
 end
 
 module Rule_preview = struct
@@ -219,6 +224,28 @@ module Rule_preview = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ~created_at ~created_by ~description ~enabled ~id ~is_public
+      ?meta ~name ~namespaces ~path ?pending_approval_id ?pending_change
+      ?structured_source ~updated_at ~updated_by () =
+    {
+      content;
+      created_at;
+      created_by;
+      description;
+      enabled;
+      id;
+      is_public;
+      meta;
+      name;
+      namespaces;
+      path;
+      pending_approval_id;
+      pending_change;
+      structured_source;
+      updated_at;
+      updated_by;
+    }
 end
 
 module Email_rules_list_response = struct
@@ -234,6 +261,8 @@ module Email_rules_list_response = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~rules ~total () = { rules; total }
 end
 
 module Email_rule_scalar_condition_operator = struct
@@ -321,6 +350,8 @@ module Email_rule_scalar_condition = struct
     |> Jsont.Object.mem "value" Email_rule_scalar_condition_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~operator ~value () = { field; operator; value }
 end
 
 module Email_rule_array_condition_conditions_item = struct
@@ -340,6 +371,8 @@ module Email_rule_array_condition_conditions_item = struct
     |> Jsont.Object.mem "value" Email_rule_scalar_condition_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operator ~subfield ~value () = { operator; subfield; value }
 end
 
 module Email_rule_array_condition_quantifier = struct
@@ -375,6 +408,8 @@ module Email_rule_array_condition = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.quantifier)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~conditions ~field ?quantifier () = { conditions; field; quantifier }
 end
 
 module Email_rule_header_condition_match_type = struct
@@ -446,6 +481,9 @@ module Email_rule_header_condition = struct
     |> Jsont.Object.mem "value" Email_rule_header_condition_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~header_name ~match_type ~operator ~value () =
+    { header_name; match_type; operator; value }
 end
 
 module Email_rule_condition_group_2_operator = struct
@@ -564,12 +602,14 @@ module Email_rule_condition_group_2 = struct
   include Email_rule_condition_group_2_rec
 
   let jsont = Lazy.force self
+  let make ~conditions ~operator () = { conditions; operator }
 end
 
 module Email_rule_condition = struct
   include Email_rule_condition_rec
 
   let jsont = Lazy.force self
+  let make ~type_ () = { type_ }
 end
 
 module Email_rule_condition_group = struct
@@ -591,6 +631,8 @@ module Email_rule_condition_group = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~conditions ~operator ~type_ () = { conditions; operator; type_ }
 end
 
 module Meta_input_entry_value = struct
@@ -632,6 +674,8 @@ module Meta_input_entry = struct
     |> Jsont.Object.mem "value" Meta_input_entry_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~value () = { key; value }
 end
 
 module Create_body_status = struct
@@ -724,6 +768,9 @@ module Create_body_strings_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~identifier ?match_type ?modifiers ~type_ ~value () =
+    { identifier; match_type; modifiers; type_; value }
 end
 
 module Create_body = struct
@@ -763,6 +810,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.strings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~condition ?description ?enabled ?meta ~name ?status ?strings () =
+    { condition; description; enabled; meta; name; status; strings }
 end
 
 module Validate_body = struct
@@ -824,6 +874,19 @@ module Validate_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.strings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~condition ?description ?enabled ?existing_rule_id ?meta ~name
+      ?status ?strings () =
+    {
+      condition;
+      description;
+      enabled;
+      existing_rule_id;
+      meta;
+      name;
+      status;
+      strings;
+    }
 end
 
 module Email_rule_validation_response = struct
@@ -845,6 +908,8 @@ module Email_rule_validation_response = struct
     |> Jsont.Object.mem "valid" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.valid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?compiled_yara ?error ~valid () = { compiled_yara; error; valid }
 end
 
 module Update_body_status = struct
@@ -905,6 +970,9 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.strings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?condition ?description ?enabled ?meta ?name ?status ?strings () =
+    { condition; description; enabled; meta; name; status; strings }
 end
 
 module Test_body = struct
@@ -916,6 +984,8 @@ module Test_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.sample_json)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~sample_json () = { sample_json }
 end
 
 module Test_response = struct
@@ -934,6 +1004,8 @@ module Test_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error ~matched ~rules () = { error; matched; rules }
 end
 
 let list ~account_id ?limit ?offset ?search () =

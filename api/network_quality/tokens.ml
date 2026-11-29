@@ -22,6 +22,8 @@ module Token_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_ips)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bytes ~eyeball_id ?source_ips () = { bytes; eyeball_id; source_ips }
 end
 
 module Token_result = struct
@@ -32,6 +34,8 @@ module Token_result = struct
     |> Jsont.Object.mem "token" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~token () = { token }
 end
 
 let create ~account_id ~body () =

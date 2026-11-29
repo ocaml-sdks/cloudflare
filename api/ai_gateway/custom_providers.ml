@@ -99,6 +99,27 @@ module List_result_item = struct
     |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~base_url ?beta ~created_at ?curl_example ?description ?enable
+      ?headers ~id ?js_example ?link ?logo ~modified_at ~name ?position ~slug ()
+      =
+    {
+      base_url;
+      beta;
+      created_at;
+      curl_example;
+      description;
+      enable;
+      headers;
+      id;
+      js_example;
+      link;
+      logo;
+      modified_at;
+      name;
+      position;
+      slug;
+    }
 end
 
 module Create_body = struct
@@ -175,6 +196,22 @@ module Create_body = struct
     |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~base_url ?beta ?curl_example ?description ?enable ?headers
+      ?js_example ?link ~name ?position ~slug () =
+    {
+      base_url;
+      beta;
+      curl_example;
+      description;
+      enable;
+      headers;
+      js_example;
+      link;
+      name;
+      position;
+      slug;
+    }
 end
 
 module Create_result = struct
@@ -274,7 +311,30 @@ module Create_result = struct
     |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~base_url ?beta ~created_at ?curl_example ?description ?enable
+      ?headers ~id ?js_example ?link ?logo ~modified_at ~name ?position ~slug ()
+      =
+    {
+      base_url;
+      beta;
+      created_at;
+      curl_example;
+      description;
+      enable;
+      headers;
+      id;
+      js_example;
+      link;
+      logo;
+      modified_at;
+      name;
+      position;
+      slug;
+    }
 end
+
+module Get_result = Create_result
 
 module Update_body = struct
   type t = {
@@ -359,7 +419,27 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?base_url ?beta ?curl_example ?description ?enable ?headers
+      ?js_example ?link ?logo ?name ?position ?slug () =
+    {
+      base_url;
+      beta;
+      curl_example;
+      description;
+      enable;
+      headers;
+      js_example;
+      link;
+      logo;
+      name;
+      position;
+      slug;
+    }
 end
+
+module Update_result = Create_result
+module Delete_result = Create_result
 
 let list ~account_id ?page ?per_page ?beta ?enable ?search () =
   Cloudflare_runtime.make ~meth:`GET
@@ -412,7 +492,7 @@ let get ~account_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let update ~account_id ~id ~body () =
@@ -428,7 +508,7 @@ let update ~account_id ~id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~id () =
@@ -443,7 +523,7 @@ let delete ~account_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
 (** {1 Subgroups} *)

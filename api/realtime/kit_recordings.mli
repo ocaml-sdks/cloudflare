@@ -93,6 +93,14 @@ module Audio_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?channel:Audio_config_channel.t ->
+    ?codec:Audio_config_codec.t ->
+    ?export_file:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Allows you to add timed metadata to your recordings, which are digital markers inserted into a video file to provide contextual information at specific points in the content range. The ID3 tags containing this information are available to clients on the playback timeline in HLS format. The output files are generated in a compressed .tar format. *)
@@ -104,6 +112,9 @@ module Interactive_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [realtimekit_bucket_config] member of {!Start_body.t}. *)
@@ -115,6 +126,9 @@ module Realtimekit_bucket_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rtmp_out_config] member of {!Start_body.t}. *)
@@ -128,6 +142,9 @@ Example: [rtmp://a.rtmp.youtube.com/live2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rtmp_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Storage_config.t}. *)
@@ -136,10 +153,13 @@ module Storage_config_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Storage_config.t}. *)
-module Storage_config_2 : sig
+module Storage_config_with_secret : sig
   type t = {
     access_key : string;
     region : string;
@@ -149,6 +169,15 @@ module Storage_config_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    access_key:string ->
+    region:string ->
+    secret:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Storage_config_3.t}. *)
@@ -178,6 +207,14 @@ module Storage_config_3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    access_key:string ->
+    region:string ->
+    ?type_:Storage_config_3_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Storage_config.t}. *)
@@ -198,6 +235,15 @@ module Storage_config_4 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    access_key:string ->
+    region:string ->
+    ?type_:string ->
+    auth_method:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Storage_config.t}. *)
@@ -206,13 +252,16 @@ module Storage_config_5 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [storage_config] member of {!Start_body.t}. *)
 module Storage_config : sig
   type t =
     | Storage_config_1 of Storage_config_1.t
-    | Storage_config_2 of Storage_config_2.t
+    | With_secret of Storage_config_with_secret.t
     | Storage_config_3 of Storage_config_3.t
     | Storage_config_4 of Storage_config_4.t
     | Storage_config_5 of Storage_config_5.t
@@ -268,6 +317,9 @@ module Video_config_watermark_size : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?height:int -> ?width:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Watermark to be added to the recording *)
@@ -281,6 +333,14 @@ module Video_config_watermark : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?position:Video_config_watermark_position.t ->
+    ?size:Video_config_watermark_size.t ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [video_config] member of {!Start_body.t}. *)
@@ -304,6 +364,16 @@ Example: [1280]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?codec:Video_config_codec.t ->
+    ?export_file:bool ->
+    ?height:int ->
+    ?watermark:Video_config_watermark.t ->
+    ?width:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-start}. *)
@@ -328,6 +398,22 @@ module Start_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_multiple_recordings:bool ->
+    ?audio_config:Audio_config.t ->
+    ?file_name_prefix:string ->
+    ?interactive_config:Interactive_config.t ->
+    ?max_seconds:int ->
+    meeting_id:string ->
+    ?realtimekit_bucket_config:Realtimekit_bucket_config.t ->
+    ?rtmp_out_config:Livestreaming_config.t ->
+    ?storage_config:Storage_config.t ->
+    ?url:string ->
+    ?video_config:Video_config.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action] member of {!Control_body.t}. *)
@@ -354,6 +440,9 @@ module Control_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : action:Control_body_action.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

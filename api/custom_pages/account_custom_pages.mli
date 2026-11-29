@@ -46,6 +46,19 @@ Example: [http://www.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?description:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?preview_target:string ->
+    ?required_tokens:string list ->
+    ?state:State.t ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)
@@ -104,6 +117,9 @@ Example: [http://www.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : state:State.t -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -129,8 +145,8 @@ Lists all custom page configurations for an account or zone.
 
 val get :
   account_or_zone:List_account_or_zone.t ->
-  identifier:Error_page_type.t ->
   account_or_zone_id:string ->
+  identifier:Error_page_type.t ->
   unit ->
   Custom_page.t Cloudflare_runtime.op
 (** Get a custom page.
@@ -143,14 +159,14 @@ Returns the configuration for a custom page type.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param identifier Custom page type.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param identifier Custom page type. *)
 
 val update :
   account_or_zone:List_account_or_zone.t ->
-  identifier:Error_page_type.t ->
   account_or_zone_id:string ->
+  identifier:Error_page_type.t ->
   body:Update_body.t ->
   unit ->
   Custom_page.t Cloudflare_runtime.op
@@ -164,9 +180,9 @@ Updates the configuration for a custom page type.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param identifier Custom page type.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param identifier Custom page type. *)
 
 (** {1 Subgroups} *)
 

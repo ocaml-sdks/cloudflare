@@ -35,6 +35,9 @@ module Address_validation_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zipcode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?address ?address2 ?city ?country ?state ?zipcode () =
+    { address; address2; city; country; state; zipcode }
 end
 
 module Validated_address = struct
@@ -74,6 +77,10 @@ module Validated_address = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zipcode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?address ?address2 ?city ?country ?state ?validation_code ?zipcode ()
+      =
+    { address; address2; city; country; state; validation_code; zipcode }
 end
 
 module Validate_result = struct
@@ -87,6 +94,8 @@ module Validate_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validated_addresses)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?validated_addresses () = { validated_addresses }
 end
 
 let validate ~body () =

@@ -474,6 +474,10 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?country ?custom_headers ?screenshots_resolutions ~url ?visibility ()
+      =
+    { country; custom_headers; screenshots_resolutions; url; visibility }
 end
 
 module Create_result_visibility = struct
@@ -514,6 +518,8 @@ module Create_result = struct
     |> Jsont.Object.mem "visibility" Create_result_visibility.jsont
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~time ~url ~uuid ~visibility () = { time; url; uuid; visibility }
 end
 
 let create ~account_id ~body () =

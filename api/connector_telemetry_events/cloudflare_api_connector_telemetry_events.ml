@@ -16,6 +16,8 @@ module Event_metadata = struct
     |> Jsont.Object.mem "t" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.t)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~a ~k ~n ~t () = { a; k; n; t }
 end
 
 module Customer_events_list_result = struct
@@ -38,6 +40,8 @@ module Customer_events_list_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ?cursor ~items () = { count; cursor; items }
 end
 
 module Event_k = struct
@@ -148,6 +152,8 @@ module Event = struct
     Jsont.Object.map ~kind:"Event" (fun k -> { k })
     |> Jsont.Object.mem "k" Event_k.jsont ~enc:(fun (r : t) -> r.k)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~k () = { k }
 end
 
 module Recorded_event = struct
@@ -164,6 +170,8 @@ module Recorded_event = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.v)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~e ~n ~t ?v () = { e; n; t; v }
 end
 
 let list ~account_id ~connector_id ~from ~to_ ?limit ?cursor ?k () =

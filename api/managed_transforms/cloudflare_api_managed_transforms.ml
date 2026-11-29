@@ -26,6 +26,9 @@ module Managed_transforms_managed_request_headers_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?conflicts_with ~enabled ?(has_conflict = false) ~id () =
+    { conflicts_with; enabled; has_conflict; id }
 end
 
 module Managed_transforms_managed_response_headers_item = struct
@@ -52,6 +55,9 @@ module Managed_transforms_managed_response_headers_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?conflicts_with ~enabled ?(has_conflict = false) ~id () =
+    { conflicts_with; enabled; has_conflict; id }
 end
 
 module Managed_transforms = struct
@@ -77,6 +83,9 @@ module Managed_transforms = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.managed_response_headers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~managed_request_headers ~managed_response_headers () =
+    { managed_request_headers; managed_response_headers }
 end
 
 module Managed_transforms_patch = struct
@@ -102,6 +111,9 @@ module Managed_transforms_patch = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.managed_response_headers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?managed_request_headers ?managed_response_headers () =
+    { managed_request_headers; managed_response_headers }
 end
 
 let list ~zone_id () =

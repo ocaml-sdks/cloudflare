@@ -54,6 +54,9 @@ module Options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?max_ttl ?packet_type ?packets_per_ttl ?port ?wait_time () =
+    { max_ttl; packet_type; packets_per_ttl; port; wait_time }
 end
 
 module Create_body = struct
@@ -78,6 +81,8 @@ module Create_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?colos ?options ~targets () = { colos; options; targets }
 end
 
 module Colo = struct
@@ -92,6 +97,8 @@ module Colo = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?city ?name () = { city; name }
 end
 
 module Error = struct
@@ -196,6 +203,20 @@ module Node_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.std_dev_rtt_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?asn ?ip ?labels ?max_rtt_ms ?mean_rtt_ms ?min_rtt_ms ?name
+      ?packet_count ?std_dev_rtt_ms () =
+    {
+      asn;
+      ip;
+      labels;
+      max_rtt_ms;
+      mean_rtt_ms;
+      min_rtt_ms;
+      name;
+      packet_count;
+      std_dev_rtt_ms;
+    }
 end
 
 module Hop_result = struct
@@ -224,6 +245,9 @@ module Hop_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.packets_ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?nodes ?packets_lost ?packets_sent ?packets_ttl () =
+    { nodes; packets_lost; packets_sent; packets_ttl }
 end
 
 module Colo_result = struct
@@ -256,6 +280,9 @@ module Colo_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traceroute_time_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?colo ?error ?hops ?target_summary ?traceroute_time_ms () =
+    { colo; error; hops; target_summary; traceroute_time_ms }
 end
 
 module Target_result = struct
@@ -272,6 +299,8 @@ module Target_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?colos ?target () = { colos; target }
 end
 
 let create ~account_id ~body () =

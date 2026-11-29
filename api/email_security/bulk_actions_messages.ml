@@ -94,6 +94,9 @@ module Bulk_message_action_params_MOVE = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expected_disposition)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destination ?expected_disposition () =
+    { destination; expected_disposition }
 end
 
 module Bulk_message_action_params = struct
@@ -143,6 +146,8 @@ module Bulk_message_action_params = struct
          Jsont.Object.Case.
            [ make case_MOVE; make case_RELEASE; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~client_recipient ~type_ () = { client_recipient; type_ }
 end
 
 module Bulk_action_message_detail_action_type = struct
@@ -209,6 +214,8 @@ module Action_log_entry_properties = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.requested_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?folder ?requested_by () = { folder; requested_by }
 end
 
 module Action_log_entry = struct
@@ -240,6 +247,10 @@ module Action_log_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(completed_at = "") ?completed_timestamp ~operation ?properties
+      ?status () =
+    { completed_at; completed_timestamp; operation; properties; status }
 end
 
 module Message_delivery_mode = struct
@@ -384,6 +395,20 @@ module Message_details_findings_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attachment ?detail ?detection ?field ?name ?portion ?reason ?score
+      ?value () =
+    {
+      attachment;
+      detail;
+      detection;
+      field;
+      name;
+      portion;
+      reason;
+      score;
+      value;
+    }
 end
 
 module Message_details_post_delivery_operations_item = struct
@@ -531,6 +556,16 @@ module Message_details_properties = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.whitelisted_pattern_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowlisted_pattern ?allowlisted_pattern_type ?blocklisted_message
+      ?blocklisted_pattern ?whitelisted_pattern_type () =
+    {
+      allowlisted_pattern;
+      allowlisted_pattern_type;
+      blocklisted_message;
+      blocklisted_pattern;
+      whitelisted_pattern_type;
+    }
 end
 
 module Validation_status = struct
@@ -581,6 +616,8 @@ module Validation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spf)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?dkim ?dmarc ?spf () = { comment; dkim; dmarc; spf }
 end
 
 module Message_details_validation = struct
@@ -844,6 +881,52 @@ module Message_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.x_originating_ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action_log ?alert_id ~client_recipients ?delivery_mode
+      ?delivery_status ~detection_reasons ?edf_hash ?envelope_from ?envelope_to
+      ?final_disposition ?findings ?from ?from_name ?htmltext_structure_hash ~id
+      ~is_phish_submission ~is_quarantined ?message_id ?post_delivery_operations
+      ~postfix_id ?postfix_id_outbound ~properties ?replyto ?scanned_at ?sent_at
+      ?sent_date ?smtp_helo_server_ip ?smtp_previous_hop_ip ?subject
+      ?threat_categories ?to_ ?to_name ?(ts = "") ?validation ?x_originating_ip
+      () =
+    {
+      action_log;
+      alert_id;
+      client_recipients;
+      delivery_mode;
+      delivery_status;
+      detection_reasons;
+      edf_hash;
+      envelope_from;
+      envelope_to;
+      final_disposition;
+      findings;
+      from;
+      from_name;
+      htmltext_structure_hash;
+      id;
+      is_phish_submission;
+      is_quarantined;
+      message_id;
+      post_delivery_operations;
+      postfix_id;
+      postfix_id_outbound;
+      properties;
+      replyto;
+      scanned_at;
+      sent_at;
+      sent_date;
+      smtp_helo_server_ip;
+      smtp_previous_hop_ip;
+      subject;
+      threat_categories;
+      to_;
+      to_name;
+      ts;
+      validation;
+      x_originating_ip;
+    }
 end
 
 module Bulk_action_message_status = struct
@@ -965,6 +1048,25 @@ module Bulk_action_message_detail = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status_message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action_params ~action_type ?alert_id ~created_at ?email_message_id
+      ?message ~message_id ~postfix_id ?processed_at ?retry_after ~retry_count
+      ~status ?status_message () =
+    {
+      action_params;
+      action_type;
+      alert_id;
+      created_at;
+      email_message_id;
+      message;
+      message_id;
+      postfix_id;
+      processed_at;
+      retry_after;
+      retry_count;
+      status;
+      status_message;
+    }
 end
 
 let list ~account_id ~job_id ?page ?per_page ?status () =

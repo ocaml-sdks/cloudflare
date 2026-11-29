@@ -40,6 +40,15 @@ Example: [shared]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    backup_ip:string ->
+    id:string ->
+    pair_type:Dns_destination_ip_pair_pair_type.t ->
+    primary_ip:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

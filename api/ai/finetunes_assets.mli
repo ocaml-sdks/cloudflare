@@ -14,6 +14,9 @@ module Download_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : file_name:string -> file_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}.
@@ -33,6 +36,10 @@ Name of the file (adapter_config.json or adapter_model.safetensors). *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    file:Cloudflare_runtime.Multipart.file -> file_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

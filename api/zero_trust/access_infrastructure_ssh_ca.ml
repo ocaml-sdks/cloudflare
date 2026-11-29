@@ -15,6 +15,8 @@ module Certificates_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?public_key () = { id; public_key }
 end
 
 module Delete_result = struct
@@ -26,6 +28,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~account_id () =
@@ -62,7 +66,7 @@ let create ~account_id () =
          (Cloudflare_runtime.result_jsont Certificates_2.jsont))
     ()
 
-let delete ~certificate_id ~account_id () =
+let delete ~account_id ~certificate_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

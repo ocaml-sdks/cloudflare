@@ -19,6 +19,15 @@ module List_response_pagination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    page:float ->
+    page_size:float ->
+    total_count:float ->
+    total_pages:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tlp] member of {!List_response_tags_item_active_duration_annotated.t}. *)
@@ -52,6 +61,13 @@ module List_response_tags_item_active_duration_annotated : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?tlp:List_response_tags_item_active_duration_annotated_tlp.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [actorCategory_annotated] member of {!List_response_tags_item.t}. *)
@@ -64,6 +80,14 @@ module List_response_tags_item_actor_category_annotated : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confidence:float ->
+    ?tlp:List_response_tags_item_active_duration_annotated_tlp.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tlp] member of {!List_response_tags_item_aliases_item.t}. *)
@@ -99,6 +123,14 @@ module List_response_tags_item_aliases_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confidence:int ->
+    ?tlp:List_response_tags_item_aliases_item_tlp.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [externalReferences] member of {!List_response_tags_item.t}. *)
@@ -110,6 +142,9 @@ module List_response_tags_item_external_references_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [externalReferences_annotated] member of {!List_response_tags_item.t}. *)
@@ -121,6 +156,13 @@ module List_response_tags_item_external_references_annotated_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?tlp:List_response_tags_item_active_duration_annotated_tlp.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [originCountryISO_annotated] member of {!List_response_tags_item.t}. *)
@@ -133,6 +175,14 @@ module List_response_tags_item_origin_country_iso_annotated : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confidence:float ->
+    ?tlp:List_response_tags_item_active_duration_annotated_tlp.t ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [priority_annotated] member of {!List_response_tags_item.t}. *)
@@ -144,6 +194,13 @@ module List_response_tags_item_priority_annotated : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?tlp:List_response_tags_item_active_duration_annotated_tlp.t ->
+    value:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Tag-level TLP handling marking. *)
@@ -233,6 +290,53 @@ Example: [amber]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active_duration:string ->
+    ?active_duration_annotated:
+      List_response_tags_item_active_duration_annotated.t ->
+    ?actor_category:string ->
+    ?actor_category_annotated:List_response_tags_item_actor_category_annotated.t ->
+    ?alias_group_names:string list ->
+    ?alias_group_names_internal:string list ->
+    ?aliases:List_response_tags_item_aliases_item.t list ->
+    ?attribution_organization:string ->
+    ?attribution_organization_annotated:
+      List_response_tags_item_actor_category_annotated.t ->
+    ?category_name:string ->
+    ?category_uuid:string ->
+    ?confidence:int ->
+    ?created_at:string ->
+    ?date_of_discovery:string ->
+    ?description:string ->
+    ?external_reference_links:string list ->
+    ?external_references:List_response_tags_item_external_references_item.t list ->
+    ?external_references_annotated:
+      List_response_tags_item_external_references_annotated_item.t list ->
+    ?internal_aliases:List_response_tags_item_aliases_item.t list ->
+    ?internal_description:string ->
+    ?last_seen:string ->
+    ?motive:string ->
+    ?motive_annotated:List_response_tags_item_actor_category_annotated.t ->
+    ?opsec_level:string ->
+    ?opsec_level_annotated:List_response_tags_item_actor_category_annotated.t ->
+    ?origin_country_iso:string ->
+    ?origin_country_iso_annotated:
+      List_response_tags_item_origin_country_iso_annotated.t ->
+    ?priority:float ->
+    ?priority_annotated:List_response_tags_item_priority_annotated.t ->
+    ?properties:Jsont.json ->
+    ?sophistication_level:string ->
+    ?sophistication_level_annotated:
+      List_response_tags_item_actor_category_annotated.t ->
+    ?tlp:List_response_tags_item_tlp.t ->
+    ?updated_at:string ->
+    uuid:string ->
+    value:string ->
+    ?version:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -244,6 +348,13 @@ module List_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    pagination:List_response_pagination.t ->
+    tags:List_response_tags_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Search operator. Use 'in' for bulk OR within a single field. *)
@@ -313,10 +424,18 @@ Example: [in]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:List_filters_item_op.t ->
+    ?value:List_filters_item_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body_active_duration.t}. *)
-module Create_body_active_duration_2 : sig
+module Create_body_active_duration_with_value : sig
   type t = {
     confidence : int option;
     tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
@@ -325,13 +444,21 @@ module Create_body_active_duration_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confidence:int ->
+    ?tlp:List_response_tags_item_active_duration_annotated_tlp.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [activeDuration] member of {!Create_body.t}. *)
 module Create_body_active_duration : sig
   type t =
     | String of string
-    | Create_body_active_duration_2 of Create_body_active_duration_2.t
+    | With_value of Create_body_active_duration_with_value.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -339,7 +466,7 @@ module Create_body_active_duration : sig
 end
 
 (** An alternative of {!Create_body_priority.t}. *)
-module Create_body_priority_2 : sig
+module Create_body_priority_with_value : sig
   type t = {
     confidence : int option;
     tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
@@ -348,13 +475,21 @@ module Create_body_priority_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confidence:int ->
+    ?tlp:List_response_tags_item_active_duration_annotated_tlp.t ->
+    value:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [priority] member of {!Create_body.t}. *)
 module Create_body_priority : sig
   type t =
     | Number of float
-    | Create_body_priority_2 of Create_body_priority_2.t
+    | With_value of Create_body_priority_with_value.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -431,6 +566,34 @@ Example: [amber]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active_duration:Create_body_active_duration.t ->
+    ?actor_category:Create_body_active_duration.t ->
+    ?alias_group_names:string list ->
+    ?alias_group_names_internal:string list ->
+    ?aliases:List_response_tags_item_aliases_item.t list ->
+    ?attribution_organization:Create_body_active_duration.t ->
+    ?category_uuid:string ->
+    ?confidence:int ->
+    ?date_of_discovery:string ->
+    ?description:string ->
+    ?external_reference_links:string list ->
+    ?external_references:List_response_tags_item_external_references_item.t list ->
+    ?internal_aliases:List_response_tags_item_aliases_item.t list ->
+    ?internal_description:string ->
+    ?last_seen:string ->
+    ?motive:Create_body_active_duration.t ->
+    ?opsec_level:Create_body_active_duration.t ->
+    ?origin_country_iso:Create_body_active_duration.t ->
+    ?priority:Create_body_priority.t ->
+    ?properties:Jsont.json ->
+    ?sophistication_level:Create_body_active_duration.t ->
+    ?tlp:Create_body_tlp.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -498,7 +661,57 @@ Example: [amber]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active_duration:string ->
+    ?active_duration_annotated:
+      List_response_tags_item_active_duration_annotated.t ->
+    ?actor_category:string ->
+    ?actor_category_annotated:List_response_tags_item_actor_category_annotated.t ->
+    ?alias_group_names:string list ->
+    ?alias_group_names_internal:string list ->
+    ?aliases:List_response_tags_item_aliases_item.t list ->
+    ?attribution_organization:string ->
+    ?attribution_organization_annotated:
+      List_response_tags_item_actor_category_annotated.t ->
+    ?category_name:string ->
+    ?category_uuid:string ->
+    ?confidence:int ->
+    ?created_at:string ->
+    ?date_of_discovery:string ->
+    ?description:string ->
+    ?external_reference_links:string list ->
+    ?external_references:List_response_tags_item_external_references_item.t list ->
+    ?external_references_annotated:
+      List_response_tags_item_external_references_annotated_item.t list ->
+    ?internal_aliases:List_response_tags_item_aliases_item.t list ->
+    ?internal_description:string ->
+    ?last_seen:string ->
+    ?motive:string ->
+    ?motive_annotated:List_response_tags_item_actor_category_annotated.t ->
+    ?opsec_level:string ->
+    ?opsec_level_annotated:List_response_tags_item_actor_category_annotated.t ->
+    ?origin_country_iso:string ->
+    ?origin_country_iso_annotated:
+      List_response_tags_item_origin_country_iso_annotated.t ->
+    ?priority:float ->
+    ?priority_annotated:List_response_tags_item_priority_annotated.t ->
+    ?properties:Jsont.json ->
+    ?sophistication_level:string ->
+    ?sophistication_level_annotated:
+      List_response_tags_item_actor_category_annotated.t ->
+    ?tlp:List_response_tags_item_tlp.t ->
+    ?updated_at:string ->
+    uuid:string ->
+    value:string ->
+    ?version:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_response = Create_response
+(** Response of {!val-get}. *)
 
 (** Tag-level TLP marking. Omit to preserve existing. Cannot be cleared to null. *)
 module Update_body_tlp : sig
@@ -569,7 +782,38 @@ Example: [amber]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active_duration:Create_body_active_duration.t ->
+    ?actor_category:Create_body_active_duration.t ->
+    ?alias_group_names:string list ->
+    ?alias_group_names_internal:string list ->
+    ?aliases:List_response_tags_item_aliases_item.t list ->
+    ?attribution_organization:Create_body_active_duration.t ->
+    ?category_uuid:string ->
+    ?confidence:int ->
+    ?date_of_discovery:string ->
+    ?description:string ->
+    ?external_reference_links:string list ->
+    ?external_references:List_response_tags_item_external_references_item.t list ->
+    ?internal_aliases:List_response_tags_item_aliases_item.t list ->
+    ?internal_description:string ->
+    ?last_seen:string ->
+    ?motive:Create_body_active_duration.t ->
+    ?opsec_level:Create_body_active_duration.t ->
+    ?origin_country_iso:Create_body_active_duration.t ->
+    ?priority:Create_body_priority.t ->
+    ?properties:Jsont.json ->
+    ?sophistication_level:Create_body_active_duration.t ->
+    ?tlp:Update_body_tlp.t ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_response = Create_response
+(** Response of {!val-update}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_response : sig
@@ -579,6 +823,9 @@ module Delete_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : uuid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -658,7 +905,7 @@ val get :
   account_id:string ->
   tag_uuid:string ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Get_response.t Cloudflare_runtime.op
 (** Get a tag.
 
 Returns a tag by its UUID, including its custom fields ([properties]). Tags marked TLP:PURPLE are visible only to Cloudforce One.
@@ -676,7 +923,7 @@ val update :
   tag_uuid:string ->
   body:Update_body.t ->
   unit ->
-  Create_response.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update a tag.
 
 Updates the given fields of a tag and returns the complete tag.

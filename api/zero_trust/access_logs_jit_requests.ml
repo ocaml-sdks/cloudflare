@@ -98,6 +98,22 @@ module Jit_request_log = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?app_aud ?app_hostname ?approvals_received ?approver_emails
+      ?created_at ?expires_at ?knock_request_id ?purpose_justification
+      ?requester_email ?status () =
+    {
+      app_aud;
+      app_hostname;
+      approvals_received;
+      approver_emails;
+      created_at;
+      expires_at;
+      knock_request_id;
+      purpose_justification;
+      requester_email;
+      status;
+    }
 end
 
 module Jit_request_event_type = struct
@@ -198,6 +214,20 @@ module Jit_request_event = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?actor_email ?actor_idp ?actor_uuid ?decision_outcome ?ray_id
+      ?session_duration_seconds ?success ?timestamp ?type_ () =
+    {
+      actor_email;
+      actor_idp;
+      actor_uuid;
+      decision_outcome;
+      ray_id;
+      session_duration_seconds;
+      success;
+      timestamp;
+      type_;
+    }
 end
 
 module Jit_request_log_detail = struct
@@ -279,6 +309,23 @@ module Jit_request_log_detail = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.events)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?app_aud ?app_hostname ?approvals_received ?approver_emails
+      ?created_at ?expires_at ?knock_request_id ?purpose_justification
+      ?requester_email ?status ?events () =
+    {
+      app_aud;
+      app_hostname;
+      approvals_received;
+      approver_emails;
+      created_at;
+      expires_at;
+      knock_request_id;
+      purpose_justification;
+      requester_email;
+      status;
+      events;
+    }
 end
 
 let list ~account_id ?page ?per_page ?status ?search ?since ?until () =

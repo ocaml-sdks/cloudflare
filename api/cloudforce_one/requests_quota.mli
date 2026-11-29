@@ -26,6 +26,20 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    anniversary_date:string ->
+    annual_allocation:int ->
+    annual_remaining:int ->
+    annual_used:int ->
+    quarter_end:string ->
+    quarter_start:string ->
+    quota:int ->
+    remaining:int ->
+    used:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** RFI project type *)

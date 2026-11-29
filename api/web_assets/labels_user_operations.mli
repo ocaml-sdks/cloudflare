@@ -14,6 +14,9 @@ module Operation_id_selector_include : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : operation_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Operation IDs selector *)
@@ -22,6 +25,9 @@ module Operation_id_selector : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : include_:Operation_id_selector_include.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -30,6 +36,9 @@ module Replace_operations_attached_to_label_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : selector:Operation_id_selector.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {ul
@@ -77,6 +86,18 @@ Example: [login]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    description:string ->
+    last_updated:string ->
+    metadata:Jsont.json ->
+    name:string ->
+    source:Label_source.t ->
+    ?mapped_resources:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

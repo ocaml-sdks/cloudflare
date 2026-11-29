@@ -195,6 +195,23 @@ module Mnm_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zscore_target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automatic_advertisement ?bandwidth_threshold ?duration ~id ~name
+      ?packet_threshold ?prefix_match ~prefixes ~type_ ?zscore_sensitivity
+      ?zscore_target () =
+    {
+      automatic_advertisement;
+      bandwidth_threshold;
+      duration;
+      id;
+      name;
+      packet_threshold;
+      prefix_match;
+      prefixes;
+      type_;
+      zscore_sensitivity;
+      zscore_target;
+    }
 end
 
 module Mnm_rule_create = struct
@@ -269,6 +286,22 @@ module Mnm_rule_create = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zscore_target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automatic_advertisement ?bandwidth_threshold ?duration ~name
+      ?packet_threshold ?prefix_match ~prefixes ~type_ ?zscore_sensitivity
+      ?zscore_target () =
+    {
+      automatic_advertisement;
+      bandwidth_threshold;
+      duration;
+      name;
+      packet_threshold;
+      prefix_match;
+      prefixes;
+      type_;
+      zscore_sensitivity;
+      zscore_target;
+    }
 end
 
 let list ~account_id () =
@@ -322,7 +355,7 @@ let update ~account_id ~body () =
             (Jsont.option Mnm_rule.jsont)))
     ()
 
-let get ~rule_id ~account_id () =
+let get ~account_id ~rule_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -338,7 +371,7 @@ let get ~rule_id ~account_id () =
             (Jsont.option Mnm_rule.jsont)))
     ()
 
-let edit ~rule_id ~account_id ~body () =
+let edit ~account_id ~rule_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -355,7 +388,7 @@ let edit ~rule_id ~account_id ~body () =
             (Jsont.option Mnm_rule.jsont)))
     ()
 
-let delete ~rule_id ~account_id () =
+let delete ~account_id ~rule_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

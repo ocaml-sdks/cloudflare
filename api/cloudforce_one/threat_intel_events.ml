@@ -184,6 +184,44 @@ module List_response_item = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attacker ~attacker_country ~attacker_country_alpha3 ~category
+      ~dataset_id ~date ~event ~has_children ~indicator ~indicator_type
+      ~indicator_type_id ?insight ~kill_chain ~mitre_attack ~mitre_capec
+      ~num_referenced ~num_references ~raw_id ~referenced ~referenced_ids
+      ~references ~references_ids ?releasability_id ~tags ~target_country
+      ~target_country_alpha3 ~target_industry ~tlp ~uuid () =
+    {
+      attacker;
+      attacker_country;
+      attacker_country_alpha3;
+      category;
+      dataset_id;
+      date;
+      event;
+      has_children;
+      indicator;
+      indicator_type;
+      indicator_type_id;
+      insight;
+      kill_chain;
+      mitre_attack;
+      mitre_capec;
+      num_referenced;
+      num_references;
+      raw_id;
+      referenced;
+      referenced_ids;
+      references;
+      references_ids;
+      releasability_id;
+      tags;
+      target_country;
+      target_country_alpha3;
+      target_industry;
+      tlp;
+      uuid;
+    }
 end
 
 module List_search_item_1_field = struct
@@ -314,6 +352,8 @@ module List_search_item_1 = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module List_search_item_2_op = struct
@@ -346,6 +386,8 @@ module List_search_item_2 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module List_search_item_3_field = struct
@@ -421,6 +463,8 @@ module List_search_item_3 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module List_search_item_4_op = struct
@@ -488,6 +532,8 @@ module List_search_item_4 = struct
     |> Jsont.Object.mem "value" List_search_item_4_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module List_search_item_5 = struct
@@ -510,6 +556,8 @@ module List_search_item_5 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module List_search_item_6_value = struct
@@ -578,6 +626,8 @@ module List_search_item_6 = struct
     |> Jsont.Object.mem "value" List_search_item_6_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module List_search_item_7 = struct
@@ -600,6 +650,8 @@ module List_search_item_7 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~field ~op ~value () = { field; op; value }
 end
 
 module List_search_item = struct
@@ -766,6 +818,19 @@ module Search_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search_branches)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cursor ?dataset_id ?order ?order_by ?page ?page_size ?search
+      ?search_branches () =
+    {
+      cursor;
+      dataset_id;
+      order;
+      order_by;
+      page;
+      page_size;
+      search;
+      search_branches;
+    }
 end
 
 module Search_format = struct
@@ -799,6 +864,8 @@ module Aggregate_response_aggregations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ?date () = { count; date }
 end
 
 module Aggregate_response_date_range = struct
@@ -814,6 +881,8 @@ module Aggregate_response_date_range = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?end_date ?start_date () = { end_date; start_date }
 end
 
 module Aggregate_response = struct
@@ -843,6 +912,9 @@ module Aggregate_response = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~aggregate_by ~aggregations ?date_range ~total () =
+    { aggregate_by; aggregations; date_range; total }
 end
 
 module Create_body_indicators_item = struct
@@ -857,6 +929,8 @@ module Create_body_indicators_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~indicator_type ~value () = { indicator_type; value }
 end
 
 module Create_body_raw = struct
@@ -878,6 +952,8 @@ module Create_body_raw = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?data ?source ?tlp () = { data; source; tlp }
 end
 
 module Create_body_source = struct
@@ -904,6 +980,9 @@ module Create_body_source = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~resource_id ~resource_type ~system ?title () =
+    { resource_id; resource_type; system; title }
 end
 
 module Create_body = struct
@@ -1015,6 +1094,29 @@ module Create_body = struct
     |> Jsont.Object.mem "tlp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?attacker ?attacker_country ~category ?dataset_id ~date
+      ~event ?indicator ?indicator_type ?indicators ?insight ~raw ?source ?tags
+      ?target_country ?target_industry ~tlp () =
+    {
+      account_id;
+      attacker;
+      attacker_country;
+      category;
+      dataset_id;
+      date;
+      event;
+      indicator;
+      indicator_type;
+      indicators;
+      insight;
+      raw;
+      source;
+      tags;
+      target_country;
+      target_industry;
+      tlp;
+    }
 end
 
 module Create_response = struct
@@ -1199,6 +1301,44 @@ module Create_response = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attacker ~attacker_country ~attacker_country_alpha3 ~category
+      ~dataset_id ~date ~event ~has_children ~indicator ~indicator_type
+      ~indicator_type_id ?insight ~kill_chain ~mitre_attack ~mitre_capec
+      ~num_referenced ~num_references ~raw_id ~referenced ~referenced_ids
+      ~references ~references_ids ?releasability_id ~tags ~target_country
+      ~target_country_alpha3 ~target_industry ~tlp ~uuid () =
+    {
+      attacker;
+      attacker_country;
+      attacker_country_alpha3;
+      category;
+      dataset_id;
+      date;
+      event;
+      has_children;
+      indicator;
+      indicator_type;
+      indicator_type_id;
+      insight;
+      kill_chain;
+      mitre_attack;
+      mitre_capec;
+      num_referenced;
+      num_references;
+      raw_id;
+      referenced;
+      referenced_ids;
+      references;
+      references_ids;
+      releasability_id;
+      tags;
+      target_country;
+      target_country_alpha3;
+      target_industry;
+      tlp;
+      uuid;
+    }
 end
 
 module Bulk_create_body_data_item = struct
@@ -1304,6 +1444,28 @@ module Bulk_create_body_data_item = struct
     |> Jsont.Object.mem "tlp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?attacker ?attacker_country ~category ?dataset_id ~date
+      ~event ?indicator ?indicator_type ?indicators ?insight ~raw ?tags
+      ?target_country ?target_industry ~tlp () =
+    {
+      account_id;
+      attacker;
+      attacker_country;
+      category;
+      dataset_id;
+      date;
+      event;
+      indicator;
+      indicator_type;
+      indicators;
+      insight;
+      raw;
+      tags;
+      target_country;
+      target_industry;
+      tlp;
+    }
 end
 
 module Bulk_create_body = struct
@@ -1328,6 +1490,9 @@ module Bulk_create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_created_events)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~dataset_id ?include_created_events () =
+    { data; dataset_id; include_created_events }
 end
 
 module Bulk_create_response_created_events_item = struct
@@ -1344,6 +1509,8 @@ module Bulk_create_response_created_events_item = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~event_index ~shard_id ~uuid () = { event_index; shard_id; uuid }
 end
 
 module Bulk_create_response_errors_item = struct
@@ -1358,6 +1525,8 @@ module Bulk_create_response_errors_item = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.event_index)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~error ~event_index () = { error; event_index }
 end
 
 module Bulk_create_response = struct
@@ -1416,6 +1585,18 @@ module Bulk_create_response = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.queued_indicators_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?create_bulk_events_request_id ?created_events ~created_events_count
+      ~created_tags_count ~error_count ?errors ~queued_indicators_count () =
+    {
+      create_bulk_events_request_id;
+      created_events;
+      created_events_count;
+      created_tags_count;
+      error_count;
+      errors;
+      queued_indicators_count;
+    }
 end
 
 module Copy_body = struct
@@ -1432,6 +1613,8 @@ module Copy_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.event_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dest_dataset_id ~event_ids () = { dest_dataset_id; event_ids }
 end
 
 module Copy_response_insert_failures_item = struct
@@ -1445,6 +1628,8 @@ module Copy_response_insert_failures_item = struct
     |> Jsont.Object.mem "reason" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~index ~reason () = { index; reason }
 end
 
 module Copy_response = struct
@@ -1472,7 +1657,14 @@ module Copy_response = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.relationships_copied)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~copied ~indicators_copied ?insert_failures ~relationships_copied ()
+      =
+    { copied; indicators_copied; insert_failures; relationships_copied }
 end
+
+module Get_response = Create_response
+module Move_body = Copy_body
 
 module Move_response_deletion_failures_item = struct
   type t = { dataset_id : string; reason : string }
@@ -1485,6 +1677,8 @@ module Move_response_deletion_failures_item = struct
     |> Jsont.Object.mem "reason" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_id ~reason () = { dataset_id; reason }
 end
 
 module Move_response = struct
@@ -1529,6 +1723,16 @@ module Move_response = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.relationships_copied)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deletion_failures ~indicators_copied ?insert_failures ~moved
+      ~relationships_copied () =
+    {
+      deletion_failures;
+      indicators_copied;
+      insert_failures;
+      moved;
+      relationships_copied;
+    }
 end
 
 module Graphql_response = struct
@@ -1545,6 +1749,8 @@ module Graphql_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?data ?errors () = { data; errors }
 end
 
 module Bulk_update_body_updates_raw = struct
@@ -1567,6 +1773,8 @@ module Bulk_update_body_updates_raw = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?data ?source ?tlp () = { data; source; tlp }
 end
 
 module Bulk_update_body_updates = struct
@@ -1652,6 +1860,23 @@ module Bulk_update_body_updates = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attacker ?attacker_country ?category ?created_at ?event ?indicator
+      ?indicator_type ?insight ?raw ?target_country ?target_industry ?tlp () =
+    {
+      attacker;
+      attacker_country;
+      category;
+      created_at;
+      event;
+      indicator;
+      indicator_type;
+      insight;
+      raw;
+      target_country;
+      target_industry;
+      tlp;
+    }
 end
 
 module Bulk_update_body = struct
@@ -1673,6 +1898,9 @@ module Bulk_update_body = struct
     |> Jsont.Object.mem "updates" Bulk_update_body_updates.jsont
          ~enc:(fun (r : t) -> r.updates)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_id ~event_ids ~updates () =
+    { dataset_id; event_ids; updates }
 end
 
 module Bulk_update_response_failures_item = struct
@@ -1686,6 +1914,8 @@ module Bulk_update_response_failures_item = struct
     |> Jsont.Object.mem "eventId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~error ~event_id () = { error; event_id }
 end
 
 module Bulk_update_response = struct
@@ -1710,6 +1940,9 @@ module Bulk_update_response = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.updated_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~failed_count ?failures ~updated_count () =
+    { failed_count; failures; updated_count }
 end
 
 module Replace_body = struct
@@ -1806,7 +2039,31 @@ module Replace_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attacker ?attacker_country ?category ?created_at ~dataset_id ?date
+      ?event ?indicator ?indicator_type ?insight ?raw ?target_country
+      ?target_industry ?tlp () =
+    {
+      attacker;
+      attacker_country;
+      category;
+      created_at;
+      dataset_id;
+      date;
+      event;
+      indicator;
+      indicator_type;
+      insight;
+      raw;
+      target_country;
+      target_industry;
+      tlp;
+    }
 end
+
+module Replace_response = Create_response
+module Update_body = Replace_body
+module Update_response = Create_response
 
 let list ~account_id ?cursor ?search ?search_branches ?page ?page_size ?order_by
     ?order ?dataset_id ?force_refresh ?format ?cache () =
@@ -1946,7 +2203,7 @@ let get ~account_id ~dataset_id ~event_id () =
            "/events/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id event_id);
          ])
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
 let move ~account_id ~dataset_id ?keep_raw_data ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -1965,7 +2222,7 @@ let move ~account_id ~dataset_id ?keep_raw_data ~body () =
            Cloudflare_runtime.Query.opt "keepRawData" Stdlib.string_of_bool
              keep_raw_data;
          ])
-    ~body:(Cloudflare_runtime.Json_body (Copy_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Move_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Move_response.jsont) ()
 
 let delete ~account_id ~dataset_id ~event_ids () =
@@ -2018,7 +2275,7 @@ let replace ~account_id ~event_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id event_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Replace_response.jsont) ()
 
 let update ~account_id ~event_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
@@ -2030,8 +2287,8 @@ let update ~account_id ~event_id ~body () =
            "/cloudforce-one/events/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id event_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
 
 (** {1 Subgroups} *)
 

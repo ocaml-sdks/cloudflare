@@ -93,6 +93,15 @@ Example: [RFC 7208 10-lookup limit exceeded]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    code:string ->
+    ?details:string ->
+    domain:string ->
+    message:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module rec Spf_component : sig
@@ -123,6 +132,16 @@ Example: [IP4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    lookup_count:int ->
+    ?nested:Spf_tree.t ->
+    result:Spf_result.t ->
+    type_:Spf_component_type.t ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "A single SPF component (mechanism) in the inspection tree.\n\n\
@@ -154,6 +173,16 @@ Example: [2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    components:Spf_component.t list ->
+    domain:string ->
+    ?errors:Inspect_error.t list ->
+    record:string ->
+    total_lookups:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -18,6 +18,9 @@ module Notification_outcome_counts : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : delivered:int64 -> expired:int64 -> failed:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether the notification was sent account-wide or to selected device registrations. *)
@@ -82,6 +85,20 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:string ->
+    message:string ->
+    ?outcome_counts:Notification_outcome_counts.t ->
+    ?recipient_count:int ->
+    scope:Client_notification_scope.t ->
+    status:Client_notification_status.t ->
+    ?support_url:string ->
+    title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -93,6 +110,9 @@ module Get_notifications_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : notifications:Client_notification.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [scope] parameter of {!val-list}. *)
@@ -143,6 +163,15 @@ module Create_notification_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    message:string ->
+    ?registration_ids:string list ->
+    ?support_url:string ->
+    title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

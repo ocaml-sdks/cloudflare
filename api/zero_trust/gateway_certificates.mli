@@ -84,6 +84,24 @@ Example: [gateway_managed]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?binding_status:Binding_status.t ->
+    ?certificate:string ->
+    ?created_at:string ->
+    ?expires_on:string ->
+    ?fingerprint:string ->
+    ?id:string ->
+    ?in_use:bool ->
+    ?issuer_org:string ->
+    ?issuer_raw:string ->
+    ?region:string ->
+    ?type_:Type.t ->
+    ?updated_at:string ->
+    ?uploaded_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -101,6 +119,9 @@ Example: [1826]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?region:string -> ?validity_period_days:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -137,8 +158,8 @@ Create a new Zero Trust certificate.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val get :
-  certificate_id:string ->
   account_id:string ->
+  certificate_id:string ->
   unit ->
   Certificates.t Cloudflare_runtime.op
 (** Get Zero Trust certificate details.
@@ -149,13 +170,13 @@ Get a single Zero Trust certificate.
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write.
 
-@param certificate_id Identify the certificate with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param certificate_id Identify the certificate with a UUID. *)
 
 val delete :
-  certificate_id:string ->
   account_id:string ->
+  certificate_id:string ->
   unit ->
   Certificates.t Cloudflare_runtime.op
 (** Delete Zero Trust certificate.
@@ -166,13 +187,13 @@ Delete a gateway-managed Zero Trust certificate. You must deactivate the certifi
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
-@param certificate_id Identify the certificate with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param certificate_id Identify the certificate with a UUID. *)
 
 val activate :
-  certificate_id:string ->
   account_id:string ->
+  certificate_id:string ->
   unit ->
   Certificates.t Cloudflare_runtime.op
 (** Activate a Zero Trust certificate.
@@ -183,13 +204,13 @@ Bind a single Zero Trust certificate to the edge.
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
-@param certificate_id Identify the certificate with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param certificate_id Identify the certificate with a UUID. *)
 
 val deactivate :
-  certificate_id:string ->
   account_id:string ->
+  certificate_id:string ->
   unit ->
   Certificates.t Cloudflare_runtime.op
 (** Deactivate a Zero Trust certificate.
@@ -200,6 +221,6 @@ Unbind a single Zero Trust certificate from the edge.
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
-@param certificate_id Identify the certificate with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param certificate_id Identify the certificate with a UUID. *)

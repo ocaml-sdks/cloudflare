@@ -96,6 +96,9 @@ module Table_compaction_config = struct
     |> Jsont.Object.mem "target_size_mb" Catalog_target_file_size.jsont
          ~enc:(fun (r : t) -> r.target_size_mb)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?next_eligible_at ?next_eligible_reason ~state ~target_size_mb () =
+    { next_eligible_at; next_eligible_reason; state; target_size_mb }
 end
 
 module Table_snapshot_expiration_config = struct
@@ -139,6 +142,16 @@ module Table_snapshot_expiration_config = struct
     |> Jsont.Object.mem "state" Catalog_maintenance_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~max_snapshot_age ~min_snapshots_to_keep ?next_eligible_at
+      ?next_eligible_reason ~state () =
+    {
+      max_snapshot_age;
+      min_snapshots_to_keep;
+      next_eligible_at;
+      next_eligible_reason;
+      state;
+    }
 end
 
 module Table_maintenance_config = struct
@@ -164,6 +177,9 @@ module Table_maintenance_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.snapshot_expiration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?compaction ?interval ?snapshot_expiration () =
+    { compaction; interval; snapshot_expiration }
 end
 
 module Table_maintenance_config_response = struct
@@ -175,6 +191,8 @@ module Table_maintenance_config_response = struct
     |> Jsont.Object.mem "maintenance_config" Table_maintenance_config.jsont
          ~enc:(fun (r : t) -> r.maintenance_config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~maintenance_config () = { maintenance_config }
 end
 
 module Table_compaction_update_params = struct
@@ -194,6 +212,8 @@ module Table_compaction_update_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_size_mb)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?state ?target_size_mb () = { state; target_size_mb }
 end
 
 module Snapshot_expiration_update_params = struct
@@ -217,6 +237,9 @@ module Snapshot_expiration_update_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?max_snapshot_age ?min_snapshots_to_keep ?state () =
+    { max_snapshot_age; min_snapshots_to_keep; state }
 end
 
 module Table_maintenance_update_request = struct
@@ -238,6 +261,9 @@ module Table_maintenance_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.snapshot_expiration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?compaction ?snapshot_expiration () =
+    { compaction; snapshot_expiration }
 end
 
 module Queue_maintenance_request = struct
@@ -250,6 +276,8 @@ module Queue_maintenance_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.request_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?request_id () = { request_id }
 end
 
 module Queue_maintenance_response = struct
@@ -266,6 +294,8 @@ module Queue_maintenance_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.request_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message ~queued ?request_id () = { message; queued; request_id }
 end
 
 module Queue_configuration_type = struct

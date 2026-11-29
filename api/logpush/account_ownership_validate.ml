@@ -16,6 +16,9 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.ownership_challenge)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destination_conf ~ownership_challenge () =
+    { destination_conf; ownership_challenge }
 end
 
 module Create_result = struct
@@ -27,6 +30,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.valid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?valid () = { valid }
 end
 
 module Create_account_or_zone = struct

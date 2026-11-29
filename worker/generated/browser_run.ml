@@ -48,6 +48,8 @@ module Request_init_cf_properties_vary_header = struct
     |> Jsont.Object.mem "action" Request_init_cf_properties_vary_action.jsont
          ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action () = { action }
 end
 
 module Request_init_cf_properties_vary_accept_header = struct
@@ -66,6 +68,8 @@ module Request_init_cf_properties_vary_accept_header = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.media_types)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ?media_types () = { action; media_types }
 end
 
 module Request_init_cf_properties_vary_accept_language_header = struct
@@ -85,6 +89,8 @@ module Request_init_cf_properties_vary_accept_language_header = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.languages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ?languages () = { action; languages }
 end
 
 module Request_init_cf_properties_vary_headers = struct
@@ -107,6 +113,8 @@ module Request_init_cf_properties_vary_headers = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.accept_language)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?accept ?accept_language () = { accept; accept_language }
 end
 
 module Request_init_cf_properties_vary = struct
@@ -125,6 +133,8 @@ module Request_init_cf_properties_vary = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default ?headers () = { default; headers }
 end
 
 module Request_init_cf_properties_grpc_web = struct
@@ -185,6 +195,8 @@ module Basic_image_transformations_gravity_coordinates = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?x ?y ?mode () = { x; y; mode }
 end
 
 module Request_init_cf_properties_image_gravity_2 = struct
@@ -308,7 +320,7 @@ module Request_init_cf_properties_image_fit = struct
       ~enc:to_string Jsont.string
 end
 
-module Request_init_cf_properties_image_trim_1_border_2 = struct
+module Request_init_cf_properties_image_trim_with_top_border_with_color = struct
   type t = {
     color : string option;
     tolerance : float option;
@@ -316,7 +328,8 @@ module Request_init_cf_properties_image_trim_1_border_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Request_init_cf_properties_image_trim_1_border_2"
+    Jsont.Object.map
+      ~kind:"Request_init_cf_properties_image_trim_with_top_border_with_color"
       (fun color tolerance keep -> { color; tolerance; keep })
     |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -328,13 +341,15 @@ module Request_init_cf_properties_image_trim_1_border_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keep)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?color ?tolerance ?keep () = { color; tolerance; keep }
 end
 
-module Request_init_cf_properties_image_trim_1_border = struct
+module Request_init_cf_properties_image_trim_with_top_border = struct
   type t =
     | Bool of bool
-    | Request_init_cf_properties_image_trim_1_border_2 of
-        Request_init_cf_properties_image_trim_1_border_2.t
+    | With_color of
+        Request_init_cf_properties_image_trim_with_top_border_with_color.t
     | Other of Jsont.json
 
   let jsont =
@@ -347,22 +362,24 @@ module Request_init_cf_properties_image_trim_1_border = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "color"; "tolerance"; "keep" ], []))
-            Request_init_cf_properties_image_trim_1_border_2.jsont
-            (fun x -> Request_init_cf_properties_image_trim_1_border_2 x);
+            Request_init_cf_properties_image_trim_with_top_border_with_color
+            .jsont
+            (fun x -> With_color x);
         ]
     in
     let enc = function
       | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | Request_init_cf_properties_image_trim_1_border_2 x ->
+      | With_color x ->
           Cloudflare_runtime.Untagged.encode
-            Request_init_cf_properties_image_trim_1_border_2.jsont x
+            Request_init_cf_properties_image_trim_with_top_border_with_color
+            .jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Request_init_cf_properties_image_trim_1_border" ~dec ~enc
-      Jsont.json
+    Jsont.map ~kind:"Request_init_cf_properties_image_trim_with_top_border" ~dec
+      ~enc Jsont.json
 end
 
-module Request_init_cf_properties_image_trim_1 = struct
+module Request_init_cf_properties_image_trim_with_top = struct
   type t = {
     top : float option;
     bottom : float option;
@@ -370,11 +387,11 @@ module Request_init_cf_properties_image_trim_1 = struct
     right : float option;
     width : float option;
     height : float option;
-    border : Request_init_cf_properties_image_trim_1_border.t option;
+    border : Request_init_cf_properties_image_trim_with_top_border.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Request_init_cf_properties_image_trim_1"
+    Jsont.Object.map ~kind:"Request_init_cf_properties_image_trim_with_top"
       (fun top bottom left right width height border ->
         { top; bottom; left; right; width; height; border })
     |> Jsont.Object.mem "top" (Jsont.option Jsont.number)
@@ -396,16 +413,19 @@ module Request_init_cf_properties_image_trim_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.height)
     |> Jsont.Object.mem "border"
-         (Jsont.option Request_init_cf_properties_image_trim_1_border.jsont)
+         (Jsont.option
+            Request_init_cf_properties_image_trim_with_top_border.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.border)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?top ?bottom ?left ?right ?width ?height ?border () =
+    { top; bottom; left; right; width; height; border }
 end
 
 module Request_init_cf_properties_image_trim = struct
   type t =
-    | Request_init_cf_properties_image_trim_1 of
-        Request_init_cf_properties_image_trim_1.t
+    | With_top of Request_init_cf_properties_image_trim_with_top.t
     | String of string
     | Other of Jsont.json
 
@@ -420,17 +440,17 @@ module Request_init_cf_properties_image_trim = struct
                    "top"; "bottom"; "left"; "right"; "width"; "height"; "border";
                  ],
                  [] ))
-            Request_init_cf_properties_image_trim_1.jsont
-            (fun x -> Request_init_cf_properties_image_trim_1 x);
+            Request_init_cf_properties_image_trim_with_top.jsont
+            (fun x -> With_top x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Enum [ "border" ]) Jsont.string
             (fun x -> String x);
         ]
     in
     let enc = function
-      | Request_init_cf_properties_image_trim_1 x ->
+      | With_top x ->
           Cloudflare_runtime.Untagged.encode
-            Request_init_cf_properties_image_trim_1.jsont x
+            Request_init_cf_properties_image_trim_with_top.jsont x
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | Other j -> j
     in
@@ -448,7 +468,7 @@ module Request_init_cf_properties_image_flip = struct
       ~enc:to_string Jsont.string
 end
 
-module Request_init_cf_properties_image_border_1 = struct
+module Request_init_cf_properties_image_border_with_top = struct
   type t = {
     color : string;
     top : float;
@@ -458,7 +478,7 @@ module Request_init_cf_properties_image_border_1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Request_init_cf_properties_image_border_1"
+    Jsont.Object.map ~kind:"Request_init_cf_properties_image_border_with_top"
       (fun color top right bottom left -> { color; top; right; bottom; left })
     |> Jsont.Object.mem "color" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.color)
@@ -471,27 +491,30 @@ module Request_init_cf_properties_image_border_1 = struct
     |> Jsont.Object.mem "left" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.left)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~color ~top ~right ~bottom ~left () =
+    { color; top; right; bottom; left }
 end
 
-module Request_init_cf_properties_image_border_2 = struct
+module Request_init_cf_properties_image_border_with_width = struct
   type t = { color : string; width : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Request_init_cf_properties_image_border_2"
+    Jsont.Object.map ~kind:"Request_init_cf_properties_image_border_with_width"
       (fun color width -> { color; width })
     |> Jsont.Object.mem "color" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.color)
     |> Jsont.Object.mem "width" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~color ~width () = { color; width }
 end
 
 module Request_init_cf_properties_image_border = struct
   type t =
-    | Request_init_cf_properties_image_border_1 of
-        Request_init_cf_properties_image_border_1.t
-    | Request_init_cf_properties_image_border_2 of
-        Request_init_cf_properties_image_border_2.t
+    | With_top of Request_init_cf_properties_image_border_with_top.t
+    | With_width of Request_init_cf_properties_image_border_with_width.t
     | Other of Jsont.json
 
   let jsont =
@@ -503,22 +526,22 @@ module Request_init_cf_properties_image_border = struct
             (Cloudflare_runtime.Untagged.Object
                ( [ "color"; "top"; "right"; "bottom"; "left" ],
                  [ "color"; "top"; "right"; "bottom"; "left" ] ))
-            Request_init_cf_properties_image_border_1.jsont
-            (fun x -> Request_init_cf_properties_image_border_1 x);
+            Request_init_cf_properties_image_border_with_top.jsont
+            (fun x -> With_top x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "color"; "width" ], [ "color"; "width" ]))
-            Request_init_cf_properties_image_border_2.jsont
-            (fun x -> Request_init_cf_properties_image_border_2 x);
+            Request_init_cf_properties_image_border_with_width.jsont
+            (fun x -> With_width x);
         ]
     in
     let enc = function
-      | Request_init_cf_properties_image_border_1 x ->
+      | With_top x ->
           Cloudflare_runtime.Untagged.encode
-            Request_init_cf_properties_image_border_1.jsont x
-      | Request_init_cf_properties_image_border_2 x ->
+            Request_init_cf_properties_image_border_with_top.jsont x
+      | With_width x ->
           Cloudflare_runtime.Untagged.encode
-            Request_init_cf_properties_image_border_2.jsont x
+            Request_init_cf_properties_image_border_with_width.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Request_init_cf_properties_image_border" ~dec ~enc
@@ -904,6 +927,40 @@ module Request_init_cf_properties_image_draw = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.right)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?width ?height ?gravity ?zoom ?fit ?trim ?background ?flip ?rotate
+      ?sharpen ?blur ?contrast ?brightness ?gamma ?saturation ?dpr ?border
+      ?segment ?upscale ~url ?opacity ?repeat ?composite ?top ?left ?bottom
+      ?right () =
+    {
+      width;
+      height;
+      gravity;
+      zoom;
+      fit;
+      trim;
+      background;
+      flip;
+      rotate;
+      sharpen;
+      blur;
+      contrast;
+      brightness;
+      gamma;
+      saturation;
+      dpr;
+      border;
+      segment;
+      upscale;
+      url;
+      opacity;
+      repeat;
+      composite;
+      top;
+      left;
+      bottom;
+      right;
+    }
 end
 
 module Request_init_cf_properties_image = struct
@@ -1083,6 +1140,39 @@ module Request_init_cf_properties_image = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.compression)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?width ?height ?gravity ?zoom ?fit ?trim ?background ?flip ?rotate
+      ?sharpen ?blur ?contrast ?brightness ?gamma ?saturation ?dpr ?border
+      ?segment ?upscale ?quality ?format ?anim ?metadata ?draw ?origin_auth
+      ?compression () =
+    {
+      width;
+      height;
+      gravity;
+      zoom;
+      fit;
+      trim;
+      background;
+      flip;
+      rotate;
+      sharpen;
+      blur;
+      contrast;
+      brightness;
+      gamma;
+      saturation;
+      dpr;
+      border;
+      segment;
+      upscale;
+      quality;
+      format;
+      anim;
+      metadata;
+      draw;
+      origin_auth;
+      compression;
+    }
 end
 
 module Request_init_cf_properties_image_minify = struct
@@ -1101,6 +1191,8 @@ module Request_init_cf_properties_image_minify = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.html)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?javascript ?css ?html () = { javascript; css; html }
 end
 
 module Request_init_cf_properties_polish = struct
@@ -1133,6 +1225,8 @@ module Request_init_cf_properties_r2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bucket_colo_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bucket_colo_id () = { bucket_colo_id }
 end
 
 module Request_init_cf_properties = struct
@@ -1294,6 +1388,38 @@ module Request_init_cf_properties = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resolve_override)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache_everything ?cache_key ?cache_tags ?cache_ttl
+      ?cache_ttl_by_status ?origin_range_requests ?vary ?cache_control
+      ?cache_reserve_eligible ?respect_strong_etag ?strip_etags
+      ?strip_last_modified ?cache_deception_armor
+      ?cache_reserve_minimum_file_size ?scrape_shield ?apps ?grpc_web ?image
+      ?minify ?mirage ?polish ?r2 ?resolve_override () =
+    {
+      cache_everything;
+      cache_key;
+      cache_tags;
+      cache_ttl;
+      cache_ttl_by_status;
+      origin_range_requests;
+      vary;
+      cache_control;
+      cache_reserve_eligible;
+      respect_strong_etag;
+      strip_etags;
+      strip_last_modified;
+      cache_deception_armor;
+      cache_reserve_minimum_file_size;
+      scrape_shield;
+      apps;
+      grpc_web;
+      image;
+      minify;
+      mirage;
+      polish;
+      r2;
+      resolve_override;
+    }
 end
 
 module Incoming_request_cf_properties_exported_authenticator_metadata = struct
@@ -1322,9 +1448,13 @@ module Incoming_request_cf_properties_exported_authenticator_metadata = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.server_finished)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~client_handshake ~server_handshake ~client_finished ~server_finished
+      () =
+    { client_handshake; server_handshake; client_finished; server_finished }
 end
 
-module Fetch_init_cf_2_bot_management = struct
+module Fetch_init_cf_with_colo_bot_management = struct
   type t = {
     score : float;
     verified_bot : bool;
@@ -1335,7 +1465,7 @@ module Fetch_init_cf_2_bot_management = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Fetch_init_cf_2_bot_management"
+    Jsont.Object.map ~kind:"Fetch_init_cf_with_colo_bot_management"
       (fun
         score
         verified_bot
@@ -1370,6 +1500,17 @@ module Fetch_init_cf_2_bot_management = struct
     |> Jsont.Object.mem "ja3Hash" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ja3_hash)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~score ~verified_bot ~corporate_proxy ~static_resource ~detection_ids
+      ~ja3_hash () =
+    {
+      score;
+      verified_bot;
+      corporate_proxy;
+      static_resource;
+      detection_ids;
+      ja3_hash;
+    }
 end
 
 module Continent_code = struct
@@ -1581,6 +1722,35 @@ module Incoming_request_cf_properties_tls_client_auth = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.cert_chain_rfc9440_too_large)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cert_verified ~cert_revoked ~cert_issuer_dn ~cert_subject_dn
+      ~cert_issuer_dnrfc2253 ~cert_subject_dnrfc2253 ~cert_issuer_dn_legacy
+      ~cert_subject_dn_legacy ~cert_serial ~cert_issuer_serial ~cert_ski
+      ~cert_issuer_ski ~cert_fingerprint_sha1 ~cert_fingerprint_sha256
+      ~cert_not_before ~cert_not_after ~cert_rfc9440 ~cert_rfc9440_too_large
+      ~cert_chain_rfc9440 ~cert_chain_rfc9440_too_large () =
+    {
+      cert_verified;
+      cert_revoked;
+      cert_issuer_dn;
+      cert_subject_dn;
+      cert_issuer_dnrfc2253;
+      cert_subject_dnrfc2253;
+      cert_issuer_dn_legacy;
+      cert_subject_dn_legacy;
+      cert_serial;
+      cert_issuer_serial;
+      cert_ski;
+      cert_issuer_ski;
+      cert_fingerprint_sha1;
+      cert_fingerprint_sha256;
+      cert_not_before;
+      cert_not_after;
+      cert_rfc9440;
+      cert_rfc9440_too_large;
+      cert_chain_rfc9440;
+      cert_chain_rfc9440_too_large;
+    }
 end
 
 module Incoming_request_cf_properties_tls_client_auth_placeholder = struct
@@ -1714,9 +1884,38 @@ module Incoming_request_cf_properties_tls_client_auth_placeholder = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.cert_chain_rfc9440_too_large)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cert_verified ~cert_revoked ~cert_issuer_dn ~cert_subject_dn
+      ~cert_issuer_dnrfc2253 ~cert_subject_dnrfc2253 ~cert_issuer_dn_legacy
+      ~cert_subject_dn_legacy ~cert_serial ~cert_issuer_serial ~cert_ski
+      ~cert_issuer_ski ~cert_fingerprint_sha1 ~cert_fingerprint_sha256
+      ~cert_not_before ~cert_not_after ~cert_rfc9440 ~cert_rfc9440_too_large
+      ~cert_chain_rfc9440 ~cert_chain_rfc9440_too_large () =
+    {
+      cert_verified;
+      cert_revoked;
+      cert_issuer_dn;
+      cert_subject_dn;
+      cert_issuer_dnrfc2253;
+      cert_subject_dnrfc2253;
+      cert_issuer_dn_legacy;
+      cert_subject_dn_legacy;
+      cert_serial;
+      cert_issuer_serial;
+      cert_ski;
+      cert_issuer_ski;
+      cert_fingerprint_sha1;
+      cert_fingerprint_sha256;
+      cert_not_before;
+      cert_not_after;
+      cert_rfc9440;
+      cert_rfc9440_too_large;
+      cert_chain_rfc9440;
+      cert_chain_rfc9440_too_large;
+    }
 end
 
-module Fetch_init_cf_2_tls_client_auth = struct
+module Fetch_init_cf_with_colo_tls_client_auth = struct
   type case =
     | M1 of Incoming_request_cf_properties_tls_client_auth.t
     | M0 of Incoming_request_cf_properties_tls_client_auth_placeholder.t
@@ -1745,7 +1944,7 @@ module Fetch_init_cf_2_tls_client_auth = struct
         |> Jsont.Object.finish)
         ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
-    Jsont.Object.map ~kind:"Fetch_init_cf_2_tls_client_auth"
+    Jsont.Object.map ~kind:"Fetch_init_cf_with_colo_tls_client_auth"
       (fun cert_presented -> { cert_presented })
     |> Jsont.Object.case_mem "certPresented"
          (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
@@ -1759,9 +1958,11 @@ module Fetch_init_cf_2_tls_client_auth = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_M1; make case_M0; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~cert_presented () = { cert_presented }
 end
 
-module Fetch_init_cf_2 = struct
+module Fetch_init_cf_with_colo = struct
   type t = {
     asn : float option;
     as_organization : string option;
@@ -1775,7 +1976,7 @@ module Fetch_init_cf_2 = struct
     tls_cipher : string;
     tls_exported_authenticator :
       Incoming_request_cf_properties_exported_authenticator_metadata.t option;
-    bot_management : Fetch_init_cf_2_bot_management.t;
+    bot_management : Fetch_init_cf_with_colo_bot_management.t;
     client_trust_score : float;
     host_metadata : Jsont.json option;
     country : string option;
@@ -1789,11 +1990,11 @@ module Fetch_init_cf_2 = struct
     region : string option;
     region_code : string option;
     metro_code : string option;
-    tls_client_auth : Fetch_init_cf_2_tls_client_auth.t;
+    tls_client_auth : Fetch_init_cf_with_colo_tls_client_auth.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Fetch_init_cf_2"
+    Jsont.Object.map ~kind:"Fetch_init_cf_with_colo"
       (fun
         asn
         as_organization
@@ -1883,8 +2084,9 @@ module Fetch_init_cf_2 = struct
             Incoming_request_cf_properties_exported_authenticator_metadata.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tls_exported_authenticator)
-    |> Jsont.Object.mem "botManagement" Fetch_init_cf_2_bot_management.jsont
-         ~enc:(fun (r : t) -> r.bot_management)
+    |> Jsont.Object.mem "botManagement"
+         Fetch_init_cf_with_colo_bot_management.jsont ~enc:(fun (r : t) ->
+           r.bot_management)
     |> Jsont.Object.mem "clientTrustScore"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.client_trust_score)
@@ -1924,15 +2126,51 @@ module Fetch_init_cf_2 = struct
     |> Jsont.Object.mem "metroCode" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metro_code)
-    |> Jsont.Object.mem "tlsClientAuth" Fetch_init_cf_2_tls_client_auth.jsont
-         ~enc:(fun (r : t) -> r.tls_client_auth)
+    |> Jsont.Object.mem "tlsClientAuth"
+         Fetch_init_cf_with_colo_tls_client_auth.jsont ~enc:(fun (r : t) ->
+           r.tls_client_auth)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?asn ?as_organization ?client_accept_encoding ?client_tcp_rtt ~colo
+      ~edge_request_keep_alive_status ~http_protocol ~request_priority
+      ~tls_version ~tls_cipher ?tls_exported_authenticator ~bot_management
+      ~client_trust_score ?host_metadata ?country ?is_eu_country ?continent
+      ?city ?postal_code ?latitude ?longitude ?timezone ?region ?region_code
+      ?metro_code ~tls_client_auth () =
+    {
+      asn;
+      as_organization;
+      client_accept_encoding;
+      client_tcp_rtt;
+      colo;
+      edge_request_keep_alive_status;
+      http_protocol;
+      request_priority;
+      tls_version;
+      tls_cipher;
+      tls_exported_authenticator;
+      bot_management;
+      client_trust_score;
+      host_metadata;
+      country;
+      is_eu_country;
+      continent;
+      city;
+      postal_code;
+      latitude;
+      longitude;
+      timezone;
+      region;
+      region_code;
+      metro_code;
+      tls_client_auth;
+    }
 end
 
 module Fetch_init_cf = struct
   type t =
     | Request_init_cf_properties of Request_init_cf_properties.t
-    | Fetch_init_cf_2 of Fetch_init_cf_2.t
+    | With_colo of Fetch_init_cf_with_colo.t
     | Other of Jsont.json
 
   let jsont =
@@ -2011,15 +2249,15 @@ module Fetch_init_cf = struct
                    "clientTrustScore";
                    "tlsClientAuth";
                  ] ))
-            Fetch_init_cf_2.jsont
-            (fun x -> Fetch_init_cf_2 x);
+            Fetch_init_cf_with_colo.jsont
+            (fun x -> With_colo x);
         ]
     in
     let enc = function
       | Request_init_cf_properties x ->
           Cloudflare_runtime.Untagged.encode Request_init_cf_properties.jsont x
-      | Fetch_init_cf_2 x ->
-          Cloudflare_runtime.Untagged.encode Fetch_init_cf_2.jsont x
+      | With_colo x ->
+          Cloudflare_runtime.Untagged.encode Fetch_init_cf_with_colo.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Fetch_init_cf" ~dec ~enc Jsont.json
@@ -2133,6 +2371,21 @@ module Fetch_init = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.encode_response_body)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?method_ ?headers ?body ?redirect ?fetcher ?cf ?cache ?integrity
+      ?signal ?encode_response_body () =
+    {
+      method_;
+      headers;
+      body;
+      redirect;
+      fetcher;
+      cf;
+      cache;
+      integrity;
+      signal;
+      encode_response_body;
+    }
 end
 
 module Screenshot_options_add_script_tag_item = struct
@@ -2159,6 +2412,8 @@ module Screenshot_options_add_script_tag_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?url ?type_ ?id () = { content; url; type_; id }
 end
 
 module Screenshot_options_add_style_tag_item = struct
@@ -2174,6 +2429,8 @@ module Screenshot_options_add_style_tag_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?url () = { content; url }
 end
 
 module Screenshot_options_authenticate = struct
@@ -2187,6 +2444,8 @@ module Screenshot_options_authenticate = struct
     |> Jsont.Object.mem "password" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.password)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~username ~password () = { username; password }
 end
 
 module Screenshot_options_cookies_item_same_site = struct
@@ -2345,6 +2604,26 @@ module Screenshot_options_cookies_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.partition_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value ?url ?domain ?path ?secure ?http_only ?same_site
+      ?expires ?priority ?same_party ?source_scheme ?source_port ?partition_key
+      () =
+    {
+      name;
+      value;
+      url;
+      domain;
+      path;
+      secure;
+      http_only;
+      same_site;
+      expires;
+      priority;
+      same_party;
+      source_scheme;
+      source_port;
+      partition_key;
+    }
 end
 
 module Lifecycle_event = struct
@@ -2432,6 +2711,9 @@ module Screenshot_options_goto_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.referrer_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?timeout ?wait_until ?referer ?referrer_policy () =
+    { timeout; wait_until; referer; referrer_policy }
 end
 
 module Resource_type = struct
@@ -2540,6 +2822,10 @@ module Screenshot_options_viewport = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.has_touch)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~width ~height ?device_scale_factor ?is_mobile ?is_landscape
+      ?has_touch () =
+    { width; height; device_scale_factor; is_mobile; is_landscape; has_touch }
 end
 
 module Screenshot_options_wait_for_selector = struct
@@ -2566,6 +2852,9 @@ module Screenshot_options_wait_for_selector = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~selector ?hidden ?visible ?timeout () =
+    { selector; hidden; visible; timeout }
 end
 
 module Puppeteer_screenshot_options_type = struct
@@ -2630,6 +2919,8 @@ module Puppeteer_screenshot_options_clip = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scale)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~x ~y ~width ~height ?scale () = { x; y; width; height; scale }
 end
 
 module Puppeteer_screenshot_options = struct
@@ -2700,6 +2991,20 @@ module Puppeteer_screenshot_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.from_surface)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?type_ ?encoding ?quality ?full_page ?clip ?omit_background
+      ?optimize_for_speed ?capture_beyond_viewport ?from_surface () =
+    {
+      type_;
+      encoding;
+      quality;
+      full_page;
+      clip;
+      omit_background;
+      optimize_for_speed;
+      capture_beyond_viewport;
+      from_surface;
+    }
 end
 
 module Screenshot_options = struct
@@ -2877,6 +3182,41 @@ module Screenshot_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.screenshot_options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?add_script_tag ?add_style_tag ?authenticate ?cookies
+      ?emulate_media_type ?goto_options ?reject_request_pattern
+      ?allow_request_pattern ?reject_resource_types ?allow_resource_types
+      ?set_extra_http_headers ?set_java_script_enabled ?user_agent ?viewport
+      ?wait_for_selector ?wait_for_timeout ?best_attempt ?action_timeout
+      ?cache_ttl ?browser ?url ?html ?selector ?scroll_page ?screenshot_options
+      () =
+    {
+      add_script_tag;
+      add_style_tag;
+      authenticate;
+      cookies;
+      emulate_media_type;
+      goto_options;
+      reject_request_pattern;
+      allow_request_pattern;
+      reject_resource_types;
+      allow_resource_types;
+      set_extra_http_headers;
+      set_java_script_enabled;
+      user_agent;
+      viewport;
+      wait_for_selector;
+      wait_for_timeout;
+      best_attempt;
+      action_timeout;
+      cache_ttl;
+      browser;
+      url;
+      html;
+      selector;
+      scroll_page;
+      screenshot_options;
+    }
 end
 
 module Pdf_options_pdf_options_format = struct
@@ -2976,6 +3316,8 @@ module Pdf_options_pdf_options_margin = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.left)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?top ?right ?bottom ?left () = { top; right; bottom; left }
 end
 
 module Pdf_options_pdf_options = struct
@@ -3089,6 +3431,29 @@ module Pdf_options_pdf_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?scale ?display_header_footer ?header_template ?footer_template
+      ?print_background ?landscape ?page_ranges ?format ?width ?height
+      ?prefer_css_page_size ?margin ?omit_background ?tagged ?outline ?timeout
+      () =
+    {
+      scale;
+      display_header_footer;
+      header_template;
+      footer_template;
+      print_background;
+      landscape;
+      page_ranges;
+      format;
+      width;
+      height;
+      prefer_css_page_size;
+      margin;
+      omit_background;
+      tagged;
+      outline;
+      timeout;
+    }
 end
 
 module Pdf_options = struct
@@ -3254,6 +3619,38 @@ module Pdf_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pdf_options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?add_script_tag ?add_style_tag ?authenticate ?cookies
+      ?emulate_media_type ?goto_options ?reject_request_pattern
+      ?allow_request_pattern ?reject_resource_types ?allow_resource_types
+      ?set_extra_http_headers ?set_java_script_enabled ?user_agent ?viewport
+      ?wait_for_selector ?wait_for_timeout ?best_attempt ?action_timeout
+      ?cache_ttl ?browser ?url ?html ?pdf_options () =
+    {
+      add_script_tag;
+      add_style_tag;
+      authenticate;
+      cookies;
+      emulate_media_type;
+      goto_options;
+      reject_request_pattern;
+      allow_request_pattern;
+      reject_resource_types;
+      allow_resource_types;
+      set_extra_http_headers;
+      set_java_script_enabled;
+      user_agent;
+      viewport;
+      wait_for_selector;
+      wait_for_timeout;
+      best_attempt;
+      action_timeout;
+      cache_ttl;
+      browser;
+      url;
+      html;
+      pdf_options;
+    }
 end
 
 module Content_options = struct
@@ -3412,6 +3809,37 @@ module Content_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.html)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?add_script_tag ?add_style_tag ?authenticate ?cookies
+      ?emulate_media_type ?goto_options ?reject_request_pattern
+      ?allow_request_pattern ?reject_resource_types ?allow_resource_types
+      ?set_extra_http_headers ?set_java_script_enabled ?user_agent ?viewport
+      ?wait_for_selector ?wait_for_timeout ?best_attempt ?action_timeout
+      ?cache_ttl ?browser ?url ?html () =
+    {
+      add_script_tag;
+      add_style_tag;
+      authenticate;
+      cookies;
+      emulate_media_type;
+      goto_options;
+      reject_request_pattern;
+      allow_request_pattern;
+      reject_resource_types;
+      allow_resource_types;
+      set_extra_http_headers;
+      set_java_script_enabled;
+      user_agent;
+      viewport;
+      wait_for_selector;
+      wait_for_timeout;
+      best_attempt;
+      action_timeout;
+      cache_ttl;
+      browser;
+      url;
+      html;
+    }
 end
 
 module Scrape_options_elements_item = struct
@@ -3423,6 +3851,8 @@ module Scrape_options_elements_item = struct
     |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~selector () = { selector }
 end
 
 module Scrape_options = struct
@@ -3589,6 +4019,38 @@ module Scrape_options = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.elements)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?add_script_tag ?add_style_tag ?authenticate ?cookies
+      ?emulate_media_type ?goto_options ?reject_request_pattern
+      ?allow_request_pattern ?reject_resource_types ?allow_resource_types
+      ?set_extra_http_headers ?set_java_script_enabled ?user_agent ?viewport
+      ?wait_for_selector ?wait_for_timeout ?best_attempt ?action_timeout
+      ?cache_ttl ?browser ?url ?html ~elements () =
+    {
+      add_script_tag;
+      add_style_tag;
+      authenticate;
+      cookies;
+      emulate_media_type;
+      goto_options;
+      reject_request_pattern;
+      allow_request_pattern;
+      reject_resource_types;
+      allow_resource_types;
+      set_extra_http_headers;
+      set_java_script_enabled;
+      user_agent;
+      viewport;
+      wait_for_selector;
+      wait_for_timeout;
+      best_attempt;
+      action_timeout;
+      cache_ttl;
+      browser;
+      url;
+      html;
+      elements;
+    }
 end
 
 module Links_options = struct
@@ -3759,6 +4221,40 @@ module Links_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude_external_links)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?add_script_tag ?add_style_tag ?authenticate ?cookies
+      ?emulate_media_type ?goto_options ?reject_request_pattern
+      ?allow_request_pattern ?reject_resource_types ?allow_resource_types
+      ?set_extra_http_headers ?set_java_script_enabled ?user_agent ?viewport
+      ?wait_for_selector ?wait_for_timeout ?best_attempt ?action_timeout
+      ?cache_ttl ?browser ?url ?html ?visible_links_only ?exclude_external_links
+      () =
+    {
+      add_script_tag;
+      add_style_tag;
+      authenticate;
+      cookies;
+      emulate_media_type;
+      goto_options;
+      reject_request_pattern;
+      allow_request_pattern;
+      reject_resource_types;
+      allow_resource_types;
+      set_extra_http_headers;
+      set_java_script_enabled;
+      user_agent;
+      viewport;
+      wait_for_selector;
+      wait_for_timeout;
+      best_attempt;
+      action_timeout;
+      cache_ttl;
+      browser;
+      url;
+      html;
+      visible_links_only;
+      exclude_external_links;
+    }
 end
 
 module Snapshot_format = struct
@@ -3848,6 +4344,19 @@ module Snapshot_options_screenshot_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.from_surface)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?type_ ?quality ?full_page ?clip ?omit_background ?optimize_for_speed
+      ?capture_beyond_viewport ?from_surface () =
+    {
+      type_;
+      quality;
+      full_page;
+      clip;
+      omit_background;
+      optimize_for_speed;
+      capture_beyond_viewport;
+      from_surface;
+    }
 end
 
 module Snapshot_options = struct
@@ -4020,6 +4529,39 @@ module Snapshot_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.screenshot_options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?add_script_tag ?add_style_tag ?authenticate ?cookies
+      ?emulate_media_type ?goto_options ?reject_request_pattern
+      ?allow_request_pattern ?reject_resource_types ?allow_resource_types
+      ?set_extra_http_headers ?set_java_script_enabled ?user_agent ?viewport
+      ?wait_for_selector ?wait_for_timeout ?best_attempt ?action_timeout
+      ?cache_ttl ?browser ?url ?html ?formats ?screenshot_options () =
+    {
+      add_script_tag;
+      add_style_tag;
+      authenticate;
+      cookies;
+      emulate_media_type;
+      goto_options;
+      reject_request_pattern;
+      allow_request_pattern;
+      reject_resource_types;
+      allow_resource_types;
+      set_extra_http_headers;
+      set_java_script_enabled;
+      user_agent;
+      viewport;
+      wait_for_selector;
+      wait_for_timeout;
+      best_attempt;
+      action_timeout;
+      cache_ttl;
+      browser;
+      url;
+      html;
+      formats;
+      screenshot_options;
+    }
 end
 
 module Json_options_custom_ai_item = struct
@@ -4034,6 +4576,8 @@ module Json_options_custom_ai_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authorization)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~model ?authorization () = { model; authorization }
 end
 
 module Ai_text_generation_response_format = struct
@@ -4048,6 +4592,8 @@ module Ai_text_generation_response_format = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.json_schema)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ?json_schema () = { type_; json_schema }
 end
 
 module Json_options = struct
@@ -4226,6 +4772,40 @@ module Json_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.response_format)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?add_script_tag ?add_style_tag ?authenticate ?cookies
+      ?emulate_media_type ?goto_options ?reject_request_pattern
+      ?allow_request_pattern ?reject_resource_types ?allow_resource_types
+      ?set_extra_http_headers ?set_java_script_enabled ?user_agent ?viewport
+      ?wait_for_selector ?wait_for_timeout ?best_attempt ?action_timeout
+      ?cache_ttl ?browser ?url ?html ?custom_ai ?prompt ?response_format () =
+    {
+      add_script_tag;
+      add_style_tag;
+      authenticate;
+      cookies;
+      emulate_media_type;
+      goto_options;
+      reject_request_pattern;
+      allow_request_pattern;
+      reject_resource_types;
+      allow_resource_types;
+      set_extra_http_headers;
+      set_java_script_enabled;
+      user_agent;
+      viewport;
+      wait_for_selector;
+      wait_for_timeout;
+      best_attempt;
+      action_timeout;
+      cache_ttl;
+      browser;
+      url;
+      html;
+      custom_ai;
+      prompt;
+      response_format;
+    }
 end
 
 module Markdown_options = struct
@@ -4384,6 +4964,37 @@ module Markdown_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.html)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?add_script_tag ?add_style_tag ?authenticate ?cookies
+      ?emulate_media_type ?goto_options ?reject_request_pattern
+      ?allow_request_pattern ?reject_resource_types ?allow_resource_types
+      ?set_extra_http_headers ?set_java_script_enabled ?user_agent ?viewport
+      ?wait_for_selector ?wait_for_timeout ?best_attempt ?action_timeout
+      ?cache_ttl ?browser ?url ?html () =
+    {
+      add_script_tag;
+      add_style_tag;
+      authenticate;
+      cookies;
+      emulate_media_type;
+      goto_options;
+      reject_request_pattern;
+      allow_request_pattern;
+      reject_resource_types;
+      allow_resource_types;
+      set_extra_http_headers;
+      set_java_script_enabled;
+      user_agent;
+      viewport;
+      wait_for_selector;
+      wait_for_timeout;
+      best_attempt;
+      action_timeout;
+      cache_ttl;
+      browser;
+      url;
+      html;
+    }
 end
 
 module Accessibility_tree_options = struct
@@ -4554,6 +5165,39 @@ module Accessibility_tree_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.root)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?add_script_tag ?add_style_tag ?authenticate ?cookies
+      ?emulate_media_type ?goto_options ?reject_request_pattern
+      ?allow_request_pattern ?reject_resource_types ?allow_resource_types
+      ?set_extra_http_headers ?set_java_script_enabled ?user_agent ?viewport
+      ?wait_for_selector ?wait_for_timeout ?best_attempt ?action_timeout
+      ?cache_ttl ?browser ?url ?html ?interesting_only ?root () =
+    {
+      add_script_tag;
+      add_style_tag;
+      authenticate;
+      cookies;
+      emulate_media_type;
+      goto_options;
+      reject_request_pattern;
+      allow_request_pattern;
+      reject_resource_types;
+      allow_resource_types;
+      set_extra_http_headers;
+      set_java_script_enabled;
+      user_agent;
+      viewport;
+      wait_for_selector;
+      wait_for_timeout;
+      best_attempt;
+      action_timeout;
+      cache_ttl;
+      browser;
+      url;
+      html;
+      interesting_only;
+      root;
+    }
 end
 
 module Acquire_guardrails = struct
@@ -4575,6 +5219,9 @@ module Acquire_guardrails = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_domain_sets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowed_domains ?allowed_domain_sets () =
+    { allowed_domains; allowed_domain_sets }
 end
 
 module Acquire_options = struct
@@ -4631,6 +5278,18 @@ module Acquire_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.live_view_url_expires_in_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?keep_alive ?recording ?location ?outbound_by_host ?guardrails
+      ?targets ?live_view_url_expires_in_ms () =
+    {
+      keep_alive;
+      recording;
+      location;
+      outbound_by_host;
+      guardrails;
+      targets;
+      live_view_url_expires_in_ms;
+    }
 end
 
 module Dev_tools_target = struct
@@ -4683,6 +5342,18 @@ module Dev_tools_target = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.devtools_frontend_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~type_ ~url ?title ?description ?web_socket_debugger_url
+      ?devtools_frontend_url () =
+    {
+      id;
+      type_;
+      url;
+      title;
+      description;
+      web_socket_debugger_url;
+      devtools_frontend_url;
+    }
 end
 
 module Acquire_result = struct
@@ -4698,6 +5369,8 @@ module Acquire_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~session_id ?targets () = { session_id; targets }
 end
 
 module Connection = struct
@@ -4719,6 +5392,9 @@ module Connection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~session_id ~web_socket ?targets () =
+    { session_id; web_socket; targets }
 end
 
 module Connect_options = struct
@@ -4730,6 +5406,8 @@ module Connect_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?target_id () = { target_id }
 end
 
 module Live_view_mode = struct
@@ -4759,6 +5437,8 @@ module Connection_guardrails = struct
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
 end
 
 module Live_view_options = struct
@@ -4786,6 +5466,9 @@ module Live_view_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.guardrails)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mode ?target_id ?expires_in_ms ?guardrails () =
+    { mode; target_id; expires_in_ms; guardrails }
 end
 
 module Live_view_options_2 = struct
@@ -4802,6 +5485,8 @@ module Live_view_options_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.guardrails)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~mode ?guardrails () = { mode; guardrails }
 end
 
 module Live_view = struct
@@ -4827,6 +5512,9 @@ module Live_view = struct
     |> Jsont.Object.mem "options" Live_view_options_2.jsont ~enc:(fun (r : t) ->
         r.options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~web_socket_debugger_url ~devtools_frontend_url ~id ~options () =
+    { web_socket_debugger_url; devtools_frontend_url; id; options }
 end
 
 module List_sessions_options = struct
@@ -4842,6 +5530,8 @@ module List_sessions_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.offset)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?limit ?offset () = { limit; offset }
 end
 
 module Session = struct
@@ -4920,6 +5610,23 @@ module Session = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.devtools_frontend_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~session_id ?start_time ?end_time ?close_reason ?close_reason_text
+      ?connection_id ?connection_start_time ?connection_end_time ?last_updated
+      ?web_socket_debugger_url ?devtools_frontend_url () =
+    {
+      session_id;
+      start_time;
+      end_time;
+      close_reason;
+      close_reason_text;
+      connection_id;
+      connection_start_time;
+      connection_end_time;
+      last_updated;
+      web_socket_debugger_url;
+      devtools_frontend_url;
+    }
 end
 
 module History_options = struct
@@ -4935,6 +5642,8 @@ module History_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.offset)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?limit ?offset () = { limit; offset }
 end
 
 module Limits_active_sessions_item = struct
@@ -4945,6 +5654,8 @@ module Limits_active_sessions_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Limits = struct
@@ -4990,6 +5701,17 @@ module Limits = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.used_browser_time_seconds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~active_sessions ~max_concurrent_sessions
+      ~allowed_browser_acquisitions ~time_until_next_allowed_browser_acquisition
+      ?used_browser_time_seconds () =
+    {
+      active_sessions;
+      max_concurrent_sessions;
+      allowed_browser_acquisitions;
+      time_until_next_allowed_browser_acquisition;
+      used_browser_time_seconds;
+    }
 end
 
 module Close_session_result_status = struct
@@ -5018,6 +5740,8 @@ module Close_session_result = struct
     |> Jsont.Object.mem "status" Close_session_result_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status () = { status }
 end
 
 module Script_library = struct
@@ -5070,6 +5794,9 @@ module Script_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.browser)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?library ?timeout ?keep_alive ?lab ?recording ?browser () =
+    { library; timeout; keep_alive; lab; recording; browser }
 end
 
 module Script_session_options = struct
@@ -5096,6 +5823,9 @@ module Script_session_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~session_id ?target_id ?library ?timeout () =
+    { session_id; target_id; library; timeout }
 end
 
 type t = Js_of_ocaml.Js.Unsafe.any

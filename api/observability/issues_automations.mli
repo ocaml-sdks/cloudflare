@@ -64,6 +64,26 @@ module List_result_automations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ans_policy_id:string ->
+    created:float ->
+    ?created_by_user_id:string ->
+    enabled:bool ->
+    id:string ->
+    ?inactivity_seconds:float ->
+    name:string ->
+    revision:float ->
+    scope:List_result_automations_item_scope.t ->
+    ?service:string ->
+    ?service_type:string ->
+    ?threshold:float ->
+    trigger_type:List_result_automations_item_trigger_type.t ->
+    updated:float ->
+    ?updated_by_user_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -72,6 +92,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : automations:List_result_automations_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -87,6 +110,17 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?after_inactivity_seconds:int ->
+    ?after_occurrences:int64 ->
+    ?enabled:bool ->
+    ?name:string ->
+    policy_id:string ->
+    ?service:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [automation] member of {!Create_result.t}. *)
@@ -111,6 +145,26 @@ module Create_result_automation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ans_policy_id:string ->
+    created:float ->
+    ?created_by_user_id:string ->
+    enabled:bool ->
+    id:string ->
+    ?inactivity_seconds:float ->
+    name:string ->
+    revision:float ->
+    scope:List_result_automations_item_scope.t ->
+    ?service:string ->
+    ?service_type:string ->
+    ?threshold:float ->
+    trigger_type:List_result_automations_item_trigger_type.t ->
+    updated:float ->
+    ?updated_by_user_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -119,7 +173,22 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : automation:Create_result_automation.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -159,7 +228,7 @@ val get :
   account_id:string ->
   automation_id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get an issue automation.
 
 Retrieve an issue automation.
@@ -173,9 +242,9 @@ Retrieve an issue automation.
 val update :
   account_id:string ->
   automation_id:string ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update an issue automation.
 
 Replace an issue automation configuration.
@@ -190,7 +259,7 @@ val delete :
   account_id:string ->
   automation_id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete an issue automation.
 
 Delete an issue automation while preserving its historical runs.

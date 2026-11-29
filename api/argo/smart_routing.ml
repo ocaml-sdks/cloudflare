@@ -33,6 +33,9 @@ module Result_object = struct
     |> Jsont.Object.mem "value" Setting_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on ~value () =
+    { editable; id; modified_on; value }
 end
 
 module Patch = struct
@@ -43,6 +46,8 @@ module Patch = struct
     |> Jsont.Object.mem "value" Setting_value.jsont ~enc:(fun (r : t) ->
         r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 let count_zones_enabled_for_account ~account_id () =

@@ -35,6 +35,16 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?batch_size:float ->
+    ?max_concurrency:float ->
+    ?max_retries:float ->
+    ?max_wait_time_ms:float ->
+    ?retry_delay:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Worker_consumer_response : sig
@@ -48,6 +58,13 @@ Example: [my-consumer-worker]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?script_name:string ->
+    ?settings:Worker_consumer_response_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"worker\"] in {!Consumer_response.t}."]
@@ -75,6 +92,15 @@ Example: [6000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?batch_size:float ->
+    ?max_retries:float ->
+    ?retry_delay:float ->
+    ?visibility_timeout_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Http_consumer_response : sig
@@ -82,6 +108,9 @@ module Http_consumer_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?settings:Http_consumer_response_settings.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"http_pull\"] in {!Consumer_response.t}."]
@@ -109,6 +138,16 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?consumer_id:string ->
+    ?created_on:string ->
+    ?dead_letter_queue:string ->
+    ?queue_name:string ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [jurisdiction] member of {!Queue.t}. *)
@@ -134,6 +173,9 @@ module Worker_producer : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?script:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"worker\"] in {!Producer.t}."]
 
@@ -142,6 +184,9 @@ module R2_producer : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?bucket_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [type = \"r2_bucket\"] in {!Producer.t}."]
 
@@ -158,6 +203,9 @@ module Producer : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [settings] member of {!Queue.t}. *)
@@ -179,6 +227,14 @@ Example: [345600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?delivery_delay:float ->
+    ?delivery_paused:bool ->
+    ?message_retention_period:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -198,6 +254,21 @@ module Queue : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?consumers:Consumer_response.t list ->
+    ?consumers_total_count:float ->
+    ?created_on:string ->
+    ?jurisdiction:Jurisdiction.t ->
+    ?modified_on:string ->
+    ?producers:Producer.t list ->
+    ?producers_total_count:float ->
+    ?queue_id:string ->
+    ?queue_name:string ->
+    ?settings:Queue_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -209,6 +280,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?jurisdiction:Jurisdiction.t -> queue_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -251,7 +325,7 @@ Creates a Queue in the account.
 @param account_id A Resource identifier. *)
 
 val get :
-  queue_id:string -> account_id:string -> unit -> Queue.t Cloudflare_runtime.op
+  account_id:string -> queue_id:string -> unit -> Queue.t Cloudflare_runtime.op
 (** Get Queue.
 
 Returns details about a specific Queue.
@@ -260,13 +334,13 @@ Returns details about a specific Queue.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Metadata Read, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val update :
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
   body:Queue.t ->
   unit ->
   Queue.t Cloudflare_runtime.op
@@ -278,13 +352,13 @@ Replaces a Queue's configuration with the supplied configuration. This endpoint 
 
 {b Accepted API token permissions} (at least one required){b :} Workers Admin, Queues Write, Workers Scripts Write.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val edit :
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
   body:Queue.t ->
   unit ->
   Queue.t Cloudflare_runtime.op
@@ -296,12 +370,12 @@ Updates part of a Queue's configuration.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val delete :
-  queue_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> queue_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete Queue.
 
 Deletes a Queue.
@@ -310,9 +384,9 @@ Deletes a Queue.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Admin, Queues Write, Workers Scripts Write.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 (** {1 Subgroups} *)
 

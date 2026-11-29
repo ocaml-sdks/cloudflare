@@ -15,6 +15,8 @@ module User_ssh_public_key = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ~public_key () = { name; public_key }
 end
 
 module Environment_variable = struct
@@ -28,6 +30,8 @@ module Environment_variable = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Observability_logs = struct
@@ -39,6 +43,8 @@ module Observability_logs = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Deployment_observability = struct
@@ -50,6 +56,8 @@ module Deployment_observability = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?logs () = { logs }
 end
 
 module Modify_user_deployment_configuration = struct
@@ -110,6 +118,18 @@ module Modify_user_deployment_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.observability)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorized_keys ?command ?entrypoint ?environment_variables ?image
+      ?instance_type ?observability () =
+    {
+      authorized_keys;
+      command;
+      entrypoint;
+      environment_variables;
+      image;
+      instance_type;
+      observability;
+    }
 end
 
 module Application_version = struct
@@ -131,6 +151,9 @@ module Application_version = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~configuration ~percentage ~version () =
+    { configuration; percentage; version }
 end
 
 let list ~account_id ~application_id () =

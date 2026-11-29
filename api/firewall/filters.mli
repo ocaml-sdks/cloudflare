@@ -39,6 +39,16 @@ Example: [FIL-100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?expression:string ->
+    ?id:string ->
+    ?paused:bool ->
+    ?ref:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_update}. *)
@@ -72,6 +82,16 @@ Example: [FIL-100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?expression:string ->
+    ?id:string ->
+    ?paused:bool ->
+    ?ref:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_delete}. *)
@@ -85,6 +105,9 @@ Example: [372e67954025e0ba6aaa6d586b9e0b61]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -98,6 +121,9 @@ Example: [372e67954025e0ba6aaa6d586b9e0b61]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -199,7 +225,7 @@ Deletes one or more existing filters.
 @param zone_id Defines an identifier. *)
 
 val get :
-  filter_id:string -> zone_id:string -> unit -> Filter.t Cloudflare_runtime.op
+  zone_id:string -> filter_id:string -> unit -> Filter.t Cloudflare_runtime.op
 (** Get a filter.
 
 Fetches the details of a filter.
@@ -212,13 +238,13 @@ Fetches the details of a filter.
 
 @deprecated
 
-@param filter_id The unique identifier of the filter.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param filter_id The unique identifier of the filter. *)
 
 val update :
-  filter_id:string ->
   zone_id:string ->
+  filter_id:string ->
   body:Filter.t ->
   unit ->
   Filter.t Cloudflare_runtime.op
@@ -234,13 +260,13 @@ Updates an existing filter.
 
 @deprecated
 
-@param filter_id The unique identifier of the filter.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param filter_id The unique identifier of the filter. *)
 
 val delete :
-  filter_id:string ->
   zone_id:string ->
+  filter_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete a filter.
@@ -255,6 +281,6 @@ Deletes an existing filter.
 
 @deprecated
 
-@param filter_id The unique identifier of the filter.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param filter_id The unique identifier of the filter. *)

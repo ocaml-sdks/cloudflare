@@ -48,6 +48,8 @@ module Action_log_entry_properties = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.requested_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?folder ?requested_by () = { folder; requested_by }
 end
 
 module Action_log_entry = struct
@@ -79,6 +81,10 @@ module Action_log_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(completed_at = "") ?completed_timestamp ~operation ?properties
+      ?status () =
+    { completed_at; completed_timestamp; operation; properties; status }
 end
 
 module Message_delivery_mode = struct
@@ -268,6 +274,20 @@ module Message_details_findings_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attachment ?detail ?detection ?field ?name ?portion ?reason ?score
+      ?value () =
+    {
+      attachment;
+      detail;
+      detection;
+      field;
+      name;
+      portion;
+      reason;
+      score;
+      value;
+    }
 end
 
 module Message_details_post_delivery_operations_item = struct
@@ -415,6 +435,16 @@ module Message_details_properties = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.whitelisted_pattern_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allowlisted_pattern ?allowlisted_pattern_type ?blocklisted_message
+      ?blocklisted_pattern ?whitelisted_pattern_type () =
+    {
+      allowlisted_pattern;
+      allowlisted_pattern_type;
+      blocklisted_message;
+      blocklisted_pattern;
+      whitelisted_pattern_type;
+    }
 end
 
 module Validation_status = struct
@@ -465,6 +495,8 @@ module Validation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spf)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?dkim ?dmarc ?spf () = { comment; dkim; dmarc; spf }
 end
 
 module Message_details_validation = struct
@@ -728,6 +760,52 @@ module Message_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.x_originating_ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action_log ?alert_id ~client_recipients ?delivery_mode
+      ?delivery_status ~detection_reasons ?edf_hash ?envelope_from ?envelope_to
+      ?final_disposition ?findings ?from ?from_name ?htmltext_structure_hash ~id
+      ~is_phish_submission ~is_quarantined ?message_id ?post_delivery_operations
+      ~postfix_id ?postfix_id_outbound ~properties ?replyto ?scanned_at ?sent_at
+      ?sent_date ?smtp_helo_server_ip ?smtp_previous_hop_ip ?subject
+      ?threat_categories ?to_ ?to_name ?(ts = "") ?validation ?x_originating_ip
+      () =
+    {
+      action_log;
+      alert_id;
+      client_recipients;
+      delivery_mode;
+      delivery_status;
+      detection_reasons;
+      edf_hash;
+      envelope_from;
+      envelope_to;
+      final_disposition;
+      findings;
+      from;
+      from_name;
+      htmltext_structure_hash;
+      id;
+      is_phish_submission;
+      is_quarantined;
+      message_id;
+      post_delivery_operations;
+      postfix_id;
+      postfix_id_outbound;
+      properties;
+      replyto;
+      scanned_at;
+      sent_at;
+      sent_date;
+      smtp_helo_server_ip;
+      smtp_previous_hop_ip;
+      subject;
+      threat_categories;
+      to_;
+      to_name;
+      ts;
+      validation;
+      x_originating_ip;
+    }
 end
 
 module List_final_disposition = struct
@@ -840,6 +918,9 @@ module Move_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.postfix_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~destination ?expected_disposition ~ids ?postfix_ids () =
+    { destination; expected_disposition; ids; postfix_ids }
 end
 
 module Move_response_item = struct
@@ -906,6 +987,20 @@ module Move_response_item = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completed_at ?completed_timestamp ?destination ?item_count
+      ?message_id ?operation ?recipient ?status ~success () =
+    {
+      completed_at;
+      completed_timestamp;
+      destination;
+      item_count;
+      message_id;
+      operation;
+      recipient;
+      status;
+      success;
+    }
 end
 
 module Release_body = struct
@@ -918,6 +1013,8 @@ module Release_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ids () = { ids }
 end
 
 module Release_response = struct
@@ -951,6 +1048,9 @@ module Release_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.undelivered)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?delivered ?failed ~id ?postfix_id ?undelivered () =
+    { delivered; failed; id; postfix_id; undelivered }
 end
 
 let list ~account_id ?start ?end_ ?query ?detections_only ?final_disposition

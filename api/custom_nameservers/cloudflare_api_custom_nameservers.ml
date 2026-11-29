@@ -30,6 +30,8 @@ module Custom_ns_dns_records_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?type_ ?value () = { type_; value }
 end
 
 module Custom_ns_status = struct
@@ -80,6 +82,9 @@ module Custom_ns = struct
     |> Jsont.Object.mem "zone_tag" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dns_records ~ns_name ?ns_set ~status ~zone_tag () =
+    { dns_records; ns_name; ns_set; status; zone_tag }
 end
 
 module Get_account_or_zone = struct
@@ -112,9 +117,11 @@ module Custom_ns_input = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ns_set)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ns_name ?ns_set () = { ns_name; ns_set }
 end
 
-let delete ~custom_ns_id ~account_id () =
+let delete ~account_id ~custom_ns_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

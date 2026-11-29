@@ -11,6 +11,8 @@ module Prepare_container_image_request_body = struct
     |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~image () = { image }
 end
 
 module Container_image_preparation_status = struct
@@ -56,6 +58,9 @@ module Container_image_preparation = struct
     |> Jsont.Object.mem "status" Container_image_preparation_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?artifact_digest ~image ?reason ~status () =
+    { artifact_digest; image; reason; status }
 end
 
 let prepare ~account_id ~body () =

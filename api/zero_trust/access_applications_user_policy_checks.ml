@@ -36,6 +36,9 @@ module List_result_app_state = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?app_uid ?aud ?hostname ?name ?policies ?status () =
+    { app_uid; aud; hostname; name; policies; status }
 end
 
 module List_result_user_identity_geo = struct
@@ -48,6 +51,8 @@ module List_result_user_identity_geo = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.country)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?country () = { country }
 end
 
 module List_result_user_identity = struct
@@ -127,6 +132,22 @@ module List_result_user_identity = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?device_sessions ?email ?geo ?iat ?id ?is_gateway
+      ?is_warp ?name ?user_uuid ?version () =
+    {
+      account_id;
+      device_sessions;
+      email;
+      geo;
+      iat;
+      id;
+      is_gateway;
+      is_warp;
+      name;
+      user_uuid;
+      version;
+    }
 end
 
 module List_result = struct
@@ -146,6 +167,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_identity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?app_state ?user_identity () = { app_state; user_identity }
 end
 
 module List_account_or_zone = struct
@@ -166,7 +189,7 @@ module List_account_or_zone = struct
       Jsont.string
 end
 
-let list ~account_or_zone ~app_id ~account_or_zone_id () =
+let list ~account_or_zone ~account_or_zone_id ~app_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

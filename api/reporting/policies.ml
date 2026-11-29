@@ -57,6 +57,19 @@ module List_result_item = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ?policy_description ~policy_id ~policy_name ~policy_schedule
+      ?valid_from ?valid_to ~version () =
+    {
+      enabled;
+      policy_description;
+      policy_id;
+      policy_name;
+      policy_schedule;
+      valid_from;
+      valid_to;
+      version;
+    }
 end
 
 module Get_result = struct
@@ -114,6 +127,19 @@ module Get_result = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ?policy_description ~policy_id ~policy_name ~policy_schedule
+      ?valid_from ?valid_to ~version () =
+    {
+      enabled;
+      policy_description;
+      policy_id;
+      policy_name;
+      policy_schedule;
+      valid_from;
+      valid_to;
+      version;
+    }
 end
 
 let list ~account_id () =
@@ -131,7 +157,7 @@ let list ~account_id () =
             (Jsont.option (Jsont.list List_result_item.jsont))))
     ()
 
-let get ~policy_id ~account_id () =
+let get ~account_id ~policy_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

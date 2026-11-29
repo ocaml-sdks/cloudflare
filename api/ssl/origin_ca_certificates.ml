@@ -81,6 +81,19 @@ module Certificates = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.revoked_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?certificate ?csr ?expires_on ?hostnames ?id ?request_type
+      ?requested_validity ?revoked_at () =
+    {
+      certificate;
+      csr;
+      expires_on;
+      hostnames;
+      id;
+      request_type;
+      requested_validity;
+      revoked_at;
+    }
 end
 
 module Create_body = struct
@@ -111,6 +124,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~csr ~hostnames ~request_type ?requested_validity ?zone_id () =
+    { csr; hostnames; request_type; requested_validity; zone_id }
 end
 
 module Certificate_revoke_response_result = struct
@@ -126,6 +142,8 @@ module Certificate_revoke_response_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.revoked_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?revoked_at () = { id; revoked_at }
 end
 
 module Certificate_revoke_response = struct
@@ -139,6 +157,8 @@ module Certificate_revoke_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?result () = { result }
 end
 
 let list ~zone_id ?page ?per_page () =

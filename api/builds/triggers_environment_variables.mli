@@ -21,6 +21,9 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : created_on:string -> is_secret:bool -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -38,6 +41,9 @@ Example: [production]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : is_secret:bool -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)

@@ -46,6 +46,9 @@ module Origin_cloud_region_entry = struct
     |> Jsont.Object.mem "vendor" Origin_cloud_region_entry_vendor.jsont
          ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified_on ~origin_ip ~region ~vendor () =
+    { modified_on; origin_ip; region; vendor }
 end
 
 module Origin_cloud_regions_list_result = struct
@@ -73,6 +76,9 @@ module Origin_cloud_regions_list_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on ~value () =
+    { editable; id; modified_on; value }
 end
 
 module Origin_cloud_region_request_vendor = struct
@@ -114,6 +120,8 @@ module Origin_cloud_region_request = struct
     |> Jsont.Object.mem "vendor" Origin_cloud_region_request_vendor.jsont
          ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ip ~region ~vendor () = { ip; region; vendor }
 end
 
 module Origin_cloud_region_single_result = struct
@@ -138,6 +146,9 @@ module Origin_cloud_region_single_result = struct
     |> Jsont.Object.mem "value" Origin_cloud_region_entry.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on ~value () =
+    { editable; id; modified_on; value }
 end
 
 module Origin_cloud_region_batch_item_result = struct
@@ -164,6 +175,9 @@ module Origin_cloud_region_batch_item_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error ~origin_ip ?region ?vendor () =
+    { error; origin_ip; region; vendor }
 end
 
 module Origin_cloud_region_batch_result_value = struct
@@ -186,6 +200,8 @@ module Origin_cloud_region_batch_result_value = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.succeeded)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~failed ~succeeded () = { failed; succeeded }
 end
 
 module Origin_cloud_region_batch_result = struct
@@ -210,6 +226,9 @@ module Origin_cloud_region_batch_result = struct
     |> Jsont.Object.mem "value" Origin_cloud_region_batch_result_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on ~value () =
+    { editable; id; modified_on; value }
 end
 
 module Supported_cloud_region = struct
@@ -225,6 +244,8 @@ module Supported_cloud_region = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.upper_tier_colos)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~upper_tier_colos () = { name; upper_tier_colos }
 end
 
 module Supported_cloud_regions_result = struct
@@ -246,6 +267,8 @@ module Supported_cloud_regions_result = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.vendors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~obtained_codes ~vendors () = { obtained_codes; vendors }
 end
 
 module Origin_cloud_region_v2_entry = struct
@@ -270,6 +293,9 @@ module Origin_cloud_region_v2_entry = struct
     |> Jsont.Object.mem "vendor" Origin_cloud_region_entry_vendor.jsont
          ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified_on ~origin_ip ~region ~vendor () =
+    { modified_on; origin_ip; region; vendor }
 end
 
 module Origin_cloud_region_v2_request = struct
@@ -289,6 +315,8 @@ module Origin_cloud_region_v2_request = struct
     |> Jsont.Object.mem "vendor" Origin_cloud_region_request_vendor.jsont
          ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~origin_ip ~region ~vendor () = { origin_ip; region; vendor }
 end
 
 module Origin_cloud_region_v2_batch_item_result = struct
@@ -315,6 +343,9 @@ module Origin_cloud_region_v2_batch_item_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error ~origin_ip ?region ?vendor () =
+    { error; origin_ip; region; vendor }
 end
 
 module Origin_cloud_region_v2_batch_result = struct
@@ -337,6 +368,8 @@ module Origin_cloud_region_v2_batch_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.succeeded)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~failed ~succeeded () = { failed; succeeded }
 end
 
 module Origin_cloud_region_v2_delete_result = struct
@@ -348,6 +381,8 @@ module Origin_cloud_region_v2_delete_result = struct
     |> Jsont.Object.mem "origin_ip" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.origin_ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~origin_ip () = { origin_ip }
 end
 
 let list_v1 ~zone_id () =

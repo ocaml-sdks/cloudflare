@@ -41,6 +41,27 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category_id:string ->
+    ?category_name:string ->
+    created_at:string ->
+    ?curated_feed_id:string ->
+    ?display_name:string ->
+    enabled:bool ->
+    id:string ->
+    ?last_polled_at:string ->
+    poll_interval_s:int ->
+    source_type:string ->
+    status:string ->
+    ?subscribed_at:string ->
+    tagging_enabled:bool ->
+    ?title:string ->
+    updated_at:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -59,6 +80,18 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:int ->
+    custom_feed_count:int ->
+    custom_feed_limit:int ->
+    feeds:List_result_feeds_item.t list ->
+    page:int ->
+    per_page:int ->
+    total_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filter by curated or custom feed source. Omit to include both source types. *)
@@ -124,6 +157,19 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category_id:Create_body_category_id.t ->
+    ?curated_feed_id:string ->
+    ?display_name:string ->
+    ?enabled:bool ->
+    ?poll_interval_s:int ->
+    ?tagging_enabled:bool ->
+    ?title:string ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -159,6 +205,27 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category_id:string ->
+    ?category_name:string ->
+    created_at:string ->
+    ?curated_feed_id:string ->
+    ?display_name:string ->
+    enabled:bool ->
+    id:string ->
+    ?last_polled_at:string ->
+    poll_interval_s:int ->
+    source_type:string ->
+    status:string ->
+    ?subscribed_at:string ->
+    tagging_enabled:bool ->
+    ?title:string ->
+    updated_at:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Poll_result_feeds_item.t}. *)
@@ -189,6 +256,15 @@ module Poll_result_feeds_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?feed_enabled:bool ->
+    feed_id:string ->
+    status:Poll_result_feeds_item_status.t ->
+    workflow_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-poll}. *)
@@ -201,6 +277,14 @@ module Poll_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    errors:float ->
+    feeds:Poll_result_feeds_item.t list ->
+    triggered:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -222,7 +306,24 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category_id:Create_body_category_id.t ->
+    ?display_name:string ->
+    ?enabled:bool ->
+    ?poll_interval_s:int ->
+    ?tagging_enabled:bool ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -297,7 +398,7 @@ val update :
   feed_id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update Threat Signals feed.
 
 Updates a Threat Signals feed subscription.
@@ -312,7 +413,7 @@ val delete :
   account_id:string ->
   feed_id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete Threat Signals feed.
 
 Unsubscribes the account from a Threat Signals feed and deletes its articles.

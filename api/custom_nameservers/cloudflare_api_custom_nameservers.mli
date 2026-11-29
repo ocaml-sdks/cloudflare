@@ -40,6 +40,10 @@ Example: [1.1.1.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?type_:Custom_ns_dns_records_item_type.t -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Verification status of the nameserver. *)
@@ -87,6 +91,16 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dns_records:Custom_ns_dns_records_item.t list ->
+    ns_name:string ->
+    ?ns_set:float ->
+    status:Custom_ns_status.t ->
+    zone_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-get}. *)
@@ -121,6 +135,9 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ns_name:string -> ?ns_set:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -128,8 +145,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val delete :
-  custom_ns_id:string ->
   account_id:string ->
+  custom_ns_id:string ->
   unit ->
   string Cloudflare_runtime.page Cloudflare_runtime.op
 (** Delete Account Custom Nameserver.
@@ -140,9 +157,9 @@ Removes a custom nameserver from the account.
 
 {b Plans:} business, enterprise.
 
-@param custom_ns_id The FQDN of the name server.
+@param account_id Account identifier tag.
 
-@param account_id Account identifier tag. *)
+@param custom_ns_id The FQDN of the name server. *)
 
 val get :
   account_or_zone:Get_account_or_zone.t ->

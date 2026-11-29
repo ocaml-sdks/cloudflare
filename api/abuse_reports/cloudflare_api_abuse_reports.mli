@@ -23,6 +23,16 @@ module Mitigation_summary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    accepted_url_count:int ->
+    active_count:int ->
+    external_host_notified:bool ->
+    in_review_count:int ->
+    pending_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An enum value that represents the status of an abuse record *)
@@ -53,6 +63,15 @@ module Submitter_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?company:string ->
+    ?email:string ->
+    ?name:string ->
+    ?telephone:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The abuse report type *)
@@ -105,6 +124,22 @@ Example: [2009-11-10T23:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cdate:string ->
+    domain:string ->
+    ?has_pending_notice:bool ->
+    id:string ->
+    ?justification:string ->
+    mitigation_summary:Mitigation_summary.t ->
+    ?original_work:string ->
+    status:Report_status.t ->
+    ?submitter:Submitter_details.t ->
+    type_:Report_type.t ->
+    ?urls:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -113,6 +148,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : reports:Abuse_report.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of a mitigation *)
@@ -198,6 +236,18 @@ module Submitted_abuse_report_list_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cdate:string ->
+    ?denial_reason:Submitted_abuse_report_denial_reason.t ->
+    domain:string ->
+    id:string ->
+    status:Submitted_abuse_report_status.t ->
+    ?submitter:Submitter_details.t ->
+    type_:Report_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list_submitted}. *)
@@ -206,6 +256,9 @@ module List_submitted_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : reports:Submitted_abuse_report_list_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The type of WHOIS data request per RDP procedure. *)
@@ -298,6 +351,19 @@ module Registrar_who_is_fields : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?reg_who_authorization_statement:string ->
+    reg_who_good_faith_affirmation:bool ->
+    reg_who_lawful_processing_agreement:bool ->
+    reg_who_legal_basis:string ->
+    reg_who_request_type:Registrar_who_is_fields_reg_who_request_type.t ->
+    reg_who_requested_data_elements:
+      Registrar_who_is_fields_reg_who_requested_data_elements_item.t list ->
+    ?reg_who_requestor_type:Registrar_who_is_fields_reg_who_requestor_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_submitted}. *)
@@ -362,6 +428,39 @@ module Submitted_abuse_report_detail : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cdate:string ->
+    ?denial_reason:Submitted_abuse_report_denial_reason.t ->
+    domain:string ->
+    id:string ->
+    status:Submitted_abuse_report_status.t ->
+    ?submitter:Submitter_details.t ->
+    type_:Report_type.t ->
+    ?agent_name:string ->
+    ?comments:string ->
+    ?court:string ->
+    ?destination_ips:string list ->
+    dsa_attestation:bool ->
+    ?host_notification:string ->
+    ?justification:string ->
+    ?ncmec_notification:string ->
+    ?ncsei_subject_representation:bool ->
+    ?original_work:string ->
+    ?owner_notification:string ->
+    ?ports_protocols:string list ->
+    ?reg_who_request:Registrar_who_is_fields.t ->
+    ?reported_country:string ->
+    ?reported_user_agent:string ->
+    ?source_ips:string list ->
+    ?subtypes:string list ->
+    ?title:string ->
+    ?udrp:string ->
+    urls:string list ->
+    ?urs:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Dmca_report : sig
@@ -390,6 +489,21 @@ module Dmca_report : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    address1:string ->
+    agent_name:string ->
+    agree:int ->
+    city:string ->
+    country:string ->
+    host_notification:string ->
+    original_work:string ->
+    owner_notification:string ->
+    signature:string ->
+    state:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [act = \"abuse_dmca\"] in {!Submit_report_request.t}."]
@@ -409,6 +523,17 @@ module Trademark_report : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    host_notification:string ->
+    justification:string ->
+    owner_notification:string ->
+    trademark_number:string ->
+    trademark_office:string ->
+    trademark_symbol:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [act = \"abuse_trademark\"] in \
@@ -449,6 +574,17 @@ module General_report : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destination_ips:string ->
+    host_notification:General_report_host_notification.t ->
+    justification:string ->
+    owner_notification:General_report_host_notification.t ->
+    ?ports_protocols:string ->
+    ?source_ips:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [act = \"abuse_general\"] in {!Submit_report_request.t}."]
@@ -467,6 +603,15 @@ module Phishing_report : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    host_notification:General_report_host_notification.t ->
+    justification:string ->
+    ?original_work:string ->
+    owner_notification:General_report_host_notification.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [act = \"abuse_phishing\"] in \
@@ -523,6 +668,16 @@ module Csam_report : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?country:string ->
+    host_notification:General_report_host_notification.t ->
+    justification:string ->
+    ncmec_notification:Csam_report_ncmec_notification.t ->
+    owner_notification:Csam_report_owner_notification.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [act = \"abuse_children\"] in \
@@ -540,6 +695,14 @@ module Threat_report : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    host_notification:General_report_host_notification.t ->
+    justification:string ->
+    owner_notification:General_report_host_notification.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [act = \"abuse_threat\"] in {!Submit_report_request.t}."]
@@ -554,6 +717,13 @@ module Registrar_whois_report : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    owner_notification:Csam_report_owner_notification.t ->
+    ?reg_who_request:Registrar_who_is_fields.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [act = \"abuse_registrar_whois\"] in \
@@ -573,6 +743,15 @@ module Ncsei_report : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?country:string ->
+    host_notification:General_report_host_notification.t ->
+    ncsei_subject_representation:bool ->
+    owner_notification:Csam_report_owner_notification.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [act = \"abuse_ncsei\"] in {!Submit_report_request.t}."]
@@ -615,6 +794,22 @@ module Submit_report_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comments:string ->
+    ?company:string ->
+    email:string ->
+    email2:string ->
+    name:string ->
+    ?reported_country:string ->
+    ?reported_user_agent:string ->
+    ?tele:string ->
+    ?title:string ->
+    urls:string ->
+    act:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [request] member of {!Submit_report_response.t}. *)
@@ -623,6 +818,9 @@ module Submit_report_response_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : act:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -636,6 +834,14 @@ module Submit_report_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    abuse_rand:string ->
+    request:Submit_report_response_request.t ->
+    result:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

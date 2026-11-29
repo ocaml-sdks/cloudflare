@@ -25,6 +25,9 @@ module Ppu_operator_configuration_result = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.non_billable_since)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default_price_usd_microcents ~enabled ~name ?non_billable_since () =
+    { default_price_usd_microcents; enabled; name; non_billable_since }
 end
 
 module Ppu_operator_configuration = struct
@@ -46,6 +49,9 @@ module Ppu_operator_configuration = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default_price_usd_microcents ~enabled ~name () =
+    { default_price_usd_microcents; enabled; name }
 end
 
 module Ppu_operator_configuration_update = struct
@@ -70,6 +76,9 @@ module Ppu_operator_configuration_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_price_usd_microcents ?enabled ?name () =
+    { default_price_usd_microcents; enabled; name }
 end
 
 let get_configuration ~account_id () =

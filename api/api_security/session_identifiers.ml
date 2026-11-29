@@ -31,6 +31,8 @@ module Auth_id_characteristic = struct
     |> Jsont.Object.mem "type" Auth_id_characteristic_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~type_ () = { name; type_ }
 end
 
 module Auth_id_characteristic_jwt_claim = struct
@@ -44,6 +46,8 @@ module Auth_id_characteristic_jwt_claim = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~type_ () = { name; type_ }
 end
 
 module Auth_id_characteristics_item = struct
@@ -92,6 +96,8 @@ module Configuration = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.auth_id_characteristics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~auth_id_characteristics () = { auth_id_characteristics }
 end
 
 let get ~zone_id ?normalize () =

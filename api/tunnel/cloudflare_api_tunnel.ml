@@ -78,6 +78,19 @@ module Schemas_connection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?client_version ?colo_name ?id ?is_pending_reconnect
+      ?opened_at ?origin_ip ?uuid () =
+    {
+      client_id;
+      client_version;
+      colo_name;
+      id;
+      is_pending_reconnect;
+      opened_at;
+      origin_ip;
+      uuid;
+    }
 end
 
 module Status = struct
@@ -226,6 +239,25 @@ module Cfd_tunnel = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tun_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_tag ?config_src ?connections ?conns_active_at
+      ?conns_inactive_at ?created_at ?deleted_at ?id ?metadata ?name
+      ?remote_config ?status ?tun_type () =
+    {
+      account_tag;
+      config_src;
+      connections;
+      conns_active_at;
+      conns_inactive_at;
+      created_at;
+      deleted_at;
+      id;
+      metadata;
+      name;
+      remote_config;
+      status;
+      tun_type;
+    }
 end
 
 let list ~account_id ?name ?is_deleted ?existed_at ?uuid ?was_active_at

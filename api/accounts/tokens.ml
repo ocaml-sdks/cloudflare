@@ -16,6 +16,8 @@ module Request_ip = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.not_in)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?in_ ?not_in () = { in_; not_in }
 end
 
 module Condition = struct
@@ -27,6 +29,8 @@ module Condition = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.request_ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?request_ip () = { request_ip }
 end
 
 module Effect = struct
@@ -98,6 +102,19 @@ module Permission_group_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category ?deprecated ?description ?editable ?eol_at ?label ?scopes
+      ?visibility () =
+    {
+      category;
+      deprecated;
+      description;
+      editable;
+      eol_at;
+      label;
+      scopes;
+      visibility;
+    }
 end
 
 module Permission_group = struct
@@ -119,6 +136,8 @@ module Permission_group = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?meta ?name () = { id; meta; name }
 end
 
 module Resources = struct
@@ -180,6 +199,9 @@ module Policy_with_permission_groups_and_resources = struct
     |> Jsont.Object.mem "resources" Resources.jsont ~enc:(fun (r : t) ->
         r.resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~effect_ ?(id = "") ~permission_groups ~resources () =
+    { effect_; id; permission_groups; resources }
 end
 
 module Token_status = struct
@@ -304,6 +326,27 @@ module Token_base = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_suffix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?condition ?creator_email_at_creation ?expires_on ?id ?issued_on
+      ?last_used_on ?modified_on ?name ?not_before ?policies ?provisioner_id
+      ?provisioner_type ?status ?token_prefix ?token_suffix () =
+    {
+      condition;
+      creator_email_at_creation;
+      expires_on;
+      id;
+      issued_on;
+      last_used_on;
+      modified_on;
+      name;
+      not_before;
+      policies;
+      provisioner_id;
+      provisioner_type;
+      status;
+      token_prefix;
+      token_suffix;
+    }
 end
 
 module List_direction = struct
@@ -346,6 +389,9 @@ module Create_payload = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?condition ?expires_on ~name ?not_before ~policies () =
+    { condition; expires_on; name; not_before; policies }
 end
 
 module Token_with_value = struct
@@ -457,6 +503,28 @@ module Token_with_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?condition ?creator_email_at_creation ?expires_on ?id ?issued_on
+      ?last_used_on ?modified_on ?name ?not_before ?policies ?provisioner_id
+      ?provisioner_type ?status ?token_prefix ?token_suffix ?value () =
+    {
+      condition;
+      creator_email_at_creation;
+      expires_on;
+      id;
+      issued_on;
+      last_used_on;
+      modified_on;
+      name;
+      not_before;
+      policies;
+      provisioner_id;
+      provisioner_type;
+      status;
+      token_prefix;
+      token_suffix;
+      value;
+    }
 end
 
 module Verify_result = struct
@@ -482,6 +550,9 @@ module Verify_result = struct
     |> Jsont.Object.mem "status" Token_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expires_on ?(id = "") ?not_before ~status () =
+    { expires_on; id; not_before; status }
 end
 
 module Token_body = struct
@@ -586,6 +657,27 @@ module Token_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_suffix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?condition ?creator_email_at_creation ?expires_on ?id ?issued_on
+      ?last_used_on ?modified_on ~name ?not_before ~policies ?provisioner_id
+      ?provisioner_type ?status ?token_prefix ?token_suffix () =
+    {
+      condition;
+      creator_email_at_creation;
+      expires_on;
+      id;
+      issued_on;
+      last_used_on;
+      modified_on;
+      name;
+      not_before;
+      policies;
+      provisioner_id;
+      provisioner_type;
+      status;
+      token_prefix;
+      token_suffix;
+    }
 end
 
 module Delete_result = struct
@@ -596,6 +688,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?page ?per_page ?direction ?include_expired () =

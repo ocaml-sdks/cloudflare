@@ -56,6 +56,9 @@ module Reclassify_request = struct
          Reclassify_request_expected_disposition.jsont ~enc:(fun (r : t) ->
            r.expected_disposition)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?eml_content ?escalated_submission_id ~expected_disposition () =
+    { eml_content; escalated_submission_id; expected_disposition }
 end
 
 let create ~account_id ~investigate_id ~body () =

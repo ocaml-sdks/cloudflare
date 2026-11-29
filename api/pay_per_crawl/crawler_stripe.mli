@@ -14,6 +14,9 @@ module Stripe_connection : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?connect_status:string -> ?stripe_account_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -22,6 +25,9 @@ module Stripe_connect_resp : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

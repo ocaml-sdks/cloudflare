@@ -67,6 +67,15 @@ Example: [1366]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    fit:Image_variant_fit.t ->
+    height:float ->
+    metadata:Image_variant_schemas_metadata.t ->
+    width:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -83,6 +92,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?never_require_signed_ur_ls:bool ->
+    options:Image_variant_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -90,8 +107,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  variant_id:string ->
   account_id:string ->
+  variant_id:string ->
   unit ->
   Image_variant_definition.t Cloudflare_runtime.op
 (** Variant details (flat).

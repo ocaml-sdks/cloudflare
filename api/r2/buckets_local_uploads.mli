@@ -17,6 +17,9 @@ module Local_uploads_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -27,6 +30,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -34,8 +40,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   unit ->
   Local_uploads_configuration.t Cloudflare_runtime.op
 (** Get Local Uploads Configuration.
@@ -44,13 +50,13 @@ Gets the Local Uploads configuration for an R2 bucket. When enabled, object data
 
 {b Request:} [GET /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads]
 
-@param bucket_name Name of the bucket.
+@param account_id Cloudflare account ID that owns the R2 resource.
 
-@param account_id Cloudflare account ID that owns the R2 resource. *)
+@param bucket_name Name of the bucket. *)
 
 val update :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   body:Update_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
@@ -60,6 +66,6 @@ Enables or disables Local Uploads for an R2 bucket in the default jurisdiction. 
 
 {b Request:} [PUT /accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads]
 
-@param bucket_name Name of the bucket.
+@param account_id Cloudflare account ID that owns the R2 resource.
 
-@param account_id Cloudflare account ID that owns the R2 resource. *)
+@param bucket_name Name of the bucket. *)

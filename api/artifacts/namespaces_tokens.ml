@@ -32,6 +32,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~repo ?scope ?ttl () = { repo; scope; ttl }
 end
 
 module Create_result = struct
@@ -55,6 +57,9 @@ module Create_result = struct
     |> Jsont.Object.mem "scope" Create_body_scope.jsont ~enc:(fun (r : t) ->
         r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~expires_at ~id ~plaintext ~scope () =
+    { expires_at; id; plaintext; scope }
 end
 
 module Revoke_result = struct
@@ -65,6 +70,8 @@ module Revoke_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let create ~account_id ~namespace ~body () =

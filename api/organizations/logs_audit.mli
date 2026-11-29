@@ -31,6 +31,15 @@ Example: [create]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?result:string ->
+    ?time:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The context in which the action was initiated.
@@ -119,6 +128,18 @@ Example: [user]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?context:Audit_logs_v2_org_actor_context.t ->
+    ?email:string ->
+    ?id:string ->
+    ?ip_address:string ->
+    ?token_id:string ->
+    ?token_name:string ->
+    ?type_:Audit_logs_v2_org_actor_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains organization related information. *)
@@ -132,6 +153,9 @@ Example: [019c4f65e7607d8c9f6f6b58aa3aff50]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provides raw information about the request and response. *)
@@ -161,6 +185,16 @@ Example: [Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cf_ray_id:string ->
+    ?method_:string ->
+    ?status_code:int ->
+    ?uri:string ->
+    ?user_agent:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provides details about the affected resource. *)
@@ -182,6 +216,17 @@ Example: [organizations]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?product:string ->
+    ?request:Jsont.json ->
+    ?response:Jsont.json ->
+    ?scope:Jsont.json ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -204,6 +249,17 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:Audit_log_action.t ->
+    ?actor:Audit_logs_v2_org_actor.t ->
+    ?id:string ->
+    ?organization:Audit_logs_v2_org_organization.t ->
+    ?raw:Audit_log_raw.t ->
+    ?resource:Audit_logs_v2_org_resource.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_result] parameter of {!val-get}. *)

@@ -45,6 +45,9 @@ Example: [email]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?eligible:bool -> ?ready:bool -> ?type_:Schemas_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

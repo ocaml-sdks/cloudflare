@@ -108,9 +108,24 @@ module Teamnet = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_network_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?created_at ?deleted_at ?id ?network ?tun_type ?tunnel_id
+      ?tunnel_name ?virtual_network_id ?virtual_network_name () =
+    {
+      comment;
+      created_at;
+      deleted_at;
+      id;
+      network;
+      tun_type;
+      tunnel_id;
+      tunnel_name;
+      virtual_network_id;
+      virtual_network_name;
+    }
 end
 
-let resolve ~ip ~account_id ?virtual_network_id
+let resolve ~account_id ~ip ?virtual_network_id
     ?default_virtual_network_fallback () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:

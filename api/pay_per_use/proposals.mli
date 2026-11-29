@@ -20,6 +20,15 @@ module Ppu_proposal : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    price_id:int64 ->
+    price_usd_microcents:int ->
+    ?zone_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -28,6 +37,9 @@ module Ppu_proposals : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : proposals:Ppu_proposal.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action] member of {!Ppu_operator_proposal_action_request.t}. *)
@@ -57,6 +69,13 @@ module Ppu_operator_proposal_action_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Ppu_operator_proposal_action_request_action.t ->
+    price_id:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Ppu_price.t}. *)
@@ -92,6 +111,16 @@ module Ppu_price : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?effective_at:string ->
+    ?expires_at:string ->
+    price_usd_microcents:int ->
+    status:Ppu_price_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

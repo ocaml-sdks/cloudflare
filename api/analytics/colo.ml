@@ -18,6 +18,8 @@ module Bandwidth_by_colo = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uncached)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?all ?cached ?uncached () = { all; cached; uncached }
 end
 
 module Requests_by_colo = struct
@@ -49,6 +51,9 @@ module Requests_by_colo = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uncached)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?all ?cached ?country ?http_status ?uncached () =
+    { all; cached; country; http_status; uncached }
 end
 
 module Since = struct
@@ -93,6 +98,8 @@ module Threats = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?all ?country ?type_ () = { all; country; type_ }
 end
 
 module Until = struct
@@ -146,6 +153,9 @@ module Timeseries_by_colo_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bandwidth ?requests ?since ?threats ?until () =
+    { bandwidth; requests; since; threats; until }
 end
 
 module Totals_by_colo = struct
@@ -177,6 +187,9 @@ module Totals_by_colo = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bandwidth ?requests ?since ?threats ?until () =
+    { bandwidth; requests; since; threats; until }
 end
 
 module Datacenters_item = struct
@@ -200,6 +213,8 @@ module Datacenters_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.totals)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?colo_id ?timeseries ?totals () = { colo_id; timeseries; totals }
 end
 
 module Get_since = struct

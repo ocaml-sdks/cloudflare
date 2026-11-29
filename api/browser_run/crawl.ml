@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Create_body_1_add_script_tag_item = struct
+module Create_body_with_action_timeout_add_script_tag_item = struct
   type t = {
     content : string option;
     id : string option;
@@ -11,7 +11,7 @@ module Create_body_1_add_script_tag_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1_add_script_tag_item"
+    Jsont.Object.map ~kind:"Create_body_with_action_timeout_add_script_tag_item"
       (fun content id type_ url -> { content; id; type_; url })
     |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -26,13 +26,15 @@ module Create_body_1_add_script_tag_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?id ?type_ ?url () = { content; id; type_; url }
 end
 
-module Create_body_1_add_style_tag_item = struct
+module Create_body_with_action_timeout_add_style_tag_item = struct
   type t = { content : string option; url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1_add_style_tag_item"
+    Jsont.Object.map ~kind:"Create_body_with_action_timeout_add_style_tag_item"
       (fun content url -> { content; url })
     |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -41,22 +43,26 @@ module Create_body_1_add_style_tag_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?url () = { content; url }
 end
 
-module Create_body_1_authenticate = struct
+module Create_body_with_action_timeout_authenticate = struct
   type t = { password : string; username : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1_authenticate"
+    Jsont.Object.map ~kind:"Create_body_with_action_timeout_authenticate"
       (fun password username -> { password; username })
     |> Jsont.Object.mem "password" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.password)
     |> Jsont.Object.mem "username" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.username)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~password ~username () = { password; username }
 end
 
-module Create_body_1_cookies_item = struct
+module Create_body_with_action_timeout_cookies_item = struct
   type t = {
     domain : string option;
     expires : float option;
@@ -75,7 +81,7 @@ module Create_body_1_cookies_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1_cookies_item"
+    Jsont.Object.map ~kind:"Create_body_with_action_timeout_cookies_item"
       (fun
         domain
         expires
@@ -149,9 +155,29 @@ module Create_body_1_cookies_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?domain ?expires ?http_only ~name ?partition_key ?path ?priority
+      ?same_party ?same_site ?secure ?source_port ?source_scheme ?url ~value ()
+      =
+    {
+      domain;
+      expires;
+      http_only;
+      name;
+      partition_key;
+      path;
+      priority;
+      same_party;
+      same_site;
+      secure;
+      source_port;
+      source_scheme;
+      url;
+      value;
+    }
 end
 
-module Create_body_1_goto_options_wait_until = struct
+module Create_body_with_action_timeout_goto_options_wait_until = struct
   type t =
     | String of string
     | String_2 of string
@@ -189,19 +215,21 @@ module Create_body_1_goto_options_wait_until = struct
       | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
       | Other j -> j
     in
-    Jsont.map ~kind:"Create_body_1_goto_options_wait_until" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Create_body_with_action_timeout_goto_options_wait_until"
+      ~dec ~enc Jsont.json
 end
 
-module Create_body_1_goto_options = struct
+module Create_body_with_action_timeout_goto_options = struct
   type t = {
     referer : string option;
     referrer_policy : string option;
     timeout : float option;
-    wait_until : Create_body_1_goto_options_wait_until.t option;
+    wait_until :
+      Create_body_with_action_timeout_goto_options_wait_until.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1_goto_options"
+    Jsont.Object.map ~kind:"Create_body_with_action_timeout_goto_options"
       (fun referer referrer_policy timeout wait_until ->
         { referer; referrer_policy; timeout; wait_until })
     |> Jsont.Object.mem "referer" (Jsont.option Jsont.string)
@@ -214,17 +242,22 @@ module Create_body_1_goto_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.mem "waitUntil"
-         (Jsont.option Create_body_1_goto_options_wait_until.jsont)
+         (Jsont.option
+            Create_body_with_action_timeout_goto_options_wait_until.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?referer ?referrer_policy ?timeout ?wait_until () =
+    { referer; referrer_policy; timeout; wait_until }
 end
 
-module Create_body_1_json_options_custom_ai_item = struct
+module Create_body_with_action_timeout_json_options_custom_ai_item = struct
   type t = { authorization : string option; model : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1_json_options_custom_ai_item"
+    Jsont.Object.map
+      ~kind:"Create_body_with_action_timeout_json_options_custom_ai_item"
       (fun authorization model -> { authorization; model })
     |> Jsont.Object.mem "authorization" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -232,13 +265,16 @@ module Create_body_1_json_options_custom_ai_item = struct
     |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorization ~model () = { authorization; model }
 end
 
-module Create_body_1_json_options_response_format = struct
+module Create_body_with_action_timeout_json_options_response_format = struct
   type t = { json_schema : Jsont.json option; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1_json_options_response_format"
+    Jsont.Object.map
+      ~kind:"Create_body_with_action_timeout_json_options_response_format"
       (fun json_schema type_ -> { json_schema; type_ })
     |> Jsont.Object.mem "json_schema" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -246,35 +282,44 @@ module Create_body_1_json_options_response_format = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?json_schema ~type_ () = { json_schema; type_ }
 end
 
-module Create_body_1_json_options = struct
+module Create_body_with_action_timeout_json_options = struct
   type t = {
-    custom_ai : Create_body_1_json_options_custom_ai_item.t list option;
+    custom_ai :
+      Create_body_with_action_timeout_json_options_custom_ai_item.t list option;
     prompt : string option;
-    response_format : Create_body_1_json_options_response_format.t option;
+    response_format :
+      Create_body_with_action_timeout_json_options_response_format.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1_json_options"
+    Jsont.Object.map ~kind:"Create_body_with_action_timeout_json_options"
       (fun custom_ai prompt response_format ->
         { custom_ai; prompt; response_format })
     |> Jsont.Object.mem "custom_ai"
          (Jsont.option
-            (Jsont.list Create_body_1_json_options_custom_ai_item.jsont))
+            (Jsont.list
+               Create_body_with_action_timeout_json_options_custom_ai_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_ai)
     |> Jsont.Object.mem "prompt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.prompt)
     |> Jsont.Object.mem "response_format"
-         (Jsont.option Create_body_1_json_options_response_format.jsont)
+         (Jsont.option
+            Create_body_with_action_timeout_json_options_response_format.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.response_format)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?custom_ai ?prompt ?response_format () =
+    { custom_ai; prompt; response_format }
 end
 
-module Create_body_1_options = struct
+module Create_body_with_action_timeout_options = struct
   type t = {
     exclude_patterns : string list option;
     include_external_links : bool option;
@@ -283,7 +328,7 @@ module Create_body_1_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1_options"
+    Jsont.Object.map ~kind:"Create_body_with_action_timeout_options"
       (fun
         exclude_patterns
         include_external_links
@@ -311,9 +356,18 @@ module Create_body_1_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_subdomains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?exclude_patterns ?include_external_links ?include_patterns
+      ?include_subdomains () =
+    {
+      exclude_patterns;
+      include_external_links;
+      include_patterns;
+      include_subdomains;
+    }
 end
 
-module Create_body_1_viewport = struct
+module Create_body_with_action_timeout_viewport = struct
   type t = {
     device_scale_factor : float option;
     has_touch : bool option;
@@ -324,7 +378,7 @@ module Create_body_1_viewport = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1_viewport"
+    Jsont.Object.map ~kind:"Create_body_with_action_timeout_viewport"
       (fun device_scale_factor has_touch height is_landscape is_mobile width ->
         {
           device_scale_factor;
@@ -351,9 +405,13 @@ module Create_body_1_viewport = struct
     |> Jsont.Object.mem "width" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?device_scale_factor ?has_touch ~height ?is_landscape ?is_mobile
+      ~width () =
+    { device_scale_factor; has_touch; height; is_landscape; is_mobile; width }
 end
 
-module Create_body_1_wait_for_selector = struct
+module Create_body_with_action_timeout_wait_for_selector = struct
   type t = {
     hidden : bool option;
     selector : string;
@@ -362,7 +420,7 @@ module Create_body_1_wait_for_selector = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1_wait_for_selector"
+    Jsont.Object.map ~kind:"Create_body_with_action_timeout_wait_for_selector"
       (fun hidden selector timeout visible ->
         { hidden; selector; timeout; visible })
     |> Jsont.Object.mem "hidden" (Jsont.option Jsont.bool)
@@ -377,30 +435,35 @@ module Create_body_1_wait_for_selector = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visible)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hidden ~selector ?timeout ?visible () =
+    { hidden; selector; timeout; visible }
 end
 
-module Create_body_1 = struct
+module Create_body_with_action_timeout = struct
   type t = {
     action_timeout : float option;
-    add_script_tag : Create_body_1_add_script_tag_item.t list option;
-    add_style_tag : Create_body_1_add_style_tag_item.t list option;
+    add_script_tag :
+      Create_body_with_action_timeout_add_script_tag_item.t list option;
+    add_style_tag :
+      Create_body_with_action_timeout_add_style_tag_item.t list option;
     allow_request_pattern : string list option;
     allow_resource_types : string list option;
-    authenticate : Create_body_1_authenticate.t option;
+    authenticate : Create_body_with_action_timeout_authenticate.t option;
     best_attempt : bool option;
     browser : string option;
     content_use : string option;
-    cookies : Create_body_1_cookies_item.t list option;
+    cookies : Create_body_with_action_timeout_cookies_item.t list option;
     crawl_purposes : string list option;
     depth : float option;
     emulate_media_type : string option;
     formats : string list option;
-    goto_options : Create_body_1_goto_options.t option;
-    json_options : Create_body_1_json_options.t option;
+    goto_options : Create_body_with_action_timeout_goto_options.t option;
+    json_options : Create_body_with_action_timeout_json_options.t option;
     limit : float option;
     max_age : float option;
     modified_since : int option;
-    options : Create_body_1_options.t option;
+    options : Create_body_with_action_timeout_options.t option;
     reject_request_pattern : string list option;
     reject_resource_types : string list option;
     render : bool option;
@@ -408,13 +471,14 @@ module Create_body_1 = struct
     set_java_script_enabled : bool option;
     source : string option;
     url : string;
-    viewport : Create_body_1_viewport.t option;
-    wait_for_selector : Create_body_1_wait_for_selector.t option;
+    viewport : Create_body_with_action_timeout_viewport.t option;
+    wait_for_selector :
+      Create_body_with_action_timeout_wait_for_selector.t option;
     wait_for_timeout : float option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1"
+    Jsont.Object.map ~kind:"Create_body_with_action_timeout"
       (fun
         action_timeout
         add_script_tag
@@ -483,11 +547,14 @@ module Create_body_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.action_timeout)
     |> Jsont.Object.mem "addScriptTag"
-         (Jsont.option (Jsont.list Create_body_1_add_script_tag_item.jsont))
+         (Jsont.option
+            (Jsont.list
+               Create_body_with_action_timeout_add_script_tag_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.add_script_tag)
     |> Jsont.Object.mem "addStyleTag"
-         (Jsont.option (Jsont.list Create_body_1_add_style_tag_item.jsont))
+         (Jsont.option
+            (Jsont.list Create_body_with_action_timeout_add_style_tag_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.add_style_tag)
     |> Jsont.Object.mem "allowRequestPattern"
@@ -499,7 +566,7 @@ module Create_body_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_resource_types)
     |> Jsont.Object.mem "authenticate"
-         (Jsont.option Create_body_1_authenticate.jsont)
+         (Jsont.option Create_body_with_action_timeout_authenticate.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authenticate)
     |> Jsont.Object.mem "bestAttempt" (Jsont.option Jsont.bool)
@@ -512,7 +579,8 @@ module Create_body_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content_use)
     |> Jsont.Object.mem "cookies"
-         (Jsont.option (Jsont.list Create_body_1_cookies_item.jsont))
+         (Jsont.option
+            (Jsont.list Create_body_with_action_timeout_cookies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cookies)
     |> Jsont.Object.mem "crawlPurposes"
@@ -530,11 +598,11 @@ module Create_body_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.formats)
     |> Jsont.Object.mem "gotoOptions"
-         (Jsont.option Create_body_1_goto_options.jsont)
+         (Jsont.option Create_body_with_action_timeout_goto_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.goto_options)
     |> Jsont.Object.mem "jsonOptions"
-         (Jsont.option Create_body_1_json_options.jsont)
+         (Jsont.option Create_body_with_action_timeout_json_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.json_options)
     |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
@@ -546,7 +614,8 @@ module Create_body_1 = struct
     |> Jsont.Object.mem "modifiedSince" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_since)
-    |> Jsont.Object.mem "options" (Jsont.option Create_body_1_options.jsont)
+    |> Jsont.Object.mem "options"
+         (Jsont.option Create_body_with_action_timeout_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.mem "rejectRequestPattern"
@@ -572,17 +641,58 @@ module Create_body_1 = struct
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "viewport" (Jsont.option Create_body_1_viewport.jsont)
+    |> Jsont.Object.mem "viewport"
+         (Jsont.option Create_body_with_action_timeout_viewport.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.viewport)
     |> Jsont.Object.mem "waitForSelector"
-         (Jsont.option Create_body_1_wait_for_selector.jsont)
+         (Jsont.option Create_body_with_action_timeout_wait_for_selector.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_for_selector)
     |> Jsont.Object.mem "waitForTimeout" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_for_timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action_timeout ?add_script_tag ?add_style_tag ?allow_request_pattern
+      ?allow_resource_types ?authenticate ?best_attempt ?browser ?content_use
+      ?cookies ?crawl_purposes ?depth ?emulate_media_type ?formats ?goto_options
+      ?json_options ?limit ?max_age ?modified_since ?options
+      ?reject_request_pattern ?reject_resource_types ?render
+      ?set_extra_http_headers ?set_java_script_enabled ?source ~url ?viewport
+      ?wait_for_selector ?wait_for_timeout () =
+    {
+      action_timeout;
+      add_script_tag;
+      add_style_tag;
+      allow_request_pattern;
+      allow_resource_types;
+      authenticate;
+      best_attempt;
+      browser;
+      content_use;
+      cookies;
+      crawl_purposes;
+      depth;
+      emulate_media_type;
+      formats;
+      goto_options;
+      json_options;
+      limit;
+      max_age;
+      modified_since;
+      options;
+      reject_request_pattern;
+      reject_resource_types;
+      render;
+      set_extra_http_headers;
+      set_java_script_enabled;
+      source;
+      url;
+      viewport;
+      wait_for_selector;
+      wait_for_timeout;
+    }
 end
 
 module Create_body_2 = struct
@@ -591,11 +701,11 @@ module Create_body_2 = struct
     crawl_purposes : string list option;
     depth : float option;
     formats : string list option;
-    json_options : Create_body_1_json_options.t option;
+    json_options : Create_body_with_action_timeout_json_options.t option;
     limit : float option;
     max_age : float option;
     modified_since : int option;
-    options : Create_body_1_options.t option;
+    options : Create_body_with_action_timeout_options.t option;
     render : bool;
     source : string option;
     url : string;
@@ -646,7 +756,7 @@ module Create_body_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.formats)
     |> Jsont.Object.mem "jsonOptions"
-         (Jsont.option Create_body_1_json_options.jsont)
+         (Jsont.option Create_body_with_action_timeout_json_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.json_options)
     |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
@@ -658,7 +768,8 @@ module Create_body_2 = struct
     |> Jsont.Object.mem "modifiedSince" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_since)
-    |> Jsont.Object.mem "options" (Jsont.option Create_body_1_options.jsont)
+    |> Jsont.Object.mem "options"
+         (Jsont.option Create_body_with_action_timeout_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.mem "render" (Cloudflare_runtime.lenient false Jsont.bool)
@@ -669,11 +780,28 @@ module Create_body_2 = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content_use ?crawl_purposes ?depth ?formats ?json_options ?limit
+      ?max_age ?modified_since ?options ~render ?source ~url () =
+    {
+      content_use;
+      crawl_purposes;
+      depth;
+      formats;
+      json_options;
+      limit;
+      max_age;
+      modified_since;
+      options;
+      render;
+      source;
+      url;
+    }
 end
 
 module Create_body = struct
   type t =
-    | Create_body_1 of Create_body_1.t
+    | With_action_timeout of Create_body_with_action_timeout.t
     | Create_body_2 of Create_body_2.t
     | Other of Jsont.json
 
@@ -717,8 +845,8 @@ module Create_body = struct
                    "waitForTimeout";
                  ],
                  [ "url" ] ))
-            Create_body_1.jsont
-            (fun x -> Create_body_1 x);
+            Create_body_with_action_timeout.jsont
+            (fun x -> With_action_timeout x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ( [
@@ -741,8 +869,9 @@ module Create_body = struct
         ]
     in
     let enc = function
-      | Create_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Create_body_1.jsont x
+      | With_action_timeout x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_body_with_action_timeout.jsont x
       | Create_body_2 x ->
           Cloudflare_runtime.Untagged.encode Create_body_2.jsont x
       | Other j -> j
@@ -855,6 +984,20 @@ module Get_result_records_item_metadata = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?last_modified ?og_description ?og_image ?og_site_name ?og_title
+      ?og_type ~status ?title ~url () =
+    {
+      last_modified;
+      og_description;
+      og_image;
+      og_site_name;
+      og_title;
+      og_type;
+      status;
+      title;
+      url;
+    }
 end
 
 module Get_result_records_item_outcome = struct
@@ -978,6 +1121,9 @@ module Get_result_records_item = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?html ?json ?markdown ?metadata ?outcome ~status ~url () =
+    { html; json; markdown; metadata; outcome; status; url }
 end
 
 module Get_result_robots_item_state = struct
@@ -1018,6 +1164,8 @@ module Get_result_robots_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~origin ~state ?status () = { origin; state; status }
 end
 
 module Get_result = struct
@@ -1084,6 +1232,20 @@ module Get_result = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~browser_seconds_used ?cursor ~finished ~id ~records ~robots ~skipped
+      ~status ~total () =
+    {
+      browser_seconds_used;
+      cursor;
+      finished;
+      id;
+      records;
+      robots;
+      skipped;
+      status;
+      total;
+    }
 end
 
 module Get_status = struct
@@ -1129,6 +1291,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~job_id ~message () = { job_id; message }
 end
 
 let create ~account_id ?cache_ttl ~body () =

@@ -20,6 +20,14 @@ module Zaraz_config_return_analytics : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_purpose:string ->
+    ?enabled:bool ->
+    ?session_exp_time:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [buttonTextTranslations] member of {!Zaraz_config_return_consent.t}. *)
@@ -35,6 +43,14 @@ module Zaraz_config_return_consent_button_text_translations : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    accept_all:string Cloudflare_runtime.String_map.t ->
+    confirm_my_choices:string Cloudflare_runtime.String_map.t ->
+    reject_all:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [purposes] member of {!Zaraz_config_return_consent.t}. *)
@@ -43,6 +59,9 @@ module Zaraz_config_return_consent_purposes_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [purposesWithTranslations] member of {!Zaraz_config_return_consent.t}. *)
@@ -57,6 +76,14 @@ module Zaraz_config_return_consent_purposes_with_translations_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string Cloudflare_runtime.String_map.t ->
+    name:string Cloudflare_runtime.String_map.t ->
+    order:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Consent management configuration. *)
@@ -92,6 +119,32 @@ module Zaraz_config_return_consent : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?button_text_translations:
+      Zaraz_config_return_consent_button_text_translations.t ->
+    ?company_email:string ->
+    ?company_name:string ->
+    ?company_street_address:string ->
+    ?consent_modal_intro_html:string ->
+    ?consent_modal_intro_html_with_translations:
+      string Cloudflare_runtime.String_map.t ->
+    ?cookie_name:string ->
+    ?custom_css:string ->
+    ?custom_intro_disclaimer_dismissed:bool ->
+    ?default_language:string ->
+    enabled:bool ->
+    ?hide_modal:bool ->
+    ?purposes:
+      Zaraz_config_return_consent_purposes_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?purposes_with_translations:
+      Zaraz_config_return_consent_purposes_with_translations_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?tcf_compliant:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Details of the worker that receives and edits Zaraz Context object. *)
@@ -100,6 +153,9 @@ module Zaraz_config_return_settings_context_enricher : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : escaped_worker_name:string -> worker_tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** General Zaraz settings. *)
@@ -134,6 +190,26 @@ module Zaraz_config_return_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    auto_inject_script:bool ->
+    ?bot_score_threshold:int64 ->
+    ?context_enricher:Zaraz_config_return_settings_context_enricher.t ->
+    ?cookie_domain:string ->
+    ?ecommerce:bool ->
+    ?events_api_path:string ->
+    ?hide_external_referer:bool ->
+    ?hide_ip_address:bool ->
+    ?hide_query_params:bool ->
+    ?hide_user_agent:bool ->
+    ?init_path:string ->
+    ?inject_iframes:bool ->
+    ?mc_root_path:string ->
+    ?script_path:string ->
+    ?track_path:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [op] member of {!Load_rule.t}. *)
@@ -167,6 +243,10 @@ module Load_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string -> match_:string -> op:Load_rule_op.t -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Click_listener_rule_settings.t}. *)
@@ -196,6 +276,14 @@ module Click_listener_rule_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    selector:string ->
+    type_:Click_listener_rule_settings_type.t ->
+    wait_for_tags:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
@@ -208,6 +296,14 @@ module Click_listener_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:string ->
+    id:string ->
+    settings:Click_listener_rule_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [settings] member of {!Timer_rule.t}. *)
@@ -216,6 +312,9 @@ module Timer_rule_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : interval:int -> limit:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
@@ -224,6 +323,10 @@ module Timer_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:string -> id:string -> settings:Timer_rule_settings.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [settings] member of {!Form_submission_rule.t}. *)
@@ -232,6 +335,9 @@ module Form_submission_rule_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : selector:string -> validate:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
@@ -244,6 +350,14 @@ module Form_submission_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:string ->
+    id:string ->
+    settings:Form_submission_rule_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [settings] member of {!Variable_match_rule.t}. *)
@@ -252,6 +366,9 @@ module Variable_match_rule_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : match_:string -> variable:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
@@ -264,6 +381,14 @@ module Variable_match_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:string ->
+    id:string ->
+    settings:Variable_match_rule_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [settings] member of {!Scroll_depth_rule.t}. *)
@@ -272,6 +397,9 @@ module Scroll_depth_rule_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : positions:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
@@ -284,6 +412,14 @@ module Scroll_depth_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:string ->
+    id:string ->
+    settings:Scroll_depth_rule_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [settings] member of {!Element_visibility_rule.t}. *)
@@ -292,6 +428,9 @@ module Element_visibility_rule_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : selector:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
@@ -304,6 +443,14 @@ module Element_visibility_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:string ->
+    id:string ->
+    settings:Element_visibility_rule_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [excludeRules] member of {!Zaraz_config_return_triggers_value.t}. *)
@@ -337,6 +484,16 @@ module Zaraz_config_return_triggers_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    exclude_rules:Zaraz_config_return_triggers_value_exclude_rules_item.t list ->
+    load_rules:Zaraz_config_return_triggers_value_exclude_rules_item.t list ->
+    name:string ->
+    ?system:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module String_variable : sig
@@ -344,6 +501,9 @@ module String_variable : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"string\"] in \
@@ -354,6 +514,9 @@ module Secret_variable : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"secret\"] in \
@@ -365,6 +528,9 @@ module Worker_variable_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : escaped_worker_name:string -> worker_tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Worker_variable : sig
@@ -372,6 +538,9 @@ module Worker_variable : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Worker_variable_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"worker\"] in \
@@ -394,6 +563,9 @@ module Zaraz_config_return_variables_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [defaultFields] member of {!Zaraz_config_return_tools_value.t}. *)
@@ -418,6 +590,15 @@ module Zaraz_config_return_tools_value_actions_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action_type:string ->
+    blocking_triggers:string list ->
+    data:Jsont.json ->
+    firing_triggers:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Cloudflare Worker that acts as a Managed Component. *)
@@ -431,6 +612,14 @@ module Custom_managed_component_worker : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    escaped_worker_name:string ->
+    ?mutable_id:string ->
+    worker_tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Custom_managed_component : sig
@@ -441,6 +630,9 @@ module Custom_managed_component : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : worker:Custom_managed_component_worker.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"custom-mc\"] in \
@@ -490,6 +682,30 @@ module Zaraz_config_return_tools_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    blocking_triggers:string list ->
+    default_fields:
+      Zaraz_config_return_tools_value_default_fields_value.t
+      Cloudflare_runtime.String_map.t ->
+    ?default_purpose:string ->
+    enabled:bool ->
+    name:string ->
+    ?vendor_name:string ->
+    ?vendor_policy_url:string ->
+    ?actions:
+      Zaraz_config_return_tools_value_actions_value.t
+      Cloudflare_runtime.String_map.t ->
+    component:string ->
+    ?neo_events:Zaraz_config_return_tools_value_actions_value.t list ->
+    permissions:string list ->
+    settings:
+      Zaraz_config_return_tools_value_default_fields_value.t
+      Cloudflare_runtime.String_map.t ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Zaraz configuration. *)
@@ -517,6 +733,23 @@ module Zaraz_config_return : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?analytics:Zaraz_config_return_analytics.t ->
+    ?consent:Zaraz_config_return_consent.t ->
+    data_layer:bool ->
+    debug_key:string ->
+    ?history_change:bool ->
+    settings:Zaraz_config_return_settings.t ->
+    triggers:
+      Zaraz_config_return_triggers_value.t Cloudflare_runtime.String_map.t ->
+    variables:
+      Zaraz_config_return_variables_value.t Cloudflare_runtime.String_map.t ->
+    zaraz_version:int ->
+    tools:Zaraz_config_return_tools_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration record corresponding to an ID provided in query params. *)
@@ -533,6 +766,16 @@ module Get_result_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:int ->
+    updated_at:string ->
+    user_id:string ->
+    config:Zaraz_config_return.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

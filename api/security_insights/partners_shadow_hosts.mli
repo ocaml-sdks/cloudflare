@@ -73,6 +73,17 @@ Example: [4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    criticality:Shadow_host_criticality.t ->
+    discovered_at:string ->
+    hosting_provider:string ->
+    hostname:string ->
+    ip_address:string ->
+    ?issue_count:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -100,6 +111,16 @@ Example: [30]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    collection_truncated:bool ->
+    domain:string ->
+    entitlement:Partner_entitlement.t ->
+    items:Shadow_host.t list ->
+    total_count:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

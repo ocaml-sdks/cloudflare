@@ -103,6 +103,27 @@ module Crawler_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wba_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bot_management ?category ?category_id ?heuristic_id ?info_url
+      ?managed ?name ?onboarded ?operator ?slug ?testing_id ?user_agent
+      ?verified_id ?visible ?wba_id () =
+    {
+      bot_management;
+      category;
+      category_id;
+      heuristic_id;
+      info_url;
+      managed;
+      name;
+      onboarded;
+      operator;
+      slug;
+      testing_id;
+      user_agent;
+      verified_id;
+      visible;
+      wba_id;
+    }
 end
 
 module List_result = struct
@@ -115,6 +136,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.crawlers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?crawlers () = { crawlers }
 end
 
 let list ~account_id () =

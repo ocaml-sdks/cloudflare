@@ -19,6 +19,9 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : complaints:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -26,8 +29,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get_complaints :
-  subdomain_id:string ->
   zone_id:string ->
+  subdomain_id:string ->
   start_at:string ->
   end_at:string ->
   unit ->
@@ -42,6 +45,6 @@ Returns the matched complaint count for a sending subdomain in a half-open time 
 
 {b Plans:} business, enterprise, free, pro.
 
-@param subdomain_id Sending subdomain identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param subdomain_id Sending subdomain identifier. *)

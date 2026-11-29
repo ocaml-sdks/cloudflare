@@ -48,6 +48,15 @@ Example: [approved]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?email:string ->
+    ?id:string ->
+    ?name:string ->
+    ?status:User_result.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] parameter of {!val-list}. *)

@@ -41,6 +41,19 @@ Example: [055817b111884e0227e1be16a0be6ee0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?can_delete:bool ->
+    ?can_modify_ips:bool ->
+    ?created_at:string ->
+    ?default_sni:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?id:string ->
+    ?modified_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The type of the membership. *)
@@ -74,6 +87,9 @@ Example: [zone]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?identifier:string -> ?kind:Kind.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -98,6 +114,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?enabled:bool ->
+    ?ips:string list ->
+    ?memberships:Address_maps_membership_request.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ips] member of {!Create_result.t}. *)
@@ -111,6 +136,9 @@ Example: [192.0.2.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?created_at:string -> ?ip:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [memberships] member of {!Create_result.t}. *)
@@ -132,6 +160,15 @@ Example: [zone]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?can_delete:bool ->
+    ?created_at:string ->
+    ?identifier:string ->
+    ?kind:Kind.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -171,7 +208,25 @@ Example: [055817b111884e0227e1be16a0be6ee0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?can_delete:bool ->
+    ?can_modify_ips:bool ->
+    ?created_at:string ->
+    ?default_sni:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?id:string ->
+    ?modified_at:string ->
+    ?ips:Address_maps_ip.t list ->
+    ?memberships:Address_maps_membership.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
@@ -192,6 +247,10 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_sni:string -> ?description:string -> ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -228,10 +287,10 @@ Create a new address map under the account.
 @param account_id Identifier of a Cloudflare account. *)
 
 val get :
-  address_map_id:string ->
   account_id:string ->
+  address_map_id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Address Map Details.
 
 Show a particular address map owned by the account.
@@ -240,13 +299,13 @@ Show a particular address map owned by the account.
 
 {b Accepted API token permissions} (at least one required){b :} Address Maps Write, Address Maps Read.
 
-@param address_map_id Identifier of an Address Map.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param address_map_id Identifier of an Address Map. *)
 
 val edit :
-  address_map_id:string ->
   account_id:string ->
+  address_map_id:string ->
   body:Edit_body.t ->
   unit ->
   Address_maps.t Cloudflare_runtime.op
@@ -258,13 +317,13 @@ Modify properties of an address map owned by the account.
 
 {b Accepted API token permissions} (at least one required){b :} Address Maps Write.
 
-@param address_map_id Identifier of an Address Map.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param address_map_id Identifier of an Address Map. *)
 
 val delete :
-  address_map_id:string ->
   account_id:string ->
+  address_map_id:string ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete Address Map.
@@ -275,9 +334,9 @@ Delete a particular address map owned by the account. An Address Map must be dis
 
 {b Accepted API token permissions} (at least one required){b :} Address Maps Write.
 
-@param address_map_id Identifier of an Address Map.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param address_map_id Identifier of an Address Map. *)
 
 (** {1 Subgroups} *)
 

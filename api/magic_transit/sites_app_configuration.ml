@@ -12,6 +12,8 @@ module App_config_account_app = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.account_app_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_app_id () = { account_app_id }
 end
 
 module App_config_managed_app = struct
@@ -24,12 +26,14 @@ module App_config_managed_app = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.managed_app_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~managed_app_id () = { managed_app_id }
 end
 
 module App_config = struct
   type t =
-    | App_config_account_app of App_config_account_app.t
-    | App_config_managed_app of App_config_managed_app.t
+    | Account_app of App_config_account_app.t
+    | Managed_app of App_config_managed_app.t
     | Other of Jsont.json
 
   let jsont =
@@ -41,18 +45,18 @@ module App_config = struct
             (Cloudflare_runtime.Untagged.Object
                ([ "account_app_id" ], [ "account_app_id" ]))
             App_config_account_app.jsont
-            (fun x -> App_config_account_app x);
+            (fun x -> Account_app x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "managed_app_id" ], [ "managed_app_id" ]))
             App_config_managed_app.jsont
-            (fun x -> App_config_managed_app x);
+            (fun x -> Managed_app x);
         ]
     in
     let enc = function
-      | App_config_account_app x ->
+      | Account_app x ->
           Cloudflare_runtime.Untagged.encode App_config_account_app.jsont x
-      | App_config_managed_app x ->
+      | Managed_app x ->
           Cloudflare_runtime.Untagged.encode App_config_managed_app.jsont x
       | Other j -> j
     in
@@ -61,8 +65,8 @@ end
 
 module App_config_add_single_request = struct
   type t =
-    | App_config_account_app of App_config_account_app.t
-    | App_config_managed_app of App_config_managed_app.t
+    | Account_app of App_config_account_app.t
+    | Managed_app of App_config_managed_app.t
     | Other of Jsont.json
 
   let jsont =
@@ -74,18 +78,18 @@ module App_config_add_single_request = struct
             (Cloudflare_runtime.Untagged.Object
                ([ "account_app_id" ], [ "account_app_id" ]))
             App_config_account_app.jsont
-            (fun x -> App_config_account_app x);
+            (fun x -> Account_app x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "managed_app_id" ], [ "managed_app_id" ]))
             App_config_managed_app.jsont
-            (fun x -> App_config_managed_app x);
+            (fun x -> Managed_app x);
         ]
     in
     let enc = function
-      | App_config_account_app x ->
+      | Account_app x ->
           Cloudflare_runtime.Untagged.encode App_config_account_app.jsont x
-      | App_config_managed_app x ->
+      | Managed_app x ->
           Cloudflare_runtime.Untagged.encode App_config_managed_app.jsont x
       | Other j -> j
     in
@@ -122,6 +126,10 @@ module App_config_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_app_id ?breakout ?managed_app_id ?preferred_wans ?priority
+      () =
+    { account_app_id; breakout; managed_app_id; preferred_wans; priority }
 end
 
 let list ~account_id ~site_id () =

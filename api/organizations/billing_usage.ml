@@ -254,6 +254,55 @@ module Cost_and_usage_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.x_zone_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?billed_cost ?billing_account_id ?billing_account_name
+      ?billing_currency ?billing_period_end ?billing_period_start
+      ~charge_category ?charge_class ~charge_description ~charge_frequency
+      ~charge_period_end ~charge_period_start ?consumed_quantity ~consumed_unit
+      ?contracted_cost ?contracted_unit_price ?effective_cost
+      ~host_provider_name ~invoice_issuer_name ?list_cost ?list_unit_price
+      ?pricing_quantity ?pricing_unit ?region_id ?region_name
+      ~service_provider_name ?sub_account_id ?sub_account_name ?tags
+      ~x_billable_metric_id ?x_billable_metric_name ?x_product_category_name
+      ?x_product_family_id ?x_product_family_name ?x_zone_id ?x_zone_name () =
+    {
+      billed_cost;
+      billing_account_id;
+      billing_account_name;
+      billing_currency;
+      billing_period_end;
+      billing_period_start;
+      charge_category;
+      charge_class;
+      charge_description;
+      charge_frequency;
+      charge_period_end;
+      charge_period_start;
+      consumed_quantity;
+      consumed_unit;
+      contracted_cost;
+      contracted_unit_price;
+      effective_cost;
+      host_provider_name;
+      invoice_issuer_name;
+      list_cost;
+      list_unit_price;
+      pricing_quantity;
+      pricing_unit;
+      region_id;
+      region_name;
+      service_provider_name;
+      sub_account_id;
+      sub_account_name;
+      tags;
+      x_billable_metric_id;
+      x_billable_metric_name;
+      x_product_category_name;
+      x_product_family_id;
+      x_product_family_name;
+      x_zone_id;
+      x_zone_name;
+    }
 end
 
 let get ~organization_id ?from ?to_ () =

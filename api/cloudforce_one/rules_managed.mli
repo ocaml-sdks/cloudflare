@@ -14,6 +14,9 @@ module Get_response_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : fetched_at:string -> total_rules:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Get_response.t}. *)
@@ -22,6 +25,9 @@ module Get_response_rules_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -33,6 +39,13 @@ module Get_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    metadata:Get_response_metadata.t ->
+    rules:Get_response_rules_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

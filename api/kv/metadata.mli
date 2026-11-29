@@ -30,9 +30,9 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  key_name:string ->
-  namespace_id:string ->
   account_id:string ->
+  namespace_id:string ->
+  key_name:string ->
   unit ->
   List_metadata.t Cloudflare_runtime.op
 (** Get a key's metadata.
@@ -43,8 +43,8 @@ Returns the JSON metadata associated with the specified key in the Workers KV na
 
 {b Accepted API token permissions} (at least one required){b :} Workers KV Storage Write, Workers KV Storage Read.
 
-@param key_name A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL.
+@param account_id ID of the Cloudflare account that owns the Workers KV namespaces.
 
 @param namespace_id ID of the Workers KV namespace.
 
-@param account_id ID of the Cloudflare account that owns the Workers KV namespaces. *)
+@param key_name A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL. *)

@@ -16,6 +16,8 @@ module List_result_asn_info_item = struct
     |> Jsont.Object.mem "org_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.org_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~country_code ~org_name () = { asn; country_code; org_name }
 end
 
 module List_result_events_item = struct
@@ -99,6 +101,24 @@ module List_result_events_item = struct
     |> Jsont.Object.mem "prefix_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.prefix_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~countries ~detected_ts ~finished ~id ~leak_asn ~leak_count ~leak_seg
+      ~leak_type ~max_ts ~min_ts ~origin_count ~peer_count ~prefix_count () =
+    {
+      countries;
+      detected_ts;
+      finished;
+      id;
+      leak_asn;
+      leak_count;
+      leak_seg;
+      leak_type;
+      max_ts;
+      min_ts;
+      origin_count;
+      peer_count;
+      prefix_count;
+    }
 end
 
 module List_result = struct
@@ -121,6 +141,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.events)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn_info ~events () = { asn_info; events }
 end
 
 module List_sort_by = struct

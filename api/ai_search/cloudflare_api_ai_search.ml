@@ -67,6 +67,8 @@ module List_item_custom_metadata_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.field_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_type ~field_name () = { data_type; field_name }
 end
 
 module List_item_fusion_method = struct
@@ -91,6 +93,8 @@ module List_item_index_method = struct
     |> Jsont.Object.mem "vector" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.vector)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~keyword ~vector () = { keyword; vector }
 end
 
 module List_item_indexing_options_keyword_tokenizer = struct
@@ -133,6 +137,9 @@ module List_item_indexing_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.use_ocr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?file_summary ?keyword_tokenizer ?use_ocr () =
+    { file_summary; keyword_tokenizer; use_ocr }
 end
 
 module List_item_metadata_created_from_emdash_plugin_type = struct
@@ -161,6 +168,8 @@ module List_item_metadata_created_from_emdash_plugin = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ~version () = { type_; version }
 end
 
 module List_item_metadata = struct
@@ -191,6 +200,10 @@ module List_item_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.worker_domain)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_from_aisearch_wizard ?created_from_emdash_plugin
+      ?worker_domain () =
+    { created_from_aisearch_wizard; created_from_emdash_plugin; worker_domain }
 end
 
 module List_item_public_endpoint_params_chat_completions_endpoint = struct
@@ -204,6 +217,8 @@ module List_item_public_endpoint_params_chat_completions_endpoint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disabled () = { disabled }
 end
 
 module List_item_public_endpoint_params_mcp = struct
@@ -219,6 +234,8 @@ module List_item_public_endpoint_params_mcp = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?disabled () = { description; disabled }
 end
 
 module List_item_public_endpoint_params_rate_limit_technique = struct
@@ -261,6 +278,9 @@ module List_item_public_endpoint_params_rate_limit = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.technique)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?period_ms ?requests ?technique () =
+    { period_ms; requests; technique }
 end
 
 module List_item_public_endpoint_params = struct
@@ -332,6 +352,19 @@ module List_item_public_endpoint_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorized_hosts ?chat_completions_endpoint ?custom_domains
+      ?default_domain_enabled ?enabled ?mcp ?rate_limit ?search_endpoint () =
+    {
+      authorized_hosts;
+      chat_completions_endpoint;
+      custom_domains;
+      default_domain_enabled;
+      enabled;
+      mcp;
+      rate_limit;
+      search_endpoint;
+    }
 end
 
 module List_item_retrieval_options_boost_by_item_data_type = struct
@@ -399,6 +432,8 @@ module List_item_retrieval_options_boost_by_item = struct
     |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?data_type ?direction ~field () = { data_type; direction; field }
 end
 
 module List_item_retrieval_options_keyword_match_mode = struct
@@ -431,6 +466,8 @@ module List_item_retrieval_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keyword_match_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?boost_by ?keyword_match_mode () = { boost_by; keyword_match_mode }
 end
 
 module List_item_source_params_d1 = struct
@@ -446,6 +483,8 @@ module List_item_source_params_d1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.template)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?query ?template () = { query; template }
 end
 
 module List_item_source_params_web_crawler_discover_options_source = struct
@@ -514,6 +553,17 @@ module List_item_source_params_web_crawler_discover_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?depth ?include_external_links ?include_subdomains ?limit ?max_age
+      ?source () =
+    {
+      depth;
+      include_external_links;
+      include_subdomains;
+      limit;
+      max_age;
+      source;
+    }
 end
 
 module
@@ -561,6 +611,8 @@ struct
     |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~path ~selector () = { path; selector }
 end
 
 module List_item_source_params_web_crawler_parse_options = struct
@@ -625,6 +677,17 @@ module List_item_source_params_web_crawler_parse_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.use_browser_rendering)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?browser_rendering_wait_until ?content_selector ?include_headers
+      ?include_images ?specific_sitemaps ?use_browser_rendering () =
+    {
+      browser_rendering_wait_until;
+      content_selector;
+      include_headers;
+      include_images;
+      specific_sitemaps;
+      use_browser_rendering;
+    }
 end
 
 module List_item_source_params_web_crawler_parse_type = struct
@@ -671,6 +734,9 @@ module List_item_source_params_web_crawler = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parse_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?discover_options ?parse_options ?parse_type () =
+    { discover_options; parse_options; parse_type }
 end
 
 module List_item_source_params = struct
@@ -716,6 +782,10 @@ module List_item_source_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_crawler)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?d1 ?exclude_items ?include_items ?prefix ?r2_jurisdiction
+      ?web_crawler () =
+    { d1; exclude_items; include_items; prefix; r2_jurisdiction; web_crawler }
 end
 
 module List_item_type = struct
@@ -995,6 +1065,64 @@ module List_item = struct
     |> Jsont.Object.mem "type" (Jsont.option List_item_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_gateway_id ?ai_search_model ~cache ?cache_threshold ~cache_ttl
+      ~chunk ?chunk_overlap ?chunk_size ~created_at ?created_by ?custom_metadata
+      ?embedding_model ~enable ~engine_version ~fusion_method
+      ~hybrid_search_enabled ~id ~index_method ?indexing_options ?last_activity
+      ?max_num_results ?metadata ~modified_at ?modified_by ~namespace ~paused
+      ?public_endpoint_id ?public_endpoint_params ~reranking ?reranking_model
+      ?retrieval_options ?rewrite_model ~rewrite_query ?score_threshold ?source
+      ?source_params ~status ~summarization ?summarization_model ~sync_interval
+      ?system_prompt_ai_search ?system_prompt_index_summarization
+      ?system_prompt_rewrite_query ?token_id ?type_ () =
+    {
+      ai_gateway_id;
+      ai_search_model;
+      cache;
+      cache_threshold;
+      cache_ttl;
+      chunk;
+      chunk_overlap;
+      chunk_size;
+      created_at;
+      created_by;
+      custom_metadata;
+      embedding_model;
+      enable;
+      engine_version;
+      fusion_method;
+      hybrid_search_enabled;
+      id;
+      index_method;
+      indexing_options;
+      last_activity;
+      max_num_results;
+      metadata;
+      modified_at;
+      modified_by;
+      namespace;
+      paused;
+      public_endpoint_id;
+      public_endpoint_params;
+      reranking;
+      reranking_model;
+      retrieval_options;
+      rewrite_model;
+      rewrite_query;
+      score_threshold;
+      source;
+      source_params;
+      status;
+      summarization;
+      summarization_model;
+      sync_interval;
+      system_prompt_ai_search;
+      system_prompt_index_summarization;
+      system_prompt_rewrite_query;
+      token_id;
+      type_;
+    }
 end
 
 module List_order_by_direction = struct
@@ -1051,6 +1179,8 @@ module Create_body_custom_metadata_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.field_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_type ~field_name () = { data_type; field_name }
 end
 
 module Create_body_fusion_method = struct
@@ -1075,6 +1205,8 @@ module Create_body_index_method = struct
     |> Jsont.Object.mem "vector" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.vector)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~keyword ~vector () = { keyword; vector }
 end
 
 module Create_body_indexing_options_keyword_tokenizer = struct
@@ -1117,6 +1249,9 @@ module Create_body_indexing_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.use_ocr)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?file_summary ?keyword_tokenizer ?use_ocr () =
+    { file_summary; keyword_tokenizer; use_ocr }
 end
 
 module Create_body_metadata = struct
@@ -1147,6 +1282,10 @@ module Create_body_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.worker_domain)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_from_aisearch_wizard ?created_from_emdash_plugin
+      ?worker_domain () =
+    { created_from_aisearch_wizard; created_from_emdash_plugin; worker_domain }
 end
 
 module Create_body_public_endpoint_params_chat_completions_endpoint = struct
@@ -1160,6 +1299,8 @@ module Create_body_public_endpoint_params_chat_completions_endpoint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disabled () = { disabled }
 end
 
 module Create_body_public_endpoint_params_mcp = struct
@@ -1175,6 +1316,8 @@ module Create_body_public_endpoint_params_mcp = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?disabled () = { description; disabled }
 end
 
 module Create_body_public_endpoint_params_rate_limit = struct
@@ -1199,6 +1342,9 @@ module Create_body_public_endpoint_params_rate_limit = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.technique)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?period_ms ?requests ?technique () =
+    { period_ms; requests; technique }
 end
 
 module Create_body_public_endpoint_params_search_endpoint = struct
@@ -1211,6 +1357,8 @@ module Create_body_public_endpoint_params_search_endpoint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disabled () = { disabled }
 end
 
 module Create_body_public_endpoint_params = struct
@@ -1281,6 +1429,19 @@ module Create_body_public_endpoint_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorized_hosts ?chat_completions_endpoint ?custom_domains
+      ?default_domain_enabled ?enabled ?mcp ?rate_limit ?search_endpoint () =
+    {
+      authorized_hosts;
+      chat_completions_endpoint;
+      custom_domains;
+      default_domain_enabled;
+      enabled;
+      mcp;
+      rate_limit;
+      search_endpoint;
+    }
 end
 
 module Create_body_retrieval_options_boost_by_item_direction = struct
@@ -1322,6 +1483,8 @@ module Create_body_retrieval_options_boost_by_item = struct
     |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?direction ~field () = { direction; field }
 end
 
 module Create_body_retrieval_options_keyword_match_mode = struct
@@ -1355,6 +1518,8 @@ module Create_body_retrieval_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keyword_match_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?boost_by ?keyword_match_mode () = { boost_by; keyword_match_mode }
 end
 
 module Create_body_source_params_d1_template = struct
@@ -1395,6 +1560,8 @@ module Create_body_source_params_d1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.template)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~query ?template () = { query; template }
 end
 
 module Create_body_source_params_web_crawler_discover_options_source = struct
@@ -1463,6 +1630,17 @@ module Create_body_source_params_web_crawler_discover_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?depth ?include_external_links ?include_subdomains ?limit ?max_age
+      ?source () =
+    {
+      depth;
+      include_external_links;
+      include_subdomains;
+      limit;
+      max_age;
+      source;
+    }
 end
 
 module
@@ -1510,6 +1688,8 @@ struct
     |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~path ~selector () = { path; selector }
 end
 
 module Create_body_source_params_web_crawler_parse_options = struct
@@ -1575,6 +1755,17 @@ module Create_body_source_params_web_crawler_parse_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.use_browser_rendering)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?browser_rendering_wait_until ?content_selector ?include_headers
+      ?include_images ?specific_sitemaps ?use_browser_rendering () =
+    {
+      browser_rendering_wait_until;
+      content_selector;
+      include_headers;
+      include_images;
+      specific_sitemaps;
+      use_browser_rendering;
+    }
 end
 
 module Create_body_source_params_web_crawler_parse_type = struct
@@ -1622,6 +1813,9 @@ module Create_body_source_params_web_crawler = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parse_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?discover_options ?parse_options ?parse_type () =
+    { discover_options; parse_options; parse_type }
 end
 
 module Create_body_source_params = struct
@@ -1667,6 +1861,10 @@ module Create_body_source_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_crawler)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?d1 ?exclude_items ?include_items ?prefix ?r2_jurisdiction
+      ?web_crawler () =
+    { d1; exclude_items; include_items; prefix; r2_jurisdiction; web_crawler }
 end
 
 module Create_body_type = struct
@@ -1881,6 +2079,45 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_gateway_id ?ai_search_model ?cache ?cache_threshold ?cache_ttl
+      ?chunk ?chunk_overlap ?chunk_size ?custom_metadata ?embedding_model
+      ?fusion_method ?hybrid_search_enabled ~id ?index_method ?indexing_options
+      ?max_num_results ?metadata ?public_endpoint_params ?reranking
+      ?reranking_model ?retrieval_options ?rewrite_model ?rewrite_query
+      ?score_threshold ?source ?source_params ?sync_interval ?token_id ?type_ ()
+      =
+    {
+      ai_gateway_id;
+      ai_search_model;
+      cache;
+      cache_threshold;
+      cache_ttl;
+      chunk;
+      chunk_overlap;
+      chunk_size;
+      custom_metadata;
+      embedding_model;
+      fusion_method;
+      hybrid_search_enabled;
+      id;
+      index_method;
+      indexing_options;
+      max_num_results;
+      metadata;
+      public_endpoint_params;
+      reranking;
+      reranking_model;
+      retrieval_options;
+      rewrite_model;
+      rewrite_query;
+      score_threshold;
+      source;
+      source_params;
+      sync_interval;
+      token_id;
+      type_;
+    }
 end
 
 module Create_result = struct
@@ -2135,7 +2372,60 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_gateway_id ?ai_search_model ?cache ?cache_threshold ?cache_ttl
+      ?chunk_overlap ?chunk_size ?(created_at = "") ?created_by ?custom_metadata
+      ?embedding_model ?enable ?engine_version ?fusion_method
+      ?hybrid_search_enabled ~id ?index_method ?indexing_options ?last_activity
+      ?max_num_results ?metadata ?(modified_at = "") ?modified_by ?namespace
+      ?paused ?public_endpoint_id ?public_endpoint_params ?reranking
+      ?reranking_model ?retrieval_options ?rewrite_model ?rewrite_query
+      ?score_threshold ?source ?source_params ?status ?sync_interval ?token_id
+      ?type_ () =
+    {
+      ai_gateway_id;
+      ai_search_model;
+      cache;
+      cache_threshold;
+      cache_ttl;
+      chunk_overlap;
+      chunk_size;
+      created_at;
+      created_by;
+      custom_metadata;
+      embedding_model;
+      enable;
+      engine_version;
+      fusion_method;
+      hybrid_search_enabled;
+      id;
+      index_method;
+      indexing_options;
+      last_activity;
+      max_num_results;
+      metadata;
+      modified_at;
+      modified_by;
+      namespace;
+      paused;
+      public_endpoint_id;
+      public_endpoint_params;
+      reranking;
+      reranking_model;
+      retrieval_options;
+      rewrite_model;
+      rewrite_query;
+      score_threshold;
+      source;
+      source_params;
+      status;
+      sync_interval;
+      token_id;
+      type_;
+    }
 end
+
+module Get_result = Create_result
 
 module Update_body_source_params_d1_template = struct
   type t = Labelled | Content_only | Key_value | Json | Other of string
@@ -2176,6 +2466,8 @@ module Update_body_source_params_d1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.template)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?query ?template () = { query; template }
 end
 
 module Update_body_source_params = struct
@@ -2221,6 +2513,10 @@ module Update_body_source_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_crawler)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?d1 ?exclude_items ?include_items ?prefix ?r2_jurisdiction
+      ?web_crawler () =
+    { d1; exclude_items; include_items; prefix; r2_jurisdiction; web_crawler }
 end
 
 module Update_body = struct
@@ -2436,7 +2732,53 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_gateway_id ?ai_search_model ?cache ?cache_threshold ?cache_ttl
+      ?chunk ?chunk_overlap ?chunk_size ?custom_metadata ?embedding_model
+      ?fusion_method ?index_method ?indexing_options ?max_num_results ?metadata
+      ?paused ?public_endpoint_params ?reranking ?reranking_model
+      ?retrieval_options ?rewrite_model ?rewrite_query ?score_threshold ?source
+      ?source_params ?summarization ?summarization_model ?sync_interval
+      ?system_prompt_ai_search ?system_prompt_index_summarization
+      ?system_prompt_rewrite_query ?token_id () =
+    {
+      ai_gateway_id;
+      ai_search_model;
+      cache;
+      cache_threshold;
+      cache_ttl;
+      chunk;
+      chunk_overlap;
+      chunk_size;
+      custom_metadata;
+      embedding_model;
+      fusion_method;
+      index_method;
+      indexing_options;
+      max_num_results;
+      metadata;
+      paused;
+      public_endpoint_params;
+      reranking;
+      reranking_model;
+      retrieval_options;
+      rewrite_model;
+      rewrite_query;
+      score_threshold;
+      source;
+      source_params;
+      summarization;
+      summarization_model;
+      sync_interval;
+      system_prompt_ai_search;
+      system_prompt_index_summarization;
+      system_prompt_rewrite_query;
+      token_id;
+    }
 end
+
+module Update_result = Create_result
+module Delete_result = Create_result
 
 module Chat_completions_body_ai_search_options_cache_cache_threshold = struct
   type t =
@@ -2485,6 +2827,8 @@ module Chat_completions_body_ai_search_options_cache = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache_threshold ?enabled () = { cache_threshold; enabled }
 end
 
 module Chat_completions_body_ai_search_options_custom_metadata_value = struct
@@ -2539,6 +2883,9 @@ module Chat_completions_body_ai_search_options_query_rewrite = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rewrite_prompt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?model ?rewrite_prompt () =
+    { enabled; model; rewrite_prompt }
 end
 
 module Chat_completions_body_ai_search_options_reranking = struct
@@ -2561,6 +2908,9 @@ module Chat_completions_body_ai_search_options_reranking = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.model)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?match_threshold ?model () =
+    { enabled; match_threshold; model }
 end
 
 module Chat_completions_body_ai_search_options_retrieval_boost_by_item_direction =
@@ -2610,6 +2960,8 @@ module Chat_completions_body_ai_search_options_retrieval_boost_by_item = struct
     |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?direction ~field () = { direction; field }
 end
 
 module Chat_completions_body_ai_search_options_retrieval_keyword_match_mode =
@@ -2728,6 +3080,21 @@ module Chat_completions_body_ai_search_options_retrieval = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.return_on_failure)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?boost_by ?context_expansion ?filters ?fusion_method
+      ?keyword_match_mode ?match_threshold ?max_num_results ?retrieval_type
+      ?return_on_failure () =
+    {
+      boost_by;
+      context_expansion;
+      filters;
+      fusion_method;
+      keyword_match_mode;
+      match_threshold;
+      max_num_results;
+      retrieval_type;
+      return_on_failure;
+    }
 end
 
 module Chat_completions_body_ai_search_options = struct
@@ -2772,6 +3139,9 @@ module Chat_completions_body_ai_search_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache ?custom_metadata ?query_rewrite ?reranking ?retrieval () =
+    { cache; custom_metadata; query_rewrite; reranking; retrieval }
 end
 
 module Chat_completions_body_messages_item_content_2_item_Text = struct
@@ -2784,6 +3154,8 @@ module Chat_completions_body_messages_item_content_2_item_Text = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~text () = { text }
 end
 
 module Chat_completions_body_messages_item_content_2_item_Image_url_image_url =
@@ -2798,6 +3170,8 @@ struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url () = { url }
 end
 
 module Chat_completions_body_messages_item_content_2_item_Image_url = struct
@@ -2814,6 +3188,8 @@ module Chat_completions_body_messages_item_content_2_item_Image_url = struct
          Chat_completions_body_messages_item_content_2_item_Image_url_image_url
          .jsont ~enc:(fun (r : t) -> r.image_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~image_url () = { image_url }
 end
 
 module Chat_completions_body_messages_item_content_2_item_File_file = struct
@@ -2836,6 +3212,8 @@ module Chat_completions_body_messages_item_content_2_item_File_file = struct
     |> Jsont.Object.mem "filename" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?file_data ?file_id ~filename () = { file_data; file_id; filename }
 end
 
 module Chat_completions_body_messages_item_content_2_item_File = struct
@@ -2851,6 +3229,8 @@ module Chat_completions_body_messages_item_content_2_item_File = struct
          Chat_completions_body_messages_item_content_2_item_File_file.jsont
          ~enc:(fun (r : t) -> r.file)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~file () = { file }
 end
 
 module Chat_completions_body_messages_item_content_2_item = struct
@@ -2910,6 +3290,8 @@ module Chat_completions_body_messages_item_content_2_item = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Chat_completions_body_messages_item_content = struct
@@ -2985,6 +3367,8 @@ module Chat_completions_body_messages_item = struct
     |> Jsont.Object.mem "role" Chat_completions_body_messages_item_role.jsont
          ~enc:(fun (r : t) -> r.role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ~role () = { content; role }
 end
 
 module Chat_completions_body = struct
@@ -3015,6 +3399,9 @@ module Chat_completions_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stream)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_search_options ~messages ?model ?stream () =
+    { ai_search_options; messages; model; stream }
 end
 
 module Chat_completions_response_choices_item_message = struct
@@ -3032,6 +3419,8 @@ module Chat_completions_response_choices_item_message = struct
     |> Jsont.Object.mem "role" Chat_completions_body_messages_item_role.jsont
          ~enc:(fun (r : t) -> r.role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ~role () = { content; role }
 end
 
 module Chat_completions_response_choices_item = struct
@@ -3050,6 +3439,8 @@ module Chat_completions_response_choices_item = struct
          Chat_completions_response_choices_item_message.jsont
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?index ~message () = { index; message }
 end
 
 module Chat_completions_response_chunks_item_item = struct
@@ -3071,6 +3462,8 @@ module Chat_completions_response_chunks_item_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ?metadata ?timestamp () = { key; metadata; timestamp }
 end
 
 module Chat_completions_response_chunks_item_scoring_details_fusion_method =
@@ -3140,6 +3533,17 @@ module Chat_completions_response_chunks_item_scoring_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vector_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fusion_method ?keyword_rank ?keyword_score ?reranking_score
+      ?vector_rank ?vector_score () =
+    {
+      fusion_method;
+      keyword_rank;
+      keyword_score;
+      reranking_score;
+      vector_rank;
+      vector_score;
+    }
 end
 
 module Chat_completions_response_chunks_item_source_media_type = struct
@@ -3221,6 +3625,20 @@ module Chat_completions_response_chunks_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?item ?media_end_ms ?media_start_ms ~score ?scoring_details
+      ?source_media_type ~text ~type_ () =
+    {
+      id;
+      item;
+      media_end_ms;
+      media_start_ms;
+      score;
+      scoring_details;
+      source_media_type;
+      text;
+      type_;
+    }
 end
 
 module Chat_completions_response = struct
@@ -3256,6 +3674,9 @@ module Chat_completions_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.object_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~choices ~chunks ?id ?model ?object_ () =
+    { choices; chunks; id; model; object_ }
 end
 
 module Search_body = struct
@@ -3281,6 +3702,9 @@ module Search_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ai_search_options ?messages ?query () =
+    { ai_search_options; messages; query }
 end
 
 module Search_result_query_kind = struct
@@ -3325,6 +3749,9 @@ module Search_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search_query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~chunks ~query_kind ?search_query () =
+    { chunks; query_kind; search_query }
 end
 
 module Stats_result_engine_r2 = struct
@@ -3347,6 +3774,9 @@ module Stats_result_engine_r2 = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.payload_size_bytes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~metadata_size_bytes ~object_count ~payload_size_bytes () =
+    { metadata_size_bytes; object_count; payload_size_bytes }
 end
 
 module Stats_result_engine_vectorize = struct
@@ -3360,6 +3790,8 @@ module Stats_result_engine_vectorize = struct
     |> Jsont.Object.mem "vectorsCount" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.vectors_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dimensions ~vectors_count () = { dimensions; vectors_count }
 end
 
 module Stats_result_engine = struct
@@ -3379,6 +3811,8 @@ module Stats_result_engine = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vectorize)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?r2 ?vectorize () = { r2; vectorize }
 end
 
 module Stats_result = struct
@@ -3458,7 +3892,27 @@ module Stats_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.skipped)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completed ?degraded ?engine ?error ?file_embed_errors
+      ?index_source_errors ?last_activity ?outdated ?queued ?running ?skipped ()
+      =
+    {
+      completed;
+      degraded;
+      engine;
+      error;
+      file_embed_errors;
+      index_source_errors;
+      last_activity;
+      outdated;
+      queued;
+      running;
+      skipped;
+    }
 end
+
+module Get_result_2 = Create_result
+module Update_result_2 = Create_result
 
 module Move_body = struct
   type t = { new_namespace : string }
@@ -3469,7 +3923,11 @@ module Move_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.new_namespace)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~new_namespace () = { new_namespace }
 end
+
+module Delete_result_2 = Create_result
 
 module Multi_chat_completions_body_ai_search_options_retrieval = struct
   type t = {
@@ -3553,6 +4011,21 @@ module Multi_chat_completions_body_ai_search_options_retrieval = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.return_on_failure)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?boost_by ?context_expansion ?filters ?fusion_method
+      ?keyword_match_mode ?match_threshold ?max_num_results ?retrieval_type
+      ?return_on_failure () =
+    {
+      boost_by;
+      context_expansion;
+      filters;
+      fusion_method;
+      keyword_match_mode;
+      match_threshold;
+      max_num_results;
+      retrieval_type;
+      return_on_failure;
+    }
 end
 
 module Multi_chat_completions_body_ai_search_options = struct
@@ -3611,6 +4084,17 @@ module Multi_chat_completions_body_ai_search_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache ?custom_metadata ~instance_ids ?query_rewrite ?reranking
+      ?retrieval () =
+    {
+      cache;
+      custom_metadata;
+      instance_ids;
+      query_rewrite;
+      reranking;
+      retrieval;
+    }
 end
 
 module Multi_chat_completions_body = struct
@@ -3640,6 +4124,9 @@ module Multi_chat_completions_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stream)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ai_search_options ~messages ?model ?stream () =
+    { ai_search_options; messages; model; stream }
 end
 
 module Multi_chat_completions_response_chunks_item = struct
@@ -3716,6 +4203,21 @@ module Multi_chat_completions_response_chunks_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~instance_id ?item ?media_end_ms ?media_start_ms ~score
+      ?scoring_details ?source_media_type ~text ~type_ () =
+    {
+      id;
+      instance_id;
+      item;
+      media_end_ms;
+      media_start_ms;
+      score;
+      scoring_details;
+      source_media_type;
+      text;
+      type_;
+    }
 end
 
 module Multi_chat_completions_response_errors_item = struct
@@ -3730,6 +4232,8 @@ module Multi_chat_completions_response_errors_item = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~instance_id ~message () = { instance_id; message }
 end
 
 module Multi_chat_completions_response = struct
@@ -3771,6 +4275,9 @@ module Multi_chat_completions_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.object_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~choices ~chunks ?errors ?id ?model ?object_ () =
+    { choices; chunks; errors; id; model; object_ }
 end
 
 module Multi_search_body_ai_search_options_retrieval = struct
@@ -3854,6 +4361,21 @@ module Multi_search_body_ai_search_options_retrieval = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.return_on_failure)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?boost_by ?context_expansion ?filters ?fusion_method
+      ?keyword_match_mode ?match_threshold ?max_num_results ?retrieval_type
+      ?return_on_failure () =
+    {
+      boost_by;
+      context_expansion;
+      filters;
+      fusion_method;
+      keyword_match_mode;
+      match_threshold;
+      max_num_results;
+      retrieval_type;
+      return_on_failure;
+    }
 end
 
 module Multi_search_body_ai_search_options = struct
@@ -3911,6 +4433,17 @@ module Multi_search_body_ai_search_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache ?custom_metadata ~instance_ids ?query_rewrite ?reranking
+      ?retrieval () =
+    {
+      cache;
+      custom_metadata;
+      instance_ids;
+      query_rewrite;
+      reranking;
+      retrieval;
+    }
 end
 
 module Multi_search_body = struct
@@ -3935,6 +4468,9 @@ module Multi_search_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ai_search_options ?messages ?query () =
+    { ai_search_options; messages; query }
 end
 
 module Multi_search_result = struct
@@ -3965,6 +4501,9 @@ module Multi_search_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search_query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~chunks ?errors ~query_kind ?search_query () =
+    { chunks; errors; query_kind; search_query }
 end
 
 let list_account ~account_id ?page ?per_page ?search ?hostname ?namespace
@@ -4026,7 +4565,7 @@ let get_account ~account_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let update_account ~account_id ~id ~body () =
@@ -4042,7 +4581,7 @@ let update_account ~account_id ~id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete_account ~account_id ~id () =
@@ -4057,10 +4596,10 @@ let delete_account ~account_id ~id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
-let chat_completions_account ~id ~account_id ~body () =
+let chat_completions_account ~account_id ~id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -4074,7 +4613,7 @@ let chat_completions_account ~id ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Chat_completions_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Chat_completions_response.jsont) ()
 
-let search_account ~id ~account_id ~body () =
+let search_account ~account_id ~id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -4091,7 +4630,7 @@ let search_account ~id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Search_result.jsont))
     ()
 
-let stats_account ~id ~account_id () =
+let stats_account ~account_id ~id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -4157,7 +4696,7 @@ let create_account_2 ~account_id ~namespace ~body () =
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let get_account_2 ~account_id ~id ~namespace () =
+let get_account_2 ~account_id ~namespace ~id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -4171,10 +4710,10 @@ let get_account_2 ~account_id ~id ~namespace () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result_2.jsont))
     ()
 
-let update_account_2 ~account_id ~id ~namespace ~body () =
+let update_account_2 ~account_id ~namespace ~id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -4189,7 +4728,7 @@ let update_account_2 ~account_id ~id ~namespace ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result_2.jsont))
     ()
 
 let move ~account_id ~namespace ~id ~body () =
@@ -4209,7 +4748,7 @@ let move ~account_id ~namespace ~id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
 
-let delete_account_2 ~account_id ~id ~namespace () =
+let delete_account_2 ~account_id ~namespace ~id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -4223,10 +4762,10 @@ let delete_account_2 ~account_id ~id ~namespace () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result_2.jsont))
     ()
 
-let chat_completions_account_2 ~id ~account_id ~namespace ~body () =
+let chat_completions_account_2 ~account_id ~namespace ~id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -4242,7 +4781,7 @@ let chat_completions_account_2 ~id ~account_id ~namespace ~body () =
     ~body:(Cloudflare_runtime.Json_body (Chat_completions_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Chat_completions_response.jsont) ()
 
-let purge_cache ~account_id ~id ~namespace () =
+let purge_cache ~account_id ~namespace ~id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -4257,7 +4796,7 @@ let purge_cache ~account_id ~id ~namespace () =
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let search_account_2 ~id ~account_id ~namespace ~body () =
+let search_account_2 ~account_id ~namespace ~id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -4276,7 +4815,7 @@ let search_account_2 ~id ~account_id ~namespace ~body () =
          (Cloudflare_runtime.result_jsont Search_result.jsont))
     ()
 
-let stats_account_2 ~id ~account_id ~namespace () =
+let stats_account_2 ~account_id ~namespace ~id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

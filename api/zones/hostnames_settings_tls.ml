@@ -95,6 +95,9 @@ module Get_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?hostname ?status ?updated_at ?value () =
+    { created_at; hostname; status; updated_at; value }
 end
 
 module Setting_id = struct
@@ -123,6 +126,8 @@ module Update_body = struct
     Jsont.Object.map ~kind:"Update_body" (fun value -> { value })
     |> Jsont.Object.mem "value" Value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Setting_object = struct
@@ -154,6 +159,9 @@ module Setting_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?hostname ?status ?updated_at ?value () =
+    { created_at; hostname; status; updated_at; value }
 end
 
 module Setting_object_delete = struct
@@ -185,6 +193,9 @@ module Setting_object_delete = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?hostname ?status ?updated_at ?value () =
+    { created_at; hostname; status; updated_at; value }
 end
 
 let get ~zone_id ~setting_id ?page ?per_page ?limit ?offset () =

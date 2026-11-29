@@ -37,6 +37,9 @@ Example: [86099]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?estimated_users:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [asns] member of {!List_result.t}. *)
@@ -59,6 +62,20 @@ Example: [ACCESS_ISP]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aka:string ->
+    asn:int ->
+    ?category:List_result_asns_item_category.t ->
+    country:string ->
+    country_name:string ->
+    estimated_users:List_result_asns_item_estimated_users.t ->
+    name:string ->
+    ?org_name:string ->
+    ?website:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -67,6 +84,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : asns:List_result_asns_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the metric to order the ASNs by. *)
@@ -115,6 +135,16 @@ module Botnet_threat_feed_result_ases_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn:int ->
+    country:string ->
+    name:string ->
+    rank:int ->
+    ?rank_change:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Botnet_threat_feed_result.t}. *)
@@ -127,6 +157,9 @@ module Botnet_threat_feed_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?compare_date:string -> date:string -> total:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-botnet_threat_feed}. *)
@@ -138,6 +171,13 @@ module Botnet_threat_feed_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ases:Botnet_threat_feed_result_ases_item.t list ->
+    meta:Botnet_threat_feed_result_meta.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metric to rank ASNs by. *)
@@ -187,6 +227,14 @@ Example: [16710]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?estimated_users:int ->
+    location_alpha2:string ->
+    location_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [estimatedUsers] member of {!Ip_result_asn.t}. *)
@@ -201,6 +249,13 @@ Example: [86099]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?estimated_users:int ->
+    locations:Ip_result_asn_estimated_users_locations_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [related] member of {!Ip_result_asn.t}. *)
@@ -221,6 +276,16 @@ Example: [65345]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aka:string ->
+    asn:int ->
+    ?category:List_result_asns_item_category.t ->
+    ?estimated_users:int ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [asn] member of {!Ip_result.t}. *)
@@ -247,6 +312,22 @@ Example: [RIPE]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aka:string ->
+    asn:int ->
+    ?category:List_result_asns_item_category.t ->
+    country:string ->
+    country_name:string ->
+    estimated_users:Ip_result_asn_estimated_users.t ->
+    name:string ->
+    org_name:string ->
+    related:Ip_result_asn_related_item.t list ->
+    source:string ->
+    website:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ip}. *)
@@ -255,6 +336,9 @@ module Ip_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : asn:Ip_result_asn.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [related] member of {!Get_result_asn.t}. *)
@@ -275,6 +359,16 @@ Example: [65345]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aka:string ->
+    asn:int ->
+    ?category:List_result_asns_item_category.t ->
+    ?estimated_users:int ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [asn] member of {!Get_result.t}. *)
@@ -305,6 +399,23 @@ Example: [RIPE]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aka:string ->
+    asn:int ->
+    ?category:List_result_asns_item_category.t ->
+    ?confidence_level:int ->
+    country:string ->
+    country_name:string ->
+    estimated_users:Ip_result_asn_estimated_users.t ->
+    name:string ->
+    org_name:string ->
+    related:Get_result_asn_related_item.t list ->
+    source:string ->
+    website:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -313,6 +424,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : asn:Get_result_asn.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [as_sets] member of {!As_set_result.t}. *)
@@ -335,6 +449,20 @@ module As_set_result_as_sets_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    as_members_count:int ->
+    as_set_members_count:int ->
+    as_set_upstreams_count:int ->
+    asn_cone_size:int ->
+    ?hierarchical_asn:int ->
+    ?inferred_asn:int ->
+    irr_sources:string list ->
+    name:string ->
+    ?peeringdb_asn:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-as_set}. *)
@@ -347,6 +475,13 @@ module As_set_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    as_sets:As_set_result_as_sets_item.t list ->
+    paths:string list list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Rel_result.t}. *)
@@ -355,6 +490,10 @@ module Rel_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_time:string -> query_time:string -> total_peers:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rels] member of {!Rel_result.t}. *)
@@ -371,6 +510,18 @@ module Rel_result_rels_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asn1:int ->
+    asn1_country:string ->
+    asn1_name:string ->
+    asn2:int ->
+    asn2_country:string ->
+    asn2_name:string ->
+    rel:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-rel}. *)
@@ -379,6 +530,10 @@ module Rel_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Rel_result_meta.t -> rels:Rel_result_rels_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

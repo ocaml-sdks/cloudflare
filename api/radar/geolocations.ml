@@ -55,6 +55,9 @@ module List_result_geolocations_item_parent_parent = struct
          List_result_geolocations_item_parent_parent_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code ~geo_id ~latitude ?locale ~longitude ~name ~type_ () =
+    { code; geo_id; latitude; locale; longitude; name; type_ }
 end
 
 module List_result_geolocations_item_parent = struct
@@ -94,6 +97,9 @@ module List_result_geolocations_item_parent = struct
          List_result_geolocations_item_parent_parent_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code ~geo_id ~latitude ?locale ~longitude ~name ~parent ~type_ () =
+    { code; geo_id; latitude; locale; longitude; name; parent; type_ }
 end
 
 module List_result_geolocations_item = struct
@@ -132,6 +138,9 @@ module List_result_geolocations_item = struct
          List_result_geolocations_item_parent_parent_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code ~geo_id ~latitude ?locale ~longitude ~name ~parent ~type_ () =
+    { code; geo_id; latitude; locale; longitude; name; parent; type_ }
 end
 
 module List_result = struct
@@ -145,6 +154,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.geolocations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~geolocations () = { geolocations }
 end
 
 module List_format = struct
@@ -193,6 +204,9 @@ module Get_result_geolocation = struct
          List_result_geolocations_item_parent_parent_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code ~geo_id ~latitude ?locale ~longitude ~name ~parent ~type_ () =
+    { code; geo_id; latitude; locale; longitude; name; parent; type_ }
 end
 
 module Get_result = struct
@@ -203,6 +217,8 @@ module Get_result = struct
     |> Jsont.Object.mem "geolocation" Get_result_geolocation.jsont
          ~enc:(fun (r : t) -> r.geolocation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~geolocation () = { geolocation }
 end
 
 let list ?limit ?offset ?geo_id ?location ?format () =

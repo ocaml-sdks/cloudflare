@@ -19,6 +19,9 @@ Example: []. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?suspected_malware_family:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Application that the hostname belongs to. *)
@@ -30,6 +33,9 @@ module Application : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:int -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Current content categories. *)
@@ -42,6 +48,9 @@ module Content_categories_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:int -> ?name:string -> ?super_category_id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [inherited_content_categories] member of {!Domain.t}. *)
@@ -54,6 +63,9 @@ module Category_with_super_category_id : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:int -> ?name:string -> ?super_category_id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [resolves_to_refs] member of {!Domain.t}. *)
@@ -71,6 +83,9 @@ Example: [192.0.2.0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -104,6 +119,22 @@ module Domain : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?additional_information:Additional_information.t ->
+    ?application:Application.t ->
+    ?content_categories:Content_categories_item.t list ->
+    ?domain:string ->
+    ?inherited_content_categories:Category_with_super_category_id.t list ->
+    ?inherited_from:string ->
+    ?inherited_risk_types:Category_with_super_category_id.t list ->
+    ?popularity_rank:int ->
+    ?resolves_to_refs:Resolves_to_ref.t list ->
+    ?risk_score:float ->
+    ?risk_types:Category_with_super_category_id.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

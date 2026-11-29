@@ -43,6 +43,10 @@ module Rego_metadata = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_at = "") ~data ?(id = "") ~import_path ~name
+      ?(updated_at = "") () =
+    { created_at; data; id; import_path; name; updated_at }
 end
 
 module List_order = struct
@@ -87,6 +91,8 @@ module Rego_metadata_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~import_path ~name () = { data; import_path; name }
 end
 
 module Deleted_result = struct
@@ -97,6 +103,8 @@ module Deleted_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?cursor ?per_page ?order ?direction ?name ?import_path () =

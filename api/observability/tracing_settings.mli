@@ -43,6 +43,17 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    destinations:string list ->
+    enabled:bool ->
+    forward_context:bool ->
+    persist:bool ->
+    propagation_policy:Get_result_propagation_policy.t ->
+    sampling_ratio:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -63,7 +74,24 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destinations:string list ->
+    ?enabled:bool ->
+    ?forward_context:bool ->
+    ?persist:bool ->
+    ?propagation_policy:Get_result_propagation_policy.t ->
+    ?sampling_ratio:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Get_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -84,7 +112,7 @@ val update :
   zone_id:string ->
   body:Update_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update zone tracing settings.
 
 Update the zone-level Cloudflare Traces settings.
@@ -97,7 +125,7 @@ Update the zone-level Cloudflare Traces settings.
 
 @param body Update zone tracing settings *)
 
-val delete : zone_id:string -> unit -> Get_result.t Cloudflare_runtime.op
+val delete : zone_id:string -> unit -> Delete_result.t Cloudflare_runtime.op
 (** Reset zone tracing settings.
 
 Reset the zone-level Cloudflare Traces settings to their defaults while preserving the sampling rules.

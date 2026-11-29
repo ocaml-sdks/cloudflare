@@ -14,6 +14,8 @@ module Tag_key_summary = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~values () = { key; values }
 end
 
 let get ~account_id ?cursor () =

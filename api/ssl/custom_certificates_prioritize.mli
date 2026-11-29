@@ -23,6 +23,9 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?priority:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -37,6 +40,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificates:Update_body_certificates_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. *)
@@ -81,6 +87,9 @@ module Geo_restrictions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?label:Geo_restrictions_label.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of the Keyless SSL. *)
@@ -115,6 +124,9 @@ Example: [7365377a-85a4-4390-9480-531ef7dc7a3c]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : private_ip:string -> vnet_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [keyless_server] member of {!Custom_certificate.t}. *)
@@ -161,6 +173,21 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_on:string ->
+    ?enabled:bool ->
+    host:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?permissions:string list ->
+    port:float ->
+    status:Status_2.t ->
+    ?tunnel:Keyless_tunnel.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of the zone's custom SSL. *)
@@ -248,6 +275,26 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bundle_method:Bundle_method.t ->
+    ?custom_csr_id:string ->
+    ?expires_on:string ->
+    ?geo_restrictions:Geo_restrictions.t ->
+    ?hosts:string list ->
+    ?id:string ->
+    ?issuer:string ->
+    ?keyless_server:Keyless_certificate.t ->
+    ?modified_on:string ->
+    ?policy_restrictions:string ->
+    ?priority:float ->
+    ?signature:string ->
+    ?status:Status.t ->
+    ?uploaded_on:string ->
+    zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

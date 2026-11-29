@@ -38,6 +38,16 @@ module Bgp_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.md5_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~customer_asn ?export_filter_id ?extra_prefixes ?import_filter_id
+      ?md5_key () =
+    {
+      customer_asn;
+      export_filter_id;
+      extra_prefixes;
+      import_filter_id;
+      md5_key;
+    }
 end
 
 module Bgp_status_with_state_state = struct
@@ -118,6 +128,19 @@ module Bgp_status_with_state = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bgp_state ?cf_speaker_ip ?cf_speaker_port ?customer_speaker_ip
+      ?customer_speaker_port ~state ~tcp_established ~updated_at () =
+    {
+      bgp_state;
+      cf_speaker_ip;
+      cf_speaker_port;
+      customer_speaker_ip;
+      customer_speaker_port;
+      state;
+      tcp_established;
+      updated_at;
+    }
 end
 
 module Custom_remote_identities = struct
@@ -130,6 +153,8 @@ module Custom_remote_identities = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fqdn_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fqdn_id () = { fqdn_id }
 end
 
 module Tunnel_health_check_rate = struct
@@ -165,6 +190,8 @@ module Health_check_target = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saved)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?effective ?saved () = { effective; saved }
 end
 
 module Tunnel_health_check_target = struct
@@ -261,6 +288,9 @@ module Tunnel_health_check = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.direction)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?rate ?target ?type_ ?direction () =
+    { enabled; rate; target; type_; direction }
 end
 
 module Psk_metadata = struct
@@ -273,6 +303,8 @@ module Psk_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_generated_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?last_generated_on () = { last_generated_on }
 end
 
 module Ipsec_tunnel = struct
@@ -387,6 +419,31 @@ module Ipsec_tunnel = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.replay_protection)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_null_cipher ?automatic_return_routing ?bgp ?bgp_status
+      ~cloudflare_endpoint ?created_on ?custom_remote_identities
+      ?customer_endpoint ?description ?health_check ?(id = "")
+      ~interface_address ?interface_address6 ?modified_on ~name ?psk_metadata
+      ?replay_protection () =
+    {
+      allow_null_cipher;
+      automatic_return_routing;
+      bgp;
+      bgp_status;
+      cloudflare_endpoint;
+      created_on;
+      custom_remote_identities;
+      customer_endpoint;
+      description;
+      health_check;
+      id;
+      interface_address;
+      interface_address6;
+      modified_on;
+      name;
+      psk_metadata;
+      replay_protection;
+    }
 end
 
 module List_result = struct
@@ -400,6 +457,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ipsec_tunnels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ipsec_tunnels () = { ipsec_tunnels }
 end
 
 module Ipsec_tunnel_add_request = struct
@@ -485,6 +544,24 @@ module Ipsec_tunnel_add_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.replay_protection)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automatic_return_routing ?bgp ~cloudflare_endpoint
+      ?custom_remote_identities ?customer_endpoint ?description ?health_check
+      ~interface_address ?interface_address6 ~name ?psk ?replay_protection () =
+    {
+      automatic_return_routing;
+      bgp;
+      cloudflare_endpoint;
+      custom_remote_identities;
+      customer_endpoint;
+      description;
+      health_check;
+      interface_address;
+      interface_address6;
+      name;
+      psk;
+      replay_protection;
+    }
 end
 
 module Bulk_update_result = struct
@@ -505,6 +582,9 @@ module Bulk_update_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_ipsec_tunnels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified ?modified_ipsec_tunnels () =
+    { modified; modified_ipsec_tunnels }
 end
 
 module Ipsec_tunnel_psk_entry = struct
@@ -517,6 +597,8 @@ module Ipsec_tunnel_psk_entry = struct
     |> Jsont.Object.mem "psk" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.psk)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ~psk () = { id; psk }
 end
 
 module Ipsec_tunnels_psk_request = struct
@@ -530,6 +612,8 @@ module Ipsec_tunnels_psk_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.psks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~psks () = { psks }
 end
 
 module Ipsec_tunnel_applied_psk = struct
@@ -554,6 +638,9 @@ module Ipsec_tunnel_applied_psk = struct
     |> Jsont.Object.mem "psk_metadata" Psk_metadata.jsont ~enc:(fun (r : t) ->
         r.psk_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ipsec_id ?(ipsec_tunnel_id = "") ~psk ~psk_metadata () =
+    { ipsec_id; ipsec_tunnel_id; psk; psk_metadata }
 end
 
 module Psk_set_result = struct
@@ -577,6 +664,9 @@ module Psk_set_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unapplied_psks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?successfully_applied_psks ?unapplied_psks () =
+    { successfully_applied_psks; unapplied_psks }
 end
 
 module Get_result = struct
@@ -588,6 +678,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ipsec_tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ipsec_tunnel () = { ipsec_tunnel }
 end
 
 module Ipsec_tunnel_add_single_request = struct
@@ -673,6 +765,24 @@ module Ipsec_tunnel_add_single_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.replay_protection)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automatic_return_routing ?bgp ~cloudflare_endpoint
+      ?custom_remote_identities ?customer_endpoint ?description ?health_check
+      ~interface_address ?interface_address6 ~name ?psk ?replay_protection () =
+    {
+      automatic_return_routing;
+      bgp;
+      cloudflare_endpoint;
+      custom_remote_identities;
+      customer_endpoint;
+      description;
+      health_check;
+      interface_address;
+      interface_address6;
+      name;
+      psk;
+      replay_protection;
+    }
 end
 
 module Update_result = struct
@@ -693,6 +803,9 @@ module Update_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_ipsec_tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified ?modified_ipsec_tunnel () =
+    { modified; modified_ipsec_tunnel }
 end
 
 module Delete_result = struct
@@ -711,6 +824,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_ipsec_tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deleted ?deleted_ipsec_tunnel () = { deleted; deleted_ipsec_tunnel }
 end
 
 module Psk_generate_result = struct
@@ -734,6 +849,9 @@ module Psk_generate_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.psk_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ipsec_tunnel_id ?psk ?psk_metadata () =
+    { ipsec_tunnel_id; psk; psk_metadata }
 end
 
 let list ~account_id ?x_magic_new_hc_target () =
@@ -819,7 +937,7 @@ let psk_set ~account_id ?validate_only ~body () =
          (Cloudflare_runtime.result_jsont Psk_set_result.jsont))
     ()
 
-let get ~ipsec_tunnel_id ~account_id ?x_magic_new_hc_target () =
+let get ~account_id ~ipsec_tunnel_id ?x_magic_new_hc_target () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -840,7 +958,7 @@ let get ~ipsec_tunnel_id ~account_id ?x_magic_new_hc_target () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~ipsec_tunnel_id ~account_id ?x_magic_new_hc_target ~body () =
+let update ~account_id ~ipsec_tunnel_id ?x_magic_new_hc_target ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -863,7 +981,7 @@ let update ~ipsec_tunnel_id ~account_id ?x_magic_new_hc_target ~body () =
          (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
-let delete ~ipsec_tunnel_id ~account_id ?x_magic_new_hc_target () =
+let delete ~account_id ~ipsec_tunnel_id ?x_magic_new_hc_target () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -884,7 +1002,7 @@ let delete ~ipsec_tunnel_id ~account_id ?x_magic_new_hc_target () =
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
-let psk_generate ~ipsec_tunnel_id ~account_id () =
+let psk_generate ~account_id ~ipsec_tunnel_id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

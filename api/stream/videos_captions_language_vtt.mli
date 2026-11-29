@@ -13,9 +13,9 @@
     Each function describes a request; run it with a transport. *)
 
 val get :
-  language:string ->
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
+  language:string ->
   unit ->
   string Cloudflare_runtime.op
 (** Return WebVTT captions for a provided language.
@@ -26,8 +26,8 @@ Return WebVTT captions for a provided language.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
 
-@param language The language tag in BCP 47 format.
+@param account_id Identifier.
 
 @param identifier A Cloudflare-generated unique identifier for a media item.
 
-@param account_id Identifier. *)
+@param language The language tag in BCP 47 format. *)

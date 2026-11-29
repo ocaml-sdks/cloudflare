@@ -51,6 +51,24 @@ Example: [CI/CD token]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?created_at:string ->
+    ?duration:string ->
+    ?enabled:bool ->
+    ?expires_at:string ->
+    ?id:string ->
+    ?last_seen_at:string ->
+    ?leak_report_url:string ->
+    ?leak_reported_at:string ->
+    ?leak_reporter:string ->
+    ?name:string ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-rotate}. *)
@@ -64,6 +82,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?previous_client_secret_expires_at:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-rotate}. *)
@@ -99,6 +120,20 @@ Example: [CI/CD token]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_secret:string ->
+    ?created_at:string ->
+    ?duration:string ->
+    ?enabled:bool ->
+    ?id:string ->
+    ?name:string ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)
@@ -146,7 +181,21 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_secret_version:float ->
+    ?duration:string ->
+    ?enabled:bool ->
+    name:string ->
+    ?previous_client_secret_expires_at:string ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Create_result = Rotate_result
+(** Response of {!val-create}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -176,6 +225,17 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_secret_version:float ->
+    ?duration:string ->
+    ?enabled:bool ->
+    ?name:string ->
+    ?previous_client_secret_expires_at:string ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -183,8 +243,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val refresh :
-  service_token_id:string ->
   account_id:string ->
+  service_token_id:string ->
   unit ->
   Service_tokens.t Cloudflare_runtime.op
 (** Refresh a service token.
@@ -195,13 +255,13 @@ Refreshes the expiration of a service token.
 
 {b Accepted API token permissions} (at least one required){b :} Individual Access Service Token Admin, Access: Service Tokens Write, Zero Trust Write.
 
-@param service_token_id UUID.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param service_token_id UUID. *)
 
 val rotate :
-  service_token_id:string ->
   account_id:string ->
+  service_token_id:string ->
   body:Rotate_body.t ->
   unit ->
   Rotate_result.t Cloudflare_runtime.op
@@ -211,9 +271,9 @@ Generates a new Client Secret for a service token and revokes the old one.
 
 {b Request:} [POST /accounts/{account_id}/access/service_tokens/{service_token_id}/rotate]
 
-@param service_token_id UUID.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param service_token_id UUID. *)
 
 val list :
   account_or_zone:List_account_or_zone.t ->
@@ -247,7 +307,7 @@ val create :
   account_or_zone_id:string ->
   body:Create_body.t ->
   unit ->
-  Rotate_result.t Cloudflare_runtime.op
+  Create_result.t Cloudflare_runtime.op
 (** Create a service token.
 
 Generates a new service token. {b Note:} This is the only time you can get the Client Secret. If you lose the Client Secret, you will have to rotate the Client Secret or create a new service token.
@@ -260,8 +320,8 @@ Generates a new service token. {b Note:} This is the only time you can get the C
 
 val get :
   account_or_zone:List_account_or_zone.t ->
-  service_token_id:string ->
   account_or_zone_id:string ->
+  service_token_id:string ->
   unit ->
   Service_tokens.t Cloudflare_runtime.op
 (** Get a service token.
@@ -272,14 +332,14 @@ Fetches a single service token.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param service_token_id UUID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param service_token_id UUID. *)
 
 val update :
   account_or_zone:List_account_or_zone.t ->
-  service_token_id:string ->
   account_or_zone_id:string ->
+  service_token_id:string ->
   body:Update_body.t ->
   unit ->
   Service_tokens.t Cloudflare_runtime.op
@@ -291,14 +351,14 @@ Updates a configured service token.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param service_token_id UUID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param service_token_id UUID. *)
 
 val delete :
   account_or_zone:List_account_or_zone.t ->
-  service_token_id:string ->
   account_or_zone_id:string ->
+  service_token_id:string ->
   unit ->
   Service_tokens.t Cloudflare_runtime.op
 (** Delete a service token.
@@ -309,6 +369,6 @@ Deletes a service token.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param service_token_id UUID.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param service_token_id UUID. *)

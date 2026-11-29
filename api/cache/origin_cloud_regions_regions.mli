@@ -25,6 +25,9 @@ Example: [us-east-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> upper_tier_colos:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Cloud vendors and their supported regions for origin cloud region mappings. *)
@@ -38,6 +41,13 @@ module Supported_cloud_regions_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    obtained_codes:bool ->
+    vendors:Supported_cloud_region.t list Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

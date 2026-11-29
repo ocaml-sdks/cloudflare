@@ -11,6 +11,8 @@ module List_item_concurrency = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?limit () = { limit }
 end
 
 module List_item_default_retention = struct
@@ -27,6 +29,9 @@ module List_item_default_retention = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error_retention ?success_retention () =
+    { error_retention; success_retention }
 end
 
 module List_item_language = struct
@@ -56,6 +61,8 @@ module List_item_limits = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.steps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?steps () = { steps }
 end
 
 module List_item = struct
@@ -127,6 +134,21 @@ module List_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.workflow_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~class_name ?concurrency ~created_on ?default_retention ~has_dag ~id
+      ~language ?limits ~modified_on ~workflow_id () =
+    {
+      class_name;
+      concurrency;
+      created_on;
+      default_retention;
+      has_dag;
+      id;
+      language;
+      limits;
+      modified_on;
+      workflow_id;
+    }
 end
 
 module Get_result = struct
@@ -198,6 +220,21 @@ module Get_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.workflow_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~class_name ?concurrency ~created_on ?default_retention ~has_dag ~id
+      ~language ?limits ~modified_on ~workflow_id () =
+    {
+      class_name;
+      concurrency;
+      created_on;
+      default_retention;
+      has_dag;
+      id;
+      language;
+      limits;
+      modified_on;
+      workflow_id;
+    }
 end
 
 module Dag_result = struct
@@ -231,6 +268,9 @@ module Dag_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.workflow_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~class_name ~created_on ?dag ~id ~modified_on ~workflow_id () =
+    { class_name; created_on; dag; id; modified_on; workflow_id }
 end
 
 module Graph_result_graph_workflow_functions_value = struct
@@ -248,6 +288,8 @@ module Graph_result_graph_workflow_functions_value = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~nodes ~type_ () = { name; nodes; type_ }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_sleep_duration = struct
@@ -297,6 +339,9 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.starts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~duration ~name ?resolves ?starts () =
+    { duration; name; resolves; starts }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_do_config_retries_backoff =
@@ -343,6 +388,8 @@ module Graph_result_graph_workflow_nodes_item_Step_do_config_retries = struct
     |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~backoff ~delay ~limit () = { backoff; delay; limit }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_do_config = struct
@@ -362,6 +409,8 @@ module Graph_result_graph_workflow_nodes_item_Step_do_config = struct
          Graph_result_graph_workflow_nodes_item_Step_sleep_duration.jsont
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~retries ~timeout () = { retries; timeout }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_do = struct
@@ -393,6 +442,9 @@ module Graph_result_graph_workflow_nodes_item_Step_do = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.starts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config ~name ~nodes ?resolves ?starts () =
+    { config; name; nodes; resolves; starts }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options =
@@ -413,6 +465,8 @@ struct
          Graph_result_graph_workflow_nodes_item_Step_sleep_duration.jsont
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~event_type ~timeout () = { event_type; timeout }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload_Object =
@@ -430,6 +484,8 @@ struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.fields)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~fields () = { fields }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload =
@@ -481,6 +537,8 @@ struct
          Jsont.Object.Case.
            [ make case_Unknown; make case_Object; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_wait_for_event = struct
@@ -521,6 +579,9 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.starts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?options ?payload ?resolves ?starts () =
+    { name; options; payload; resolves; starts }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_sleep_until = struct
@@ -547,6 +608,9 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep_until = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?resolves ?starts ~timestamp () =
+    { name; resolves; starts; timestamp }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_runner_options = struct
@@ -576,6 +640,9 @@ module Graph_result_graph_workflow_nodes_item_Step_runner_options = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.outputs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_failure ?command ?image ?instance_size ~outputs () =
+    { allow_failure; command; image; instance_size; outputs }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_runner = struct
@@ -606,6 +673,9 @@ module Graph_result_graph_workflow_nodes_item_Step_runner = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.starts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config ~name ~options ?resolves ?starts () =
+    { config; name; options; resolves; starts }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_dynamic = struct
@@ -639,6 +709,9 @@ module Graph_result_graph_workflow_nodes_item_Step_dynamic = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.starts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?entrypoint ?isolation_key ~name ~nodes ?resolves ?starts () =
+    { entrypoint; isolation_key; name; nodes; resolves; starts }
 end
 
 module Graph_result_graph_workflow_nodes_item_Loop = struct
@@ -652,6 +725,8 @@ module Graph_result_graph_workflow_nodes_item_Loop = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.nodes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~nodes () = { nodes }
 end
 
 module Graph_result_graph_workflow_nodes_item_Parallel_kind = struct
@@ -693,6 +768,8 @@ module Graph_result_graph_workflow_nodes_item_Parallel = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.nodes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kind ~nodes () = { kind; nodes }
 end
 
 module Graph_result_graph_workflow_nodes_item_Try_catch_block = struct
@@ -709,6 +786,8 @@ module Graph_result_graph_workflow_nodes_item_Try_catch_block = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~nodes ~type_ () = { nodes; type_ }
 end
 
 module Graph_result_graph_workflow_nodes_item_Try = struct
@@ -737,6 +816,9 @@ module Graph_result_graph_workflow_nodes_item_Try = struct
             Graph_result_graph_workflow_nodes_item_Try_catch_block.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.try_block)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?catch_block ?finally_block ?try_block () =
+    { catch_block; finally_block; try_block }
 end
 
 module Graph_result_graph_workflow_nodes_item_Block = struct
@@ -750,6 +832,8 @@ module Graph_result_graph_workflow_nodes_item_Block = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.nodes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~nodes () = { nodes }
 end
 
 module Graph_result_graph_workflow_nodes_item_If_branches_item = struct
@@ -766,6 +850,8 @@ module Graph_result_graph_workflow_nodes_item_If_branches_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.nodes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?condition ~nodes () = { condition; nodes }
 end
 
 module Graph_result_graph_workflow_nodes_item_If = struct
@@ -783,6 +869,8 @@ module Graph_result_graph_workflow_nodes_item_If = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.branches)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~branches () = { branches }
 end
 
 module Graph_result_graph_workflow_nodes_item_Switch = struct
@@ -804,6 +892,8 @@ module Graph_result_graph_workflow_nodes_item_Switch = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.discriminant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~branches ~discriminant () = { branches; discriminant }
 end
 
 module Graph_result_graph_workflow_nodes_item_Start = struct
@@ -842,6 +932,9 @@ module Graph_result_graph_workflow_nodes_item_Start = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payload)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~class_name ~functions ~nodes ?payload () =
+    { class_name; functions; nodes; payload }
 end
 
 module Graph_result_graph_workflow_nodes_item_Function_call = struct
@@ -860,6 +953,8 @@ module Graph_result_graph_workflow_nodes_item_Function_call = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.starts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?resolves ?starts () = { name; resolves; starts }
 end
 
 module Graph_result_graph_workflow_nodes_item_Function_def = struct
@@ -875,6 +970,8 @@ module Graph_result_graph_workflow_nodes_item_Function_def = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.nodes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~nodes () = { name; nodes }
 end
 
 module Graph_result_graph_workflow_nodes_item_Break_kind = struct
@@ -905,6 +1002,8 @@ module Graph_result_graph_workflow_nodes_item_Break = struct
          Graph_result_graph_workflow_nodes_item_Break_kind.jsont
          ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kind () = { kind }
 end
 
 module Graph_result_graph_workflow_nodes_item = struct
@@ -1087,6 +1186,8 @@ module Graph_result_graph_workflow_nodes_item = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Graph_result_graph_workflow = struct
@@ -1126,6 +1227,9 @@ module Graph_result_graph_workflow = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payload)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~class_name ~functions ~nodes ?payload () =
+    { class_name; functions; nodes; payload }
 end
 
 module Graph_result_graph = struct
@@ -1139,6 +1243,8 @@ module Graph_result_graph = struct
     |> Jsont.Object.mem "workflow" Graph_result_graph_workflow.jsont
          ~enc:(fun (r : t) -> r.workflow)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~version ~workflow () = { version; workflow }
 end
 
 module Graph_result = struct
@@ -1172,9 +1278,12 @@ module Graph_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.workflow_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~class_name ~created_on ?graph ~id ~modified_on ~workflow_id () =
+    { class_name; created_on; graph; id; modified_on; workflow_id }
 end
 
-let list ~workflow_name ~account_id ?per_page ?page () =
+let list ~account_id ~workflow_name ?per_page ?page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1203,7 +1312,7 @@ let list ~workflow_name ~account_id ?per_page ?page () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
 
-let get ~workflow_name ~version_id ~account_id () =
+let get ~account_id ~workflow_name ~version_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1220,7 +1329,7 @@ let get ~workflow_name ~version_id ~account_id () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let dag ~workflow_name ~version_id ~account_id () =
+let dag ~account_id ~workflow_name ~version_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1238,7 +1347,7 @@ let dag ~workflow_name ~version_id ~account_id () =
          (Cloudflare_runtime.result_jsont Dag_result.jsont))
     ()
 
-let graph ~workflow_name ~version_id ~account_id () =
+let graph ~account_id ~workflow_name ~version_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

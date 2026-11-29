@@ -61,6 +61,17 @@ Example: [2100-01-01T05:20:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cert_id:string ->
+    ?created_at:string ->
+    ?enabled:bool ->
+    ?hostname:string ->
+    ?status:Status_9.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module List_status : sig

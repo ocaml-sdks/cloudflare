@@ -22,6 +22,15 @@ module Browser_extension_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?min_extension_version:string ->
+    team_domain:string ->
+    created_at:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [config] member of {!Create_config_request.t}. *)
@@ -35,6 +44,9 @@ module Browser_extension_config_input : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?min_extension_version:string -> team_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -43,6 +55,9 @@ module Create_config_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : config:Browser_extension_config_input.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -51,6 +66,9 @@ module Update_config_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : config:Browser_extension_config_input.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

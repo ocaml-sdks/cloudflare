@@ -14,6 +14,8 @@ module Custom_scan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payload)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?payload () = { id; payload }
 end
 
 module Create_body_item = struct
@@ -24,6 +26,8 @@ module Create_body_item = struct
     |> Jsont.Object.mem "payload" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.payload)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~payload () = { payload }
 end
 
 module Update_body = struct
@@ -34,6 +38,8 @@ module Update_body = struct
     |> Jsont.Object.mem "payload" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.payload)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~payload () = { payload }
 end
 
 let list ~zone_id () =

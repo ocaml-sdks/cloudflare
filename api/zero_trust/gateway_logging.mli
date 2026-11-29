@@ -23,6 +23,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?log_all:bool -> ?log_blocks:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configure logging settings for each rule type. *)
@@ -38,6 +41,14 @@ module Gateway_account_logging_settings_settings_by_rule_type : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dns:Account_log_options.t ->
+    ?http:Account_log_options.t ->
+    ?l4:Account_log_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -54,6 +65,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?redact_pii:bool ->
+    ?settings_by_rule_type:
+      Gateway_account_logging_settings_settings_by_rule_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

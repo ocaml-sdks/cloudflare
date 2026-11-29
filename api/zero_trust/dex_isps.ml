@@ -26,6 +26,9 @@ module Ip_location = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?city ?country_iso ?state_iso ?zip () =
+    { city; country_iso; state_iso; zip }
 end
 
 module Ip_info = struct
@@ -65,6 +68,9 @@ module Ip_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?address ?asn ?aso ?location ?name ?netmask ?version () =
+    { address; asn; aso; location; name; netmask; version }
 end
 
 module Device_isp = struct
@@ -91,6 +97,9 @@ module Device_isp = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.time_start)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ip ~test_id ~test_result_id ~time_start () =
+    { ip; test_id; test_result_id; time_start }
 end
 
 module Device_isps_response = struct
@@ -103,6 +112,8 @@ module Device_isps_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.isps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~isps () = { isps }
 end
 
 module List_sort_order = struct

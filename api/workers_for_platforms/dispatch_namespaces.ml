@@ -61,6 +61,19 @@ module Namespace_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trusted_workers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_by ?created_on ?modified_by ?modified_on ?namespace_id
+      ?namespace_name ?script_count ?trusted_workers () =
+    {
+      created_by;
+      created_on;
+      modified_by;
+      modified_on;
+      namespace_id;
+      namespace_name;
+      script_count;
+      trusted_workers;
+    }
 end
 
 module Create_body = struct
@@ -76,6 +89,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trusted_workers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?trusted_workers () = { name; trusted_workers }
 end
 
 module Update_body = struct
@@ -91,6 +106,8 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trusted_workers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?trusted_workers () = { name; trusted_workers }
 end
 
 module Edit_body = struct
@@ -106,6 +123,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trusted_workers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?trusted_workers () = { name; trusted_workers }
 end
 
 let list ~account_id () =

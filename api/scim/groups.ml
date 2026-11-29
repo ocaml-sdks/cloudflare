@@ -12,6 +12,8 @@ module Scim_group_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?resource_type () = { resource_type }
 end
 
 module Scim_group_summary = struct
@@ -43,6 +45,9 @@ module Scim_group_summary = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~display_name ?external_id ?(id = "") ?meta ~schemas () =
+    { display_name; external_id; id; meta; schemas }
 end
 
 module Scim_group_list_response = struct
@@ -75,6 +80,9 @@ module Scim_group_list_response = struct
     |> Jsont.Object.mem "totalResults" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~resources ?items_per_page ~schemas ?start_index ~total_results () =
+    { resources; items_per_page; schemas; start_index; total_results }
 end
 
 module Scim_group_create_request = struct
@@ -90,6 +98,8 @@ module Scim_group_create_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.external_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~display_name ?external_id () = { display_name; external_id }
 end
 
 module Scim_group_members_item = struct
@@ -105,6 +115,8 @@ module Scim_group_members_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?display ?value () = { display; value }
 end
 
 module Scim_group = struct
@@ -141,6 +153,9 @@ module Scim_group = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~display_name ?external_id ?(id = "") ?members ?meta ~schemas () =
+    { display_name; external_id; id; members; meta; schemas }
 end
 
 module Scim_group_patch_member_value = struct
@@ -153,6 +168,8 @@ module Scim_group_patch_member_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Scim_group_replace_request = struct
@@ -182,6 +199,9 @@ module Scim_group_replace_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~display_name ?external_id ?members ~schemas () =
+    { display_name; external_id; members; schemas }
 end
 
 module Scim_group_patch_operation_op = struct
@@ -252,6 +272,8 @@ module Scim_group_patch_operation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~op ?path ?value () = { op; path; value }
 end
 
 module Scim_group_patch_op_request = struct
@@ -273,6 +295,8 @@ module Scim_group_patch_op_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operations ~schemas () = { operations; schemas }
 end
 
 let list ~account_id ?start_index ?count ?filter () =

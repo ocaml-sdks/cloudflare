@@ -24,6 +24,8 @@ module Ips = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ipv6_cidrs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?etag ?ipv4_cidrs ?ipv6_cidrs () = { etag; ipv4_cidrs; ipv6_cidrs }
 end
 
 module Ips_jdcloud = struct
@@ -54,6 +56,9 @@ module Ips_jdcloud = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jdcloud_cidrs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?etag ?ipv4_cidrs ?ipv6_cidrs ?jdcloud_cidrs () =
+    { etag; ipv4_cidrs; ipv6_cidrs; jdcloud_cidrs }
 end
 
 module List_result = struct

@@ -21,6 +21,10 @@ Example: [2024-06-15T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset_id:string -> ?event_date:string -> event_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tags] member of {!List_response_indicators_item.t}. *)
@@ -35,6 +39,15 @@ module List_response_indicators_item_tags_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?category_id:string ->
+    ?category_name:string ->
+    ?uuid:string ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [indicators] member of {!List_response.t}. *)
@@ -63,6 +76,21 @@ Example: [AMBER]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?dataset_id:string ->
+    indicator_type:string ->
+    ?related_events:List_response_indicators_item_related_events_item.t list ->
+    ?related_events_has_more:bool ->
+    ?tags:List_response_indicators_item_tags_item.t list ->
+    ?tlp:string ->
+    updated_at:string ->
+    uuid:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [pagination] member of {!List_response.t}. *)
@@ -76,6 +104,15 @@ module List_response_pagination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    page:float ->
+    page_size:float ->
+    total_count:float ->
+    total_pages:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -91,6 +128,15 @@ module List_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?failed_shard_count:float ->
+    indicators:List_response_indicators_item.t list ->
+    pagination:List_response_pagination.t ->
+    ?partial_results:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The indicator field to search on. Allowed: value, indicatorType, uuid. *)
@@ -166,6 +212,14 @@ Example: [contains]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:List_search_item_field.t ->
+    op:List_search_item_op.t ->
+    value:List_search_item_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

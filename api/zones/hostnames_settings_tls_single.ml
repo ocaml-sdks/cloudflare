@@ -95,6 +95,9 @@ module Setting_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?hostname ?status ?updated_at ?value () =
+    { created_at; hostname; status; updated_at; value }
 end
 
 module Setting_id = struct

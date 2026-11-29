@@ -32,6 +32,9 @@ Example: [Private IP address]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ip:string -> ?comment:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The definition of the redirect. *)
@@ -48,6 +51,18 @@ module Item_redirect : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?include_subdomains:bool ->
+    ?preserve_path_suffix:bool ->
+    ?preserve_query_string:bool ->
+    source_url:string ->
+    ?status_code:int ->
+    ?subpath_matching:bool ->
+    target_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Items_update_request_collection_item.t}. *)
@@ -62,6 +77,9 @@ Example: [Private IP address]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : redirect:Item_redirect.t -> ?comment:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Item_hostname : sig
@@ -75,6 +93,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?exclude_exact_hostname:bool -> url_hostname:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Hostnames support ASCII(7) letters from a to z, the digits from 0 to 9, \
@@ -95,6 +116,9 @@ Example: [Private IP address]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : hostname:Item_hostname.t -> ?comment:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Items_update_request_collection_item.t}. *)
@@ -111,6 +135,9 @@ Example: [Private IP address]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : asn:int -> ?comment:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -126,6 +153,12 @@ module Items_update_request_collection_item : sig
   (** JSON codec. *)
 end
 
+module Create_result = List_result
+(** Response of {!val-create}. *)
+
+module Update_result = List_result
+(** Response of {!val-update}. *)
+
 (** Type of the [items] member of {!Delete_body.t}. *)
 module Delete_body_items_item : sig
   type t = {
@@ -137,6 +170,9 @@ Example: [34b12448945f11eaa1b71c4d701ab86e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-delete}. *)
@@ -148,15 +184,24 @@ module Delete_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?items:Delete_body_items_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Delete_result = List_result
+(** Response of {!val-delete}. *)
+
+module Get_result = List_result
+(** Response of {!val-get}. *)
 
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val list :
-  list_id:string ->
   account_id:string ->
+  list_id:string ->
   ?cursor:string ->
   ?per_page:int ->
   ?search:string ->
@@ -172,9 +217,9 @@ Fetches all the items in the list.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param list_id The unique ID of the list.
-
 @param account_id The Account ID for this resource.
+
+@param list_id The unique ID of the list.
 
 @param cursor The pagination cursor. An opaque string token that indicates where to continue when requesting the next/previous set of records. The response provides cursor values under [result_info.cursors]. You should make no assumptions about a cursor's content or length.
 
@@ -183,11 +228,11 @@ Fetches all the items in the list.
 @param search A search query to filter returned items. Its meaning depends on the list type: IP addresses must start with the provided string, hostnames and bulk redirects must contain the string, and ASNs must match the string exactly. *)
 
 val create :
-  list_id:string ->
   account_id:string ->
+  list_id:string ->
   body:Items_update_request_collection_item.t list ->
   unit ->
-  List_result.t Cloudflare_runtime.op
+  Create_result.t Cloudflare_runtime.op
 (** Create list items.
 
 Appends new items to the list.
@@ -202,16 +247,16 @@ There is a limit of 1 pending bulk operation per account. If an outstanding bulk
 
 {b Plans:} business, enterprise, free, pro.
 
-@param list_id The unique ID of the list.
+@param account_id The Account ID for this resource.
 
-@param account_id The Account ID for this resource. *)
+@param list_id The unique ID of the list. *)
 
 val update :
-  list_id:string ->
   account_id:string ->
+  list_id:string ->
   body:Items_update_request_collection_item.t list ->
   unit ->
-  List_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update all list items.
 
 Removes all existing items from the list and adds the provided items to the list.
@@ -226,16 +271,16 @@ There is a limit of 1 pending bulk operation per account. If an outstanding bulk
 
 {b Plans:} business, enterprise, free, pro.
 
-@param list_id The unique ID of the list.
+@param account_id The Account ID for this resource.
 
-@param account_id The Account ID for this resource. *)
+@param list_id The unique ID of the list. *)
 
 val delete :
-  list_id:string ->
   account_id:string ->
+  list_id:string ->
   body:Delete_body.t ->
   unit ->
-  List_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete list items.
 
 Removes one or more items from a list.
@@ -250,16 +295,16 @@ There is a limit of 1 pending bulk operation per account. If an outstanding bulk
 
 {b Plans:} business, enterprise, free, pro.
 
-@param list_id The unique ID of the list.
+@param account_id The Account ID for this resource.
 
-@param account_id The Account ID for this resource. *)
+@param list_id The unique ID of the list. *)
 
 val get :
-  item_id:string ->
-  list_id:string ->
   account_id:string ->
+  list_id:string ->
+  item_id:string ->
   unit ->
-  List_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get a list item.
 
 Fetches a list item in the list.
@@ -270,8 +315,8 @@ Fetches a list item in the list.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param item_id Defines the unique ID of the item in the List.
+@param account_id The Account ID for this resource.
 
 @param list_id The unique ID of the list.
 
-@param account_id The Account ID for this resource. *)
+@param item_id Defines the unique ID of the item in the List. *)

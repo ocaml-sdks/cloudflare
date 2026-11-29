@@ -51,6 +51,20 @@ Example: [aabbccdd11223344aabbccdd11223344]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?dkim_selector:string ->
+    ?drop_suppressed_recipients:bool ->
+    ?enabled:bool ->
+    ?modified:string ->
+    name:string ->
+    ?preview_enabled:bool ->
+    ?return_path_domain:string ->
+    ?tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -64,6 +78,9 @@ Example: [sub.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Error code identifying the type of issue. [dkim.conflict] is reported whenever 2+ TXT records exist at the DKIM selector, even if one matches the canonical Cloudflare content — multi-record DKIM can permerror at recipient verification regardless of which entry is correct. [domainkey.delegated] indicates that [_domainkey.<subdomain>] has NS records in the Cloudflare zone, creating a zone cut that shadows the DKIM TXT record we publish; the customer must remove the NS delegation for DKIM to verify. [dmarc.incompatible] indicates that a wildcard sending row no longer satisfies its DMARC safety requirements, such as relaxed alignment, a valid governing policy, and the organizational-domain constraint. The customer must correct the zone or policy configuration manually; DNS Fix cannot resolve this error. [sending_subdomain.conflict] is reported by preview when an enabled explicit or wildcard sending row would give some senders a different signing identity. *)
@@ -152,6 +169,16 @@ Example: [NS]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    ?name:string ->
+    ?priority:float ->
+    ?ttl:float ->
+    ?type_:Dns_record_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A DNS record, sending-configuration, or policy issue detected during preview, status, or fix. *)
@@ -175,6 +202,16 @@ Example: [*.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    code:Sending_subdomain_config_error_code.t ->
+    ?conflicting_subdomain:string ->
+    ?existing:Dns_record.t ->
+    ?missing:Dns_record.t ->
+    ?multiple:Dns_record.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-preview}. *)
@@ -188,6 +225,13 @@ module Preview_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?errors:Sending_subdomain_config_error.t list ->
+    ?records:Dns_record.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** At least one of [preview_enabled] or [drop_suppressed_recipients] must be provided. A field omitted from the request body is left unchanged. *)
@@ -254,8 +298,8 @@ Returns the DNS records that would be created for a sending subdomain, flags whi
 @param zone_id Identifier. *)
 
 val get :
-  subdomain_id:string ->
   zone_id:string ->
+  subdomain_id:string ->
   unit ->
   Sending_subdomain.t Cloudflare_runtime.op
 (** Get a sending subdomain.
@@ -268,13 +312,13 @@ Gets information for a specific sending subdomain.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param subdomain_id Sending subdomain identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param subdomain_id Sending subdomain identifier. *)
 
 val update :
-  subdomain_id:string ->
   zone_id:string ->
+  subdomain_id:string ->
   body:Update_sending_subdomain_properties.t ->
   unit ->
   Sending_subdomain.t Cloudflare_runtime.op
@@ -288,12 +332,12 @@ Updates the activity-log preview preference for a sending subdomain.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param subdomain_id Sending subdomain identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param subdomain_id Sending subdomain identifier. *)
 
 val delete :
-  subdomain_id:string -> zone_id:string -> unit -> unit Cloudflare_runtime.op
+  zone_id:string -> subdomain_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a sending subdomain.
 
 Disables sending on a subdomain and removes its DNS records. If routing is still active on the subdomain, only sending is disabled.
@@ -304,9 +348,9 @@ Disables sending on a subdomain and removes its DNS records. If routing is still
 
 {b Plans:} business, enterprise, free, pro.
 
-@param subdomain_id Sending subdomain identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param subdomain_id Sending subdomain identifier. *)
 
 (** {1 Subgroups} *)
 

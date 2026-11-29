@@ -51,6 +51,14 @@ module Payload_log_setting : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?masking_level:Payload_log_masking_level.t ->
+    ?public_key:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** DLP account-level settings response. *)
@@ -64,6 +72,14 @@ module Dlp_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ai_context_analysis:bool ->
+    ocr:bool ->
+    payload_logging:Payload_log_setting.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Payload_log_setting_update : sig
@@ -87,6 +103,13 @@ module Payload_log_setting_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?masking_level:Payload_log_masking_level.t ->
+    ?public_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Request model for payload log settings within the DLP settings endpoint. \
@@ -113,6 +136,14 @@ module Dlp_settings_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_context_analysis:bool ->
+    ?ocr:bool ->
+    ?payload_logging:Payload_log_setting_update.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

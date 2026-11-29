@@ -40,6 +40,14 @@ Example: [https://customer-m033z5x00ks6nunl.cloudflarestream.com/ea95132c1573241
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    percent_complete:float ->
+    status:Download_status.t ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An object with download type keys. Each key is optional and only present if that download type has been created. *)
@@ -53,15 +61,21 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?audio:Downloads.t -> ?default:Downloads.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Create_result = List_result
+(** Response of {!val-create}. *)
 
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val list :
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** List downloads.
@@ -72,27 +86,27 @@ Lists the downloads created for a video.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
 
-@param identifier A Cloudflare-generated unique identifier for a media item.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
 
 val create :
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
   unit ->
-  List_result.t Cloudflare_runtime.op
+  Create_result.t Cloudflare_runtime.op
 (** Create downloads.
 
 Creates a download for a video when a video is ready to view. Use [/downloads/{download_type}] instead for type-specific downloads. Available types are [default] and [audio].
 
 {b Request:} [POST /accounts/{account_id}/stream/{identifier}/downloads]
 
-@param identifier A Cloudflare-generated unique identifier for a media item.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
 
 val delete :
-  identifier:string -> account_id:string -> unit -> string Cloudflare_runtime.op
+  account_id:string -> identifier:string -> unit -> string Cloudflare_runtime.op
 (** Delete downloads.
 
 Delete the downloads for a video. Use [/downloads/{download_type}] instead for type-specific downloads. Available types are [default] and [audio].
@@ -101,6 +115,6 @@ Delete the downloads for a video. Use [/downloads/{download_type}] instead for t
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
-@param identifier A Cloudflare-generated unique identifier for a media item.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param identifier A Cloudflare-generated unique identifier for a media item. *)

@@ -50,6 +50,10 @@ module Tenant_structure = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~application ?(created_at = "") ?(id = "") ?import_path ~name
+      ?(updated_at = "") () =
+    { application; created_at; id; import_path; name; updated_at }
 end
 
 module List_order = struct
@@ -118,6 +122,9 @@ module Create_tenant_structure_input_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~application ?import_path ~name () =
+    { application; import_path; name }
 end
 
 module Update_tenant_structure_input_body_application = struct
@@ -157,6 +164,9 @@ module Update_tenant_structure_input_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~application ?import_path ~name () =
+    { application; import_path; name }
 end
 
 module Deleted_result = struct
@@ -167,6 +177,8 @@ module Deleted_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?cursor ?per_page ?order ?direction ?name ?import_path () =

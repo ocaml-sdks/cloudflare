@@ -11,6 +11,9 @@ module Alarm_event_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : scheduled_time:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Connect_event_info : sig
@@ -34,6 +37,9 @@ module Email_event_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mail_from:string -> rcpt_to:string -> raw_size:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Fetch_event_info_response : sig
@@ -41,6 +47,9 @@ module Fetch_event_info_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Fetch_event_info : sig
@@ -51,6 +60,10 @@ module Fetch_event_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?response:Fetch_event_info_response.t -> request:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Hibernatable_web_socket_event_info_close : sig
@@ -58,6 +71,10 @@ module Hibernatable_web_socket_event_info_close : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    web_socket_event_type:string -> code:float -> was_clean:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Hibernatable_web_socket_event_info_error : sig
@@ -65,6 +82,9 @@ module Hibernatable_web_socket_event_info_error : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : web_socket_event_type:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Hibernatable_web_socket_event_info_message : sig
@@ -72,6 +92,9 @@ module Hibernatable_web_socket_event_info_message : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : web_socket_event_type:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Hibernatable_web_socket_event_info_get_web_socket_event : sig
@@ -96,6 +119,13 @@ module Hibernatable_web_socket_event_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    get_web_socket_event:
+      Hibernatable_web_socket_event_info_get_web_socket_event.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Js_rpc_event_info : sig
@@ -103,6 +133,9 @@ module Js_rpc_event_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : rpc_method:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module On_hibernate_event_info : sig
@@ -110,6 +143,9 @@ module On_hibernate_event_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : reason:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Queue_event_info : sig
@@ -117,6 +153,9 @@ module Queue_event_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : queue:string -> batch_size:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Scheduled_event_info : sig
@@ -124,6 +163,9 @@ module Scheduled_event_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : scheduled_time:float -> cron:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Tail_event_info_tail_item : sig
@@ -131,6 +173,9 @@ module Tail_event_info_tail_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?script_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Tail_event_info : sig
@@ -138,6 +183,9 @@ module Tail_event_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : consumed_events:Tail_event_info_tail_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Trace_item_event : sig
@@ -164,6 +212,9 @@ module Trace_log_error_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> message:string -> ?stack:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Trace_log : sig
@@ -176,6 +227,15 @@ module Trace_log : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    timestamp:float ->
+    level:string ->
+    message:Jsont.json ->
+    ?error_info:Trace_log_error_info.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Trace_exception : sig
@@ -188,6 +248,15 @@ module Trace_exception : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    timestamp:float ->
+    message:string ->
+    name:string ->
+    ?stack:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Trace_diagnostic_channel_event : sig
@@ -195,6 +264,10 @@ module Trace_diagnostic_channel_event : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    timestamp:float -> channel:string -> message:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Script_version : sig
@@ -202,6 +275,9 @@ module Script_version : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?tag:string -> ?message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Trace_item_tail_attributes_value : sig
@@ -220,6 +296,9 @@ module Trace_preview_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> slug:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 [TraceItem]} *)

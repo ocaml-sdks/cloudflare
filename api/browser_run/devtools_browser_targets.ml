@@ -10,6 +10,8 @@ module Activate_response = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
 end
 
 module Close_response = struct
@@ -20,6 +22,8 @@ module Close_response = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message () = { message }
 end
 
 module List_response_item = struct
@@ -72,6 +76,18 @@ module List_response_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_socket_debugger_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?devtools_frontend_url ~id ?title ~type_ ~url
+      ?web_socket_debugger_url () =
+    {
+      description;
+      devtools_frontend_url;
+      id;
+      title;
+      type_;
+      url;
+      web_socket_debugger_url;
+    }
 end
 
 module Get_response = struct
@@ -124,9 +140,23 @@ module Get_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_socket_debugger_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?devtools_frontend_url ~id ?title ~type_ ~url
+      ?web_socket_debugger_url () =
+    {
+      description;
+      devtools_frontend_url;
+      id;
+      title;
+      type_;
+      url;
+      web_socket_debugger_url;
+    }
 end
 
-let activate ~session_id ~account_id ~target_id () =
+module Create_response = Get_response
+
+let activate ~account_id ~session_id ~target_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -140,7 +170,7 @@ let activate ~session_id ~account_id ~target_id () =
          ])
     ~response:(Cloudflare_runtime.Json Activate_response.jsont) ()
 
-let close ~session_id ~account_id ~target_id () =
+let close ~account_id ~session_id ~target_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -206,4 +236,4 @@ let create ~account_id ~session_id ?url ?live_view_url_expires_in_ms () =
            Cloudflare_runtime.Query.opt "liveViewUrlExpiresInMs"
              Cloudflare_runtime.Query.float live_view_url_expires_in_ms;
          ])
-    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()

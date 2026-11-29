@@ -23,6 +23,9 @@ module Bgp_control = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.md5_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~customer_asn ~extra_prefixes ?md5_key () =
+    { customer_asn; extra_prefixes; md5_key }
 end
 
 module Bgp_mode = struct
@@ -57,6 +60,9 @@ module Magic_settings = struct
     |> Jsont.Object.mem "mtu" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.mtu)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~conduit_name ~description ~mtu () =
+    { conduit_name; description; mtu }
 end
 
 module Cni = struct
@@ -95,6 +101,10 @@ module Cni = struct
     |> Jsont.Object.mem "p2p_ip" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.p2p_ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account ?bgp ?bgp_mode ~cust_ip ~id ~interconnect ~magic ~p2p_ip ()
+      =
+    { account; bgp; bgp_mode; cust_ip; id; interconnect; magic; p2p_ip }
 end
 
 module Cni_list = struct
@@ -110,6 +120,8 @@ module Cni_list = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~items ?next () = { items; next }
 end
 
 module Cni_create = struct
@@ -134,6 +146,9 @@ module Cni_create = struct
     |> Jsont.Object.mem "magic" Magic_settings.jsont ~enc:(fun (r : t) ->
         r.magic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account ?bgp ~interconnect ~magic () =
+    { account; bgp; interconnect; magic }
 end
 
 let list ~account_id ?slot ?tunnel_id ?cursor ?limit () =
@@ -167,7 +182,7 @@ let create ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Cni_create.jsont, body))
     ~response:(Cloudflare_runtime.Json Cni.jsont) ()
 
-let get ~cni ~account_id () =
+let get ~account_id ~cni () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -179,7 +194,7 @@ let get ~cni ~account_id () =
          ])
     ~response:(Cloudflare_runtime.Json Cni.jsont) ()
 
-let update ~cni ~account_id ~body () =
+let update ~account_id ~cni ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -192,7 +207,7 @@ let update ~cni ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Cni.jsont, body))
     ~response:(Cloudflare_runtime.Json Cni.jsont) ()
 
-let delete ~cni ~account_id () =
+let delete ~account_id ~cni () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

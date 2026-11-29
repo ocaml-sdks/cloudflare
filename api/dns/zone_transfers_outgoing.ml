@@ -56,6 +56,18 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.soa_serial)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?checked_time ?created_time ?id ?last_transferred_time ?name ?peers
+      ?soa_serial () =
+    {
+      checked_time;
+      created_time;
+      id;
+      last_transferred_time;
+      name;
+      peers;
+      soa_serial;
+    }
 end
 
 module Single_request_outgoing = struct
@@ -73,7 +85,12 @@ module Single_request_outgoing = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.peers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ~name ~peers () = { id; name; peers }
 end
+
+module Create_result = Get_result
+module Update_result = Get_result
 
 module Delete_result = struct
   type t = { id : string option }
@@ -84,6 +101,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let get ~zone_id () =
@@ -112,7 +131,7 @@ let create ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Single_request_outgoing.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
 let update ~zone_id ~body () =
@@ -127,7 +146,7 @@ let update ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Single_request_outgoing.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~zone_id () =

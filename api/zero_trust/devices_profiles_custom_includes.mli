@@ -23,6 +23,9 @@ Example: [Include testing domains in the tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_include.t}. *)
@@ -40,6 +43,9 @@ Example: [*.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -68,6 +74,9 @@ Example: [Include testing domains in the tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_include_request.t}. *)
@@ -85,6 +94,9 @@ Example: [*.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -105,8 +117,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  policy_id:string ->
   account_id:string ->
+  policy_id:string ->
   unit ->
   Split_tunnel_include.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Get the Split Tunnel include list for a device settings profile.
@@ -116,8 +128,8 @@ Fetches the list of routes included in the WARP client's tunnel for a specific d
 {b Request:} [GET /accounts/{account_id}/devices/policy/{policy_id}/include] *)
 
 val update :
-  policy_id:string ->
   account_id:string ->
+  policy_id:string ->
   body:Split_tunnel_include_request.t list ->
   unit ->
   Split_tunnel_include.t Cloudflare_runtime.page Cloudflare_runtime.op

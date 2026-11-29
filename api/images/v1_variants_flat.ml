@@ -66,6 +66,8 @@ module Image_variant_options = struct
     |> Jsont.Object.mem "width" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~fit ~height ~metadata ~width () = { fit; height; metadata; width }
 end
 
 module Image_variant_definition = struct
@@ -87,9 +89,12 @@ module Image_variant_definition = struct
     |> Jsont.Object.mem "options" Image_variant_options.jsont
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?never_require_signed_ur_ls ~options () =
+    { id; never_require_signed_ur_ls; options }
 end
 
-let get ~variant_id ~account_id () =
+let get ~account_id ~variant_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

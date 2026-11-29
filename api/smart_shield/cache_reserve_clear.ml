@@ -46,7 +46,12 @@ module Status_result = struct
     |> Jsont.Object.mem "state" Cache_reserve_clear_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?modified_on ?end_ts ~start_ts ~state () =
+    { id; modified_on; end_ts; start_ts; state }
 end
+
+module Clear_result = Status_result
 
 let status ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -73,5 +78,5 @@ let clear ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Status_result.jsont))
+         (Cloudflare_runtime.result_jsont Clear_result.jsont))
     ()

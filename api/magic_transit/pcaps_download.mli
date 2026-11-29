@@ -13,7 +13,7 @@
     Each function describes a request; run it with a transport. *)
 
 val get :
-  pcap_id:string -> account_id:string -> unit -> string Cloudflare_runtime.op
+  account_id:string -> pcap_id:string -> unit -> string Cloudflare_runtime.op
 (** Download Simple PCAP.
 
 Download PCAP information into a file. Response is a binary PCAP file.
@@ -24,6 +24,6 @@ Download PCAP information into a file. Response is a binary PCAP file.
 
 {b Plans:} enterprise.
 
-@param pcap_id Identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param pcap_id Identifier. *)

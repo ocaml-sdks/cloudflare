@@ -44,6 +44,14 @@ Example: [off]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?id:string ->
+    ?value:Smart_shield_settings_get_response_cache_reserve_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [regional_tiered_cache] member of {!Smart_shield_settings_get_response.t}. *)
@@ -65,6 +73,14 @@ Example: [off]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?id:string ->
+    ?value:Smart_shield_settings_get_response_cache_reserve_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the enablement value of Argo Smart Routing. *)
@@ -103,6 +119,14 @@ Example: [off]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?id:string ->
+    ?value:Smart_shield_settings_get_response_smart_routing_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the enablement value of Tiered Cache. *)
@@ -145,6 +169,15 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?value:Smart_shield_settings_get_response_smart_tiered_cache_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The full Smart Shield response from the GET and PATCH operations. *)
@@ -164,6 +197,17 @@ Example: [5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cache_reserve:Smart_shield_settings_get_response_cache_reserve.t ->
+    regional_tiered_cache:
+      Smart_shield_settings_get_response_regional_tiered_cache.t ->
+    smart_routing:Smart_shield_settings_get_response_smart_routing.t ->
+    smart_tiered_cache:Smart_shield_settings_get_response_smart_tiered_cache.t ->
+    healthchecks_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the enablement value of Cache Reserve. *)
@@ -194,6 +238,10 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?value:Smart_shield_settings_patch_body_cache_reserve_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the enablement value of Regional Tiered Cache. *)
@@ -225,6 +273,12 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?value:Smart_shield_settings_patch_body_regional_tiered_cache_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the enablement value of Smart Routing. *)
@@ -255,6 +309,10 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?value:Smart_shield_settings_patch_body_smart_routing_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the enablement value of Smart Tiered Cache. *)
@@ -285,6 +343,12 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?value:Smart_shield_settings_patch_body_smart_tiered_cache_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The patch body for Smart Shield. *)
@@ -300,6 +364,16 @@ module Smart_shield_settings_patch_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cache_reserve:Smart_shield_settings_patch_body_cache_reserve.t ->
+    ?regional_tiered_cache:
+      Smart_shield_settings_patch_body_regional_tiered_cache.t ->
+    ?smart_routing:Smart_shield_settings_patch_body_smart_routing.t ->
+    ?smart_tiered_cache:Smart_shield_settings_patch_body_smart_tiered_cache.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the enablement value of Regional Tiered Cache. *)
@@ -339,6 +413,14 @@ Example: [off]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?id:string ->
+    ?value:Smart_shield_settings_patch_response_regional_tiered_cache_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A consolidated object containing settings from multiple APIs for partial updates. *)
@@ -353,6 +435,16 @@ module Smart_shield_settings_patch_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cache_reserve:Smart_shield_settings_get_response_cache_reserve.t ->
+    regional_tiered_cache:
+      Smart_shield_settings_patch_response_regional_tiered_cache.t ->
+    smart_routing:Smart_shield_settings_get_response_smart_routing.t ->
+    smart_tiered_cache:Smart_shield_settings_get_response_smart_tiered_cache.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

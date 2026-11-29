@@ -8,8 +8,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [addScriptTag] member of {!Create_body_1.t}. *)
-module Create_body_1_add_script_tag_item : sig
+(** Type of the [addScriptTag] member of {!Create_body_with_action_timeout.t}. *)
+module Create_body_with_action_timeout_add_script_tag_item : sig
   type t = {
     content : string option;
     id : string option;
@@ -19,26 +19,36 @@ module Create_body_1_add_script_tag_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string -> ?id:string -> ?type_:string -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [addStyleTag] member of {!Create_body_1.t}. *)
-module Create_body_1_add_style_tag_item : sig
+(** Type of the [addStyleTag] member of {!Create_body_with_action_timeout.t}. *)
+module Create_body_with_action_timeout_add_style_tag_item : sig
   type t = { content : string option; url : string option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?content:string -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provide credentials for HTTP authentication. *)
-module Create_body_1_authenticate : sig
+module Create_body_with_action_timeout_authenticate : sig
   type t = { password : string; username : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : password:string -> username:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [cookies] member of {!Create_body_1.t}. *)
-module Create_body_1_cookies_item : sig
+(** Type of the [cookies] member of {!Create_body_with_action_timeout.t}. *)
+module Create_body_with_action_timeout_cookies_item : sig
   type t = {
     domain : string option;
     expires : float option;
@@ -58,10 +68,29 @@ module Create_body_1_cookies_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?domain:string ->
+    ?expires:float ->
+    ?http_only:bool ->
+    name:string ->
+    ?partition_key:string ->
+    ?path:string ->
+    ?priority:string ->
+    ?same_party:bool ->
+    ?same_site:string ->
+    ?secure:bool ->
+    ?source_port:float ->
+    ?source_scheme:string ->
+    ?url:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [waitUntil] member of {!Create_body_1_goto_options.t}. *)
-module Create_body_1_goto_options_wait_until : sig
+(** Type of the [waitUntil] member of {!Create_body_with_action_timeout_goto_options.t}. *)
+module Create_body_with_action_timeout_goto_options_wait_until : sig
   type t =
     | String of string
     | String_2 of string
@@ -75,20 +104,30 @@ module Create_body_1_goto_options_wait_until : sig
 end
 
 (** Check {{:https://pptr.dev/api/puppeteer.gotooptions} options}. *)
-module Create_body_1_goto_options : sig
+module Create_body_with_action_timeout_goto_options : sig
   type t = {
     referer : string option;
     referrer_policy : string option;
     timeout : float option;
-    wait_until : Create_body_1_goto_options_wait_until.t option;
+    wait_until :
+      Create_body_with_action_timeout_goto_options_wait_until.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?referer:string ->
+    ?referrer_policy:string ->
+    ?timeout:float ->
+    ?wait_until:Create_body_with_action_timeout_goto_options_wait_until.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [custom_ai] member of {!Create_body_1_json_options.t}. *)
-module Create_body_1_json_options_custom_ai_item : sig
+(** Type of the [custom_ai] member of {!Create_body_with_action_timeout_json_options.t}. *)
+module Create_body_with_action_timeout_json_options_custom_ai_item : sig
   type t = {
     authorization : string option;
         (** Authorization token for the AI model: [Bearer <token>]. Not needed for workers-ai models. *)
@@ -98,10 +137,13 @@ module Create_body_1_json_options_custom_ai_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?authorization:string -> model:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [response_format] member of {!Create_body_1_json_options.t}. *)
-module Create_body_1_json_options_response_format : sig
+(** Type of the [response_format] member of {!Create_body_with_action_timeout_json_options.t}. *)
+module Create_body_with_action_timeout_json_options_response_format : sig
   type t = {
     json_schema : Jsont.json option;
         (** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ *)
@@ -110,23 +152,38 @@ module Create_body_1_json_options_response_format : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?json_schema:Jsont.json -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options for JSON extraction. *)
-module Create_body_1_json_options : sig
+module Create_body_with_action_timeout_json_options : sig
   type t = {
-    custom_ai : Create_body_1_json_options_custom_ai_item.t list option;
+    custom_ai :
+      Create_body_with_action_timeout_json_options_custom_ai_item.t list option;
         (** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. *)
     prompt : string option;
-    response_format : Create_body_1_json_options_response_format.t option;
+    response_format :
+      Create_body_with_action_timeout_json_options_response_format.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?custom_ai:
+      Create_body_with_action_timeout_json_options_custom_ai_item.t list ->
+    ?prompt:string ->
+    ?response_format:
+      Create_body_with_action_timeout_json_options_response_format.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Additional options for the crawler. *)
-module Create_body_1_options : sig
+module Create_body_with_action_timeout_options : sig
   type t = {
     exclude_patterns : string list option;
         (** Exclude links matching the provided wildcard patterns in the crawl job. Example: 'https://example.com/privacy/**'. *)
@@ -140,10 +197,19 @@ module Create_body_1_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?exclude_patterns:string list ->
+    ?include_external_links:bool ->
+    ?include_patterns:string list ->
+    ?include_subdomains:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Check {{:https://pptr.dev/api/puppeteer.page.setviewport} options}. *)
-module Create_body_1_viewport : sig
+module Create_body_with_action_timeout_viewport : sig
   type t = {
     device_scale_factor : float option;
     has_touch : bool option;
@@ -155,10 +221,21 @@ module Create_body_1_viewport : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?device_scale_factor:float ->
+    ?has_touch:bool ->
+    height:float ->
+    ?is_landscape:bool ->
+    ?is_mobile:bool ->
+    width:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Wait for the selector to appear in page. Check {{:https://pptr.dev/api/puppeteer.page.waitforselector} options}. *)
-module Create_body_1_wait_for_selector : sig
+module Create_body_with_action_timeout_wait_for_selector : sig
   type t = {
     hidden : bool option;
     selector : string;
@@ -168,16 +245,27 @@ module Create_body_1_wait_for_selector : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?hidden:bool ->
+    selector:string ->
+    ?timeout:float ->
+    ?visible:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body.t}. *)
-module Create_body_1 : sig
+module Create_body_with_action_timeout : sig
   type t = {
     action_timeout : float option;
         (** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. *)
-    add_script_tag : Create_body_1_add_script_tag_item.t list option;
+    add_script_tag :
+      Create_body_with_action_timeout_add_script_tag_item.t list option;
         (** Adds a script element into the page with the desired URL or content. *)
-    add_style_tag : Create_body_1_add_style_tag_item.t list option;
+    add_style_tag :
+      Create_body_with_action_timeout_add_style_tag_item.t list option;
         [@ocaml.doc
           "Adds a [<link rel=\"stylesheet\">] tag into the page with the \
            desired URL or a [<style type=\"text/css\">] tag with the content."]
@@ -185,7 +273,7 @@ module Create_body_1 : sig
         (** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. *)
     allow_resource_types : string list option;
         (** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. *)
-    authenticate : Create_body_1_authenticate.t option;
+    authenticate : Create_body_with_action_timeout_authenticate.t option;
         (** Provide credentials for HTTP authentication. *)
     best_attempt : bool option;
         (** Attempt to proceed when 'awaited' events fail or timeout. *)
@@ -193,7 +281,7 @@ module Create_body_1 : sig
         (** Rendering backend for this crawl. Set to [kitesurf] to render pages with Kitesurf (beta). Only valid when [render] is [true]. *)
     content_use : string option;
         (** Intended content use level to respect the [use] Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared [use] level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. *)
-    cookies : Create_body_1_cookies_item.t list option;
+    cookies : Create_body_with_action_timeout_cookies_item.t list option;
         (** Check {{:https://pptr.dev/api/puppeteer.page.setcookie} options}. *)
     crawl_purposes : string list option;
         (** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: \['search', 'ai-input', 'ai-train'\]. *)
@@ -201,16 +289,16 @@ module Create_body_1 : sig
         (** Maximum number of levels deep the crawler will traverse from the starting URL. *)
     emulate_media_type : string option;
     formats : string list option;  (** Formats to return. Default is [html]. *)
-    goto_options : Create_body_1_goto_options.t option;
+    goto_options : Create_body_with_action_timeout_goto_options.t option;
         (** Check {{:https://pptr.dev/api/puppeteer.gotooptions} options}. *)
-    json_options : Create_body_1_json_options.t option;
+    json_options : Create_body_with_action_timeout_json_options.t option;
         (** Options for JSON extraction. *)
     limit : float option;  (** Maximum number of URLs to crawl. *)
     max_age : float option;
         (** Maximum age of a resource that can be returned from cache in seconds. Default is 1 day. *)
     modified_since : int option;
         (** Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future. *)
-    options : Create_body_1_options.t option;
+    options : Create_body_with_action_timeout_options.t option;
         (** Additional options for the crawler. *)
     reject_request_pattern : string list option;
         (** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. *)
@@ -223,9 +311,10 @@ module Create_body_1 : sig
     source : string option;
         (** Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default). *)
     url : string;  (** URL to navigate to, eg. [https://example.com]. *)
-    viewport : Create_body_1_viewport.t option;
+    viewport : Create_body_with_action_timeout_viewport.t option;
         (** Check {{:https://pptr.dev/api/puppeteer.page.setviewport} options}. *)
-    wait_for_selector : Create_body_1_wait_for_selector.t option;
+    wait_for_selector :
+      Create_body_with_action_timeout_wait_for_selector.t option;
         (** Wait for the selector to appear in page. Check {{:https://pptr.dev/api/puppeteer.page.waitforselector} options}. *)
     wait_for_timeout : float option;
         (** Waits for a specified timeout before continuing. *)
@@ -233,6 +322,41 @@ module Create_body_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_timeout:float ->
+    ?add_script_tag:Create_body_with_action_timeout_add_script_tag_item.t list ->
+    ?add_style_tag:Create_body_with_action_timeout_add_style_tag_item.t list ->
+    ?allow_request_pattern:string list ->
+    ?allow_resource_types:string list ->
+    ?authenticate:Create_body_with_action_timeout_authenticate.t ->
+    ?best_attempt:bool ->
+    ?browser:string ->
+    ?content_use:string ->
+    ?cookies:Create_body_with_action_timeout_cookies_item.t list ->
+    ?crawl_purposes:string list ->
+    ?depth:float ->
+    ?emulate_media_type:string ->
+    ?formats:string list ->
+    ?goto_options:Create_body_with_action_timeout_goto_options.t ->
+    ?json_options:Create_body_with_action_timeout_json_options.t ->
+    ?limit:float ->
+    ?max_age:float ->
+    ?modified_since:int ->
+    ?options:Create_body_with_action_timeout_options.t ->
+    ?reject_request_pattern:string list ->
+    ?reject_resource_types:string list ->
+    ?render:bool ->
+    ?set_extra_http_headers:string Cloudflare_runtime.String_map.t ->
+    ?set_java_script_enabled:bool ->
+    ?source:string ->
+    url:string ->
+    ?viewport:Create_body_with_action_timeout_viewport.t ->
+    ?wait_for_selector:Create_body_with_action_timeout_wait_for_selector.t ->
+    ?wait_for_timeout:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body.t}. *)
@@ -245,14 +369,14 @@ module Create_body_2 : sig
     depth : float option;
         (** Maximum number of levels deep the crawler will traverse from the starting URL. *)
     formats : string list option;  (** Formats to return. Default is [html]. *)
-    json_options : Create_body_1_json_options.t option;
+    json_options : Create_body_with_action_timeout_json_options.t option;
         (** Options for JSON extraction. *)
     limit : float option;  (** Maximum number of URLs to crawl. *)
     max_age : float option;
         (** Maximum age of a resource that can be returned from cache in seconds. Default is 1 day. *)
     modified_since : int option;
         (** Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future. *)
-    options : Create_body_1_options.t option;
+    options : Create_body_with_action_timeout_options.t option;
         (** Additional options for the crawler. *)
     render : bool;
         (** Whether to render the page or fetch static content. True by default. *)
@@ -263,12 +387,29 @@ module Create_body_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content_use:string ->
+    ?crawl_purposes:string list ->
+    ?depth:float ->
+    ?formats:string list ->
+    ?json_options:Create_body_with_action_timeout_json_options.t ->
+    ?limit:float ->
+    ?max_age:float ->
+    ?modified_since:int ->
+    ?options:Create_body_with_action_timeout_options.t ->
+    render:bool ->
+    ?source:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t =
-    | Create_body_1 of Create_body_1.t
+    | With_action_timeout of Create_body_with_action_timeout.t
     | Create_body_2 of Create_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -316,6 +457,20 @@ module Get_result_records_item_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?last_modified:string ->
+    ?og_description:string ->
+    ?og_image:string ->
+    ?og_site_name:string ->
+    ?og_title:string ->
+    ?og_type:string ->
+    status:float ->
+    ?title:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Result of processing the URL. Absent for older records. *)
@@ -386,6 +541,18 @@ module Get_result_records_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?html:string ->
+    ?json:Get_result_records_item_json.t ->
+    ?markdown:string ->
+    ?metadata:Get_result_records_item_metadata.t ->
+    ?outcome:Get_result_records_item_outcome.t ->
+    status:Get_result_records_item_status.t ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether usable robots.txt rules were available. *)
@@ -418,6 +585,14 @@ module Get_result_robots_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    origin:string ->
+    state:Get_result_robots_item_state.t ->
+    ?status:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -439,6 +614,20 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    browser_seconds_used:float ->
+    ?cursor:string ->
+    finished:float ->
+    id:string ->
+    records:Get_result_records_item.t list ->
+    robots:Get_result_robots_item.t list ->
+    skipped:float ->
+    status:string ->
+    total:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filter by URL status. *)
@@ -471,6 +660,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : job_id:string -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

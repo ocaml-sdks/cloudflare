@@ -19,6 +19,9 @@ Example: [2001:85a3::/64]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : network:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [doh] member of {!Endpoints.t}. *)
@@ -38,6 +41,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?networks:Ip_network.t list ->
+    ?require_token:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dot] member of {!Endpoints.t}. *)
@@ -53,6 +64,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> ?networks:Ip_network.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ipv4] member of {!Endpoints.t}. *)
@@ -66,6 +80,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [networks] member of {!Ipv6_endpoint.t}. *)
@@ -79,6 +96,9 @@ Example: [2001:85a3::/64]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : network:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ipv6] member of {!Endpoints.t}. *)
@@ -94,6 +114,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> ?networks:Ipv6_network.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configure the destination endpoints for this location. *)
@@ -107,6 +130,15 @@ module Endpoints : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    doh:Doh_endpoint.t ->
+    dot:Dot_endpoint.t ->
+    ipv4:Ipv4_endpoint.t ->
+    ipv6:Ipv6_endpoint.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [inherit] uses the account [max_ttl_secs]. [override] uses this location's [ttl_secs]. [disabled] leaves returned TTLs unchanged. *)
@@ -142,6 +174,9 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:Max_ttl_mode.t -> ?ttl_secs:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [networks] member of {!Locations.t}. *)
@@ -155,6 +190,9 @@ Example: [192.0.2.1/32]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : network:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -213,6 +251,27 @@ Example: [Austin Office Location]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_default:bool ->
+    ?created_at:string ->
+    ?dns64_enabled:bool ->
+    ?dns_destination_ips_id:string ->
+    ?dns_destination_ipv6_block_id:string ->
+    ?doh_subdomain:string ->
+    ?ecs_support:bool ->
+    ?endpoints:Endpoints.t ->
+    ?id:string ->
+    ?ip:string ->
+    ?ipv4_destination:string ->
+    ?ipv4_destination_backup:string ->
+    ?max_ttl:Max_ttl.t ->
+    ?name:string ->
+    ?networks:Ipv4_network.t list ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order_by] parameter of {!val-list}. *)
@@ -283,7 +342,23 @@ Example: [Austin Office Location]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_default:bool ->
+    ?dns64_enabled:bool ->
+    ?dns_destination_ips_id:string ->
+    ?ecs_support:bool ->
+    ?endpoints:Endpoints.t ->
+    ?max_ttl:Max_ttl.t ->
+    name:string ->
+    ?networks:Ipv4_network.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -354,8 +429,8 @@ Create a new Zero Trust Gateway location.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val get :
-  location_id:string ->
   account_id:string ->
+  location_id:string ->
   unit ->
   Locations.t Cloudflare_runtime.op
 (** Get Zero Trust Gateway location details.
@@ -369,9 +444,9 @@ Get a single Zero Trust Gateway location.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val update :
-  location_id:string ->
   account_id:string ->
-  body:Create_body.t ->
+  location_id:string ->
+  body:Update_body.t ->
   unit ->
   Locations.t Cloudflare_runtime.op
 (** Update a Zero Trust Gateway location.
@@ -385,7 +460,7 @@ Update a configured Zero Trust Gateway location.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val delete :
-  location_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> location_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a Zero Trust Gateway location.
 
 Delete a configured Zero Trust Gateway location.

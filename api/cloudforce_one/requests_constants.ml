@@ -12,6 +12,8 @@ module Get_response_properties_result_properties_priority_items = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Get_response_properties_result_properties_priority = struct
@@ -29,6 +31,8 @@ module Get_response_properties_result_properties_priority = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~items ~type_ () = { items; type_ }
 end
 
 module
@@ -44,6 +48,8 @@ struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Get_response_properties_result_properties_priority_token_surcharge =
@@ -65,6 +71,8 @@ struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~additional_properties ~type_ () = { additional_properties; type_ }
 end
 
 module Get_response_properties_result_properties = struct
@@ -93,6 +101,9 @@ module Get_response_properties_result_properties = struct
          Get_response_properties_result_properties_priority.jsont
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~priority ~priority_token_surcharge ~status ~tlp () =
+    { priority; priority_token_surcharge; status; tlp }
 end
 
 module Get_response_properties_result = struct
@@ -110,6 +121,8 @@ module Get_response_properties_result = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~properties ~type_ () = { properties; type_ }
 end
 
 module Get_response_properties_success = struct
@@ -121,6 +134,8 @@ module Get_response_properties_success = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Get_response_properties = struct
@@ -137,6 +152,8 @@ module Get_response_properties = struct
     |> Jsont.Object.mem "success" Get_response_properties_success.jsont
          ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~result ~success () = { result; success }
 end
 
 module Get_response = struct
@@ -150,6 +167,8 @@ module Get_response = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~properties ~type_ () = { properties; type_ }
 end
 
 module Get_project_type = struct

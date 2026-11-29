@@ -23,6 +23,19 @@ module List_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    created_by:string ->
+    id:string ->
+    item_count:float ->
+    ?metadata:Jsont.json ->
+    name:string ->
+    status:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Create_body_1_columns_item.t}. *)
@@ -56,6 +69,15 @@ module Create_body_1_columns_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default:Jsont.json ->
+    name:string ->
+    ?required:bool ->
+    type_:Create_body_1_columns_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body.t}. *)
@@ -71,6 +93,17 @@ module Create_body_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    columns:Create_body_1_columns_item.t list ->
+    ?description:string ->
+    ?metadata:Jsont.json ->
+    name:string ->
+    ?project_id:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body.t}. *)
@@ -86,6 +119,17 @@ module Create_body_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?metadata:Jsont.json ->
+    name:string ->
+    ?project_id:string ->
+    rows:Jsont.json list ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body.t}. *)
@@ -102,6 +146,18 @@ module Create_body_3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    columns:Create_body_1_columns_item.t list ->
+    ?description:string ->
+    ?metadata:Jsont.json ->
+    name:string ->
+    ?project_id:string ->
+    rows:Jsont.json list ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -129,6 +185,17 @@ module Create_result_columns_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_value:string ->
+    id:string ->
+    name:string ->
+    position:int ->
+    required:bool ->
+    type_:Create_body_1_columns_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Create_result.t}. *)
@@ -167,6 +234,22 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    columns:Create_result_columns_item.t list ->
+    created_at:string ->
+    created_by:string ->
+    ?description:string ->
+    id:string ->
+    item_count:int ->
+    name:string ->
+    ?project_id:string ->
+    status:Create_result_status.t ->
+    ?tags:string list ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [columns] member of {!Get_result.t}. *)
@@ -182,6 +265,17 @@ module Get_result_columns_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default:Jsont.json ->
+    id:string ->
+    name:string ->
+    position:float ->
+    required:bool ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -200,6 +294,20 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    columns:Get_result_columns_item.t list ->
+    created_at:string ->
+    created_by:string ->
+    id:string ->
+    item_count:float ->
+    ?metadata:Jsont.json ->
+    name:string ->
+    status:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [metadata] member of {!Update_body.t}. *)
@@ -212,6 +320,10 @@ module Update_body_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string -> ?project_id:string -> ?tags:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -223,6 +335,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?metadata:Update_body_metadata.t -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -240,6 +355,19 @@ module Update_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    created_by:string ->
+    id:string ->
+    item_count:float ->
+    ?metadata:Jsont.json ->
+    name:string ->
+    status:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_multipart}.
@@ -276,6 +404,17 @@ Optional project ID *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    ?description:string ->
+    file:Cloudflare_runtime.Multipart.file ->
+    ?metadata:string ->
+    name:string ->
+    ?project_id:string ->
+    ?tags:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -25,6 +25,8 @@ module Get_result = struct
     |> Jsont.Object.mem "sessionId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~duration ~events ~session_id () = { duration; events; session_id }
 end
 
 let get ~account_id ~session_id () =

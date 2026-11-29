@@ -15,6 +15,8 @@ module Object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?has_stored_data ?id () = { has_stored_data; id }
 end
 
 let list ~account_id ~id ?limit ?cursor () =

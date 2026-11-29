@@ -45,6 +45,14 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default:float ->
+    ?name:Components_schemas_name.t ->
+    ?unit_price:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The frequency at which you will be billed for this plan. *)
@@ -93,6 +101,17 @@ Example: [Free Plan]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?components:Plan_component_value.t list ->
+    ?currency:string ->
+    ?duration:float ->
+    ?frequency:Schemas_frequency.t ->
+    ?id:string ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

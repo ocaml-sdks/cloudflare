@@ -51,6 +51,9 @@ module Share_recipient_resource_object = struct
     |> Jsont.Object.mem "terminal" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.terminal)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~error ~resource_id ?resource_version ?terminal () =
+    { error; resource_id; resource_version; terminal }
 end
 
 module Share_recipient_object = struct
@@ -83,6 +86,10 @@ module Share_recipient_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~association_status ~created ~id ~modified ?resources ()
+      =
+    { account_id; association_status; created; id; modified; resources }
 end
 
 module Share_recipient_mutation_request = struct
@@ -99,6 +106,9 @@ module Share_recipient_mutation_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.recipient_account_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?recipient_account_id () =
+    { account_id; recipient_account_id }
 end
 
 let list ~account_id ~share_id ?include_resources ?page ?per_page () =

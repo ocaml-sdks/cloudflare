@@ -30,6 +30,18 @@ Example: [2009-11-10T23:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    appeal_count:int ->
+    appealable:bool ->
+    has_appealable_mitigations:bool ->
+    has_open_appeal:bool ->
+    has_pending_notice:bool ->
+    max_appeals:int ->
+    ?notice_deadline:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

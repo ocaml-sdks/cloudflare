@@ -22,6 +22,9 @@ Example: [2026-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : industry:string -> ?unlock_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -34,6 +37,9 @@ Example: [internet]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : industry:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -57,6 +63,15 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    industry:string ->
+    ?unlock_time:string ->
+    ?valid_from:string ->
+    version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

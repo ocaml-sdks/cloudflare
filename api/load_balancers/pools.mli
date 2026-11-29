@@ -88,6 +88,15 @@ module Load_shedding : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_percent:float ->
+    ?default_policy:Load_shedding_default_policy.t ->
+    ?session_percent:float ->
+    ?session_policy:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filter options for a particular resource type (pool or origin). Use null to reset. *)
@@ -101,6 +110,9 @@ module Filter_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?disable:bool -> ?healthy:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filter pool and origin health notifications by resource type or health status. Use null to reset. *)
@@ -114,6 +126,9 @@ module Notification_filter : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?origin:Filter_options.t -> ?pool:Filter_options.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Origin_steering_policy : sig
@@ -171,6 +186,9 @@ module Origin_steering : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?policy:Origin_steering_policy.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The request header is used to pass additional information with an HTTP request. Currently supported header is 'Host'. *)
@@ -182,6 +200,9 @@ module Schemas_header : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?host:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [origins] member of {!Pool.t}. *)
@@ -226,6 +247,20 @@ Example: [a5624d4e-044a-4ff0-b3e1-e2465353d4b4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?address:string ->
+    ?disabled_at:string ->
+    ?enabled:bool ->
+    ?flatten_cname:bool ->
+    ?header:Schemas_header.t ->
+    ?name:string ->
+    ?port:int ->
+    ?virtual_network_id:string ->
+    ?weight:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -300,6 +335,31 @@ Example: [someone@example.com,sometwo@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?check_regions:Check_regions_item.t list ->
+    ?created_on:string ->
+    ?description:string ->
+    ?disabled_at:string ->
+    ?enabled:bool ->
+    ?health_sources:Health_sources_item.t list ->
+    ?id:string ->
+    ?latitude:float ->
+    ?load_shedding:Load_shedding.t ->
+    ?longitude:float ->
+    ?minimum_origins:int ->
+    ?modified_on:string ->
+    ?monitor:string ->
+    ?monitor_group:string ->
+    ?name:string ->
+    ?networks:string list ->
+    ?notification_email:string ->
+    ?notification_filter:Notification_filter.t ->
+    ?origin_steering:Origin_steering.t ->
+    ?origins:Origin.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -369,6 +429,27 @@ Example: [someone@example.com,sometwo@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?check_regions:Check_regions_item.t list ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?health_sources:Health_sources_item.t list ->
+    ?latitude:float ->
+    ?load_shedding:Load_shedding.t ->
+    ?longitude:float ->
+    ?minimum_origins:int ->
+    ?monitor:string ->
+    ?monitor_group:string ->
+    name:string ->
+    ?networks:string list ->
+    ?notification_email:string ->
+    ?notification_filter:Notification_filter.t ->
+    ?origin_steering:Origin_steering.t ->
+    origins:Origin.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_edit}. *)
@@ -385,6 +466,9 @@ module Bulk_edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?notification_email:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -456,6 +540,28 @@ Example: [someone@example.com,sometwo@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?check_regions:Check_regions_item.t list ->
+    ?description:string ->
+    ?disabled_at:string ->
+    ?enabled:bool ->
+    ?health_sources:Health_sources_item.t list ->
+    ?latitude:float ->
+    ?load_shedding:Load_shedding.t ->
+    ?longitude:float ->
+    ?minimum_origins:int ->
+    ?monitor:string ->
+    ?monitor_group:string ->
+    name:string ->
+    ?networks:string list ->
+    ?notification_email:string ->
+    ?notification_filter:Notification_filter.t ->
+    ?origin_steering:Origin_steering.t ->
+    origins:Origin.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -527,6 +633,28 @@ Example: [someone@example.com,sometwo@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?check_regions:Check_regions_item.t list ->
+    ?description:string ->
+    ?disabled_at:string ->
+    ?enabled:bool ->
+    ?health_sources:Health_sources_item.t list ->
+    ?latitude:float ->
+    ?load_shedding:Load_shedding.t ->
+    ?longitude:float ->
+    ?minimum_origins:int ->
+    ?monitor:string ->
+    ?monitor_group:string ->
+    ?name:string ->
+    ?networks:string list ->
+    ?notification_email:string ->
+    ?notification_filter:Notification_filter.t ->
+    ?origin_steering:Origin_steering.t ->
+    ?origins:Origin.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -537,6 +665,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -591,7 +722,7 @@ Apply changes to a number of existing pools, overwriting the supplied properties
 @param account_id Identifier. *)
 
 val get :
-  pool_id:string -> account_id:string -> unit -> Pool.t Cloudflare_runtime.op
+  account_id:string -> pool_id:string -> unit -> Pool.t Cloudflare_runtime.op
 (** Pool Details.
 
 Fetch a single configured pool.
@@ -603,8 +734,8 @@ Fetch a single configured pool.
 @param account_id Identifier. *)
 
 val update :
-  pool_id:string ->
   account_id:string ->
+  pool_id:string ->
   body:Update_body.t ->
   unit ->
   Pool.t Cloudflare_runtime.op
@@ -619,8 +750,8 @@ Modify a configured pool.
 @param account_id Identifier. *)
 
 val edit :
-  pool_id:string ->
   account_id:string ->
+  pool_id:string ->
   body:Edit_body.t ->
   unit ->
   Pool.t Cloudflare_runtime.op
@@ -635,8 +766,8 @@ Apply changes to an existing pool, overwriting the supplied properties.
 @param account_id Identifier. *)
 
 val delete :
-  pool_id:string ->
   account_id:string ->
+  pool_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Pool.

@@ -51,6 +51,18 @@ module Full_managed_label = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mapped_resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~description ~last_updated ~metadata ~name ~source
+      ?mapped_resources () =
+    {
+      created_at;
+      description;
+      last_updated;
+      metadata;
+      name;
+      source;
+      mapped_resources;
+    }
 end
 
 let get ~zone_id ~name ?with_mapped_resource_counts () =

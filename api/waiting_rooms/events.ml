@@ -168,6 +168,32 @@ module Event_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.turnstile_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?custom_page_html ?description ?disable_session_renewal
+      ?event_end_time ?event_start_time ?id ?modified_on ?name
+      ?new_users_per_minute ?prequeue_start_time ?queueing_method
+      ?session_duration ?shuffle_at_event_start ?suspended ?total_active_users
+      ?turnstile_action ?turnstile_mode () =
+    {
+      created_on;
+      custom_page_html;
+      description;
+      disable_session_renewal;
+      event_end_time;
+      event_start_time;
+      id;
+      modified_on;
+      name;
+      new_users_per_minute;
+      prequeue_start_time;
+      queueing_method;
+      session_duration;
+      shuffle_at_event_start;
+      suspended;
+      total_active_users;
+      turnstile_action;
+      turnstile_mode;
+    }
 end
 
 module Query_event = struct
@@ -272,6 +298,29 @@ module Query_event = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.turnstile_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?custom_page_html ?description ?disable_session_renewal
+      ~event_end_time ~event_start_time ~name ?new_users_per_minute
+      ?prequeue_start_time ?queueing_method ?session_duration
+      ?shuffle_at_event_start ?suspended ?total_active_users ?turnstile_action
+      ?turnstile_mode () =
+    {
+      custom_page_html;
+      description;
+      disable_session_renewal;
+      event_end_time;
+      event_start_time;
+      name;
+      new_users_per_minute;
+      prequeue_start_time;
+      queueing_method;
+      session_duration;
+      shuffle_at_event_start;
+      suspended;
+      total_active_users;
+      turnstile_action;
+      turnstile_mode;
+    }
 end
 
 module Delete_result = struct
@@ -283,9 +332,11 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
-let list ~waiting_room_id ~zone_id ?page ?per_page () =
+let list ~zone_id ~waiting_room_id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -315,7 +366,7 @@ let list ~waiting_room_id ~zone_id ?page ?per_page () =
          (Cloudflare_runtime.page_jsont Event_result.jsont))
     ()
 
-let create ~waiting_room_id ~zone_id ~body () =
+let create ~zone_id ~waiting_room_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -332,7 +383,7 @@ let create ~waiting_room_id ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Event_result.jsont))
     ()
 
-let get ~event_id ~waiting_room_id ~zone_id () =
+let get ~zone_id ~waiting_room_id ~event_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -349,7 +400,7 @@ let get ~event_id ~waiting_room_id ~zone_id () =
          (Cloudflare_runtime.result_jsont Event_result.jsont))
     ()
 
-let update ~event_id ~waiting_room_id ~zone_id ~body () =
+let update ~zone_id ~waiting_room_id ~event_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -367,7 +418,7 @@ let update ~event_id ~waiting_room_id ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Event_result.jsont))
     ()
 
-let edit ~event_id ~waiting_room_id ~zone_id ~body () =
+let edit ~zone_id ~waiting_room_id ~event_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -385,7 +436,7 @@ let edit ~event_id ~waiting_room_id ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Event_result.jsont))
     ()
 
-let delete ~event_id ~waiting_room_id ~zone_id () =
+let delete ~zone_id ~waiting_room_id ~event_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

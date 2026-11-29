@@ -92,6 +92,21 @@ module Certificate_object_3 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ca ?certificates ?expires_on ?id ?issuer ?name ?serial_number
+      ?signature ?type_ ?uploaded_on () =
+    {
+      ca;
+      certificates;
+      expires_on;
+      id;
+      issuer;
+      name;
+      serial_number;
+      signature;
+      type_;
+      uploaded_on;
+    }
 end
 
 module List_type_item = struct
@@ -137,6 +152,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ca ~certificates ?name ?private_key () =
+    { ca; certificates; name; private_key }
 end
 
 module Certificate_object_post = struct
@@ -216,6 +234,22 @@ module Certificate_object_post = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ca ?certificates ?expires_on ?id ?issuer ?name ?serial_number
+      ?signature ?type_ ?updated_at ?uploaded_on () =
+    {
+      ca;
+      certificates;
+      expires_on;
+      id;
+      issuer;
+      name;
+      serial_number;
+      signature;
+      type_;
+      updated_at;
+      uploaded_on;
+    }
 end
 
 let list ~account_id ?page ?per_page ?limit ?offset ?type_ () =
@@ -263,7 +297,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Certificate_object_post.jsont))
     ()
 
-let get ~mtls_certificate_id ~account_id () =
+let get ~account_id ~mtls_certificate_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -278,7 +312,7 @@ let get ~mtls_certificate_id ~account_id () =
          (Cloudflare_runtime.result_jsont Certificate_object_3.jsont))
     ()
 
-let delete ~mtls_certificate_id ~account_id () =
+let delete ~account_id ~mtls_certificate_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

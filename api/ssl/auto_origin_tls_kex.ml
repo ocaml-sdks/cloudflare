@@ -16,6 +16,9 @@ module Auto_origin_tls_kex_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(enabled = false) ?(id = "") ?(modified_on = "") () =
+    { enabled; id; modified_on }
 end
 
 module Auto_origin_tls_kex_patch = struct
@@ -27,6 +30,8 @@ module Auto_origin_tls_kex_patch = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
 let get ~zone_id () =

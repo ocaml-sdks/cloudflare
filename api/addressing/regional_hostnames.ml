@@ -25,6 +25,9 @@ module Regional_hostname_response = struct
     |> Jsont.Object.mem "routing" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.routing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ~hostname ~region_key ~routing () =
+    { created_on; hostname; region_key; routing }
 end
 
 module Create_body = struct
@@ -42,6 +45,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.routing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hostname ~region_key ?routing () = { hostname; region_key; routing }
 end
 
 module Edit_body = struct
@@ -53,6 +58,8 @@ module Edit_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.region_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~region_key () = { region_key }
 end
 
 let list ~zone_id () =

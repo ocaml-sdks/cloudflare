@@ -15,6 +15,8 @@ module Zone_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ns_set)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?ns_set () = { enabled; ns_set }
 end
 
 let update ~zone_id ~body () =

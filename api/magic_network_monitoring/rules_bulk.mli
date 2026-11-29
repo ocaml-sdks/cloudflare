@@ -152,6 +152,21 @@ Example: [bits]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?automatic_advertisement:bool ->
+    ?bandwidth_threshold:float ->
+    ?duration:Mnm_rule_duration.t ->
+    name:string ->
+    ?packet_threshold:float ->
+    ?prefix_match:Mnm_rule_prefix_match.t ->
+    prefixes:string list ->
+    type_:Mnm_rule_type.t ->
+    ?zscore_sensitivity:Mnm_rule_zscore_sensitivity.t ->
+    ?zscore_target:Mnm_rule_zscore_target.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -204,6 +219,22 @@ Example: [bits]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?automatic_advertisement:bool ->
+    ?bandwidth_threshold:float ->
+    ?duration:Mnm_rule_duration.t ->
+    id:string ->
+    name:string ->
+    ?packet_threshold:float ->
+    ?prefix_match:Mnm_rule_prefix_match.t ->
+    prefixes:string list ->
+    type_:Mnm_rule_type.t ->
+    ?zscore_sensitivity:Mnm_rule_zscore_sensitivity.t ->
+    ?zscore_target:Mnm_rule_zscore_target.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

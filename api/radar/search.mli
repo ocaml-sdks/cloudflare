@@ -9,7 +9,7 @@
 (** {1 Types} *)
 
 (** Inferred network type of the AS: [ACCESS_ISP] (networks connecting end users, plus transit), [HOSTING_CLOUD_CONTENT] (hosting providers, clouds and CDNs) or [ORGANIZATION] (enterprises, universities, governments, banks and IXP route servers). [null] when the AS is not classified. *)
-module Global_result_search_item_entity_1_category : sig
+module Global_result_search_item_entity_with_aka_category : sig
   type t =
     | ACCESS_ISP
     | HOSTING_CLOUD_CONTENT
@@ -27,13 +27,13 @@ module Global_result_search_item_entity_1_category : sig
 end
 
 (** An alternative of {!Global_result_search_item_entity.t}. *)
-module Global_result_search_item_entity_1 : sig
+module Global_result_search_item_entity_with_aka : sig
   type t = {
     aka : string option;  (** Alternative name of the AS. *)
     asn : int;  (** AS number.
 
 Example: [714]. *)
-    category : Global_result_search_item_entity_1_category.t option;
+    category : Global_result_search_item_entity_with_aka_category.t option;
         (** Inferred network type of the AS: [ACCESS_ISP] (networks connecting end users, plus transit), [HOSTING_CLOUD_CONTENT] (hosting providers, clouds and CDNs) or [ORGANIZATION] (enterprises, universities, governments, banks and IXP route servers). [null] when the AS is not classified.
 
 Example: [ACCESS_ISP]. *)
@@ -48,10 +48,20 @@ Example: [Apple Inc.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aka:string ->
+    asn:int ->
+    ?category:Global_result_search_item_entity_with_aka_category.t ->
+    ?country:string ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Parent geolocation (country for [adm1], [adm1] for [adm2]). *)
-module Global_result_search_item_entity_2_parent : sig
+module Global_result_search_item_entity_with_geo_id_parent : sig
   type t = {
     code : string option;
         (** Code of the parent: alpha-2 code for a country, subdivision code for an [adm1].
@@ -69,10 +79,13 @@ Example: [COUNTRY]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?code:string -> name:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Global_result_search_item_entity.t}. *)
-module Global_result_search_item_entity_2 : sig
+module Global_result_search_item_entity_with_geo_id : sig
   type t = {
     geo_id : string;
         (** GeoNames ID of the geolocation.
@@ -82,19 +95,27 @@ Example: [2267056]. *)
         (** Localized name of the geolocation.
 
 Example: [Lisbon]. *)
-    parent : Global_result_search_item_entity_2_parent.t option;
+    parent : Global_result_search_item_entity_with_geo_id_parent.t option;
         (** Parent geolocation (country for [adm1], [adm1] for [adm2]). *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    geo_id:string ->
+    name:string ->
+    ?parent:Global_result_search_item_entity_with_geo_id_parent.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matched entity: an AS for [asn] results, a geolocation for [adm1] and [adm2]. Null for other types. *)
 module Global_result_search_item_entity : sig
   type t =
-    | Global_result_search_item_entity_1 of Global_result_search_item_entity_1.t
-    | Global_result_search_item_entity_2 of Global_result_search_item_entity_2.t
+    | With_aka of Global_result_search_item_entity_with_aka.t
+    | With_geo_id of Global_result_search_item_entity_with_geo_id.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -113,6 +134,15 @@ module Global_result_search_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    code:string ->
+    ?entity:Global_result_search_item_entity.t ->
+    name:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-global}. *)
@@ -121,6 +151,9 @@ module Global_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : search:Global_result_search_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [include] parameter of {!val-global}. *)

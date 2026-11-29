@@ -14,6 +14,9 @@ module Lock_rule_age_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : max_age_seconds:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Condition to apply a lock rule to an object until a specific date. *)
@@ -22,6 +25,9 @@ module Lock_rule_date_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : date:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [condition] member of {!Bucket_lock_rule.t}. *)
@@ -38,6 +44,9 @@ module Bucket_lock_rule_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Bucket_lock_rule_config.t}. *)
@@ -55,6 +64,15 @@ Example: [Lock all objects for 24 hours]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    condition:Bucket_lock_rule_condition.t ->
+    enabled:bool ->
+    id:string ->
+    ?prefix:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -63,6 +81,9 @@ module Bucket_lock_rule_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rules:Bucket_lock_rule.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cf-r2-jurisdiction] parameter of {!val-get}. *)
@@ -91,6 +112,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rules:Bucket_lock_rule.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -98,8 +122,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
   unit ->
   Bucket_lock_rule_config.t Cloudflare_runtime.op
@@ -109,15 +133,15 @@ Get lock rules for a bucket.
 
 {b Request:} [GET /accounts/{account_id}/r2/buckets/{bucket_name}/lock]
 
-@param bucket_name Name of the bucket.
-
 @param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
 val update :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
   body:Update_body.t ->
   unit ->
@@ -128,15 +152,15 @@ Replaces the lock rules for an R2 bucket. Enabled rules prevent matching objects
 
 {b Request:} [PUT /accounts/{account_id}/r2/buckets/{bucket_name}/lock]
 
-@param bucket_name Name of the bucket.
-
 @param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
 val delete :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
   unit ->
   unit Cloudflare_runtime.op
@@ -146,8 +170,8 @@ Delete all lock rules for a bucket.
 
 {b Request:} [DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/lock]
 
-@param bucket_name Name of the bucket.
-
 @param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)

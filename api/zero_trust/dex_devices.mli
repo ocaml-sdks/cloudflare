@@ -18,6 +18,9 @@ module Cpu_pct_by_app : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cpu_pct:float -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [location] member of {!Schemas_ip_info.t}. *)
@@ -31,6 +34,15 @@ module Schemas_ip_info_location : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?city:string ->
+    ?country_iso:string ->
+    ?state_iso:string ->
+    ?zip:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [deviceIpv4] member of {!Device.t}. *)
@@ -50,6 +62,18 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?address:string ->
+    ?asn:int ->
+    ?aso:string ->
+    ?location:Schemas_ip_info_location.t ->
+    ?name:string ->
+    ?netmask:string ->
+    ?version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ramUsedPctByApp] member of {!Device.t}. *)
@@ -62,6 +86,9 @@ module Ram_used_pct_by_app : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?ram_used_pct:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [minRttUs] member of {!Rtt_stats.t}. *)
@@ -70,6 +97,9 @@ module Directional_stat : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?downstream:int -> ?upstream:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Round-trip time statistics for the WARP tunnel. *)
@@ -84,6 +114,14 @@ module Rtt_stats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?min_rtt_us:Directional_stat.t ->
+    ?rtt_us:Directional_stat.t ->
+    ?rtt_var_us:Directional_stat.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** WARP tunnel packet and byte counters. *)
@@ -111,6 +149,20 @@ module Tunnel_stats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bytes_lost:Directional_stat.t ->
+    ?bytes_received:Directional_stat.t ->
+    ?bytes_retransmitted:Directional_stat.t ->
+    ?bytes_sent:Directional_stat.t ->
+    ?packets_lost:Directional_stat.t ->
+    ?packets_received:Directional_stat.t ->
+    ?packets_retransmitted:Directional_stat.t ->
+    ?packets_sent:Directional_stat.t ->
+    ?stats_window_ms:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -180,6 +232,54 @@ Example: [1.0.0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?always_on:bool ->
+    ?battery_charging:bool ->
+    ?battery_cycles:int64 ->
+    ?battery_pct:float ->
+    colo:string ->
+    ?connection_type:string ->
+    ?cpu_pct:float ->
+    ?cpu_pct_by_app:Cpu_pct_by_app.t list ->
+    device_id:string ->
+    ?device_ipv4:Schemas_ip_info.t ->
+    ?device_ipv6:Schemas_ip_info.t ->
+    ?device_name:string ->
+    ?device_registration:string ->
+    ?disk_read_bps:int64 ->
+    ?disk_usage_pct:float ->
+    ?disk_write_bps:int64 ->
+    ?doh_subdomain:string ->
+    ?estimated_loss_pct:float ->
+    ?firewall_enabled:bool ->
+    ?gateway_ipv4:Schemas_ip_info.t ->
+    ?gateway_ipv6:Schemas_ip_info.t ->
+    ?handshake_latency_ms:float ->
+    ?isp_ipv4:Schemas_ip_info.t ->
+    ?isp_ipv6:Schemas_ip_info.t ->
+    ?metal:string ->
+    mode:string ->
+    ?network_rcvd_bps:int64 ->
+    ?network_sent_bps:int64 ->
+    ?network_ssid:string ->
+    ?person_email:string ->
+    platform:string ->
+    ?ram_available_kb:int64 ->
+    ?ram_used_pct:float ->
+    ?ram_used_pct_by_app:Ram_used_pct_by_app.t list ->
+    ?registration_id:string ->
+    ?rtt:Rtt_stats.t ->
+    status:string ->
+    ?switch_locked:bool ->
+    timestamp:string ->
+    ?tunnel_stats:Tunnel_stats.t ->
+    ?tunnel_type:string ->
+    version:string ->
+    ?wifi_strength_dbm:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Dimension to sort results by. *)

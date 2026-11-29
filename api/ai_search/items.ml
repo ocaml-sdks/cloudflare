@@ -165,6 +165,25 @@ module List_item = struct
     |> Jsont.Object.mem "status" List_item_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(checksum = "") ?chunks_count ?(created_at = "") ?error ?file_size
+      ?(id = "") ?(key = "") ?(last_seen_at = "") ?metadata ?(namespace = "")
+      ?next_action ?source_id ~status () =
+    {
+      checksum;
+      chunks_count;
+      created_at;
+      error;
+      file_size;
+      id;
+      key;
+      last_seen_at;
+      metadata;
+      namespace;
+      next_action;
+      source_id;
+      status;
+    }
 end
 
 module List_sort_by = struct
@@ -257,6 +276,8 @@ module Upload_result_warnings_item_Custom_metadata_value_not_indexed = struct
          Upload_result_warnings_item_Custom_metadata_value_not_indexed_expected_type
          .jsont ~enc:(fun (r : t) -> r.expected_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~expected_type () = { expected_type }
 end
 
 module Upload_result_warnings_item = struct
@@ -321,6 +342,8 @@ module Upload_result_warnings_item = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~field ~code () = { field; code }
 end
 
 module Upload_result = struct
@@ -413,6 +436,26 @@ module Upload_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(checksum = "") ?chunks_count ?(created_at = "") ?error ?file_size
+      ?(id = "") ?(key = "") ?(last_seen_at = "") ?metadata ?(namespace = "")
+      ?next_action ?source_id ~status ?warnings () =
+    {
+      checksum;
+      chunks_count;
+      created_at;
+      error;
+      file_size;
+      id;
+      key;
+      last_seen_at;
+      metadata;
+      namespace;
+      next_action;
+      source_id;
+      status;
+      warnings;
+    }
 end
 
 module Upsert_body = struct
@@ -435,6 +478,9 @@ module Upsert_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_for_completion)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~next_action ?wait_for_completion () =
+    { key; next_action; wait_for_completion }
 end
 
 module Upsert_result = struct
@@ -520,7 +566,28 @@ module Upsert_result = struct
     |> Jsont.Object.mem "status" List_item_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(checksum = "") ?chunks_count ?(created_at = "") ?error ?file_size
+      ?(id = "") ?(key = "") ?(last_seen_at = "") ?metadata ?(namespace = "")
+      ?next_action ?source_id ~status () =
+    {
+      checksum;
+      chunks_count;
+      created_at;
+      error;
+      file_size;
+      id;
+      key;
+      last_seen_at;
+      metadata;
+      namespace;
+      next_action;
+      source_id;
+      status;
+    }
 end
+
+module Get_result = Upsert_result
 
 module Sync_body = struct
   type t = { next_action : string; wait_for_completion : bool option }
@@ -535,7 +602,12 @@ module Sync_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_for_completion)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~next_action ?wait_for_completion () =
+    { next_action; wait_for_completion }
 end
+
+module Sync_result = Upsert_result
 
 module Delete_result = struct
   type t = { key : string }
@@ -545,6 +617,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key () = { key }
 end
 
 module Chunks_item_item = struct
@@ -566,6 +640,8 @@ module Chunks_item_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ?metadata ?timestamp () = { key; metadata; timestamp }
 end
 
 module Chunks_item_source_media_type = struct
@@ -636,6 +712,19 @@ module Chunks_item = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?end_byte ~id ~item ?media_end_ms ?media_start_ms ?source_media_type
+      ?start_byte ~text () =
+    {
+      end_byte;
+      id;
+      item;
+      media_end_ms;
+      media_start_ms;
+      source_media_type;
+      start_byte;
+      text;
+    }
 end
 
 module Logs_item = struct
@@ -685,6 +774,18 @@ module Logs_item = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ?chunk_count ?error_type ~file_key ?message
+      ?processing_time_ms ~timestamp () =
+    {
+      action;
+      chunk_count;
+      error_type;
+      file_key;
+      message;
+      processing_time_ms;
+      timestamp;
+    }
 end
 
 module Upload_body = struct
@@ -709,9 +810,12 @@ module Upload_body = struct
         | None -> []);
         [ ("file", r.file) ];
       ]
+
+  let make ~file ?metadata ?wait_for_completion () =
+    { file; metadata; wait_for_completion }
 end
 
-let list ~id ~account_id ~namespace ?page ?per_page ?search ?sort_by ?status
+let list ~account_id ~namespace ~id ?page ?per_page ?search ?sort_by ?status
     ?source ?metadata_filter ?item_id ?key () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -749,7 +853,7 @@ let list ~id ~account_id ~namespace ?page ?per_page ?search ?sort_by ?status
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
 
-let upload ~id ~account_id ~namespace ~body () =
+let upload ~account_id ~namespace ~id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -768,7 +872,7 @@ let upload ~id ~account_id ~namespace ~body () =
          (Cloudflare_runtime.result_jsont Upload_result.jsont))
     ()
 
-let upsert ~id ~account_id ~namespace ~body () =
+let upsert ~account_id ~namespace ~id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -787,7 +891,7 @@ let upsert ~id ~account_id ~namespace ~body () =
          (Cloudflare_runtime.result_jsont Upsert_result.jsont))
     ()
 
-let get ~id ~item_id ~account_id ~namespace () =
+let get ~account_id ~namespace ~id ~item_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -803,10 +907,10 @@ let get ~id ~item_id ~account_id ~namespace () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Upsert_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let sync ~id ~item_id ~account_id ~namespace ~body () =
+let sync ~account_id ~namespace ~id ~item_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -823,10 +927,10 @@ let sync ~id ~item_id ~account_id ~namespace ~body () =
     ~body:(Cloudflare_runtime.Json_body (Sync_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Upsert_result.jsont))
+         (Cloudflare_runtime.result_jsont Sync_result.jsont))
     ()
 
-let delete ~id ~item_id ~account_id ~namespace () =
+let delete ~account_id ~namespace ~id ~item_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -845,7 +949,7 @@ let delete ~id ~item_id ~account_id ~namespace () =
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
-let chunks ~id ~item_id ~account_id ~namespace ?limit ?offset () =
+let chunks ~account_id ~namespace ~id ~item_id ?limit ?offset () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -876,7 +980,7 @@ let chunks ~id ~item_id ~account_id ~namespace ?limit ?offset () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Chunks_item.jsont))
     ()
 
-let download ~id ~item_id ~account_id ~namespace () =
+let download ~account_id ~namespace ~id ~item_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -893,7 +997,7 @@ let download ~id ~item_id ~account_id ~namespace () =
          ])
     ~response:Cloudflare_runtime.Text ()
 
-let logs ~id ~item_id ~account_id ~namespace ?limit ?cursor () =
+let logs ~account_id ~namespace ~id ~item_id ?limit ?cursor () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

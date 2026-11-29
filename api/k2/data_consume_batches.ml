@@ -10,6 +10,8 @@ module K2_batch_request = struct
     |> Jsont.Object.mem "worker_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~worker_id () = { worker_id }
 end
 
 module Extend_result = struct
@@ -22,6 +24,8 @@ module Extend_result = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.leased_until_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~leased_until_ms () = { leased_until_ms }
 end
 
 let ack ~subscription_id ~batch_id ~body () =

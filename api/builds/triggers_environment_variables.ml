@@ -18,6 +18,8 @@ module Environment_variables_response_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ~is_secret ?value () = { created_on; is_secret; value }
 end
 
 module Environment_variables_request_value = struct
@@ -32,6 +34,8 @@ module Environment_variables_request_value = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~is_secret ~value () = { is_secret; value }
 end
 
 module Delete_result = struct

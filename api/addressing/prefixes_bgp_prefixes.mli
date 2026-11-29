@@ -23,6 +23,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> ?modified_at:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [on_demand] member of {!Ipam_bgp_prefixes.t}. *)
@@ -48,6 +51,15 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?advertised:bool ->
+    ?advertised_modified_at:string ->
+    ?on_demand_enabled:bool ->
+    ?on_demand_locked:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -81,6 +93,20 @@ Example: [7009ba364c7a5760798ceb430e603b74]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?asn:int ->
+    ?asn_prepend_count:int ->
+    ?auto_advertise_withdraw:bool ->
+    ?bgp_signal_opts:Bgp_signal_opts.t ->
+    ?cidr:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?modified_at:string ->
+    ?on_demand:Bgp_on_demand.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -94,6 +120,9 @@ Example: [192.0.2.0/24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : cidr:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [on_demand] member of {!Bgp_prefix_update_advertisement.t}. *)
@@ -102,6 +131,9 @@ module Bgp_prefix_update_advertisement_on_demand : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?advertised:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -120,6 +152,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?asn_prepend_count:int ->
+    ?auto_advertise_withdraw:bool ->
+    ?on_demand:Bgp_prefix_update_advertisement_on_demand.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

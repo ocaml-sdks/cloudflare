@@ -23,6 +23,9 @@ Example: [worker-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : max_records:int -> worker_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [records] member of {!Records_result.t}. *)
@@ -42,6 +45,14 @@ Example: [1759737600000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:string ->
+    ?headers:string Cloudflare_runtime.String_map.t ->
+    timestamp_ms:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-records}. *)
@@ -58,6 +69,14 @@ Example: [1759737900000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?batch_id:string ->
+    ?leased_until_ms:int ->
+    records:K2_consumed_record.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

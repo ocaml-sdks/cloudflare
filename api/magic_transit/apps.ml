@@ -38,6 +38,10 @@ module Account_app = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_app_id ?hostnames ?ip_subnets ?name ?source_subnets ?type_
+      () =
+    { account_app_id; hostnames; ip_subnets; name; source_subnets; type_ }
 end
 
 module Managed_app = struct
@@ -76,6 +80,10 @@ module Managed_app = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?hostnames ?ip_subnets ~managed_app_id ?name ?source_subnets ?type_
+      () =
+    { hostnames; ip_subnets; managed_app_id; name; source_subnets; type_ }
 end
 
 module App = struct

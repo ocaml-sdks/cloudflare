@@ -59,6 +59,19 @@ module Get_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?country ?malicious ?scan_success ?scanned_url ~submitted_at ~url
+      ~url_id ?visibility () =
+    {
+      country;
+      malicious;
+      scan_success;
+      scanned_url;
+      submitted_at;
+      url;
+      url_id;
+      visibility;
+    }
 end
 
 module Submit_result_item_skipped_urls_item = struct
@@ -72,6 +85,8 @@ module Submit_result_item_skipped_urls_item = struct
     |> Jsont.Object.mem "url_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url ~url_id () = { url; url_id }
 end
 
 module Submit_result_item = struct
@@ -94,6 +109,8 @@ module Submit_result_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.submitted_urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~skipped_urls ~submitted_urls () = { skipped_urls; submitted_urls }
 end
 
 let get ~account_id ?url ?url_id () =

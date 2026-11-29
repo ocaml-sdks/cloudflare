@@ -51,6 +51,9 @@ module Search_body = struct
     |> Jsont.Object.mem "query" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?entity_types ?include_analytics_datasets ?limit ~query () =
+    { entity_types; include_analytics_datasets; limit; query }
 end
 
 module Search_result_items_item_Article = struct
@@ -75,6 +78,9 @@ module Search_result_items_item_Article = struct
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~article_id ~feed_id ?published_at ?title () =
+    { article_id; feed_id; published_at; title }
 end
 
 module Search_result_items_item_Actor = struct
@@ -99,6 +105,9 @@ module Search_result_items_item_Actor = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actor_id ?description ~name ?retrieval_score () =
+    { actor_id; description; name; retrieval_score }
 end
 
 module Search_result_items_item_Tag = struct
@@ -114,6 +123,8 @@ module Search_result_items_item_Tag = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~tag_id ~value () = { description; tag_id; value }
 end
 
 module Search_result_items_item_Event = struct
@@ -130,6 +141,8 @@ module Search_result_items_item_Event = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_id ~event_id ~title () = { dataset_id; event_id; title }
 end
 
 module Search_result_items_item_Indicator_tags_item = struct
@@ -146,6 +159,8 @@ module Search_result_items_item_Indicator_tags_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category_name ~uuid ~value () = { category_name; uuid; value }
 end
 
 module Search_result_items_item_Indicator = struct
@@ -178,6 +193,9 @@ module Search_result_items_item_Indicator = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_id ~indicator_id ~indicator_type ~tags ~value () =
+    { dataset_id; indicator_id; indicator_type; tags; value }
 end
 
 module Search_result_items_item = struct
@@ -246,6 +264,8 @@ module Search_result_items_item = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Search_result_sources_item_source = struct
@@ -306,6 +326,8 @@ module Search_result_sources_item = struct
     |> Jsont.Object.mem "status" Search_result_sources_item_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~source ~status () = { source; status }
 end
 
 module Search_result = struct
@@ -334,6 +356,9 @@ module Search_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.sources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~items ~partial ~sources () =
+    { count; items; partial; sources }
 end
 
 let search ~account_id ~body () =

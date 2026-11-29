@@ -40,6 +40,17 @@ module Tenant_structure : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    application:Tenant_structure_application.t ->
+    ?created_at:string ->
+    ?id:string ->
+    ?import_path:string ->
+    name:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to order results by (default: created_at) *)
@@ -106,6 +117,14 @@ module Create_tenant_structure_input_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    application:Create_tenant_structure_input_body_application.t ->
+    ?import_path:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Platform this structure models. Must match the existing value. *)
@@ -137,6 +156,14 @@ module Update_tenant_structure_input_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    application:Update_tenant_structure_input_body_application.t ->
+    ?import_path:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -145,6 +172,9 @@ module Deleted_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

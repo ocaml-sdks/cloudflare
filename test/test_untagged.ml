@@ -19,8 +19,8 @@ module Settings = Cloudflare_api_zones.Settings
 
 let request_name (v : Settings.Zone_settings_single_request.t) =
   match v with
-  | Zone_settings_single_request_1 _ -> "request_1 {enabled}"
-  | Zone_settings_single_request_2 _ -> "request_2 {value}"
+  | With_enabled _ -> "with_enabled {enabled}"
+  | With_value _ -> "with_value {value}"
   | Other _ -> "Other"
 
 (* Synthetic: A {a; b?}, B {a; c}, both strict. *)

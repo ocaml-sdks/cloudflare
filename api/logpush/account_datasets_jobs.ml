@@ -277,6 +277,26 @@ module Output_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp_format)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cve_2021_44228 ?batch_prefix ?batch_suffix ?field_delimiter
+      ?field_names ?merge_subrequests ?output_type ?record_delimiter
+      ?record_prefix ?record_suffix ?record_template ?sample_rate
+      ?timestamp_format () =
+    {
+      cve_2021_44228;
+      batch_prefix;
+      batch_suffix;
+      field_delimiter;
+      field_names;
+      merge_subrequests;
+      output_type;
+      record_delimiter;
+      record_prefix;
+      record_suffix;
+      record_template;
+      sample_rate;
+      timestamp_format;
+    }
 end
 
 module Logpush_job = struct
@@ -392,6 +412,30 @@ module Logpush_job = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.output_options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dataset ?destination_conf ?destination_name ?enabled ?error_message
+      ?filter_attack_traffic ?frequency ?id ?kind ?last_complete ?last_error
+      ?logpull_options ?max_upload_bytes ?max_upload_interval_seconds
+      ?max_upload_records ?name ?output_options () =
+    {
+      dataset;
+      destination_conf;
+      destination_name;
+      enabled;
+      error_message;
+      filter_attack_traffic;
+      frequency;
+      id;
+      kind;
+      last_complete;
+      last_error;
+      logpull_options;
+      max_upload_bytes;
+      max_upload_interval_seconds;
+      max_upload_records;
+      name;
+      output_options;
+    }
 end
 
 module Get_account_or_zone = struct
@@ -412,7 +456,7 @@ module Get_account_or_zone = struct
       Jsont.string
 end
 
-let get ~account_or_zone ~dataset_id ~account_or_zone_id () =
+let get ~account_or_zone ~account_or_zone_id ~dataset_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

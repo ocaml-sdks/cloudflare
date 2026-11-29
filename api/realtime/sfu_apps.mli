@@ -31,6 +31,10 @@ Example: [2a95132c15732412d22c1476fa83f27a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string -> modified:string -> name:string -> uid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -44,6 +48,9 @@ Example: [production-realtime-app]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -73,6 +80,16 @@ Example: [2a95132c15732412d22c1476fa83f27a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string ->
+    modified:string ->
+    name:string ->
+    secret:string ->
+    uid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -106,7 +123,7 @@ Creates a Realtime SFU app. An app is an isolated namespace in which sessions ca
 @param account_id The account identifier tag. *)
 
 val get :
-  app_id:string -> account_id:string -> unit -> App.t Cloudflare_runtime.op
+  account_id:string -> app_id:string -> unit -> App.t Cloudflare_runtime.op
 (** Retrieve SFU app details.
 
 Fetches details for a single Realtime SFU app.
@@ -115,13 +132,13 @@ Fetches details for a single Realtime SFU app.
 
 {b Accepted API token permissions} (at least one required){b :} Realtime Read, Realtime Admin, Realtime, Calls Write, Calls Read.
 
-@param app_id A Cloudflare-generated unique identifier for a item.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param app_id A Cloudflare-generated unique identifier for a item. *)
 
 val update :
-  app_id:string ->
   account_id:string ->
+  app_id:string ->
   body:App_editable_fields.t ->
   unit ->
   App.t Cloudflare_runtime.op
@@ -133,12 +150,12 @@ Updates details for a single Realtime SFU app.
 
 {b Accepted API token permissions} (at least one required){b :} Realtime Admin, Realtime, Calls Write.
 
-@param app_id A Cloudflare-generated unique identifier for a item.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param app_id A Cloudflare-generated unique identifier for a item. *)
 
 val delete :
-  app_id:string -> account_id:string -> unit -> App.t Cloudflare_runtime.op
+  account_id:string -> app_id:string -> unit -> App.t Cloudflare_runtime.op
 (** Delete an SFU app.
 
 Deletes a Realtime SFU app.
@@ -147,6 +164,6 @@ Deletes a Realtime SFU app.
 
 {b Accepted API token permissions} (at least one required){b :} Realtime Admin, Realtime, Calls Write.
 
-@param app_id A Cloudflare-generated unique identifier for a item.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param app_id A Cloudflare-generated unique identifier for a item. *)

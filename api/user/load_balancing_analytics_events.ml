@@ -39,6 +39,9 @@ module Origin_analytics = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?address ?changed ?enabled ?failure_reason ?healthy ?ip ?name () =
+    { address; changed; enabled; failure_reason; healthy; ip; name }
 end
 
 module Analytics = struct
@@ -66,6 +69,8 @@ module Analytics = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?origins ?pool ?timestamp () = { id; origins; pool; timestamp }
 end
 
 let list ?until ?pool_name ?origin_healthy ?pool_id ?since ?origin_name

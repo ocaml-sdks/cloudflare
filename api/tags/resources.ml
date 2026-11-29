@@ -14,6 +14,9 @@ module Tagged_resource_object_access_application_policy = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~access_application_id ~zone_id () =
+    { access_application_id; zone_id }
 end
 
 module Tagged_resource_object_api_gateway_operation = struct
@@ -25,6 +28,8 @@ module Tagged_resource_object_api_gateway_operation = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zone_id () = { zone_id }
 end
 
 module Tagged_resource_object_custom_certificate = struct
@@ -36,6 +41,8 @@ module Tagged_resource_object_custom_certificate = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zone_id () = { zone_id }
 end
 
 module Tagged_resource_object_custom_hostname = struct
@@ -47,6 +54,8 @@ module Tagged_resource_object_custom_hostname = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zone_id () = { zone_id }
 end
 
 module Tagged_resource_object_dns_record = struct
@@ -58,6 +67,8 @@ module Tagged_resource_object_dns_record = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zone_id () = { zone_id }
 end
 
 module Tagged_resource_object_healthcheck = struct
@@ -69,6 +80,8 @@ module Tagged_resource_object_healthcheck = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zone_id () = { zone_id }
 end
 
 module Tagged_resource_object_load_balancer = struct
@@ -80,6 +93,8 @@ module Tagged_resource_object_load_balancer = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zone_id () = { zone_id }
 end
 
 module Tagged_resource_object_managed_client_certificate = struct
@@ -91,6 +106,8 @@ module Tagged_resource_object_managed_client_certificate = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zone_id () = { zone_id }
 end
 
 module Namespace_worker_navigation = struct
@@ -114,6 +131,9 @@ module Namespace_worker_navigation = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.script_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~namespace_id ~namespace_name ~script_name () =
+    { namespace_id; namespace_name; script_name }
 end
 
 module Tagged_resource_object_namespace_worker = struct
@@ -127,6 +147,8 @@ module Tagged_resource_object_namespace_worker = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.navigation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?navigation () = { navigation }
 end
 
 module Tagged_resource_object_worker_route = struct
@@ -138,6 +160,8 @@ module Tagged_resource_object_worker_route = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zone_id () = { zone_id }
 end
 
 module Tagged_resource_object_worker_version = struct
@@ -149,6 +173,8 @@ module Tagged_resource_object_worker_version = struct
     |> Jsont.Object.mem "worker_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.worker_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~worker_id () = { worker_id }
 end
 
 module Tagged_resource_object_zone = struct
@@ -160,6 +186,8 @@ module Tagged_resource_object_zone = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zone_id () = { zone_id }
 end
 
 module Tagged_resource_object_zone_ruleset = struct
@@ -171,6 +199,8 @@ module Tagged_resource_object_zone_ruleset = struct
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~zone_id () = { zone_id }
 end
 
 module Tagged_resource_object = struct
@@ -701,6 +731,9 @@ module Tagged_resource_object = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ?(etag = "") ~id ~name ~tags ?tags_updated_at ~type_ () =
+    { etag; id; name; tags; tags_updated_at; type_ }
 end
 
 module Resource_type = struct

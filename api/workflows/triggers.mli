@@ -26,6 +26,10 @@ module Get_result_triggers_item_targets_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    script_name:string -> type_:string -> workflow_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-replace}. *)
@@ -40,6 +44,15 @@ module Get_result_triggers_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?filter:
+      Get_result_triggers_item_filter_value.t Cloudflare_runtime.String_map.t ->
+    targets:Get_result_triggers_item_targets_item.t list ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -48,7 +61,17 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    script_name:string -> triggers:Get_result_triggers_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Replace_result = Get_result
+(** Response of {!val-replace}. *)
+
+module Add_result = Get_result
+(** Response of {!val-add}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
@@ -56,6 +79,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : deleted:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -63,8 +89,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  script_name:string ->
   account_id:string ->
+  script_name:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get script triggers.
@@ -76,11 +102,11 @@ Returns the event trigger declarations owned by a Worker script.
 {b Plans:} business, enterprise, free, pro. *)
 
 val replace :
-  script_name:string ->
   account_id:string ->
+  script_name:string ->
   body:Get_result_triggers_item.t list ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Replace_result.t Cloudflare_runtime.op
 (** Replace script triggers.
 
 Replaces all event trigger declarations owned by a Worker script.
@@ -90,11 +116,11 @@ Replaces all event trigger declarations owned by a Worker script.
 {b Plans:} business, enterprise, free, pro. *)
 
 val add :
-  script_name:string ->
   account_id:string ->
+  script_name:string ->
   body:Get_result_triggers_item.t list ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Add_result.t Cloudflare_runtime.op
 (** Add script triggers.
 
 Adds event trigger declarations without removing existing declarations owned by the script.
@@ -104,8 +130,8 @@ Adds event trigger declarations without removing existing declarations owned by 
 {b Plans:} business, enterprise, free, pro. *)
 
 val delete :
-  script_name:string ->
   account_id:string ->
+  script_name:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete script triggers.

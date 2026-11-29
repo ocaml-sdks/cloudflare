@@ -35,6 +35,8 @@ module Smart_shield_settings_get_response_cache_reserve = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?id ?value () = { editable; id; value }
 end
 
 module Smart_shield_settings_get_response_regional_tiered_cache = struct
@@ -60,6 +62,8 @@ module Smart_shield_settings_get_response_regional_tiered_cache = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?id ?value () = { editable; id; value }
 end
 
 module Smart_shield_settings_get_response_smart_routing_value = struct
@@ -95,6 +99,8 @@ module Smart_shield_settings_get_response_smart_routing = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?id ?value () = { editable; id; value }
 end
 
 module Smart_shield_settings_get_response_smart_tiered_cache_value = struct
@@ -137,6 +143,9 @@ module Smart_shield_settings_get_response_smart_tiered_cache = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?id ?modified_on ?value () =
+    { editable; id; modified_on; value }
 end
 
 module Smart_shield_settings_get_response = struct
@@ -182,6 +191,16 @@ module Smart_shield_settings_get_response = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.healthchecks_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cache_reserve ~regional_tiered_cache ~smart_routing
+      ~smart_tiered_cache ~healthchecks_count () =
+    {
+      cache_reserve;
+      regional_tiered_cache;
+      smart_routing;
+      smart_tiered_cache;
+      healthchecks_count;
+    }
 end
 
 module Smart_shield_settings_patch_body_cache_reserve_value = struct
@@ -209,6 +228,8 @@ module Smart_shield_settings_patch_body_cache_reserve = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Smart_shield_settings_patch_body_regional_tiered_cache_value = struct
@@ -239,6 +260,8 @@ module Smart_shield_settings_patch_body_regional_tiered_cache = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Smart_shield_settings_patch_body_smart_routing_value = struct
@@ -266,6 +289,8 @@ module Smart_shield_settings_patch_body_smart_routing = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Smart_shield_settings_patch_body_smart_tiered_cache_value = struct
@@ -293,6 +318,8 @@ module Smart_shield_settings_patch_body_smart_tiered_cache = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Smart_shield_settings_patch_body = struct
@@ -333,6 +360,10 @@ module Smart_shield_settings_patch_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.smart_tiered_cache)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache_reserve ?regional_tiered_cache ?smart_routing
+      ?smart_tiered_cache () =
+    { cache_reserve; regional_tiered_cache; smart_routing; smart_tiered_cache }
 end
 
 module Smart_shield_settings_patch_response_regional_tiered_cache_value = struct
@@ -372,6 +403,8 @@ module Smart_shield_settings_patch_response_regional_tiered_cache = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?id ?value () = { editable; id; value }
 end
 
 module Smart_shield_settings_patch_response = struct
@@ -406,6 +439,10 @@ module Smart_shield_settings_patch_response = struct
          Smart_shield_settings_get_response_smart_tiered_cache.jsont
          ~enc:(fun (r : t) -> r.smart_tiered_cache)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cache_reserve ~regional_tiered_cache ~smart_routing
+      ~smart_tiered_cache () =
+    { cache_reserve; regional_tiered_cache; smart_routing; smart_tiered_cache }
 end
 
 let get ~zone_id () =

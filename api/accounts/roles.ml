@@ -14,6 +14,8 @@ module Grants = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?read ?write () = { read; write }
 end
 
 module Role_permissions = struct
@@ -99,6 +101,23 @@ module Role_permissions = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?analytics ?billing ?cache_purge ?dns ?dns_records ?lb ?logs
+      ?organization ?ssl ?waf ?zone_settings ?zones () =
+    {
+      analytics;
+      billing;
+      cache_purge;
+      dns;
+      dns_records;
+      lb;
+      logs;
+      organization;
+      ssl;
+      waf;
+      zone_settings;
+      zones;
+    }
 end
 
 module Role = struct
@@ -122,6 +141,9 @@ module Role = struct
     |> Jsont.Object.mem "permissions" Role_permissions.jsont
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(description = "") ~id ?(name = "") ~permissions () =
+    { description; id; name; permissions }
 end
 
 let list ~account_id ?page ?per_page () =
@@ -151,7 +173,7 @@ let list ~account_id ?page ?per_page () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Role.jsont))
     ()
 
-let get ~role_id ~account_id () =
+let get ~account_id ~role_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

@@ -25,6 +25,9 @@ module Get_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on ~value () =
+    { editable; id; modified_on; value }
 end
 
 module Update_body = struct
@@ -37,7 +40,13 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
+
+module Update_result = Get_result
+module Edit_body = Update_body
+module Edit_result = Get_result
 
 module Delete_result = struct
   type t = { editable : bool; id : string; modified_on : string option }
@@ -53,6 +62,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~editable ~id ?modified_on () = { editable; id; modified_on }
 end
 
 let get ~zone_id () =
@@ -81,7 +92,7 @@ let update ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let edit ~zone_id ~body () =
@@ -93,10 +104,10 @@ let edit ~zone_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/settings/origin_tls_compliance_modes";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()
 
 let delete ~zone_id () =

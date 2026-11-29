@@ -14,6 +14,8 @@ module Subnet_capacity = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.used)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?total ?used () = { total; used }
 end
 
 module Subnet_type = struct
@@ -100,6 +102,20 @@ module Subnet = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subnet_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?capacity ?comment ?created_at ?deleted_at ?id ?is_default_network
+      ?name ?network ?subnet_type () =
+    {
+      capacity;
+      comment;
+      created_at;
+      deleted_at;
+      id;
+      is_default_network;
+      name;
+      network;
+      subnet_type;
+    }
 end
 
 module Address_family = struct

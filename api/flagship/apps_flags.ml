@@ -24,6 +24,8 @@ module Evaluate_body = struct
     |> Jsont.Object.mem "flagKey" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.flag_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?context ~flag_key () = { context; flag_key }
 end
 
 module Evaluation_result_metadata_value = struct
@@ -114,6 +116,9 @@ module Evaluation_result = struct
     |> Jsont.Object.mem "variant" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.variant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~flag_key ?metadata ~reason ?value ~variant () =
+    { flag_key; metadata; reason; value; variant }
 end
 
 module Base_condition_operator = struct
@@ -186,6 +191,8 @@ module Base_condition = struct
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.mem "value" Json_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attribute ~operator ~value () = { attribute; operator; value }
 end
 
 module Logical_condition4_logical_operator = struct
@@ -216,6 +223,8 @@ module Logical_condition4 = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition4 = struct
@@ -270,6 +279,8 @@ module Logical_condition3 = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition3 = struct
@@ -324,6 +335,8 @@ module Logical_condition2 = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition2 = struct
@@ -378,6 +391,8 @@ module Logical_condition1 = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition1 = struct
@@ -432,6 +447,8 @@ module Logical_condition = struct
          Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clauses ~logical_operator () = { clauses; logical_operator }
 end
 
 module Condition = struct
@@ -482,6 +499,8 @@ module Rule_rollout = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.percentage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?attribute ~percentage () = { attribute; percentage }
 end
 
 module Rule = struct
@@ -509,6 +528,9 @@ module Rule = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.serve_variation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~conditions ~priority ?rollout ~serve_variation () =
+    { conditions; priority; rollout; serve_variation }
 end
 
 module Flag_type = struct
@@ -605,6 +627,21 @@ module Flag = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.variations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default_variation ?description ~enabled ~key ?metadata ~rules ~type_
+      ?updated_at ?updated_by ~variations () =
+    {
+      default_variation;
+      description;
+      enabled;
+      key;
+      metadata;
+      rules;
+      type_;
+      updated_at;
+      updated_by;
+      variations;
+    }
 end
 
 module Create_body_type = struct
@@ -692,7 +729,22 @@ module Create_body = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.variations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default_variation ?description ~enabled ~key ?metadata ~rules ?type_
+      ~variations () =
+    {
+      default_variation;
+      description;
+      enabled;
+      key;
+      metadata;
+      rules;
+      type_;
+      variations;
+    }
 end
+
+module Update_body = Create_body
 
 module Patch_body = struct
   type t = {
@@ -722,6 +774,9 @@ module Patch_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_variation ?description ?enabled ?metadata () =
+    { default_variation; description; enabled; metadata }
 end
 
 module Delete_flag_result = struct
@@ -732,6 +787,8 @@ module Delete_flag_result = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key () = { key }
 end
 
 let evaluate ~account_id ~app_id ~body () =
@@ -819,7 +876,7 @@ let update ~account_id ~app_id ~flag_key ~body () =
            "/flags/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id flag_key);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Flag.jsont))
     ()

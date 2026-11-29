@@ -22,6 +22,8 @@ module Hostname_certid_input = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cert_id ?enabled ?hostname () = { cert_id; enabled; hostname }
 end
 
 module Update_body = struct
@@ -35,6 +37,8 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config () = { config }
 end
 
 module Status_9 = struct
@@ -179,6 +183,28 @@ module Hostname_authenticated_origin_pull = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cert_id ?certificate ?enabled ?hostname ?id ?private_key
+      ?cert_status ?cert_updated_at ?cert_uploaded_on ?created_at ?expires_on
+      ?issuer ?serial_number ?signature ?status ?updated_at () =
+    {
+      cert_id;
+      certificate;
+      enabled;
+      hostname;
+      id;
+      private_key;
+      cert_status;
+      cert_updated_at;
+      cert_uploaded_on;
+      created_at;
+      expires_on;
+      issuer;
+      serial_number;
+      signature;
+      status;
+      updated_at;
+    }
 end
 
 module Hostname_certid_object = struct
@@ -276,6 +302,26 @@ module Hostname_certid_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cert_id ?cert_status ?cert_updated_at ?cert_uploaded_on ?certificate
+      ?created_at ?enabled ?expires_on ?hostname ?issuer ?serial_number
+      ?signature ?status ?updated_at () =
+    {
+      cert_id;
+      cert_status;
+      cert_updated_at;
+      cert_uploaded_on;
+      certificate;
+      created_at;
+      enabled;
+      expires_on;
+      hostname;
+      issuer;
+      serial_number;
+      signature;
+      status;
+      updated_at;
+    }
 end
 
 let update ~zone_id ~body () =
@@ -299,7 +345,7 @@ let update ~zone_id ~body () =
          (Cloudflare_runtime.page_jsont Hostname_authenticated_origin_pull.jsont))
     ()
 
-let get ~hostname ~zone_id () =
+let get ~zone_id ~hostname () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

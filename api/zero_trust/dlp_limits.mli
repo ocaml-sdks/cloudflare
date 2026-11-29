@@ -27,6 +27,17 @@ module Limits : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    max_custom_regex_entries:int64 ->
+    max_dataset_cells:int64 ->
+    max_document_fingerprints:int64 ->
+    used_custom_regex_entries:int64 ->
+    used_dataset_cells:int64 ->
+    used_document_fingerprints:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

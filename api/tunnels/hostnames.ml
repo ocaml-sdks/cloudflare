@@ -28,6 +28,9 @@ module Hostname_record = struct
     |> Jsont.Object.mem "tunnel_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~canonical ?(created_at = "") ~hostname ~id ~tunnel_id () =
+    { canonical; created_at; hostname; id; tunnel_id }
 end
 
 module Post_hostname_record_body = struct
@@ -42,6 +45,8 @@ module Post_hostname_record_body = struct
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?canonical ~hostname () = { canonical; hostname }
 end
 
 module Patch_hostname_record_body = struct
@@ -57,6 +62,8 @@ module Patch_hostname_record_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?canonical ?hostname () = { canonical; hostname }
 end
 
 let list ~account_id ~tunnel_id ?hostname ?canonical ?is_deleted ?per_page ?page

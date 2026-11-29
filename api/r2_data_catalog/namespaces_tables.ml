@@ -15,6 +15,8 @@ module Table_identifier = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.namespace)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~namespace () = { name; namespace }
 end
 
 module Table_details = struct
@@ -63,6 +65,17 @@ module Table_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ~identifier ?location ?metadata_location ~table_uuid
+      ?updated_at () =
+    {
+      created_at;
+      identifier;
+      location;
+      metadata_location;
+      table_uuid;
+      updated_at;
+    }
 end
 
 module Table_list_response = struct
@@ -93,6 +106,9 @@ module Table_list_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.table_uuids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?details ~identifiers ?next_page_token ?table_uuids () =
+    { details; identifiers; next_page_token; table_uuids }
 end
 
 module Get_table_response = struct
@@ -139,6 +155,17 @@ module Get_table_response = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.total_snapshots)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~identifier ~metadata ?metadata_location ~returned_snapshots
+      ~table_uuid ~total_snapshots () =
+    {
+      identifier;
+      metadata;
+      metadata_location;
+      returned_snapshots;
+      table_uuid;
+      total_snapshots;
+    }
 end
 
 let list ~account_id ~bucket_name ~namespace ?page_token ?page_size

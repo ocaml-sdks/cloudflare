@@ -82,6 +82,10 @@ module Webhooks = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?id ?last_failure ?last_success ?name ?secret ?type_ ?url
+      () =
+    { created_at; id; last_failure; last_success; name; secret; type_; url }
 end
 
 module Create_body = struct
@@ -98,6 +102,8 @@ module Create_body = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?secret ~url () = { name; secret; url }
 end
 
 module Create_result = struct
@@ -109,6 +115,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Update_body = struct
@@ -119,7 +127,11 @@ module Update_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
 end
+
+module Update_result = Create_result
 
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -164,7 +176,7 @@ let get ~account_id ~webhook_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Webhooks.jsont))
     ()
 
-let update ~webhook_id ~account_id ~body () =
+let update ~account_id ~webhook_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -177,10 +189,10 @@ let update ~webhook_id ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
-let delete ~webhook_id ~account_id () =
+let delete ~account_id ~webhook_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

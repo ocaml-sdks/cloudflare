@@ -16,6 +16,9 @@ module Instructions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : markdown:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Detailed auth method info including credentials schema and instructions. *)
@@ -37,6 +40,18 @@ module Auth_method_detail : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    display_name:string ->
+    human_interaction_required:bool ->
+    id:string ->
+    instructions:Instructions.t ->
+    ?payload_example:Jsont.json ->
+    ?payload_schema:Jsont.json ->
+    ?redirect_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [application_id] parameter of {!val-list}. *)

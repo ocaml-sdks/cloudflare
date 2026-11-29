@@ -49,6 +49,8 @@ module Filter = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~op ~values () = { name; op; values }
 end
 
 module Data_security_content_findings_top_n_query = struct
@@ -68,6 +70,8 @@ module Data_security_content_findings_top_n_query = struct
     |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~filters ~from ~n ~to_ () = { filters; from; n; to_ }
 end
 
 let top_n ~account_id ~body () =

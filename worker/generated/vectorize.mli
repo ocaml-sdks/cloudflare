@@ -23,6 +23,15 @@ module Index_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    vector_count:float ->
+    dimensions:float ->
+    processed_up_to_datetime:string ->
+    processed_up_to_mutation:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Metadata_retrieval_level : sig
@@ -89,6 +98,16 @@ module Query_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?top_k:float ->
+    ?namespace:string ->
+    ?return_values:bool ->
+    ?return_metadata:Query_options_return_metadata.t ->
+    ?filter:Jsont.json Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Data types supported for holding vector metadata. *)
@@ -132,6 +151,16 @@ module Match : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?values:float list ->
+    id:string ->
+    ?namespace:string ->
+    ?metadata:Vector_metadata.t Cloudflare_runtime.String_map.t ->
+    score:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A set of matching [VectorizeMatch] for a particular query. *)
@@ -140,6 +169,9 @@ module Matches : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : matches:Match.t list -> count:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Represents a single vector value set along with its associated metadata. *)
@@ -158,6 +190,15 @@ module Vector : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    values:float list ->
+    ?namespace:string ->
+    ?metadata:Vector_metadata.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Result type indicating a mutation on the Vectorize Index. Actual mutations
@@ -172,6 +213,9 @@ module Async_mutation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mutation_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 [Vectorize]} *)

@@ -19,6 +19,15 @@ module Query_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    data:Jsont.json ->
+    id:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body.t}. *)
@@ -29,6 +38,9 @@ module Create_body_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_body.t}. *)
@@ -39,6 +51,9 @@ module Create_body_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -52,7 +67,7 @@ module Create_body : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-get}. *)
+(** Type of the [result] member of {!Create_response_1.t}. *)
 module Create_response_1_result : sig
   type t = {
     created_at : string;
@@ -63,6 +78,15 @@ module Create_response_1_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    data:Jsont.json ->
+    id:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_response.t}. *)
@@ -71,6 +95,9 @@ module Create_response_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : result:Create_response_1_result.t -> success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Create_response_2_result.t}. *)
@@ -79,6 +106,9 @@ module Create_response_2_result_errors_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:Jsont.json -> error:string -> index:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result] member of {!Create_response_2.t}. *)
@@ -91,6 +121,14 @@ module Create_response_2_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?errors:Create_response_2_result_errors_item.t list ->
+    ?failed:float ->
+    inserted:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Create_response.t}. *)
@@ -99,6 +137,9 @@ module Create_response_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : result:Create_response_2_result.t -> success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -112,13 +153,22 @@ module Create_response : sig
   (** JSON codec. *)
 end
 
+module Get_result = Create_response_1_result
+(** Response of {!val-get}. *)
+
 (** Request body of {!val-update}. *)
 module Update_body : sig
   type t = { data : Jsont.json }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : data:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_response_1_result
+(** Response of {!val-update}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
@@ -126,10 +176,13 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : deleted:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Comparison operator *)
-module Search_body_filter_1_op : sig
+module Search_body_filter_with_field_op : sig
   type t =
     | Eq
     | Neq
@@ -152,7 +205,7 @@ module Search_body_filter_1_op : sig
   (** JSON codec. *)
 end
 
-module Search_body_filter_1_value_4_item : sig
+module Search_body_filter_with_field_value_4_item : sig
   type t =
     | String of string
     | Number of float
@@ -165,7 +218,7 @@ module Search_body_filter_1_value_4_item : sig
 end
 
 (** Value to compare against (not needed for is_empty/is_not_empty) *)
-module Search_body_filter_1_value : sig
+module Search_body_filter_with_field_value : sig
   type t = Jsont.json
   (** Not typed by these bindings: one of [any JSON value]. *)
 
@@ -174,20 +227,28 @@ module Search_body_filter_1_value : sig
 end
 
 (** Leaf filter condition *)
-module Search_body_filter_1 : sig
+module Search_body_filter_with_field : sig
   type t = {
     field : string;  (** Column name to filter on *)
-    op : Search_body_filter_1_op.t;  (** Comparison operator *)
-    value : Search_body_filter_1_value.t option;
+    op : Search_body_filter_with_field_op.t;  (** Comparison operator *)
+    value : Search_body_filter_with_field_value.t option;
         (** Value to compare against (not needed for is_empty/is_not_empty) *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    op:Search_body_filter_with_field_op.t ->
+    ?value:Search_body_filter_with_field_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Search_body_filter.t}. *)
-module Search_body_filter_2 : sig
+module Search_body_filter_with_and : sig
   type t = {
     and_ : Jsont.json list;
         (** All conditions must match (AND logic). Each item can recursively contain more filters. *)
@@ -195,10 +256,13 @@ module Search_body_filter_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : and_:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Search_body_filter.t}. *)
-module Search_body_filter_3 : sig
+module Search_body_filter_with_or : sig
   type t = {
     or_ : Jsont.json list;
         (** At least one condition must match (OR logic). Each item can recursively contain more filters. *)
@@ -206,15 +270,18 @@ module Search_body_filter_3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : or_:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Recursive filter supporting AND/OR nesting of conditions. Can be either a leaf condition (field/op/value) or a logical group (and/or array of nested filters). *)
 module Search_body_filter : sig
   type t =
-    | Search_body_filter_1 of Search_body_filter_1.t
+    | With_field of Search_body_filter_with_field.t
         (** Leaf filter condition *)
-    | Search_body_filter_2 of Search_body_filter_2.t
-    | Search_body_filter_3 of Search_body_filter_3.t
+    | With_and of Search_body_filter_with_and.t
+    | With_or of Search_body_filter_with_or.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -247,6 +314,9 @@ module Search_body_sort : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : field:string -> ?order:Search_body_sort_order.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-search}. *)
@@ -263,6 +333,16 @@ module Search_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cursor:string ->
+    ?filter:Search_body_filter.t ->
+    ?limit:int ->
+    ?q:string ->
+    ?sort:Search_body_sort.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -314,7 +394,7 @@ val get :
   collection_id:string ->
   item_id:string ->
   unit ->
-  Create_response_1_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get collection item.
 
 Retrieve a single item from a collection by its identifier.
@@ -329,7 +409,7 @@ val update :
   item_id:string ->
   body:Update_body.t ->
   unit ->
-  Create_response_1_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update collection item.
 
 Update an item in a collection with partial data.

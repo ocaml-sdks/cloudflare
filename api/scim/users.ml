@@ -17,6 +17,8 @@ module Scim_user_email_object = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?primary ?type_ ~value () = { primary; type_; value }
 end
 
 module Scim_user_meta = struct
@@ -29,6 +31,8 @@ module Scim_user_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?resource_type () = { resource_type }
 end
 
 module Scim_user_name_object = struct
@@ -52,6 +56,9 @@ module Scim_user_name_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.given_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?family_name ?formatted ?given_name () =
+    { family_name; formatted; given_name }
 end
 
 module Scim_user = struct
@@ -125,6 +132,21 @@ module Scim_user = struct
     |> Jsont.Object.mem "userName" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~active ?display_name ?emails ?external_id ?groups ?(id = "") ?meta
+      ?name ~schemas ~user_name () =
+    {
+      active;
+      display_name;
+      emails;
+      external_id;
+      groups;
+      id;
+      meta;
+      name;
+      schemas;
+      user_name;
+    }
 end
 
 module Scim_user_list_response = struct
@@ -157,6 +179,9 @@ module Scim_user_list_response = struct
     |> Jsont.Object.mem "totalResults" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~resources ?items_per_page ~schemas ?start_index ~total_results () =
+    { resources; items_per_page; schemas; start_index; total_results }
 end
 
 module Scim_user_create_request = struct
@@ -197,6 +222,10 @@ module Scim_user_create_request = struct
     |> Jsont.Object.mem "userName" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~active ?display_name ~emails ?external_id ?name ~schemas ~user_name
+      () =
+    { active; display_name; emails; external_id; name; schemas; user_name }
 end
 
 module Scim_user_replace_request = struct
@@ -237,6 +266,10 @@ module Scim_user_replace_request = struct
     |> Jsont.Object.mem "userName" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?active ?display_name ?emails ?external_id ?name ~schemas ~user_name
+      () =
+    { active; display_name; emails; external_id; name; schemas; user_name }
 end
 
 module Scim_patch_operation_op = struct
@@ -311,6 +344,8 @@ module Scim_patch_operation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~op ?path ?value () = { op; path; value }
 end
 
 module Scim_patch_op_request = struct
@@ -328,6 +363,8 @@ module Scim_patch_op_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operations ~schemas () = { operations; schemas }
 end
 
 let list ~account_id ?start_index ?count ?filter () =

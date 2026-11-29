@@ -33,6 +33,10 @@ module Url_ignore_pattern = struct
     |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?(created_at = "") ?(id = "") ?last_modified ?modified_at
+      ~pattern () =
+    { comments; created_at; id; last_modified; modified_at; pattern }
 end
 
 module Create_url_ignore_pattern = struct
@@ -47,6 +51,8 @@ module Create_url_ignore_pattern = struct
     |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ~pattern () = { comments; pattern }
 end
 
 module Bulk_apply_body_deletes_item = struct
@@ -57,6 +63,8 @@ module Bulk_apply_body_deletes_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Bulk_apply_body_patches_item = struct
@@ -74,6 +82,8 @@ module Bulk_apply_body_patches_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?pattern ~id () = { comments; pattern; id }
 end
 
 module Bulk_apply_body_puts_item = struct
@@ -90,6 +100,8 @@ module Bulk_apply_body_puts_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ~pattern ~id () = { comments; pattern; id }
 end
 
 module Bulk_apply_body = struct
@@ -124,6 +136,8 @@ module Bulk_apply_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.puts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deletes ~patches ~posts ~puts () = { deletes; patches; posts; puts }
 end
 
 module Deleted_url_ignore_pattern = struct
@@ -134,6 +148,8 @@ module Deleted_url_ignore_pattern = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Bulk_apply_result = struct
@@ -165,6 +181,8 @@ module Bulk_apply_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.puts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deletes ~patches ~posts ~puts () = { deletes; patches; posts; puts }
 end
 
 module Update_url_ignore_pattern = struct
@@ -180,6 +198,8 @@ module Update_url_ignore_pattern = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?pattern () = { comments; pattern }
 end
 
 let list ~account_id ?page ?per_page () =

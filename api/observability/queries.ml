@@ -58,6 +58,9 @@ module Query_parameters_calculations_item_1 = struct
          Query_parameters_calculations_item_1_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alias ?key ?key_type ~operator () =
+    { alias; key; key_type; operator }
 end
 
 module Query_parameters_calculations_item_2_operator = struct
@@ -207,6 +210,9 @@ module Query_parameters_calculations_item_2 = struct
          Query_parameters_calculations_item_2_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alias ~key ?key_type ~operator () =
+    { alias; key; key_type; operator }
 end
 
 module Query_parameters_calculations_item = struct
@@ -465,6 +471,8 @@ module Filter_leaf = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~operation ~type_ ?value () = { key; operation; type_; value }
 end
 
 module rec Filter_node_Group_rec : sig
@@ -552,12 +560,14 @@ module Filter_node_Group = struct
   include Filter_node_Group_rec
 
   let jsont = Lazy.force self
+  let make ~filter_combination ~filters () = { filter_combination; filters }
 end
 
 module Filter_node = struct
   include Filter_node_rec
 
   let jsont = Lazy.force self
+  let make ~kind () = { kind }
 end
 
 module Query_parameters_group_bys_item = struct
@@ -575,6 +585,8 @@ module Query_parameters_group_bys_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ~value () = { type_; value }
 end
 
 module Query_parameters_havings_item_operation = struct
@@ -621,6 +633,8 @@ module Query_parameters_havings_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~operation ~value () = { key; operation; value }
 end
 
 module Query_parameters_needle_value = struct
@@ -671,6 +685,8 @@ module Query_parameters_needle = struct
     |> Jsont.Object.mem "value" Query_parameters_needle_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?is_regex ?match_case ~value () = { is_regex; match_case; value }
 end
 
 module Query_parameters_order_by_order = struct
@@ -697,6 +713,8 @@ module Query_parameters_order_by = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?order ~value () = { order; value }
 end
 
 module Query_parameters = struct
@@ -770,6 +788,20 @@ module Query_parameters = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.order_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?calculations ?datasets ?filter_combination ?filters ?group_bys
+      ?havings ?limit ?needle ?order_by () =
+    {
+      calculations;
+      datasets;
+      filter_combination;
+      filters;
+      group_bys;
+      havings;
+      limit;
+      needle;
+      order_by;
+    }
 end
 
 module Query = struct
@@ -828,6 +860,20 @@ module Query = struct
     |> Jsont.Object.mem "updatedBy" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~adhoc ~created ~created_by ?description ~id ~name ~parameters
+      ~updated ~updated_by () =
+    {
+      adhoc;
+      created;
+      created_by;
+      description;
+      id;
+      name;
+      parameters;
+      updated;
+      updated_by;
+    }
 end
 
 module List_order = struct
@@ -874,7 +920,11 @@ module Create_body = struct
     |> Jsont.Object.mem "parameters" Query_parameters.jsont ~enc:(fun (r : t) ->
         r.parameters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~name ~parameters () = { description; name; parameters }
 end
+
+module Edit_body = Create_body
 
 let list ~account_id ?page ?per_page ?order ?order_by () =
   Cloudflare_runtime.make ~meth:`GET
@@ -939,7 +989,7 @@ let edit ~account_id ~query_id ~body () =
            "/workers/observability/queries/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id query_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Query.jsont))
     ()

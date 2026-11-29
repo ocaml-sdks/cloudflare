@@ -43,6 +43,13 @@ module Create_body_item_instance_retention : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error_retention:Create_body_item_instance_retention_error_retention.t ->
+    ?success_retention:Create_body_item_instance_retention_success_retention.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [location_hint] member of {!Create_body_item.t}. *)
@@ -84,6 +91,15 @@ module Create_body_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?instance_id:string ->
+    ?instance_retention:Create_body_item_instance_retention.t ->
+    ?location_hint:Create_body_item_location_hint.t ->
+    ?params:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Create_item.t}. *)
@@ -142,6 +158,16 @@ module Create_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    status:Create_item_status.t ->
+    ?trigger_source:Create_item_trigger_source.t ->
+    version_id:string ->
+    workflow_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-delete}. *)
@@ -150,6 +176,9 @@ module Delete_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : instances:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [deleted] member of {!Delete_result.t}. *)
@@ -158,6 +187,9 @@ module Delete_result_deleted_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Delete_result.t}. *)
@@ -166,6 +198,9 @@ module Delete_result_errors_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:float -> id:string -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -177,6 +212,13 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deleted:Delete_result_deleted_item.t list ->
+    errors:Delete_result_errors_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Terminate_result.t}. *)
@@ -202,6 +244,10 @@ module Terminate_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    instances_terminated:float -> status:Terminate_result_status.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] member of {!Termination_status_result.t}. *)
@@ -227,6 +273,9 @@ module Termination_status_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:Termination_status_result_status.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -234,8 +283,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val create :
-  workflow_name:string ->
   account_id:string ->
+  workflow_name:string ->
   body:Create_body_item.t list ->
   unit ->
   Create_item.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -250,8 +299,8 @@ Creates multiple workflow instances in a single batch operation.
 {b Plans:} business, enterprise, free, pro. *)
 
 val delete :
-  workflow_name:string ->
   account_id:string ->
+  workflow_name:string ->
   body:Delete_body.t ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
@@ -266,8 +315,8 @@ Deletes multiple workflow instances in a single batch operation.
 {b Plans:} business, enterprise, free, pro. *)
 
 val terminate :
-  workflow_name:string ->
   account_id:string ->
+  workflow_name:string ->
   body:string list ->
   unit ->
   Terminate_result.t Cloudflare_runtime.op
@@ -282,8 +331,8 @@ Performs a batch termination of multiple workflow instances.
 {b Plans:} business, enterprise, free, pro. *)
 
 val termination_status :
-  workflow_name:string ->
   account_id:string ->
+  workflow_name:string ->
   unit ->
   Termination_status_result.t Cloudflare_runtime.op
 (** Get status of the job responsible for terminate all instances of a workflow.

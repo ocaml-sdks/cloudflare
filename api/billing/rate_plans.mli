@@ -29,6 +29,15 @@ Example: [Cloudflare Teams Free]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?components:Jsont.json list ->
+    ?currency:string ->
+    ?id:string ->
+    ?public_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

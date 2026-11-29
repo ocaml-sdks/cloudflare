@@ -54,6 +54,21 @@ Example: [Unifying (attempt 2/3)]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attempts:int ->
+    ?created_at:string ->
+    ?error:string ->
+    feed_id:int ->
+    filename:string ->
+    poll_after_seconds:int ->
+    ?stage:Upload_status_stage.t ->
+    status:string ->
+    ?updated_at:string ->
+    upload_id:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

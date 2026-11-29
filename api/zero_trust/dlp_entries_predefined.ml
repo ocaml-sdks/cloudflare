@@ -16,6 +16,8 @@ module New_predefined_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ~entry_id ?profile_id () = { enabled; entry_id; profile_id }
 end
 
 module Entry_confidence = struct
@@ -32,6 +34,9 @@ module Entry_confidence = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.available)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ai_context_available ~available () =
+    { ai_context_available; available }
 end
 
 module Prompt_topic_type = struct
@@ -64,6 +69,8 @@ module Predefined_entry_variant_Prompt_topic = struct
     |> Jsont.Object.mem "topic_type" Prompt_topic_type.jsont
          ~enc:(fun (r : t) -> r.topic_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~topic_type () = { description; topic_type }
 end
 
 module Predefined_entry_variant_General = struct
@@ -76,6 +83,8 @@ module Predefined_entry_variant_General = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description () = { description }
 end
 
 module Predefined_entry_variant = struct
@@ -120,6 +129,8 @@ module Predefined_entry_variant = struct
          Jsont.Object.Case.
            [ make case_Prompt_topic; make case_General; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Predefined_entry = struct
@@ -155,6 +166,9 @@ module Predefined_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.variant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~confidence ?deprecated ~enabled ~id ~name ?profile_id ?variant () =
+    { confidence; deprecated; enabled; id; name; profile_id; variant }
 end
 
 module Predefined_entry_update = struct
@@ -166,6 +180,8 @@ module Predefined_entry_update = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
 let create ~account_id ~body () =

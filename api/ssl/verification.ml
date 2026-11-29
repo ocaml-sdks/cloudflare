@@ -148,6 +148,8 @@ module Verification_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.record_target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?record_name ?record_target () = { record_name; record_target }
 end
 
 module Verification_type = struct
@@ -229,6 +231,20 @@ module Verification = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verification_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?brand_check ?cert_pack_uuid ~certificate_status ?signature
+      ?validation_method ?verification_info ?verification_status
+      ?verification_type () =
+    {
+      brand_check;
+      cert_pack_uuid;
+      certificate_status;
+      signature;
+      validation_method;
+      verification_info;
+      verification_status;
+      verification_type;
+    }
 end
 
 module Ssl_verification_response_collection = struct
@@ -242,6 +258,8 @@ module Ssl_verification_response_collection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?result () = { result }
 end
 
 module Validation_method_definition = struct
@@ -277,6 +295,8 @@ module Validation_method_3 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation_method)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?validation_method () = { validation_method }
 end
 
 module Edit_result = struct
@@ -296,6 +316,8 @@ module Edit_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation_method)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?status ?validation_method () = { status; validation_method }
 end
 
 let get ~zone_id ?retry () =
@@ -313,7 +335,7 @@ let get ~zone_id ?retry () =
     ~response:
       (Cloudflare_runtime.Json Ssl_verification_response_collection.jsont) ()
 
-let edit ~certificate_pack_id ~zone_id ~body () =
+let edit ~zone_id ~certificate_pack_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""

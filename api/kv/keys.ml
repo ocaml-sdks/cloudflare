@@ -45,6 +45,9 @@ module Bulk_write_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?base64 ?expiration ?expiration_ttl ~key ?metadata ~value () =
+    { base64; expiration; expiration_ttl; key; metadata; value }
 end
 
 module Bulk_result = struct
@@ -65,6 +68,9 @@ module Bulk_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unsuccessful_keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?successful_key_count ?unsuccessful_keys () =
+    { successful_key_count; unsuccessful_keys }
 end
 
 module Bulk_get_body_type = struct
@@ -99,6 +105,8 @@ module Bulk_get_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.with_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~keys ?type_ ?with_metadata () = { keys; type_; with_metadata }
 end
 
 module Bulk_get_result_2_values_value = struct
@@ -148,6 +156,8 @@ module Bulk_get_result_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?values () = { values }
 end
 
 module Bulk_get_result_with_metadata_values_value = struct
@@ -162,6 +172,8 @@ module Bulk_get_result_with_metadata_values_value = struct
     |> Jsont.Object.mem "metadata" Any.jsont ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "value" Any.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expiration ~metadata ~value () = { expiration; metadata; value }
 end
 
 module Bulk_get_result_with_metadata = struct
@@ -182,6 +194,8 @@ module Bulk_get_result_with_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?values () = { values }
 end
 
 module Bulk_get_result = struct
@@ -235,6 +249,8 @@ module Key = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expiration ?metadata ~name () = { expiration; metadata; name }
 end
 
 module Metadata = struct
@@ -258,9 +274,11 @@ module Put_multipart_body = struct
         | None -> []);
         [ ("value", r.value) ];
       ]
+
+  let make ?metadata ~value () = { metadata; value }
 end
 
-let bulk_put ~namespace_id ~account_id ~body () =
+let bulk_put ~account_id ~namespace_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -278,7 +296,7 @@ let bulk_put ~namespace_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Bulk_result.jsont))
     ()
 
-let bulk_delete ~namespace_id ~account_id ~body () =
+let bulk_delete ~account_id ~namespace_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -295,7 +313,7 @@ let bulk_delete ~namespace_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Bulk_result.jsont))
     ()
 
-let bulk_get ~namespace_id ~account_id ~body () =
+let bulk_get ~account_id ~namespace_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -312,7 +330,7 @@ let bulk_get ~namespace_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Bulk_get_result.jsont))
     ()
 
-let list ~namespace_id ~account_id ?limit ?prefix ?cursor () =
+let list ~account_id ~namespace_id ?limit ?prefix ?cursor () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -341,7 +359,7 @@ let list ~namespace_id ~account_id ?limit ?prefix ?cursor () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Key.jsont))
     ()
 
-let get ~key_name ~namespace_id ~account_id () =
+let get ~account_id ~namespace_id ~key_name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -355,7 +373,7 @@ let get ~key_name ~namespace_id ~account_id () =
          ])
     ~response:Cloudflare_runtime.Text ()
 
-let put ~key_name ~namespace_id ~account_id ?expiration ?expiration_ttl ~body ()
+let put ~account_id ~namespace_id ~key_name ?expiration ?expiration_ttl ~body ()
     =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
@@ -385,7 +403,7 @@ let put ~key_name ~namespace_id ~account_id ?expiration ?expiration_ttl ~body ()
             (Jsont.option Jsont.json)))
     ()
 
-let put_multipart ~key_name ~namespace_id ~account_id ?expiration
+let put_multipart ~account_id ~namespace_id ~key_name ?expiration
     ?expiration_ttl ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
@@ -413,7 +431,7 @@ let put_multipart ~key_name ~namespace_id ~account_id ?expiration
             (Jsont.option Jsont.json)))
     ()
 
-let delete ~key_name ~namespace_id ~account_id () =
+let delete ~account_id ~namespace_id ~key_name () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

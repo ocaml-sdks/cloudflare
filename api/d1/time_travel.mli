@@ -19,6 +19,9 @@ Example: [00000001-00000002-00004e2f-0a83ea2fceebc654de0640c422be4653]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?bookmark:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response from a time travel restore operation. *)
@@ -34,6 +37,14 @@ Example: [Database restored successfully]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bookmark:string ->
+    ?message:string ->
+    ?previous_bookmark:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

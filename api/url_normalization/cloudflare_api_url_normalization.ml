@@ -54,6 +54,8 @@ module Url_normalization = struct
     |> Jsont.Object.mem "type" Url_normalization_type.jsont ~enc:(fun (r : t) ->
         r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~scope ~type_ () = { scope; type_ }
 end
 
 let get ~zone_id () =

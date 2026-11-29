@@ -13,6 +13,8 @@ module Download_result = struct
     |> Jsont.Object.mem "file_url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.file_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~file_name ~file_url () = { file_name; file_url }
 end
 
 module Create_body = struct
@@ -24,6 +26,8 @@ module Create_body = struct
         [ Cloudflare_runtime.Multipart.text "file_name" r.file_name ];
         [ ("file", r.file) ];
       ]
+
+  let make ~file ~file_name () = { file; file_name }
 end
 
 let create ~account_id ~finetune_id ~body () =

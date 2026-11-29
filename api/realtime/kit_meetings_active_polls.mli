@@ -20,6 +20,15 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?anonymous:bool ->
+    ?hide_votes:bool ->
+    options:string list ->
+    question:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

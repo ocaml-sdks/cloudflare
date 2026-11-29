@@ -56,6 +56,9 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?duration:int -> ?expired:bool -> expires_at:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify the protocol or layer to use. *)
@@ -296,6 +299,24 @@ Example: [475345dc-5299-4b6e-8f6a-3d3e4c8e9f1a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?copy:Rule_settings_biso_admin_controls_copy.t ->
+    ?dcp:bool ->
+    ?dd:bool ->
+    ?dk:bool ->
+    ?download:Rule_settings_biso_admin_controls_download.t ->
+    ?dp:bool ->
+    ?du:bool ->
+    ?keyboard:Rule_settings_biso_admin_controls_keyboard.t ->
+    ?paste:Rule_settings_biso_admin_controls_paste.t ->
+    ?printing:Rule_settings_biso_admin_controls_printing.t ->
+    ?upload:Rule_settings_biso_admin_controls_upload.t ->
+    ?version:Rule_settings_biso_admin_controls_version.t ->
+    ?wm_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configure custom block page settings. If missing or null, use the account settings. Settable only for [http] rules with the action set to [block]. *)
@@ -308,6 +329,9 @@ module Rule_settings_block_page : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?include_context:bool -> target_uri:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configure session check behavior. Settable only for [l4] and [http] rules with the action set to [allow]. *)
@@ -324,6 +348,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?duration:string -> ?enforce:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ipv4] member of {!Rule_settings_dns_resolvers.t}. *)
@@ -349,6 +376,15 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ip:string ->
+    ?port:int ->
+    ?route_through_private_network:bool ->
+    ?vnet_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ipv6] member of {!Rule_settings_dns_resolvers.t}. *)
@@ -374,6 +410,15 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ip:string ->
+    ?port:int ->
+    ?route_through_private_network:bool ->
+    ?vnet_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configure custom resolvers to route queries that match the resolver policy. Unused with 'resolve_dns_through_cloudflare' or 'resolve_dns_internally' settings. DNS queries get routed to the address closest to their origin. Only valid when a rule's action set to 'resolve'. Settable only for [dns_resolver] rules. *)
@@ -385,6 +430,13 @@ module Rule_settings_dns_resolvers : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ipv4:Dns_resolver_settings_v4.t list ->
+    ?ipv6:Dns_resolver_settings_v6.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configure how Gateway Proxy traffic egresses. You can enable this setting for rules with Egress actions and filters, or omit it to indicate local egress via WARP IPs. Settable only for [egress] rules. *)
@@ -406,6 +458,9 @@ Example: [2001:DB8::/64]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ipv4:string -> ?ipv4_fallback:string -> ?ipv6:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configure whether a copy of the HTTP request will be sent to storage when the rule matches. *)
@@ -414,6 +469,9 @@ module Rule_settings_forensic_copy : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Forward matching HTTP requests to a Worker. Required for [http] rules with the action set to [forward]. *)
@@ -427,6 +485,9 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : worker_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Send matching traffic to the supplied destination IP address and port. Settable only for [l4] rules with the action set to [l4_override]. *)
@@ -442,6 +503,9 @@ Example: [1.1.1.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ip:string -> ?port:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configure a notification to display on the user's device when this rule matched. Settable for all types of rules with the action set to [block]. *)
@@ -458,6 +522,15 @@ module Rule_settings_notification_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?include_context:bool ->
+    ?msg:string ->
+    ?support_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configure DLP payload logging. Settable only for [http] rules. *)
@@ -471,6 +544,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [file_types] member of {!Rule_settings_quarantine.t}. *)
@@ -510,6 +586,10 @@ module Rule_settings_quarantine : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?file_types:Rule_settings_quarantine_file_types_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Apply settings to redirect rules. Settable only for [http] rules with the action set to [redirect]. *)
@@ -524,6 +604,14 @@ module Rule_settings_redirect : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?include_context:bool ->
+    ?preserve_path_and_query:bool ->
+    target_uri:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify the fallback behavior to apply when the internal DNS response code differs from 'NOERROR' or when the response data contains only CNAME records for 'A' or 'AAAA' queries. *)
@@ -554,6 +642,13 @@ module Rule_settings_resolve_dns_internally : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?fallback:Rule_settings_resolve_dns_internally_fallback.t ->
+    ?view_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the action performed when an untrusted certificate seen. The default action an error with HTTP code 526. *)
@@ -585,6 +680,9 @@ Example: [error]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?action:Rule_settings_untrusted_cert_action.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines settings for this rule. Settings apply only to specific rule types and must use compatible selectors. If Terraform detects drift, confirm the setting supports your rule type and check whether the API modifies the value. Use API-returned values in your configuration to prevent drift. *)
@@ -697,6 +795,39 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?add_headers:string list Cloudflare_runtime.String_map.t ->
+    ?allow_child_bypass:bool ->
+    ?biso_admin_controls:Rule_settings_biso_admin_controls.t ->
+    ?block_page:Rule_settings_block_page.t ->
+    ?block_page_enabled:bool ->
+    ?block_reason:string ->
+    ?bypass_parent_rule:bool ->
+    ?check_session:Rule_settings_check_session.t ->
+    ?delete_headers:string list ->
+    ?dns_resolvers:Rule_settings_dns_resolvers.t ->
+    ?egress:Rule_settings_egress.t ->
+    ?forensic_copy:Rule_settings_forensic_copy.t ->
+    ?forward:Rule_settings_forward.t ->
+    ?ignore_cname_category_matches:bool ->
+    ?insecure_disable_dnssec_validation:bool ->
+    ?ip_categories:bool ->
+    ?ip_indicator_feeds:bool ->
+    ?l4override:Rule_settings_l4override.t ->
+    ?notification_settings:Rule_settings_notification_settings.t ->
+    ?override_host:string ->
+    ?override_ips:string list ->
+    ?payload_log:Rule_settings_payload_log.t ->
+    ?quarantine:Rule_settings_quarantine.t ->
+    ?redirect:Rule_settings_redirect.t ->
+    ?resolve_dns_internally:Rule_settings_resolve_dns_internally.t ->
+    ?resolve_dns_through_cloudflare:bool ->
+    ?set_headers:string list Cloudflare_runtime.String_map.t ->
+    ?untrusted_cert:Rule_settings_untrusted_cert.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the schedule for activating DNS policies. Settable only for [dns] and [dns_resolver] rules. *)
@@ -738,6 +869,19 @@ Example: [08:00-12:30,13:30-17:00]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?fri:string ->
+    ?mon:string ->
+    ?sat:string ->
+    ?sun:string ->
+    ?thu:string ->
+    ?time_zone:string ->
+    ?tue:string ->
+    ?wed:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -818,6 +962,32 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Action.t ->
+    ?created_at:string ->
+    ?deleted_at:string ->
+    ?description:string ->
+    ?device_posture:string ->
+    enabled:bool ->
+    ?expiration:Expiration.t ->
+    filters:Filters_item.t list ->
+    ?id:string ->
+    ?identity:string ->
+    name:string ->
+    precedence:int ->
+    ?read_only:bool ->
+    ?rule_settings:Rule_settings.t ->
+    ?schedule:Schedule.t ->
+    ?sharable:bool ->
+    ?source_account:string ->
+    traffic:string ->
+    ?updated_at:string ->
+    ?version:int ->
+    ?warning_status:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order_by] parameter of {!val-list}. *)
@@ -915,6 +1085,23 @@ Example: [block bad websites]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Action.t ->
+    ?description:string ->
+    ?device_posture:string ->
+    ?enabled:bool ->
+    ?expiration:Expiration.t ->
+    ?filters:Filters_item.t list ->
+    ?identity:string ->
+    name:string ->
+    ?precedence:int ->
+    ?rule_settings:Rule_settings.t ->
+    ?schedule:Schedule.t ->
+    ?traffic:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_edit}. *)
@@ -942,7 +1129,20 @@ Example: [block bad websites]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?enabled:bool ->
+    id:string ->
+    ?name:string ->
+    ?precedence:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
 
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
@@ -965,6 +1165,15 @@ Example: [block bad websites]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?enabled:bool ->
+    ?name:string ->
+    ?precedence:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -1044,7 +1253,7 @@ List Zero Trust Gateway rules for the parent account of an account in the MSP co
 @param account_id Specify the Cloudflare account identifier. *)
 
 val get :
-  rule_id:string -> account_id:string -> unit -> Rules.t Cloudflare_runtime.op
+  account_id:string -> rule_id:string -> unit -> Rules.t Cloudflare_runtime.op
 (** Get Zero Trust Gateway rule details.
 
 Get a single Zero Trust Gateway rule.
@@ -1053,14 +1262,14 @@ Get a single Zero Trust Gateway rule.
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write.
 
-@param rule_id Identify the API resource with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param rule_id Identify the API resource with a UUID. *)
 
 val update :
-  rule_id:string ->
   account_id:string ->
-  body:Create_body.t ->
+  rule_id:string ->
+  body:Update_body.t ->
   unit ->
   Rules.t Cloudflare_runtime.op
 (** Update a Zero Trust Gateway rule.
@@ -1071,13 +1280,13 @@ Update a configured Zero Trust Gateway rule.
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
-@param rule_id Identify the API resource with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param rule_id Identify the API resource with a UUID. *)
 
 val edit :
-  rule_id:string ->
   account_id:string ->
+  rule_id:string ->
   body:Edit_body.t ->
   unit ->
   Rules.t Cloudflare_runtime.op
@@ -1089,12 +1298,12 @@ Update select fields of an existing Zero Trust Gateway rule. Only the fields pro
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
-@param rule_id Identify the API resource with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param rule_id Identify the API resource with a UUID. *)
 
 val delete :
-  rule_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> rule_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a Zero Trust Gateway rule.
 
 Delete a Zero Trust Gateway rule.
@@ -1103,12 +1312,12 @@ Delete a Zero Trust Gateway rule.
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
-@param rule_id Identify the API resource with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param rule_id Identify the API resource with a UUID. *)
 
 val reset_expiration :
-  rule_id:string -> account_id:string -> unit -> Rules.t Cloudflare_runtime.op
+  account_id:string -> rule_id:string -> unit -> Rules.t Cloudflare_runtime.op
 (** Reset the expiration of a Zero Trust Gateway Rule.
 
 Resets the expiration of a Zero Trust Gateway Rule if its duration elapsed and it has a default duration. The Zero Trust Gateway Rule must have values for both [expiration.expires_at] and [expiration.duration].
@@ -1117,6 +1326,6 @@ Resets the expiration of a Zero Trust Gateway Rule if its duration elapsed and i
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
-@param rule_id Identify the API resource with a UUID.
+@param account_id Specify the Cloudflare account identifier.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param rule_id Identify the API resource with a UUID. *)

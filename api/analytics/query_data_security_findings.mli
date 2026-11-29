@@ -40,6 +40,10 @@ Example: [in]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string -> op:string -> values:Filter_values_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Query for aggregate findings summary. *)
@@ -60,6 +64,9 @@ Example: [2024-11-08T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : filters:Filter.t list -> from:string -> to_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-summary}. *)
@@ -78,6 +85,10 @@ module Summary_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    current_total:Jsont.json list -> previous_total:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Query for findings timeseries. *)
@@ -98,6 +109,9 @@ Example: [2024-11-08T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : filters:Filter.t list -> from:string -> to_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Merged CASB and CDE findings timeseries result. *)
@@ -115,6 +129,9 @@ module Data_security_findings_timeseries_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?resolution:string -> slots:Jsont.json list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

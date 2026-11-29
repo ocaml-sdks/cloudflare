@@ -22,6 +22,9 @@ Example: [my_provider]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : account_id:int -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -42,6 +45,9 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : account_id:int -> name:string -> provider_id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

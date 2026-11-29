@@ -34,6 +34,8 @@ module List_item_schedules_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.next_instance)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cron ~next_instance () = { cron; next_instance }
 end
 
 module List_item = struct
@@ -114,6 +116,22 @@ module List_item = struct
     |> Jsont.Object.mem "triggered_on" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.triggered_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~class_name ~created_on ~id ~instances ?jurisdiction ~modified_on
+      ~name ?schedules ?script_deleted ~script_name ?triggered_on () =
+    {
+      class_name;
+      created_on;
+      id;
+      instances;
+      jurisdiction;
+      modified_on;
+      name;
+      schedules;
+      script_deleted;
+      script_name;
+      triggered_on;
+    }
 end
 
 module Get_result = struct
@@ -194,6 +212,22 @@ module Get_result = struct
     |> Jsont.Object.mem "triggered_on" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.triggered_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~class_name ~created_on ~id ~instances ?jurisdiction ~modified_on
+      ~name ?schedules ?script_deleted ~script_name ?triggered_on () =
+    {
+      class_name;
+      created_on;
+      id;
+      instances;
+      jurisdiction;
+      modified_on;
+      name;
+      schedules;
+      script_deleted;
+      script_name;
+      triggered_on;
+    }
 end
 
 module Update_body_concurrency = struct
@@ -205,6 +239,8 @@ module Update_body_concurrency = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?limit () = { limit }
 end
 
 module Update_body_default_retention_error_retention = struct
@@ -249,6 +285,9 @@ module Update_body_default_retention = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error_retention ?success_retention () =
+    { error_retention; success_retention }
 end
 
 module Update_body_jurisdiction = struct
@@ -280,6 +319,8 @@ module Update_body_limits = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.steps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?steps () = { steps }
 end
 
 module Update_body_schedules_item = struct
@@ -290,6 +331,8 @@ module Update_body_schedules_item = struct
     |> Jsont.Object.mem "cron" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.cron)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~cron () = { cron }
 end
 
 module Update_body = struct
@@ -349,6 +392,18 @@ module Update_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.script_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~class_name ?concurrency ?default_retention ?jurisdiction ?limits
+      ?schedules ~script_name () =
+    {
+      class_name;
+      concurrency;
+      default_retention;
+      jurisdiction;
+      limits;
+      schedules;
+      script_name;
+    }
 end
 
 module Update_result = struct
@@ -426,6 +481,22 @@ module Update_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.version_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~class_name ~created_on ~id ~is_deleted ?jurisdiction ~modified_on
+      ~name ~script_name ~terminator_running ?triggered_on ~version_id () =
+    {
+      class_name;
+      created_on;
+      id;
+      is_deleted;
+      jurisdiction;
+      modified_on;
+      name;
+      script_name;
+      terminator_running;
+      triggered_on;
+      version_id;
+    }
 end
 
 module Delete_result = struct
@@ -439,6 +510,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status ?success () = { status; success }
 end
 
 let list ~account_id ?per_page ?page ?search () =
@@ -469,7 +542,7 @@ let list ~account_id ?per_page ?page ?search () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
 
-let get ~workflow_name ~account_id () =
+let get ~account_id ~workflow_name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -484,7 +557,7 @@ let get ~workflow_name ~account_id () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~workflow_name ~account_id ~body () =
+let update ~account_id ~workflow_name ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -500,7 +573,7 @@ let update ~workflow_name ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
-let delete ~workflow_name ~account_id () =
+let delete ~account_id ~workflow_name () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

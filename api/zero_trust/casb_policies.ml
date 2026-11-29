@@ -23,6 +23,10 @@ module Policy_remediation_type_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.remediation_type_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(display_name = "") ?(remediation_type = "") ~remediation_type_id ()
+      =
+    { display_name; remediation_type; remediation_type_id }
 end
 
 module Policy_webhook_config_response = struct
@@ -39,6 +43,9 @@ module Policy_webhook_config_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.webhook_config_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(display_name = "") ~webhook_config_id () =
+    { display_name; webhook_config_id }
 end
 
 module Policy_actions_response = struct
@@ -62,6 +69,9 @@ module Policy_actions_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.webhook_configs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~remediation_types ~webhook_configs () =
+    { remediation_types; webhook_configs }
 end
 
 module Policy_response = struct
@@ -145,6 +155,24 @@ module Policy_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ~applies_to_all_integrations ?(created_at = "") ~description
+      ?disabled_at ~display_name ~enabled ~finding_type_id ?(id = "")
+      ~integration_ids ?last_triggered_at ?(updated_at = "") () =
+    {
+      actions;
+      applies_to_all_integrations;
+      created_at;
+      description;
+      disabled_at;
+      display_name;
+      enabled;
+      finding_type_id;
+      id;
+      integration_ids;
+      last_triggered_at;
+      updated_at;
+    }
 end
 
 module Policy_remediation_action_input = struct
@@ -157,6 +185,8 @@ module Policy_remediation_action_input = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.remediation_type_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~remediation_type_id () = { remediation_type_id }
 end
 
 module Policy_webhook_action_input = struct
@@ -169,6 +199,8 @@ module Policy_webhook_action_input = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.webhook_config_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~webhook_config_id () = { webhook_config_id }
 end
 
 module Policy_actions_input = struct
@@ -190,6 +222,9 @@ module Policy_actions_input = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.webhook_configs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?remediation_types ?webhook_configs () =
+    { remediation_types; webhook_configs }
 end
 
 module Create_policy_request = struct
@@ -244,6 +279,18 @@ module Create_policy_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ~applies_to_all_integrations ?description ~display_name
+      ~enabled ~finding_type_id ?integration_ids () =
+    {
+      actions;
+      applies_to_all_integrations;
+      description;
+      display_name;
+      enabled;
+      finding_type_id;
+      integration_ids;
+    }
 end
 
 module Update_policy_request = struct
@@ -292,6 +339,17 @@ module Update_policy_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ~applies_to_all_integrations ?description ~display_name
+      ~enabled ?integration_ids () =
+    {
+      actions;
+      applies_to_all_integrations;
+      description;
+      display_name;
+      enabled;
+      integration_ids;
+    }
 end
 
 module Delete_policy_response = struct
@@ -302,6 +360,8 @@ module Delete_policy_response = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?cursor () =

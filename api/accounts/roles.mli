@@ -17,6 +17,9 @@ module Grants : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?read:bool -> ?write:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [permissions] member of {!Role.t}. *)
@@ -50,6 +53,23 @@ module Role_permissions : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?analytics:Grants.t ->
+    ?billing:Grants.t ->
+    ?cache_purge:Grants.t ->
+    ?dns:Grants.t ->
+    ?dns_records:Grants.t ->
+    ?lb:Grants.t ->
+    ?logs:Grants.t ->
+    ?organization:Grants.t ->
+    ?ssl:Grants.t ->
+    ?waf:Grants.t ->
+    ?zone_settings:Grants.t ->
+    ?zones:Grants.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -71,6 +91,15 @@ Example: [Account Administrator]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    id:string ->
+    ?name:string ->
+    permissions:Role_permissions.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -100,7 +129,7 @@ Get all available roles for an account.
 @param per_page Number of roles per page. *)
 
 val get :
-  role_id:string -> account_id:string -> unit -> Role.t Cloudflare_runtime.op
+  account_id:string -> role_id:string -> unit -> Role.t Cloudflare_runtime.op
 (** Role Details.
 
 Get information about a specific role for an account.
@@ -111,6 +140,6 @@ Get information about a specific role for an account.
 
 @deprecated
 
-@param role_id Role identifier tag.
+@param account_id Identifier
 
-@param account_id Identifier *)
+@param role_id Role identifier tag. *)

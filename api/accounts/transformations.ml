@@ -31,6 +31,9 @@ module Zone_config_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cf_zone_tag ?editable ?id ?modified_on ?value () =
+    { cf_zone_tag; editable; id; modified_on; value }
 end
 
 let list ~account_id () =

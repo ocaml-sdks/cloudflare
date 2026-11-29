@@ -39,6 +39,14 @@ module Bgp_control : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    customer_asn:int ->
+    extra_prefixes:string list ->
+    ?md5_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The BGP mode for a CNI. One of the following:
@@ -68,6 +76,9 @@ module Magic_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : conduit_name:string -> description:string -> mtu:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -95,6 +106,19 @@ Example: [192.168.3.4/31]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account:string ->
+    ?bgp:Bgp_control.t ->
+    ?bgp_mode:Bgp_mode.t ->
+    cust_ip:string ->
+    id:string ->
+    interconnect:string ->
+    magic:Magic_settings.t ->
+    p2p_ip:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -103,6 +127,9 @@ module Cni_list : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : items:Cni.t list -> ?next:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -117,6 +144,15 @@ module Cni_create : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account:string ->
+    ?bgp:Bgp_control.t ->
+    interconnect:string ->
+    magic:Magic_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -139,11 +175,11 @@ Lists all Cloud Network Interconnects (CNIs) configured for the account, showing
 
 {b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
 
+@param account_id Customer account tag
+
 @param slot If specified, only show CNIs associated with the specified slot
 
-@param tunnel_id If specified, only show cnis associated with the specified tunnel id
-
-@param account_id Customer account tag *)
+@param tunnel_id If specified, only show cnis associated with the specified tunnel id *)
 
 val create :
   account_id:string -> body:Cni_create.t -> unit -> Cni.t Cloudflare_runtime.op
@@ -157,7 +193,7 @@ Creates a new Cloud Network Interconnect (CNI) for private network connectivity 
 
 @param account_id Customer account tag *)
 
-val get : cni:string -> account_id:string -> unit -> Cni.t Cloudflare_runtime.op
+val get : account_id:string -> cni:string -> unit -> Cni.t Cloudflare_runtime.op
 (** Get information about a CNI object.
 
 Retrieves configuration details for a specific Cloud Network Interconnect (CNI), including connection status and parameters.
@@ -166,13 +202,13 @@ Retrieves configuration details for a specific Cloud Network Interconnect (CNI),
 
 {b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
 
-@param cni CNI ID to retrieve information about
+@param account_id Customer account tag
 
-@param account_id Customer account tag *)
+@param cni CNI ID to retrieve information about *)
 
 val update :
-  cni:string ->
   account_id:string ->
+  cni:string ->
   body:Cni.t ->
   unit ->
   Cni.t Cloudflare_runtime.op
@@ -184,12 +220,12 @@ Updates the configuration of an existing Cloud Network Interconnect (CNI), inclu
 
 {b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic Transit Write.
 
-@param cni CNI ID to retrieve information about
+@param account_id Customer account tag
 
-@param account_id Customer account tag *)
+@param cni CNI ID to retrieve information about *)
 
 val delete :
-  cni:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> cni:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a specified CNI object.
 
 Permanently removes a Cloud Network Interconnect (CNI) configuration. The private network connection will be terminated.
@@ -198,6 +234,6 @@ Permanently removes a Cloud Network Interconnect (CNI) configuration. The privat
 
 {b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic Transit Write.
 
-@param cni CNI ID to retrieve information about
+@param account_id Customer account tag
 
-@param account_id Customer account tag *)
+@param cni CNI ID to retrieve information about *)

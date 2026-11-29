@@ -36,6 +36,10 @@ module Tenant_structure_node = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created_at = "") ?(id = "") ?name ~native_id ~node_kind ?parent
+      ?(updated_at = "") () =
+    { created_at; id; name; native_id; node_kind; parent; updated_at }
 end
 
 module List_order = struct
@@ -90,6 +94,9 @@ module Tenant_node_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ~native_id ~node_kind ?parent () =
+    { name; native_id; node_kind; parent }
 end
 
 module Tenant_node_batch_delete = struct
@@ -100,6 +107,8 @@ module Tenant_node_batch_delete = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Tenant_node_batch_update = struct
@@ -117,6 +126,8 @@ module Tenant_node_batch_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?name ?parent () = { id; name; parent }
 end
 
 module Batch_tenant_nodes_input_body = struct
@@ -144,6 +155,8 @@ module Batch_tenant_nodes_input_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.updates)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~creates ~deletes ~updates () = { creates; deletes; updates }
 end
 
 module Deleted_result = struct
@@ -154,6 +167,8 @@ module Deleted_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Tenant_node_batch_result = struct
@@ -181,6 +196,8 @@ module Tenant_node_batch_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~deleted ~updated () = { created; deleted; updated }
 end
 
 let list ~account_id ~structure_id ?cursor ?per_page ?order ?direction

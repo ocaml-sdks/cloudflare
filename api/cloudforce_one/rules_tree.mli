@@ -19,6 +19,10 @@ module Tree_node : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    children:t list -> count:float -> name:string -> path:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -27,6 +31,9 @@ module Tree_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : tree:Tree_node.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -14,6 +14,8 @@ module Image_keys = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?value () = { name; value }
 end
 
 module Image_keys_response = struct
@@ -26,6 +28,8 @@ module Image_keys_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?keys () = { keys }
 end
 
 let list ~account_id () =
@@ -42,7 +46,7 @@ let list ~account_id () =
          (Cloudflare_runtime.result_jsont Image_keys_response.jsont))
     ()
 
-let create ~signing_key_name ~account_id () =
+let create ~account_id ~signing_key_name () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -57,7 +61,7 @@ let create ~signing_key_name ~account_id () =
          (Cloudflare_runtime.result_jsont Image_keys_response.jsont))
     ()
 
-let delete ~signing_key_name ~account_id () =
+let delete ~account_id ~signing_key_name () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

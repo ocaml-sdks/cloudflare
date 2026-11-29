@@ -22,6 +22,9 @@ Note that the length is specified in bytes. Since regular expressions use UTF-8 
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?max_match_bytes:int -> regex:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-validate}. *)
@@ -30,6 +33,9 @@ module Regex_validation_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : valid:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

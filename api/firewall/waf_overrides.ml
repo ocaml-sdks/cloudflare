@@ -12,6 +12,8 @@ module Create_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~urls () = { urls }
 end
 
 module Waf_rewrite_action = struct
@@ -67,6 +69,9 @@ module Rewrite_action = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.simulate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?block ?challenge ?default ?disable ?simulate () =
+    { block; challenge; default; disable; simulate }
 end
 
 module Waf_action = struct
@@ -117,6 +122,9 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ~rewrite_action ~rules ~urls () =
+    { id; rewrite_action; rules; urls }
 end
 
 let list ~zone_id ?page ?per_page () =
@@ -150,7 +158,7 @@ let create ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:Cloudflare_runtime.Empty ()
 
-let get ~overrides_id ~zone_id () =
+let get ~zone_id ~overrides_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -162,7 +170,7 @@ let get ~overrides_id ~zone_id () =
          ])
     ~response:Cloudflare_runtime.Empty ()
 
-let update ~overrides_id ~zone_id ~body () =
+let update ~zone_id ~overrides_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -175,7 +183,7 @@ let update ~overrides_id ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:Cloudflare_runtime.Empty ()
 
-let delete ~overrides_id ~zone_id () =
+let delete ~zone_id ~overrides_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

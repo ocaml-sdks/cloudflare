@@ -29,6 +29,8 @@ module Rollout_step_request_step_size = struct
     |> Jsont.Object.mem "percentage" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.percentage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~percentage () = { percentage }
 end
 
 module Rollout_step_request = struct
@@ -46,6 +48,8 @@ module Rollout_step_request = struct
     |> Jsont.Object.mem "step_size" Rollout_step_request_step_size.jsont
          ~enc:(fun (r : t) -> r.step_size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~step_size () = { description; step_size }
 end
 
 module Containers_create_application_rollout_request_strategy = struct
@@ -79,6 +83,8 @@ module User_ssh_public_key = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ~public_key () = { name; public_key }
 end
 
 module Environment_variable = struct
@@ -92,6 +98,8 @@ module Environment_variable = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Observability_logs = struct
@@ -103,6 +111,8 @@ module Observability_logs = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Deployment_observability = struct
@@ -114,6 +124,8 @@ module Deployment_observability = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?logs () = { logs }
 end
 
 module Modify_user_deployment_configuration = struct
@@ -174,6 +186,18 @@ module Modify_user_deployment_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.observability)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?authorized_keys ?command ?entrypoint ?environment_variables ?image
+      ?instance_type ?observability () =
+    {
+      authorized_keys;
+      command;
+      entrypoint;
+      environment_variables;
+      image;
+      instance_type;
+      observability;
+    }
 end
 
 module Containers_create_application_rollout_request = struct
@@ -231,6 +255,18 @@ module Containers_create_application_rollout_request = struct
          Modify_user_deployment_configuration.jsont ~enc:(fun (r : t) ->
            r.target_configuration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ?kind ?percentage ?step_percentage ?steps ~strategy
+      ~target_configuration () =
+    {
+      description;
+      kind;
+      percentage;
+      step_percentage;
+      steps;
+      strategy;
+      target_configuration;
+    }
 end
 
 module Event_name = struct
@@ -348,6 +384,9 @@ module Placement_event = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.time)
     |> Jsont.Object.mem "type" Event_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~details ~id ~message ~name ~status_change ~time ~type_ () =
+    { details; id; message; name; status_change; time; type_ }
 end
 
 module Application_health_error = struct
@@ -362,6 +401,8 @@ module Application_health_error = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.instance_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~event ~instance_id () = { event; instance_id }
 end
 
 module Application_health_instances = struct
@@ -375,6 +416,8 @@ module Application_health_instances = struct
     |> Jsont.Object.mem "assigned" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.assigned)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~active ~assigned () = { active; assigned }
 end
 
 module Application_health_summary = struct
@@ -421,6 +464,8 @@ module Application_health = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~instances ?summary () = { errors; instances; summary }
 end
 
 module Application_rollout_kind = struct
@@ -478,6 +523,15 @@ module Application_rollout_progress_version_distribution = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_version_percentage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?current_version_instances ?current_version_percentage
+      ?target_version_instances ?target_version_percentage () =
+    {
+      current_version_instances;
+      current_version_percentage;
+      target_version_instances;
+      target_version_percentage;
+    }
 end
 
 module Application_rollout_progress = struct
@@ -521,6 +575,16 @@ module Application_rollout_progress = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version_distribution)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~current_step ~total_instances ~total_steps ~updated_instances
+      ?version_distribution () =
+    {
+      current_step;
+      total_instances;
+      total_steps;
+      updated_instances;
+      version_distribution;
+    }
 end
 
 module Application_rollout_status = struct
@@ -617,6 +681,10 @@ module Rollout_step = struct
     |> Jsont.Object.mem "step_size" Rollout_step_request_step_size.jsont
          ~enc:(fun (r : t) -> r.step_size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completed_at ~description ~id ?reason ?started_at ~status ~step_size
+      () =
+    { completed_at; description; id; reason; started_at; status; step_size }
 end
 
 module Application_rollout_strategy = struct
@@ -651,6 +719,9 @@ module Application_rollout_version_distribution = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.target_version_percentage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~current_version_percentage ~target_version_percentage () =
+    { current_version_percentage; target_version_percentage }
 end
 
 module Application_rollout = struct
@@ -764,6 +835,30 @@ module Application_rollout = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version_distribution)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~current_configuration ~current_version ~description
+      ~health ~id ~kind ~last_updated_at ?percentage ?progress ?started_at
+      ~status ?steps ~strategy ~target_configuration ~target_version
+      ?version_distribution () =
+    {
+      created_at;
+      current_configuration;
+      current_version;
+      description;
+      health;
+      id;
+      kind;
+      last_updated_at;
+      percentage;
+      progress;
+      started_at;
+      status;
+      steps;
+      strategy;
+      target_configuration;
+      target_version;
+      version_distribution;
+    }
 end
 
 let create ~account_id ~application_id ~body () =

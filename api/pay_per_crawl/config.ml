@@ -41,6 +41,9 @@ module Daric_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bot_overrides ?enabled ?price_usd_microcents () =
+    { bot_overrides; enabled; price_usd_microcents }
 end
 
 module Daric_config_create = struct
@@ -65,6 +68,9 @@ module Daric_config_create = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bot_overrides ~enabled ~price_usd_microcents () =
+    { bot_overrides; enabled; price_usd_microcents }
 end
 
 let get ~zone_id () =

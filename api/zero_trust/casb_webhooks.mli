@@ -43,6 +43,9 @@ Example: [my-authorization-value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?key:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Current status of the webhook configuration. If disabled, data cannot be sent through this configuration. *)
@@ -102,6 +105,20 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    authentication_type:Webhook_authentication_type.t ->
+    ?created_at:string ->
+    destination_url:string ->
+    ?headers:Webhook_headers_item.t list ->
+    ?id:string ->
+    label:string ->
+    status:Webhook_status.t ->
+    ?updated_at:string ->
+    ?version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Webhook_header_input : sig
@@ -117,6 +134,9 @@ Example: [Bearer token123]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "A header to include in webhook requests. On Create/Evaluate, both key and \
@@ -172,6 +192,17 @@ Example: [enabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    authentication_type:Webhook_authentication_type.t ->
+    destination_url:string ->
+    ?headers:Webhook_header_input.t list ->
+    label:string ->
+    ?signing_secret:string ->
+    ?status:Create_webhook_request_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of authentication to use for the test webhook request. *)
@@ -218,6 +249,15 @@ Example: [https://example.com/webhook]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    authentication_type:Evaluate_new_webhook_request_authentication_type.t ->
+    destination_url:string ->
+    ?headers:Webhook_header_input.t list ->
+    ?signing_secret:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response body for webhook evaluation test results. *)
@@ -239,6 +279,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : message:string -> status_code:int -> success:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of the webhook configuration. *)
@@ -290,6 +333,17 @@ Example: [enabled]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    authentication_type:Webhook_authentication_type.t ->
+    destination_url:string ->
+    ?headers:Webhook_header_input.t list ->
+    label:string ->
+    ?signing_secret:string ->
+    status:Update_webhook_request_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

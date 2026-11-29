@@ -21,6 +21,9 @@ Example: [4242]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?brand:string -> ?last4:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Auto top-up configuration, as GET /topup/config returns it. *)
@@ -48,6 +51,16 @@ Example: [500]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?amount:float ->
+    ?disabled_reason:string ->
+    ?error:string ->
+    ?last_failed_at:float ->
+    ?threshold:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-credit_balance}. *)
@@ -69,6 +82,16 @@ Example: [1250.5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    balance:float ->
+    ?first_topup_success:bool ->
+    has_default_payment_method:bool ->
+    ?payment_method:Get_credit_balance_result_payment_method.t ->
+    topup_config:Get_credit_balance_result_topup_config.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [invoices] member of {!Get_invoice_history_result.t}. *)
@@ -115,6 +138,25 @@ Example: [paid]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    amount_due:float ->
+    amount_paid:float ->
+    amount_remaining:float ->
+    ?attempt_count:float ->
+    ?attempted:bool ->
+    ?auto_advance:bool ->
+    ?created:float ->
+    ?created_by:string ->
+    currency:string ->
+    ?description:string ->
+    ?id:string ->
+    ?invoice_origin:string ->
+    ?invoice_pdf:string ->
+    ?status:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Pagination details. Results come in a single page. *)
@@ -128,6 +170,15 @@ module Get_invoice_history_result_pagination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    has_more:bool ->
+    page:float ->
+    per_page:float ->
+    total_count:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-invoice_history}. *)
@@ -141,6 +192,13 @@ module Get_invoice_history_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    invoices:Get_invoice_history_result_invoices_item.t list ->
+    pagination:Get_invoice_history_result_pagination.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filter invoice type: auto, manual, or all. *)
@@ -176,6 +234,9 @@ Example: [1700000000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_:float -> start:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [pretax_credit_amounts] member of {!Get_invoice_preview_result_invoice_lines_item.t}. *)
@@ -196,6 +257,15 @@ Example: [credit_balance_transaction]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    amount:float ->
+    ?credit_balance_transaction:string ->
+    ?discount:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Line item pricing. *)
@@ -207,6 +277,9 @@ module Get_invoice_preview_result_invoice_lines_item_pricing : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?unit_amount_decimal:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [invoice_lines] member of {!Get_invoice_preview_result.t}. *)
@@ -234,6 +307,20 @@ Example: [usd]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    amount:float ->
+    currency:string ->
+    ?description:string ->
+    period:Get_invoice_preview_result_invoice_lines_item_period.t ->
+    ?pretax_credit_amounts:
+      Get_invoice_preview_result_invoice_lines_item_pretax_credit_amounts_item.t
+      list ->
+    pricing:Get_invoice_preview_result_invoice_lines_item_pricing.t ->
+    quantity:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Invoice status. *)
@@ -293,6 +380,20 @@ Example: [draft]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    amount_due:float ->
+    amount_paid:float ->
+    amount_remaining:float ->
+    currency:string ->
+    id:string ->
+    invoice_lines:Get_invoice_preview_result_invoice_lines_item.t list ->
+    period_end:float ->
+    period_start:float ->
+    status:Get_invoice_preview_result_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [history] member of {!Get_usage_history_result.t}. *)
@@ -313,6 +414,15 @@ Example: [1700000000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    aggregated_value:float ->
+    end_time:float ->
+    id:string ->
+    start_time:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-usage_history}. *)
@@ -324,6 +434,9 @@ module Get_usage_history_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : history:Get_usage_history_result_history_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Grouping window for usage data. *)

@@ -15,6 +15,8 @@ module Mnm_config_warp_device = struct
     |> Jsont.Object.mem "router_ip" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.router_ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~router_ip () = { id; name; router_ip }
 end
 
 module Mnm_config = struct
@@ -44,6 +46,9 @@ module Mnm_config = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.warp_devices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default_sampling ~name ~router_ips ~warp_devices () =
+    { default_sampling; name; router_ips; warp_devices }
 end
 
 module Create_body = struct
@@ -72,7 +77,12 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warp_devices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~default_sampling ~name ?router_ips ?warp_devices () =
+    { default_sampling; name; router_ips; warp_devices }
 end
+
+module Update_body = Create_body
 
 module Edit_body = struct
   type t = {
@@ -101,6 +111,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warp_devices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default_sampling ?name ?router_ips ?warp_devices () =
+    { default_sampling; name; router_ips; warp_devices }
 end
 
 let get ~account_id () =
@@ -141,7 +154,7 @@ let update ~account_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/mnm/config";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Mnm_config.jsont))

@@ -12,6 +12,8 @@ module Delete_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.events)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~events () = { events }
 end
 
 module Delete_result = struct
@@ -22,7 +24,12 @@ module Delete_result = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~success () = { success }
 end
+
+module Create_body = Delete_body
+module Create_result = Delete_result
 
 let delete ~account_id ~event_id ~body () =
   Cloudflare_runtime.make ~meth:`DELETE
@@ -51,8 +58,8 @@ let create ~account_id ~event_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id event_id);
            "/create";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Delete_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Delete_result.jsont))
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()

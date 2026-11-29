@@ -12,6 +12,8 @@ module Domain_check_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domains () = { domains }
 end
 
 module Pricing_registration = struct
@@ -34,6 +36,9 @@ module Pricing_registration = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.registration_cost)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~currency ~renewal_cost ~registration_cost () =
+    { currency; renewal_cost; registration_cost }
 end
 
 module Domain_check_result_reason = struct
@@ -112,6 +117,9 @@ module Domain_check_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tier)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?pricing ?reason ~registrable ?tier () =
+    { name; pricing; reason; registrable; tier }
 end
 
 module Check_result = struct
@@ -124,6 +132,8 @@ module Check_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domains () = { domains }
 end
 
 module Domain_search_result_reason = struct
@@ -203,6 +213,9 @@ module Domain_search_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tier)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?pricing ?reason ~registrable ?tier () =
+    { name; pricing; reason; registrable; tier }
 end
 
 module Search_result = struct
@@ -215,6 +228,8 @@ module Search_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domains () = { domains }
 end
 
 module Domain_transfer_check_request_domains_item = struct
@@ -230,6 +245,8 @@ module Domain_transfer_check_request_domains_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.domain_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_code ~domain_name () = { auth_code; domain_name }
 end
 
 module Domain_transfer_check_request = struct
@@ -244,6 +261,8 @@ module Domain_transfer_check_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domains () = { domains }
 end
 
 module Domain_transfer_check_reason = struct
@@ -322,6 +341,8 @@ module Domain_transfer_check_result_transferable_result_reasons_item = struct
     |> Jsont.Object.mem "code" Domain_transfer_check_reason.jsont
          ~enc:(fun (r : t) -> r.code)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code () = { code }
 end
 
 module Domain_transfer_check_result_transferable_result = struct
@@ -346,6 +367,8 @@ module Domain_transfer_check_result_transferable_result = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.transferable)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?reasons ~transferable () = { reasons; transferable }
 end
 
 module Domain_transfer_check_result_non_transferable_result = struct
@@ -371,13 +394,14 @@ module Domain_transfer_check_result_non_transferable_result = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.transferable)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?reasons ~transferable () = { reasons; transferable }
 end
 
 module Domain_transfer_check_result = struct
   type t =
-    | Domain_transfer_check_result_transferable_result of
-        Domain_transfer_check_result_transferable_result.t
-    | Domain_transfer_check_result_non_transferable_result of
+    | Transferable_result of Domain_transfer_check_result_transferable_result.t
+    | Non_transferable_result of
         Domain_transfer_check_result_non_transferable_result.t
     | Other of Jsont.json
 
@@ -390,19 +414,19 @@ module Domain_transfer_check_result = struct
             (Cloudflare_runtime.Untagged.Object
                ([ "reasons"; "transferable" ], [ "transferable" ]))
             Domain_transfer_check_result_transferable_result.jsont
-            (fun x -> Domain_transfer_check_result_transferable_result x);
+            (fun x -> Transferable_result x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "reasons"; "transferable" ], [ "transferable" ]))
             Domain_transfer_check_result_non_transferable_result.jsont
-            (fun x -> Domain_transfer_check_result_non_transferable_result x);
+            (fun x -> Non_transferable_result x);
         ]
     in
     let enc = function
-      | Domain_transfer_check_result_transferable_result x ->
+      | Transferable_result x ->
           Cloudflare_runtime.Untagged.encode
             Domain_transfer_check_result_transferable_result.jsont x
-      | Domain_transfer_check_result_non_transferable_result x ->
+      | Non_transferable_result x ->
           Cloudflare_runtime.Untagged.encode
             Domain_transfer_check_result_non_transferable_result.jsont x
       | Other j -> j
@@ -423,6 +447,8 @@ module Transfer_check_result = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~domains () = { domains }
 end
 
 module Registration_privacy_mode = struct
@@ -528,6 +554,18 @@ module Registration = struct
     |> Jsont.Object.mem "status" Registration_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~auto_renew ~created_at ~domain_name ?expires_at ~locked
+      ~privacy_mode ~status () =
+    {
+      auto_renew;
+      created_at;
+      domain_name;
+      expires_at;
+      locked;
+      privacy_mode;
+      status;
+    }
 end
 
 module List_direction = struct
@@ -585,6 +623,9 @@ module Registration_contact_address = struct
     |> Jsont.Object.mem "street" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.street)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~city ~country_code ~postal_code ~state ~street () =
+    { city; country_code; postal_code; state; street }
 end
 
 module Registration_contact_postal_info = struct
@@ -605,6 +646,8 @@ module Registration_contact_postal_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.organization)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ~name ?organization () = { address; name; organization }
 end
 
 module Registration_contact = struct
@@ -628,6 +671,9 @@ module Registration_contact = struct
     |> Jsont.Object.mem "postal_info" Registration_contact_postal_info.jsont
          ~enc:(fun (r : t) -> r.postal_info)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ?fax ~phone ~postal_info () =
+    { email; fax; phone; postal_info }
 end
 
 module Registration_contacts = struct
@@ -656,6 +702,9 @@ module Registration_contacts = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.technical)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?administrator ?billing ?registrant ?technical () =
+    { administrator; billing; registrant; technical }
 end
 
 module Registration_create_request_privacy_mode = struct
@@ -730,6 +779,18 @@ module Registration_create_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.years)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?acknowledgements ?auto_renew ?contact_extensions ?contacts
+      ~domain_name ?privacy_mode ?years () =
+    {
+      acknowledgements;
+      auto_renew;
+      contact_extensions;
+      contacts;
+      domain_name;
+      privacy_mode;
+      years;
+    }
 end
 
 module Workflow_error = struct
@@ -743,6 +804,8 @@ module Workflow_error = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ~message () = { code; message }
 end
 
 module Workflow_links = struct
@@ -757,6 +820,8 @@ module Workflow_links = struct
     |> Jsont.Object.mem "self" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.self)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?resource ~self () = { resource; self }
 end
 
 module Workflow_status_state = struct
@@ -827,6 +892,9 @@ module Workflow_status = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~completed ?context ~created_at ?error ~links ~state ~updated_at () =
+    { completed; context; created_at; error; links; state; updated_at }
 end
 
 module Registration_update_request = struct
@@ -839,6 +907,8 @@ module Registration_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_renew)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auto_renew () = { auto_renew }
 end
 
 module Transfer_in_create_request_privacy_mode = struct
@@ -889,6 +959,10 @@ module Transfer_in_create_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.privacy_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_code ?auto_renew ?contact_extensions ?contacts ?privacy_mode ()
+      =
+    { auth_code; auto_renew; contact_extensions; contacts; privacy_mode }
 end
 
 let check ~account_id ~body () =

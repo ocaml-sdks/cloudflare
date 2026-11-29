@@ -9,7 +9,7 @@
 (** {1 Types} *)
 
 (** An object configuring where the rule will be placed. *)
-module Create_body_position_1 : sig
+module Create_body_position_with_before : sig
   type t = {
     before : string option;
         (** The ID of another rule to place the rule before. An empty value causes the rule to be placed at the top.
@@ -19,10 +19,13 @@ Example: [da5e8e506c8e7877fe06cdf4c41add54]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?before:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An object configuring where the rule will be placed. *)
-module Create_body_position_2 : sig
+module Create_body_position_with_after : sig
   type t = {
     after : string option;
         (** The ID of another rule to place the rule after. An empty value causes the rule to be placed at the bottom.
@@ -32,10 +35,13 @@ Example: [5bccdbb2a5142cd25cad8591255bd209]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?after:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An object configuring where the rule will be placed. *)
-module Create_body_position_3 : sig
+module Create_body_position_with_index : sig
   type t = {
     index : int option;
         (** An index at which to place the rule, where index 1 is the first rule.
@@ -45,14 +51,17 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?index:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [position] member of {!Create_body.t}. *)
 module Create_body_position : sig
   type t =
-    | Create_body_position_1 of Create_body_position_1.t
-    | Create_body_position_2 of Create_body_position_2.t
-    | Create_body_position_3 of Create_body_position_3.t
+    | With_before of Create_body_position_with_before.t
+    | With_after of Create_body_position_with_after.t
+    | With_index of Create_body_position_with_index.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -78,6 +87,10 @@ module Rule_exposed_credential_check : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    password_expression:string -> username_expression:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An object configuring the rule's logging behavior. *)
@@ -91,6 +104,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An object configuring the rule's rate limit behavior. *)
@@ -131,6 +147,19 @@ Example: [my-score]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    characteristics:string list ->
+    ?counting_expression:string ->
+    ?mitigation_timeout:int ->
+    period:int ->
+    ?requests_per_period:int ->
+    ?requests_to_origin:bool ->
+    ?score_per_period:int ->
+    ?score_response_header_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The response to show when the block is applied. *)
@@ -150,6 +179,10 @@ Example: [application/json]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:string -> content_type:string -> status_code:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_parameters] member of {!Block_rule.t}. *)
@@ -161,6 +194,9 @@ module Block_rule_action_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?response:Block_rule_action_parameters_response.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Block_rule : sig
@@ -171,6 +207,13 @@ module Block_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Block_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [action = \"block\"] in {!Create_body.t}."]
 
@@ -184,6 +227,9 @@ module Challenge_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"challenge\"] in {!Create_body.t}."]
@@ -221,6 +267,12 @@ Example: [none]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:Compress_response_rule_action_parameters_algorithms_item_name.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_parameters] member of {!Compress_response_rule.t}. *)
@@ -232,6 +284,12 @@ module Compress_response_rule_action_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    algorithms:Compress_response_rule_action_parameters_algorithms_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Compress_response_rule : sig
@@ -243,6 +301,13 @@ module Compress_response_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Compress_response_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"compress_response\"] in {!Create_body.t}."]
@@ -257,6 +322,9 @@ module D_do_s_dynamic_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"ddos_dynamic\"] in {!Create_body.t}."]
@@ -272,6 +340,9 @@ Example: [iGqBmyIUxuWt1rvxoAharN9FUXneUBxA/Y19PyyrEG0=]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : public_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The sensitivity level to use for rules in the category. This option is only applicable for DDoS phases. *)
@@ -305,6 +376,15 @@ module Execute_category_overrides_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:string ->
+    category:string ->
+    ?enabled:bool ->
+    ?sensitivity_level:Execute_category_overrides_item_sensitivity_level.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The sensitivity level to use for the rule. This option is only applicable for DDoS phases. *)
@@ -339,6 +419,16 @@ module Execute_rule_overrides_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:string ->
+    ?enabled:bool ->
+    id:string ->
+    ?score_threshold:int ->
+    ?sensitivity_level:Execute_rule_overrides_item_sensitivity_level.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A sensitivity level to set for all rules. This option has lower precedence than rule and category overrides and is only applicable for DDoS phases. *)
@@ -374,6 +464,16 @@ module Execute_overrides : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:string ->
+    ?categories:Execute_category_overrides_item.t list ->
+    ?enabled:bool ->
+    ?rules:Execute_rule_overrides_item.t list ->
+    ?sensitivity_level:Execute_overrides_sensitivity_level.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_parameters] member of {!Execute_rule.t}. *)
@@ -388,6 +488,14 @@ module Execute_rule_action_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?matched_data:Execute_matched_data.t ->
+    ?overrides:Execute_overrides.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Execute_rule : sig
@@ -398,6 +506,13 @@ module Execute_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Execute_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [action = \"execute\"] in {!Create_body.t}."]
 
@@ -410,6 +525,9 @@ module Force_connection_close_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"force_connection_close\"] in \
@@ -424,6 +542,9 @@ module Js_challenge_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"js_challenge\"] in {!Create_body.t}."]
@@ -437,6 +558,9 @@ module Log_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [action = \"log\"] in {!Create_body.t}."]
 
@@ -450,6 +574,9 @@ Example: [myCookie]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The raw response field to log. *)
@@ -467,6 +594,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> ?preserve_duplicates:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The raw request field to log. *)
@@ -479,6 +609,9 @@ Example: [my-request-header]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The transformed response field to log. *)
@@ -496,6 +629,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> ?preserve_duplicates:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The transformed request field to log. *)
@@ -508,6 +644,9 @@ Example: [my-request-header]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_parameters] member of {!Log_custom_field_rule.t}. *)
@@ -529,6 +668,17 @@ module Log_custom_field_rule_action_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cookie_fields:Log_custom_field_cookie_fields_item.t list ->
+    ?raw_response_fields:Log_custom_field_raw_response_fields_item.t list ->
+    ?request_fields:Log_custom_field_request_fields_item.t list ->
+    ?response_fields:Log_custom_field_response_fields_item.t list ->
+    ?transformed_request_fields:
+      Log_custom_field_transformed_request_fields_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Log_custom_field_rule : sig
@@ -540,6 +690,13 @@ module Log_custom_field_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Log_custom_field_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"log_custom_field\"] in {!Create_body.t}."]
@@ -553,6 +710,9 @@ module Managed_challenge_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"managed_challenge\"] in {!Create_body.t}."]
@@ -572,6 +732,9 @@ Example: [my_list]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A URL to redirect the request to. *)
@@ -589,6 +752,9 @@ Example: [https://example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?expression:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A redirect based on the request properties. *)
@@ -608,6 +774,14 @@ Example: [302]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?preserve_query_string:bool ->
+    ?status_code:int ->
+    target_url:Redirect_from_value_target_url.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_parameters] member of {!Redirect_rule.t}. *)
@@ -621,6 +795,13 @@ module Redirect_rule_action_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?from_list:Redirect_from_list.t ->
+    ?from_value:Redirect_from_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Redirect_rule : sig
@@ -631,6 +812,13 @@ module Redirect_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Redirect_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [action = \"redirect\"] in {!Create_body.t}."]
 
@@ -646,6 +834,9 @@ Example: [my-header-value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : operation:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A header with a dynamic value to add. *)
@@ -660,6 +851,9 @@ Example: [ip.src]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : expression:string -> operation:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A header with a static value to set. *)
@@ -674,6 +868,9 @@ Example: [my-header-value]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : operation:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A header with a dynamic value to set. *)
@@ -688,6 +885,9 @@ Example: [ip.src]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : expression:string -> operation:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A header to remove. *)
@@ -696,25 +896,24 @@ module Rewrite_headers_value_remove_header : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : operation:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [headers] member of {!Rewrite_rule_action_parameters.t}. *)
 module Rewrite_headers_value : sig
   type t =
-    | Rewrite_headers_value_add_static_header of
-        Rewrite_headers_value_add_static_header.t
+    | Add_static_header of Rewrite_headers_value_add_static_header.t
         (** A header with a static value to add. *)
-    | Rewrite_headers_value_add_dynamic_header of
-        Rewrite_headers_value_add_dynamic_header.t
+    | Add_dynamic_header of Rewrite_headers_value_add_dynamic_header.t
         (** A header with a dynamic value to add. *)
-    | Rewrite_headers_value_set_static_header of
-        Rewrite_headers_value_set_static_header.t
+    | Set_static_header of Rewrite_headers_value_set_static_header.t
         (** A header with a static value to set. *)
-    | Rewrite_headers_value_set_dynamic_header of
-        Rewrite_headers_value_set_dynamic_header.t
+    | Set_dynamic_header of Rewrite_headers_value_set_dynamic_header.t
         (** A header with a dynamic value to set. *)
-    | Rewrite_headers_value_remove_header of
-        Rewrite_headers_value_remove_header.t  (** A header to remove. *)
+    | Remove_header of Rewrite_headers_value_remove_header.t
+        (** A header to remove. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -737,6 +936,9 @@ Example: [/foo]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?expression:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A URI path rewrite. *)
@@ -745,6 +947,9 @@ module Rewrite_uri_uri_path : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : path:Rewrite_uri_path.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A URI query rewrite. *)
@@ -763,6 +968,9 @@ Example: [foo=bar]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?expression:string -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A URI query rewrite. *)
@@ -771,14 +979,16 @@ module Rewrite_uri_uri_query : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : query:Rewrite_uri_query.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [uri] member of {!Rewrite_rule_action_parameters.t}. *)
 module Rewrite_uri : sig
   type t =
-    | Rewrite_uri_uri_path of Rewrite_uri_uri_path.t  (** A URI path rewrite. *)
-    | Rewrite_uri_uri_query of Rewrite_uri_uri_query.t
-        (** A URI query rewrite. *)
+    | Uri_path of Rewrite_uri_uri_path.t  (** A URI path rewrite. *)
+    | Uri_query of Rewrite_uri_uri_query.t  (** A URI query rewrite. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -798,6 +1008,13 @@ module Rewrite_rule_action_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?headers:Rewrite_headers_value.t Cloudflare_runtime.String_map.t ->
+    ?uri:Rewrite_uri.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Rewrite_rule : sig
@@ -809,6 +1026,13 @@ module Rewrite_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Rewrite_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [action = \"rewrite\"] in {!Create_body.t}."]
 
@@ -826,6 +1050,9 @@ Example: [80]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?host:string -> ?port:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A Server Name Indication (SNI) override. *)
@@ -839,6 +1066,9 @@ Example: [static.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_parameters] member of {!Route_rule.t}. *)
@@ -854,6 +1084,14 @@ Example: [static.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?host_header:string ->
+    ?origin:Route_origin.t ->
+    ?sni:Route_sni.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Route_rule : sig
@@ -865,6 +1103,13 @@ module Route_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Route_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [action = \"route\"] in {!Create_body.t}."]
 
@@ -879,6 +1124,9 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : increment:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Score_rule : sig
@@ -890,6 +1138,13 @@ module Score_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Score_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [action = \"score\"] in {!Create_body.t}."]
 
@@ -904,6 +1159,9 @@ module Serve_error_rule_action_parameters_action_parameters_content : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : content:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Serve_error_rule_action_parameters.t}. *)
@@ -917,15 +1175,18 @@ Example: [500_errors]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : asset_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_parameters] member of {!Serve_error_rule.t}. *)
 module Serve_error_rule_action_parameters : sig
   type t =
-    | Serve_error_rule_action_parameters_action_parameters_content of
+    | Action_parameters_content of
         Serve_error_rule_action_parameters_action_parameters_content.t
         (** Action Parameters (Content) *)
-    | Serve_error_rule_action_parameters_action_parameters_asset of
+    | Action_parameters_asset of
         Serve_error_rule_action_parameters_action_parameters_asset.t
         (** Action Parameters (Asset) *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
@@ -943,6 +1204,13 @@ module Serve_error_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Serve_error_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"serve_error\"] in {!Create_body.t}."]
@@ -976,6 +1244,13 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cloudflare_only:bool ->
+    operation:Set_cache_control_directive_set_directive_operation.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The operation to perform on the cache-control directive. *)
@@ -1007,15 +1282,21 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cloudflare_only:bool ->
+    operation:Set_cache_control_directive_remove_directive_operation.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A cache-control directive configuration. *)
 module Set_cache_control_directive : sig
   type t =
-    | Set_cache_control_directive_set_directive of
-        Set_cache_control_directive_set_directive.t  (** Set the directive. *)
-    | Set_cache_control_directive_remove_directive of
-        Set_cache_control_directive_remove_directive.t
+    | Set_directive of Set_cache_control_directive_set_directive.t
+        (** Set the directive. *)
+    | Remove_directive of Set_cache_control_directive_remove_directive.t
         (** Remove the directive. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -1039,16 +1320,22 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cloudflare_only:bool ->
+    operation:Set_cache_control_directive_set_directive_operation.t ->
+    value:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A cache-control directive configuration that accepts a duration value in seconds. *)
 module Set_cache_control_directive_with_value : sig
   type t =
-    | Set_cache_control_directive_with_value_set_directive of
-        Set_cache_control_directive_with_value_set_directive.t
+    | Set_directive of Set_cache_control_directive_with_value_set_directive.t
         (** Set the directive with a duration value in seconds. *)
-    | Set_cache_control_directive_remove_directive of
-        Set_cache_control_directive_remove_directive.t
+    | Remove_directive of Set_cache_control_directive_remove_directive.t
         (** Remove the directive. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -1072,16 +1359,23 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cloudflare_only:bool ->
+    operation:Set_cache_control_directive_set_directive_operation.t ->
+    ?qualifiers:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A cache-control directive configuration that accepts optional qualifiers (header names). *)
 module Set_cache_control_directive_with_qualifiers : sig
   type t =
-    | Set_cache_control_directive_with_qualifiers_set_directive of
+    | Set_directive of
         Set_cache_control_directive_with_qualifiers_set_directive.t
         (** Set the directive with optional qualifiers. *)
-    | Set_cache_control_directive_remove_directive of
-        Set_cache_control_directive_remove_directive.t
+    | Remove_directive of Set_cache_control_directive_remove_directive.t
         (** Remove the directive. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -1122,6 +1416,24 @@ module Set_cache_control_rule_action_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?immutable:Set_cache_control_directive.t ->
+    ?max_age:Set_cache_control_directive_with_value.t ->
+    ?must_revalidate:Set_cache_control_directive.t ->
+    ?must_understand:Set_cache_control_directive.t ->
+    ?no_cache:Set_cache_control_directive_with_qualifiers.t ->
+    ?no_store:Set_cache_control_directive.t ->
+    ?no_transform:Set_cache_control_directive.t ->
+    ?private_:Set_cache_control_directive_with_qualifiers.t ->
+    ?proxy_revalidate:Set_cache_control_directive.t ->
+    ?public:Set_cache_control_directive.t ->
+    ?s_maxage:Set_cache_control_directive_with_value.t ->
+    ?stale_if_error:Set_cache_control_directive_with_value.t ->
+    ?stale_while_revalidate:Set_cache_control_directive_with_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Set_cache_control_rule : sig
@@ -1133,6 +1445,13 @@ module Set_cache_control_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Set_cache_control_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"set_cache_control\"] in {!Create_body.t}."]
@@ -1172,6 +1491,10 @@ Example: [override_origin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default:int -> mode:Set_cache_settings_browser_ttl_mode.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Which cookies to include in the cache key. *)
@@ -1185,6 +1508,9 @@ module Set_cache_settings_custom_cache_key_cookie : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?check_presence:string list -> ?include_:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Which headers to include in the cache key. *)
@@ -1209,6 +1535,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?check_presence:string list ->
+    ?contains:string list Cloudflare_runtime.String_map.t ->
+    ?exclude_origin:bool ->
+    ?include_:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How to use the host in the cache key. *)
@@ -1222,6 +1557,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?resolved:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Which query string parameters to exclude from the cache key. *)
@@ -1235,6 +1573,9 @@ module Set_cache_settings_custom_cache_key_query_string_exclude : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?all:bool -> ?list:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Which query string parameters to include in the cache key. *)
@@ -1248,6 +1589,9 @@ module Set_cache_settings_custom_cache_key_query_string_include : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?all:bool -> ?list:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Which query string parameters to include in or exclude from the cache key. *)
@@ -1261,6 +1605,13 @@ module Set_cache_settings_custom_cache_key_query_string : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?exclude:Set_cache_settings_custom_cache_key_query_string_exclude.t ->
+    ?include_:Set_cache_settings_custom_cache_key_query_string_include.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How to use characteristics of the request user agent in the cache key. *)
@@ -1282,6 +1633,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?device_type:bool -> ?geo:bool -> ?lang:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Which components of the request are included or excluded from the cache key. *)
@@ -1301,6 +1655,16 @@ module Set_cache_settings_custom_cache_key : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cookie:Set_cache_settings_custom_cache_key_cookie.t ->
+    ?header:Set_cache_settings_custom_cache_key_header.t ->
+    ?host:Set_cache_settings_custom_cache_key_host.t ->
+    ?query_string:Set_cache_settings_custom_cache_key_query_string.t ->
+    ?user:Set_cache_settings_custom_cache_key_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Which components of the request are included in or excluded from the cache key Cloudflare uses to store the response in cache. *)
@@ -1324,6 +1688,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cache_by_device_type:bool ->
+    ?cache_deception_armor:bool ->
+    ?custom_key:Set_cache_settings_custom_cache_key.t ->
+    ?ignore_query_strings_order:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings to determine whether the request's response from origin is eligible for Cache Reserve (requires a Cache Reserve add-on plan). *)
@@ -1341,6 +1714,9 @@ Example: [1024]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : eligible:bool -> ?minimum_file_size:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The edge TTL mode. *)
@@ -1374,6 +1750,9 @@ Example: [299]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?from:int -> ?to_:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status_code_ttl] member of {!Set_cache_settings_edge_ttl.t}. *)
@@ -1397,6 +1776,15 @@ Example: [200]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?status_code:int ->
+    ?status_code_range:
+      Set_cache_settings_status_code_ttl_item_status_code_range.t ->
+    value:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How long the Cloudflare edge network should cache the response. *)
@@ -1417,6 +1805,14 @@ Example: [override_origin]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default:int ->
+    mode:Set_cache_settings_edge_ttl_mode.t ->
+    ?status_code_ttl:Set_cache_settings_status_code_ttl_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether to use range requests. [default] is the behaviour the zone gets without this rule. *)
@@ -1448,6 +1844,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:Set_cache_settings_origin_range_requests_mode.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** When to serve stale content from cache. *)
@@ -1461,6 +1860,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?disable_stale_while_updating:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration for shared dictionary compression. When set, Cloudflare injects Use-As-Dictionary headers on matching cacheable responses. *)
@@ -1474,6 +1876,9 @@ Example: [/static/js/*.js]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : match_pattern:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How the header value is treated when building the cache key. *)
@@ -1505,6 +1910,9 @@ Example: [normalize]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : action:Set_cache_settings_vary_default_action.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controls how a single request header contributes to the cache key. *)
@@ -1522,6 +1930,14 @@ Example: [normalize]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Set_cache_settings_vary_default_action.t ->
+    ?languages:string list ->
+    ?media_types:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controls how cached responses vary based on request headers. [default] is required by the API and applies to any Vary response header that does not have a per-header override. *)
@@ -1540,6 +1956,13 @@ module Set_cache_settings_vary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default:Set_cache_settings_vary_default.t ->
+    ?headers:Set_cache_settings_vary_header.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_parameters] member of {!Set_cache_settings_rule.t}. *)
@@ -1599,6 +2022,28 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?additional_cacheable_ports:int list ->
+    ?browser_ttl:Set_cache_settings_browser_ttl.t ->
+    ?cache:bool ->
+    ?cache_key:Set_cache_settings_cache_key.t ->
+    ?cache_reserve:Set_cache_settings_cache_reserve.t ->
+    ?edge_ttl:Set_cache_settings_edge_ttl.t ->
+    ?origin_cache_control:bool ->
+    ?origin_error_page_passthru:bool ->
+    ?origin_range_requests:Set_cache_settings_origin_range_requests.t ->
+    ?read_timeout:int ->
+    ?respect_strong_etags:bool ->
+    ?serve_stale:Set_cache_settings_serve_stale.t ->
+    ?shared_dictionary:Set_cache_settings_shared_dictionary.t ->
+    ?strip_etags:bool ->
+    ?strip_last_modified:bool ->
+    ?strip_set_cookie:bool ->
+    ?vary:Set_cache_settings_vary.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Set_cache_settings_rule : sig
@@ -1610,6 +2055,13 @@ module Set_cache_settings_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Set_cache_settings_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"set_cache_settings\"] in {!Create_body.t}."]
@@ -1642,6 +2094,14 @@ module Set_cache_tags_rule_action_parameters_add_cache_tags_values : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operation:
+      Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation.t ->
+    values:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Add cache tags using an expression. *)
@@ -1657,6 +2117,14 @@ Example: [http.request.uri.path.extension]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    expression:string ->
+    operation:
+      Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The operation to perform on the cache tags. *)
@@ -1687,6 +2155,14 @@ module Set_cache_tags_rule_action_parameters_remove_cache_tags_values : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operation:
+      Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation.t ->
+    values:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Remove cache tags using an expression. *)
@@ -1702,6 +2178,14 @@ Example: [http.request.uri.path.extension]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    expression:string ->
+    operation:
+      Set_cache_tags_rule_action_parameters_remove_cache_tags_values_operation.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The operation to perform on the cache tags. *)
@@ -1732,6 +2216,14 @@ module Set_cache_tags_rule_action_parameters_set_cache_tags_values : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operation:
+      Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation.t ->
+    values:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Set cache tags using an expression. *)
@@ -1747,27 +2239,35 @@ Example: [http.request.uri.path.extension]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    expression:string ->
+    operation:
+      Set_cache_tags_rule_action_parameters_set_cache_tags_values_operation.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [action_parameters] member of {!Set_cache_tags_rule.t}. *)
 module Set_cache_tags_rule_action_parameters : sig
   type t =
-    | Set_cache_tags_rule_action_parameters_add_cache_tags_values of
+    | Add_cache_tags_values of
         Set_cache_tags_rule_action_parameters_add_cache_tags_values.t
         (** Add cache tags using a list of values. *)
-    | Set_cache_tags_rule_action_parameters_add_cache_tags_expression of
+    | Add_cache_tags_expression of
         Set_cache_tags_rule_action_parameters_add_cache_tags_expression.t
         (** Add cache tags using an expression. *)
-    | Set_cache_tags_rule_action_parameters_remove_cache_tags_values of
+    | Remove_cache_tags_values of
         Set_cache_tags_rule_action_parameters_remove_cache_tags_values.t
         (** Remove cache tags using a list of values. *)
-    | Set_cache_tags_rule_action_parameters_remove_cache_tags_expression of
+    | Remove_cache_tags_expression of
         Set_cache_tags_rule_action_parameters_remove_cache_tags_expression.t
         (** Remove cache tags using an expression. *)
-    | Set_cache_tags_rule_action_parameters_set_cache_tags_values of
+    | Set_cache_tags_values of
         Set_cache_tags_rule_action_parameters_set_cache_tags_values.t
         (** Set cache tags using a list of values. *)
-    | Set_cache_tags_rule_action_parameters_set_cache_tags_expression of
+    | Set_cache_tags_expression of
         Set_cache_tags_rule_action_parameters_set_cache_tags_expression.t
         (** Set cache tags using an expression. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
@@ -1785,6 +2285,13 @@ module Set_cache_tags_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Set_cache_tags_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"set_cache_tags\"] in {!Create_body.t}."]
@@ -1806,6 +2313,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?css:bool -> ?html:bool -> ?js:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The Polish level to configure. *)
@@ -2006,6 +2516,37 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?automatic_https_rewrites:bool ->
+    ?autominify:Set_config_autominify.t ->
+    ?bic:bool ->
+    ?content_converter:bool ->
+    ?disable_apps:bool ->
+    ?disable_pay_per_crawl:bool ->
+    ?disable_rum:bool ->
+    ?disable_zaraz:bool ->
+    ?email_obfuscation:bool ->
+    ?fonts:bool ->
+    ?hotlink_protection:bool ->
+    ?mirage:bool ->
+    ?opportunistic_encryption:bool ->
+    ?polish:Set_config_rule_action_parameters_polish.t ->
+    ?redirects_for_ai_training:bool ->
+    ?request_body_buffering:
+      Set_config_rule_action_parameters_request_body_buffering.t ->
+    ?response_body_buffering:
+      Set_config_rule_action_parameters_response_body_buffering.t ->
+    ?rocket_loader:bool ->
+    ?security_level:Set_config_rule_action_parameters_security_level.t ->
+    ?server_side_excludes:bool ->
+    ?ssl:Set_config_rule_action_parameters_ssl.t ->
+    ?sxg:bool ->
+    ?webmcp_enabled:bool ->
+    ?webmcp_packs:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Set_config_rule : sig
@@ -2017,6 +2558,13 @@ module Set_config_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Set_config_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"set_config\"] in {!Create_body.t}."]
@@ -2107,6 +2655,17 @@ module Skip_rule_action_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?phase:string ->
+    ?phases:Skip_phases_item.t list ->
+    ?products:Skip_products_item.t list ->
+    ?rules:string list Cloudflare_runtime.String_map.t ->
+    ?ruleset:string ->
+    ?rulesets:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Skip_rule : sig
@@ -2118,6 +2677,13 @@ module Skip_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Skip_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [action = \"skip\"] in {!Create_body.t}."]
 
@@ -2130,6 +2696,9 @@ module Transform_response_html_rule_action_parameters : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : link_maze:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Transform_response_html_rule : sig
@@ -2141,6 +2710,13 @@ module Transform_response_html_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action_parameters:Transform_response_html_rule_action_parameters.t ->
+    ?description:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [action = \"transform_response_html\"] in \
@@ -2208,6 +2784,23 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?position:Create_body_position.t ->
+    ?categories:string list ->
+    ?enabled:bool ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?expression:string ->
+    ?id:string ->
+    ?last_updated:string ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?ref:string ->
+    ?version:string ->
+    action:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The kind of the ruleset. *)
@@ -2269,7 +2862,7 @@ module Ruleset_phase : sig
   (** JSON codec. *)
 end
 
-(** Type of the [rules] member of {!Create_result_1.t}. *)
+(** Type of the [rules] member of {!Create_result_with_id.t}. *)
 module Response_rule : sig
   type case =
     | Block of Block_rule.t
@@ -2321,10 +2914,26 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    enabled:bool ->
+    expression:string ->
+    id:string ->
+    ref:string ->
+    ?categories:string list ->
+    ?exposed_credential_check:Rule_exposed_credential_check.t ->
+    ?last_updated:string ->
+    ?logging:Rule_logging.t ->
+    ?ratelimit:Rule_ratelimit.t ->
+    ?version:string ->
+    action:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A ruleset object. *)
-module Create_result_1 : sig
+module Create_result_with_id : sig
   type t = {
     description : string option;
         (** An informative description of the ruleset.
@@ -2349,12 +2958,25 @@ Example: [http_request_firewall_custom]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    id:string ->
+    ?last_updated:string ->
+    name:string ->
+    ?version:string ->
+    kind:Ruleset_kind.t ->
+    phase:Ruleset_phase.t ->
+    rules:Response_rule.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t =
-    | Create_result_1 of Create_result_1.t
+    | With_id of Create_result_with_id.t
     | Json of Jsont.json  (** Returned when dry_run is true. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -2379,14 +3001,23 @@ module Create_account_or_zone : sig
   (** JSON codec. *)
 end
 
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
+
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val create :
   account_or_zone:Create_account_or_zone.t ->
-  ruleset_id:string ->
   account_or_zone_id:string ->
+  ruleset_id:string ->
   ?dry_run:bool ->
   body:Create_body.t ->
   unit ->
@@ -2401,21 +3032,21 @@ Adds a new rule to an account or zone ruleset. The rule will be added to the end
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param ruleset_id The unique ID of the ruleset.
-
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
+
+@param ruleset_id The unique ID of the ruleset.
 
 @param dry_run Validates the request without persisting changes when set to [true]. Responses that normally return 200 return [result: null]; endpoints that normally return 204 continue to return 204. *)
 
 val update :
   account_or_zone:Create_account_or_zone.t ->
-  rule_id:string ->
-  ruleset_id:string ->
   account_or_zone_id:string ->
+  ruleset_id:string ->
+  rule_id:string ->
   ?dry_run:bool ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update an account or zone ruleset rule.
 
 Updates an existing rule in an account or zone ruleset.
@@ -2426,22 +3057,22 @@ Updates an existing rule in an account or zone ruleset.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param rule_id The unique ID of the rule.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
 @param ruleset_id The unique ID of the ruleset.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
+@param rule_id The unique ID of the rule.
 
 @param dry_run Validates the request without persisting changes when set to [true]. Responses that normally return 200 return [result: null]; endpoints that normally return 204 continue to return 204. *)
 
 val delete :
   account_or_zone:Create_account_or_zone.t ->
-  rule_id:string ->
-  ruleset_id:string ->
   account_or_zone_id:string ->
+  ruleset_id:string ->
+  rule_id:string ->
   ?dry_run:bool ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete an account or zone ruleset rule.
 
 Deletes an existing rule from an account or zone ruleset.
@@ -2452,10 +3083,10 @@ Deletes an existing rule from an account or zone ruleset.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param rule_id The unique ID of the rule.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
 @param ruleset_id The unique ID of the ruleset.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
+@param rule_id The unique ID of the rule.
 
 @param dry_run Validates the request without persisting changes when set to [true]. Responses that normally return 200 return [result: null]; endpoints that normally return 204 continue to return 204. *)

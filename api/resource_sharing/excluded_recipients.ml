@@ -24,6 +24,9 @@ module Share_excluded_recipient_object = struct
     |> Jsont.Object.mem "modified" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~created ~id ~modified () =
+    { account_id; created; id; modified }
 end
 
 module Create_share_excluded_recipient_request = struct
@@ -36,6 +39,8 @@ module Create_share_excluded_recipient_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id () = { account_id }
 end
 
 let list ~account_id ~share_id ?page ?per_page () =

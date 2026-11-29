@@ -20,6 +20,10 @@ module Usage_report_created : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    entry_count:int -> sha256:string -> submission_id:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

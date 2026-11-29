@@ -38,6 +38,8 @@ module Get_response_arrays_item_fields_item = struct
     |> Jsont.Object.mem "type" Get_response_arrays_item_fields_item_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~type_ () = { name; type_ }
 end
 
 module Get_response_arrays_item = struct
@@ -60,6 +62,8 @@ module Get_response_arrays_item = struct
     |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~counter ~fields ~path () = { counter; fields; path }
 end
 
 module Get_response_headers = struct
@@ -79,6 +83,8 @@ module Get_response_headers = struct
     |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~fields ~path () = { fields; path }
 end
 
 module Get_response_operators = struct
@@ -109,6 +115,9 @@ module Get_response_operators = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.string)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~boolean ~float ~integer ~string () =
+    { boolean; float; integer; string }
 end
 
 module Get_response_scalars_item = struct
@@ -125,6 +134,8 @@ module Get_response_scalars_item = struct
     |> Jsont.Object.mem "type" Get_response_arrays_item_fields_item_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~path ~type_ () = { path; type_ }
 end
 
 module Get_response_string_arrays_item = struct
@@ -138,6 +149,8 @@ module Get_response_string_arrays_item = struct
     |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~counter ~path () = { counter; path }
 end
 
 module Get_response_structs_item = struct
@@ -157,6 +170,8 @@ module Get_response_structs_item = struct
     |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~fields ~path () = { fields; path }
 end
 
 module Get_response = struct
@@ -198,6 +213,9 @@ module Get_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.structs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~arrays ~headers ~operators ~scalars ~string_arrays ~structs () =
+    { arrays; headers; operators; scalars; string_arrays; structs }
 end
 
 let get ~account_id () =

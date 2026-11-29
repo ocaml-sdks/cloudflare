@@ -16,6 +16,9 @@ module Sql_query_statistics = struct
     |> Jsont.Object.mem "rows_read" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.rows_read)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bytes_read ~elapsed_ms ~rows_read () =
+    { bytes_read; elapsed_ms; rows_read }
 end
 
 module Sql_query_response = struct
@@ -37,6 +40,8 @@ module Sql_query_response = struct
     |> Jsont.Object.mem "statistics" Sql_query_statistics.jsont
          ~enc:(fun (r : t) -> r.statistics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~rows ~statistics () = { data; rows; statistics }
 end
 
 module Click_house_json_query_response_meta_item = struct
@@ -50,6 +55,8 @@ module Click_house_json_query_response_meta_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~type_ () = { name; type_ }
 end
 
 module Click_house_json_query_response = struct
@@ -82,6 +89,9 @@ module Click_house_json_query_response = struct
     |> Jsont.Object.mem "statistics" Sql_query_statistics.jsont
          ~enc:(fun (r : t) -> r.statistics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~meta ~rows ~rows_before_limit_at_least ~statistics () =
+    { data; meta; rows; rows_before_limit_at_least; statistics }
 end
 
 module Log_explorer_query_response = struct
@@ -97,6 +107,8 @@ module Log_explorer_query_response = struct
     |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data ~rows () = { data; rows }
 end
 
 module Get_response = struct

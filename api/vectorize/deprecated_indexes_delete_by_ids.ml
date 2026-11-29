@@ -13,6 +13,8 @@ module Index_delete_vectors_by_id_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ids () = { ids }
 end
 
 module Index_delete_vectors_by_id_response = struct
@@ -29,6 +31,8 @@ module Index_delete_vectors_by_id_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count ?ids () = { count; ids }
 end
 
 let create ~account_id ~index_name ~body () =

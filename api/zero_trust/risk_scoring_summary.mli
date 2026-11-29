@@ -42,6 +42,17 @@ module User_risk_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    email:string ->
+    event_count:int ->
+    last_event:string ->
+    max_risk_level:Max_risk_level.t ->
+    name:string ->
+    user_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Risk summary of the users in an account. *)
@@ -53,6 +64,9 @@ module Risk_summary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : users:User_risk_info.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order_by] parameter of {!val-get}. *)

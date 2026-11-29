@@ -78,6 +78,10 @@ module Resource_reference = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?reference_type ?references ?resource_id ?resource_name
+      ?resource_type () =
+    { reference_type; references; resource_id; resource_name; resource_type }
 end
 
 module Search = struct
@@ -90,6 +94,8 @@ module Search = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?resources () = { resources }
 end
 
 module List_references = struct

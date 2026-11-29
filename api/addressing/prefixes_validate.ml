@@ -177,9 +177,38 @@ module Ipam_prefixes = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rpki_validation_state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?advertised ?advertised_modified_at ?approved ?asn
+      ?asn_ownership_validation_state ?aspa_validation_state ?cidr ?created_at
+      ?delegate_loa_creation ?description ?id ?irr_validation_state
+      ?loa_document_id ?modified_at ?on_demand_enabled ?on_demand_locked
+      ?ownership_validation_state ?ownership_validation_token
+      ?rpki_validation_state () =
+    {
+      account_id;
+      advertised;
+      advertised_modified_at;
+      approved;
+      asn;
+      asn_ownership_validation_state;
+      aspa_validation_state;
+      cidr;
+      created_at;
+      delegate_loa_creation;
+      description;
+      id;
+      irr_validation_state;
+      loa_document_id;
+      modified_at;
+      on_demand_enabled;
+      on_demand_locked;
+      ownership_validation_state;
+      ownership_validation_token;
+      rpki_validation_state;
+    }
 end
 
-let create ~prefix_id ~account_id () =
+let create ~account_id ~prefix_id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""

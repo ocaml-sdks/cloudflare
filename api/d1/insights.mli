@@ -35,6 +35,16 @@ Example: [20000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?database_id:string ->
+    ?database_name:string ->
+    ?queries:int ->
+    ?rows_read:int ->
+    ?rows_written:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The usage metric to sort by, from highest to lowest. *)
@@ -94,6 +104,19 @@ Example: [4500.5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?avg_duration_ms:float ->
+    ?database_id:string ->
+    ?executions:int ->
+    ?query:string ->
+    ?rows_read:int ->
+    ?rows_returned:int ->
+    ?rows_written:int ->
+    ?total_duration_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The usage metric to sort by, from highest to lowest. [duration] sorts by [total_duration_ms]. *)
@@ -137,6 +160,15 @@ Example: [0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    execution_count:float ->
+    p95_query_duration_ms:float ->
+    total_rows_read:float ->
+    total_rows_written:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [impacted_queries] member of {!Insights_recommendation.t}. *)
@@ -151,6 +183,13 @@ Example: [SELECT * FROM OrderDetail WHERE OrderId = ?]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    metrics:Insights_recommendation_impacted_queries_item_metrics.t ->
+    query:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [high] when the impacted queries spend a large amount of time scanning rows they do not return. *)
@@ -185,6 +224,9 @@ Example: [2026-11-20T10:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : from:string -> to_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [suggestions] member of {!Insights_recommendation.t}. *)
@@ -199,6 +241,9 @@ Example: [CREATE INDEX idx_OrderDetail_OrderId ON OrderDetail(OrderId);]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : kind:string -> sql:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [items] member of {!Recommendations_result_recommendations.t}. *)
@@ -241,6 +286,22 @@ Example: [Create an index on OrderDetail.OrderId]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?database_id:string ->
+    database_name:string ->
+    generated_at:string ->
+    id:string ->
+    impacted_queries:Insights_recommendation_impacted_queries_item.t list ->
+    priority:Insights_recommendation_priority.t ->
+    query_window:Insights_recommendation_query_window.t ->
+    reasoning:string ->
+    suggestions:Insights_recommendation_suggestions_item.t list ->
+    summary:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The recommendations in this page. *)
@@ -252,6 +313,9 @@ module Recommendations_result_recommendations : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?items:Insights_recommendation.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The page of recommendations. *)
@@ -263,6 +327,10 @@ module Recommendations_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?recommendations:Recommendations_result_recommendations.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -45,6 +45,18 @@ module Region_public = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.version_created_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_on ~id ~modified_on ~name ~region_key ~version
+      ~version_created_on () =
+    {
+      created_on;
+      id;
+      modified_on;
+      name;
+      region_key;
+      version;
+      version_created_on;
+    }
 end
 
 module List_type = struct

@@ -12,6 +12,8 @@ module Payload_logging_key = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~public_key () = { public_key }
 end
 
 module Get_account_or_zone = struct

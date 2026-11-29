@@ -44,6 +44,14 @@ Example: [GET]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    host:string ->
+    kind:Device_dex_test_schemas_data_kind.t ->
+    ?method_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [targeted_tests] member of {!Dex_rule.t}. *)
@@ -62,6 +70,15 @@ module Dex_targeted_test : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data:Device_dex_test_schemas_data.t ->
+    enabled:bool ->
+    name:string ->
+    test_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -81,6 +98,18 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?description:string ->
+    id:string ->
+    match_:string ->
+    name:string ->
+    ?targeted_tests:Dex_targeted_test.t list ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -89,6 +118,9 @@ module List_rules_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rules:Dex_rule.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [sort_order] parameter of {!val-list}. *)
@@ -136,6 +168,9 @@ module Create_rule_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> match_:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -148,6 +183,9 @@ module Patch_rule_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> ?match_:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

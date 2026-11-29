@@ -50,6 +50,16 @@ Example: [85]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    enabled:bool ->
+    name:string ->
+    points:int ->
+    risk_level:Risk_level.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Risk behaviors, keyed by behavior ID. *)
@@ -61,6 +71,9 @@ module Behaviors : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : behaviors:Behavior.t Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings for one risk behavior. Supply risk_level, points, or both. When you supply both, points must be in the range of risk_level. When you supply only one, the server derives the other. *)
@@ -80,6 +93,10 @@ Example: [50]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    enabled:bool -> ?points:int -> ?risk_level:Risk_level.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings for one or more risk behaviors, keyed by behavior ID. *)
@@ -91,6 +108,10 @@ module Update_behaviors : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    behaviors:Update_behavior.t Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

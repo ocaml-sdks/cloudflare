@@ -14,6 +14,9 @@ module Prepare_container_image_request_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : image:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Current durable preparation state for a container image. *)
@@ -48,6 +51,15 @@ module Container_image_preparation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?artifact_digest:string ->
+    image:string ->
+    ?reason:string ->
+    status:Container_image_preparation_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

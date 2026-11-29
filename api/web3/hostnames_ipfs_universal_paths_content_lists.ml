@@ -11,6 +11,8 @@ module Content_list_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action () = { action }
 end
 
 module Content_list_entry_type = struct
@@ -64,6 +66,9 @@ module Content_list_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?created_on ?description ?id ?modified_on ?type_ () =
+    { content; created_on; description; id; modified_on; type_ }
 end
 
 module Content_list_update_request = struct
@@ -79,9 +84,11 @@ module Content_list_update_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.entries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~entries () = { action; entries }
 end
 
-let get ~identifier ~zone_id () =
+let get ~zone_id ~identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -97,7 +104,7 @@ let get ~identifier ~zone_id () =
          (Cloudflare_runtime.result_jsont Content_list_details.jsont))
     ()
 
-let update ~identifier ~zone_id ~body () =
+let update ~zone_id ~identifier ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""

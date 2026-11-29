@@ -27,6 +27,9 @@ Example: [fixed]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?amount:float -> ?duration:string -> ?strategy:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -39,6 +42,10 @@ module Get_spending_limit_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    config:Get_spending_limit_result_config.t -> enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Spending limit duration. *)
@@ -95,6 +102,14 @@ Example: [fixed]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    amount:int ->
+    duration:Create_body_duration.t ->
+    strategy:Create_body_strategy.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

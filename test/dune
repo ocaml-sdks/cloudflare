@@ -62,3 +62,12 @@
   cloudflare_api_browser_run cloudflare_api_cloudforce_one cloudflare_api_email_auth
   cloudflare_api_organizations cloudflare_api_pipelines cloudflare_api_scim cloudflare_api_zero_trust
   jsont jsont.bytesrw))
+
+; Requests built as a user would, with record literals and with the make
+; constructors.
+(test
+ (name test_usage)
+ (package cloudflare-api)
+ (modules test_usage)
+ (libraries cloudflare_api_dns cloudflare_api_zones cloudflare_api_workers cloudflare_api_r2 cloudflare_runtime
+  jsont str))

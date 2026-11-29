@@ -51,6 +51,9 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?end_reason ?ended_at ~id ?last_seen_at ~source ?started_at () =
+    { end_reason; ended_at; id; last_seen_at; source; started_at }
 end
 
 module Get_result = struct
@@ -84,6 +87,9 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?end_reason ?ended_at ~id ?last_seen_at ~source ?started_at () =
+    { end_reason; ended_at; id; last_seen_at; source; started_at }
 end
 
 module Logs_item = struct
@@ -108,9 +114,12 @@ module Logs_item = struct
     |> Jsont.Object.mem "message_type" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.message_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~id ~message ~message_type () =
+    { created_at; id; message; message_type }
 end
 
-let list ~id ~account_id ?page ?per_page () =
+let list ~account_id ~id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -137,7 +146,7 @@ let list ~id ~account_id ?page ?per_page () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
 
-let get ~id ~job_id ~account_id () =
+let get ~account_id ~id ~job_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -154,7 +163,7 @@ let get ~id ~job_id ~account_id () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let logs ~id ~job_id ~account_id ?page ?per_page () =
+let logs ~account_id ~id ~job_id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

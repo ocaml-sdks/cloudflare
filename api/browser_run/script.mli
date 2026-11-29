@@ -37,6 +37,10 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    code:string -> ?library:Create_body_library.t -> ?timeout:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_result_5_item : sig
@@ -74,7 +78,19 @@ module Execute_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    code:string ->
+    ?library:Create_body_library.t ->
+    ?target_id:string ->
+    ?timeout:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Execute_result = Create_result
+(** Response of {!val-execute}. *)
 
 (** {1 Operations}
 
@@ -114,7 +130,7 @@ val execute :
   session_id:string ->
   body:Execute_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Execute_result.t Cloudflare_runtime.op
 (** Dynamic Script - execute code in an existing browser session.
 
 Runs the provided code in an existing browser session. The session stays open; close it with [DELETE /devtools/browser/:sessionId] or [browser.close()], otherwise it ends at the idle timeout.

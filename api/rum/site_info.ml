@@ -22,6 +22,8 @@ module Create_site_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auto_install ?host ?zone_tag () = { auto_install; host; zone_tag }
 end
 
 module Rule = struct
@@ -62,6 +64,9 @@ module Rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?host ?id ?inclusive ?is_paused ?paths ?priority () =
+    { created; host; id; inclusive; is_paused; paths; priority }
 end
 
 module Ruleset = struct
@@ -88,6 +93,9 @@ module Ruleset = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?id ?zone_name ?zone_tag () =
+    { enabled; id; zone_name; zone_tag }
 end
 
 module Site = struct
@@ -128,6 +136,10 @@ module Site = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.snippet)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auto_install ?created ?rules ?ruleset ?site_tag ?site_token ?snippet
+      () =
+    { auto_install; created; rules; ruleset; site_tag; site_token; snippet }
 end
 
 module Order_by = struct
@@ -176,6 +188,9 @@ module Update_site_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auto_install ?enabled ?host ?lite ?zone_tag () =
+    { auto_install; enabled; host; lite; zone_tag }
 end
 
 module Delete_result = struct
@@ -187,6 +202,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.site_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?site_tag () = { site_tag }
 end
 
 let create ~account_id ~body () =

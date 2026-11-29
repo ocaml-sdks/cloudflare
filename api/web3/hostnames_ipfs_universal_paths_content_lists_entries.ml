@@ -53,6 +53,9 @@ module Content_list_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ?created_on ?description ?id ?modified_on ?type_ () =
+    { content; created_on; description; id; modified_on; type_ }
 end
 
 module List_result = struct
@@ -65,6 +68,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.entries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?entries () = { entries }
 end
 
 module Content_list_entry_create_request = struct
@@ -85,6 +90,8 @@ module Content_list_entry_create_request = struct
     |> Jsont.Object.mem "type" Content_list_entry_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content ?description ~type_ () = { content; description; type_ }
 end
 
 module Delete_result = struct
@@ -95,9 +102,11 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") () = { id }
 end
 
-let list ~identifier ~zone_id () =
+let list ~zone_id ~identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -113,7 +122,7 @@ let list ~identifier ~zone_id () =
          (Cloudflare_runtime.result_jsont List_result.jsont))
     ()
 
-let create ~identifier ~zone_id ~body () =
+let create ~zone_id ~identifier ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -132,7 +141,7 @@ let create ~identifier ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Content_list_entry.jsont))
     ()
 
-let get ~content_list_entry_identifier ~identifier ~zone_id () =
+let get ~zone_id ~identifier ~content_list_entry_identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -150,7 +159,7 @@ let get ~content_list_entry_identifier ~identifier ~zone_id () =
          (Cloudflare_runtime.result_jsont Content_list_entry.jsont))
     ()
 
-let update ~content_list_entry_identifier ~identifier ~zone_id ~body () =
+let update ~zone_id ~identifier ~content_list_entry_identifier ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -171,7 +180,7 @@ let update ~content_list_entry_identifier ~identifier ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Content_list_entry.jsont))
     ()
 
-let delete ~content_list_entry_identifier ~identifier ~zone_id () =
+let delete ~zone_id ~identifier ~content_list_entry_identifier () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

@@ -26,6 +26,15 @@ Example: [docker.io]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    domain:string ->
+    ?kind:string ->
+    ?public_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Identifies an existing secret in {{:https://developers.cloudflare.com/secrets-store/} Secrets Store}. This reference does not contain or upload the secret value. *)
@@ -43,6 +52,9 @@ Example: [14758f1afd44c09b7992073ccf00b43d]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : secret_name:string -> store_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Credentials for authenticating to a private external image registry. Store the private credential in {{:https://developers.cloudflare.com/secrets-store/} Secrets Store} before calling the API. Refer to {{:https://developers.cloudflare.com/containers/platform-details/image-management/} Image management} for the credential required by each supported registry provider. *)
@@ -58,6 +70,13 @@ Example: [example-user]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    private_credential:Secrets_store_ref.t ->
+    public_credential:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The type of external registry that is being configured. *)
@@ -97,6 +116,15 @@ Example: [ECR]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    auth:Containers_image_registry_auth.t ->
+    domain:string ->
+    ?is_public:bool ->
+    kind:External_registry_kind.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Result of deleting an image registry from a Containers account. *)
@@ -110,6 +138,9 @@ Example: [docker.io]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domain:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

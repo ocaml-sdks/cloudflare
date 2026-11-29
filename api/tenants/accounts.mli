@@ -36,6 +36,15 @@ module Legacy_account_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_approval_expiry:string ->
+    api_access_enabled:bool ->
+    enforce_two_factor:bool ->
+    use_account_custom_ns_by_default:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -50,6 +59,16 @@ module Legacy_account : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_pubname:string ->
+    account_tag:string ->
+    account_type:Legacy_account_account_type.t ->
+    created_on:string ->
+    settings:Legacy_account_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] parameter of {!val-list}. *)

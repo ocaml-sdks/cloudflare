@@ -186,6 +186,24 @@ module Scim_schema_attr = struct
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
   let jsont = Lazy.force self
+
+  let make ?canonical_values ~case_exact ~description ~multi_valued ~mutability
+      ~name ?reference_types ~required ~returned ?sub_attributes ~type_
+      ~uniqueness () =
+    {
+      canonical_values;
+      case_exact;
+      description;
+      multi_valued;
+      mutability;
+      name;
+      reference_types;
+      required;
+      returned;
+      sub_attributes;
+      type_;
+      uniqueness;
+    }
 end
 
 module Scim_schema_meta = struct
@@ -201,6 +219,8 @@ module Scim_schema_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?location ?resource_type () = { location; resource_type }
 end
 
 module Scim_schema = struct
@@ -236,6 +256,9 @@ module Scim_schema = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attributes ?description ~id ?meta ~name ~schemas () =
+    { attributes; description; id; meta; name; schemas }
 end
 
 module Scim_schema_list_response = struct
@@ -268,6 +291,9 @@ module Scim_schema_list_response = struct
     |> Jsont.Object.mem "totalResults" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~resources ?items_per_page ~schemas ?start_index ~total_results () =
+    { resources; items_per_page; schemas; start_index; total_results }
 end
 
 let list ~account_id () =

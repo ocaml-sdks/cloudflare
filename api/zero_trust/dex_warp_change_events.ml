@@ -85,6 +85,21 @@ module Warp_toggle_change_event = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_name ?account_tag ?device_id ?device_registration ?hostname
+      ?registration_id ?serial_number ?timestamp ?toggle ?user_email () =
+    {
+      account_name;
+      account_tag;
+      device_id;
+      device_registration;
+      hostname;
+      registration_id;
+      serial_number;
+      timestamp;
+      toggle;
+      user_email;
+    }
 end
 
 module Warp_config_details = struct
@@ -108,6 +123,9 @@ module Warp_config_details = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_name ?account_tag ?config_name () =
+    { account_name; account_tag; config_name }
 end
 
 module Warp_config_change_event = struct
@@ -175,6 +193,20 @@ module Warp_config_change_event = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?device_id ?device_registration ?from ?hostname ?registration_id
+      ?serial_number ?timestamp ?to_ ?user_email () =
+    {
+      device_id;
+      device_registration;
+      from;
+      hostname;
+      registration_id;
+      serial_number;
+      timestamp;
+      to_;
+      user_email;
+    }
 end
 
 module List_item = struct

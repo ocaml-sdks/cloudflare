@@ -30,11 +30,11 @@ module Mode = struct
   let jsont = Jsont.map ~kind:"Mode" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Custom_response_1 = struct
+module Custom_response_with_body = struct
   type t = { body : string option; content_type : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_response_1" (fun body content_type ->
+    Jsont.Object.map ~kind:"Custom_response_with_body" (fun body content_type ->
         { body; content_type })
     |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -43,10 +43,12 @@ module Custom_response_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?body ?content_type () = { body; content_type }
 end
 
 module Custom_response = struct
-  type t = Custom_response_1 of Custom_response_1.t | Other of Jsont.json
+  type t = With_body of Custom_response_with_body.t | Other of Jsont.json
 
   let jsont =
     let dec =
@@ -55,19 +57,19 @@ module Custom_response = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "body"; "content_type" ], []))
-            Custom_response_1.jsont
-            (fun x -> Custom_response_1 x);
+            Custom_response_with_body.jsont
+            (fun x -> With_body x);
         ]
     in
     let enc = function
-      | Custom_response_1 x ->
-          Cloudflare_runtime.Untagged.encode Custom_response_1.jsont x
+      | With_body x ->
+          Cloudflare_runtime.Untagged.encode Custom_response_with_body.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Custom_response" ~dec ~enc Jsont.json
 end
 
-module Action_1 = struct
+module Action_with_mode = struct
   type t = {
     mode : Mode.t option;
     response : Custom_response.t option;
@@ -75,7 +77,7 @@ module Action_1 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Action_1" (fun mode response timeout ->
+    Jsont.Object.map ~kind:"Action_with_mode" (fun mode response timeout ->
         { mode; response; timeout })
     |> Jsont.Object.mem "mode" (Jsont.option Mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -87,10 +89,12 @@ module Action_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mode ?response ?timeout () = { mode; response; timeout }
 end
 
 module Action = struct
-  type t = Action_1 of Action_1.t | Other of Jsont.json
+  type t = With_mode of Action_with_mode.t | Other of Jsont.json
 
   let jsont =
     let dec =
@@ -100,12 +104,13 @@ module Action = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "mode"; "response"; "timeout" ], []))
-            Action_1.jsont
-            (fun x -> Action_1 x);
+            Action_with_mode.jsont
+            (fun x -> With_mode x);
         ]
     in
     let enc = function
-      | Action_1 x -> Cloudflare_runtime.Untagged.encode Action_1.jsont x
+      | With_mode x ->
+          Cloudflare_runtime.Untagged.encode Action_with_mode.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Action" ~dec ~enc Jsont.json
@@ -121,7 +126,7 @@ module Header_op = struct
     Jsont.map ~kind:"Header_op" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Match_1_headers_item = struct
+module Match_with_headers_headers_item = struct
   type t = {
     name : string option;
     op : Header_op.t option;
@@ -129,8 +134,8 @@ module Match_1_headers_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Match_1_headers_item" (fun name op value ->
-        { name; op; value })
+    Jsont.Object.map ~kind:"Match_with_headers_headers_item"
+      (fun name op value -> { name; op; value })
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
@@ -141,6 +146,8 @@ module Match_1_headers_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?op ?value () = { name; op; value }
 end
 
 module Methods_item = struct
@@ -170,7 +177,7 @@ module Methods_item = struct
     Jsont.map ~kind:"Methods_item" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Match_1_request = struct
+module Match_with_headers_request = struct
   type t = {
     methods : Methods_item.t list option;
     schemes : string list option;
@@ -178,8 +185,8 @@ module Match_1_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Match_1_request" (fun methods schemes url ->
-        { methods; schemes; url })
+    Jsont.Object.map ~kind:"Match_with_headers_request"
+      (fun methods schemes url -> { methods; schemes; url })
     |> Jsont.Object.mem "methods"
          (Jsont.option (Jsont.list Methods_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -192,45 +199,53 @@ module Match_1_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?methods ?schemes ?url () = { methods; schemes; url }
 end
 
-module Match_1_response = struct
+module Match_with_headers_response = struct
   type t = { origin_traffic : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Match_1_response" (fun origin_traffic ->
+    Jsont.Object.map ~kind:"Match_with_headers_response" (fun origin_traffic ->
         { origin_traffic })
     |> Jsont.Object.mem "origin_traffic" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origin_traffic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?origin_traffic () = { origin_traffic }
 end
 
-module Match_1 = struct
+module Match_with_headers = struct
   type t = {
-    headers : Match_1_headers_item.t list option;
-    request : Match_1_request.t option;
-    response : Match_1_response.t option;
+    headers : Match_with_headers_headers_item.t list option;
+    request : Match_with_headers_request.t option;
+    response : Match_with_headers_response.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Match_1" (fun headers request response ->
+    Jsont.Object.map ~kind:"Match_with_headers" (fun headers request response ->
         { headers; request; response })
     |> Jsont.Object.mem "headers"
-         (Jsont.option (Jsont.list Match_1_headers_item.jsont))
+         (Jsont.option (Jsont.list Match_with_headers_headers_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "request" (Jsont.option Match_1_request.jsont)
+    |> Jsont.Object.mem "request"
+         (Jsont.option Match_with_headers_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.request)
-    |> Jsont.Object.mem "response" (Jsont.option Match_1_response.jsont)
+    |> Jsont.Object.mem "response"
+         (Jsont.option Match_with_headers_response.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.response)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?headers ?request ?response () = { headers; request; response }
 end
 
 module Match = struct
-  type t = Match_1 of Match_1.t | Other of Jsont.json
+  type t = With_headers of Match_with_headers.t | Other of Jsont.json
 
   let jsont =
     let dec =
@@ -240,12 +255,13 @@ module Match = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "headers"; "request"; "response" ], []))
-            Match_1.jsont
-            (fun x -> Match_1 x);
+            Match_with_headers.jsont
+            (fun x -> With_headers x);
         ]
     in
     let enc = function
-      | Match_1 x -> Cloudflare_runtime.Untagged.encode Match_1.jsont x
+      | With_headers x ->
+          Cloudflare_runtime.Untagged.encode Match_with_headers.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Match" ~dec ~enc Jsont.json
@@ -269,7 +285,12 @@ module Create_body = struct
     |> Jsont.Object.mem "threshold" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~match_ ~period ~threshold () =
+    { action; match_; period; threshold }
 end
+
+module Edit_body = Create_body
 
 let list ~zone_id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
@@ -302,7 +323,7 @@ let create ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:Cloudflare_runtime.Empty ()
 
-let get ~rate_limit_id ~zone_id () =
+let get ~zone_id ~rate_limit_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -314,7 +335,7 @@ let get ~rate_limit_id ~zone_id () =
          ])
     ~response:Cloudflare_runtime.Empty ()
 
-let edit ~rate_limit_id ~zone_id ~body () =
+let edit ~zone_id ~rate_limit_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -324,10 +345,10 @@ let edit ~rate_limit_id ~zone_id ~body () =
            "/rate_limits/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id rate_limit_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:Cloudflare_runtime.Empty ()
 
-let delete ~rate_limit_id ~zone_id () =
+let delete ~zone_id ~rate_limit_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

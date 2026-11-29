@@ -72,6 +72,23 @@ module Zero_trust_account_device_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.use_zt_virtual_ip)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disable_for_time ?external_emergency_signal_enabled
+      ?external_emergency_signal_fingerprint ?external_emergency_signal_interval
+      ?external_emergency_signal_url ?gateway_proxy_enabled
+      ?gateway_udp_proxy_enabled ?root_certificate_installation_enabled
+      ?use_zt_virtual_ip () =
+    {
+      disable_for_time;
+      external_emergency_signal_enabled;
+      external_emergency_signal_fingerprint;
+      external_emergency_signal_interval;
+      external_emergency_signal_url;
+      gateway_proxy_enabled;
+      gateway_udp_proxy_enabled;
+      root_certificate_installation_enabled;
+      use_zt_virtual_ip;
+    }
 end
 
 let update ~account_id ~body () =

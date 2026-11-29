@@ -23,6 +23,14 @@ Example: [a8e453d9d129a3769407127936edfdb0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    ?ipv4_cidrs:string list ->
+    ?ipv6_cidrs:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_result.t}. *)
@@ -42,6 +50,15 @@ Example: [a8e453d9d129a3769407127936edfdb0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?etag:string ->
+    ?ipv4_cidrs:string list ->
+    ?ipv6_cidrs:string list ->
+    ?jdcloud_cidrs:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)

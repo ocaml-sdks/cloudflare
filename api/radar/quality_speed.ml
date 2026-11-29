@@ -26,6 +26,9 @@ module Histogram_result_histogram_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.bucket_min)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bandwidth_download ~bandwidth_upload ~bucket_min () =
+    { bandwidth_download; bandwidth_upload; bucket_min }
 end
 
 module Histogram_result_meta_confidence_info_annotations_item_data_source =
@@ -212,6 +215,19 @@ module Histogram_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_source ~description ~end_date ~event_type ~is_instantaneous
+      ~linked_url ~start_date ?tags () =
+    {
+      data_source;
+      description;
+      end_date;
+      event_type;
+      is_instantaneous;
+      linked_url;
+      start_date;
+      tags;
+    }
 end
 
 module Histogram_result_meta_confidence_info = struct
@@ -232,6 +248,8 @@ module Histogram_result_meta_confidence_info = struct
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~annotations ~level () = { annotations; level }
 end
 
 module Histogram_result_meta_date_range_item = struct
@@ -245,6 +263,8 @@ module Histogram_result_meta_date_range_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~start_time () = { end_time; start_time }
 end
 
 module Histogram_result_meta_normalization = struct
@@ -297,6 +317,8 @@ module Histogram_result_meta_units_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Histogram_result_meta = struct
@@ -356,6 +378,18 @@ module Histogram_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bucket_size ~confidence_info ~date_range ~last_updated
+      ~normalization ~total_tests ~units () =
+    {
+      bucket_size;
+      confidence_info;
+      date_range;
+      last_updated;
+      normalization;
+      total_tests;
+      units;
+    }
 end
 
 module Histogram_result = struct
@@ -372,6 +406,8 @@ module Histogram_result = struct
     |> Jsont.Object.mem "meta" Histogram_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~histogram_0 ~meta () = { histogram_0; meta }
 end
 
 module Histogram_metric_group = struct
@@ -438,6 +474,9 @@ module Summary_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~confidence_info ~date_range ~last_updated ~normalization ~units () =
+    { confidence_info; date_range; last_updated; normalization; units }
 end
 
 module Summary_result_summary_0 = struct
@@ -493,6 +532,18 @@ module Summary_result_summary_0 = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.packet_loss)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bandwidth_download ~bandwidth_upload ~jitter_idle ~jitter_loaded
+      ~latency_idle ~latency_loaded ~packet_loss () =
+    {
+      bandwidth_download;
+      bandwidth_upload;
+      jitter_idle;
+      jitter_loaded;
+      latency_idle;
+      latency_loaded;
+      packet_loss;
+    }
 end
 
 module Summary_result = struct
@@ -509,6 +560,8 @@ module Summary_result = struct
     |> Jsont.Object.mem "summary_0" Summary_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 let histogram ?name ?date_end ?asn ?location ?continent ?bucket_size

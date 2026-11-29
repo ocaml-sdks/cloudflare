@@ -99,6 +99,16 @@ module Policy_current_state_enforcement = struct
     |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~applied_generation ~delivery_status ~desired_generation
+      ~desired_state ?expires_at () =
+    {
+      applied_generation;
+      delivery_status;
+      desired_generation;
+      desired_state;
+      expires_at;
+    }
 end
 
 module Policy_current_state_status = struct
@@ -176,6 +186,17 @@ module Policy_current_state = struct
     |> Jsont.Object.mem "status" Policy_current_state_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?balance_cents ?billing_period_end ?billing_period_start ?enforcement
+      ~evaluated_at ~status () =
+    {
+      balance_cents;
+      billing_period_end;
+      billing_period_start;
+      enforcement;
+      evaluated_at;
+      status;
+    }
 end
 
 module Product_id = struct
@@ -260,6 +281,21 @@ module Policy = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~action ?current_state ~enabled ~id ~name
+      ~notification_email ~product_id ~threshold_cents ~version () =
+    {
+      account_id;
+      action;
+      current_state;
+      enabled;
+      id;
+      name;
+      notification_email;
+      product_id;
+      threshold_cents;
+      version;
+    }
 end
 
 module Policy_input = struct
@@ -298,6 +334,10 @@ module Policy_input = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.threshold_cents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~action ~enabled ~name ?notification_email ~product_id
+      ~threshold_cents () =
+    { action; enabled; name; notification_email; product_id; threshold_cents }
 end
 
 module Delete_result = struct
@@ -308,6 +348,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id () =

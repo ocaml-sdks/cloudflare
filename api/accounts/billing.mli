@@ -54,6 +54,26 @@ Example: [charge]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?action:string ->
+    ?amount:float ->
+    ?amount_to_pay:float ->
+    ?currency:string ->
+    ?description:string ->
+    ?external_invoice_id:string ->
+    ?hosted_invoice_url:string ->
+    ?id:string ->
+    ?invoice_id:string ->
+    ?occurred_at:string ->
+    ?receipt_id:string ->
+    ?source:string ->
+    ?source_invoice_id:string ->
+    ?status:string ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_bad_debt}. *)
@@ -77,6 +97,15 @@ Example: [20.99]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?already_paid:float ->
+    ?bad_debt_status:string ->
+    ?invoices:Account_billing_history.t list ->
+    ?total_debt_amount:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_credits}. *)
@@ -126,6 +155,21 @@ Example: [2025-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confirmed_balance_cents:int64 ->
+    ?currency:string ->
+    ?days_remaining:int64 ->
+    ?eligible:bool ->
+    ?has_record:bool ->
+    ?original_amount_cents:int64 ->
+    ?percent_consumed:float ->
+    ?projected_depletion_date:string ->
+    ?valid_from:string ->
+    ?valid_to:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_unpaid_invoices}. *)
@@ -137,6 +181,9 @@ module Get_unpaid_invoices_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?invoices:Account_billing_history.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create_setup_intent}. *)
@@ -148,6 +195,9 @@ module Create_setup_intent_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?client_secret:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-toggle_pdf_invoices}. *)
@@ -159,6 +209,9 @@ module Toggle_pdf_invoices_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?toggle:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-toggle_pdf_invoices}. *)
@@ -184,7 +237,18 @@ module Pay_invoice_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?invoice_id:string ->
+    ?payment_method_id:string ->
+    ?validate_payment_method:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Pay_invoice_result = Create_setup_intent_result
+(** Response of {!val-pay_invoice}. *)
 
 (** {1 Operations}
 
@@ -263,7 +327,7 @@ val pay_invoice :
   account_id:string ->
   body:Pay_invoice_body.t ->
   unit ->
-  Create_setup_intent_result.t Cloudflare_runtime.op
+  Pay_invoice_result.t Cloudflare_runtime.op
 (** Pay Invoice.
 
 Pays an outstanding invoice for an account. Returns a Stripe client secret when Strong Customer Authentication (SCA) is required to complete the payment.

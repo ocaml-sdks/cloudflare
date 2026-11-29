@@ -5,9 +5,9 @@
   "maybe"                    -> Other                  round trip "maybe"
   42                         -> Other                  round trip 42
 == generated: zone setting request ({enabled} | {value})
-  {"enabled": true}          -> request_1 {enabled}
-  {"value": "on"}            -> request_2 {value}
-  {}                         -> request_1 {enabled}
+  {"enabled": true}          -> with_enabled {enabled}
+  {"value": "on"}            -> with_value {value}
+  {}                         -> with_enabled {enabled}
 == ranking: A {a; b?} | B {a; c}
   {"a": 1}                   -> A      round trip {"a":1}
   {"a": 1, "b": 2}           -> A      round trip {"a":1,"b":2}

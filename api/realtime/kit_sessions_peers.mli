@@ -52,8 +52,8 @@ Returns participant details for the given peer ID along with call statistics.
 
 @param app_id The app identifier tag.
 
+@param peer_id ID of the peer
+
 @param filters Filter to apply to the peer report.
 
-@param include_peer_events if true, response includes all the peer events of participant.
-
-@param peer_id ID of the peer *)
+@param include_peer_events if true, response includes all the peer events of participant. *)

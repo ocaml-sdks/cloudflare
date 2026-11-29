@@ -62,6 +62,14 @@ Example: [disable_override]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?validation_default_mitigation_action:
+      Old_validation_default_mitigation_action.t ->
+    ?validation_override_mitigation_action:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** When set, this overrides both zone level and operation level mitigation actions.
@@ -118,6 +126,15 @@ Example: [none]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    validation_default_mitigation_action:
+      Old_validation_default_mitigation_action.t ->
+    ?validation_override_mitigation_action:
+      Old_validation_override_mitigation_action_write.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The default mitigation action used when there is no mitigation action defined on the operation Mitigation actions are as follows:
@@ -202,6 +219,15 @@ Example: [none]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?validation_default_mitigation_action:
+      Old_validation_default_mitigation_action_patch.t ->
+    ?validation_override_mitigation_action:
+      Old_validation_override_mitigation_action_patch.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

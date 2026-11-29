@@ -54,6 +54,13 @@ module Per_operation_setting : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    mitigation_action:Per_operation_setting_mitigation_action.t ->
+    operation_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Mitigation actions are as follows:
@@ -91,6 +98,10 @@ Example: [block]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?mitigation_action:Bulk_edit_body_value_mitigation_action.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Per_operation_setting_change_base_mitigation_action : sig
@@ -138,6 +149,12 @@ module Per_operation_setting_change_base : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?mitigation_action:Per_operation_setting_change_base_mitigation_action.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -159,6 +176,12 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?mitigation_action:Per_operation_setting_change_base_mitigation_action.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -167,6 +190,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?operation_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

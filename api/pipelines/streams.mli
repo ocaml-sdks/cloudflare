@@ -53,6 +53,14 @@ module Format_Json : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?decimal_encoding:Decimal_encoding.t ->
+    ?timestamp_format:Timestamp_format.t ->
+    ?unstructured:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [compression] member of {!Format_Parquet.t}. *)
@@ -84,6 +92,10 @@ module Format_Parquet : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?compression:Parquet_compression.t -> ?row_group_bytes:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the data format of the events. *)
@@ -99,6 +111,9 @@ module Format : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the CORS options for the HTTP endpoint. *)
@@ -107,6 +122,9 @@ module List_item_http_cors : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?origins:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [http] member of {!List_item.t}. *)
@@ -128,6 +146,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    authentication:bool ->
+    ?cors:List_item_http_cors.t ->
+    enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [unit] member of {!Source_field_Timestamp.t}. *)
@@ -155,6 +181,9 @@ module Source_field_Timestamp : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?unit:Timestamp_unit.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Struct *)
@@ -163,6 +192,9 @@ module rec Source_field_Struct : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : fields:Source_field.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** List *)
@@ -171,6 +203,9 @@ and Source_field_List : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : items:Source_field.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [fields] member of {!Source_field_Struct.t}. *)
@@ -201,6 +236,16 @@ and Source_field : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?metadata_key:string ->
+    name:string ->
+    ?required:bool ->
+    ?sql_name:string ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the schema of the events in the data stream. *)
@@ -209,6 +254,9 @@ module Connection_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?fields:Source_field.t list -> ?inferred:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [worker_binding] member of {!List_item.t}. *)
@@ -222,6 +270,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -254,6 +305,21 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?endpoint:string ->
+    ?format:Format.t ->
+    http:List_item_http.t ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    ?schema:Connection_schema.t ->
+    version:int ->
+    worker_binding:List_item_worker_binding.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order_by] parameter of {!val-list}. *)
@@ -309,6 +375,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    authentication:bool ->
+    ?cors:List_item_http_cors.t ->
+    enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [worker_binding] member of {!Create_body.t}. *)
@@ -322,6 +396,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -340,6 +417,16 @@ Example: [my_stream]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?format:Format.t ->
+    ?http:Create_body_http.t ->
+    name:string ->
+    ?schema:Connection_schema.t ->
+    ?worker_binding:Create_body_worker_binding.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -372,7 +459,25 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?endpoint:string ->
+    ?format:Format.t ->
+    http:List_item_http.t ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    ?schema:Connection_schema.t ->
+    version:int ->
+    worker_binding:List_item_worker_binding.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
@@ -383,7 +488,17 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?http:List_item_http.t ->
+    ?worker_binding:List_item_worker_binding.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -440,7 +555,7 @@ val get :
   account_id:string ->
   stream_id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get Stream Details.
 
 Get Stream Details.
@@ -460,7 +575,7 @@ val update :
   stream_id:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update Stream.
 
 Update a Stream.

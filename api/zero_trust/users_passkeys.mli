@@ -13,8 +13,8 @@
     Each function describes a request; run it with a transport. *)
 
 val delete :
-  user_id:string ->
   account_id:string ->
+  user_id:string ->
   authenticator_id:string ->
   unit ->
   unit Cloudflare_runtime.op
@@ -26,8 +26,8 @@ Alias of the authenticator deletion endpoint for passkey management. The identif
 
 {b Accepted API token permissions} (at least one required){b :} Access: Users Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
 
-@param user_id UUID.
-
 @param account_id Identifier.
+
+@param user_id UUID.
 
 @param authenticator_id The unique identifier for the MFA device. *)

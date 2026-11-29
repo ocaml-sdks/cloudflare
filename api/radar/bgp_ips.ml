@@ -217,6 +217,19 @@ module Timeseries_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_source ~description ~end_date ~event_type ~is_instantaneous
+      ~linked_url ~start_date ?tags () =
+    {
+      data_source;
+      description;
+      end_date;
+      event_type;
+      is_instantaneous;
+      linked_url;
+      start_date;
+      tags;
+    }
 end
 
 module Timeseries_result_meta_confidence_info = struct
@@ -238,6 +251,8 @@ module Timeseries_result_meta_confidence_info = struct
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~annotations ~level () = { annotations; level }
 end
 
 module Timeseries_result_meta_date_range_item = struct
@@ -251,6 +266,8 @@ module Timeseries_result_meta_date_range_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~start_time () = { end_time; start_time }
 end
 
 module Timeseries_result_meta_delay_asn_data_latest = struct
@@ -267,6 +284,9 @@ module Timeseries_result_meta_delay_asn_data_latest = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~entries_count ~path ~timestamp () =
+    { entries_count; path; timestamp }
 end
 
 module Timeseries_result_meta_delay_asn_data = struct
@@ -291,6 +311,9 @@ module Timeseries_result_meta_delay_asn_data = struct
          Timeseries_result_meta_delay_asn_data_latest.jsont ~enc:(fun (r : t) ->
            r.latest)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~delay_secs ~delay_str ~healthy ~latest () =
+    { delay_secs; delay_str; healthy; latest }
 end
 
 module Timeseries_result_meta_delay_country_data_latest = struct
@@ -304,6 +327,8 @@ module Timeseries_result_meta_delay_country_data_latest = struct
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~timestamp () = { count; timestamp }
 end
 
 module Timeseries_result_meta_delay_country_data = struct
@@ -328,6 +353,9 @@ module Timeseries_result_meta_delay_country_data = struct
          Timeseries_result_meta_delay_country_data_latest.jsont
          ~enc:(fun (r : t) -> r.latest)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~delay_secs ~delay_str ~healthy ~latest () =
+    { delay_secs; delay_str; healthy; latest }
 end
 
 module Timeseries_result_meta_delay = struct
@@ -352,6 +380,9 @@ module Timeseries_result_meta_delay = struct
     |> Jsont.Object.mem "nowTs" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.now_ts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn_data ~country_data ~healthy ~now_ts () =
+    { asn_data; country_data; healthy; now_ts }
 end
 
 module Timeseries_result_meta_normalization = struct
@@ -404,6 +435,8 @@ module Timeseries_result_meta_units_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Timeseries_result_meta = struct
@@ -463,6 +496,18 @@ module Timeseries_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~agg_interval ~confidence_info ~date_range ?delay ~last_updated
+      ~normalization ~units () =
+    {
+      agg_interval;
+      confidence_info;
+      date_range;
+      delay;
+      last_updated;
+      normalization;
+      units;
+    }
 end
 
 module Timeseries_result_serie_0 = struct
@@ -484,6 +529,8 @@ module Timeseries_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ipv4 ~ipv6 ~timestamps () = { ipv4; ipv6; timestamps }
 end
 
 module Timeseries_result = struct
@@ -500,6 +547,8 @@ module Timeseries_result = struct
     |> Jsont.Object.mem "serie_0" Timeseries_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Timeseries_ip_version_item = struct

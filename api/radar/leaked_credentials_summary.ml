@@ -186,6 +186,19 @@ module Bot_class_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_source ~description ~end_date ~event_type ~is_instantaneous
+      ~linked_url ~start_date ?tags () =
+    {
+      data_source;
+      description;
+      end_date;
+      event_type;
+      is_instantaneous;
+      linked_url;
+      start_date;
+      tags;
+    }
 end
 
 module Bot_class_result_meta_confidence_info = struct
@@ -206,6 +219,8 @@ module Bot_class_result_meta_confidence_info = struct
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~annotations ~level () = { annotations; level }
 end
 
 module Bot_class_result_meta_date_range_item = struct
@@ -219,6 +234,8 @@ module Bot_class_result_meta_date_range_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~start_time () = { end_time; start_time }
 end
 
 module Bot_class_result_meta_normalization = struct
@@ -271,6 +288,8 @@ module Bot_class_result_meta_units_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Bot_class_result_meta = struct
@@ -306,6 +325,9 @@ module Bot_class_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~confidence_info ~date_range ~last_updated ~normalization ~units () =
+    { confidence_info; date_range; last_updated; normalization; units }
 end
 
 module Bot_class_result_summary_0 = struct
@@ -319,6 +341,8 @@ module Bot_class_result_summary_0 = struct
     |> Jsont.Object.mem "human" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.human)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bot ~human () = { bot; human }
 end
 
 module Bot_class_result = struct
@@ -335,6 +359,8 @@ module Bot_class_result = struct
     |> Jsont.Object.mem "summary_0" Bot_class_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 module Bot_class_compromised_item = struct
@@ -378,6 +404,8 @@ module Compromised_result_summary_0 = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.compromised)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~clean ~compromised () = { clean; compromised }
 end
 
 module Compromised_result = struct
@@ -394,6 +422,8 @@ module Compromised_result = struct
     |> Jsont.Object.mem "summary_0" Compromised_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 module Compromised_bot_class_item = struct

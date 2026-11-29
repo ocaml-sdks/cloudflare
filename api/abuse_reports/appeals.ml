@@ -53,6 +53,18 @@ module Appeal_eligibility = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notice_deadline)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~appeal_count ~appealable ~has_appealable_mitigations
+      ~has_open_appeal ~has_pending_notice ~max_appeals ?notice_deadline () =
+    {
+      appeal_count;
+      appealable;
+      has_appealable_mitigations;
+      has_open_appeal;
+      has_pending_notice;
+      max_appeals;
+      notice_deadline;
+    }
 end
 
 let eligibility ~account_id ~report_id () =

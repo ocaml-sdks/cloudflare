@@ -177,6 +177,35 @@ module Ipam_prefixes = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rpki_validation_state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?advertised ?advertised_modified_at ?approved ?asn
+      ?asn_ownership_validation_state ?aspa_validation_state ?cidr ?created_at
+      ?delegate_loa_creation ?description ?id ?irr_validation_state
+      ?loa_document_id ?modified_at ?on_demand_enabled ?on_demand_locked
+      ?ownership_validation_state ?ownership_validation_token
+      ?rpki_validation_state () =
+    {
+      account_id;
+      advertised;
+      advertised_modified_at;
+      approved;
+      asn;
+      asn_ownership_validation_state;
+      aspa_validation_state;
+      cidr;
+      created_at;
+      delegate_loa_creation;
+      description;
+      id;
+      irr_validation_state;
+      loa_document_id;
+      modified_at;
+      on_demand_enabled;
+      on_demand_locked;
+      ownership_validation_state;
+      ownership_validation_token;
+      rpki_validation_state;
+    }
 end
 
 module Create_body = struct
@@ -206,6 +235,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.loa_document_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~cidr ?delegate_loa_creation ?description ?loa_document_id () =
+    { asn; cidr; delegate_loa_creation; description; loa_document_id }
 end
 
 module Edit_body = struct
@@ -217,6 +249,8 @@ module Edit_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description () = { description }
 end
 
 let list ~account_id () =
@@ -249,7 +283,7 @@ let create ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Ipam_prefixes.jsont))
     ()
 
-let get ~prefix_id ~account_id () =
+let get ~account_id ~prefix_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -264,7 +298,7 @@ let get ~prefix_id ~account_id () =
          (Cloudflare_runtime.result_jsont Ipam_prefixes.jsont))
     ()
 
-let edit ~prefix_id ~account_id ~body () =
+let edit ~account_id ~prefix_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -280,7 +314,7 @@ let edit ~prefix_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Ipam_prefixes.jsont))
     ()
 
-let delete ~prefix_id ~account_id () =
+let delete ~account_id ~prefix_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

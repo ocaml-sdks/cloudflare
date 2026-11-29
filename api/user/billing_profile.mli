@@ -59,6 +59,49 @@ Example: [b69a9f3492637782896352daae219e7d]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_type:string ->
+    ?address:string ->
+    ?address2:string ->
+    ?balance:string ->
+    ?card_expiry_month:int ->
+    ?card_expiry_year:int ->
+    ?card_number:string ->
+    ?city:string ->
+    ?company:string ->
+    ?country:string ->
+    ?created_on:string ->
+    ?device_data:string ->
+    ?edited_on:string ->
+    ?enterprise_billing_email:string ->
+    ?enterprise_primary_email:string ->
+    ?first_name:string ->
+    ?id:string ->
+    ?is_partner:bool ->
+    ?last_name:string ->
+    ?next_bill_date:string ->
+    ?payment_address:string ->
+    ?payment_address2:string ->
+    ?payment_city:string ->
+    ?payment_country:string ->
+    ?payment_email:string ->
+    ?payment_first_name:string ->
+    ?payment_gateway:string ->
+    ?payment_last_name:string ->
+    ?payment_nonce:string ->
+    ?payment_state:string ->
+    ?payment_zipcode:string ->
+    ?primary_email:string ->
+    ?state:string ->
+    ?tax_id_type:string ->
+    ?telephone:string ->
+    ?validation_code:string ->
+    ?vat:string ->
+    ?zipcode:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

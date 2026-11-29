@@ -54,6 +54,20 @@ Example: [2025-02-14T13:17:00.123456789Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?description:string ->
+    enabled:bool ->
+    id:string ->
+    match_:string ->
+    name:string ->
+    precedence:int ->
+    subnet_id:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -90,6 +104,17 @@ Example: [b70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?enabled:bool ->
+    match_:string ->
+    name:string ->
+    precedence:int ->
+    subnet_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -126,6 +151,17 @@ Example: [b70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?enabled:bool ->
+    ?match_:string ->
+    ?name:string ->
+    ?precedence:int ->
+    ?subnet_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -139,6 +175,9 @@ Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

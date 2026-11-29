@@ -15,6 +15,8 @@ module Facility_info = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ~name () = { address; name }
 end
 
 module Slot_info = struct
@@ -49,6 +51,9 @@ module Slot_info = struct
     |> Jsont.Object.mem "speed" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.speed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account ?ccr_device_name ~facility ~id ~occupied ~site ~speed () =
+    { account; ccr_device_name; facility; id; occupied; site; speed }
 end
 
 module Slot_list = struct
@@ -64,6 +69,8 @@ module Slot_list = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~items ?next () = { items; next }
 end
 
 let list ~account_id ?address_contains ?site ?speed ?occupied ?cursor ?limit ()
@@ -90,7 +97,7 @@ let list ~account_id ?address_contains ?site ?speed ?occupied ?cursor ?limit ()
          ])
     ~response:(Cloudflare_runtime.Json Slot_list.jsont) ()
 
-let get ~slot ~account_id () =
+let get ~account_id ~slot () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

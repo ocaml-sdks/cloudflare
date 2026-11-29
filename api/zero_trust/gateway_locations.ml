@@ -10,6 +10,8 @@ module Ip_network = struct
     |> Jsont.Object.mem "network" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.network)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~network () = { network }
 end
 
 module Doh_endpoint = struct
@@ -33,6 +35,9 @@ module Doh_endpoint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?networks ?require_token () =
+    { enabled; networks; require_token }
 end
 
 module Dot_endpoint = struct
@@ -49,6 +54,8 @@ module Dot_endpoint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?networks () = { enabled; networks }
 end
 
 module Ipv4_endpoint = struct
@@ -60,6 +67,8 @@ module Ipv4_endpoint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Ipv6_network = struct
@@ -70,6 +79,8 @@ module Ipv6_network = struct
     |> Jsont.Object.mem "network" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.network)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~network () = { network }
 end
 
 module Ipv6_endpoint = struct
@@ -86,6 +97,8 @@ module Ipv6_endpoint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?networks () = { enabled; networks }
 end
 
 module Endpoints = struct
@@ -104,6 +117,8 @@ module Endpoints = struct
     |> Jsont.Object.mem "ipv4" Ipv4_endpoint.jsont ~enc:(fun (r : t) -> r.ipv4)
     |> Jsont.Object.mem "ipv6" Ipv6_endpoint.jsont ~enc:(fun (r : t) -> r.ipv6)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~doh ~dot ~ipv4 ~ipv6 () = { doh; dot; ipv4; ipv6 }
 end
 
 module Max_ttl_mode = struct
@@ -135,6 +150,8 @@ module Max_ttl = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl_secs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~mode ?ttl_secs () = { mode; ttl_secs }
 end
 
 module Ipv4_network = struct
@@ -145,6 +162,8 @@ module Ipv4_network = struct
     |> Jsont.Object.mem "network" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.network)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~network () = { network }
 end
 
 module Locations = struct
@@ -256,6 +275,29 @@ module Locations = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_default ?created_at ?dns64_enabled ?dns_destination_ips_id
+      ?dns_destination_ipv6_block_id ?doh_subdomain ?ecs_support ?endpoints ?id
+      ?ip ?ipv4_destination ?ipv4_destination_backup ?max_ttl ?name ?networks
+      ?updated_at () =
+    {
+      client_default;
+      created_at;
+      dns64_enabled;
+      dns_destination_ips_id;
+      dns_destination_ipv6_block_id;
+      doh_subdomain;
+      ecs_support;
+      endpoints;
+      id;
+      ip;
+      ipv4_destination;
+      ipv4_destination_backup;
+      max_ttl;
+      name;
+      networks;
+      updated_at;
+    }
 end
 
 module List_order_by = struct
@@ -346,7 +388,22 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_default ?dns64_enabled ?dns_destination_ips_id ?ecs_support
+      ?endpoints ?max_ttl ~name ?networks () =
+    {
+      client_default;
+      dns64_enabled;
+      dns_destination_ips_id;
+      ecs_support;
+      endpoints;
+      max_ttl;
+      name;
+      networks;
+    }
 end
+
+module Update_body = Create_body
 
 let list ~account_id ?filter ?search ?order_by ?direction () =
   Cloudflare_runtime.make ~meth:`GET
@@ -391,7 +448,7 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Locations.jsont))
     ()
 
-let get ~location_id ~account_id () =
+let get ~account_id ~location_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -405,7 +462,7 @@ let get ~location_id ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Locations.jsont))
     ()
 
-let update ~location_id ~account_id ~body () =
+let update ~account_id ~location_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -415,12 +472,12 @@ let update ~location_id ~account_id ~body () =
            "/gateway/locations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id location_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Locations.jsont))
     ()
 
-let delete ~location_id ~account_id () =
+let delete ~account_id ~location_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

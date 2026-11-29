@@ -52,6 +52,16 @@ Example: [ent]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?email:string ->
+    ?email_state:Csam_scanner_value_email_state.t ->
+    ?enabled:bool ->
+    ?sources:bool Cloudflare_runtime.String_map.t ->
+    ?zone_plan:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** CSAM Scanner configuration for a zone. *)
@@ -73,6 +83,15 @@ Example: [csam_scanner]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?editable:bool ->
+    ?id:string ->
+    ?modified_on:string ->
+    ?value:Csam_scanner_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Writable CSAM Scanner feature configuration values. *)
@@ -98,6 +117,15 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?email:string ->
+    ?enabled:bool ->
+    ?resend_email:bool ->
+    ?sources:bool Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for updating CSAM Scanner configuration. *)
@@ -113,6 +141,10 @@ Example: [csam_scanner]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string -> ?value:Csam_scanner_third_party_update_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

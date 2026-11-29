@@ -36,6 +36,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Automatic_https_rewrites_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Browser Cache TTL *)
@@ -50,6 +53,9 @@ module Browser_cache_ttl : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of Browser Integrity Check. *)
@@ -80,6 +86,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Browser_check_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Bypass Cache on Cookie *)
@@ -93,6 +102,9 @@ Example: [bypass=.*|PHPSESSID=.*]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of Cache By Device Type. *)
@@ -123,6 +135,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Cache_by_device_type_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of Cache Deception Armor. *)
@@ -153,6 +168,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Cache_deception_armor_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controls which cookies appear in the Cache Key. *)
@@ -170,6 +188,9 @@ module Cache_key_fields_value_cookie : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?check_presence:string list -> ?include_:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controls which headers go into the Cache Key. Exactly one of [include] or [exclude] is expected. *)
@@ -190,6 +211,14 @@ module Cache_key_fields_value_header : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?check_presence:string list ->
+    ?exclude:string list ->
+    ?include_:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Determines which host header to include in the Cache Key. *)
@@ -201,6 +230,9 @@ module Cache_key_fields_value_host : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?resolved:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [exclude] member of {!Cache_key_fields_value_query_string.t}. *)
@@ -234,6 +266,13 @@ module Cache_key_fields_value_query_string : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?exclude:Cache_key_fields_value_query_string_exclude.t ->
+    ?include_:Cache_key_fields_value_query_string_include.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Feature fields to add features about the end-user (client) into the Cache Key. *)
@@ -249,6 +288,9 @@ module Cache_key_fields_value_user : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?device_type:bool -> ?geo:bool -> ?lang:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Cache_key_fields.t}. *)
@@ -268,6 +310,16 @@ module Cache_key_fields_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cookie:Cache_key_fields_value_cookie.t ->
+    ?header:Cache_key_fields_value_header.t ->
+    ?host:Cache_key_fields_value_host.t ->
+    ?query_string:Cache_key_fields_value_query_string.t ->
+    ?user:Cache_key_fields_value_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Custom Cache Key *)
@@ -276,6 +328,9 @@ module Cache_key_fields : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Cache_key_fields_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {ul
@@ -319,6 +374,9 @@ Example: [bypass]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Cache_level_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Cache on Cookie *)
@@ -332,6 +390,9 @@ Example: [bypass=.*|PHPSESSID=.*]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [no-store] (equivalent to -1), [no-cache] (equivalent to 0) *)
@@ -389,6 +450,12 @@ module Cache_ttl_by_status : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?value:Cache_ttl_by_status_value_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Edge Cache TTL *)
@@ -397,6 +464,9 @@ module Edge_cache_ttl : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of Email Obfuscation. *)
@@ -427,6 +497,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Email_obfuscation_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of Origin Cache Control. *)
@@ -457,6 +530,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Explicit_cache_control_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Forwarding_url.t}. *)
@@ -474,6 +550,9 @@ Example: [http://www.example.com/somewhere/$1/astring/$2/anotherstring/$3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?status_code:int -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Forwarding URL *)
@@ -482,6 +561,9 @@ module Forwarding_url : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Forwarding_url_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Host Header Override *)
@@ -495,6 +577,9 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of adding the IP Geolocation Header. *)
@@ -525,6 +610,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Ip_geolocation_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of Mirage. *)
@@ -554,6 +642,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Mirage_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of Opportunistic Encryption. *)
@@ -584,6 +675,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Opportunistic_encryption_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of Origin Error Page Passthru. *)
@@ -614,6 +708,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Origin_error_page_pass_thru_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The level of Polish you want applied to your origin. *)
@@ -645,6 +742,9 @@ Example: [lossless]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Polish_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Resolve Override *)
@@ -658,6 +758,9 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of Respect Strong ETags *)
@@ -688,6 +791,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Respect_strong_etag_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of Response Buffering *)
@@ -718,6 +824,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Response_buffering_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of Rocket Loader *)
@@ -748,6 +857,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Rocket_loader_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Security_level.t}. *)
@@ -779,6 +891,9 @@ module Security_level : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Security_level_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of Query String Sort *)
@@ -809,6 +924,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Sort_query_string_for_cache_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The encryption mode that Cloudflare uses to connect to your origin server. *)
@@ -842,6 +960,9 @@ Example: [full]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Ssl_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of True Client IP Header. *)
@@ -872,6 +993,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:True_client_ip_header_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of WAF managed rules (previous version). *)
@@ -902,6 +1026,9 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:Waf_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [actions] member of {!Page_rule.t}. *)
@@ -949,6 +1076,9 @@ module Actions_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of the Page Rule. *)
@@ -1001,6 +1131,9 @@ Example: [*example.com/images/*]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : operator:Target_constraint_operator.t -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A request condition target. *)
@@ -1018,6 +1151,9 @@ module Target : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : constraint_:Target_constraint.t -> target:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -1055,6 +1191,18 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:Actions_item.t list ->
+    ?created_on:string ->
+    id:string ->
+    ?modified_on:string ->
+    priority:int ->
+    status:Status.t ->
+    targets:Target.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The field used to sort returned Page Rules. *)
@@ -1149,7 +1297,19 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:Actions_item.t list ->
+    ?priority:int ->
+    ?status:Status.t ->
+    targets:Target.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
 
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
@@ -1175,6 +1335,15 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?actions:Actions_item.t list ->
+    ?priority:int ->
+    ?status:Status.t ->
+    ?targets:Target.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -1188,6 +1357,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -1236,8 +1408,8 @@ Creates a new Page Rule.
 @param zone_id Identifier. *)
 
 val get :
-  pagerule_id:string ->
   zone_id:string ->
+  pagerule_id:string ->
   unit ->
   Page_rule.t Cloudflare_runtime.op
 (** Get a Page Rule.
@@ -1248,14 +1420,14 @@ Fetches the details of a Page Rule.
 
 {b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Zone Security Insights Partner Assets Read, Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Registrar Sandbox Domains Read, Registrar Sandbox Domains Admin, Precursor Write, Precursor Read, Account Abuse Protection PII Read, Registrar Domains Admin, Zone Security Center Insights Write, Zone Security Center Insights Read, Access: Policies Write, Access: Policies Read, Access: Apps Write, Access: Apps Revoke, Access: Apps Read, Registrar Domains Read, Trust and Safety Write, Trust and Safety Read, Zero Trust: PII Read, Zaraz Edit, Zaraz Read, Zaraz Admin, Access: Apps and Policies Revoke, Access: Apps and Policies Write, Access: Apps and Policies Read, Access: Apps and Policies Revoke, Access: Mutual TLS Certificates Write, Access: Organizations, Identity Providers, and Groups Write, Zone Settings Write, Zone Settings Read, Zone Read, DNS Read, Workers Scripts Write, Workers Scripts Read, Zone Write, Workers Routes Write, Workers Routes Read, Stream Write, Stream Read, SSL and Certificates Write, SSL and Certificates Read, Logs Write, Logs Read, Cache Purge, Page Rules Write, Page Rules Read, Load Balancers Write, Load Balancers Read, Firewall Services Write, Firewall Services Read, DNS Write, Apps Write, Analytics Read, Access: Apps and Policies Write, Access: Apps and Policies Read.
 
-@param pagerule_id Identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param pagerule_id Identifier. *)
 
 val update :
-  pagerule_id:string ->
   zone_id:string ->
-  body:Create_body.t ->
+  pagerule_id:string ->
+  body:Update_body.t ->
   unit ->
   Page_rule.t Cloudflare_runtime.op
 (** Update a Page Rule.
@@ -1266,13 +1438,13 @@ Replaces the configuration of an existing Page Rule. The configuration of the up
 
 {b Accepted API token permissions} (at least one required){b :} Zone Write, Page Rules Write.
 
-@param pagerule_id Identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param pagerule_id Identifier. *)
 
 val edit :
-  pagerule_id:string ->
   zone_id:string ->
+  pagerule_id:string ->
   body:Edit_body.t ->
   unit ->
   Page_rule.t Cloudflare_runtime.op
@@ -1284,13 +1456,13 @@ Updates one or more fields of an existing Page Rule.
 
 {b Accepted API token permissions} (at least one required){b :} Zone Write, Page Rules Write.
 
-@param pagerule_id Identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param pagerule_id Identifier. *)
 
 val delete :
-  pagerule_id:string ->
   zone_id:string ->
+  pagerule_id:string ->
   unit ->
   Delete_result.t option Cloudflare_runtime.op
 (** Delete a Page Rule.
@@ -1301,9 +1473,9 @@ Deletes an existing Page Rule.
 
 {b Accepted API token permissions} (at least one required){b :} Zone Write, Page Rules Write.
 
-@param pagerule_id Identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param pagerule_id Identifier. *)
 
 (** {1 Subgroups} *)
 

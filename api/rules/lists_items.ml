@@ -20,6 +20,8 @@ module List_item_ip_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~ip ?comment () = { ip; comment }
 end
 
 module Item_redirect = struct
@@ -75,6 +77,18 @@ module Item_redirect = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.target_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?include_subdomains ?preserve_path_suffix ?preserve_query_string
+      ~source_url ?status_code ?subpath_matching ~target_url () =
+    {
+      include_subdomains;
+      preserve_path_suffix;
+      preserve_query_string;
+      source_url;
+      status_code;
+      subpath_matching;
+      target_url;
+    }
 end
 
 module List_item_redirect_comment = struct
@@ -89,6 +103,8 @@ module List_item_redirect_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~redirect ?comment () = { redirect; comment }
 end
 
 module Item_hostname = struct
@@ -105,6 +121,9 @@ module Item_hostname = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.url_hostname)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?exclude_exact_hostname ~url_hostname () =
+    { exclude_exact_hostname; url_hostname }
 end
 
 module List_item_hostname_comment = struct
@@ -119,6 +138,8 @@ module List_item_hostname_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hostname ?comment () = { hostname; comment }
 end
 
 module List_item_asn_comment = struct
@@ -133,6 +154,8 @@ module List_item_asn_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ?comment () = { asn; comment }
 end
 
 module Items_update_request_collection_item = struct
@@ -182,6 +205,9 @@ module Items_update_request_collection_item = struct
     Jsont.map ~kind:"Items_update_request_collection_item" ~dec ~enc Jsont.json
 end
 
+module Create_result = List_result
+module Update_result = List_result
+
 module Delete_body_items_item = struct
   type t = { id : string }
 
@@ -190,6 +216,8 @@ module Delete_body_items_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Delete_body = struct
@@ -202,9 +230,14 @@ module Delete_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?items () = { items }
 end
 
-let list ~list_id ~account_id ?cursor ?per_page ?search () =
+module Delete_result = List_result
+module Get_result = List_result
+
+let list ~account_id ~list_id ?cursor ?per_page ?search () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -227,7 +260,7 @@ let list ~list_id ~account_id ?cursor ?per_page ?search () =
          (Cloudflare_runtime.result_jsont List_result.jsont))
     ()
 
-let create ~list_id ~account_id ~body () =
+let create ~account_id ~list_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -243,10 +276,10 @@ let create ~list_id ~account_id ~body () =
          (Jsont.list Items_update_request_collection_item.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_result.jsont))
+         (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let update ~list_id ~account_id ~body () =
+let update ~account_id ~list_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -262,10 +295,10 @@ let update ~list_id ~account_id ~body () =
          (Jsont.list Items_update_request_collection_item.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
-let delete ~list_id ~account_id ~body () =
+let delete ~account_id ~list_id ~body () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -279,10 +312,10 @@ let delete ~list_id ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Delete_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
-let get ~item_id ~list_id ~account_id () =
+let get ~account_id ~list_id ~item_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -296,5 +329,5 @@ let get ~item_id ~list_id ~account_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()

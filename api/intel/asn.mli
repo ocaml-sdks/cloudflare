@@ -12,7 +12,7 @@
 
     Each function describes a request; run it with a transport. *)
 
-val get : asn:int -> account_id:string -> unit -> int Cloudflare_runtime.op
+val get : account_id:string -> asn:int -> unit -> int Cloudflare_runtime.op
 (** Get ASN Overview.
 
 Gets an overview of the Autonomous System Number (ASN) and a list of subnets for it.

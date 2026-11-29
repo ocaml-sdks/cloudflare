@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Automatic_platform_optimization_value_2 = struct
+module Automatic_platform_optimization_value_with_cf = struct
   type t = {
     cache_by_device_type : bool option;
     cf : bool;
@@ -14,7 +14,7 @@ module Automatic_platform_optimization_value_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Automatic_platform_optimization_value_2"
+    Jsont.Object.map ~kind:"Automatic_platform_optimization_value_with_cf"
       (fun
         cache_by_device_type cf enabled hostnames recheck wordpress wp_plugin ->
         {
@@ -47,13 +47,24 @@ module Automatic_platform_optimization_value_2 = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.wp_plugin)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache_by_device_type ~cf ~enabled ?hostnames ?recheck ~wordpress
+      ~wp_plugin () =
+    {
+      cache_by_device_type;
+      cf;
+      enabled;
+      hostnames;
+      recheck;
+      wordpress;
+      wp_plugin;
+    }
 end
 
 module Automatic_platform_optimization_value = struct
   type t =
     | String of string
-    | Automatic_platform_optimization_value_2 of
-        Automatic_platform_optimization_value_2.t
+    | With_cf of Automatic_platform_optimization_value_with_cf.t
     | Other of Jsont.json
 
   let jsont =
@@ -76,15 +87,15 @@ module Automatic_platform_optimization_value = struct
                    "wp_plugin";
                  ],
                  [ "cf"; "enabled"; "wordpress"; "wp_plugin" ] ))
-            Automatic_platform_optimization_value_2.jsont
-            (fun x -> Automatic_platform_optimization_value_2 x);
+            Automatic_platform_optimization_value_with_cf.jsont
+            (fun x -> With_cf x);
         ]
     in
     let enc = function
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Automatic_platform_optimization_value_2 x ->
+      | With_cf x ->
           Cloudflare_runtime.Untagged.encode
-            Automatic_platform_optimization_value_2.jsont x
+            Automatic_platform_optimization_value_with_cf.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Automatic_platform_optimization_value" ~dec ~enc Jsont.json
@@ -116,9 +127,13 @@ module Automatic_platform_optimization_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?editable ?id ?modified_on ?value () =
+    { editable; id; modified_on; value }
 end
 
-module Automatic_platform_optimization_patch_value_2 = struct
+module Automatic_platform_optimization_patch_value_with_cache_by_device_type =
+struct
   type t = {
     cache_by_device_type : bool option;
     cf : bool option;
@@ -130,7 +145,9 @@ module Automatic_platform_optimization_patch_value_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Automatic_platform_optimization_patch_value_2"
+    Jsont.Object.map
+      ~kind:
+        "Automatic_platform_optimization_patch_value_with_cache_by_device_type"
       (fun
         cache_by_device_type cf enabled hostnames recheck wordpress wp_plugin ->
         {
@@ -165,13 +182,25 @@ module Automatic_platform_optimization_patch_value_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wp_plugin)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache_by_device_type ?cf ?enabled ?hostnames ?recheck ?wordpress
+      ?wp_plugin () =
+    {
+      cache_by_device_type;
+      cf;
+      enabled;
+      hostnames;
+      recheck;
+      wordpress;
+      wp_plugin;
+    }
 end
 
 module Automatic_platform_optimization_patch_value = struct
   type t =
     | String of string
-    | Automatic_platform_optimization_patch_value_2 of
-        Automatic_platform_optimization_patch_value_2.t
+    | With_cache_by_device_type of
+        Automatic_platform_optimization_patch_value_with_cache_by_device_type.t
     | Other of Jsont.json
 
   let jsont =
@@ -194,15 +223,17 @@ module Automatic_platform_optimization_patch_value = struct
                    "wp_plugin";
                  ],
                  [] ))
-            Automatic_platform_optimization_patch_value_2.jsont
-            (fun x -> Automatic_platform_optimization_patch_value_2 x);
+            Automatic_platform_optimization_patch_value_with_cache_by_device_type
+            .jsont
+            (fun x -> With_cache_by_device_type x);
         ]
     in
     let enc = function
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Automatic_platform_optimization_patch_value_2 x ->
+      | With_cache_by_device_type x ->
           Cloudflare_runtime.Untagged.encode
-            Automatic_platform_optimization_patch_value_2.jsont x
+            Automatic_platform_optimization_patch_value_with_cache_by_device_type
+            .jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Automatic_platform_optimization_patch_value" ~dec ~enc
@@ -218,6 +249,8 @@ module Edit_body = struct
          Automatic_platform_optimization_patch_value.jsont ~enc:(fun (r : t) ->
            r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 let get ~zone_id () =

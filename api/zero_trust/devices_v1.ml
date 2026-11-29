@@ -42,6 +42,8 @@ module User = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?email ?id ?name () = { email; id; name }
 end
 
 module Devices = struct
@@ -175,6 +177,32 @@ module Devices = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?deleted ?device_type ?id ?ip ?key ?last_seen ?mac_address
+      ?manufacturer ?model ?name ?os_distro_name ?os_distro_revision ?os_version
+      ?os_version_extra ?revoked_at ?serial_number ?updated ?user ?version () =
+    {
+      created;
+      deleted;
+      device_type;
+      id;
+      ip;
+      key;
+      last_seen;
+      mac_address;
+      manufacturer;
+      model;
+      name;
+      os_distro_name;
+      os_distro_revision;
+      os_version;
+      os_version_extra;
+      revoked_at;
+      serial_number;
+      updated;
+      user;
+      version;
+    }
 end
 
 module Revoke_result = struct
@@ -199,6 +227,8 @@ module Revoke_result = struct
     Jsont.map ~kind:"Revoke_result" ~dec ~enc Jsont.json
 end
 
+module Unrevoke_result = Revoke_result
+
 module Account = struct
   type t = {
     account_type : string option;
@@ -219,6 +249,8 @@ module Account = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_type ?id ?name () = { account_type; id; name }
 end
 
 module Device = struct
@@ -346,6 +378,31 @@ module Device = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account ?created ?deleted ?device_type ?gateway_device_id ?id ?ip
+      ?key ?key_type ?last_seen ?mac_address ?model ?name ?os_version
+      ?serial_number ?tunnel_type ?updated ?user ?version () =
+    {
+      account;
+      created;
+      deleted;
+      device_type;
+      gateway_device_id;
+      id;
+      ip;
+      key;
+      key_type;
+      last_seen;
+      mac_address;
+      model;
+      name;
+      os_version;
+      serial_number;
+      tunnel_type;
+      updated;
+      user;
+      version;
+    }
 end
 
 let list ~account_id () =
@@ -396,10 +453,10 @@ let unrevoke ~account_id ~body () =
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Revoke_result.jsont)))
+            (Jsont.option Unrevoke_result.jsont)))
     ()
 
-let get ~device_id ~account_id () =
+let get ~account_id ~device_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

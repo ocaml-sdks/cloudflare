@@ -11,6 +11,8 @@ module Query_preview = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.custom_html)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~custom_html () = { custom_html }
 end
 
 module Preview_result = struct
@@ -22,6 +24,8 @@ module Preview_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.preview_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?preview_url () = { preview_url }
 end
 
 let preview ~zone_id ~body () =

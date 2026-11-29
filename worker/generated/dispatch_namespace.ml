@@ -15,6 +15,8 @@ module Dynamic_dispatch_limits = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sub_requests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cpu_ms ?sub_requests () = { cpu_ms; sub_requests }
 end
 
 module Dynamic_dispatch_options = struct
@@ -34,6 +36,8 @@ module Dynamic_dispatch_options = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.outbound)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?limits ?outbound () = { limits; outbound }
 end
 
 type t = Js_of_ocaml.Js.Unsafe.any

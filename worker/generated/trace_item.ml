@@ -11,6 +11,8 @@ module Alarm_event_info = struct
     |> Jsont.Object.mem "scheduledTime" Jsont.json ~enc:(fun (r : t) ->
         r.scheduled_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~scheduled_time () = { scheduled_time }
 end
 
 module Connect_event_info = struct
@@ -38,6 +40,8 @@ module Email_event_info = struct
     |> Jsont.Object.mem "rawSize" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.raw_size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~mail_from ~rcpt_to ~raw_size () = { mail_from; rcpt_to; raw_size }
 end
 
 module Fetch_event_info_response = struct
@@ -49,6 +53,8 @@ module Fetch_event_info_response = struct
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status () = { status }
 end
 
 module Fetch_event_info = struct
@@ -66,6 +72,8 @@ module Fetch_event_info = struct
          ~enc:(fun (r : t) -> r.response)
     |> Jsont.Object.mem "request" Jsont.json ~enc:(fun (r : t) -> r.request)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?response ~request () = { response; request }
 end
 
 module Hibernatable_web_socket_event_info_close = struct
@@ -83,6 +91,9 @@ module Hibernatable_web_socket_event_info_close = struct
     |> Jsont.Object.mem "wasClean" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.was_clean)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~web_socket_event_type ~code ~was_clean () =
+    { web_socket_event_type; code; was_clean }
 end
 
 module Hibernatable_web_socket_event_info_error = struct
@@ -95,6 +106,8 @@ module Hibernatable_web_socket_event_info_error = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.web_socket_event_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~web_socket_event_type () = { web_socket_event_type }
 end
 
 module Hibernatable_web_socket_event_info_message = struct
@@ -107,6 +120,8 @@ module Hibernatable_web_socket_event_info_message = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.web_socket_event_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~web_socket_event_type () = { web_socket_event_type }
 end
 
 module Hibernatable_web_socket_event_info_get_web_socket_event = struct
@@ -171,6 +186,8 @@ module Hibernatable_web_socket_event_info = struct
          Hibernatable_web_socket_event_info_get_web_socket_event.jsont
          ~enc:(fun (r : t) -> r.get_web_socket_event)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~get_web_socket_event () = { get_web_socket_event }
 end
 
 module Js_rpc_event_info = struct
@@ -182,6 +199,8 @@ module Js_rpc_event_info = struct
     |> Jsont.Object.mem "rpcMethod" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.rpc_method)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~rpc_method () = { rpc_method }
 end
 
 module On_hibernate_event_info = struct
@@ -191,6 +210,8 @@ module On_hibernate_event_info = struct
     Jsont.Object.map ~kind:"On_hibernate_event_info" (fun reason -> { reason })
     |> Jsont.Object.mem "reason" Jsont.json ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~reason () = { reason }
 end
 
 module Queue_event_info = struct
@@ -204,6 +225,8 @@ module Queue_event_info = struct
     |> Jsont.Object.mem "batchSize" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.batch_size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~queue ~batch_size () = { queue; batch_size }
 end
 
 module Scheduled_event_info = struct
@@ -218,6 +241,8 @@ module Scheduled_event_info = struct
     |> Jsont.Object.mem "cron" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.cron)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~scheduled_time ~cron () = { scheduled_time; cron }
 end
 
 module Tail_event_info_tail_item = struct
@@ -229,6 +254,8 @@ module Tail_event_info_tail_item = struct
     |> Jsont.Object.mem "scriptName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.script_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?script_name () = { script_name }
 end
 
 module Tail_event_info = struct
@@ -243,6 +270,8 @@ module Tail_event_info = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.consumed_events)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~consumed_events () = { consumed_events }
 end
 
 module Trace_item_event = struct
@@ -361,6 +390,8 @@ module Trace_log_error_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stack)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~message ?stack () = { name; message; stack }
 end
 
 module Trace_log = struct
@@ -385,6 +416,9 @@ module Trace_log = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_info)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~level ~message ?error_info () =
+    { timestamp; level; message; error_info }
 end
 
 module Trace_exception = struct
@@ -408,6 +442,9 @@ module Trace_exception = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stack)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~message ~name ?stack () =
+    { timestamp; message; name; stack }
 end
 
 module Trace_diagnostic_channel_event = struct
@@ -422,6 +459,8 @@ module Trace_diagnostic_channel_event = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.channel)
     |> Jsont.Object.mem "message" Jsont.json ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamp ~channel ~message () = { timestamp; channel; message }
 end
 
 module Script_version = struct
@@ -440,6 +479,8 @@ module Script_version = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?tag ?message () = { id; tag; message }
 end
 
 module Trace_item_tail_attributes_value = struct
@@ -484,6 +525,8 @@ module Trace_preview_info = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~slug ~name () = { id; slug; name }
 end
 
 type t = Js_of_ocaml.Js.Unsafe.any

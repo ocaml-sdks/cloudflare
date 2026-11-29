@@ -67,6 +67,16 @@ Example: [NS]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    ?name:string ->
+    ?priority:float ->
+    ?ttl:float ->
+    ?type_:Dns_record_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Error code identifying the type of issue. [dkim.conflict] is reported whenever 2+ TXT records exist at the DKIM selector, even if one matches the canonical Cloudflare content — multi-record DKIM can permerror at recipient verification regardless of which entry is correct. [domainkey.delegated] indicates that [_domainkey.<subdomain>] has NS records in the Cloudflare zone, creating a zone cut that shadows the DKIM TXT record we publish; the customer must remove the NS delegation for DKIM to verify. [dmarc.incompatible] indicates that a wildcard sending row no longer satisfies its DMARC safety requirements, such as relaxed alignment, a valid governing policy, and the organizational-domain constraint. The customer must correct the zone or policy configuration manually; DNS Fix cannot resolve this error. [sending_subdomain.conflict] is reported by preview when an enabled explicit or wildcard sending row would give some senders a different signing identity. *)
@@ -117,6 +127,16 @@ Example: [*.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    code:Sending_subdomain_config_error_code.t ->
+    ?conflicting_subdomain:string ->
+    ?existing:Dns_record.t ->
+    ?missing:Dns_record.t ->
+    ?multiple:Dns_record.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregated DNS state for the subdomain. [unlocked] means desired records exist with correct content but at least one has had its email_routing/read_only lock cleared. *)
@@ -151,15 +171,26 @@ module Fix_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?errors:Sending_subdomain_config_error.t list ->
+    ?records:Dns_record.t list ->
+    ?status:Fix_result_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Status_result = Fix_result
+(** Response of {!val-status}. *)
 
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val get :
-  subdomain_id:string ->
   zone_id:string ->
+  subdomain_id:string ->
   unit ->
   Dns_record.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Get sending subdomain DNS records.
@@ -172,13 +203,13 @@ Returns the expected DNS records for a sending subdomain.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param subdomain_id Sending subdomain identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param subdomain_id Sending subdomain identifier. *)
 
 val fix :
-  subdomain_id:string ->
   zone_id:string ->
+  subdomain_id:string ->
   unit ->
   Fix_result.t Cloudflare_runtime.op
 (** Fix sending subdomain DNS records.
@@ -191,15 +222,15 @@ Idempotently re-applies the sending DNS records (creates missing records, re-app
 
 {b Plans:} business, enterprise, free, pro.
 
-@param subdomain_id Sending subdomain identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param subdomain_id Sending subdomain identifier. *)
 
 val status :
-  subdomain_id:string ->
   zone_id:string ->
+  subdomain_id:string ->
   unit ->
-  Fix_result.t Cloudflare_runtime.op
+  Status_result.t Cloudflare_runtime.op
 (** Get sending subdomain DNS status.
 
 Returns the desired DNS records for a sending subdomain along with a live diff against actual DNS state. Use this to detect missing, unlocked, foreign, or multi-record conflicts before deciding whether to call the fix endpoint. For wildcard sending rows, each call also rechecks the governing organizational-domain DMARC policy and reports policy drift that DNS Fix cannot repair.
@@ -210,6 +241,6 @@ Returns the desired DNS records for a sending subdomain along with a live diff a
 
 {b Plans:} business, enterprise, free, pro.
 
-@param subdomain_id Sending subdomain identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param subdomain_id Sending subdomain identifier. *)

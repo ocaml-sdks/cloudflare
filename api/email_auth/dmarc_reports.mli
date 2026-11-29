@@ -54,6 +54,20 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?created_at:string ->
+    ?domain:string ->
+    ?ips:string list ->
+    ?modified:string ->
+    ?modified_at:string ->
+    ?name:string ->
+    ?slug:string ->
+    ?tag:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Summary of a single DNS record *)
@@ -92,6 +106,17 @@ Example: [TXT]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    ?id:string ->
+    ?name:string ->
+    ?resolved:string list ->
+    ?ttl:int ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A DMARC TXT record that a recursive lookup of _dmarc.\{zone\} returned. Such a record usually lives in another zone outside this account's control, so this schema omits the DNS record ID. The API therefore treats such a record as read-only. *)
@@ -109,6 +134,9 @@ Example: [_dmarc.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?content:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Live DNS records for the zone, grouped by type *)
@@ -132,6 +160,19 @@ module Zone_dns_records : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bimi_records:Dns_record_info.t list ->
+    ?cname_dkim_records:Dns_record_info.t list ->
+    ?cname_dmarc_records:Dns_record_info.t list ->
+    ?cname_spf_records:Dns_record_info.t list ->
+    ?dkim_records:Dns_record_info.t list ->
+    ?dmarc_records:Dns_record_info.t list ->
+    ?resolved_dmarc_records:Resolved_dmarc_record.t list ->
+    ?spf_records:Dns_record_info.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.\{zone\} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.\{zone\} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all. *)
@@ -209,6 +250,23 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?approved_sources:Approved_source_response.t list ->
+    ?created:string ->
+    ?created_at:string ->
+    ?enabled:bool ->
+    ?modified:string ->
+    ?modified_at:string ->
+    ?records:Zone_dns_records.t ->
+    ?rua_prefix:string ->
+    ?skip_wizard:bool ->
+    ?status:Dmarc_status.t ->
+    ?tag:string ->
+    ?zone_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for PATCH /dmarc-reports *)
@@ -226,6 +284,9 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> ?skip_wizard:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -23,6 +23,16 @@ module Applications_review_status_response_content : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?approved_apps:int64 list ->
+    ?created_at:string ->
+    ?in_review_apps:int64 list ->
+    ?unapproved_apps:int64 list ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -38,6 +48,14 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    approved_apps:int64 list ->
+    in_review_apps:int64 list ->
+    unapproved_apps:int64 list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

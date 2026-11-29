@@ -15,6 +15,8 @@ module Get_result_by_month_value_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?disposition ?total () = { disposition; total }
 end
 
 module Get_result = struct
@@ -33,6 +35,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.by_month)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?by_month () = { by_month }
 end
 
 let get ~account_id () =

@@ -18,6 +18,9 @@ Example: [mail.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"sending_domain\"] in {!List_item_scope.t}."]
@@ -35,6 +38,9 @@ module List_item_scope : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -79,6 +85,19 @@ Example: [hard_bounce]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    email:string ->
+    ?expires_at:string ->
+    id:string ->
+    ?note:string ->
+    read_only:bool ->
+    reason:string ->
+    ?scope:List_item_scope.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filter to suppressions with this reason. *)
@@ -128,6 +147,9 @@ Example: [mail.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"sending_domain\"] in {!Create_body_scope.t}."]
@@ -144,6 +166,9 @@ module Create_body_scope : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Where the suppression applies. Omit for [{ \"type\": \"account\" }], which \
@@ -175,6 +200,15 @@ Example: [Imported from CRM]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    email:string ->
+    ?expires_at:string ->
+    ?note:string ->
+    ?scope:Create_body_scope.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -195,6 +229,9 @@ Example: [396a5436-d4b0-42a6-b3fc-48e8fa522321]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> ?scope:List_item_scope.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [items] member of {!Import_body.t}. *)
@@ -223,6 +260,15 @@ Example: [Imported from CRM]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    email:string ->
+    ?expires_at:string ->
+    ?note:string ->
+    ?scope:Create_body_scope.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-import}. *)
@@ -234,6 +280,9 @@ module Import_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : items:Import_body_items_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Outcome for this item. *)
@@ -289,6 +338,17 @@ Example: [processed]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?email:string ->
+    ?error:string ->
+    ?id:string ->
+    index:int ->
+    ?scope:List_item_scope.t ->
+    status:Import_result_items_item_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-import}. *)
@@ -324,6 +384,18 @@ Example: [4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deduplicated:int ->
+    errors:int ->
+    invalid:int ->
+    items:Import_result_items_item.t list ->
+    processed:int ->
+    skipped:int ->
+    total:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -368,6 +440,19 @@ Example: [hard_bounce]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    email:string ->
+    ?expires_at:string ->
+    id:string ->
+    ?note:string ->
+    read_only:bool ->
+    reason:string ->
+    ?scope:List_item_scope.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -391,7 +476,17 @@ Example: [Customer re-confirmed opt-in]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?expires_at:string -> ?note:string -> ?scope:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
+
+module Delete_result = Create_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -484,7 +579,7 @@ val edit :
   suppression_id:string ->
   body:Edit_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Update account Email Sending suppression.
 
 Updates expiry or advisory note fields. Scope cannot be changed.
@@ -499,7 +594,7 @@ val delete :
   account_id:string ->
   suppression_id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Delete_result.t Cloudflare_runtime.op
 (** Delete account Email Sending suppression.
 
 Deletes the suppression and its note, allowing future delivery attempts to the address.

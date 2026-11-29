@@ -45,6 +45,8 @@ module Webhook_headers_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?key ?value () = { key; value }
 end
 
 module Webhook_status = struct
@@ -125,6 +127,20 @@ module Webhook = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~authentication_type ?(created_at = "") ~destination_url ?headers
+      ?(id = "") ~label ~status ?(updated_at = "") ?(version = 0) () =
+    {
+      authentication_type;
+      created_at;
+      destination_url;
+      headers;
+      id;
+      label;
+      status;
+      updated_at;
+      version;
+    }
 end
 
 module Webhook_header_input = struct
@@ -139,6 +155,8 @@ module Webhook_header_input = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ?value () = { key; value }
 end
 
 module Create_webhook_request_status = struct
@@ -206,6 +224,17 @@ module Create_webhook_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~authentication_type ~destination_url ?headers ~label ?signing_secret
+      ?status () =
+    {
+      authentication_type;
+      destination_url;
+      headers;
+      label;
+      signing_secret;
+      status;
+    }
 end
 
 module Evaluate_new_webhook_request_authentication_type = struct
@@ -264,6 +293,9 @@ module Evaluate_new_webhook_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.signing_secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~authentication_type ~destination_url ?headers ?signing_secret () =
+    { authentication_type; destination_url; headers; signing_secret }
 end
 
 module Evaluate_new_webhook_response = struct
@@ -279,6 +311,8 @@ module Evaluate_new_webhook_response = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message ~status_code ~success () = { message; status_code; success }
 end
 
 module Update_webhook_request_status = struct
@@ -344,6 +378,17 @@ module Update_webhook_request = struct
     |> Jsont.Object.mem "status" Update_webhook_request_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~authentication_type ~destination_url ?headers ~label ?signing_secret
+      ~status () =
+    {
+      authentication_type;
+      destination_url;
+      headers;
+      label;
+      signing_secret;
+      status;
+    }
 end
 
 let list ~account_id () =

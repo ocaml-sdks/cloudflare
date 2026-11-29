@@ -39,6 +39,17 @@ Example: [021e1057c18547eca7b79f2516f06o7x]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_caching:bool ->
+    ?build_command:string ->
+    ?destination_dir:string ->
+    ?root_dir:string ->
+    ?web_analytics_tag:string ->
+    ?web_analytics_token:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Additional info about the trigger. *)
@@ -63,6 +74,15 @@ Example: [Update index.html]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    branch:string ->
+    commit_dirty:bool ->
+    commit_hash:string ->
+    commit_message:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** What caused the deployment. *)
@@ -96,6 +116,13 @@ Example: [ad_hoc]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    metadata:Deployment_deployment_trigger_metadata.t ->
+    type_:Deployment_deployment_trigger_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A plaintext environment variable. *)
@@ -104,6 +131,9 @@ module Plain_text_env_var : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An encrypted environment variable. *)
@@ -112,6 +142,9 @@ module Secret_text_env_var : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [env_vars] member of {!Deployment.t}. *)
@@ -127,6 +160,9 @@ module Env_vars_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of deploy. *)
@@ -209,6 +245,15 @@ Example: [success]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ended_on:string ->
+    name:Stage_name.t ->
+    ?started_on:string ->
+    status:Stage_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Why the deployment was skipped. *)
@@ -292,6 +337,24 @@ Example: [my-repo]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deployments_enabled:bool ->
+    owner:string ->
+    owner_id:string ->
+    path_excludes:string list ->
+    path_includes:string list ->
+    pr_comments_enabled:bool ->
+    preview_branch_excludes:string list ->
+    preview_branch_includes:string list ->
+    preview_deployment_setting:Source_config_preview_deployment_setting.t ->
+    production_branch:string ->
+    production_deployments_enabled:bool ->
+    repo_id:string ->
+    repo_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The source control management provider. *)
@@ -323,6 +386,9 @@ Example: [github]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : config:Source_config.t -> type_:Source_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -386,6 +452,29 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aliases:string list ->
+    build_config:Build_config.t ->
+    ?created_on:string ->
+    deployment_trigger:Deployment_deployment_trigger.t ->
+    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    environment:Deployment_environment.t ->
+    ?id:string ->
+    ?is_skipped:bool ->
+    latest_stage:Stage.t ->
+    ?modified_on:string ->
+    ?project_id:string ->
+    project_name:string ->
+    ?short_id:string ->
+    ?skip_reason:Deployment_skip_reason.t ->
+    source:Source.t ->
+    ?stages:Stage.t list ->
+    ?url:string ->
+    ?uses_functions:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Deployment environment to return. Valid values are [production] and [preview]. *)
@@ -497,6 +586,24 @@ Hash of the Wrangler configuration file used for this deployment. *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    ?headers:Cloudflare_runtime.Multipart.file ->
+    ?redirects:Cloudflare_runtime.Multipart.file ->
+    ?routes_json:Cloudflare_runtime.Multipart.file ->
+    ?worker_bundle:Cloudflare_runtime.Multipart.file ->
+    ?worker_js:Cloudflare_runtime.Multipart.file ->
+    ?branch:string ->
+    ?commit_dirty:Create_body_commit_dirty.t ->
+    ?commit_hash:string ->
+    ?commit_message:string ->
+    ?functions_filepath_routing_config_json:Cloudflare_runtime.Multipart.file ->
+    ?manifest:string ->
+    ?pages_build_output_dir:string ->
+    ?wrangler_config_hash:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -504,8 +611,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
   ?env:List_env.t ->
   ?page:int ->
   ?per_page:int ->
@@ -519,9 +626,9 @@ List the production or preview deployments for a Cloudflare Pages project.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Metadata Read, Pages Read, Pages Write.
 
-@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
-
 @param account_id Identifier.
+
+@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
 @param env Deployment environment to return. Valid values are [production] and [preview].
 
@@ -530,8 +637,8 @@ List the production or preview deployments for a Cloudflare Pages project.
 @param per_page Number of results to return per page. *)
 
 val create :
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
   body:Create_body.t ->
   unit ->
   Deployment.t Cloudflare_runtime.op
@@ -543,14 +650,14 @@ Create a Cloudflare Pages deployment from a Git branch or Direct Upload manifest
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. *)
 
 val get :
-  deployment_id:string ->
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
+  deployment_id:string ->
   unit ->
   Deployment.t Cloudflare_runtime.op
 (** Get a Pages deployment.
@@ -561,16 +668,16 @@ Retrieve the status and details of a Cloudflare Pages deployment.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Metadata Read, Pages Read, Pages Write.
 
-@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations.
+@param account_id Identifier.
 
 @param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
-@param account_id Identifier. *)
+@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations. *)
 
 val delete :
-  deployment_id:string ->
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
+  deployment_id:string ->
   ?force:bool ->
   unit ->
   unit Cloudflare_runtime.op
@@ -582,18 +689,18 @@ Remove a deployment from a Cloudflare Pages project.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations.
+@param account_id Identifier.
 
 @param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
-@param account_id Identifier.
+@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations.
 
 @param force Allow deletion when a non-production deployment has an active alias. *)
 
 val retry :
-  deployment_id:string ->
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
+  deployment_id:string ->
   unit ->
   Deployment.t Cloudflare_runtime.op
 (** Retry a Pages deployment.
@@ -604,16 +711,16 @@ Retry a previous Cloudflare Pages deployment.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations.
+@param account_id Identifier.
 
 @param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
-@param account_id Identifier. *)
+@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations. *)
 
 val rollback :
-  deployment_id:string ->
-  project_name:string ->
   account_id:string ->
+  project_name:string ->
+  deployment_id:string ->
   unit ->
   Deployment.t Cloudflare_runtime.op
 (** Roll back a Pages deployment.
@@ -624,11 +731,11 @@ Roll back production to a previous successful Cloudflare Pages deployment.
 
 {b Accepted API token permissions} (at least one required){b :} Pages Write.
 
-@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations.
+@param account_id Identifier.
 
 @param project_name Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
 
-@param account_id Identifier. *)
+@param deployment_id UUID of the Pages deployment, as returned by deployment list or create operations. *)
 
 (** {1 Subgroups} *)
 

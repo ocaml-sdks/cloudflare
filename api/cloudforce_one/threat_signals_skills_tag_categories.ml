@@ -15,6 +15,8 @@ module Get_result = struct
     |> Jsont.Object.mem "skill_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~category_uuids ~skill_id () = { category_uuids; skill_id }
 end
 
 module Update_body = struct
@@ -28,7 +30,11 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.category_uuids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~category_uuids () = { category_uuids }
 end
+
+module Update_result = Get_result
 
 let get ~account_id ~skill_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -60,5 +66,5 @@ let update ~account_id ~skill_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()

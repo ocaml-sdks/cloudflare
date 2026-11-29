@@ -62,6 +62,24 @@ module Item_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    key:string ->
+    status:Item_info_status.t ->
+    ?next_action:Item_info_next_action.t ->
+    ?error:string ->
+    ?checksum:string ->
+    ?namespace:string ->
+    ?chunks_count:float ->
+    ?file_size:float ->
+    ?source_id:string ->
+    ?last_seen_at:string ->
+    ?created_at:string ->
+    ?metadata:Jsont.json Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Item_content_result : sig
@@ -74,6 +92,15 @@ module Item_content_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    body:Jsont.json ->
+    content_type:string ->
+    filename:string ->
+    size:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Item_logs_params : sig
@@ -87,6 +114,9 @@ module Item_logs_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?limit:float -> ?cursor:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Item_log : sig
@@ -102,6 +132,18 @@ module Item_log : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    timestamp:string ->
+    action:string ->
+    message:string ->
+    ?file_key:string ->
+    ?chunk_count:float ->
+    ?processing_time_ms:float ->
+    ?error_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Item_logs_response_result_info : sig
@@ -114,6 +156,15 @@ module Item_logs_response_result_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float ->
+    per_page:float ->
+    ?cursor:string ->
+    truncated:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Paginated response for item processing logs (cursor-based). *)
@@ -125,6 +176,13 @@ module Item_logs_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    result:Item_log.t list ->
+    result_info:Item_logs_response_result_info.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Item_chunks_params : sig
@@ -136,6 +194,9 @@ module Item_chunks_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?limit:float -> ?offset:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Item_chunk_item : sig
@@ -147,6 +208,14 @@ module Item_chunk_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?timestamp:float ->
+    key:string ->
+    ?metadata:Jsont.json Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single indexed chunk belonging to an item, including its text content and
@@ -162,6 +231,16 @@ module Item_chunk : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    text:string ->
+    start_byte:float ->
+    end_byte:float ->
+    ?item:Item_chunk_item.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Item_chunks_response_result_info : sig
@@ -169,6 +248,10 @@ module Item_chunks_response_result_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float -> total:float -> limit:float -> offset:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Paginated response for item chunks (offset-based). *)
@@ -180,6 +263,13 @@ module Item_chunks_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    result:Item_chunk.t list ->
+    result_info:Item_chunks_response_result_info.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sort order for results. *)
@@ -245,6 +335,20 @@ module List_items_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?page:float ->
+    ?per_page:float ->
+    ?search:string ->
+    ?sort_by:List_items_params_sort_by.t ->
+    ?status:List_items_params_status.t ->
+    ?source:string ->
+    ?metadata_filter:string ->
+    ?item_id:string ->
+    ?key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module List_items_response_result_info : sig
@@ -257,6 +361,15 @@ module List_items_response_result_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float ->
+    page:float ->
+    per_page:float ->
+    total_count:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module List_items_response : sig
@@ -267,6 +380,13 @@ module List_items_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    result:Item_info.t list ->
+    ?result_info:List_items_response_result_info.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Upload_item_options : sig
@@ -274,6 +394,9 @@ module Upload_item_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?metadata:Jsont.json Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Upload_and_poll_options : sig
@@ -287,6 +410,14 @@ module Upload_and_poll_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?metadata:Jsont.json Cloudflare_runtime.String_map.t ->
+    ?poll_interval_ms:float ->
+    ?timeout_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Job_info_source : sig
@@ -318,6 +449,18 @@ module Job_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    source:Job_info_source.t ->
+    ?description:string ->
+    ?last_seen_at:string ->
+    ?started_at:string ->
+    ?ended_at:string ->
+    ?end_reason:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Job_logs_params : sig
@@ -325,6 +468,9 @@ module Job_logs_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?page:float -> ?per_page:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Job_log : sig
@@ -337,6 +483,15 @@ module Job_log : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:float ->
+    message:string ->
+    message_type:float ->
+    created_at:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Job_logs_response : sig
@@ -347,6 +502,13 @@ module Job_logs_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    result:Job_log.t list ->
+    ?result_info:List_items_response_result_info.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module List_jobs_params : sig
@@ -354,6 +516,9 @@ module List_jobs_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?page:float -> ?per_page:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module List_jobs_response : sig
@@ -364,6 +529,13 @@ module List_jobs_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    result:Job_info.t list ->
+    ?result_info:List_items_response_result_info.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_job_params : sig
@@ -371,6 +543,9 @@ module Create_job_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Message_role : sig
@@ -398,6 +573,9 @@ module Message : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : role:Message_role.t -> ?content:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Which retrieval backend to use. Defaults to the instance's configured
@@ -481,6 +659,13 @@ module Options_retrieval_boost_by_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    ?direction:Options_retrieval_boost_by_item_direction.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Options_retrieval : sig
@@ -515,6 +700,21 @@ module Options_retrieval : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?retrieval_type:Options_retrieval_retrieval_type.t ->
+    ?fusion_method:Options_retrieval_fusion_method.t ->
+    ?keyword_match_mode:Options_retrieval_keyword_match_mode.t ->
+    ?match_threshold:float ->
+    ?max_num_results:float ->
+    ?filters:Jsont.json Cloudflare_runtime.String_map.t ->
+    ?context_expansion:float ->
+    ?metadata_only:bool ->
+    ?return_on_failure:bool ->
+    ?boost_by:Options_retrieval_boost_by_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Options_query_rewrite : sig
@@ -526,6 +726,10 @@ module Options_query_rewrite : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool -> ?model:string -> ?rewrite_prompt:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Options_reranking : sig
@@ -537,6 +741,10 @@ module Options_reranking : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool -> ?model:string -> ?match_threshold:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Options_cache_cache_threshold : sig
@@ -565,6 +773,13 @@ module Options_cache : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?cache_threshold:Options_cache_cache_threshold.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Common shape for [ai_search_options] used by both single-instance and
@@ -580,6 +795,15 @@ module Options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?retrieval:Options_retrieval.t ->
+    ?query_rewrite:Options_query_rewrite.t ->
+    ?reranking:Options_reranking.t ->
+    ?cache:Options_cache.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Search_request_1 : sig
@@ -596,6 +820,14 @@ module Search_request_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?query:Jsont.json ->
+    messages:Message.t list ->
+    ?ai_search_options:Options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Search_request_2 : sig
@@ -610,6 +842,14 @@ module Search_request_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    query:string ->
+    ?messages:Jsont.json ->
+    ?ai_search_options:Options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for single-instance search. Exactly one of [query] or
@@ -655,6 +895,17 @@ module Search_response_chunks_item_scoring_details : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?keyword_score:float ->
+    ?vector_score:float ->
+    ?keyword_rank:float ->
+    ?vector_rank:float ->
+    ?reranking_score:float ->
+    ?fusion_method:Search_response_chunks_item_scoring_details_fusion_method.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Search_response_chunks_item : sig
@@ -669,6 +920,17 @@ module Search_response_chunks_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    type_:string ->
+    score:float ->
+    text:string ->
+    item:Item_chunk_item.t ->
+    ?scoring_details:Search_response_chunks_item_scoring_details.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Search_response : sig
@@ -679,6 +941,13 @@ module Search_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    search_query:string ->
+    chunks:Search_response_chunks_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Chat_completions_params : sig
@@ -694,6 +963,15 @@ module Chat_completions_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    messages:Message.t list ->
+    ?model:string ->
+    stream:bool ->
+    ?ai_search_options:Options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Chat_completions_request : sig
@@ -709,6 +987,15 @@ module Chat_completions_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    messages:Message.t list ->
+    ?model:string ->
+    ?stream:bool ->
+    ?ai_search_options:Options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Chat_completions_response_choices_item_message : sig
@@ -716,6 +1003,9 @@ module Chat_completions_response_choices_item_message : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : role:Message_role.t -> ?content:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Chat_completions_response_choices_item : sig
@@ -726,6 +1016,13 @@ module Chat_completions_response_choices_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?index:float ->
+    message:Chat_completions_response_choices_item_message.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Chat_completions_response : sig
@@ -739,6 +1036,16 @@ module Chat_completions_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?object_:string ->
+    ?model:string ->
+    choices:Chat_completions_response_choices_item.t list ->
+    chunks:Jsont.json ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controls which storage backends are used during indexing. Defaults to
@@ -748,6 +1055,9 @@ module Update_config_index_method : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?vector:bool -> ?keyword:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Update_config_fusion_method : sig
@@ -793,6 +1103,12 @@ module Update_config_indexing_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?keyword_tokenizer:Update_config_indexing_options_keyword_tokenizer.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Update_config_retrieval_options_keyword_match_mode : sig
@@ -820,6 +1136,13 @@ module Update_config_retrieval_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?keyword_match_mode:Update_config_retrieval_options_keyword_match_mode.t ->
+    ?boost_by:Options_retrieval_boost_by_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Similarity threshold for cache hits. Stricter = fewer cache hits but higher
@@ -868,6 +1191,13 @@ module Update_config_custom_metadata_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field_name:string ->
+    data_type:Update_config_custom_metadata_item_data_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Update_config : sig
@@ -917,6 +1247,39 @@ module Update_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?type_:string ->
+    ?source:string ->
+    ?source_params:Jsont.json ->
+    ?token_id:string ->
+    ?ai_gateway_id:string ->
+    ?rewrite_query:bool ->
+    ?reranking:bool ->
+    ?embedding_model:string ->
+    ?ai_search_model:string ->
+    ?rewrite_model:string ->
+    ?reranking_model:string ->
+    ?hybrid_search_enabled:bool ->
+    ?index_method:Update_config_index_method.t ->
+    ?fusion_method:Update_config_fusion_method.t ->
+    ?indexing_options:Update_config_indexing_options.t ->
+    ?retrieval_options:Update_config_retrieval_options.t ->
+    ?chunk:bool ->
+    ?chunk_size:float ->
+    ?chunk_overlap:float ->
+    ?score_threshold:float ->
+    ?max_num_results:float ->
+    ?cache:bool ->
+    ?cache_threshold:Update_config_cache_threshold.t ->
+    ?custom_metadata:Update_config_custom_metadata_item.t list ->
+    ?namespace:string ->
+    ?sync_interval:float ->
+    ?metadata:Jsont.json Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Controls which storage backends are active. *)
@@ -925,6 +1288,9 @@ module Instance_info_index_method : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?vector:bool -> ?keyword:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Fusion method for combining vector and keyword results. *)
@@ -984,6 +1350,43 @@ module Instance_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?type_:string ->
+    ?source:string ->
+    ?source_params:Jsont.json ->
+    ?paused:bool ->
+    ?status:string ->
+    ?namespace:string ->
+    ?created_at:string ->
+    ?modified_at:string ->
+    ?token_id:string ->
+    ?ai_gateway_id:string ->
+    ?rewrite_query:bool ->
+    ?reranking:bool ->
+    ?embedding_model:string ->
+    ?ai_search_model:string ->
+    ?rewrite_model:string ->
+    ?reranking_model:string ->
+    ?hybrid_search_enabled:bool ->
+    ?index_method:Instance_info_index_method.t ->
+    ?fusion_method:Instance_info_fusion_method.t ->
+    ?indexing_options:Update_config_indexing_options.t ->
+    ?retrieval_options:Update_config_retrieval_options.t ->
+    ?chunk:bool ->
+    ?chunk_size:float ->
+    ?chunk_overlap:float ->
+    ?score_threshold:float ->
+    ?max_num_results:float ->
+    ?cache:bool ->
+    ?cache_threshold:Options_cache_cache_threshold.t ->
+    ?custom_metadata:Update_config_custom_metadata_item.t list ->
+    ?sync_interval:float ->
+    ?metadata:Jsont.json Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Stats_response_engine_vectorize : sig
@@ -991,6 +1394,9 @@ module Stats_response_engine_vectorize : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : vectors_count:float -> dimensions:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Stats_response_engine_r2 : sig
@@ -1002,6 +1408,14 @@ module Stats_response_engine_r2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    payload_size_bytes:float ->
+    metadata_size_bytes:float ->
+    object_count:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Storage engine statistics. *)
@@ -1013,6 +1427,13 @@ module Stats_response_engine : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?vectorize:Stats_response_engine_vectorize.t ->
+    ?r2:Stats_response_engine_r2.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Stats_response : sig
@@ -1029,6 +1450,19 @@ module Stats_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?queued:float ->
+    ?running:float ->
+    ?completed:float ->
+    ?error:float ->
+    ?skipped:float ->
+    ?outdated:float ->
+    ?last_activity:string ->
+    ?engine:Stats_response_engine.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Sort direction. *)
@@ -1062,6 +1496,16 @@ module List_instances_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?page:float ->
+    ?per_page:float ->
+    ?search:string ->
+    ?order_by:string ->
+    ?order_by_direction:List_instances_params_order_by_direction.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module List_response : sig
@@ -1072,6 +1516,13 @@ module List_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    result:Instance_info.t list ->
+    ?result_info:List_items_response_result_info.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Config : sig
@@ -1121,6 +1572,39 @@ module Config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    ?type_:string ->
+    ?source:string ->
+    ?source_params:Jsont.json ->
+    ?token_id:string ->
+    ?ai_gateway_id:string ->
+    ?rewrite_query:bool ->
+    ?reranking:bool ->
+    ?embedding_model:string ->
+    ?ai_search_model:string ->
+    ?rewrite_model:string ->
+    ?reranking_model:string ->
+    ?hybrid_search_enabled:bool ->
+    ?index_method:Update_config_index_method.t ->
+    ?fusion_method:Update_config_fusion_method.t ->
+    ?indexing_options:Update_config_indexing_options.t ->
+    ?retrieval_options:Update_config_retrieval_options.t ->
+    ?chunk:bool ->
+    ?chunk_size:float ->
+    ?chunk_overlap:float ->
+    ?score_threshold:float ->
+    ?max_num_results:float ->
+    ?cache:bool ->
+    ?cache_threshold:Update_config_cache_threshold.t ->
+    ?custom_metadata:Update_config_custom_metadata_item.t list ->
+    ?namespace:string ->
+    ?sync_interval:float ->
+    ?metadata:Jsont.json Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [ai_search_options] shape for multi-instance requests — requires
@@ -1136,6 +1620,16 @@ module Multi_search_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?retrieval:Options_retrieval.t ->
+    ?query_rewrite:Options_query_rewrite.t ->
+    ?reranking:Options_reranking.t ->
+    ?cache:Options_cache.t ->
+    instance_ids:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Multi_search_request_1 : sig
@@ -1149,6 +1643,14 @@ module Multi_search_request_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?query:Jsont.json ->
+    messages:Message.t list ->
+    ai_search_options:Multi_search_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Multi_search_request_2 : sig
@@ -1162,6 +1664,14 @@ module Multi_search_request_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    query:string ->
+    ?messages:Jsont.json ->
+    ai_search_options:Multi_search_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request for searching across multiple instances within a namespace.
@@ -1183,6 +1693,9 @@ module Multi_search_error : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : instance_id:string -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response from a multi-instance search, with chunks tagged by instance and
@@ -1196,6 +1709,14 @@ module Multi_search_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    search_query:string ->
+    chunks:Jsont.json list ->
+    ?errors:Multi_search_error.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Chat_completions_params_2 : sig
@@ -1210,6 +1731,15 @@ module Chat_completions_params_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    messages:Message.t list ->
+    ?model:string ->
+    stream:bool ->
+    ai_search_options:Multi_search_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request for chat completions across multiple instances within a namespace.
@@ -1226,6 +1756,15 @@ module Multi_chat_completions_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    messages:Message.t list ->
+    ?model:string ->
+    ?stream:bool ->
+    ai_search_options:Multi_search_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response from multi-instance chat completions, with chunks tagged by
@@ -1242,6 +1781,17 @@ module Multi_chat_completions_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?object_:string ->
+    ?model:string ->
+    choices:Chat_completions_response_choices_item.t list ->
+    chunks:Jsont.json list ->
+    ?errors:Multi_search_error.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [AiSearchItem]. *)

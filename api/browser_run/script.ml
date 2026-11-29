@@ -39,6 +39,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ?library ?timeout () = { code; library; timeout }
 end
 
 module Create_result_5_item = struct
@@ -103,7 +105,12 @@ module Execute_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ?library ?target_id ?timeout () =
+    { code; library; target_id; timeout }
 end
+
+module Execute_result = Create_result
 
 let create ~account_id ?keep_alive ?lab ?recording ?browser ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -143,5 +150,5 @@ let execute ~account_id ~session_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Execute_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Execute_result.jsont))
     ()

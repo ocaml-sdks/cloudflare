@@ -14,6 +14,8 @@ module Query_string_matches_item = struct
     |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?max_edit_distance ~pattern () = { max_edit_distance; pattern }
 end
 
 module Query = struct
@@ -46,6 +48,9 @@ module Query = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?max_time ?min_time ?scan ?string_matches ?tag () =
+    { max_time; min_time; scan; string_matches; tag }
 end
 
 module Edit_body_string_matches_item = struct
@@ -60,6 +65,8 @@ module Edit_body_string_matches_item = struct
     |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?max_edit_distance ~pattern () = { max_edit_distance; pattern }
 end
 
 module Edit_body = struct
@@ -87,6 +94,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?scan ?string_matches ?tag () = { id; scan; string_matches; tag }
 end
 
 module Query_bulk = struct
@@ -99,6 +108,8 @@ module Query_bulk = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.queries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?queries () = { queries }
 end
 
 module Get_result_1_item_parameters_string_matches_item = struct
@@ -110,6 +121,8 @@ module Get_result_1_item_parameters_string_matches_item = struct
     |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~pattern () = { pattern }
 end
 
 module Get_result_1_item_parameters = struct
@@ -135,6 +148,9 @@ module Get_result_1_item_parameters = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.string_matches)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?max_time ?min_time ~string_matches () =
+    { max_time; min_time; string_matches }
 end
 
 module Get_result_1_item = struct
@@ -165,12 +181,15 @@ module Get_result_1_item = struct
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ?parameters ~query_id ~query_tag ~scan ~updated () =
+    { created; parameters; query_id; query_tag; scan; updated }
 end
 
 module Get_result = struct
   type t =
     | List of Get_result_1_item.t list
-    | Get_result_1_item of Get_result_1_item.t
+    | With_created of Get_result_1_item.t
     | Other of Jsont.json
 
   let jsont =
@@ -199,7 +218,7 @@ module Get_result = struct
                    "updated";
                  ] ))
             Get_result_1_item.jsont
-            (fun x -> Get_result_1_item x);
+            (fun x -> With_created x);
         ]
     in
     let enc = function
@@ -207,7 +226,7 @@ module Get_result = struct
           Cloudflare_runtime.Untagged.encode
             (Jsont.list Get_result_1_item.jsont)
             x
-      | Get_result_1_item x ->
+      | With_created x ->
           Cloudflare_runtime.Untagged.encode Get_result_1_item.jsont x
       | Other j -> j
     in
@@ -228,7 +247,12 @@ module Dismiss_result = struct
     |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dismissed ~domain_id ~query_id () =
+    { dismissed; domain_id; query_id }
 end
+
+module Undismiss_result = Dismiss_result
 
 let get_account ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -386,5 +410,5 @@ let undismiss_account_2 ~account_id ~query_id ~domain_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Dismiss_result.jsont))
+         (Cloudflare_runtime.result_jsont Undismiss_result.jsont))
     ()

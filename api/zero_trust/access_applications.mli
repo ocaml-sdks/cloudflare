@@ -20,6 +20,9 @@ Example: [/health/*]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : behavior:string -> path_pattern:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module End_user_public_destination : sig
@@ -29,6 +32,9 @@ module End_user_public_destination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : uri:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"public\"] in {!End_user_destinations_item.t}."]
@@ -40,6 +46,9 @@ module End_user_worker_destination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : worker_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"worker\"] in {!End_user_destinations_item.t}."]
@@ -52,6 +61,9 @@ module End_user_preview_worker_destination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : worker_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"preview_worker\"] in \
@@ -77,6 +89,10 @@ module End_user_destinations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?overrides:Destination_overrides_item.t list -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings for OAuth dynamic client registration. *)
@@ -100,6 +116,15 @@ module End_user_oauth_configuration_dynamic_client_registration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_any_on_localhost:bool ->
+    ?allow_any_on_loopback:bool ->
+    ?allowed_uris:string list ->
+    ?enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings for OAuth grant behavior. *)
@@ -117,6 +142,10 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_token_lifetime:string -> ?session_duration:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
@@ -133,6 +162,15 @@ module End_user_oauth_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dynamic_client_registration:
+      End_user_oauth_configuration_dynamic_client_registration.t ->
+    ?enabled:bool ->
+    ?grant:End_user_oauth_configuration_grant.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
@@ -207,6 +245,23 @@ Example: [Admin Site]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?allowed_idps:string list ->
+    ?destinations:End_user_destinations_item.t list ->
+    ?domain:string ->
+    ?name:string ->
+    oauth_configuration:End_user_oauth_configuration.t ->
+    ?self_hosted_domains:string list ->
+    type_:App_response_end_user_application_type.t ->
+    user_populations:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [allowed_methods] member of {!Cors_headers.t}. *)
@@ -257,6 +312,19 @@ Example: [-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_all_headers:bool ->
+    ?allow_all_methods:bool ->
+    ?allow_all_origins:bool ->
+    ?allow_credentials:bool ->
+    ?allowed_headers:string list ->
+    ?allowed_methods:Allowed_methods_item.t list ->
+    ?allowed_origins:string list ->
+    ?max_age:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A public hostname that Access will secure. Public destinations support sub-domain and path. Wildcard '*' can be used in the definition. *)
@@ -270,6 +338,10 @@ module Destinations_item_Public : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?overrides:Destination_overrides_item.t list -> ?uri:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match. *)
@@ -306,6 +378,16 @@ module Destinations_item_Private : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cidr:string ->
+    ?hostname:string ->
+    ?l4_protocol:Destinations_item_Private_l4_protocol.t ->
+    ?port_range:string ->
+    ?vnet_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal. *)
@@ -317,6 +399,9 @@ module Destinations_item_Via_mcp_server_portal : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mcp_server_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A specific Cloudflare Worker that Access will secure. All requests routed to the specified Worker, including its preview deployments, will be protected. The [preview_worker] and [public] destination types takes precedence, so you can create separate applications to override the policies for the Worker's previews or specific paths. *)
@@ -330,6 +415,13 @@ module Destinations_item_Worker : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?overrides:Destination_overrides_item.t list ->
+    worker_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A specific Cloudflare Worker whose preview deployments Access will secure. Only requests routed to the preview deployments of the specified Worker will be protected. The [public] destination type takes precedence, so you can create separate applications to override the policies for specific paths. *)
@@ -343,6 +435,13 @@ module Destinations_item_Preview_worker : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?overrides:Destination_overrides_item.t list ->
+    worker_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Protects all Cloudflare Workers on the account with Access, including their preview deployments. At most one destination of this type can exist per account. The [worker], [preview_worker], [all_preview_workers], and [public] destination types take precedence, so you can create separate applications to override the policies for specific Workers, their previews, or specific paths. *)
@@ -354,6 +453,9 @@ module Destinations_item_All_workers : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?overrides:Destination_overrides_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Protects the preview deployments of all Cloudflare Workers on the account with Access. At most one destination of this type can exist per account. The [worker], [preview_worker], and [public] destination types take precedence, so you can create separate applications to override the policies for specific Workers, their previews, or specific paths. *)
@@ -365,6 +467,9 @@ module Destinations_item_All_preview_workers : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?overrides:Destination_overrides_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [destinations] member of {!App_response_self_hosted_application.t}. *)
@@ -385,6 +490,9 @@ module Destinations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [allowed_authenticators] member of {!Mfa_config.t}. *)
@@ -425,6 +533,14 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_authenticators:Mfa_config_allowed_authenticators_item.t list ->
+    ?mfa_disabled:bool ->
+    ?session_duration:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
@@ -441,6 +557,15 @@ module Oauth_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dynamic_client_registration:
+      End_user_oauth_configuration_dynamic_client_registration.t ->
+    ?enabled:bool ->
+    ?grant:End_user_oauth_configuration_grant.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Attributes for configuring HTTP Basic authentication scheme for SCIM provisioning to an application. *)
@@ -456,6 +581,9 @@ module Scim_config_authentication_http_basic : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : password:string -> scheme:string -> user:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Attributes for configuring OAuth Bearer Token authentication scheme for SCIM provisioning to an application. *)
@@ -469,6 +597,9 @@ module Scim_config_authentication_oauth_bearer_token : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : scheme:string -> token:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Attributes for configuring OAuth 2 authentication scheme for SCIM provisioning to an application. *)
@@ -490,6 +621,17 @@ module Scim_config_authentication_oauth2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    authorization_url:string ->
+    client_id:string ->
+    client_secret:string ->
+    scheme:string ->
+    ?scopes:string list ->
+    token_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Attributes for configuring Access Service Token authentication scheme for SCIM provisioning to an application. *)
@@ -505,6 +647,10 @@ module Scim_config_authentication_access_service_token : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    client_id:string -> client_secret:string -> scheme:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Attributes for configuring HTTP Basic authentication scheme for SCIM provisioning to an application. *)
@@ -518,6 +664,9 @@ module Scim_config_authentication_http_basic_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : password:string -> user:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Attributes for configuring OAuth Bearer Token authentication scheme for SCIM provisioning to an application. *)
@@ -529,6 +678,9 @@ module Scim_config_authentication_oauth_bearer_token_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : token:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Attributes for configuring OAuth 2 authentication scheme for SCIM provisioning to an application. *)
@@ -548,6 +700,16 @@ module Scim_config_authentication_oauth2_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    authorization_url:string ->
+    client_id:string ->
+    client_secret:string ->
+    ?scopes:string list ->
+    token_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Attributes for configuring Access Service Token authentication scheme for SCIM provisioning to an application. *)
@@ -561,6 +723,9 @@ module Scim_config_authentication_access_service_token_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : client_id:string -> client_secret:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Scim_config_authentication.t}. *)
@@ -579,6 +744,9 @@ module Scim_config_single_authentication : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : scheme:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [authentication] member of {!Scim_config.t}. *)
@@ -616,6 +784,9 @@ module Scim_config_mapping_operations : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?create:bool -> ?delete:bool -> ?update:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The level of adherence to outbound resource schemas when provisioning to this mapping. ‘Strict’ removes unknown values, while ‘passthrough’ passes unknown values to the target. *)
@@ -661,6 +832,17 @@ Example: [$merge([$, {'userName': $substringBefore($.userName, '@') & '+test@' &
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?filter:string ->
+    ?operations:Scim_config_mapping_operations.t ->
+    schema:string ->
+    ?strictness:Scim_config_mapping_strictness.t ->
+    ?transform_jsonata:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
@@ -681,6 +863,17 @@ module Scim_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authentication:Scim_config_authentication.t ->
+    ?deactivate_on_delete:bool ->
+    ?enabled:bool ->
+    idp_uid:string ->
+    ?mappings:Scim_config_mapping.t list ->
+    remote_uri:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
@@ -729,6 +922,14 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    approvals_needed:float ->
+    ?email_addresses:string list ->
+    ?email_list_uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Clipboard format for RDP connections. *)
@@ -767,6 +968,13 @@ module Connection_rules_rdp : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_clipboard_local_to_remote_formats:Rdp_clipboard_format.t list ->
+    ?allowed_clipboard_remote_to_local_formats:Rdp_clipboard_format.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The rules that define how users may connect to targets secured by your application. *)
@@ -778,6 +986,9 @@ module Connection_rules : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?rdp:Connection_rules_rdp.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action. *)
@@ -810,6 +1021,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an Access group. *)
@@ -818,6 +1032,9 @@ module Access_group_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : group:Access_group_rule_group.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches any valid Access Service Token *)
@@ -831,6 +1048,9 @@ Example: [{}]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : any_valid_service_token:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [auth_context] member of {!Auth_context_rule.t}. *)
@@ -852,6 +1072,10 @@ Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ac_id:string -> id:string -> identity_provider_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an Azure Authentication Context. Requires an Azure identity provider. *)
@@ -860,6 +1084,9 @@ module Auth_context_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : auth_context:Auth_context_rule_auth_context.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [auth_method] member of {!Authentication_method_rule.t}. *)
@@ -873,6 +1100,9 @@ Example: [mfa]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : auth_method:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Enforce different MFA options *)
@@ -881,6 +1111,9 @@ module Authentication_method_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : auth_method:Authentication_method_rule_auth_method.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [azureAD] member of {!Azure_group_rule.t}. *)
@@ -898,6 +1131,9 @@ Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> identity_provider_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an Azure group. Requires an Azure identity provider. *)
@@ -906,6 +1142,9 @@ module Azure_group_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : azure_ad:Azure_group_rule_azure_ad.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches any valid client certificate. *)
@@ -914,6 +1153,9 @@ module Certificate_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificate:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [common_name] member of {!Common_name_rule.t}. *)
@@ -927,6 +1169,9 @@ Example: [james@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : common_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a specific common name. *)
@@ -935,6 +1180,9 @@ module Common_name_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : common_name:Common_name_rule_common_name.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [geo] member of {!Country_rule.t}. *)
@@ -948,6 +1196,9 @@ Example: [US]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : country_code:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a specific country *)
@@ -956,6 +1207,9 @@ module Country_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : geo:Country_rule_geo.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [device_posture] member of {!Device_posture_rule.t}. *)
@@ -973,6 +1227,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?account_id:string -> integration_uid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Enforces a device posture rule has run successfully *)
@@ -981,6 +1238,9 @@ module Device_posture_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : device_posture:Device_posture_rule_device_posture.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [email_domain] member of {!Domain_rule.t}. *)
@@ -993,6 +1253,9 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : domain:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Match an entire email domain. *)
@@ -1001,6 +1264,9 @@ module Domain_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email_domain:Domain_rule_email_domain.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [email_list] member of {!Email_list_rule.t}. *)
@@ -1014,6 +1280,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an email address from a list. *)
@@ -1022,6 +1291,9 @@ module Email_list_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email_list:Email_list_rule_email_list.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [email] member of {!Email_rule.t}. *)
@@ -1034,6 +1306,9 @@ Example: [test@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a specific email. *)
@@ -1042,6 +1317,9 @@ module Email_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email:Email_rule_email.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches everyone. *)
@@ -1055,6 +1333,9 @@ Example: [{}]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : everyone:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [external_evaluation] member of {!External_evaluation_rule.t}. *)
@@ -1072,6 +1353,9 @@ Example: [https://eval.example.com/keys]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : evaluate_url:string -> keys_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Create Allow or Block policies which evaluate the user based on custom criteria. *)
@@ -1082,6 +1366,12 @@ module External_evaluation_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    external_evaluation:External_evaluation_rule_external_evaluation.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [github-organization] member of {!Github_organization_rule.t}. *)
@@ -1101,6 +1391,10 @@ Example: [api-team]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    identity_provider_id:string -> name:string -> ?team:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a Github organization. Requires a Github identity provider. *)
@@ -1111,6 +1405,12 @@ module Github_organization_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    github_organization:Github_organization_rule_github_organization.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [gsuite] member of {!Gsuite_group_rule.t}. *)
@@ -1128,6 +1428,9 @@ Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : email:string -> identity_provider_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a group in Google Workspace. Requires a Google Workspace identity provider. *)
@@ -1136,6 +1439,9 @@ module Gsuite_group_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : gsuite:Gsuite_group_rule_gsuite.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [login_method] member of {!Login_method_rule.t}. *)
@@ -1149,6 +1455,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a specific identity provider id. *)
@@ -1157,6 +1466,9 @@ module Login_method_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : login_method:Login_method_rule_login_method.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ip_list] member of {!Ip_list_rule.t}. *)
@@ -1170,6 +1482,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an IP address from a list. *)
@@ -1178,6 +1493,9 @@ module Ip_list_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ip_list:Ip_list_rule_ip_list.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [ip] member of {!Ip_rule.t}. *)
@@ -1191,6 +1509,9 @@ Example: [2400:cb00:21:10a::/64]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ip:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an IP address block. *)
@@ -1199,6 +1520,9 @@ module Ip_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ip:Ip_rule_ip.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [okta] member of {!Okta_group_rule.t}. *)
@@ -1215,6 +1539,9 @@ Example: [devs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : identity_provider_id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an Okta group. Requires an Okta identity provider. *)
@@ -1223,6 +1550,9 @@ module Okta_group_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : okta:Okta_group_rule_okta.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [saml] member of {!Saml_group_rule.t}. *)
@@ -1244,6 +1574,14 @@ Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attribute_name:string ->
+    attribute_value:string ->
+    identity_provider_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a SAML group. Requires a SAML identity provider. *)
@@ -1252,6 +1590,9 @@ module Saml_group_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : saml:Saml_group_rule_saml.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [oidc] member of {!Oidc_claim_rule.t}. *)
@@ -1272,6 +1613,14 @@ Example: [ea85612a-29c8-46c2-bacb-669d65136971]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    claim_name:string ->
+    claim_value:string ->
+    identity_provider_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an OIDC claim. Requires an OIDC identity provider. *)
@@ -1280,6 +1629,9 @@ module Oidc_claim_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : oidc:Oidc_claim_rule_oidc.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [service_token] member of {!Service_token_rule.t}. *)
@@ -1293,6 +1645,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : token_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a specific Access Service Token *)
@@ -1301,6 +1656,9 @@ module Service_token_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : service_token:Service_token_rule_service_token.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [service_token_tag] member of {!Service_token_tag_rule.t}. *)
@@ -1318,6 +1676,9 @@ Example: [production]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches an Access service token with the specified tag key and value. Only compatible with non_identity decisions. *)
@@ -1326,6 +1687,10 @@ module Service_token_tag_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    service_token_tag:Service_token_tag_rule_service_token_tag.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [linked_app_token] member of {!Linked_app_token_rule.t}. *)
@@ -1339,6 +1704,9 @@ Example: [aa0a4aab-672b-4bdb-bc33-a59f1130a11f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : app_uid:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches OAuth 2.0 access tokens issued by the specified Access OIDC SaaS application. Only compatible with non_identity and bypass decisions. *)
@@ -1347,6 +1715,10 @@ module Linked_app_token_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    linked_app_token:Linked_app_token_rule_linked_app_token.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [user_risk_score] member of {!User_risk_score_rule_user_risk_score.t}. *)
@@ -1381,6 +1753,13 @@ module User_risk_score_rule_user_risk_score : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    user_risk_score:
+      User_risk_score_rule_user_risk_score_user_risk_score_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches a user's risk score. *)
@@ -1389,6 +1768,9 @@ module User_risk_score_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : user_risk_score:User_risk_score_rule_user_risk_score.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cloudflare_account_member] member of {!Cloudflare_account_member_rule.t}. *)
@@ -1402,6 +1784,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?account_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Matches users who are members of a specific Cloudflare account. Requires a Cloudflare identity provider. *)
@@ -1413,6 +1798,13 @@ module Cloudflare_account_member_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cloudflare_account_member:
+      Cloudflare_account_member_rule_cloudflare_account_member.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [exclude] member of {!App_policy_response.t}. *)
@@ -1532,6 +1924,30 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?approval_groups:Approval_group.t list ->
+    ?approval_required:bool ->
+    ?connection_rules:Connection_rules.t ->
+    ?isolation_required:bool ->
+    ?mfa_config:Mfa_config.t ->
+    ?purpose_justification_prompt:string ->
+    ?purpose_justification_required:bool ->
+    ?session_duration:string ->
+    ?created_at:string ->
+    ?decision:Decision.t ->
+    ?exclude:Rule.t list ->
+    ?id:string ->
+    ?include_:Rule.t list ->
+    ?name:string ->
+    ?policy_resolution_account_id:string ->
+    ?require:Rule.t list ->
+    ?updated_at:string ->
+    ?account_id:string ->
+    ?precedence:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The policies that Access applies to the application. *)
@@ -1659,6 +2075,47 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?allow_authenticate_via_warp:bool ->
+    ?allow_iframe:bool ->
+    ?allowed_idps:string list ->
+    ?app_launcher_visible:bool ->
+    ?auto_redirect_to_identity:bool ->
+    ?cors_headers:Cors_headers.t ->
+    ?custom_deny_message:string ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?destinations:Destinations_item.t list ->
+    domain:string ->
+    ?eager_redirect_cookie_setting:bool ->
+    ?enable_binding_cookie:bool ->
+    ?http_only_cookie_attribute:bool ->
+    ?logo_url:string ->
+    ?mfa_config:Mfa_config.t ->
+    ?name:string ->
+    ?oauth_configuration:Oauth_configuration.t ->
+    ?options_preflight_bypass:bool ->
+    ?path_cookie_attribute:bool ->
+    ?read_service_tokens_from_header:string ->
+    ?same_site_cookie_attribute:string ->
+    ?scim_config:Scim_config.t ->
+    ?self_hosted_domains:string list ->
+    ?service_auth_401_redirect:bool ->
+    ?session_duration:string ->
+    ?skip_interstitial:bool ->
+    ?tags:string list ->
+    type_:App_response_self_hosted_application_type.t ->
+    ?use_clientless_isolation_app_launcher_url:bool ->
+    ?policies:App_policy_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Saml_saas_app_auth_type : sig
@@ -1713,6 +2170,9 @@ Example: [AttributeName1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?idp_id:string -> ?source_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [source] member of {!Saml_saas_app_custom_attributes_item.t}. *)
@@ -1729,6 +2189,14 @@ Example: [last_name]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    ?name_by_idp:
+      Saml_saas_app_custom_attributes_item_source_name_by_idp_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [custom_attributes] member of {!Saml_saas_app.t}. *)
@@ -1755,6 +2223,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?friendly_name:string ->
+    ?name:string ->
+    ?name_format:Saml_saas_app_custom_attributes_item_name_format.t ->
+    ?required:bool ->
+    ?source:Saml_saas_app_custom_attributes_item_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The format of the name identifier sent to the SaaS application. *)
@@ -1823,6 +2301,24 @@ Example: [example unique name]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_type:Saml_saas_app_auth_type.t ->
+    ?consumer_service_url:string ->
+    ?created_at:string ->
+    ?custom_attributes:Saml_saas_app_custom_attributes_item.t list ->
+    ?default_relay_state:string ->
+    ?idp_entity_id:string ->
+    ?name_id_format:Saml_saas_app_name_id_format.t ->
+    ?name_id_transform_jsonata:string ->
+    ?public_key:string ->
+    ?saml_attribute_transform_jsonata:string ->
+    ?sp_entity_id:string ->
+    ?sso_endpoint:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Identifier of the authentication protocol used for the saas app. Required for OIDC. *)
@@ -1877,6 +2373,13 @@ Example: [last_name]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    ?name_by_idp:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [custom_claims] member of {!Oidc_saas_app.t}. *)
@@ -1899,6 +2402,15 @@ Example: [profile]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    ?required:bool ->
+    ?scope:Oidc_saas_app_custom_claims_item_scope.t ->
+    ?source:Oidc_saas_app_custom_claims_item_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [grant_types] member of {!Oidc_saas_app.t}. *)
@@ -1932,6 +2444,13 @@ module Oidc_saas_app_hybrid_and_implicit_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?return_access_token_from_authorization_endpoint:bool ->
+    ?return_id_token_from_authorization_endpoint:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [refresh_token_options] member of {!Oidc_saas_app.t}. *)
@@ -1945,6 +2464,9 @@ Example: [30d]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?lifetime:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [scopes] member of {!Oidc_saas_app.t}. *)
@@ -2025,6 +2547,27 @@ Example: [example unique name]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_token_lifetime:string ->
+    ?allow_pkce_without_client_secret:bool ->
+    ?app_launcher_url:string ->
+    ?auth_type:Oidc_saas_app_auth_type.t ->
+    ?client_id:string ->
+    ?client_secret:string ->
+    ?created_at:string ->
+    ?custom_claims:Oidc_saas_app_custom_claims_item.t list ->
+    ?grant_types:Oidc_saas_app_grant_types_item.t list ->
+    ?group_filter_regex:string ->
+    ?hybrid_and_implicit_options:Oidc_saas_app_hybrid_and_implicit_options.t ->
+    ?public_key:string ->
+    ?redirect_uris:string list ->
+    ?refresh_token_options:Oidc_saas_app_refresh_token_options.t ->
+    ?scopes:Oidc_saas_app_scopes_item.t list ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [saas_app] member of {!App_response_saa_s_application.t}. *)
@@ -2110,6 +2653,26 @@ Example: [Admin Site]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?allowed_idps:string list ->
+    ?app_launcher_visible:bool ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_pages:string list ->
+    ?logo_url:string ->
+    ?name:string ->
+    ?saas_app:App_response_saa_s_application_saas_app.t ->
+    ?scim_config:Scim_config.t ->
+    ?tags:string list ->
+    ?type_:App_response_saa_s_application_type.t ->
+    ?policies:App_policy_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
@@ -2267,6 +2830,47 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?allow_authenticate_via_warp:bool ->
+    ?allow_iframe:bool ->
+    ?allowed_idps:string list ->
+    ?app_launcher_visible:bool ->
+    ?auto_redirect_to_identity:bool ->
+    ?cors_headers:Cors_headers.t ->
+    ?custom_deny_message:string ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?destinations:Destinations_item.t list ->
+    domain:string ->
+    ?eager_redirect_cookie_setting:bool ->
+    ?enable_binding_cookie:bool ->
+    ?http_only_cookie_attribute:bool ->
+    ?logo_url:string ->
+    ?mfa_config:Mfa_config.t ->
+    ?name:string ->
+    ?oauth_configuration:Oauth_configuration.t ->
+    ?options_preflight_bypass:bool ->
+    ?path_cookie_attribute:bool ->
+    ?read_service_tokens_from_header:string ->
+    ?same_site_cookie_attribute:string ->
+    ?scim_config:Scim_config.t ->
+    ?self_hosted_domains:string list ->
+    ?service_auth_401_redirect:bool ->
+    ?session_duration:string ->
+    ?skip_interstitial:bool ->
+    ?tags:string list ->
+    type_:App_response_browser_ssh_application_type.t ->
+    ?use_clientless_isolation_app_launcher_url:bool ->
+    ?policies:App_policy_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
@@ -2424,6 +3028,47 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?allow_authenticate_via_warp:bool ->
+    ?allow_iframe:bool ->
+    ?allowed_idps:string list ->
+    ?app_launcher_visible:bool ->
+    ?auto_redirect_to_identity:bool ->
+    ?cors_headers:Cors_headers.t ->
+    ?custom_deny_message:string ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?destinations:Destinations_item.t list ->
+    domain:string ->
+    ?eager_redirect_cookie_setting:bool ->
+    ?enable_binding_cookie:bool ->
+    ?http_only_cookie_attribute:bool ->
+    ?logo_url:string ->
+    ?mfa_config:Mfa_config.t ->
+    ?name:string ->
+    ?oauth_configuration:Oauth_configuration.t ->
+    ?options_preflight_bypass:bool ->
+    ?path_cookie_attribute:bool ->
+    ?read_service_tokens_from_header:string ->
+    ?same_site_cookie_attribute:string ->
+    ?scim_config:Scim_config.t ->
+    ?self_hosted_domains:string list ->
+    ?service_auth_401_redirect:bool ->
+    ?session_duration:string ->
+    ?skip_interstitial:bool ->
+    ?tags:string list ->
+    type_:App_response_browser_vnc_application_type.t ->
+    ?use_clientless_isolation_app_launcher_url:bool ->
+    ?policies:App_policy_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
@@ -2471,6 +3116,9 @@ Example: [https://www.cloudflare.com/privacypolicy/]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The design of the App Launcher landing page shown to users when they log in. *)
@@ -2500,6 +3148,16 @@ Example: [Welcome back!]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?button_color:string ->
+    ?button_text_color:string ->
+    ?image_url:string ->
+    ?message:string ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The policies that Access applies to the application. *)
@@ -2560,6 +3218,31 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?allowed_idps:string list ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?domain:string ->
+    ?name:string ->
+    ?session_duration:string ->
+    type_:App_response_app_launcher_application_type.t ->
+    ?app_launcher_logo_url:string ->
+    ?bg_color:string ->
+    ?footer_links:Footer_links_item.t list ->
+    ?header_bg_color:string ->
+    ?landing_page_design:Landing_page_design.t ->
+    ?skip_app_launcher_login_page:bool ->
+    ?policies:App_policy_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
@@ -2628,6 +3311,25 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?allowed_idps:string list ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?domain:string ->
+    ?name:string ->
+    ?session_duration:string ->
+    type_:App_response_device_enrollment_permissions_application_type.t ->
+    ?policies:App_policy_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
@@ -2696,6 +3398,25 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?allowed_idps:string list ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?domain:string ->
+    ?name:string ->
+    ?session_duration:string ->
+    type_:App_response_browser_isolation_permissions_application_type.t ->
+    ?policies:App_policy_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
@@ -2766,6 +3487,25 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?allowed_idps:string list ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?domain:string ->
+    ?name:string ->
+    ?session_duration:string ->
+    type_:App_response_gateway_identity_proxy_endpoint_application_type.t ->
+    ?policies:App_policy_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
@@ -2835,6 +3575,22 @@ Example: [Admin Site]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?app_launcher_visible:bool ->
+    ?domain:string ->
+    ?logo_url:string ->
+    ?name:string ->
+    ?tags:string list ->
+    ?type_:App_response_bookmark_application_type.t ->
+    ?policies:App_policy_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [allowed_authenticators] member of {!Infra_mfa_config.t}. *)
@@ -2876,6 +3632,14 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_authenticators:Infra_mfa_config_allowed_authenticators_item.t list ->
+    ?mfa_disabled:bool ->
+    ?session_duration:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
@@ -2931,6 +3695,9 @@ module Connection_rules_ssh : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?allow_email_alias:bool -> usernames:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The rules that define how users may connect to the targets secured by your application. *)
@@ -2942,6 +3709,9 @@ module Connection_rules_infra : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ssh:Connection_rules_ssh.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [policies] member of {!App_response_infrastructure_application.t}. *)
@@ -2977,6 +3747,22 @@ Example: [Allow devs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?connection_rules:Connection_rules_infra.t ->
+    ?mfa_config:Infra_mfa_config.t ->
+    ?created_at:string ->
+    ?decision:Decision.t ->
+    ?exclude:Rule.t list ->
+    ?id:string ->
+    ?include_:Rule.t list ->
+    ?name:string ->
+    ?policy_resolution_account_id:string ->
+    ?require:Rule.t list ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the targets secured by the application. *)
@@ -3009,6 +3795,21 @@ Example: [8h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?mfa_config:Infra_mfa_config.t ->
+    ?name:string ->
+    ?session_duration:string ->
+    type_:App_response_infrastructure_application_type.t ->
+    target_criteria:Target_criteria_infra_app.t list ->
+    ?policies:Infra_policy_resp.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines targets covered by the application. Use either the legacy top-level target_attributes format or the rule format, but not both. The rule format requires include; require and exclude are optional. *)
@@ -3176,6 +3977,48 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    target_criteria:Target_criteria_self_hosted_app.t list ->
+    ?allow_authenticate_via_warp:bool ->
+    ?allow_iframe:bool ->
+    ?allowed_idps:string list ->
+    ?app_launcher_visible:bool ->
+    ?auto_redirect_to_identity:bool ->
+    ?cors_headers:Cors_headers.t ->
+    ?custom_deny_message:string ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?destinations:Destinations_item.t list ->
+    domain:string ->
+    ?eager_redirect_cookie_setting:bool ->
+    ?enable_binding_cookie:bool ->
+    ?http_only_cookie_attribute:bool ->
+    ?logo_url:string ->
+    ?mfa_config:Mfa_config.t ->
+    ?name:string ->
+    ?oauth_configuration:Oauth_configuration.t ->
+    ?options_preflight_bypass:bool ->
+    ?path_cookie_attribute:bool ->
+    ?read_service_tokens_from_header:string ->
+    ?same_site_cookie_attribute:string ->
+    ?scim_config:Scim_config.t ->
+    ?self_hosted_domains:string list ->
+    ?service_auth_401_redirect:bool ->
+    ?session_duration:string ->
+    ?skip_interstitial:bool ->
+    ?tags:string list ->
+    type_:App_response_browser_rdp_application_type.t ->
+    ?use_clientless_isolation_app_launcher_url:bool ->
+    ?policies:App_policy_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
@@ -3275,6 +4118,34 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?allow_authenticate_via_warp:bool ->
+    ?allowed_idps:string list ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_deny_message:string ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?destinations:Destinations_item.t list ->
+    ?http_only_cookie_attribute:bool ->
+    ?logo_url:string ->
+    ?name:string ->
+    ?oauth_configuration:Oauth_configuration.t ->
+    ?options_preflight_bypass:bool ->
+    ?same_site_cookie_attribute:string ->
+    ?scim_config:Scim_config.t ->
+    ?session_duration:string ->
+    ?tags:string list ->
+    type_:App_response_mcp_server_application_type.t ->
+    ?policies:App_policy_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
@@ -3378,42 +4249,70 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?aud:string ->
+    ?created_at:string ->
+    ?id:string ->
+    ?updated_at:string ->
+    ?allow_authenticate_via_warp:bool ->
+    ?allowed_idps:string list ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_deny_message:string ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?destinations:Destinations_item.t list ->
+    ?domain:string ->
+    ?http_only_cookie_attribute:bool ->
+    ?logo_url:string ->
+    ?name:string ->
+    ?oauth_configuration:Oauth_configuration.t ->
+    ?options_preflight_bypass:bool ->
+    ?same_site_cookie_attribute:string ->
+    ?scim_config:Scim_config.t ->
+    ?session_duration:string ->
+    ?tags:string list ->
+    type_:App_response_mcp_server_portal_application_type.t ->
+    ?policies:App_policy_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
 module App_response : sig
   type t =
-    | App_response_end_user_application of App_response_end_user_application.t
+    | End_user_application of App_response_end_user_application.t
         (** End User Application *)
-    | App_response_self_hosted_application of
-        App_response_self_hosted_application.t  (** Self Hosted Application *)
-    | App_response_saa_s_application of App_response_saa_s_application.t
+    | Self_hosted_application of App_response_self_hosted_application.t
+        (** Self Hosted Application *)
+    | Saa_s_application of App_response_saa_s_application.t
         (** SaaS Application *)
-    | App_response_browser_ssh_application of
-        App_response_browser_ssh_application.t  (** Browser SSH Application *)
-    | App_response_browser_vnc_application of
-        App_response_browser_vnc_application.t  (** Browser VNC Application *)
-    | App_response_app_launcher_application of
-        App_response_app_launcher_application.t  (** App Launcher Application *)
-    | App_response_device_enrollment_permissions_application of
+    | Browser_ssh_application of App_response_browser_ssh_application.t
+        (** Browser SSH Application *)
+    | Browser_vnc_application of App_response_browser_vnc_application.t
+        (** Browser VNC Application *)
+    | App_launcher_application of App_response_app_launcher_application.t
+        (** App Launcher Application *)
+    | Device_enrollment_permissions_application of
         App_response_device_enrollment_permissions_application.t
         (** Device Enrollment Permissions Application *)
-    | App_response_browser_isolation_permissions_application of
+    | Browser_isolation_permissions_application of
         App_response_browser_isolation_permissions_application.t
         (** Browser Isolation Permissions Application *)
-    | App_response_gateway_identity_proxy_endpoint_application of
+    | Gateway_identity_proxy_endpoint_application of
         App_response_gateway_identity_proxy_endpoint_application.t
         (** Gateway Identity Proxy Endpoint Application *)
-    | App_response_bookmark_application of App_response_bookmark_application.t
+    | Bookmark_application of App_response_bookmark_application.t
         (** Bookmark application *)
-    | App_response_infrastructure_application of
-        App_response_infrastructure_application.t
+    | Infrastructure_application of App_response_infrastructure_application.t
         (** Infrastructure application *)
-    | App_response_browser_rdp_application of
-        App_response_browser_rdp_application.t  (** Browser RDP Application *)
-    | App_response_mcp_server_application of
-        App_response_mcp_server_application.t  (** MCP Server Application *)
-    | App_response_mcp_server_portal_application of
+    | Browser_rdp_application of App_response_browser_rdp_application.t
+        (** Browser RDP Application *)
+    | Mcp_server_application of App_response_mcp_server_application.t
+        (** MCP Server Application *)
+    | Mcp_server_portal_application of
         App_response_mcp_server_portal_application.t
         (** MCP Server Portal Application *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
@@ -3471,6 +4370,19 @@ Example: [Admin Site]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_idps:string list ->
+    ?destinations:End_user_destinations_item.t list ->
+    ?domain:string ->
+    ?name:string ->
+    oauth_configuration:End_user_oauth_configuration.t ->
+    ?self_hosted_domains:string list ->
+    type_:App_response_end_user_application_type.t ->
+    user_populations:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A JSON that links a reusable policy to an application. *)
@@ -3490,10 +4402,13 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?account_id:string -> ?id:string -> ?precedence:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An application-scoped policy JSON. If the policy does not yet exist, it will be created. *)
-module App_request_self_hosted_application_policies_item_3 : sig
+module App_request_self_hosted_application_policies_item_with_decision : sig
   type t = {
     id : string option;
         (** The UUID of the policy
@@ -3547,6 +4462,27 @@ Example: [Allow devs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?precedence:int ->
+    ?approval_groups:Approval_group.t list ->
+    ?approval_required:bool ->
+    ?connection_rules:Connection_rules.t ->
+    ?isolation_required:bool ->
+    ?mfa_config:Mfa_config.t ->
+    ?purpose_justification_prompt:string ->
+    ?purpose_justification_required:bool ->
+    ?session_duration:string ->
+    decision:Decision.t ->
+    ?exclude:Rule.t list ->
+    include_:Rule.t list ->
+    name:string ->
+    ?policy_resolution_account_id:string ->
+    ?require:Rule.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [policies] member of {!App_request_self_hosted_application.t}. *)
@@ -3555,8 +4491,8 @@ module App_request_self_hosted_application_policies_item : sig
     | App_policy_link of App_policy_link.t
         (** A JSON that links a reusable policy to an application. *)
     | String of string
-    | App_request_self_hosted_application_policies_item_3 of
-        App_request_self_hosted_application_policies_item_3.t
+    | With_decision of
+        App_request_self_hosted_application_policies_item_with_decision.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -3679,6 +4615,43 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_authenticate_via_warp:bool ->
+    ?allow_iframe:bool ->
+    ?allowed_idps:string list ->
+    ?app_launcher_visible:bool ->
+    ?auto_redirect_to_identity:bool ->
+    ?cors_headers:Cors_headers.t ->
+    ?custom_deny_message:string ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?destinations:Destinations_item.t list ->
+    domain:string ->
+    ?eager_redirect_cookie_setting:bool ->
+    ?enable_binding_cookie:bool ->
+    ?http_only_cookie_attribute:bool ->
+    ?logo_url:string ->
+    ?mfa_config:Mfa_config.t ->
+    ?name:string ->
+    ?oauth_configuration:Oauth_configuration.t ->
+    ?options_preflight_bypass:bool ->
+    ?path_cookie_attribute:bool ->
+    ?read_service_tokens_from_header:string ->
+    ?same_site_cookie_attribute:string ->
+    ?scim_config:Scim_config.t ->
+    ?self_hosted_domains:string list ->
+    ?service_auth_401_redirect:bool ->
+    ?session_duration:string ->
+    ?skip_interstitial:bool ->
+    ?tags:string list ->
+    type_:App_response_self_hosted_application_type.t ->
+    ?use_clientless_isolation_app_launcher_url:bool ->
+    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_request.t}. *)
@@ -3714,6 +4687,22 @@ Example: [Admin Site]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_idps:string list ->
+    ?app_launcher_visible:bool ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_pages:string list ->
+    ?logo_url:string ->
+    ?name:string ->
+    ?saas_app:App_response_saa_s_application_saas_app.t ->
+    ?scim_config:Scim_config.t ->
+    ?tags:string list ->
+    ?type_:App_response_saa_s_application_type.t ->
+    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_request.t}. *)
@@ -3832,6 +4821,43 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_authenticate_via_warp:bool ->
+    ?allow_iframe:bool ->
+    ?allowed_idps:string list ->
+    ?app_launcher_visible:bool ->
+    ?auto_redirect_to_identity:bool ->
+    ?cors_headers:Cors_headers.t ->
+    ?custom_deny_message:string ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?destinations:Destinations_item.t list ->
+    domain:string ->
+    ?eager_redirect_cookie_setting:bool ->
+    ?enable_binding_cookie:bool ->
+    ?http_only_cookie_attribute:bool ->
+    ?logo_url:string ->
+    ?mfa_config:Mfa_config.t ->
+    ?name:string ->
+    ?oauth_configuration:Oauth_configuration.t ->
+    ?options_preflight_bypass:bool ->
+    ?path_cookie_attribute:bool ->
+    ?read_service_tokens_from_header:string ->
+    ?same_site_cookie_attribute:string ->
+    ?scim_config:Scim_config.t ->
+    ?self_hosted_domains:string list ->
+    ?service_auth_401_redirect:bool ->
+    ?session_duration:string ->
+    ?skip_interstitial:bool ->
+    ?tags:string list ->
+    type_:App_response_browser_ssh_application_type.t ->
+    ?use_clientless_isolation_app_launcher_url:bool ->
+    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_request.t}. *)
@@ -3950,6 +4976,43 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_authenticate_via_warp:bool ->
+    ?allow_iframe:bool ->
+    ?allowed_idps:string list ->
+    ?app_launcher_visible:bool ->
+    ?auto_redirect_to_identity:bool ->
+    ?cors_headers:Cors_headers.t ->
+    ?custom_deny_message:string ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?destinations:Destinations_item.t list ->
+    domain:string ->
+    ?eager_redirect_cookie_setting:bool ->
+    ?enable_binding_cookie:bool ->
+    ?http_only_cookie_attribute:bool ->
+    ?logo_url:string ->
+    ?mfa_config:Mfa_config.t ->
+    ?name:string ->
+    ?oauth_configuration:Oauth_configuration.t ->
+    ?options_preflight_bypass:bool ->
+    ?path_cookie_attribute:bool ->
+    ?read_service_tokens_from_header:string ->
+    ?same_site_cookie_attribute:string ->
+    ?scim_config:Scim_config.t ->
+    ?self_hosted_domains:string list ->
+    ?service_auth_401_redirect:bool ->
+    ?session_duration:string ->
+    ?skip_interstitial:bool ->
+    ?tags:string list ->
+    type_:App_response_browser_vnc_application_type.t ->
+    ?use_clientless_isolation_app_launcher_url:bool ->
+    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_request.t}. *)
@@ -4001,6 +5064,27 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_idps:string list ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?domain:string ->
+    ?name:string ->
+    ?session_duration:string ->
+    type_:App_response_app_launcher_application_type.t ->
+    ?app_launcher_logo_url:string ->
+    ?bg_color:string ->
+    ?footer_links:Footer_links_item.t list ->
+    ?header_bg_color:string ->
+    ?landing_page_design:Landing_page_design.t ->
+    ?skip_app_launcher_login_page:bool ->
+    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_request.t}. *)
@@ -4030,6 +5114,21 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_idps:string list ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?domain:string ->
+    ?name:string ->
+    ?session_duration:string ->
+    type_:App_response_device_enrollment_permissions_application_type.t ->
+    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_request.t}. *)
@@ -4059,6 +5158,21 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_idps:string list ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?domain:string ->
+    ?name:string ->
+    ?session_duration:string ->
+    type_:App_response_browser_isolation_permissions_application_type.t ->
+    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_request.t}. *)
@@ -4090,6 +5204,21 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_idps:string list ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?domain:string ->
+    ?name:string ->
+    ?session_duration:string ->
+    type_:App_response_gateway_identity_proxy_endpoint_application_type.t ->
+    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_request.t}. *)
@@ -4120,6 +5249,18 @@ Example: [Admin Site]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app_launcher_visible:bool ->
+    ?domain:string ->
+    ?logo_url:string ->
+    ?name:string ->
+    ?tags:string list ->
+    ?type_:App_response_bookmark_application_type.t ->
+    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [policies] member of {!App_request_infrastructure_application.t}. *)
@@ -4149,6 +5290,19 @@ Example: [Allow devs]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?connection_rules:Connection_rules_infra.t ->
+    ?mfa_config:Infra_mfa_config.t ->
+    decision:Decision.t ->
+    ?exclude:Rule.t list ->
+    include_:Rule.t list ->
+    name:string ->
+    ?policy_resolution_account_id:string ->
+    ?require:Rule.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the targets secured by the application. *)
@@ -4172,6 +5326,17 @@ Example: [8h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?mfa_config:Infra_mfa_config.t ->
+    ?name:string ->
+    ?session_duration:string ->
+    type_:App_response_infrastructure_application_type.t ->
+    target_criteria:Target_criteria_infra_app.t list ->
+    ?policies:Infra_policy_req.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Contains the targets secured by the application. *)
@@ -4291,6 +5456,44 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    target_criteria:Target_criteria_self_hosted_app.t list ->
+    ?allow_authenticate_via_warp:bool ->
+    ?allow_iframe:bool ->
+    ?allowed_idps:string list ->
+    ?app_launcher_visible:bool ->
+    ?auto_redirect_to_identity:bool ->
+    ?cors_headers:Cors_headers.t ->
+    ?custom_deny_message:string ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?destinations:Destinations_item.t list ->
+    domain:string ->
+    ?eager_redirect_cookie_setting:bool ->
+    ?enable_binding_cookie:bool ->
+    ?http_only_cookie_attribute:bool ->
+    ?logo_url:string ->
+    ?mfa_config:Mfa_config.t ->
+    ?name:string ->
+    ?oauth_configuration:Oauth_configuration.t ->
+    ?options_preflight_bypass:bool ->
+    ?path_cookie_attribute:bool ->
+    ?read_service_tokens_from_header:string ->
+    ?same_site_cookie_attribute:string ->
+    ?scim_config:Scim_config.t ->
+    ?self_hosted_domains:string list ->
+    ?service_auth_401_redirect:bool ->
+    ?session_duration:string ->
+    ?skip_interstitial:bool ->
+    ?tags:string list ->
+    type_:App_response_browser_rdp_application_type.t ->
+    ?use_clientless_isolation_app_launcher_url:bool ->
+    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_request.t}. *)
@@ -4351,6 +5554,30 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_authenticate_via_warp:bool ->
+    ?allowed_idps:string list ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_deny_message:string ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?destinations:Destinations_item.t list ->
+    ?http_only_cookie_attribute:bool ->
+    ?logo_url:string ->
+    ?name:string ->
+    ?oauth_configuration:Oauth_configuration.t ->
+    ?options_preflight_bypass:bool ->
+    ?same_site_cookie_attribute:string ->
+    ?scim_config:Scim_config.t ->
+    ?session_duration:string ->
+    ?tags:string list ->
+    type_:App_response_mcp_server_application_type.t ->
+    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!App_request.t}. *)
@@ -4415,6 +5642,31 @@ Example: [24h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_authenticate_via_warp:bool ->
+    ?allowed_idps:string list ->
+    ?auto_redirect_to_identity:bool ->
+    ?custom_deny_message:string ->
+    ?custom_deny_url:string ->
+    ?custom_non_identity_deny_url:string ->
+    ?custom_pages:string list ->
+    ?destinations:Destinations_item.t list ->
+    ?domain:string ->
+    ?http_only_cookie_attribute:bool ->
+    ?logo_url:string ->
+    ?name:string ->
+    ?oauth_configuration:Oauth_configuration.t ->
+    ?options_preflight_bypass:bool ->
+    ?same_site_cookie_attribute:string ->
+    ?scim_config:Scim_config.t ->
+    ?session_duration:string ->
+    ?tags:string list ->
+    type_:App_response_mcp_server_portal_application_type.t ->
+    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -4422,35 +5674,34 @@ module App_request : sig
   type t =
     | End_user_props of End_user_props.t
         (** An end user application is a public self-hosted application backed by exactly one organization-owned user population. End user applications use a canonical allow-everyone policy and do not support custom policies, SCIM configuration, MFA configuration, or private destinations. *)
-    | App_request_self_hosted_application of
-        App_request_self_hosted_application.t  (** Self Hosted Application *)
-    | App_request_saa_s_application of App_request_saa_s_application.t
+    | Self_hosted_application of App_request_self_hosted_application.t
+        (** Self Hosted Application *)
+    | Saa_s_application of App_request_saa_s_application.t
         (** SaaS Application *)
-    | App_request_browser_ssh_application of
-        App_request_browser_ssh_application.t  (** Browser SSH Application *)
-    | App_request_browser_vnc_application of
-        App_request_browser_vnc_application.t  (** Browser VNC Application *)
-    | App_request_app_launcher_application of
-        App_request_app_launcher_application.t  (** App Launcher Application *)
-    | App_request_device_enrollment_permissions_application of
+    | Browser_ssh_application of App_request_browser_ssh_application.t
+        (** Browser SSH Application *)
+    | Browser_vnc_application of App_request_browser_vnc_application.t
+        (** Browser VNC Application *)
+    | App_launcher_application of App_request_app_launcher_application.t
+        (** App Launcher Application *)
+    | Device_enrollment_permissions_application of
         App_request_device_enrollment_permissions_application.t
         (** Device Enrollment Permissions Application *)
-    | App_request_browser_isolation_permissions_application of
+    | Browser_isolation_permissions_application of
         App_request_browser_isolation_permissions_application.t
         (** Browser Isolation Permissions Application *)
-    | App_request_gateway_identity_proxy_endpoint_application of
+    | Gateway_identity_proxy_endpoint_application of
         App_request_gateway_identity_proxy_endpoint_application.t
         (** Gateway Identity Proxy Endpoint Application *)
-    | App_request_bookmark_application of App_request_bookmark_application.t
+    | Bookmark_application of App_request_bookmark_application.t
         (** Bookmark application *)
-    | App_request_infrastructure_application of
-        App_request_infrastructure_application.t
+    | Infrastructure_application of App_request_infrastructure_application.t
         (** Infrastructure application *)
-    | App_request_browser_rdp_application of
-        App_request_browser_rdp_application.t  (** Browser RDP Application *)
-    | App_request_mcp_server_application of App_request_mcp_server_application.t
+    | Browser_rdp_application of App_request_browser_rdp_application.t
+        (** Browser RDP Application *)
+    | Mcp_server_application of App_request_mcp_server_application.t
         (** MCP Server Application *)
-    | App_request_mcp_server_portal_application of
+    | Mcp_server_portal_application of
         App_request_mcp_server_portal_application.t
         (** MCP Server Portal Application *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
@@ -4470,6 +5721,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -4533,8 +5787,8 @@ Adds a new application to Access.
 
 val get :
   account_or_zone:List_account_or_zone.t ->
-  app_id:string ->
   account_or_zone_id:string ->
+  app_id:string ->
   unit ->
   App_response.t Cloudflare_runtime.op
 (** Get an Access application.
@@ -4549,8 +5803,8 @@ Fetches information about an Access application.
 
 val update :
   account_or_zone:List_account_or_zone.t ->
-  app_id:string ->
   account_or_zone_id:string ->
+  app_id:string ->
   body:App_request.t ->
   unit ->
   App_response.t Cloudflare_runtime.op
@@ -4566,8 +5820,8 @@ Updates an Access application.
 
 val delete :
   account_or_zone:List_account_or_zone.t ->
-  app_id:string ->
   account_or_zone_id:string ->
+  app_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete an Access application.
@@ -4582,8 +5836,8 @@ Deletes an application from Access.
 
 val revoke_tokens :
   account_or_zone:List_account_or_zone.t ->
-  app_id:string ->
   account_or_zone_id:string ->
+  app_id:string ->
   unit ->
   Jsont.json option Cloudflare_runtime.op
 (** Revoke application tokens.

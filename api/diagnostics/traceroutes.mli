@@ -45,6 +45,16 @@ Example: [icmp]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?max_ttl:int ->
+    ?packet_type:Packet_type.t ->
+    ?packets_per_ttl:int ->
+    ?port:int ->
+    ?wait_time:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -63,6 +73,10 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?colos:string list -> ?options:Options.t -> targets:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [colo] member of {!Colo_result.t}. *)
@@ -78,6 +92,9 @@ Example: [den01]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?city:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Errors resulting from collecting traceroute from colo to target. *)
@@ -119,6 +136,20 @@ module Node_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?asn:string ->
+    ?ip:string ->
+    ?labels:string list ->
+    ?max_rtt_ms:float ->
+    ?mean_rtt_ms:float ->
+    ?min_rtt_ms:float ->
+    ?name:string ->
+    ?packet_count:int ->
+    ?std_dev_rtt_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [hops] member of {!Colo_result.t}. *)
@@ -134,6 +165,15 @@ module Hop_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?nodes:Node_result.t list ->
+    ?packets_lost:int ->
+    ?packets_sent:int ->
+    ?packets_ttl:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [colos] member of {!Target_result.t}. *)
@@ -152,6 +192,16 @@ Example: []. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?colo:Colo.t ->
+    ?error:Error.t ->
+    ?hops:Hop_result.t list ->
+    ?target_summary:Jsont.json ->
+    ?traceroute_time_ms:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -166,6 +216,9 @@ Example: [1.1.1.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?colos:Colo_result.t list -> ?target:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

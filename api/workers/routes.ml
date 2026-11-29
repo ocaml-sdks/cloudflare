@@ -16,6 +16,8 @@ module Route = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.script)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ~pattern ?script () = { id; pattern; script }
 end
 
 module Delete_result = struct
@@ -27,6 +29,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~zone_id () =
@@ -57,7 +61,7 @@ let create ~zone_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Route.jsont))
     ()
 
-let get ~route_id ~zone_id () =
+let get ~zone_id ~route_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -71,7 +75,7 @@ let get ~route_id ~zone_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Route.jsont))
     ()
 
-let update ~route_id ~zone_id ~body () =
+let update ~zone_id ~route_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -86,7 +90,7 @@ let update ~route_id ~zone_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Route.jsont))
     ()
 
-let delete ~route_id ~zone_id () =
+let delete ~zone_id ~route_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

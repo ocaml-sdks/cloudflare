@@ -27,6 +27,9 @@ module Origin_health_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rtt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?failure_reason ?healthy ?response_code ?rtt () =
+    { failure_reason; healthy; response_code; rtt }
 end
 
 module Preview_result_value = struct
@@ -47,9 +50,11 @@ module Preview_result_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?healthy ?origins () = { healthy; origins }
 end
 
-let get ~preview_id ~account_id () =
+let get ~account_id ~preview_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

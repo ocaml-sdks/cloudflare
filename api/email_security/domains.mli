@@ -38,6 +38,10 @@ module Domain_authorization : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    authorized:bool -> ?status_message:string -> ?timestamp:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dmarc_status] member of {!Domain.t}. *)
@@ -93,6 +97,14 @@ module Emails_processed : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?timestamp:string ->
+    total_emails_processed:int ->
+    total_emails_processed_previous:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The mailbox folder to scan, for API-scanning domains. *)
@@ -227,6 +239,33 @@ Example: [2014-01-01T05:20:00.12345Z].
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_delivery_modes:Delivery_mode.t list ->
+    ?authorization:Domain_authorization.t ->
+    ?created_at:string ->
+    ?dmarc_status:Dmarc_status.t ->
+    ?domain:string ->
+    ?drop_dispositions:Disposition_label.t list ->
+    ?emails_processed:Emails_processed.t ->
+    ?folder:Scannable_folder.t ->
+    ?id:string ->
+    ?inbox_provider:Domain_inbox_provider.t ->
+    ?integration_id:string ->
+    ?ip_restrictions:string list ->
+    ?last_modified:string ->
+    ?lookback_hops:int ->
+    ?modified_at:string ->
+    ?o365_tenant_id:string ->
+    ?regions:Region.t list ->
+    ?require_tls_inbound:bool ->
+    ?require_tls_outbound:bool ->
+    ?spf_status:Spf_status.t ->
+    ?status:Domain_status.t ->
+    ?transport:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)
@@ -298,6 +337,22 @@ module Create_domain : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    allowed_delivery_modes:Delivery_mode.t list ->
+    domain:string ->
+    drop_dispositions:Disposition_label.t list ->
+    ?folder:Scannable_folder.t ->
+    ?integration_id:string ->
+    ip_restrictions:string list ->
+    ?lookback_hops:int ->
+    regions:Region.t list ->
+    ?require_tls_inbound:bool ->
+    ?require_tls_outbound:bool ->
+    ?transport:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_delete}. *)
@@ -311,6 +366,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_delete}. *)
@@ -324,6 +382,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [patches] member of {!Bulk_apply_body.t}. *)
@@ -364,6 +425,22 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_delivery_modes:Delivery_mode.t list ->
+    ?drop_dispositions:Disposition_label.t list ->
+    ?folder:Scannable_folder.t ->
+    ?integration_id:string ->
+    ?ip_restrictions:string list ->
+    ?lookback_hops:int ->
+    ?regions:Region.t list ->
+    ?require_tls_inbound:bool ->
+    ?require_tls_outbound:bool ->
+    ?transport:string ->
+    id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for replacing an email domain. The [domain] field is intentionally absent — the domain name is immutable after creation. *)
@@ -404,6 +481,22 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    allowed_delivery_modes:Delivery_mode.t list ->
+    drop_dispositions:Disposition_label.t list ->
+    ?folder:Scannable_folder.t ->
+    ?integration_id:string ->
+    ip_restrictions:string list ->
+    ?lookback_hops:int ->
+    regions:Region.t list ->
+    ?require_tls_inbound:bool ->
+    ?require_tls_outbound:bool ->
+    ?transport:string ->
+    id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_apply}. *)
@@ -420,6 +513,15 @@ module Bulk_apply_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deletes:Bulk_delete_body_item.t list ->
+    patches:Bulk_apply_body_patches_item.t list ->
+    posts:Create_domain.t list ->
+    puts:Bulk_apply_body_puts_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_apply}. *)
@@ -433,6 +535,15 @@ module Bulk_apply_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    deletes:Deleted_domain.t list ->
+    patches:Domain.t list ->
+    posts:Domain.t list ->
+    puts:Domain.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for replacing an email domain. The [domain] field is intentionally absent — the domain name is immutable after creation. *)
@@ -469,6 +580,21 @@ module Replace_domain : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    allowed_delivery_modes:Delivery_mode.t list ->
+    drop_dispositions:Disposition_label.t list ->
+    ?folder:Scannable_folder.t ->
+    ?integration_id:string ->
+    ip_restrictions:string list ->
+    ?lookback_hops:int ->
+    regions:Region.t list ->
+    ?require_tls_inbound:bool ->
+    ?require_tls_outbound:bool ->
+    ?transport:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -505,6 +631,21 @@ module Update_domain : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_delivery_modes:Delivery_mode.t list ->
+    ?drop_dispositions:Disposition_label.t list ->
+    ?folder:Scannable_folder.t ->
+    ?integration_id:string ->
+    ?ip_restrictions:string list ->
+    ?lookback_hops:int ->
+    ?regions:Region.t list ->
+    ?require_tls_inbound:bool ->
+    ?require_tls_outbound:bool ->
+    ?transport:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -22,6 +22,9 @@ module Settings = struct
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~china_network ~client_certificate_forwarding ~hostname () =
+    { china_network; client_certificate_forwarding; hostname }
 end
 
 module Get_account_or_zone = struct
@@ -52,6 +55,8 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~settings () = { settings }
 end
 
 let get ~account_or_zone ~account_or_zone_id () =

@@ -57,6 +57,17 @@ Example: [2020-01-01T08:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    destination_conf:string ->
+    filename:string ->
+    id:string ->
+    status:Pcaps_ownership_response_status.t ->
+    submitted:string ->
+    ?validated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -70,6 +81,9 @@ Example: [s3://pcaps-bucket?region=us-east-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : destination_conf:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-validate}. *)
@@ -87,6 +101,9 @@ Example: [ownership-challenge-9883874ecac311ec8475433579a6bf5f.txt]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : destination_conf:string -> ownership_challenge:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -144,7 +161,7 @@ Validates buckets added to the packet captures API.
 @param account_id Identifier. *)
 
 val delete :
-  ownership_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> ownership_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete buckets for full packet captures.
 
 Deletes buckets added to the packet captures API.
@@ -155,6 +172,6 @@ Deletes buckets added to the packet captures API.
 
 {b Plans:} enterprise.
 
-@param ownership_id Identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param ownership_id Identifier. *)

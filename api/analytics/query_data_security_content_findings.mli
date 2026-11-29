@@ -40,6 +40,10 @@ Example: [in]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string -> op:string -> values:Filter_values_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Returns the top N integrations for content findings. *)
@@ -64,6 +68,10 @@ Example: [2024-11-08T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    filters:Filter.t list -> from:string -> n:int64 -> to_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

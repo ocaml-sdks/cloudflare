@@ -36,6 +36,15 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    editable:bool ->
+    id:string ->
+    ?modified_on:string ->
+    value:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -57,7 +66,19 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
+
+module Edit_body = Update_body
+(** Request body of {!val-edit}. *)
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** Origin TLS Compliance Modes constrains the set of TLS key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. The value is a list of named compliance modes (currently [fips] and [pqh]). Multiple modes are combined as the intersection of their permitted algorithm lists. *)
 module Delete_result : sig
@@ -75,6 +96,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : editable:bool -> id:string -> ?modified_on:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -96,7 +120,7 @@ val update :
   zone_id:string ->
   body:Update_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 [@@ocaml.doc
   "Replace Origin TLS Compliance Modes setting.\n\n\
    Replace the entire set of TLS compliance modes for the zone with the list \
@@ -113,9 +137,9 @@ val update :
 
 val edit :
   zone_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 [@@ocaml.doc
   "Change Origin TLS Compliance Modes setting.\n\n\
    Update the set of TLS compliance modes for the zone. PATCH performs a full \

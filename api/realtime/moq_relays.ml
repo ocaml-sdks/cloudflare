@@ -17,6 +17,8 @@ module Relay_list_item = struct
     |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~modified ~name ~uid () = { created; modified; name; uid }
 end
 
 module Create_body = struct
@@ -27,6 +29,8 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
 end
 
 module Upstream = struct
@@ -37,6 +41,8 @@ module Upstream = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url () = { url }
 end
 
 module Upstreams = struct
@@ -53,6 +59,8 @@ module Upstreams = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upstreams)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?upstreams () = { enabled; upstreams }
 end
 
 module Relay_config = struct
@@ -64,6 +72,8 @@ module Relay_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upstreams)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?upstreams () = { upstreams }
 end
 
 module Cloudflare_jwt_token_operations_item = struct
@@ -116,6 +126,9 @@ module Cloudflare_jwt_token = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created ~expires ~jti ?label ~operations ?secret () =
+    { created; expires; jti; label; operations; secret }
 end
 
 module Issuer = struct
@@ -163,6 +176,9 @@ module Issuer = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Cloudflare; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~cloudflare_tokens ~type_ ~issuer () =
+    { cloudflare_tokens; type_; issuer }
 end
 
 module Relay_create_response = struct
@@ -194,6 +210,9 @@ module Relay_create_response = struct
     |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config ~created ~issuers ~modified ~name ~uid () =
+    { config; created; issuers; modified; name; uid }
 end
 
 module Relay = struct
@@ -224,6 +243,9 @@ module Relay = struct
     |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~config ~created ~modified ~name ?status ~uid () =
+    { config; created; modified; name; status; uid }
 end
 
 module Update_body = struct
@@ -238,6 +260,8 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ?name () = { config; name }
 end
 
 let list ~account_id ?created_before ?created_after ?per_page ?asc () =

@@ -187,6 +187,32 @@ module Submission = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?customer_status ?escalated_as ?escalated_at ?escalated_by
+      ?escalated_submission_id ?original_disposition ?original_edf_hash
+      ?original_postfix_id ?outcome ?outcome_disposition ~requested_at
+      ?requested_by ?requested_disposition ?requested_ts ?status ?subject
+      ~submission_id ?type_ () =
+    {
+      customer_status;
+      escalated_as;
+      escalated_at;
+      escalated_by;
+      escalated_submission_id;
+      original_disposition;
+      original_edf_hash;
+      original_postfix_id;
+      outcome;
+      outcome_disposition;
+      requested_at;
+      requested_by;
+      requested_disposition;
+      requested_ts;
+      status;
+      subject;
+      submission_id;
+      type_;
+    }
 end
 
 module List_type = struct
@@ -293,6 +319,9 @@ module Reclassification_submission = struct
     |> Jsont.Object.mem "expected_disposition" Submission_disposition.jsont
          ~enc:(fun (r : t) -> r.expected_disposition)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~alert_id ?escalated_submission_id ~expected_disposition () =
+    { alert_id; escalated_submission_id; expected_disposition }
 end
 
 module Create_body_Reclassification = struct
@@ -307,6 +336,8 @@ module Create_body_Reclassification = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~messages () = { messages }
 end
 
 module Missed_detection_submission = struct
@@ -356,6 +387,17 @@ module Missed_detection_submission = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.recipient_emails)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?eml_content ?escalated_submission_id ~expected_disposition
+      ~message_id ~postfix_id ~recipient_emails () =
+    {
+      eml_content;
+      escalated_submission_id;
+      expected_disposition;
+      message_id;
+      postfix_id;
+      recipient_emails;
+    }
 end
 
 module Create_body_Missed_detection = struct
@@ -370,6 +412,8 @@ module Create_body_Missed_detection = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~messages () = { messages }
 end
 
 module Create_body = struct
@@ -419,6 +463,8 @@ module Create_body = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Submission_result = struct
@@ -435,6 +481,8 @@ module Submission_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~accepted ?error ~id () = { accepted; error; id }
 end
 
 module Create_result = struct
@@ -447,6 +495,8 @@ module Create_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.results)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~results () = { results }
 end
 
 let list ~account_id ?start ?end_ ?type_ ?submission_id ?original_disposition

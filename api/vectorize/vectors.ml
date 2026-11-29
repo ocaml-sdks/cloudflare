@@ -13,6 +13,8 @@ module Index_delete_vectors_by_id_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ids () = { ids }
 end
 
 module Index_delete_vectors_by_id_v2_response = struct
@@ -25,6 +27,8 @@ module Index_delete_vectors_by_id_v2_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mutation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mutation_id () = { mutation_id }
 end
 
 module Index_get_vectors_by_id_request = struct
@@ -38,6 +42,8 @@ module Index_get_vectors_by_id_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ids () = { ids }
 end
 
 module Index_get_vectors_by_id_response_item = struct
@@ -65,6 +71,9 @@ module Index_get_vectors_by_id_response_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?metadata ?namespace ?values () =
+    { id; metadata; namespace; values }
 end
 
 module Index_insert_v2_response = struct
@@ -77,6 +86,8 @@ module Index_insert_v2_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mutation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mutation_id () = { mutation_id }
 end
 
 module Insert_unparsable_behavior = struct
@@ -105,6 +116,8 @@ module Vector_list_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") () = { id }
 end
 
 module Index_list_vectors_response = struct
@@ -153,6 +166,17 @@ module Index_list_vectors_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.vectors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ?cursor_expiration_timestamp ~is_truncated ?next_cursor
+      ~total_count ~vectors () =
+    {
+      count;
+      cursor_expiration_timestamp;
+      is_truncated;
+      next_cursor;
+      total_count;
+      vectors;
+    }
 end
 
 module Index_query_v2_request_return_metadata = struct
@@ -206,6 +230,9 @@ module Index_query_v2_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.vector)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?filter ?return_metadata ?return_values ?top_k ~vector () =
+    { filter; return_metadata; return_values; top_k; vector }
 end
 
 module Index_query_v2_response_matches_item = struct
@@ -238,6 +265,9 @@ module Index_query_v2_response_matches_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?metadata ?namespace ?score ?values () =
+    { id; metadata; namespace; score; values }
 end
 
 module Index_query_v2_response = struct
@@ -257,6 +287,8 @@ module Index_query_v2_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.matches)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count ?matches () = { count; matches }
 end
 
 module Index_upsert_v2_response = struct
@@ -269,6 +301,8 @@ module Index_upsert_v2_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mutation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?mutation_id () = { mutation_id }
 end
 
 let bulk_delete ~account_id ~index_name ~body () =

@@ -37,6 +37,9 @@ module K2_consumer_lag : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?records:string -> status:K2_consumer_lag_status.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!K2_monitored_subscription_start_at.t}. *)
@@ -62,6 +65,9 @@ module K2_monitored_subscription_start_at : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:K2_monitored_subscription_start_at_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -77,6 +83,17 @@ module K2_monitored_subscription : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    id:string ->
+    lag:K2_consumer_lag.t ->
+    modified_at:string ->
+    name:string ->
+    start_at:K2_monitored_subscription_start_at.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

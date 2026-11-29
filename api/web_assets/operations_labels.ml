@@ -13,6 +13,8 @@ module Bulk_post_labels_on_operation_request_managed = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?labels () = { labels }
 end
 
 module Operation_id_selector_include = struct
@@ -26,6 +28,8 @@ module Operation_id_selector_include = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.operation_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operation_ids () = { operation_ids }
 end
 
 module Operation_id_selector = struct
@@ -37,6 +41,8 @@ module Operation_id_selector = struct
     |> Jsont.Object.mem "include" Operation_id_selector_include.jsont
          ~enc:(fun (r : t) -> r.include_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~include_ () = { include_ }
 end
 
 module Bulk_post_labels_on_operation_request_user = struct
@@ -50,6 +56,8 @@ module Bulk_post_labels_on_operation_request_user = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?labels () = { labels }
 end
 
 module Bulk_post_labels_on_operation_request = struct
@@ -73,6 +81,8 @@ module Bulk_post_labels_on_operation_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?managed ~selector ?user () = { managed; selector; user }
 end
 
 module Method = struct
@@ -162,6 +172,9 @@ module Label = struct
     |> Jsont.Object.mem "source" Label_source.jsont ~enc:(fun (r : t) ->
         r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~description ~last_updated ~metadata ~name ~source () =
+    { created_at; description; last_updated; metadata; name; source }
 end
 
 module Operation_with_labels_only = struct
@@ -194,6 +207,9 @@ module Operation_with_labels_only = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~endpoint ~host ~method_ ~last_updated ~operation_id ?labels () =
+    { endpoint; host; method_; last_updated; operation_id; labels }
 end
 
 module Bulk_put_labels_on_operation_request_managed = struct
@@ -207,6 +223,8 @@ module Bulk_put_labels_on_operation_request_managed = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~labels () = { labels }
 end
 
 module Bulk_put_labels_on_operation_request_user = struct
@@ -220,6 +238,8 @@ module Bulk_put_labels_on_operation_request_user = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~labels () = { labels }
 end
 
 module Bulk_put_labels_on_operation_request = struct
@@ -240,6 +260,8 @@ module Bulk_put_labels_on_operation_request = struct
     |> Jsont.Object.mem "user" Bulk_put_labels_on_operation_request_user.jsont
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~managed ~selector ~user () = { managed; selector; user }
 end
 
 module Bulk_delete_labels_on_operation_request_managed = struct
@@ -253,6 +275,8 @@ module Bulk_delete_labels_on_operation_request_managed = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?labels () = { labels }
 end
 
 module Bulk_delete_labels_on_operation_request_user = struct
@@ -266,6 +290,8 @@ module Bulk_delete_labels_on_operation_request_user = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?labels () = { labels }
 end
 
 module Bulk_delete_labels_on_operation_request = struct
@@ -289,6 +315,8 @@ module Bulk_delete_labels_on_operation_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?managed ~selector ?user () = { managed; selector; user }
 end
 
 module Post_labels_on_operation_request = struct
@@ -306,6 +334,8 @@ module Post_labels_on_operation_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?managed ?user () = { managed; user }
 end
 
 module Put_labels_on_operation_request = struct
@@ -323,6 +353,8 @@ module Put_labels_on_operation_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?managed ?user () = { managed; user }
 end
 
 module Delete_labels_on_operation_request = struct
@@ -340,6 +372,8 @@ module Delete_labels_on_operation_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?managed ?user () = { managed; user }
 end
 
 let bulk_create ~zone_id ~body () =

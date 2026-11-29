@@ -14,7 +14,13 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?asn:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Delete_result = Get_result
+(** Response of {!val-delete}. *)
 
 (** {1 Operations}
 
@@ -32,7 +38,10 @@ Gets a list of all ASNs registered for a user for the DDoS Botnet Feed API.
 @param account_id Identifier. *)
 
 val delete :
-  account_id:string -> asn_id:int -> unit -> Get_result.t Cloudflare_runtime.op
+  account_id:string ->
+  asn_id:int ->
+  unit ->
+  Delete_result.t Cloudflare_runtime.op
 (** Delete an ASN.
 
 Delete an ASN from botnet threat feed for a given user.

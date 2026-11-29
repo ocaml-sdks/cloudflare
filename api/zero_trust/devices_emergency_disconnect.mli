@@ -23,6 +23,9 @@ Example: [1970-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?disconnect:bool -> ?timestamp:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-set}. *)
@@ -40,6 +43,9 @@ Example: [Turning off WARP for testing purposes.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : disconnect:bool -> ?justification:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

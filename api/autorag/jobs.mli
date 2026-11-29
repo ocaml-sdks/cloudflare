@@ -38,6 +38,17 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?end_reason:string ->
+    ?ended_at:string ->
+    id:string ->
+    ?last_seen_at:string ->
+    source:List_item_source.t ->
+    ?started_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -53,6 +64,17 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?end_reason:string ->
+    ?ended_at:string ->
+    id:string ->
+    ?last_seen_at:string ->
+    source:List_item_source.t ->
+    ?started_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-logs}. *)
@@ -66,6 +88,15 @@ module Logs_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:float ->
+    id:int ->
+    message:string ->
+    message_type:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -73,8 +104,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  id:string ->
   account_id:string ->
+  id:string ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -92,9 +123,9 @@ Lists jobs for an AutoRAG.
 @param id rag id *)
 
 val get :
+  account_id:string ->
   id:string ->
   job_id:string ->
-  account_id:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get a Job Details.
@@ -110,9 +141,9 @@ Returns details for an AutoRAG job.
 @param id rag id *)
 
 val logs :
+  account_id:string ->
   id:string ->
   job_id:string ->
-  account_id:string ->
   ?page:int ->
   ?per_page:int ->
   unit ->

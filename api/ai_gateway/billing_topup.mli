@@ -22,6 +22,9 @@ Example: [pm_123]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : amount:int -> ?payment_method_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -37,6 +40,16 @@ module Create_topup_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?brand:string ->
+    ?client_secret:string ->
+    ?last4:string ->
+    onboarding:bool ->
+    payment_intent_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configured threshold and amount. Null unless [state] is [active] or [needs_confirmation]. *)
@@ -54,6 +67,9 @@ Example: [500]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : amount_cents:int -> threshold_cents:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Allowed auto top-up values. *)
@@ -75,6 +91,14 @@ Example: [500]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    amount_max_cents:int ->
+    amount_min_cents:int ->
+    threshold_min_cents:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [first_topup_required]: auto top-up can be set up after the first manual top-up. [not_configured]: auto top-up is off. [active]: auto top-up is on. [needs_confirmation]: auto top-up is on, but its card has to be confirmed or replaced. [stopped]: auto top-up was turned off; [stopped_reason] says why, when known. *)
@@ -145,6 +169,17 @@ Example: [payment_declined]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    can_configure:bool ->
+    ?config:Get_topup_eligibility_v2_result_auto_topup_config.t ->
+    limits:Get_topup_eligibility_v2_result_auto_topup_limits.t ->
+    ?payment_method_id:string ->
+    state:Get_topup_eligibility_v2_result_auto_topup_state.t ->
+    ?stopped_reason:Get_topup_eligibility_v2_result_auto_topup_stopped_reason.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Allowed manual top-up amounts. *)
@@ -164,6 +199,9 @@ Example: [1000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : currency:string -> max_cents:int -> min_cents:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Manual top-up availability. *)
@@ -181,6 +219,14 @@ Example: [pm_123]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    available:bool ->
+    ?default_payment_method_id:string ->
+    limits:Get_topup_eligibility_v2_result_manual_topup_limits.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Payment method type. A card saved in a wallet has the wallet type and its card details. [link] is a card saved with Link, which has card details, or a Link payment that no card funds, which has none. *)
@@ -262,6 +308,21 @@ Example: [expired_card]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?brand:string ->
+    ?exp_month:int ->
+    ?exp_year:int ->
+    id:string ->
+    is_default:bool ->
+    ?last4:string ->
+    type_:Get_topup_eligibility_v2_result_payment_methods_item_type.t ->
+    ?unusable_reason:
+      Get_topup_eligibility_v2_result_payment_methods_item_unusable_reason.t ->
+    usable:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** What prevents a manual top-up, or [NONE]. [CONTRACT_BILLING]: the account is billed by contract. [ACCOUNT_RESTRICTED]: the account is restricted. [ELIGIBILITY_UNAVAILABLE]: eligibility could not be determined. [NO_ELIGIBLE_PAYMENT_METHOD]: no payment method can pay for a top-up. [DAILY_LIMIT_REACHED]: the account reached its daily top-up limit. *)
@@ -333,6 +394,18 @@ Example: [ready]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    auto_topup:Get_topup_eligibility_v2_result_auto_topup.t ->
+    contract_version:float ->
+    evaluated_at:string ->
+    manual_topup:Get_topup_eligibility_v2_result_manual_topup.t ->
+    payment_methods:Get_topup_eligibility_v2_result_payment_methods_item.t list ->
+    reason:Get_topup_eligibility_v2_result_reason.t ->
+    status:Get_topup_eligibility_v2_result_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [payment_methods] member of {!Eligibility_body.t}. *)
@@ -354,6 +427,9 @@ Example: [CREDIT_CARD]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?default:bool -> ?last_four:string -> ?type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-eligibility}. *)
@@ -367,6 +443,13 @@ module Eligibility_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?contract_version:int ->
+    ?payment_methods:Eligibility_body_payment_methods_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Account-level payment-method state derived from the provided list. *)
@@ -434,6 +517,9 @@ Example: [1234]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?brand:string -> last4:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Card to reference in the UI, e.g. \"use card ending 1234\"."]
 
@@ -524,6 +610,22 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_payment_method_state:
+      Get_topup_eligibility_result_account_payment_method_state.t ->
+    aig_customer_state:Get_topup_eligibility_result_aig_customer_state.t ->
+    aig_default_payment_method_state:
+      Get_topup_eligibility_result_aig_default_payment_method_state.t ->
+    ?display_payment_method:
+      Get_topup_eligibility_result_display_payment_method.t ->
+    eligible:bool ->
+    reason:Get_topup_eligibility_result_reason.t ->
+    recommended_action:Get_topup_eligibility_result_recommended_action.t ->
+    recoverable:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-limits}. *)
@@ -544,6 +646,9 @@ Example: [1000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : currency:string -> max_cents:int -> min_cents:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-status}. *)
@@ -557,6 +662,9 @@ Example: [in_1abc]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : payment_intent_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** [completed] once the top-up payment is processed and its credits are added to the balance, [pending] until then. *)
@@ -591,6 +699,10 @@ Example: [completed]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    payment_intent_id:string -> status:Topup_status_result_status.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

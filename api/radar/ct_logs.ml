@@ -113,6 +113,20 @@ module List_result_certificate_logs_item = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~api ~description ~end_exclusive ~operator ~slug ~start_inclusive
+      ~state ~state_timestamp ~url () =
+    {
+      api;
+      description;
+      end_exclusive;
+      operator;
+      slug;
+      start_inclusive;
+      state;
+      state_timestamp;
+      url;
+    }
 end
 
 module List_result = struct
@@ -127,6 +141,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.certificate_logs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate_logs () = { certificate_logs }
 end
 
 module List_format = struct
@@ -196,6 +212,9 @@ module Get_result_certificate_log_performance_endpoints_item = struct
     |> Jsont.Object.mem "uptime" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.uptime)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~endpoint ~response_time ~uptime () =
+    { endpoint; response_time; uptime }
 end
 
 module Get_result_certificate_log_performance = struct
@@ -221,6 +240,9 @@ module Get_result_certificate_log_performance = struct
     |> Jsont.Object.mem "uptime" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.uptime)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~endpoints ~response_time ~uptime () =
+    { endpoints; response_time; uptime }
 end
 
 module Get_result_certificate_log_related_item = struct
@@ -250,6 +272,9 @@ module Get_result_certificate_log_related_item = struct
     |> Jsont.Object.mem "state" List_result_certificate_logs_item_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~end_exclusive ~slug ~start_inclusive ~state () =
+    { description; end_exclusive; slug; start_inclusive; state }
 end
 
 module Get_result_certificate_log = struct
@@ -350,6 +375,27 @@ module Get_result_certificate_log = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~api ~avg_throughput ~description ~end_exclusive ~last_update
+      ~operator ?performance ~related ~slug ~start_inclusive ~state
+      ~state_timestamp ?submittable_cert_count ?submitted_cert_count ~url () =
+    {
+      api;
+      avg_throughput;
+      description;
+      end_exclusive;
+      last_update;
+      operator;
+      performance;
+      related;
+      slug;
+      start_inclusive;
+      state;
+      state_timestamp;
+      submittable_cert_count;
+      submitted_cert_count;
+      url;
+    }
 end
 
 module Get_result = struct
@@ -361,6 +407,8 @@ module Get_result = struct
     |> Jsont.Object.mem "certificateLog" Get_result_certificate_log.jsont
          ~enc:(fun (r : t) -> r.certificate_log)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate_log () = { certificate_log }
 end
 
 let list ?limit ?offset ?format () =

@@ -79,6 +79,23 @@ module Responses = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cf_resource_id ?error_description ?idp_id ?idp_resource_id
+      ?logged_at ?request_body ?request_method ?resource_group_name
+      ?resource_type ?resource_user_email ?status () =
+    {
+      cf_resource_id;
+      error_description;
+      idp_id;
+      idp_resource_id;
+      logged_at;
+      request_body;
+      request_method;
+      resource_group_name;
+      resource_type;
+      resource_user_email;
+      status;
+    }
 end
 
 module Direction = struct

@@ -25,6 +25,17 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app_uid:string ->
+    ?aud:string ->
+    ?hostname:string ->
+    ?name:string ->
+    ?policies:Jsont.json list ->
+    ?status:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [geo] member of {!List_result_user_identity.t}. *)
@@ -33,6 +44,9 @@ module List_result_user_identity_geo : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?country:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [user_identity] member of {!List_result.t}. *)
@@ -57,6 +71,22 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_id:string ->
+    ?device_sessions:Jsont.json ->
+    ?email:string ->
+    ?geo:List_result_user_identity_geo.t ->
+    ?iat:int ->
+    ?id:string ->
+    ?is_gateway:bool ->
+    ?is_warp:bool ->
+    ?name:string ->
+    ?user_uuid:string ->
+    ?version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -68,6 +98,13 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?app_state:List_result_app_state.t ->
+    ?user_identity:List_result_user_identity.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)
@@ -93,8 +130,8 @@ end
 
 val list :
   account_or_zone:List_account_or_zone.t ->
-  app_id:string ->
   account_or_zone_id:string ->
+  app_id:string ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** Test Access policies.

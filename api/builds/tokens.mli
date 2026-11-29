@@ -20,6 +20,15 @@ module List_tokens_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_token_name:string ->
+    ?build_token_uuid:string ->
+    ?cloudflare_token_id:string ->
+    ?owner_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -32,6 +41,14 @@ module Create_build_token_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    build_token_name:string ->
+    build_token_secret:string ->
+    cloudflare_token_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -46,6 +63,15 @@ module Create_build_token_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?build_token_name:string ->
+    ?build_token_uuid:string ->
+    ?cloudflare_token_id:string ->
+    ?owner_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)

@@ -14,6 +14,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : version_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [next] member of {!Create_result_elements_item_Start_outputs.t}. *)
@@ -22,6 +25,9 @@ module Create_result_elements_item_Start_outputs_next : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : element_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [outputs] member of {!Create_result_elements_item_Start.t}. *)
@@ -30,6 +36,9 @@ module Create_result_elements_item_Start_outputs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : next:Create_result_elements_item_Start_outputs_next.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_result_elements_item_Start : sig
@@ -37,6 +46,9 @@ module Create_result_elements_item_Start : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : outputs:Create_result_elements_item_Start_outputs.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"start\"] in {!Create_result_elements_item.t}."]
@@ -50,6 +62,13 @@ module Create_result_elements_item_Conditional_outputs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    false_:Create_result_elements_item_Start_outputs_next.t ->
+    true_:Create_result_elements_item_Start_outputs_next.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!Create_result_elements_item_Conditional.t}. *)
@@ -58,6 +77,9 @@ module Create_result_elements_item_Conditional_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?conditions:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_result_elements_item_Conditional : sig
@@ -68,6 +90,13 @@ module Create_result_elements_item_Conditional : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    outputs:Create_result_elements_item_Conditional_outputs.t ->
+    properties:Create_result_elements_item_Conditional_properties.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"conditional\"] in \
@@ -79,6 +108,9 @@ module Create_result_elements_item_Percentage_outputs_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : element_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_result_elements_item_Percentage : sig
@@ -90,6 +122,14 @@ module Create_result_elements_item_Percentage : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    outputs:
+      Create_result_elements_item_Percentage_outputs_value.t
+      Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"percentage\"] in \
@@ -104,6 +144,13 @@ module Create_result_elements_item_Rate_outputs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    fallback:Create_result_elements_item_Start_outputs_next.t ->
+    success:Create_result_elements_item_Start_outputs_next.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [limitType] member of {!Create_result_elements_item_Rate_properties.t}. *)
@@ -134,6 +181,15 @@ module Create_result_elements_item_Rate_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    limit:float ->
+    limit_type:Create_result_elements_item_Rate_properties_limit_type.t ->
+    window:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_result_elements_item_Rate : sig
@@ -144,6 +200,13 @@ module Create_result_elements_item_Rate : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    outputs:Create_result_elements_item_Rate_outputs.t ->
+    properties:Create_result_elements_item_Rate_properties.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"rate\"] in {!Create_result_elements_item.t}."]
@@ -159,6 +222,15 @@ module Create_result_elements_item_Model_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    model:string ->
+    provider:string ->
+    retries:float ->
+    timeout:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Create_result_elements_item_Model : sig
@@ -169,6 +241,13 @@ module Create_result_elements_item_Model : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    outputs:Create_result_elements_item_Rate_outputs.t ->
+    properties:Create_result_elements_item_Model_properties.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"model\"] in {!Create_result_elements_item.t}."]
@@ -182,6 +261,14 @@ module Create_result_elements_item_End : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    outputs:
+      Create_result_elements_item_Percentage_outputs_value.t
+      Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"end\"] in {!Create_result_elements_item.t}."]
@@ -206,6 +293,9 @@ module Create_result_elements_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -221,6 +311,17 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    elements:Create_result_elements_item.t list ->
+    gateway_id:string ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

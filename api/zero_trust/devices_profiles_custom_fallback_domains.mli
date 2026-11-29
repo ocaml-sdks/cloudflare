@@ -25,6 +25,10 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string -> ?dns_server:string list -> suffix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -32,8 +36,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  policy_id:string ->
   account_id:string ->
+  policy_id:string ->
   unit ->
   Fallback_domain.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Get the Local Domain Fallback list for a device settings profile.
@@ -43,8 +47,8 @@ Fetches the list of domains to bypass Gateway DNS resolution from a specified de
 {b Request:} [GET /accounts/{account_id}/devices/policy/{policy_id}/fallback_domains] *)
 
 val update :
-  policy_id:string ->
   account_id:string ->
+  policy_id:string ->
   body:Fallback_domain.t list ->
   unit ->
   Fallback_domain.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -57,8 +61,8 @@ Sets the list of domains to bypass Gateway DNS resolution. These domains will us
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
 
 val delete :
-  policy_id:string ->
   account_id:string ->
+  policy_id:string ->
   ?reset_defaults:bool ->
   unit ->
   Fallback_domain.t Cloudflare_runtime.page Cloudflare_runtime.op

@@ -14,6 +14,8 @@ module Data_tag_template = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~name () = { description; name }
 end
 
 module Data_tag_category_template = struct
@@ -39,6 +41,8 @@ module Data_tag_category_template = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~id ~name ~tags () = { description; id; name; tags }
 end
 
 let list ~account_id () =

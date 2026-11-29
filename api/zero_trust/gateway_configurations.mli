@@ -19,6 +19,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configure the message the user's device shows during an antivirus scan. *)
@@ -35,6 +38,15 @@ module Notification_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?include_context:bool ->
+    ?msg:string ->
+    ?support_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify anti-virus settings. *)
@@ -58,6 +70,15 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled_download_phase:bool ->
+    ?enabled_upload_phase:bool ->
+    ?fail_closed:bool ->
+    ?notification_settings:Notification_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify whether to redirect users to a Cloudflare-hosted block page or a customer-provided URI. *)
@@ -133,6 +154,26 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?background_color:string ->
+    ?enabled:bool ->
+    ?footer_text:string ->
+    ?header_text:string ->
+    ?include_context:bool ->
+    ?logo_path:string ->
+    ?mailto_address:string ->
+    ?mailto_subject:string ->
+    ?mode:Block_page_settings_mode.t ->
+    ?name:string ->
+    ?read_only:bool ->
+    ?source_account:string ->
+    ?suppress_footer:bool ->
+    ?target_uri:string ->
+    ?version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify the inspection mode as either [deep] or [shallow]. *)
@@ -163,6 +204,10 @@ Example: [deep]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?inspection_mode:Body_scanning_settings_inspection_mode.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify Clientless Browser Isolation settings. *)
@@ -180,6 +225,13 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?non_identity_enabled:bool ->
+    ?url_browser_isolation_enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception. *)
@@ -193,6 +245,9 @@ Example: [d1b364c5-1311-466e-a194-f0e943e0799f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify custom certificate settings for BYO-PKI. This field is deprecated; use [certificate] instead. *)
@@ -215,6 +270,15 @@ Example: [d1b364c5-1311-466e-a194-f0e943e0799f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?binding_status:string ->
+    ?enabled:bool ->
+    ?id:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configures user email settings for firewall policies. When you enable this, the system standardizes email addresses in the identity portion of the rule to match extended email variants in firewall policies. When you disable this setting, the system matches email addresses exactly as you provide them. Enable this setting if your email uses [.] or [+] modifiers. *)
@@ -236,6 +300,15 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?read_only:bool ->
+    ?source_account:string ->
+    ?version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify FIPS settings. *)
@@ -249,6 +322,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?tls:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Enable host selection in egress policies. *)
@@ -262,6 +338,9 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic. *)
@@ -292,6 +371,9 @@ Example: [static]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mode:Inspection_settings_mode.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify whether to detect protocols from the initial bytes of client traffic. *)
@@ -305,6 +387,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify whether to inspect encrypted HTTP traffic. *)
@@ -318,6 +403,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify the TLS interception and certificate settings Gateway applies to traffic routed through this region. *)
@@ -331,6 +419,13 @@ module Region_setting : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?certificate:Certificate_settings.t ->
+    ?tls_decrypt:Tls_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify the action to take when the system cannot scan the file. *)
@@ -363,6 +458,10 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool -> ?fallback_action:Sandbox_fallback_action.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify account settings. *)
@@ -413,6 +512,27 @@ Example: [3600]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?activity_log:Activity_log_settings.t ->
+    ?antivirus:Anti_virus_settings.t ->
+    ?block_page:Block_page_settings.t ->
+    ?body_scanning:Body_scanning_settings.t ->
+    ?browser_isolation:Browser_isolation_settings.t ->
+    ?certificate:Certificate_settings.t ->
+    ?custom_certificate:Custom_certificate_settings.t ->
+    ?extended_email_matching:Extended_email_matching.t ->
+    ?fips:Fips_settings.t ->
+    ?host_selector:Host_selector_settings.t ->
+    ?inspection:Inspection_settings.t ->
+    ?max_ttl_secs:int ->
+    ?protocol_detection:Protocol_detection.t ->
+    ?regions:Region_setting.t Cloudflare_runtime.String_map.t ->
+    ?sandbox:Sandbox.t ->
+    ?tls_decrypt:Tls_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify account settings. *)
@@ -425,6 +545,14 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?settings:Get_result_settings.t ->
+    ?created_at:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specify account settings. *)
@@ -435,7 +563,16 @@ module Gateway_account_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?settings:Get_result_settings.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -456,7 +593,7 @@ val update :
   account_id:string ->
   body:Gateway_account_settings.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update Zero Trust account configuration.
 
 Update the current Zero Trust account configuration.
@@ -471,7 +608,7 @@ val edit :
   account_id:string ->
   body:Gateway_account_settings.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Patch Zero Trust account configuration.
 
 Update (PATCH) a single subcollection of settings such as [antivirus], [tls_decrypt], [activity_log], [block_page], [browser_isolation], [fips], [body_scanning], [certificate], or [max_ttl_secs] without updating the entire configuration object. This endpoint returns an error if any settings collection lacks proper configuration.

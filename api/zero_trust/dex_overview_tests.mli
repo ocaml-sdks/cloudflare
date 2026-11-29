@@ -20,6 +20,14 @@ module Tests_response_overview_metrics : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?avg_http_availability_pct:float ->
+    ?avg_traceroute_availability_pct:float ->
+    tests_total:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [units] member of {!Aggregate_time_period.t}. *)
@@ -46,6 +54,9 @@ module Aggregate_time_period : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : units:Aggregate_time_period_units.t -> value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [history] member of {!Timing_aggregates.t}. *)
@@ -58,6 +69,14 @@ module Aggregate_stat : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?avg_ms:int ->
+    ?delta_pct:float ->
+    time_period:Aggregate_time_period.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [values] member of {!Timing_aggregates_over_time.t}. *)
@@ -66,6 +85,9 @@ module Aggregate_time_slot : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : avg_ms:int -> timestamp:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [overTime] member of {!Timing_aggregates.t}. *)
@@ -77,6 +99,13 @@ module Timing_aggregates_over_time : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    time_period:Aggregate_time_period.t ->
+    values:Aggregate_time_slot.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [resourceFetchTime] member of {!Tests_response_tests_item_http_results.t}. *)
@@ -89,6 +118,14 @@ module Timing_aggregates : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?avg_ms:int ->
+    history:Aggregate_stat.t list ->
+    ?over_time:Timing_aggregates_over_time.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [httpResults] member of {!Tests_response_tests_item.t}. *)
@@ -97,6 +134,9 @@ module Tests_response_tests_item_http_results : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : resource_fetch_time:Timing_aggregates.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [httpResultsByColo] member of {!Tests_response_tests_item.t}. *)
@@ -110,6 +150,9 @@ Example: [SJC]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : colo:string -> resource_fetch_time:Timing_aggregates.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** test type, http or traceroute *)
@@ -142,6 +185,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : default:bool -> id:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tracerouteResults] member of {!Tests_response_tests_item.t}. *)
@@ -150,6 +196,9 @@ module Tests_response_tests_item_traceroute_results : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : round_trip_time:Timing_aggregates.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tracerouteResultsByColo] member of {!Tests_response_tests_item.t}. *)
@@ -163,6 +212,9 @@ Example: [SJC]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : colo:string -> round_trip_time:Timing_aggregates.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tests] member of {!Tests_response.t}. *)
@@ -199,6 +251,29 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:string ->
+    description:string ->
+    enabled:bool ->
+    host:string ->
+    ?http_results:Tests_response_tests_item_http_results.t ->
+    ?http_results_by_colo:
+      Tests_response_tests_item_http_results_by_colo_item.t list ->
+    id:string ->
+    interval:string ->
+    kind:Tests_response_tests_item_kind.t ->
+    ?method_:string ->
+    name:string ->
+    ?target_policies:Tests_response_tests_item_target_policies_item.t list ->
+    ?targeted:bool ->
+    ?traceroute_results:Tests_response_tests_item_traceroute_results.t ->
+    ?traceroute_results_by_colo:
+      Tests_response_tests_item_traceroute_results_by_colo_item.t list ->
+    updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -211,6 +286,13 @@ module Tests_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    overview_metrics:Tests_response_overview_metrics.t ->
+    tests:Tests_response_tests_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [kind] parameter of {!val-list}. *)

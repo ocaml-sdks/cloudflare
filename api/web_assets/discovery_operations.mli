@@ -24,6 +24,10 @@ Example: [1987.06]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    last_updated:string -> ?period_seconds:int -> ?requests:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [features] member of {!Discovery_operation.t}. *)
@@ -32,6 +36,9 @@ module Traffic_stats : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?traffic_stats:Traffic_stats_traffic_stats.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {ul
@@ -130,6 +137,19 @@ Example: [GET]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?features:Traffic_stats.t ->
+    id:string ->
+    last_updated:string ->
+    origin:Api_discovery_origin.t list ->
+    state:Api_discovery_state.t ->
+    endpoint:string ->
+    host:string ->
+    method_:Method.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Direction to order results. *)
@@ -203,6 +223,9 @@ module Api_discovery_patch_multiple_request_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?state:Api_discovery_state_patch.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -218,6 +241,9 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?state:Api_discovery_state_patch.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-edit}. *)
@@ -234,6 +260,9 @@ module Edit_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?state:Api_discovery_state.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

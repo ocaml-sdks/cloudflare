@@ -11,6 +11,8 @@ module List_item_scope_Sending_domain = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module List_item_scope = struct
@@ -56,6 +58,8 @@ module List_item_scope = struct
          Jsont.Object.Case.
            [ make case_Account; make case_Sending_domain; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module List_item = struct
@@ -95,6 +99,10 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~email ?expires_at ~id ?note ~read_only ~reason ?scope ()
+      =
+    { created_at; email; expires_at; id; note; read_only; reason; scope }
 end
 
 module List_reason = struct
@@ -152,6 +160,8 @@ module Create_body_scope_Sending_domain = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 module Create_body_scope = struct
@@ -197,6 +207,8 @@ module Create_body_scope = struct
          Jsont.Object.Case.
            [ make case_Account; make case_Sending_domain; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Create_body = struct
@@ -222,6 +234,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ?expires_at ?note ?scope () =
+    { email; expires_at; note; scope }
 end
 
 module Create_result = struct
@@ -235,6 +250,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ?scope () = { id; scope }
 end
 
 module Import_body_items_item = struct
@@ -260,6 +277,9 @@ module Import_body_items_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email ?expires_at ?note ?scope () =
+    { email; expires_at; note; scope }
 end
 
 module Import_body = struct
@@ -273,6 +293,8 @@ module Import_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~items () = { items }
 end
 
 module Import_result_items_item_status = struct
@@ -328,6 +350,9 @@ module Import_result_items_item = struct
     |> Jsont.Object.mem "status" Import_result_items_item_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?email ?error ?id ~index ?scope ~status () =
+    { email; error; id; index; scope; status }
 end
 
 module Import_result = struct
@@ -363,6 +388,9 @@ module Import_result = struct
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deduplicated ~errors ~invalid ~items ~processed ~skipped ~total () =
+    { deduplicated; errors; invalid; items; processed; skipped; total }
 end
 
 module Get_result = struct
@@ -402,6 +430,10 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~email ?expires_at ~id ?note ~read_only ~reason ?scope ()
+      =
+    { created_at; email; expires_at; id; note; read_only; reason; scope }
 end
 
 module Edit_body = struct
@@ -424,7 +456,12 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expires_at ?note ?scope () = { expires_at; note; scope }
 end
+
+module Edit_result = Get_result
+module Delete_result = Create_result
 
 let list ~account_id ?per_page ?cursor ?email ?search ?reason ?scope_type
     ?scope_value () =
@@ -516,7 +553,7 @@ let edit ~account_id ~suppression_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()
 
 let delete ~account_id ~suppression_id () =
@@ -531,5 +568,5 @@ let delete ~account_id ~suppression_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()

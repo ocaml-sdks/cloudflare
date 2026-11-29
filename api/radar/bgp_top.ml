@@ -13,6 +13,8 @@ module Prefixes_result_meta_date_range_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~start_time () = { end_time; start_time }
 end
 
 module Prefixes_result_meta = struct
@@ -27,6 +29,8 @@ module Prefixes_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~date_range () = { date_range }
 end
 
 module Prefixes_result_top_0_item = struct
@@ -40,6 +44,8 @@ module Prefixes_result_top_0_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~prefix ~value () = { prefix; value }
 end
 
 module Prefixes_result = struct
@@ -58,6 +64,8 @@ module Prefixes_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.top_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~top_0 () = { meta; top_0 }
 end
 
 module Prefixes_update_type_item = struct

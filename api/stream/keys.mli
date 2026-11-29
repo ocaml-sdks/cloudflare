@@ -27,6 +27,9 @@ Example: [e9db990a82666dd571c77f944a5c5c8d]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?created:string -> ?id:string -> ?key_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -46,6 +49,10 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string -> ?id:string -> ?jwk:string -> ?pem:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -76,7 +83,7 @@ Creates an RSA private key in PEM and JWK formats. Key files are only displayed 
 @param account_id Identifier. *)
 
 val delete :
-  identifier:string -> account_id:string -> unit -> string Cloudflare_runtime.op
+  account_id:string -> identifier:string -> unit -> string Cloudflare_runtime.op
 (** Delete signing keys.
 
 Deletes signing keys and revokes all signed URLs generated with the key.
@@ -85,6 +92,6 @@ Deletes signing keys and revokes all signed URLs generated with the key.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
-@param identifier Identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param identifier Identifier. *)

@@ -15,6 +15,8 @@ module Notification_outcome_counts = struct
     |> Jsont.Object.mem "failed" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.failed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~delivered ~expired ~failed () = { delivered; expired; failed }
 end
 
 module Client_notification_scope = struct
@@ -116,6 +118,20 @@ module Client_notification = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~id ~message ?outcome_counts ?recipient_count ~scope
+      ~status ?support_url ~title () =
+    {
+      created_at;
+      id;
+      message;
+      outcome_counts;
+      recipient_count;
+      scope;
+      status;
+      support_url;
+      title;
+    }
 end
 
 module Get_notifications_response = struct
@@ -129,6 +145,8 @@ module Get_notifications_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.notifications)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~notifications () = { notifications }
 end
 
 module List_scope = struct
@@ -191,6 +209,9 @@ module Create_notification_request = struct
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message ?registration_ids ?support_url ~title () =
+    { message; registration_ids; support_url; title }
 end
 
 let list ~account_id ?page ?per_page ?search ?from ?to_ ?scope ?status () =

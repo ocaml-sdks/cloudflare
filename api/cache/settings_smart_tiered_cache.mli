@@ -43,6 +43,15 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    editable:bool ->
+    id:string ->
+    ?modified_on:string ->
+    value:Smart_tiered_cache_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Enable or disable the Smart Tiered Cache. *)
@@ -73,7 +82,16 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Smart_tiered_cache_patch_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Create_result = Get_result
+(** Response of {!val-create}. *)
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
@@ -91,6 +109,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : editable:bool -> id:string -> ?modified_on:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -114,7 +135,7 @@ val create :
   zone_id:string ->
   body:Smart_tiered_cache_patch.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Create_result.t Cloudflare_runtime.op
 (** Create Smart Tiered Cache setting.
 
 Smart Tiered Cache dynamically selects the single closest upper tier for each of your website's origins with no configuration required, using our in-house performance and routing data. Cloudflare collects latency data for each request to an origin, and uses the latency data to determine how well any upper-tier data center is connected with an origin. As a result, Cloudflare can select the data center with the lowest latency to be the upper-tier for an origin.
@@ -131,7 +152,7 @@ val edit :
   zone_id:string ->
   body:Smart_tiered_cache_patch.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Patch Smart Tiered Cache setting.
 
 Smart Tiered Cache dynamically selects the single closest upper tier for each of your website’s origins with no configuration required, using our in-house performance and routing data. Cloudflare collects latency data for each request to an origin, and uses the latency data to determine how well any upper-tier data center is connected with an origin. As a result, Cloudflare can select the data center with the lowest latency to be the upper-tier for an origin.

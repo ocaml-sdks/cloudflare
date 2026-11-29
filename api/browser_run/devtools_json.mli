@@ -23,6 +23,18 @@ module Get_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?devtools_frontend_url:string ->
+    id:string ->
+    ?title:string ->
+    type_:string ->
+    url:string ->
+    ?web_socket_debugger_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

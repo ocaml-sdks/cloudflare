@@ -31,6 +31,9 @@ module List_result_datasets_item = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~id ~meta ~tags ~title ~type_ () =
+    { description; id; meta; tags; title; type_ }
 end
 
 module List_result = struct
@@ -44,6 +47,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.datasets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~datasets () = { datasets }
 end
 
 module List_dataset_type = struct
@@ -82,6 +87,8 @@ module Download_body = struct
     |> Jsont.Object.mem "datasetId" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.dataset_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset_id () = { dataset_id }
 end
 
 module Download_response_result_dataset = struct
@@ -93,6 +100,8 @@ module Download_response_result_dataset = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url () = { url }
 end
 
 module Download_response_result = struct
@@ -104,6 +113,8 @@ module Download_response_result = struct
     |> Jsont.Object.mem "dataset" Download_response_result_dataset.jsont
          ~enc:(fun (r : t) -> r.dataset)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dataset () = { dataset }
 end
 
 module Download_response = struct
@@ -114,6 +125,8 @@ module Download_response = struct
     |> Jsont.Object.mem "result" Download_response_result.jsont
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~result () = { result }
 end
 
 let list ?limit ?offset ?dataset_type ?date ?format () =

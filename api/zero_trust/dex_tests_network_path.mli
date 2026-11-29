@@ -14,6 +14,9 @@ module Traceroute_test_network_path_response_network_path_sampling : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : unit:string -> value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [slots] member of {!Traceroute_test_network_path_response_network_path.t}. *)
@@ -36,6 +39,17 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_to_app_rtt_ms:int ->
+    ?client_to_cf_egress_rtt_ms:int ->
+    ?client_to_cf_ingress_rtt_ms:int ->
+    ?client_to_isp_rtt_ms:int ->
+    id:string ->
+    timestamp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [networkPath] member of {!Traceroute_test_network_path_response.t}. *)
@@ -49,6 +63,13 @@ module Traceroute_test_network_path_response_network_path : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?sampling:Traceroute_test_network_path_response_network_path_sampling.t ->
+    slots:Traceroute_test_network_path_response_network_path_slots_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -74,6 +95,18 @@ Example: [1.1.1.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?device_name:string ->
+    id:string ->
+    ?interval:string ->
+    ?kind:string ->
+    ?name:string ->
+    ?network_path:Traceroute_test_network_path_response_network_path.t ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [interval] parameter of {!val-get}. *)

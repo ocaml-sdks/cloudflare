@@ -21,6 +21,17 @@ module Address_validation_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?address:string ->
+    ?address2:string ->
+    ?city:string ->
+    ?country:string ->
+    ?state:string ->
+    ?zipcode:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [validated_addresses] member of {!Validate_result.t}. *)
@@ -37,6 +48,18 @@ module Validated_address : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?address:string ->
+    ?address2:string ->
+    ?city:string ->
+    ?country:string ->
+    ?state:string ->
+    ?validation_code:string ->
+    ?zipcode:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-validate}. *)
@@ -48,6 +71,9 @@ module Validate_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?validated_addresses:Validated_address.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

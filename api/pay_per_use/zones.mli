@@ -14,6 +14,9 @@ module Ppu_zone_can_be_enabled_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?can_be_enabled:bool -> id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-set_can_be_enabled}. *)
@@ -22,6 +25,9 @@ module Ppu_zones_can_be_enabled_payload : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zones:Ppu_zone_can_be_enabled_update.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_can_be_enabled}. *)
@@ -40,6 +46,17 @@ module Ppu_zone_can_be_enabled : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    can_be_enabled:bool ->
+    ?disabled_at:string ->
+    enabled:bool ->
+    ?expires_at:string ->
+    id:string ->
+    ?non_billable_since:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_configuration}. *)
@@ -57,6 +74,16 @@ module Ppu_zone_configuration_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    can_be_enabled:bool ->
+    ?disabled_at:string ->
+    enabled:bool ->
+    ?expires_at:string ->
+    ?non_billable_since:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update_configuration}. *)
@@ -65,6 +92,9 @@ module Ppu_zone_configuration_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update_configuration}. *)
@@ -80,6 +110,15 @@ module Ppu_zone_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    can_be_enabled:bool ->
+    ?disabled_at:string ->
+    enabled:bool ->
+    ?expires_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

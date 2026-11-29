@@ -11,6 +11,8 @@ module Schemas_ip_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Schemas_cidr_configuration = struct
@@ -22,6 +24,8 @@ module Schemas_cidr_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Configurations_item = struct
@@ -64,6 +68,8 @@ module Configurations_item = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Ip; make case_Ip_range; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~target () = { target }
 end
 
 module Zonelockdown = struct
@@ -111,6 +117,10 @@ module Zonelockdown = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~configurations ?(created_on = "") ~description ?(id = "")
+      ?(modified_on = "") ~paused ~urls () =
+    { configurations; created_on; description; id; modified_on; paused; urls }
 end
 
 module Create_body = struct
@@ -144,6 +154,9 @@ module Create_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~configurations ?description ?paused ?priority ~urls () =
+    { configurations; description; paused; priority; urls }
 end
 
 module Update_body = struct
@@ -161,6 +174,8 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~configurations ~urls () = { configurations; urls }
 end
 
 module Delete_response_result = struct
@@ -172,6 +187,8 @@ module Delete_response_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Delete_response = struct
@@ -183,6 +200,8 @@ module Delete_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?result () = { result }
 end
 
 let list ~zone_id ?page ?description ?modified_on ?ip ?priority ?uri_search
@@ -241,7 +260,7 @@ let create ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Zonelockdown.jsont))
     ()
 
-let get ~lock_downs_id ~zone_id () =
+let get ~zone_id ~lock_downs_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -256,7 +275,7 @@ let get ~lock_downs_id ~zone_id () =
          (Cloudflare_runtime.result_jsont Zonelockdown.jsont))
     ()
 
-let update ~lock_downs_id ~zone_id ~body () =
+let update ~zone_id ~lock_downs_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -272,7 +291,7 @@ let update ~lock_downs_id ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Zonelockdown.jsont))
     ()
 
-let delete ~lock_downs_id ~zone_id () =
+let delete ~zone_id ~lock_downs_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

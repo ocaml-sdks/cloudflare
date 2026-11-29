@@ -18,6 +18,8 @@ module Origin_request_access = struct
     |> Jsont.Object.mem "teamName" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.team_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~aud_tag ?required ~team_name () = { aud_tag; required; team_name }
 end
 
 module Origin_request = struct
@@ -121,6 +123,28 @@ module Origin_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tls_timeout)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access ?ca_pool ?connect_timeout ?disable_chunked_encoding
+      ?http2_origin ?http_host_header ?keep_alive_connections
+      ?keep_alive_timeout ?match_sn_ito_host ?no_happy_eyeballs ?no_tls_verify
+      ?origin_server_name ?proxy_type ?tcp_keep_alive ?tls_timeout () =
+    {
+      access;
+      ca_pool;
+      connect_timeout;
+      disable_chunked_encoding;
+      http2_origin;
+      http_host_header;
+      keep_alive_connections;
+      keep_alive_timeout;
+      match_sn_ito_host;
+      no_happy_eyeballs;
+      no_tls_verify;
+      origin_server_name;
+      proxy_type;
+      tcp_keep_alive;
+      tls_timeout;
+    }
 end
 
 module Ingress_rule = struct
@@ -146,6 +170,9 @@ module Ingress_rule = struct
     |> Jsont.Object.mem "service" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hostname ?origin_request ?path ~service () =
+    { hostname; origin_request; path; service }
 end
 
 module Config_warp_routing = struct
@@ -157,6 +184,8 @@ module Config_warp_routing = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Config = struct
@@ -180,6 +209,9 @@ module Config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.warp_routing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ingress ?origin_request ?warp_routing () =
+    { ingress; origin_request; warp_routing }
 end
 
 module Config_src_2 = struct
@@ -232,6 +264,9 @@ module Configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?config ?created_at ?source ?tunnel_id ?version () =
+    { account_id; config; created_at; source; tunnel_id; version }
 end
 
 module Update_body = struct
@@ -243,6 +278,8 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config () = { config }
 end
 
 module Delete_result = struct

@@ -40,6 +40,10 @@ module Applications_review_status_response_content = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?approved_apps ?created_at ?in_review_apps ?unapproved_apps
+      ?updated_at () =
+    { approved_apps; created_at; in_review_apps; unapproved_apps; updated_at }
 end
 
 module Update_body = struct
@@ -66,6 +70,9 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.unapproved_apps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~approved_apps ~in_review_apps ~unapproved_apps () =
+    { approved_apps; in_review_apps; unapproved_apps }
 end
 
 let list ~account_id () =

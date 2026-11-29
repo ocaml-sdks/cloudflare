@@ -49,6 +49,19 @@ Example: [1bedc50d-42b3-473c-b108-ff3d10c0d925]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?client_version:string ->
+    ?colo_name:string ->
+    ?id:string ->
+    ?is_pending_reconnect:bool ->
+    ?opened_at:string ->
+    ?origin_ip:string ->
+    ?uuid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of the tunnel. Valid values are [inactive] (tunnel has never been run), [degraded] (tunnel is active and able to serve traffic but in an unhealthy state), [healthy] (tunnel is active and able to serve traffic), or [down] (tunnel can not serve traffic as it has no connections to the Cloudflare Edge). *)
@@ -143,6 +156,22 @@ Example: [cfd_tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_tag:string ->
+    ?connections:Schemas_connection.t list ->
+    ?conns_active_at:string ->
+    ?conns_inactive_at:string ->
+    ?created_at:string ->
+    ?deleted_at:string ->
+    ?id:string ->
+    ?metadata:Jsont.json ->
+    ?name:string ->
+    ?status:Status.t ->
+    ?tun_type:Tunnel_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -157,6 +186,9 @@ Example: [blog]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ha:bool -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -174,6 +206,9 @@ Example: [AQIDBAUGBwgBAgMEBQYHCAECAwQFBgcIAQIDBAUGBwg=]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?tunnel_secret:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-failover}. *)
@@ -187,6 +222,9 @@ Example: [1bedc50d-42b3-473c-b108-ff3d10c0d925]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : client_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

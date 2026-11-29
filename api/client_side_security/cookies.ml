@@ -131,6 +131,27 @@ module Cookie = struct
          ~enc:(fun (r : t) -> r.secure_attribute)
     |> Jsont.Object.mem "type" Cookie_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?domain_attribute ?expires_attribute ~first_seen_at ~host
+      ?http_only_attribute ?(id = "") ~last_seen_at ?max_age_attribute ~name
+      ?page_urls ?path_attribute ?same_site_attribute ?secure_attribute ~type_
+      () =
+    {
+      domain_attribute;
+      expires_attribute;
+      first_seen_at;
+      host;
+      http_only_attribute;
+      id;
+      last_seen_at;
+      max_age_attribute;
+      name;
+      page_urls;
+      path_attribute;
+      same_site_attribute;
+      secure_attribute;
+      type_;
+    }
 end
 
 module List_order_by = struct

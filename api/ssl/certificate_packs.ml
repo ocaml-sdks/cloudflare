@@ -55,6 +55,8 @@ module Certificate_pack_certificate_geo_restrictions = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?label () = { label }
 end
 
 module Certificate_pack_certificate = struct
@@ -140,6 +142,23 @@ module Certificate_pack_certificate = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bundle_method ?expires_on ?geo_restrictions ~hosts ~id ?issuer
+      ?modified_on ?priority ?signature ~status ?uploaded_on ?zone_id () =
+    {
+      bundle_method;
+      expires_on;
+      geo_restrictions;
+      hosts;
+      id;
+      issuer;
+      modified_on;
+      priority;
+      signature;
+      status;
+      uploaded_on;
+      zone_id;
+    }
 end
 
 module Validation_record = struct
@@ -202,6 +221,19 @@ module Validation_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.txt_value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cname ?cname_target ?emails ?http_body ?http_url ?status ?txt_name
+      ?txt_value () =
+    {
+      cname;
+      cname_target;
+      emails;
+      http_body;
+      http_url;
+      status;
+      txt_name;
+      txt_value;
+    }
 end
 
 module Status_5 = struct
@@ -329,6 +361,8 @@ module Certificate_pack_validation_errors_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?message () = { message }
 end
 
 module Validation_method = struct
@@ -444,6 +478,26 @@ module Certificate_pack = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validity_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?certificate_authority ~certificates ?cloudflare_branding
+      ?dcv_delegation_records ~hosts ?(id = "") ?primary_certificate ~status
+      ~type_ ?validation_errors ?validation_method ?validation_records
+      ?validity_days () =
+    {
+      certificate_authority;
+      certificates;
+      cloudflare_branding;
+      dcv_delegation_records;
+      hosts;
+      id;
+      primary_certificate;
+      status;
+      type_;
+      validation_errors;
+      validation_method;
+      validation_records;
+      validity_days;
+    }
 end
 
 module List_deploy = struct
@@ -507,6 +561,17 @@ module Create_body = struct
     |> Jsont.Object.mem "validity_days" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.validity_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate_authority ?cloudflare_branding ~hosts ~type_
+      ~validation_method ~validity_days () =
+    {
+      certificate_authority;
+      cloudflare_branding;
+      hosts;
+      type_;
+      validation_method;
+      validity_days;
+    }
 end
 
 module Certificate_pack_order = struct
@@ -560,6 +625,18 @@ module Certificate_pack_order = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validity_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?certificate_authority ~hosts ?(id = "") ~status ~type_
+      ?validation_method ?validity_days () =
+    {
+      certificate_authority;
+      hosts;
+      id;
+      status;
+      type_;
+      validation_method;
+      validity_days;
+    }
 end
 
 module Edit_body = struct
@@ -572,6 +649,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cloudflare_branding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cloudflare_branding () = { cloudflare_branding }
 end
 
 module Delete_result = struct
@@ -583,6 +662,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let list ~zone_id ?page ?per_page ?status ?deploy () =
@@ -630,7 +711,7 @@ let create ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Certificate_pack_order.jsont))
     ()
 
-let get ~certificate_pack_id ~zone_id () =
+let get ~zone_id ~certificate_pack_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -645,7 +726,7 @@ let get ~certificate_pack_id ~zone_id () =
          (Cloudflare_runtime.result_jsont Certificate_pack.jsont))
     ()
 
-let edit ~certificate_pack_id ~zone_id ~body () =
+let edit ~zone_id ~certificate_pack_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -661,7 +742,7 @@ let edit ~certificate_pack_id ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Certificate_pack.jsont))
     ()
 
-let delete ~certificate_pack_id ~zone_id () =
+let delete ~zone_id ~certificate_pack_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

@@ -55,6 +55,33 @@ module Agent_trace_summary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    error_count:int ->
+    ?errors:string list ->
+    ?input_tokens:float ->
+    llm_call_count:int ->
+    llm_error_count:int ->
+    models:string list ->
+    ?output_tokens:float ->
+    providers:string list ->
+    root_span_name:string ->
+    root_transaction_name:string ->
+    services:string list ->
+    spans:float ->
+    tool_call_count:int ->
+    tool_error_count:int ->
+    ?total_tokens:float ->
+    trace_duration_ms:float ->
+    trace_end_ms:float ->
+    trace_id:string ->
+    trace_start_ms:float ->
+    agents:string list ->
+    conversation_ids:string list ->
+    last_activity_ms:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** OpenTelemetry span status. Present only on spans. [unset] when the span did not set a status, including spans recorded before status was captured. *)
@@ -150,6 +177,49 @@ module Telemetry_event_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account:string ->
+    ?cloud_service:string ->
+    ?cold_start:int ->
+    ?cost:int ->
+    ?duration:int ->
+    ?end_time:int ->
+    ?end_time_ns:string ->
+    ?error:string ->
+    ?error_template:string ->
+    ?event_size:int ->
+    ?fingerprint:string ->
+    id:string ->
+    ?level:string ->
+    ?message:string ->
+    ?message_template:string ->
+    ?metric_name:string ->
+    ?origin:string ->
+    ?parent_span_id:string ->
+    ?provider:string ->
+    ?ray_id:string ->
+    ?region:string ->
+    ?request_id:string ->
+    ?service:string ->
+    ?span_id:string ->
+    ?span_name:string ->
+    ?span_status:Telemetry_event_metadata_span_status.t ->
+    ?span_status_message:string ->
+    ?stack_id:string ->
+    ?start_time:int ->
+    ?start_time_ns:string ->
+    ?status_code:int ->
+    ?timestamp_ns:string ->
+    ?trace_duration:int ->
+    ?trace_id:string ->
+    ?transaction_name:string ->
+    ?trigger:string ->
+    ?type_:string ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [eventType] member of {!Telemetry_event_workers_1.t}. *)
@@ -202,6 +272,9 @@ module Telemetry_event_workers_1_gateway : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : request_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [preview] member of {!Telemetry_event_workers_1.t}. *)
@@ -210,6 +283,9 @@ module Telemetry_event_workers_1_preview : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?name:string -> ?slug:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [scriptVersion] member of {!Telemetry_event_workers_1.t}. *)
@@ -218,6 +294,9 @@ module Telemetry_event_workers_1_script_version : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?message:string -> ?tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Telemetry_event_workers.t}. *)
@@ -241,22 +320,46 @@ module Telemetry_event_workers_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?durable_object_id:string ->
+    ?entrypoint:string ->
+    ?event:Jsont.json ->
+    event_type:Telemetry_event_workers_1_event_type.t ->
+    ?execution_model:Telemetry_event_workers_1_execution_model.t ->
+    ?gateway:Telemetry_event_workers_1_gateway.t ->
+    ?outcome:string ->
+    ?preview:Telemetry_event_workers_1_preview.t ->
+    ?request_id:string ->
+    script_name:string ->
+    ?script_version:Telemetry_event_workers_1_script_version.t ->
+    ?span_id:string ->
+    ?trace_id:string ->
+    ?truncated:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [diagnosticsChannelEvents] member of {!Telemetry_event_workers_2.t}. *)
-module Telemetry_event_workers_2_diagnostics_channel_events_item : sig
+(** Type of the [diagnosticsChannelEvents] member of {!Telemetry_event_workers_with_cpu_time_ms.t}. *)
+module Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item : sig
   type t = { channel : string; message : string; timestamp : float }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : channel:string -> message:string -> timestamp:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Telemetry_event_workers.t}. *)
-module Telemetry_event_workers_2 : sig
+module Telemetry_event_workers_with_cpu_time_ms : sig
   type t = {
     cpu_time_ms : float;
     diagnostics_channel_events :
-      Telemetry_event_workers_2_diagnostics_channel_events_item.t list option;
+      Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item.t
+      list
+      option;
     dispatch_namespace : string option;
     durable_object_id : string option;
     entrypoint : string option;
@@ -277,13 +380,38 @@ module Telemetry_event_workers_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cpu_time_ms:float ->
+    ?diagnostics_channel_events:
+      Telemetry_event_workers_with_cpu_time_ms_diagnostics_channel_events_item.t
+      list ->
+    ?dispatch_namespace:string ->
+    ?durable_object_id:string ->
+    ?entrypoint:string ->
+    ?event:Jsont.json ->
+    event_type:Telemetry_event_workers_1_event_type.t ->
+    ?execution_model:Telemetry_event_workers_1_execution_model.t ->
+    ?gateway:Telemetry_event_workers_1_gateway.t ->
+    outcome:string ->
+    ?preview:Telemetry_event_workers_1_preview.t ->
+    ?request_id:string ->
+    script_name:string ->
+    ?script_version:Telemetry_event_workers_1_script_version.t ->
+    ?span_id:string ->
+    ?trace_id:string ->
+    ?truncated:bool ->
+    wall_time_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Cloudflare Workers event information that enriches your logs for identifying and debugging issues. *)
 module Telemetry_event_workers : sig
   type t =
     | Telemetry_event_workers_1 of Telemetry_event_workers_1.t
-    | Telemetry_event_workers_2 of Telemetry_event_workers_2.t
+    | With_cpu_time_ms of Telemetry_event_workers_with_cpu_time_ms.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -319,6 +447,17 @@ module Telemetry_event : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?containers:Jsont.json ->
+    metadata:Telemetry_event_metadata.t ->
+    ?workers:Telemetry_event_workers.t ->
+    dataset:string ->
+    source:Telemetry_event_source.t ->
+    timestamp:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

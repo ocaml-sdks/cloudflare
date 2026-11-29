@@ -53,6 +53,9 @@ module Start_body_video_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?height:int -> ?width:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-start}. *)
@@ -64,6 +67,10 @@ module Start_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:string -> ?video_config:Start_body_video_config.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

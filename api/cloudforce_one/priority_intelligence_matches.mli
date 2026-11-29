@@ -18,6 +18,9 @@ module Aggregate_all_response_combined_fields_attacker : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?distinct_values:int -> distinct_values_truncated:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [fields] member of {!Aggregate_all_response_combined.t}. *)
@@ -33,6 +36,17 @@ module Aggregate_all_response_combined_fields : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attacker:Aggregate_all_response_combined_fields_attacker.t ->
+    ?attacker_country:Aggregate_all_response_combined_fields_attacker.t ->
+    ?indicator:Aggregate_all_response_combined_fields_attacker.t ->
+    ?indicator_type:Aggregate_all_response_combined_fields_attacker.t ->
+    ?tags:Aggregate_all_response_combined_fields_attacker.t ->
+    ?target_industry:Aggregate_all_response_combined_fields_attacker.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [combined] member of {!Aggregate_all_response.t}. *)
@@ -45,6 +59,10 @@ module Aggregate_all_response_combined : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    fields:Aggregate_all_response_combined_fields.t -> partial:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [buckets] member of {!Aggregate_all_response_priorities_item_fields_attacker.t}. *)
@@ -53,6 +71,9 @@ module Aggregate_all_response_priorities_item_fields_attacker_buckets_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:int -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [attacker] member of {!Aggregate_all_response_priorities_item_fields.t}. *)
@@ -67,6 +88,15 @@ module Aggregate_all_response_priorities_item_fields_attacker : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    buckets:
+      Aggregate_all_response_priorities_item_fields_attacker_buckets_item.t list ->
+    distinct_values:int ->
+    without_value:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [fields] member of {!Aggregate_all_response_priorities_item.t}. *)
@@ -85,6 +115,17 @@ module Aggregate_all_response_priorities_item_fields : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attacker:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    ?attacker_country:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    ?indicator:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    ?indicator_type:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    ?tags:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    ?target_industry:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [matches] member of {!Aggregate_all_response_priorities_item.t}. *)
@@ -101,6 +142,9 @@ module Aggregate_all_response_priorities_item_matches : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : counted:int -> missing:int -> pending:int -> total:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [priorities] member of {!Aggregate_all_response.t}. *)
@@ -117,6 +161,17 @@ module Aggregate_all_response_priorities_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?error:string ->
+    ?fields:Aggregate_all_response_priorities_item_fields.t ->
+    id:string ->
+    ?matches:Aggregate_all_response_priorities_item_matches.t ->
+    ?pause_reason:string ->
+    ?title:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-aggregate_all}. *)
@@ -129,6 +184,13 @@ module Aggregate_all_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    combined:Aggregate_all_response_combined.t ->
+    priorities:Aggregate_all_response_priorities_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Only matches in this triage state. *)
@@ -175,6 +237,9 @@ module Update_body_matches_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dataset_id:string -> event_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [triage_state] member of {!Update_body.t}. *)
@@ -205,6 +270,13 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    matches:Update_body_matches_item.t list ->
+    triage_state:Update_body_triage_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** One entry per requested field. For [tags], a match counts once for each of its tags, so tag counts can add up to more than [matches.counted]. *)
@@ -223,6 +295,17 @@ module Aggregate_response_fields : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attacker:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    ?attacker_country:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    ?indicator:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    ?indicator_type:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    ?tags:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    ?target_industry:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-aggregate}. *)
@@ -235,6 +318,13 @@ module Aggregate_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    fields:Aggregate_response_fields.t ->
+    matches:Aggregate_all_response_priorities_item_matches.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [days] member of {!Series_response.t}. *)
@@ -246,6 +336,9 @@ module Series_response_days_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:int -> date:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-series}. *)
@@ -263,6 +356,17 @@ module Series_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    days:Series_response_days_item.t list ->
+    interval:string ->
+    since:string ->
+    total:int ->
+    until:string ->
+    without_created_at:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

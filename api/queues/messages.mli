@@ -13,6 +13,9 @@ module Queue_message_text : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?body:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [content_type = \"text\"] in {!Queue_message.t}."]
@@ -22,6 +25,9 @@ module Queue_message_json : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?body:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [content_type = \"json\"] in {!Queue_message.t}."]
@@ -45,6 +51,9 @@ Example: [text]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?delay_seconds:float -> content_type:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Best-effort metrics for the queue. Values may be approximate due to the distributed nature of queues. *)
@@ -66,6 +75,14 @@ Example: [1710950954154]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    backlog_bytes:float ->
+    backlog_count:float ->
+    oldest_message_timestamp_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [metadata] member of {!Push_result.t}. *)
@@ -77,6 +94,9 @@ module Push_result_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?metrics:Queue_metrics.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-push}. *)
@@ -85,6 +105,9 @@ module Push_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?metadata:Push_result_metadata.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [acks] member of {!Ack_body.t}. *)
@@ -99,6 +122,9 @@ module Ack_body_acks_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?lease_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [retries] member of {!Ack_body.t}. *)
@@ -117,6 +143,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?delay_seconds:float -> ?lease_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-ack}. *)
@@ -128,6 +157,13 @@ module Ack_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?acks:Ack_body_acks_item.t list ->
+    ?retries:Ack_body_retries_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ack}. *)
@@ -147,6 +183,14 @@ Example: [5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ack_count:float ->
+    ?retry_count:float ->
+    ?warnings:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_push}. *)
@@ -161,7 +205,13 @@ Example: [text]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?delay_seconds:float -> ?messages:Queue_message.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Bulk_push_result = Push_result
+(** Response of {!val-bulk_push}. *)
 
 (** Request body of {!val-extend_leases}. *)
 module Extend_leases_body : sig
@@ -175,6 +225,13 @@ Example: [6000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?extend:Ack_body_acks_item.t list ->
+    ?visibility_timeout_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-extend_leases}. *)
@@ -190,6 +247,13 @@ Example: [5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?extend_count:float ->
+    ?warnings:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-peek}. *)
@@ -203,6 +267,9 @@ Example: [50]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?batch_size:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [messages] member of {!Peek_result.t}. *)
@@ -222,6 +289,17 @@ module Queue_peek_batch_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attempts:float ->
+    ?body:string ->
+    ?id:string ->
+    ?metadata:Jsont.json ->
+    ?ref:string ->
+    ?timestamp_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-peek}. *)
@@ -230,7 +308,13 @@ module Peek_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?messages:Queue_peek_batch_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Preview_body = Peek_body
+(** Request body of {!val-preview}. *)
 
 (** Type of the [messages] member of {!Preview_result.t}. *)
 module Queue_pull_batch_item : sig
@@ -252,6 +336,17 @@ module Queue_pull_batch_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?attempts:float ->
+    ?body:string ->
+    ?id:string ->
+    ?lease_id:string ->
+    ?metadata:Jsont.json ->
+    ?timestamp_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-preview}. *)
@@ -260,7 +355,13 @@ module Preview_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?messages:Queue_pull_batch_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Ack_preview_body = Ack_body
+(** Request body of {!val-ack_preview}. *)
 
 (** Response of {!val-ack_preview}. *)
 module Ack_preview_result : sig
@@ -271,6 +372,9 @@ module Ack_preview_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?warnings:string Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-pull}. *)
@@ -288,6 +392,9 @@ Example: [6000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?batch_size:float -> ?visibility_timeout_ms:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-pull}. *)
@@ -303,6 +410,14 @@ Example: [5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?message_backlog_count:float ->
+    ?messages:Queue_pull_batch_item.t list ->
+    ?metadata:Push_result_metadata.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [refs] member of {!Purge_body.t}. *)
@@ -314,6 +429,9 @@ module Purge_body_refs_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ref:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-purge}. *)
@@ -322,6 +440,9 @@ module Purge_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : refs:Purge_body_refs_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [errors] member of {!Purge_result.t}. *)
@@ -330,6 +451,9 @@ module Purge_result_errors_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-purge}. *)
@@ -343,6 +467,13 @@ module Purge_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?errors:Purge_result_errors_item.t list ->
+    ?warnings:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -350,8 +481,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val push :
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
   body:Queue_message.t ->
   unit ->
   Push_result.t Cloudflare_runtime.op
@@ -363,13 +494,13 @@ Pushes a message to a Queue.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val ack :
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
   body:Ack_body.t ->
   unit ->
   Ack_result.t Cloudflare_runtime.op
@@ -381,16 +512,16 @@ Acknowledges successfully processed Queue messages and retries messages that wer
 
 {b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val bulk_push :
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
   body:Queue_batch.t ->
   unit ->
-  Push_result.t Cloudflare_runtime.op
+  Bulk_push_result.t Cloudflare_runtime.op
 (** Push Message Batch.
 
 Pushes a batch of messages to a Queue.
@@ -399,13 +530,13 @@ Pushes a batch of messages to a Queue.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val extend_leases :
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
   body:Extend_leases_body.t ->
   unit ->
   Extend_leases_result.t Cloudflare_runtime.op
@@ -417,13 +548,13 @@ Extends message leases without incrementing the messages' [attempts] counters. E
 
 {b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val peek :
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
   body:Peek_body.t ->
   unit ->
   Peek_result.t Cloudflare_runtime.op
@@ -435,14 +566,14 @@ Peek messages from a Queue without leasing them. Each message includes a ref tha
 
 {b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val preview :
-  queue_id:string ->
   account_id:string ->
-  body:Peek_body.t ->
+  queue_id:string ->
+  body:Preview_body.t ->
   unit ->
   Preview_result.t Cloudflare_runtime.op
 (** Preview Queue Messages.
@@ -455,14 +586,14 @@ Preview messages from a Queue without leasing them. This deprecated route is ret
 
 @deprecated
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val ack_preview :
-  queue_id:string ->
   account_id:string ->
-  body:Ack_body.t ->
+  queue_id:string ->
+  body:Ack_preview_body.t ->
   unit ->
   Ack_preview_result.t Cloudflare_runtime.op
 (** Delete Previewed Queue Messages.
@@ -475,13 +606,13 @@ Delete messages returned by the legacy preview endpoint. This deprecated route i
 
 @deprecated
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val pull :
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
   body:Pull_body.t ->
   unit ->
   Pull_result.t Cloudflare_runtime.op
@@ -493,13 +624,13 @@ Pulls a batch of messages from a Queue for an HTTP pull consumer.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)
 
 val purge :
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
   body:Purge_body.t ->
   unit ->
   Purge_result.t Cloudflare_runtime.op
@@ -511,6 +642,6 @@ Delete messages from a Queue by using refs returned by the peek endpoint. Purgin
 
 {b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)

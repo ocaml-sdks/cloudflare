@@ -22,8 +22,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  operation_id:string ->
   account_id:string ->
+  operation_id:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get bulk operation status.
@@ -38,6 +38,6 @@ The [status] property can have one of the following values: [pending], [running]
 
 {b Plans:} business, enterprise, free, pro.
 
-@param operation_id The unique operation ID of the asynchronous action.
+@param account_id The Account ID for this resource.
 
-@param account_id The Account ID for this resource. *)
+@param operation_id The unique operation ID of the asynchronous action. *)

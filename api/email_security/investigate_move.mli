@@ -66,6 +66,13 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    destination:Mailbox_destination.t ->
+    ?expected_disposition:Disposition_label.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -91,6 +98,20 @@ module Move_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?completed_at:string ->
+    ?completed_timestamp:string ->
+    ?destination:string ->
+    ?item_count:int ->
+    ?message_id:string ->
+    ?operation:string ->
+    ?recipient:string ->
+    ?status:string ->
+    success:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

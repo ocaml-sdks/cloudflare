@@ -20,6 +20,8 @@ module Scope = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.colo_regions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?colo_names ?colo_regions () = { colo_names; colo_regions }
 end
 
 module Route = struct
@@ -83,6 +85,20 @@ module Route = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.weight)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?description ?(id = "") ?modified_on ~nexthop ~prefix
+      ~priority ?scope ?weight () =
+    {
+      created_on;
+      description;
+      id;
+      modified_on;
+      nexthop;
+      prefix;
+      priority;
+      scope;
+      weight;
+    }
 end
 
 module List_result = struct
@@ -95,6 +111,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.routes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?routes () = { routes }
 end
 
 module Create_route_request = struct
@@ -127,6 +145,9 @@ module Create_route_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.weight)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~nexthop ~prefix ~priority ?scope ?weight () =
+    { description; nexthop; prefix; priority; scope; weight }
 end
 
 module Route_update_single_request = struct
@@ -162,6 +183,10 @@ module Route_update_single_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.weight)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") ?description ~nexthop ~prefix ~priority ?scope ?weight ()
+      =
+    { id; description; nexthop; prefix; priority; scope; weight }
 end
 
 module Route_update_many_request = struct
@@ -176,6 +201,8 @@ module Route_update_many_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.routes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~routes () = { routes }
 end
 
 module Bulk_update_result = struct
@@ -192,6 +219,8 @@ module Bulk_update_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_routes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified ?modified_routes () = { modified; modified_routes }
 end
 
 module Route_delete_id = struct
@@ -202,6 +231,8 @@ module Route_delete_id = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") () = { id }
 end
 
 module Route_delete_many_request = struct
@@ -215,6 +246,8 @@ module Route_delete_many_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.routes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~routes () = { routes }
 end
 
 module Empty_result = struct
@@ -231,6 +264,8 @@ module Empty_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_routes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deleted ?deleted_routes () = { deleted; deleted_routes }
 end
 
 module Get_result = struct
@@ -242,6 +277,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.route)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?route () = { route }
 end
 
 module Route_update_request = struct
@@ -274,6 +311,9 @@ module Route_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.weight)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~nexthop ~prefix ~priority ?scope ?weight () =
+    { description; nexthop; prefix; priority; scope; weight }
 end
 
 module Update_result = struct
@@ -289,6 +329,8 @@ module Update_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_route)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified ?modified_route () = { modified; modified_route }
 end
 
 module Delete_result = struct
@@ -304,6 +346,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_route)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deleted ?deleted_route () = { deleted; deleted_route }
 end
 
 let list ~account_id () =
@@ -364,7 +408,7 @@ let empty ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Empty_result.jsont))
     ()
 
-let get ~route_id ~account_id () =
+let get ~account_id ~route_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -379,7 +423,7 @@ let get ~route_id ~account_id () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~route_id ~account_id ~body () =
+let update ~account_id ~route_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -395,7 +439,7 @@ let update ~route_id ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
-let delete ~route_id ~account_id () =
+let delete ~account_id ~route_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

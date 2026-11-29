@@ -21,6 +21,16 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    duration:float ->
+    events:
+      Jsont.json Cloudflare_runtime.String_map.t list
+      Cloudflare_runtime.String_map.t ->
+    session_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -10,6 +10,8 @@ module Nel_value = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
 module Nel_setting = struct
@@ -32,6 +34,9 @@ module Nel_setting = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Nel_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(editable = false) ?(id = "") ?(modified_on = "") ~value () =
+    { editable; id; modified_on; value }
 end
 
 module Nel_setting_patch = struct
@@ -41,6 +46,8 @@ module Nel_setting_patch = struct
     Jsont.Object.map ~kind:"Nel_setting_patch" (fun value -> { value })
     |> Jsont.Object.mem "value" Nel_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~value () = { value }
 end
 
 let get ~zone_id () =

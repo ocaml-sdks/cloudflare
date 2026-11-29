@@ -53,6 +53,22 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?downloaded_from:string ->
+    ?height:int ->
+    ?name:string ->
+    ?opacity:float ->
+    ?padding:float ->
+    ?position:string ->
+    ?scale:float ->
+    ?size:float ->
+    ?uid:string ->
+    ?width:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -83,6 +99,17 @@ Example: [0.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    ?opacity:float ->
+    ?padding:float ->
+    ?position:string ->
+    ?scale:float ->
+    ?url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_multipart}.
@@ -128,6 +155,17 @@ Example: [0.1]. *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    file:Cloudflare_runtime.Multipart.file ->
+    ?name:string ->
+    ?opacity:float ->
+    ?padding:float ->
+    ?position:string ->
+    ?scale:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -178,8 +216,8 @@ Creates watermark profiles using a single [HTTP POST multipart/form-data] reques
 @param account_id The account identifier tag. *)
 
 val get :
-  identifier:string ->
   account_id:string ->
+  identifier:string ->
   unit ->
   Watermarks.t Cloudflare_runtime.op
 (** Watermark profile details.
@@ -190,12 +228,12 @@ Retrieves details for a single watermark profile.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, Stream Write, Stream Read.
 
-@param identifier The unique identifier for a watermark profile.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param identifier The unique identifier for a watermark profile. *)
 
 val delete :
-  identifier:string -> account_id:string -> unit -> string Cloudflare_runtime.op
+  account_id:string -> identifier:string -> unit -> string Cloudflare_runtime.op
 (** Delete watermark profiles.
 
 Deletes a watermark profile.
@@ -204,6 +242,6 @@ Deletes a watermark profile.
 
 {b Accepted API token permissions} (at least one required){b :} Stream Write.
 
-@param identifier The unique identifier for a watermark profile.
+@param account_id The account identifier tag.
 
-@param account_id The account identifier tag. *)
+@param identifier The unique identifier for a watermark profile. *)

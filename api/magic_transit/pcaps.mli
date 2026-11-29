@@ -35,6 +35,16 @@ Example: [123]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destination_address:string ->
+    ?destination_port:float ->
+    ?protocol:float ->
+    ?source_address:string ->
+    ?source_port:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The status of the packet capture request. *)
@@ -114,6 +124,19 @@ Example: [simple]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?filter_v1:Pcaps_filter_v1.t ->
+    ?id:string ->
+    ?offset_time:string ->
+    ?status:Pcaps_status.t ->
+    ?submitted:string ->
+    ?system:string ->
+    ?time_limit:float ->
+    ?type_:Pcaps_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_item.t}. *)
@@ -168,6 +191,24 @@ Example: [simple]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?byte_limit:float ->
+    ?colo_name:string ->
+    ?destination_conf:string ->
+    ?error_message:string ->
+    ?filter_v1:Pcaps_filter_v1.t ->
+    ?id:string ->
+    ?packets_captured:int ->
+    ?status:Pcaps_status.t ->
+    ?stop_requested:string ->
+    ?submitted:string ->
+    ?system:string ->
+    ?time_limit:float ->
+    ?type_:Pcaps_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -210,6 +251,17 @@ Example: [simple]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?filter_v1:Pcaps_filter_v1.t ->
+    ?offset_time:string ->
+    packet_limit:float ->
+    system:string ->
+    time_limit:float ->
+    type_:Pcaps_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Pcaps_request_pcap.t}. *)
@@ -249,6 +301,19 @@ Example: [simple]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?byte_limit:float ->
+    colo_name:string ->
+    destination_conf:string ->
+    ?filter_v1:Pcaps_filter_v1.t ->
+    ?packet_limit:float ->
+    system:string ->
+    time_limit:float ->
+    type_:Pcaps_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -261,6 +326,12 @@ module Pcaps_request_pcap : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
+
+module Create_result = List_item
+(** Response of {!val-create}. *)
+
+module Get_result = List_item
+(** Response of {!val-get}. *)
 
 (** {1 Operations}
 
@@ -286,7 +357,7 @@ val create :
   account_id:string ->
   body:Pcaps_request_pcap.t ->
   unit ->
-  List_item.t Cloudflare_runtime.op
+  Create_result.t Cloudflare_runtime.op
 (** Create PCAP request.
 
 Create new PCAP request for account.
@@ -300,10 +371,10 @@ Create new PCAP request for account.
 @param account_id Identifier. *)
 
 val get :
-  pcap_id:string ->
   account_id:string ->
+  pcap_id:string ->
   unit ->
-  List_item.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get PCAP request.
 
 Get information for a PCAP request by id.
@@ -314,12 +385,12 @@ Get information for a PCAP request by id.
 
 {b Plans:} enterprise.
 
-@param pcap_id Identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param pcap_id Identifier. *)
 
 val stop :
-  pcap_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
+  account_id:string -> pcap_id:string -> unit -> unit Cloudflare_runtime.op
 (** Stop full PCAP.
 
 Stop full PCAP.
@@ -330,9 +401,9 @@ Stop full PCAP.
 
 {b Plans:} enterprise.
 
-@param pcap_id Identifier.
+@param account_id Identifier.
 
-@param account_id Identifier. *)
+@param pcap_id Identifier. *)
 
 (** {1 Subgroups} *)
 

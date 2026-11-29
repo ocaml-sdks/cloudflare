@@ -89,6 +89,17 @@ module Shadow_host = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issue_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~criticality ~discovered_at ~hosting_provider ~hostname ~ip_address
+      ?issue_count () =
+    {
+      criticality;
+      discovered_at;
+      hosting_provider;
+      hostname;
+      ip_address;
+      issue_count;
+    }
 end
 
 module List_result = struct
@@ -119,6 +130,9 @@ module List_result = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~collection_truncated ~domain ~entitlement ~items ~total_count () =
+    { collection_truncated; domain; entitlement; items; total_count }
 end
 
 let list ~account_id ~partner ~domain ?cursor ?per_page () =

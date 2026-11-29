@@ -57,6 +57,19 @@ module Tcp_flow_protection_rule = struct
     |> Jsont.Object.mem "scope" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~burst_sensitivity ~created_on ~id ~mode ~modified_on ~name
+      ~rate_sensitivity ~scope () =
+    {
+      burst_sensitivity;
+      created_on;
+      id;
+      mode;
+      modified_on;
+      name;
+      rate_sensitivity;
+      scope;
+    }
 end
 
 module New_tcp_flow_protection_rule = struct
@@ -85,6 +98,9 @@ module New_tcp_flow_protection_rule = struct
     |> Jsont.Object.mem "scope" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~burst_sensitivity ~mode ~name ~rate_sensitivity ~scope () =
+    { burst_sensitivity; mode; name; rate_sensitivity; scope }
 end
 
 module Tcp_flow_protection_rule_update = struct
@@ -108,6 +124,9 @@ module Tcp_flow_protection_rule_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rate_sensitivity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?burst_sensitivity ?mode ?rate_sensitivity () =
+    { burst_sensitivity; mode; rate_sensitivity }
 end
 
 let list ~account_id ?page ?per_page ?order ?direction () =

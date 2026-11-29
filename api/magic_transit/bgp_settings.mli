@@ -14,6 +14,9 @@ module Bgp_redistribute_sources : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : static_wan:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -30,6 +33,14 @@ Example: [13335]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cloudflare_asn:int ->
+    ?modified_on:string ->
+    redistribute:Bgp_redistribute_sources.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. *)
@@ -40,6 +51,9 @@ module Update_bgp_settings_redistribute_sources : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?static_wan:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -55,6 +69,13 @@ Example: [13335]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cloudflare_asn:int ->
+    ?redistribute:Update_bgp_settings_redistribute_sources.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

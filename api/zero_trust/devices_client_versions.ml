@@ -30,6 +30,9 @@ module Client_version = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?package_size ?package_url ~release_date ?release_notes ~version () =
+    { package_size; package_url; release_date; release_notes; version }
 end
 
 module List_release_track = struct

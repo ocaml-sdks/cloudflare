@@ -29,6 +29,9 @@ module List_response_item = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ?account_tag ?created_at ?updated_at ~uuid () =
+    { account_id; account_tag; created_at; updated_at; uuid }
 end
 
 module Create_body = struct
@@ -44,6 +47,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.account_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?account_tag () = { account_id; account_tag }
 end
 
 module Create_response = struct
@@ -73,6 +78,9 @@ module Create_response = struct
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ?account_tag ?created_at ?updated_at ~uuid () =
+    { account_id; account_tag; created_at; updated_at; uuid }
 end
 
 let list ~account_id ~group_id () =

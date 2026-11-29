@@ -107,6 +107,24 @@ module Deployment = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?basic_auth_credential_ids ?(created_at = "") ~default_mode
+      ?description ?domain_acl_id ?(id = "") ~name ~on_error_action
+      ?policy_set_ids ~rego_raise_error ~tags ?(updated_at = "") () =
+    {
+      basic_auth_credential_ids;
+      created_at;
+      default_mode;
+      description;
+      domain_acl_id;
+      id;
+      name;
+      on_error_action;
+      policy_set_ids;
+      rego_raise_error;
+      tags;
+      updated_at;
+    }
 end
 
 module List_order = struct
@@ -228,6 +246,20 @@ module Create_deployment_input_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?basic_auth_credential_ids ~default_mode ?description ?domain_acl_id
+      ~name ?on_error_action ?policy_set_ids ?rego_raise_error ?tags () =
+    {
+      basic_auth_credential_ids;
+      default_mode;
+      description;
+      domain_acl_id;
+      name;
+      on_error_action;
+      policy_set_ids;
+      rego_raise_error;
+      tags;
+    }
 end
 
 module Update_deployment_input_body_on_error_action = struct
@@ -309,6 +341,20 @@ module Update_deployment_input_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?basic_auth_credential_ids ~default_mode ?description ?domain_acl_id
+      ~name ?on_error_action ?policy_set_ids ?rego_raise_error ?tags () =
+    {
+      basic_auth_credential_ids;
+      default_mode;
+      description;
+      domain_acl_id;
+      name;
+      on_error_action;
+      policy_set_ids;
+      rego_raise_error;
+      tags;
+    }
 end
 
 module Deleted_result = struct
@@ -319,6 +365,8 @@ module Deleted_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?cursor ?per_page ?order ?direction ?name () =

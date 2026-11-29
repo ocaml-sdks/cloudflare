@@ -21,6 +21,9 @@ Example: [192.0.2.0/24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : comment:string -> excluded:bool -> prefix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -38,6 +41,17 @@ Example: [192.0.2.0/24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    comment:string ->
+    created_on:string ->
+    excluded:bool ->
+    id:string ->
+    modified_on:string ->
+    prefix:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -27,6 +27,9 @@ Example: [app.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cert_id:string -> ?enabled:bool -> ?hostname:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -35,6 +38,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : config:Hostname_certid_input.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of the certificate or the association. *)
@@ -124,6 +130,27 @@ Example: [2100-01-01T05:20:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cert_id:string ->
+    ?certificate:string ->
+    ?enabled:bool ->
+    ?hostname:string ->
+    ?id:string ->
+    ?private_key:string ->
+    ?cert_status:Status_9.t ->
+    ?cert_updated_at:string ->
+    ?cert_uploaded_on:string ->
+    ?created_at:string ->
+    ?expires_on:string ->
+    ?issuer:string ->
+    ?serial_number:string ->
+    ?signature:string ->
+    ?status:Status_9.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -186,6 +213,25 @@ Example: [2100-01-01T05:20:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cert_id:string ->
+    ?cert_status:Status_9.t ->
+    ?cert_updated_at:string ->
+    ?cert_uploaded_on:string ->
+    ?certificate:string ->
+    ?created_at:string ->
+    ?enabled:bool ->
+    ?expires_on:string ->
+    ?hostname:string ->
+    ?issuer:string ->
+    ?serial_number:string ->
+    ?signature:string ->
+    ?status:Status_9.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -211,8 +257,8 @@ Associate a hostname to a certificate and enable, disable or invalidate the asso
 @param zone_id Identifier. *)
 
 val get :
-  hostname:string ->
   zone_id:string ->
+  hostname:string ->
   unit ->
   Hostname_certid_object.t Cloudflare_runtime.op
 (** Get the Hostname Status for Client Authentication.
@@ -225,6 +271,6 @@ Retrieves the client certificate authentication status for a specific hostname, 
 
 {b Plans:} business, enterprise, free, pro.
 
-@param hostname The hostname on the origin for which the client certificate uploaded will be used.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param hostname The hostname on the origin for which the client certificate uploaded will be used. *)

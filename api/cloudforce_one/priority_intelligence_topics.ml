@@ -176,6 +176,9 @@ module Pir_organization_type = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.suggested_protected_targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~id ~label ~sectors ~suggested_protected_targets () =
+    { description; id; label; sectors; suggested_protected_targets }
 end
 
 module Pir_topic_family = struct
@@ -188,6 +191,8 @@ module Pir_topic_family = struct
     |> Jsont.Object.mem "label" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~label () = { id; label }
 end
 
 module Pir_topic_actor_types_item = struct
@@ -267,6 +272,8 @@ module Pir_topic_coverage_notes_item = struct
     |> Jsont.Object.mem "source" Pir_topic_coverage_notes_item_source.jsont
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~message ~source () = { message; source }
 end
 
 module Pir_topic_event_rules_item = struct
@@ -281,6 +288,8 @@ module Pir_topic_event_rules_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~explanation ~id () = { explanation; id }
 end
 
 module Pir_topic_motivations_item = struct
@@ -379,6 +388,9 @@ module Pir_topic_relevance_criteria_item = struct
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~band ~default_selected ~id ~text () =
+    { band; default_selected; id; text }
 end
 
 module Pir_topic_suggested_actors_item = struct
@@ -403,6 +415,9 @@ module Pir_topic_suggested_actors_item = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?alias ~default_selected ~id ~name () =
+    { alias; default_selected; id; name }
 end
 
 module Pir_topic = struct
@@ -519,6 +534,28 @@ module Pir_topic = struct
     |> Jsont.Object.mem "topic_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.topic_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actor_types ~coverage_notes ~event_rules ~family ~filter_revision
+      ~intent_revision ~motivations ~presentation_revision ~profile_context
+      ~question_template ~recommended_sectors ~relevance_criteria
+      ~suggested_actors ~title ~topic_id () =
+    {
+      actor_types;
+      coverage_notes;
+      event_rules;
+      family;
+      filter_revision;
+      intent_revision;
+      motivations;
+      presentation_revision;
+      profile_context;
+      question_template;
+      recommended_sectors;
+      relevance_criteria;
+      suggested_actors;
+      title;
+      topic_id;
+    }
 end
 
 module List_result = struct
@@ -546,6 +583,9 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.topics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~organization_types ~topic_families ~topics () =
+    { organization_types; topic_families; topics }
 end
 
 let list ~account_id () =

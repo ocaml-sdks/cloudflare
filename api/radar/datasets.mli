@@ -22,6 +22,17 @@ module List_result_datasets_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:string ->
+    id:int ->
+    meta:Jsont.json ->
+    tags:string list ->
+    title:string ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -30,6 +41,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : datasets:List_result_datasets_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filters results by dataset type. *)
@@ -72,6 +86,9 @@ module Download_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dataset_id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dataset] member of {!Download_response_result.t}. *)
@@ -80,6 +97,9 @@ module Download_response_result_dataset : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [result] member of {!Download_response.t}. *)
@@ -88,6 +108,9 @@ module Download_response_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : dataset:Download_response_result_dataset.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-download}. *)
@@ -96,6 +119,9 @@ module Download_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : result:Download_response_result.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -10,6 +10,8 @@ module Placement_region = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Placement_provider = struct
@@ -25,6 +27,8 @@ module Placement_provider = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.regions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~regions () = { id; regions }
 end
 
 module Placement_regions_response = struct
@@ -38,6 +42,8 @@ module Placement_regions_response = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.providers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~providers () = { providers }
 end
 
 let list ~account_id () =

@@ -27,6 +27,14 @@ Example: [1710950954154]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    backlog_bytes:float ->
+    backlog_count:float ->
+    oldest_message_timestamp_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -34,8 +42,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  queue_id:string ->
   account_id:string ->
+  queue_id:string ->
   unit ->
   Queue_metrics.t Cloudflare_runtime.op
 (** Get Queue Metrics.
@@ -46,6 +54,6 @@ Returns best-effort metrics for a Queue. Values may be approximate due to the di
 
 {b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Metadata Read, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
 
-@param queue_id A Resource identifier.
+@param account_id A Resource identifier.
 
-@param account_id A Resource identifier. *)
+@param queue_id A Resource identifier. *)

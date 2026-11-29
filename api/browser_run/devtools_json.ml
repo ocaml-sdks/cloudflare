@@ -52,6 +52,18 @@ module Get_response_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_socket_debugger_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?devtools_frontend_url ~id ?title ~type_ ~url
+      ?web_socket_debugger_url () =
+    {
+      description;
+      devtools_frontend_url;
+      id;
+      title;
+      type_;
+      url;
+      web_socket_debugger_url;
+    }
 end
 
 let get ~account_id ~session_id ?live_view_url_expires_in_ms () =

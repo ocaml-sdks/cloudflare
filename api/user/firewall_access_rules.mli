@@ -39,6 +39,9 @@ Example: [198.51.100.4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An IPv6 address configuration. *)
@@ -52,6 +55,9 @@ Example: [2001:DB8:100::CF]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An IP address range configuration. *)
@@ -65,6 +71,9 @@ Example: [198.51.100.4/16]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An ASN configuration. *)
@@ -77,6 +86,9 @@ Example: [AS12345]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A country configuration. *)
@@ -90,6 +102,9 @@ Example: [US]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The rule configuration. *)
@@ -108,6 +123,9 @@ module Configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : target:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -143,6 +161,18 @@ Example: [This rule is enabled because of an event that occurred on date X.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_modes:Schemas_mode.t list ->
+    configuration:Configuration.t ->
+    ?created_on:string ->
+    ?id:string ->
+    mode:Schemas_mode.t ->
+    ?modified_on:string ->
+    ?notes:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Defines the target to search in existing rules. *)
@@ -229,6 +259,14 @@ Example: [challenge]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    configuration:Configuration.t ->
+    mode:Schemas_mode.t ->
+    ?notes:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -246,6 +284,9 @@ Example: [This rule is enabled because of an event that occurred on date X.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mode:Schemas_mode.t -> ?notes:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -259,6 +300,9 @@ Example: [92f17202ed8bd63d69a66b86a49a8f6b]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

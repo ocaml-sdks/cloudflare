@@ -86,6 +86,19 @@ Example: [810b7d5f01154524b961ba0cd578acc2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cname:string ->
+    ?cname_target:string ->
+    ?emails:string list ->
+    ?http_body:string ->
+    ?http_url:string ->
+    ?status:string ->
+    ?txt_name:string ->
+    ?txt_value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Domain control validation (DCV) method used for this hostname. *)
@@ -204,6 +217,16 @@ Example: [on]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ciphers:string list ->
+    ?early_hints:Sslsettings_early_hints.t ->
+    ?http2:Sslsettings_http2.t ->
+    ?min_tls_version:Sslsettings_min_tls_version.t ->
+    ?tls_1_3:Sslsettings_tls_1_3.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of the hostname's SSL certificates. *)
@@ -253,6 +276,9 @@ Example: [SERVFAIL looking up CAA for app.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** SSL properties for the custom hostname. *)
@@ -327,6 +353,29 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bundle_method:Ssl_bundle_method.t ->
+    ?certificate_authority:Certificate_authority.t ->
+    ?custom_csr_id:string ->
+    ?dcv_delegation_records:Validation_record.t list ->
+    ?expires_on:string ->
+    ?hosts:string list ->
+    ?id:string ->
+    ?issuer:string ->
+    ?method_:Ssl_method.t ->
+    ?serial_number:string ->
+    ?settings:Sslsettings.t ->
+    ?signature:string ->
+    ?status:Ssl_status.t ->
+    ?uploaded_on:string ->
+    ?validation_errors:Ssl_validation_errors_item.t list ->
+    ?validation_records:Validation_record.t list ->
+    ?wildcard:bool ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** This is a record which can be placed to activate a hostname. *)
@@ -351,10 +400,13 @@ Example: [5cc07c04-ea62-4a5a-95f0-419334a875a4]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?value:string -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Ownership_verification_http.t}. *)
-module Ownership_verification_http_1 : sig
+module Ownership_verification_http_with_http_body : sig
   type t = {
     http_body : string option;
         (** Token to be served.
@@ -368,12 +420,15 @@ Example: [http://custom.test.com/.well-known/cf-custom-hostname-challenge/0d89c7
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?http_body:string -> ?http_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** This presents the token to be served by the given http url to activate a hostname. *)
 module Ownership_verification_http : sig
   type t =
-    | Ownership_verification_http_1 of Ownership_verification_http_1.t
+    | With_http_body of Ownership_verification_http_with_http_body.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -451,6 +506,22 @@ Example: [pending]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?hostname:string ->
+    ?id:string ->
+    ?ssl:Ssl.t ->
+    ?created_at:string ->
+    ?custom_metadata:string Cloudflare_runtime.String_map.t ->
+    ?custom_origin_server:string ->
+    ?custom_origin_sni:string ->
+    ?ownership_verification:Ownership_verification.t ->
+    ?ownership_verification_http:Ownership_verification_http.t ->
+    ?status:Status_3.t ->
+    ?verification_errors:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Field to order hostnames by. *)
@@ -587,6 +658,9 @@ Example: [-----BEGIN PRIVATE KEY----- MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAg
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : custom_certificate:string -> custom_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Domain control validation (DCV) method used for this hostname. *)
@@ -652,6 +726,22 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bundle_method:Ssl_bundle_method.t ->
+    ?certificate_authority:Certificate_authority.t ->
+    ?cloudflare_branding:bool ->
+    ?custom_cert_bundle:Custom_cert_and_key.t list ->
+    ?custom_certificate:string ->
+    ?custom_csr_id:string ->
+    ?custom_key:string ->
+    ?method_:Sslpost_method.t ->
+    ?settings:Sslsettings.t ->
+    ?wildcard:bool ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -677,6 +767,16 @@ Example: [app.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?custom_metadata:string Cloudflare_runtime.String_map.t ->
+    ?custom_origin_server:string ->
+    ?custom_origin_sni:string ->
+    hostname:string ->
+    ?ssl:Sslpost.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -698,6 +798,15 @@ Example: [sni.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?custom_metadata:string Cloudflare_runtime.String_map.t ->
+    ?custom_origin_server:string ->
+    ?custom_origin_sni:string ->
+    ?ssl:Sslpost.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -711,6 +820,9 @@ Example: [0d89c70d-ad9f-4843-b99f-6cc0252067e9]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -796,8 +908,8 @@ Add a new custom hostname and request that an SSL certificate be issued for it. 
 @param zone_id Identifier. *)
 
 val get :
-  custom_hostname_id:string ->
   zone_id:string ->
+  custom_hostname_id:string ->
   unit ->
   Custom_hostname.t Cloudflare_runtime.op
 (** Custom Hostname Details.
@@ -810,13 +922,13 @@ Retrieves detailed information about a specific custom hostname, including SSL c
 
 {b Plans:} business, enterprise, free, pro.
 
-@param custom_hostname_id Custom hostname identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param custom_hostname_id Custom hostname identifier tag. *)
 
 val edit :
-  custom_hostname_id:string ->
   zone_id:string ->
+  custom_hostname_id:string ->
   body:Edit_body.t ->
   unit ->
   Custom_hostname.t Cloudflare_runtime.op
@@ -834,12 +946,12 @@ val edit :
    {b Accepted API token permissions} (at least one required){b :} SSL and \
    Certificates Write.\n\n\
    {b Plans:} business, enterprise, free, pro.\n\n\
-   @param custom_hostname_id Custom hostname identifier tag.\n\n\
-   @param zone_id Identifier."]
+   @param zone_id Identifier.\n\n\
+   @param custom_hostname_id Custom hostname identifier tag."]
 
 val delete :
-  custom_hostname_id:string ->
   zone_id:string ->
+  custom_hostname_id:string ->
   unit ->
   Delete_response.t Cloudflare_runtime.op
 (** Delete Custom Hostname (and any issued SSL certificates).
@@ -852,9 +964,9 @@ Permanently deletes a custom hostname and revokes any SSL certificates that were
 
 {b Plans:} business, enterprise, free, pro.
 
-@param custom_hostname_id Custom hostname identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param custom_hostname_id Custom hostname identifier tag. *)
 
 (** {1 Subgroups} *)
 

@@ -16,6 +16,9 @@ Example: [us-east-1]. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : region:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [origins] member of {!List_result.t}. *)
@@ -29,6 +32,13 @@ Example: [amazon]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    regions:List_result_origins_item_regions_item.t list ->
+    slug:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -37,6 +47,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : origins:List_result_origins_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Format in which results will be returned. *)
@@ -136,6 +149,20 @@ module Summary_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:
+      Summary_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:Summary_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Summary_result_meta.t}. *)
@@ -148,6 +175,13 @@ module Summary_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Summary_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Summary_result_meta.t}. *)
@@ -165,6 +199,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -199,6 +236,9 @@ module Summary_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -215,6 +255,16 @@ module Summary_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    confidence_info:Summary_result_meta_confidence_info.t ->
+    date_range:Summary_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Summary_result_meta_normalization.t ->
+    units:Summary_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-summary}. *)
@@ -229,6 +279,13 @@ module Summary_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Summary_result_meta.t ->
+    summary_0:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the origin attribute by which to group the results. [ORIGIN] groups across all providers and does not accept an [origin] or [region]. [REGION] requires an [origin]. [SUCCESS_RATE] and [PERCENTILE] require both an [origin] and a [region] and constrain the [metric] ([SUCCESS_RATE] supports only [REQUESTS]; [PERCENTILE] supports any metric except [REQUESTS]). [limitPerGroup] is only supported on the [REGION] dimension. *)
@@ -326,6 +383,17 @@ module Timeseries_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    agg_interval:Timeseries_result_meta_agg_interval.t ->
+    confidence_info:Summary_result_meta_confidence_info.t ->
+    date_range:Summary_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Summary_result_meta_normalization.t ->
+    units:Summary_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-timeseries}. *)
@@ -334,6 +402,9 @@ module Timeseries_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : meta:Timeseries_result_meta.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
@@ -382,6 +453,9 @@ module Timeseries_groups_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-timeseries_groups}. *)
@@ -396,6 +470,13 @@ module Timeseries_groups_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Timeseries_result_meta.t ->
+    serie_0:Timeseries_groups_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -426,6 +507,13 @@ Example: [amazon]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    regions:List_result_origins_item_regions_item.t list ->
+    slug:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -434,6 +522,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : origin:Get_result_origin.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Origin slug. *)

@@ -131,6 +131,19 @@ module Http_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.port)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_insecure ?expected_body ?expected_codes ?follow_redirects
+      ?header ?method_ ?path ?port () =
+    {
+      allow_insecure;
+      expected_body;
+      expected_codes;
+      follow_redirects;
+      header;
+      method_;
+      path;
+      port;
+    }
 end
 
 module Tcp_config = struct
@@ -145,6 +158,8 @@ module Tcp_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.port)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?method_ ?port () = { method_; port }
 end
 
 module Query_healthcheck = struct
@@ -235,6 +250,25 @@ module Query_healthcheck = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address ?check_regions ?consecutive_fails ?consecutive_successes
+      ?description ?http_config ?interval ~name ?retries ?suspended ?tcp_config
+      ?timeout ?type_ () =
+    {
+      address;
+      check_regions;
+      consecutive_fails;
+      consecutive_successes;
+      description;
+      http_config;
+      interval;
+      name;
+      retries;
+      suspended;
+      tcp_config;
+      timeout;
+      type_;
+    }
 end
 
 module Status = struct
@@ -378,6 +412,31 @@ module Healthchecks = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?address ?check_regions ?consecutive_fails ?consecutive_successes
+      ?created_on ?description ?failure_reason ?http_config ?id ?interval
+      ?modified_on ?name ?retries ?status ?suspended ?tcp_config ?timeout ?type_
+      () =
+    {
+      address;
+      check_regions;
+      consecutive_fails;
+      consecutive_successes;
+      created_on;
+      description;
+      failure_reason;
+      http_config;
+      id;
+      interval;
+      modified_on;
+      name;
+      retries;
+      status;
+      suspended;
+      tcp_config;
+      timeout;
+      type_;
+    }
 end
 
 module Delete_result = struct
@@ -389,6 +448,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 let create ~zone_id ~body () =
@@ -406,7 +467,7 @@ let create ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Healthchecks.jsont))
     ()
 
-let get ~healthcheck_id ~zone_id () =
+let get ~zone_id ~healthcheck_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -421,7 +482,7 @@ let get ~healthcheck_id ~zone_id () =
          (Cloudflare_runtime.result_jsont Healthchecks.jsont))
     ()
 
-let delete ~healthcheck_id ~zone_id () =
+let delete ~zone_id ~healthcheck_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

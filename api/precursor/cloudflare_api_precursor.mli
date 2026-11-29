@@ -53,6 +53,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?enabled:bool ->
+    expression:string ->
+    ?id:string ->
+    show_interstitial:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -72,6 +82,14 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?mode:Precursor_mode.t ->
+    ?rules:Precursor_rule.t list ->
+    ?show_interstitial:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -93,9 +111,9 @@ Retrieve a zone's Precursor configuration: the detection [mode], whether to [sho
 
 {b Plans:} business, enterprise, free, pro.
 
-@param cloudflare_version Selects the split Precursor API schema.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param cloudflare_version Selects the split Precursor API schema. *)
 
 val update :
   zone_id:string ->
@@ -124,6 +142,6 @@ This is a partial update: only the fields present in the request body are change
 
 {b Plans:} business, enterprise, free, pro.
 
-@param cloudflare_version Selects the split Precursor API schema.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param cloudflare_version Selects the split Precursor API schema. *)

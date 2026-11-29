@@ -17,6 +17,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : urls:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The WAF rule action to apply. *)
@@ -52,6 +55,16 @@ module Rewrite_action : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?block:Waf_rewrite_action.t ->
+    ?challenge:Waf_rewrite_action.t ->
+    ?default:Waf_rewrite_action.t ->
+    ?disable:Waf_rewrite_action.t ->
+    ?simulate:Waf_rewrite_action.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The WAF rule action to apply. *)
@@ -98,6 +111,15 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    rewrite_action:Rewrite_action.t ->
+    rules:Waf_action.t Cloudflare_runtime.String_map.t ->
+    urls:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -149,7 +171,7 @@ Previously created a URI-based WAF override for a zone.
 @param zone_id Defines an identifier. *)
 
 val get :
-  overrides_id:string -> zone_id:string -> unit -> unit Cloudflare_runtime.op
+  zone_id:string -> overrides_id:string -> unit -> unit Cloudflare_runtime.op
 (** Get a WAF override.
 
 {b This endpoint has been deprecated and returns 410 Gone. Please use the {{:https://developers.cloudflare.com/ruleset-engine/} Rulesets API} instead.}
@@ -164,13 +186,13 @@ Previously fetched the details of a URI-based WAF override.
 
 @deprecated
 
-@param overrides_id The unique identifier of the WAF override.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param overrides_id The unique identifier of the WAF override. *)
 
 val update :
-  overrides_id:string ->
   zone_id:string ->
+  overrides_id:string ->
   body:Update_body.t ->
   unit ->
   unit Cloudflare_runtime.op
@@ -188,12 +210,12 @@ Previously updated an existing URI-based WAF override.
 
 @deprecated
 
-@param overrides_id The unique identifier of the WAF override.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param overrides_id The unique identifier of the WAF override. *)
 
 val delete :
-  overrides_id:string -> zone_id:string -> unit -> unit Cloudflare_runtime.op
+  zone_id:string -> overrides_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a WAF override.
 
 {b This endpoint has been deprecated and returns 410 Gone. Please use the {{:https://developers.cloudflare.com/ruleset-engine/} Rulesets API} instead.}
@@ -208,6 +230,6 @@ Previously deleted an existing URI-based WAF override.
 
 @deprecated
 
-@param overrides_id The unique identifier of the WAF override.
+@param zone_id Defines an identifier.
 
-@param zone_id Defines an identifier. *)
+@param overrides_id The unique identifier of the WAF override. *)

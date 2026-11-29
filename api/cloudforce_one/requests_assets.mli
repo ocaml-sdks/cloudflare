@@ -19,6 +19,9 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : page:int -> per_page:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -43,6 +46,16 @@ Example: [example.docx]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    ?description:string ->
+    ?file_type:string ->
+    id:int ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -56,6 +69,9 @@ Example: [@/Users/me/example.docx]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?source:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [description] member of {!List_response_properties_assets_items_properties.t}. *)
@@ -64,6 +80,9 @@ module List_response_properties_assets_items_properties_description : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [downloadable] member of {!List_response_properties_assets_items_properties.t}. *)
@@ -76,6 +95,9 @@ module List_response_properties_assets_items_properties_downloadable : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [expiresAt] member of {!List_response_properties_assets_items_properties.t}. *)
@@ -87,6 +109,9 @@ module List_response_properties_assets_items_properties_expires_at : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : nullable:bool -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [fileSize] member of {!List_response_properties_assets_items_properties.t}. *)
@@ -95,6 +120,9 @@ module List_response_properties_assets_items_properties_file_size : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [is_cloudflare_team] member of {!List_response_properties_assets_items_properties.t}. *)
@@ -103,6 +131,9 @@ module List_response_properties_assets_items_properties_is_cloudflare_team : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [additionalProperties] member of {!List_response_properties_assets_items_properties_metadata.t}. *)
@@ -112,6 +143,9 @@ module
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [metadata] member of {!List_response_properties_assets_items_properties.t}. *)
@@ -126,6 +160,16 @@ module List_response_properties_assets_items_properties_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    additional_properties:
+      List_response_properties_assets_items_properties_metadata_additional_properties
+      .t ->
+    nullable:bool ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tlp] member of {!List_response_properties_assets_items_properties.t}. *)
@@ -134,6 +178,9 @@ module List_response_properties_assets_items_properties_tlp : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enum:string list -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [uploadedBy] member of {!List_response_properties_assets_items_properties.t}. *)
@@ -146,6 +193,9 @@ module List_response_properties_assets_items_properties_uploaded_by : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!List_response_properties_assets_items.t}. *)
@@ -174,6 +224,26 @@ module List_response_properties_assets_items_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    description:List_response_properties_assets_items_properties_description.t ->
+    content_type:List_response_properties_assets_items_properties_description.t ->
+    downloadable:List_response_properties_assets_items_properties_downloadable.t ->
+    expires_at:List_response_properties_assets_items_properties_expires_at.t ->
+    file_name:List_response_properties_assets_items_properties_description.t ->
+    file_size:List_response_properties_assets_items_properties_file_size.t ->
+    id:List_response_properties_assets_items_properties_description.t ->
+    is_cloudflare_team:
+      List_response_properties_assets_items_properties_is_cloudflare_team.t ->
+    metadata:List_response_properties_assets_items_properties_metadata.t ->
+    origin:List_response_properties_assets_items_properties_description.t ->
+    state:List_response_properties_assets_items_properties_description.t ->
+    tlp:List_response_properties_assets_items_properties_tlp.t ->
+    uploaded_at:List_response_properties_assets_items_properties_description.t ->
+    uploaded_by:List_response_properties_assets_items_properties_uploaded_by.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [items] member of {!List_response_properties_assets.t}. *)
@@ -185,6 +255,13 @@ module List_response_properties_assets_items : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    properties:List_response_properties_assets_items_properties.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [assets] member of {!List_response_properties.t}. *)
@@ -196,6 +273,10 @@ module List_response_properties_assets : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    items:List_response_properties_assets_items.t -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!List_response.t}. *)
@@ -207,6 +288,13 @@ module List_response_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    assets:List_response_properties_assets.t ->
+    count:List_response_properties_assets_items_properties_file_size.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -218,6 +306,9 @@ module List_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : properties:List_response_properties.t -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo *)
@@ -257,6 +348,9 @@ module Upload_response_properties_downloadable : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : description:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [properties] member of {!Upload_response.t}. *)
@@ -280,6 +374,24 @@ module Upload_response_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content_type:List_response_properties_assets_items_properties_description.t ->
+    downloadable:Upload_response_properties_downloadable.t ->
+    expires_at:List_response_properties_assets_items_properties_expires_at.t ->
+    file_name:List_response_properties_assets_items_properties_description.t ->
+    file_size:List_response_properties_assets_items_properties_file_size.t ->
+    id:List_response_properties_assets_items_properties_description.t ->
+    is_cloudflare_team:
+      List_response_properties_assets_items_properties_is_cloudflare_team.t ->
+    metadata:List_response_properties_assets_items_properties_metadata.t ->
+    origin:List_response_properties_assets_items_properties_description.t ->
+    state:List_response_properties_assets_items_properties_description.t ->
+    tlp:List_response_properties_assets_items_properties_tlp.t ->
+    uploaded_at:List_response_properties_assets_items_properties_description.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-upload}. *)
@@ -291,6 +403,10 @@ module Upload_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    properties:Upload_response_properties.t -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-upload}.
@@ -319,6 +435,15 @@ The file to upload (can also use 'file') *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    ?description:string ->
+    ?file:Cloudflare_runtime.Multipart.file ->
+    ?metadata:string ->
+    ?source:Cloudflare_runtime.Multipart.file ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

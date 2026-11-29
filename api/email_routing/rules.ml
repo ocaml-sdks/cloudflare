@@ -35,6 +35,8 @@ module Rule_catchall_action = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ?value () = { type_; value }
 end
 
 module Rule_catchall_matcher = struct
@@ -45,6 +47,8 @@ module Rule_catchall_matcher = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module Account_rules_plan_catch_all_rule = struct
@@ -70,6 +74,8 @@ module Account_rules_plan_catch_all_rule = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.matchers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ?enabled ~matchers () = { actions; enabled; matchers }
 end
 
 module Account_rules_plan_catch_all_entry = struct
@@ -83,6 +89,8 @@ module Account_rules_plan_catch_all_entry = struct
     |> Jsont.Object.mem "target" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~rule ~target () = { rule; target }
 end
 
 module Rule_action_type = struct
@@ -117,6 +125,8 @@ module Rule_action = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ?value () = { type_; value }
 end
 
 module Rule_matcher_type = struct
@@ -149,6 +159,8 @@ module Rule_matcher = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?field ~type_ ?value () = { field; type_; value }
 end
 
 module Account_rules_plan_rule = struct
@@ -173,6 +185,8 @@ module Account_rules_plan_rule = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.matchers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ?enabled ~matchers () = { actions; enabled; matchers }
 end
 
 module Account_rules_plan_request = struct
@@ -198,6 +212,9 @@ module Account_rules_plan_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?catch_all_rules ~owner_worker_tag ?rules () =
+    { catch_all_rules; owner_worker_tag; rules }
 end
 
 module Rule_source = struct
@@ -252,6 +269,9 @@ module Account_rules_plan_remote_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?actions ?enabled ?id ?matchers ?owner_worker_name ?source () =
+    { actions; enabled; id; matchers; owner_worker_name; source }
 end
 
 module Account_rules_plan_change_type = struct
@@ -298,6 +318,8 @@ module Account_rules_plan_change = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?remote ?target ?type_ () = { remote; target; type_ }
 end
 
 module Account_rules_plan_zone = struct
@@ -321,6 +343,8 @@ module Account_rules_plan_zone = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?changes ?zone_id ?zone_name () = { changes; zone_id; zone_name }
 end
 
 module Account_rules_plan = struct
@@ -333,6 +357,8 @@ module Account_rules_plan = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zones)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?zones () = { zones }
 end
 
 module Create_rule_properties = struct
@@ -374,6 +400,10 @@ module Create_rule_properties = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ?enabled ~matchers ?name ?owner_worker_tag ?priority ?source
+      () =
+    { actions; enabled; matchers; name; owner_worker_tag; priority; source }
 end
 
 module Rules = struct
@@ -419,6 +449,9 @@ module Rules = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?actions ?enabled ?id ?matchers ?name ?priority ?source ?tag () =
+    { actions; enabled; id; matchers; name; priority; source; tag }
 end
 
 module Update_rule_properties = struct
@@ -460,6 +493,10 @@ module Update_rule_properties = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ?enabled ~matchers ?name ?owner_worker_tag ?priority ?source
+      () =
+    { actions; enabled; matchers; name; owner_worker_tag; priority; source }
 end
 
 module Account_rule_zone = struct
@@ -474,6 +511,8 @@ module Account_rule_zone = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?tag () = { name; tag }
 end
 
 module Account_rule = struct
@@ -523,6 +562,10 @@ module Account_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?actions ?enabled ?id ?matchers ?name ?priority ?source ?tag ?zone ()
+      =
+    { actions; enabled; id; matchers; name; priority; source; tag; zone }
 end
 
 module List_account_account_or_zone = struct
@@ -573,7 +616,7 @@ let create ~zone_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Rules.jsont))
     ()
 
-let get ~rule_identifier ~zone_id () =
+let get ~zone_id ~rule_identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -587,7 +630,7 @@ let get ~rule_identifier ~zone_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Rules.jsont))
     ()
 
-let update ~rule_identifier ~zone_id ~body () =
+let update ~zone_id ~rule_identifier ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -602,7 +645,7 @@ let update ~rule_identifier ~zone_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Rules.jsont))
     ()
 
-let delete ~rule_identifier ~zone_id () =
+let delete ~zone_id ~rule_identifier () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

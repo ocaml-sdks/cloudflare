@@ -36,9 +36,12 @@ module List_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subnets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?asn ?count ?ip_count_total ?page ?per_page ?subnets () =
+    { asn; count; ip_count_total; page; per_page; subnets }
 end
 
-let list ~asn ~account_id () =
+let list ~account_id ~asn () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

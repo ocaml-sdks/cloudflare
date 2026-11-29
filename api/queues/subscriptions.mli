@@ -23,6 +23,9 @@ module Event_destination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : queue_id:string -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Event_source_workers_ai_model : sig
@@ -30,6 +33,9 @@ module Event_source_workers_ai_model : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?model_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"workersAi.model\"] in {!Event_source.t}."]
@@ -39,6 +45,9 @@ module Event_source_workers_builds_worker : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?worker_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"workersBuilds.worker\"] in {!Event_source.t}."]
@@ -48,6 +57,9 @@ module Event_source_workers_script : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?script_tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"workers.script\"] in {!Event_source.t}."]
@@ -57,6 +69,9 @@ module Event_source_workflows_workflow : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?workflow_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"workflows.workflow\"] in {!Event_source.t}."]
@@ -81,6 +96,9 @@ module Event_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -99,6 +117,19 @@ module Event_subscription : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    destination:Event_destination.t ->
+    enabled:bool ->
+    events:string list ->
+    id:string ->
+    modified_at:string ->
+    name:string ->
+    source:Event_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)
@@ -152,6 +183,16 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destination:Event_destination.t ->
+    ?enabled:bool ->
+    ?events:string list ->
+    ?name:string ->
+    ?source:Event_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -167,6 +208,15 @@ module Edit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destination:Event_destination.t ->
+    ?enabled:bool ->
+    ?events:string list ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

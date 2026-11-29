@@ -15,6 +15,8 @@ module Changes_result_asn_info_13335 = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ~country ~name () = { asn; country; name }
 end
 
 module Changes_result_asn_info = struct
@@ -25,6 +27,8 @@ module Changes_result_asn_info = struct
     |> Jsont.Object.mem "13335" Changes_result_asn_info_13335.jsont
          ~enc:(fun (r : t) -> r.v13335)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~v13335 () = { v13335 }
 end
 
 module Changes_result_changes_item_entries_item_type = struct
@@ -74,6 +78,9 @@ module Changes_result_changes_item_entries_item = struct
          Changes_result_changes_item_entries_item_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~customer_asn ~providers ~type_ () =
+    { customer_asn; providers; type_ }
 end
 
 module Changes_result_changes_item = struct
@@ -129,6 +136,18 @@ module Changes_result_changes_item = struct
     |> Jsont.Object.mem "totalCount" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~customers_added ~customers_removed ~date ~entries ~providers_added
+      ~providers_removed ~total_count () =
+    {
+      customers_added;
+      customers_removed;
+      date;
+      entries;
+      providers_added;
+      providers_removed;
+      total_count;
+    }
 end
 
 module Changes_result_meta = struct
@@ -142,6 +161,8 @@ module Changes_result_meta = struct
     |> Jsont.Object.mem "queryTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.query_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_time ~query_time () = { data_time; query_time }
 end
 
 module Changes_result = struct
@@ -164,6 +185,8 @@ module Changes_result = struct
     |> Jsont.Object.mem "meta" Changes_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn_info ~changes ~meta () = { asn_info; changes; meta }
 end
 
 module Changes_format = struct
@@ -189,6 +212,8 @@ module Snapshot_result_aspa_objects_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.providers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~customer_asn ~providers () = { customer_asn; providers }
 end
 
 module Snapshot_result_meta = struct
@@ -205,6 +230,9 @@ module Snapshot_result_meta = struct
     |> Jsont.Object.mem "totalCount" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_time ~query_time ~total_count () =
+    { data_time; query_time; total_count }
 end
 
 module Snapshot_result = struct
@@ -227,6 +255,8 @@ module Snapshot_result = struct
     |> Jsont.Object.mem "meta" Snapshot_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn_info ~aspa_objects ~meta () = { asn_info; aspa_objects; meta }
 end
 
 module Timeseries_result_serie_0 = struct
@@ -244,6 +274,8 @@ module Timeseries_result_serie_0 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~timestamps ~values () = { timestamps; values }
 end
 
 module Timeseries_result = struct
@@ -260,6 +292,8 @@ module Timeseries_result = struct
     |> Jsont.Object.mem "serie_0" Timeseries_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
 module Timeseries_rir_item = struct

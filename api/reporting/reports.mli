@@ -23,6 +23,9 @@ Example: [2024-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?end_time:string -> ?start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!List_result_item_report_settings.t}. *)
@@ -34,6 +37,10 @@ module List_result_item_report_settings_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    time_range:List_result_item_report_settings_value_time_range.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration settings used to generate this report, including report type and parameters (may be missing for older reports) *)
@@ -51,6 +58,10 @@ module List_result_item_report_settings : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    value:List_result_item_report_settings_value.t -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -98,6 +109,21 @@ Example: [2024-01-15T08:30:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?generated_on:string ->
+    generation_id:string ->
+    policy_id:string ->
+    policy_version:int ->
+    ?reason:string ->
+    report_id:string ->
+    ?report_settings:List_result_item_report_settings.t ->
+    report_status:string ->
+    ?scheduled_for:string ->
+    ?scheduled_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Time range specification for reports and queries. Used to define the period of data to include in analysis. *)
@@ -115,6 +141,9 @@ Example: [2024-01-01T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?end_time:string -> ?start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Input parameters required to generate an Application Security Report V1 *)
@@ -126,6 +155,10 @@ module Application_security_report_v1_input : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    time_range:Application_security_report_v1_input_time_range.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [top_countries_by_mitigated_requests] member of {!Application_security_report_v1_data.t}. *)
@@ -143,6 +176,9 @@ Example: [US]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:int -> country_alpha2:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [top_hostnames_by_mitigated_requests] member of {!Application_security_report_v1_data.t}. *)
@@ -161,6 +197,9 @@ Example: [api.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:int -> hostname:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [top_rules_by_mitigated_requests] member of {!Application_security_report_v1_data.t}. *)
@@ -193,6 +232,17 @@ Example: [waf]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:int ->
+    description:string ->
+    kind:string ->
+    rule_id:string ->
+    ruleset_id:string ->
+    source:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Summary statistics for request counts with optional period-over-period comparison *)
@@ -209,6 +259,9 @@ Example: [15.3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : count:int -> ?percent_change:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [output] member of {!Application_security_report_v1.t}. *)
@@ -271,6 +324,37 @@ Example: [23]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    account_id:string ->
+    account_name:string ->
+    industry:string ->
+    ?industry_percentile:float ->
+    time_range:Application_security_report_v1_input_time_range.t ->
+    top_countries_by_mitigated_requests:
+      Application_security_report_v1_data_top_countries_by_mitigated_requests_item
+      .t
+      list ->
+    top_countries_by_served_requests:
+      Application_security_report_v1_data_top_countries_by_mitigated_requests_item
+      .t
+      list ->
+    top_hostnames_by_mitigated_requests:
+      Application_security_report_v1_data_top_hostnames_by_mitigated_requests_item
+      .t
+      list ->
+    top_rules_by_mitigated_requests:
+      Application_security_report_v1_data_top_rules_by_mitigated_requests_item.t
+      list ->
+    total_requests:Application_security_report_v1_data_total_requests.t ->
+    total_requests_mitigated:
+      Application_security_report_v1_data_total_requests.t ->
+    total_requests_served:Application_security_report_v1_data_total_requests.t ->
+    total_zones:int ->
+    total_zones_analyzed:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Get_report_response_report.t}. *)
@@ -283,6 +367,13 @@ module Application_security_report_v1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    input:Application_security_report_v1_input.t ->
+    output:Application_security_report_v1_data.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The actual report data and findings *)
@@ -300,6 +391,9 @@ module Get_report_response_report : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : value:Application_security_report_v1.t -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -349,6 +443,22 @@ Example: [2024-01-15T08:30:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?generated_on:string ->
+    generation_id:string ->
+    policy_id:string ->
+    policy_version:int ->
+    ?reason:string ->
+    report:Get_report_response_report.t ->
+    report_id:string ->
+    ?report_settings:List_result_item_report_settings.t ->
+    report_status:string ->
+    ?scheduled_for:string ->
+    ?scheduled_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

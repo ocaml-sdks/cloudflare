@@ -21,6 +21,9 @@ module Index_delete_vectors_by_id_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_delete}. *)
@@ -34,6 +37,9 @@ Example: [0000aaaa-11bb-22cc-33dd-444444eeeeee]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mutation_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-bulk_get}. *)
@@ -49,6 +55,9 @@ module Index_get_vectors_by_id_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_get}. *)
@@ -65,6 +74,15 @@ Example: [some-vector-id-023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?metadata:Jsont.json ->
+    ?namespace:string ->
+    ?values:float list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-insert}. *)
@@ -78,6 +96,9 @@ Example: [0000aaaa-11bb-22cc-33dd-444444eeeeee]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mutation_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Behavior for ndjson parse failures. *)
@@ -108,6 +129,9 @@ Example: [some-vector-id-023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -138,6 +162,17 @@ Example: [500]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:int ->
+    ?cursor_expiration_timestamp:string ->
+    is_truncated:bool ->
+    ?next_cursor:string ->
+    total_count:int ->
+    vectors:Vector_list_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether to return no metadata, indexed metadata or all metadata associated with the closest vectors. *)
@@ -183,6 +218,16 @@ Example: [[0.5,0.5,0.5]]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?filter:Jsont.json ->
+    ?return_metadata:Index_query_v2_request_return_metadata.t ->
+    ?return_values:bool ->
+    ?top_k:float ->
+    vector:float list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [matches] member of {!Index_query_v2_response.t}. *)
@@ -201,6 +246,16 @@ Example: [some-vector-id-023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?id:string ->
+    ?metadata:Jsont.json ->
+    ?namespace:string ->
+    ?score:float ->
+    ?values:float list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-query}. *)
@@ -214,6 +269,13 @@ module Index_query_v2_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?count:int ->
+    ?matches:Index_query_v2_response_matches_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-upsert}. *)
@@ -227,6 +289,9 @@ Example: [0000aaaa-11bb-22cc-33dd-444444eeeeee]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mutation_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

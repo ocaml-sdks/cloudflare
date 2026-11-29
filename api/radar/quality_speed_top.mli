@@ -87,6 +87,19 @@ module Ases_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:Ases_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:Ases_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Ases_result_meta.t}. *)
@@ -99,6 +112,13 @@ module Ases_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Ases_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Ases_result_meta.t}. *)
@@ -116,6 +136,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -150,6 +173,9 @@ module Ases_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -166,6 +192,16 @@ module Ases_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?confidence_info:Ases_result_meta_confidence_info.t ->
+    date_range:Ases_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Ases_result_meta_normalization.t ->
+    units:Ases_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [top_0] member of {!Ases_result.t}. *)
@@ -198,6 +234,21 @@ Example: [65.65]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bandwidth_download:string ->
+    bandwidth_upload:string ->
+    client_asn:int ->
+    client_as_name:string ->
+    jitter_idle:string ->
+    jitter_loaded:string ->
+    latency_idle:string ->
+    latency_loaded:string ->
+    num_tests:int ->
+    rank_power:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ases}. *)
@@ -209,6 +260,10 @@ module Ases_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Ases_result_meta.t -> top_0:Ases_result_top_0_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the metric to order the results by. *)
@@ -279,6 +334,21 @@ Example: [114.758887]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    bandwidth_download:string ->
+    bandwidth_upload:string ->
+    client_country_alpha2:string ->
+    client_country_name:string ->
+    jitter_idle:string ->
+    jitter_loaded:string ->
+    latency_idle:string ->
+    latency_loaded:string ->
+    num_tests:int ->
+    rank_power:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-locations}. *)
@@ -290,6 +360,13 @@ module Locations_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Ases_result_meta.t ->
+    top_0:Locations_result_top_0_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

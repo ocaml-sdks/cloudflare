@@ -33,6 +33,8 @@ module K2_consumer_lag = struct
     |> Jsont.Object.mem "status" K2_consumer_lag_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?records ~status () = { records; status }
 end
 
 module K2_monitored_subscription_start_at_type = struct
@@ -62,6 +64,8 @@ module K2_monitored_subscription_start_at = struct
     |> Jsont.Object.mem "type" K2_monitored_subscription_start_at_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module K2_monitored_subscription = struct
@@ -92,6 +96,9 @@ module K2_monitored_subscription = struct
     |> Jsont.Object.mem "start_at" K2_monitored_subscription_start_at.jsont
          ~enc:(fun (r : t) -> r.start_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~id ~lag ~modified_at ~name ~start_at () =
+    { created_at; id; lag; modified_at; name; start_at }
 end
 
 let list ~account_id ~stream_id () =

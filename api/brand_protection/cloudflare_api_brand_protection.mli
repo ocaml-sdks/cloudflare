@@ -21,6 +21,10 @@ module Submit_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    image_data:string -> ?score_threshold:float -> ?top_k:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [matches] member of {!Submit_response.t}. *)
@@ -44,6 +48,23 @@ module Submit_response_matches_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_id:string ->
+    ?content_type:string ->
+    ?domain:string ->
+    ?image_data:string ->
+    ?query_id:int ->
+    ?r2_path:string ->
+    similarity_score:float ->
+    ?similarity_threshold:float ->
+    ?tag:string ->
+    ?timestamp:float ->
+    ?url_scan_id:string ->
+    ?vector_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-submit}. *)
@@ -52,6 +73,9 @@ module Submit_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : matches:Submit_response_matches_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-url_info}. *)
@@ -63,6 +87,9 @@ module Url_info_response_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : total_queries:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

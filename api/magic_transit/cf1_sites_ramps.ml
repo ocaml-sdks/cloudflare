@@ -50,6 +50,8 @@ module Cf1_site_ramp_body = struct
     |> Jsont.Object.mem "type" Cf1_site_ramp_type.jsont ~enc:(fun (r : t) ->
         r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(source_ramp_id = "") ~type_ () = { source_ramp_id; type_ }
 end
 
 let list ~account_id ~cf1_site_id () =

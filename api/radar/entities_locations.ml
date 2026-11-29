@@ -32,6 +32,9 @@ module List_result_locations_item = struct
     |> Jsont.Object.mem "subregion" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subregion)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~alpha2 ~continent ~latitude ~longitude ~name ~region ~subregion () =
+    { alpha2; continent; latitude; longitude; name; region; subregion }
 end
 
 module List_result = struct
@@ -45,6 +48,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.locations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~locations () = { locations }
 end
 
 module List_continent = struct
@@ -134,6 +139,19 @@ module Get_result_location = struct
     |> Jsont.Object.mem "subregion" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subregion)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~alpha2 ~confidence_level ~continent ~latitude ~longitude ~name
+      ~region ~subregion () =
+    {
+      alpha2;
+      confidence_level;
+      continent;
+      latitude;
+      longitude;
+      name;
+      region;
+      subregion;
+    }
 end
 
 module Get_result = struct
@@ -144,6 +162,8 @@ module Get_result = struct
     |> Jsont.Object.mem "location" Get_result_location.jsont
          ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~location () = { location }
 end
 
 let list ?limit ?offset ?location ?region ?subregion ?continent ?format () =

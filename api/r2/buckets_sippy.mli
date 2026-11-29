@@ -20,6 +20,15 @@ module Sippy_destination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_key_id:string ->
+    ?account:string ->
+    ?bucket:string ->
+    ?provider:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [provider] member of {!Sippy_source.t}. *)
@@ -56,6 +65,16 @@ module Sippy_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bucket:string ->
+    ?bucket_url:string ->
+    ?container:string ->
+    ?provider:Sippy_source_provider.t ->
+    ?region:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -70,6 +89,14 @@ module Sippy : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destination:Sippy_destination.t ->
+    ?enabled:bool ->
+    ?source:Sippy_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [cf-r2-jurisdiction] parameter of {!val-get}. *)
@@ -116,6 +143,14 @@ module Enable_sippy_aws_destination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_key_id:string ->
+    ?provider:string ->
+    ?secret_access_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** AWS S3 bucket to copy objects from. *)
@@ -132,6 +167,16 @@ module Enable_sippy_aws_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_key_id:string ->
+    ?bucket:string ->
+    ?provider:string ->
+    ?region:string ->
+    ?secret_access_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Enable_body.t}. *)
@@ -145,6 +190,13 @@ module Enable_sippy_aws : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destination:Enable_sippy_aws_destination.t ->
+    ?source:Enable_sippy_aws_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** R2 bucket to copy objects to. *)
@@ -171,6 +223,14 @@ module Enable_sippy_gcs_destination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_key_id:string ->
+    ?provider:string ->
+    ?secret_access_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** GCS bucket to copy objects from. *)
@@ -186,6 +246,15 @@ module Enable_sippy_gcs_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bucket:string ->
+    ?client_email:string ->
+    ?private_key:string ->
+    ?provider:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Enable_body.t}. *)
@@ -199,6 +268,13 @@ module Enable_sippy_gcs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destination:Enable_sippy_gcs_destination.t ->
+    ?source:Enable_sippy_gcs_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** General S3-compatible provider to copy objects from. *)
@@ -215,6 +291,15 @@ module Enable_sippy_s3_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_key_id:string ->
+    ?bucket_url:string ->
+    ?provider:string ->
+    ?secret_access_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Enable_body.t}. *)
@@ -228,6 +313,13 @@ module Enable_sippy_s3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destination:Enable_sippy_aws_destination.t ->
+    ?source:Enable_sippy_s3_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Azure Blob Storage container to copy objects from. *)
@@ -244,6 +336,16 @@ module Enable_sippy_azure_source : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?account_key:string ->
+    ?account_name:string ->
+    ?container:string ->
+    ?provider:string ->
+    ?sas_token:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Enable_body.t}. *)
@@ -257,6 +359,13 @@ module Enable_sippy_azure : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destination:Enable_sippy_aws_destination.t ->
+    ?source:Enable_sippy_azure_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-enable}. *)
@@ -278,6 +387,9 @@ module Disable_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -322,8 +434,8 @@ Configures and enables Sippy on-demand migration for an R2 bucket. When a reques
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
 val disable :
-  bucket_name:string ->
   account_id:string ->
+  bucket_name:string ->
   ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
   unit ->
   Disable_result.t Cloudflare_runtime.op
@@ -335,8 +447,8 @@ Disables Sippy on-demand migration for an R2 bucket. Requests no longer fetch mi
 
 {b Accepted API token permissions} (at least one required){b :} Auto Rag Write Run Engine, Workers R2 Storage Write.
 
-@param bucket_name Name of the bucket.
-
 @param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)

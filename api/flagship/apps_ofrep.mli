@@ -26,6 +26,9 @@ module Ofrep_evaluation_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?context:Json_value.t Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [metadata] member of {!Ofrep_evaluation_success.t}. *)
@@ -77,6 +80,17 @@ module Ofrep_evaluation_success : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    ?metadata:
+      Ofrep_evaluation_success_metadata_value.t Cloudflare_runtime.String_map.t ->
+    reason:Ofrep_evaluation_success_reason.t ->
+    ?value:Json_value.t ->
+    ?variant:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** OpenFeature error code for the failed evaluation. *)
@@ -114,6 +128,14 @@ module Ofrep_evaluation_failure : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    error_code:Ofrep_evaluation_failure_error_code.t ->
+    ?error_details:string ->
+    ?key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [flags] member of {!Ofrep_bulk_evaluation_response.t}. *)
@@ -136,6 +158,9 @@ module Ofrep_bulk_evaluation_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : flags:Ofrep_bulk_evaluation_response_flags_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

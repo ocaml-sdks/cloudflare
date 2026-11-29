@@ -44,6 +44,14 @@ Example: [GET]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    host:string ->
+    kind:Device_dex_test_schemas_data_kind.t ->
+    ?method_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [target_policies] member of {!Device_dex_test_schemas_http.t}. *)
@@ -59,6 +67,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?default:bool -> id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -104,6 +115,21 @@ Example: [2023-10-11T00:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created:string ->
+    data:Device_dex_test_schemas_data.t ->
+    ?description:string ->
+    enabled:bool ->
+    interval:string ->
+    name:string ->
+    ?target_policies:Dex_target_policy.t list ->
+    ?targeted:bool ->
+    ?test_id:string ->
+    ?updated:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [kind] parameter of {!val-list}. *)
@@ -129,6 +155,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?dex_tests:Device_dex_test_schemas_http.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

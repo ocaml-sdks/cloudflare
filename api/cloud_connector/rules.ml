@@ -11,6 +11,8 @@ module Rule_parameters = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?host () = { host }
 end
 
 module Provider = struct
@@ -75,6 +77,9 @@ module Rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provider)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?enabled ?expression ?id ?parameters ?provider () =
+    { description; enabled; expression; id; parameters; provider }
 end
 
 let list ~zone_id () =

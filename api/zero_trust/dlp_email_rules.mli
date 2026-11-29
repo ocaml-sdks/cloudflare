@@ -23,6 +23,9 @@ module Email_rule_action : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?message:string -> action:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [operator] member of {!Email_rule_condition.t}. *)
@@ -83,6 +86,14 @@ module Email_rule_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operator:Email_rule_operator.t ->
+    selector:Email_rule_selector.t ->
+    value:Email_rule_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -102,6 +113,20 @@ module Email_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Email_rule_action.t ->
+    conditions:Email_rule_condition.t list ->
+    created_at:string ->
+    ?description:string ->
+    enabled:bool ->
+    name:string ->
+    priority:int ->
+    rule_id:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -117,6 +142,16 @@ module Create_email_rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Email_rule_action.t ->
+    conditions:Email_rule_condition.t list ->
+    ?description:string ->
+    enabled:bool ->
+    name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Used to update multiple email rule priorities as an atomic action, to support patterns such as swapping the priorities of two email rules. *)
@@ -125,6 +160,9 @@ module Update_email_rule_priorities : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : new_priorities:int Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -18,6 +18,9 @@ module Get_result_details_0_categories_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:int -> name:string -> super_category_id:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [top_locations] member of {!Get_result_details_0.t}. *)
@@ -30,6 +33,10 @@ module Get_result_details_0_top_locations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    location_code:string -> location_name:string -> rank:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [details_0] member of {!Get_result.t}. *)
@@ -46,6 +53,15 @@ Example: [2000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?bucket:string ->
+    categories:Get_result_details_0_categories_item.t list ->
+    ?rank:int ->
+    ?top_locations:Get_result_details_0_top_locations_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Get_result_meta.t}. *)
@@ -63,6 +79,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Get_result.t}. *)
@@ -71,6 +90,9 @@ module Get_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : date_range:Get_result_meta_date_range_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -79,6 +101,10 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    details_0:Get_result_details_0.t -> meta:Get_result_meta.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The ranking type. *)

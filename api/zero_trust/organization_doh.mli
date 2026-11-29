@@ -55,6 +55,25 @@ Example: [800h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?created_at:string ->
+    ?duration:string ->
+    ?enabled:bool ->
+    ?expires_at:string ->
+    ?id:string ->
+    ?last_seen_at:string ->
+    ?leak_report_url:string ->
+    ?leak_reported_at:string ->
+    ?leak_reporter:string ->
+    ?name:string ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    ?updated_at:string ->
+    ?doh_jwt_duration:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -72,6 +91,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?doh_jwt_duration:string -> ?service_token_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -121,6 +143,25 @@ Example: [800h]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?client_id:string ->
+    ?created_at:string ->
+    ?duration:string ->
+    ?enabled:bool ->
+    ?expires_at:string ->
+    ?id:string ->
+    ?last_seen_at:string ->
+    ?leak_report_url:string ->
+    ?leak_reported_at:string ->
+    ?leak_reporter:string ->
+    ?name:string ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
+    ?updated_at:string ->
+    ?doh_jwt_duration:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

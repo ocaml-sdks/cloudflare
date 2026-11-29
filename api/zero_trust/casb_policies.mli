@@ -27,6 +27,14 @@ Example: [5a7d9e2f-1b3c-4d5e-8f6a-7b8c9d0e1f2a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?display_name:string ->
+    ?remediation_type:string ->
+    remediation_type_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A webhook configuration associated with the policy. *)
@@ -44,6 +52,9 @@ Example: [3f7b8c9d-6e5a-4f3b-9c2d-1e0a8b7c6d5e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?display_name:string -> webhook_config_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The actions configured for this policy. *)
@@ -57,6 +68,13 @@ module Policy_actions_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    remediation_types:Policy_remediation_type_response.t list ->
+    webhook_configs:Policy_webhook_config_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response body for a policy configuration. *)
@@ -112,6 +130,23 @@ Example: [2025-03-18T17:25:38.700541Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:Policy_actions_response.t ->
+    applies_to_all_integrations:bool ->
+    ?created_at:string ->
+    description:string ->
+    ?disabled_at:string ->
+    display_name:string ->
+    enabled:bool ->
+    finding_type_id:string ->
+    ?id:string ->
+    integration_ids:string list ->
+    ?last_triggered_at:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A remediation action to be executed. *)
@@ -125,6 +160,9 @@ Example: [5a7d9e2f-1b3c-4d5e-8f6a-7b8c9d0e1f2a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : remediation_type_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A webhook action to be executed. *)
@@ -138,6 +176,9 @@ Example: [3f7b8c9d-6e5a-4f3b-9c2d-1e0a8b7c6d5e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : webhook_config_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Actions to execute when this policy is triggered, grouped by action type. A policy must contain at least one action across all groups and may include at most one remediation. *)
@@ -151,6 +192,13 @@ module Policy_actions_input : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?remediation_types:Policy_remediation_action_input.t list ->
+    ?webhook_configs:Policy_webhook_action_input.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for creating a new policy configuration. *)
@@ -187,6 +235,18 @@ Example: [5a7d9e2f-1b3c-4d5e-8f6a-7b8c9d0e1f2a]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:Policy_actions_input.t ->
+    applies_to_all_integrations:bool ->
+    ?description:string ->
+    display_name:string ->
+    enabled:bool ->
+    finding_type_id:string ->
+    ?integration_ids:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for updating an existing policy configuration. *)
@@ -219,6 +279,17 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:Policy_actions_input.t ->
+    applies_to_all_integrations:bool ->
+    ?description:string ->
+    display_name:string ->
+    enabled:bool ->
+    ?integration_ids:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response from DeletePolicy operation. *)
@@ -232,6 +303,9 @@ Example: [3f7b8c9d-6e5a-4f3b-9c2d-1e0a8b7c6d5e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -23,6 +23,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?advertised:bool -> ?advertised_modified_at:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -36,15 +39,21 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : advertised:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val get :
-  prefix_id:string ->
   account_id:string ->
+  prefix_id:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get Advertisement Status.
@@ -59,16 +68,16 @@ View the current advertisement state for a prefix.
 
 @deprecated
 
-@param prefix_id Identifier of an IP Prefix.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param prefix_id Identifier of an IP Prefix. *)
 
 val edit :
-  prefix_id:string ->
   account_id:string ->
+  prefix_id:string ->
   body:Edit_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Update Prefix Dynamic Advertisement Status.
 
 Advertise or withdraw the BGP route for a prefix.
@@ -81,6 +90,6 @@ Advertise or withdraw the BGP route for a prefix.
 
 @deprecated
 
-@param prefix_id Identifier of an IP Prefix.
+@param account_id Identifier of a Cloudflare account.
 
-@param account_id Identifier of a Cloudflare account. *)
+@param prefix_id Identifier of an IP Prefix. *)

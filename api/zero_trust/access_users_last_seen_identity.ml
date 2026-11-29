@@ -15,6 +15,8 @@ module Device_posture_check = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?exists ?path () = { exists; path }
 end
 
 module Device_posture_rule_2 = struct
@@ -72,6 +74,20 @@ module Device_posture_rule_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?check ?data ?description ?error ?id ?rule_name ?success ?timestamp
+      ?type_ () =
+    {
+      check;
+      data;
+      description;
+      error;
+      id;
+      rule_name;
+      success;
+      timestamp;
+      type_;
+    }
 end
 
 module Device_session = struct
@@ -84,6 +100,8 @@ module Device_session = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_authenticated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?last_authenticated () = { last_authenticated }
 end
 
 module Geo = struct
@@ -95,6 +113,8 @@ module Geo = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.country)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?country () = { country }
 end
 
 module Get_result_idp = struct
@@ -109,6 +129,8 @@ module Get_result_idp = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?type_ () = { id; type_ }
 end
 
 module Get_result_mtls_auth = struct
@@ -147,6 +169,16 @@ module Get_result_mtls_auth = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cert_serial)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?auth_status ?cert_issuer_dn ?cert_issuer_ski ?cert_presented
+      ?cert_serial () =
+    {
+      auth_status;
+      cert_issuer_dn;
+      cert_issuer_ski;
+      cert_presented;
+      cert_serial;
+    }
 end
 
 module Get_result_passkeys_item = struct
@@ -174,6 +206,9 @@ module Get_result_passkeys_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?id ?last_used_at ?name () =
+    { created_at; id; last_used_at; name }
 end
 
 module Get_result = struct
@@ -305,9 +340,34 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.passkeys)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_id ?auth_status ?common_name ?device_posture ?device_id
+      ?device_sessions ?email ?geo ?iat ?idp ?ip ?is_gateway ?is_warp ?mtls_auth
+      ?service_token_id ?service_token_status ?user_uuid ?version ?passkeys () =
+    {
+      account_id;
+      auth_status;
+      common_name;
+      device_posture;
+      device_id;
+      device_sessions;
+      email;
+      geo;
+      iat;
+      idp;
+      ip;
+      is_gateway;
+      is_warp;
+      mtls_auth;
+      service_token_id;
+      service_token_status;
+      user_uuid;
+      version;
+      passkeys;
+    }
 end
 
-let get ~user_id ~account_id () =
+let get ~account_id ~user_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

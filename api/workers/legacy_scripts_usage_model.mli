@@ -37,6 +37,9 @@ Example: [50]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cpu_ms:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -52,7 +55,17 @@ Example: [standard]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?usage_model:Usage_model.t -> ?user_limits:User_limits.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Get_result
+(** Request body of {!val-update}. *)
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -78,9 +91,9 @@ Fetches the usage model for a Worker script.
 val update :
   account_id:string ->
   script_name:string ->
-  body:Get_result.t ->
+  body:Update_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Replace Worker Script Usage Model.
 
 Replaces the usage model for a Worker script. Requires a Workers Paid subscription.

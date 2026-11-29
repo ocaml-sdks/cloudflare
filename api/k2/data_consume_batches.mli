@@ -19,6 +19,9 @@ Example: [worker-1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : worker_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-extend}. *)
@@ -32,6 +35,9 @@ Example: [1759738200000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : leased_until_ms:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

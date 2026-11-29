@@ -48,6 +48,10 @@ module Sending_domain_restriction = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?created_at ?domain ?exclude ?id ?last_modified
+      ?modified_at () =
+    { comments; created_at; domain; exclude; id; last_modified; modified_at }
 end
 
 module List_order = struct
@@ -123,6 +127,10 @@ module Create_sending_domain_restriction = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?created_at ?domain ?exclude ?id ?last_modified
+      ?modified_at () =
+    { comments; created_at; domain; exclude; id; last_modified; modified_at }
 end
 
 module Bulk_delete_body_deletes_item = struct
@@ -133,6 +141,8 @@ module Bulk_delete_body_deletes_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Bulk_delete_body = struct
@@ -146,6 +156,8 @@ module Bulk_delete_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.deletes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deletes () = { deletes }
 end
 
 module Bulk_delete_result = struct
@@ -159,6 +171,8 @@ module Bulk_delete_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.deletes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deletes () = { deletes }
 end
 
 module Update_sending_domain_restriction = struct
@@ -207,6 +221,10 @@ module Update_sending_domain_restriction = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comments ?created_at ?domain ?exclude ?id ?last_modified
+      ?modified_at () =
+    { comments; created_at; domain; exclude; id; last_modified; modified_at }
 end
 
 module Deleted_sending_domain_restriction = struct
@@ -218,6 +236,8 @@ module Deleted_sending_domain_restriction = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~account_id ?page ?per_page ?search ?order ?direction () =

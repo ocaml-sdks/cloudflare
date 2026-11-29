@@ -17,6 +17,9 @@ module List_item_public_endpoint_params_chat_completions_endpoint : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?disabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [mcp] member of {!List_item_public_endpoint_params.t}. *)
@@ -29,6 +32,9 @@ module List_item_public_endpoint_params_mcp : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> ?disabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [technique] member of {!List_item_public_endpoint_params_rate_limit.t}. *)
@@ -58,6 +64,14 @@ module List_item_public_endpoint_params_rate_limit : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?period_ms:int ->
+    ?requests:int ->
+    ?technique:List_item_public_endpoint_params_rate_limit_technique.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [search_endpoint] member of {!List_item_public_endpoint_params.t}. *)
@@ -69,6 +83,9 @@ module List_item_public_endpoint_params_search_endpoint : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?disabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [public_endpoint_params] member of {!List_item.t}. *)
@@ -96,6 +113,21 @@ module List_item_public_endpoint_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorized_hosts:string list ->
+    ?chat_completions_endpoint:
+      List_item_public_endpoint_params_chat_completions_endpoint.t ->
+    ?custom_domains:string list ->
+    ?default_domain_enabled:bool ->
+    ?enabled:bool ->
+    ?instances_allowed:string list ->
+    ?mcp:List_item_public_endpoint_params_mcp.t ->
+    ?rate_limit:List_item_public_endpoint_params_rate_limit.t ->
+    ?search_endpoint:List_item_public_endpoint_params_search_endpoint.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -113,6 +145,16 @@ Example: [Production environment]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?description:string ->
+    name:string ->
+    ?public_endpoint_id:string ->
+    ?public_endpoint_params:List_item_public_endpoint_params.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [public_endpoint_params] member of {!Create_body.t}. *)
@@ -140,6 +182,21 @@ module Create_body_public_endpoint_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorized_hosts:string list ->
+    ?chat_completions_endpoint:
+      List_item_public_endpoint_params_chat_completions_endpoint.t ->
+    ?custom_domains:string list ->
+    ?default_domain_enabled:bool ->
+    ?enabled:bool ->
+    ?instances_allowed:string list ->
+    ?mcp:List_item_public_endpoint_params_mcp.t ->
+    ?rate_limit:List_item_public_endpoint_params_rate_limit.t ->
+    ?search_endpoint:List_item_public_endpoint_params_search_endpoint.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -155,6 +212,14 @@ Example: [Production environment]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    name:string ->
+    ?public_endpoint_params:Create_body_public_endpoint_params.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -172,7 +237,20 @@ Example: [Production environment]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    ?description:string ->
+    name:string ->
+    ?public_endpoint_id:string ->
+    ?public_endpoint_params:List_item_public_endpoint_params.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get}. *)
 
 (** Type of the [public_endpoint_params] member of {!Update_body.t}. *)
 module Update_body_public_endpoint_params : sig
@@ -199,6 +277,21 @@ module Update_body_public_endpoint_params : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorized_hosts:string list ->
+    ?chat_completions_endpoint:
+      List_item_public_endpoint_params_chat_completions_endpoint.t ->
+    ?custom_domains:string list ->
+    ?default_domain_enabled:bool ->
+    ?enabled:bool ->
+    ?instances_allowed:string list ->
+    ?mcp:List_item_public_endpoint_params_mcp.t ->
+    ?rate_limit:List_item_public_endpoint_params_rate_limit.t ->
+    ?search_endpoint:List_item_public_endpoint_params_search_endpoint.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -213,7 +306,17 @@ Example: [Production environment]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?public_endpoint_params:Update_body_public_endpoint_params.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Create_result
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -258,10 +361,7 @@ Create a namespace for organizing AI Search instances.
 {b Plans:} business, enterprise, free, pro. *)
 
 val get :
-  account_id:string ->
-  name:string ->
-  unit ->
-  Create_result.t Cloudflare_runtime.op
+  account_id:string -> name:string -> unit -> Get_result.t Cloudflare_runtime.op
 (** Get a namespace.
 
 Retrieve a namespace and its description.
@@ -277,7 +377,7 @@ val update :
   name:string ->
   body:Update_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Update a namespace.
 
 Updates the description and/or the public endpoint configuration of an existing namespace. The default namespace's description cannot be modified, but its public endpoint can.

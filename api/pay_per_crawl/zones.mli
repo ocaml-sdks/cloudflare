@@ -14,6 +14,9 @@ module Daric_zone_can_be_enabled_update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?can_be_enabled:bool -> id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-set_can_be_enabled}. *)
@@ -22,6 +25,9 @@ module Zones_can_be_enabled_update_payload : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : zones:Daric_zone_can_be_enabled_update.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-query_can_be_enabled}. *)
@@ -30,6 +36,9 @@ module Zones_can_be_enabled_query_payload : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?zones:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get_can_be_enabled}. *)
@@ -42,6 +51,9 @@ module Daric_zone_can_be_enabled : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?can_be_enabled:bool -> ?enabled:bool -> ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-query_can_be_enabled}. *)
@@ -50,6 +62,9 @@ module Zones_can_be_enabled_payload : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?zones:Daric_zone_can_be_enabled.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -35,6 +35,9 @@ module Addresses = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verified)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created ?email ?id ?modified ?tag ?verified () =
+    { created; email; id; modified; tag; verified }
 end
 
 module List_direction = struct
@@ -56,6 +59,8 @@ module Create_destination_address_properties = struct
     |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~email () = { email }
 end
 
 module Update_destination_address_properties_status = struct
@@ -86,6 +91,8 @@ module Update_destination_address_properties = struct
          Update_destination_address_properties_status.jsont ~enc:(fun (r : t) ->
            r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~status () = { status }
 end
 
 let list ~account_id ?page ?per_page ?direction ?verified () =
@@ -135,7 +142,7 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Addresses.jsont))
     ()
 
-let get ~destination_address_identifier ~account_id () =
+let get ~account_id ~destination_address_identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -150,7 +157,7 @@ let get ~destination_address_identifier ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Addresses.jsont))
     ()
 
-let edit ~destination_address_identifier ~account_id ~body () =
+let edit ~account_id ~destination_address_identifier ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -168,7 +175,7 @@ let edit ~destination_address_identifier ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Addresses.jsont))
     ()
 
-let delete ~destination_address_identifier ~account_id () =
+let delete ~account_id ~destination_address_identifier () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

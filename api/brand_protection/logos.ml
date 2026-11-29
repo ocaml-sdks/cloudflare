@@ -18,6 +18,8 @@ module Logo = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upload_path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?tag ?upload_path () = { id; tag; upload_path }
 end
 
 module Get_response_item = struct
@@ -69,6 +71,18 @@ module Get_response_item = struct
     |> Jsont.Object.mem "uploaded_at" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.uploaded_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content_type ~id ?image_data ~r2_path ~similarity_threshold ~tag
+      ?uploaded_at () =
+    {
+      content_type;
+      id;
+      image_data;
+      r2_path;
+      similarity_threshold;
+      tag;
+      uploaded_at;
+    }
 end
 
 module Create_body = struct
@@ -95,6 +109,9 @@ module Create_body = struct
     |> Jsont.Object.mem "tag" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~image_data ?search_lookback ~similarity_threshold ~tag () =
+    { image_data; search_lookback; similarity_threshold; tag }
 end
 
 module Create_from_images_body = struct
@@ -103,6 +120,8 @@ module Create_from_images_body = struct
   let to_form (r : t) =
     Stdlib.List.concat
       [ (match r.image with Some v -> [ ("image", v) ] | None -> []) ]
+
+  let make ?image () = { image }
 end
 
 let list ~account_id () =

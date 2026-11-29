@@ -26,6 +26,9 @@ module Usage_result_breakdown_item = struct
     |> Jsont.Object.mem "service" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bin ~count ~dataset ~event_size ~service () =
+    { bin; count; dataset; event_size; service }
 end
 
 module Usage_result = struct
@@ -42,6 +45,8 @@ module Usage_result = struct
     |> Jsont.Object.mem "events" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.events)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~breakdown ~events () = { breakdown; events }
 end
 
 let usage ~account_id ~from ~to_ ?tz () =

@@ -59,6 +59,19 @@ module Risk_score_integration = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.well_known_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_tag ~active ~created_at ~id ~integration_type ~reference_id
+      ~tenant_url ~well_known_url () =
+    {
+      account_tag;
+      active;
+      created_at;
+      id;
+      integration_type;
+      reference_id;
+      tenant_url;
+      well_known_url;
+    }
 end
 
 module Create_integration_body = struct
@@ -82,6 +95,9 @@ module Create_integration_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.tenant_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~integration_type ?reference_id ~tenant_url () =
+    { integration_type; reference_id; tenant_url }
 end
 
 module Update_integration_body = struct
@@ -100,6 +116,9 @@ module Update_integration_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.tenant_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~active ?reference_id ~tenant_url () =
+    { active; reference_id; tenant_url }
 end
 
 let list ~account_id () =

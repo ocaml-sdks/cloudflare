@@ -184,6 +184,19 @@ module Bitrate_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~data_source ~description ~end_date ~event_type ~is_instantaneous
+      ~linked_url ~start_date ?tags () =
+    {
+      data_source;
+      description;
+      end_date;
+      event_type;
+      is_instantaneous;
+      linked_url;
+      start_date;
+      tags;
+    }
 end
 
 module Bitrate_result_meta_confidence_info = struct
@@ -204,6 +217,8 @@ module Bitrate_result_meta_confidence_info = struct
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~annotations ~level () = { annotations; level }
 end
 
 module Bitrate_result_meta_date_range_item = struct
@@ -217,6 +232,8 @@ module Bitrate_result_meta_date_range_item = struct
     |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~end_time ~start_time () = { end_time; start_time }
 end
 
 module Bitrate_result_meta_normalization = struct
@@ -269,6 +286,8 @@ module Bitrate_result_meta_units_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
 end
 
 module Bitrate_result_meta = struct
@@ -303,6 +322,9 @@ module Bitrate_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~confidence_info ~date_range ~last_updated ~normalization ~units () =
+    { confidence_info; date_range; last_updated; normalization; units }
 end
 
 module Bitrate_result_summary_0 = struct
@@ -346,6 +368,16 @@ module Bitrate_result_summary_0 = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.v500_mbps_to_1_gbps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~over_100_gbps ~under_500_mbps ~v10_gbps_to_100_gbps
+      ~v1_gbps_to_10_gbps ~v500_mbps_to_1_gbps () =
+    {
+      over_100_gbps;
+      under_500_mbps;
+      v10_gbps_to_100_gbps;
+      v1_gbps_to_10_gbps;
+      v500_mbps_to_1_gbps;
+    }
 end
 
 module Bitrate_result = struct
@@ -362,6 +394,8 @@ module Bitrate_result = struct
     |> Jsont.Object.mem "summary_0" Bitrate_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 module Bitrate_ip_version_item = struct
@@ -472,6 +506,17 @@ module Duration_result_summary_0 = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.v40_mins_to_1_hour)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~over_3_hours ~under_10_mins ~v10_mins_to_20_mins ~v1_hour_to_3_hours
+      ~v20_mins_to_40_mins ~v40_mins_to_1_hour () =
+    {
+      over_3_hours;
+      under_10_mins;
+      v10_mins_to_20_mins;
+      v1_hour_to_3_hours;
+      v20_mins_to_40_mins;
+      v40_mins_to_1_hour;
+    }
 end
 
 module Duration_result = struct
@@ -488,6 +533,8 @@ module Duration_result = struct
     |> Jsont.Object.mem "summary_0" Duration_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 module Industry_result = struct
@@ -507,6 +554,8 @@ module Industry_result = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 module Ip_version_result_summary_0 = struct
@@ -520,6 +569,8 @@ module Ip_version_result_summary_0 = struct
     |> Jsont.Object.mem "IPv6" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.i_pv6)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~i_pv4 ~i_pv6 () = { i_pv4; i_pv6 }
 end
 
 module Ip_version_result = struct
@@ -536,6 +587,8 @@ module Ip_version_result = struct
     |> Jsont.Object.mem "summary_0" Ip_version_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 module Protocol_result_summary_0 = struct
@@ -553,6 +606,8 @@ module Protocol_result_summary_0 = struct
     |> Jsont.Object.mem "UDP" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.udp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~gre ~icmp ~tcp ~udp () = { gre; icmp; tcp; udp }
 end
 
 module Protocol_result = struct
@@ -569,6 +624,8 @@ module Protocol_result = struct
     |> Jsont.Object.mem "summary_0" Protocol_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 module Vector_result = struct
@@ -588,6 +645,8 @@ module Vector_result = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 module Vertical_result = struct
@@ -607,6 +666,8 @@ module Vertical_result = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
 let bitrate ?name ?date_range ?date_start ?date_end ?location ?continent

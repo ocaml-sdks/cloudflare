@@ -40,6 +40,16 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?estimated_queued_users:int ->
+    ?estimated_total_active_users:int ->
+    ?event_id:string ->
+    ?max_estimated_time_minutes:int ->
+    ?status:Status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -47,8 +57,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  waiting_room_id:string ->
   zone_id:string ->
+  waiting_room_id:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get waiting room status.

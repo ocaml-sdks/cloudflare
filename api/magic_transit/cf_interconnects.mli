@@ -55,6 +55,19 @@ Example: [a1b2c3d4e5f647890a1b2c3d4e5f6789]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?as_no:int ->
+    ?cloudflare_endpoint:string ->
+    ?customer_asn:int ->
+    ?customer_endpoint:string ->
+    ?export_filter_id:string ->
+    ?extra_prefixes:string list ->
+    ?import_filter_id:string ->
+    ?md5_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The configuration specific to GRE interconnects. Omitted in responses for version 1.5 interconnects. *)
@@ -68,6 +81,9 @@ Example: [203.0.113.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cloudflare_endpoint:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** How frequent the health check is run. The default value is [mid]. *)
@@ -103,6 +119,9 @@ Example: [203.0.113.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?effective:string -> ?saved:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to [customer_gre_endpoint address]. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. *)
@@ -180,6 +199,17 @@ Example: [198.41.199.225]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?enabled:bool ->
+    ?rate:Interconnect_health_check_rate.t ->
+    ?target:Interconnect_health_check_target.t ->
+    ?type_:Interconnect_health_check_type.t ->
+    ?direction:Interconnect_health_check_direction.t ->
+    ?source:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [interconnects] member of {!List_result.t}. *)
@@ -239,6 +269,26 @@ Example: [pni_ord]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?automatic_return_routing:bool ->
+    ?bgp:Interconnect_bgp_config.t ->
+    ?colo_name:string ->
+    ?created_on:string ->
+    ?description:string ->
+    ?gre:Interconnect_gre.t ->
+    ?health_check:Interconnect_health_check.t ->
+    ?id:string ->
+    ?interface_address:string ->
+    ?interface_address6:string ->
+    ?modified_on:string ->
+    ?mtu:int ->
+    ?name:string ->
+    ?version:string ->
+    ?virtual_port_reservation_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -247,6 +297,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?interconnects:Interconnect.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-bulk_update}. *)
@@ -258,6 +311,10 @@ module Bulk_update_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?modified:bool -> ?modified_interconnects:Interconnect.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -266,6 +323,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?interconnect:Interconnect.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The configuration specific to GRE interconnects. Omitted in responses for version 1.5 interconnects. *)
@@ -279,6 +339,9 @@ Example: [203.0.113.1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?cloudflare_endpoint:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -313,6 +376,20 @@ Example: [pni_ord]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?automatic_return_routing:bool ->
+    ?bgp:Interconnect_bgp_config.t ->
+    ?description:string ->
+    ?gre:Interconnect_tunnel_update_request_gre.t ->
+    ?health_check:Interconnect_health_check.t ->
+    ?interface_address:string ->
+    ?interface_address6:string ->
+    ?mtu:int ->
+    ?name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-update}. *)
@@ -324,6 +401,10 @@ module Update_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?modified:bool -> ?modified_interconnect:Interconnect.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -370,8 +451,8 @@ Updates multiple interconnects associated with an account. Use [?validate_only=t
 @param x_magic_new_hc_target If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. *)
 
 val get :
-  cf_interconnect_id:string ->
   account_id:string ->
+  cf_interconnect_id:string ->
   ?x_magic_new_hc_target:bool ->
   unit ->
   Get_result.t Cloudflare_runtime.op
@@ -385,15 +466,15 @@ Lists details for a specific interconnect.
 
 {b Plans:} enterprise.
 
-@param cf_interconnect_id Identifier
-
 @param account_id Identifier
+
+@param cf_interconnect_id Identifier
 
 @param x_magic_new_hc_target If true, the health check target in the response body will be presented using the new object format. Defaults to false. *)
 
 val update :
-  cf_interconnect_id:string ->
   account_id:string ->
+  cf_interconnect_id:string ->
   ?x_magic_new_hc_target:bool ->
   body:Interconnect_tunnel_update_request.t ->
   unit ->
@@ -408,8 +489,8 @@ Updates a specific interconnect associated with an account. Use [?validate_only=
 
 {b Plans:} enterprise.
 
-@param cf_interconnect_id Identifier
-
 @param account_id Identifier
+
+@param cf_interconnect_id Identifier
 
 @param x_magic_new_hc_target If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. *)

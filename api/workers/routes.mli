@@ -27,6 +27,9 @@ Example: [my-workers-script]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> pattern:string -> ?script:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -40,6 +43,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -70,7 +76,7 @@ Creates a route that maps a URL pattern to a Worker.
 @param zone_id Identifier. *)
 
 val get :
-  route_id:string -> zone_id:string -> unit -> Route.t Cloudflare_runtime.op
+  zone_id:string -> route_id:string -> unit -> Route.t Cloudflare_runtime.op
 (** Get Worker Route.
 
 Returns information about a Worker route, including URL pattern and Worker.
@@ -79,13 +85,13 @@ Returns information about a Worker route, including URL pattern and Worker.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Routes Write, Workers Routes Read.
 
-@param route_id Identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param route_id Identifier. *)
 
 val update :
-  route_id:string ->
   zone_id:string ->
+  route_id:string ->
   body:Route.t ->
   unit ->
   Route.t Cloudflare_runtime.op
@@ -97,13 +103,13 @@ Replaces the URL pattern or Worker associated with a Worker route.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Routes Write.
 
-@param route_id Identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param route_id Identifier. *)
 
 val delete :
-  route_id:string ->
   zone_id:string ->
+  route_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Worker Route.
@@ -114,6 +120,6 @@ Deletes a Worker route.
 
 {b Accepted API token permissions} (at least one required){b :} Workers Routes Write.
 
-@param route_id Identifier.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param route_id Identifier. *)

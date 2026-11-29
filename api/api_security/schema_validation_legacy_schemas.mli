@@ -29,6 +29,17 @@ Example: [<schema file bytes>]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    kind:string ->
+    name:string ->
+    schema_id:string ->
+    ?source:string ->
+    ?validation_enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [warnings] member of {!Old_schema_upload_details_warnings_only.t}. *)
@@ -48,6 +59,9 @@ Example: [unsupported media type: application/octet-stream]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : code:int -> ?locations:string list -> ?message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [upload_details] member of {!Old_schema_upload_response.t}. *)
@@ -59,6 +73,9 @@ module Old_schema_upload_details_warnings_only : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?warnings:Old_schema_upload_log_event.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -70,6 +87,13 @@ module Old_schema_upload_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    schema:Old_public_schema.t ->
+    ?upload_details:Old_schema_upload_details_warnings_only.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-set_validation}. *)
@@ -78,6 +102,9 @@ module Set_validation_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?validation_enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Flag whether schema is enabled for validation. *)
@@ -126,6 +153,15 @@ Flag whether schema is enabled for validation. *)
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list
   (** The parts: text and JSON parts first, then files. *)
+
+  val make :
+    file:Cloudflare_runtime.Multipart.file ->
+    kind:string ->
+    ?name:string ->
+    ?validation_enabled:Create_body_validation_enabled.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

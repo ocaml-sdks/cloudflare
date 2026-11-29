@@ -20,6 +20,16 @@ module Get_result_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    app_id:string ->
+    bytes_egress:float ->
+    bytes_ingress:float ->
+    connections:float ->
+    duration_avg:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

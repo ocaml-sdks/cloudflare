@@ -51,6 +51,16 @@ Example: [0aabab210bdb998e9cf45da2c9ce352977ab531c681b74cf1e487be1bbe9fe6e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?exists:bool ->
+    operating_system:File_input_request_operating_system.t ->
+    path:string ->
+    ?sha256:string ->
+    ?thumbprint:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Operating System. *)
@@ -86,6 +96,13 @@ Example: [android]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    operating_system:Unique_client_id_input_request_operating_system.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Input.t}. *)
@@ -101,6 +118,9 @@ Example: [windows]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?domain:string -> operating_system:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Operator. *)
@@ -152,6 +172,17 @@ Example: [13.3.0]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operating_system:string ->
+    operator:Os_version_input_request_operator.t ->
+    ?os_distro_name:string ->
+    ?os_distro_revision:string ->
+    ?os_version_extra:string ->
+    version:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Operating System. *)
@@ -185,6 +216,13 @@ Example: [windows]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    enabled:bool ->
+    operating_system:Firewall_input_request_operating_system.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Input.t}. *)
@@ -209,6 +247,15 @@ Example: [0aabab210bdb998e9cf45da2c9ce352977ab531c681b74cf1e487be1bbe9fe6e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operating_system:File_input_request_operating_system.t ->
+    path:string ->
+    ?sha256:string ->
+    ?thumbprint:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Input.t}. *)
@@ -233,6 +280,15 @@ Example: [0aabab210bdb998e9cf45da2c9ce352977ab531c681b74cf1e487be1bbe9fe6e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operating_system:File_input_request_operating_system.t ->
+    path:string ->
+    ?sha256:string ->
+    ?thumbprint:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Input.t}. *)
@@ -246,6 +302,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Input.t}. *)
@@ -263,6 +322,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?check_disks:string list -> ?require_all:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Input.t}. *)
@@ -287,6 +349,15 @@ Example: [0aabab210bdb998e9cf45da2c9ce352977ab531c681b74cf1e487be1bbe9fe6e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operating_system:File_input_request_operating_system.t ->
+    path:string ->
+    ?sha256:string ->
+    ?thumbprint:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Input.t}. *)
@@ -304,6 +375,9 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificate_id:string -> cn:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [extended_key_usage] member of {!Client_certificate_v2_input_request.t}. *)
@@ -355,6 +429,10 @@ module Client_certificate_v2_input_request_locations : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?paths:string list -> ?trust_stores:Trust_stores_enum.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Operating System. *)
@@ -408,6 +486,18 @@ Example: [windows]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    certificate_id:string ->
+    check_private_key:bool ->
+    ?cn:string ->
+    ?extended_key_usage:Extended_key_usage_enum.t list ->
+    ?locations:Client_certificate_v2_input_request_locations.t ->
+    operating_system:Client_certificate_v2_input_request_operating_system.t ->
+    ?subject_alternative_names:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Input.t}. *)
@@ -421,6 +511,9 @@ Example: [7]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?update_window_days:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Compliance Status. *)
@@ -456,6 +549,13 @@ Example: [bc7cbfbb-600a-42e4-8a23-45b5e85f804f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    compliance_status:Workspace_one_input_request_compliance_status.t ->
+    connection_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Operator. *)
@@ -555,6 +655,20 @@ Example: [>]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    connection_id:string ->
+    ?last_seen:string ->
+    ?operator:Crowdstrike_input_request_operator.t ->
+    ?os:string ->
+    ?overall:string ->
+    ?sensor_config:string ->
+    ?state:Crowdstrike_input_request_state.t ->
+    ?version:string ->
+    ?version_operator:Crowdstrike_input_request_version_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Compliance Status. *)
@@ -595,6 +709,13 @@ Example: [bc7cbfbb-600a-42e4-8a23-45b5e85f804f]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    compliance_status:Intune_input_request_compliance_status.t ->
+    connection_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [auth_state] member of {!Kolide_input_request.t}. *)
@@ -659,6 +780,15 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?auth_state:Kolide_input_request_auth_state_item.t list ->
+    connection_id:string ->
+    ?count_operator:Kolide_input_request_count_operator.t ->
+    ?issue_count:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Operator to evaluate risk_level or eid_last_seen. *)
@@ -751,6 +881,17 @@ Example: [1]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    connection_id:string ->
+    ?eid_last_seen:string ->
+    ?operator:Tanium_input_request_operator.t ->
+    ?risk_level:Tanium_input_request_risk_level.t ->
+    ?score_operator:Tanium_input_request_score_operator.t ->
+    ?total_score:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Network status of device. *)
@@ -847,6 +988,18 @@ Example: [>]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active_threats:float ->
+    connection_id:string ->
+    ?infected:bool ->
+    ?is_active:bool ->
+    ?network_status:Sentinelone_s2s_input_request_network_status.t ->
+    ?operational_state:Sentinelone_s2s_input_request_operational_state.t ->
+    ?operator:Sentinelone_s2s_input_request_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Input.t}. *)
@@ -868,6 +1021,14 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    connection_id:string ->
+    operator:Sentinelone_s2s_input_request_operator.t ->
+    score:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The value to be checked against. *)
@@ -939,6 +1100,9 @@ module Match_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?platform:Platform.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The type of device posture rule. *)
@@ -1017,6 +1181,20 @@ Example: [file]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?enabled:bool ->
+    ?expiration:string ->
+    ?id:string ->
+    ?input:Input.t ->
+    ?match_:Match_item.t list ->
+    ?name:string ->
+    ?schedule:string ->
+    ?type_:Type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -1048,7 +1226,22 @@ Example: [file]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?expiration:string ->
+    ?input:Input.t ->
+    ?match_:Match_item.t list ->
+    name:string ->
+    ?schedule:string ->
+    type_:Type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
@@ -1061,6 +1254,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -1091,8 +1287,8 @@ Creates a new device posture rule.
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
 
 val get :
-  rule_id:string ->
   account_id:string ->
+  rule_id:string ->
   unit ->
   Device_posture_rules.t Cloudflare_runtime.op
 (** Get posture rule.
@@ -1104,9 +1300,9 @@ Fetches a single device posture rule.
 @param rule_id API UUID. *)
 
 val update :
-  rule_id:string ->
   account_id:string ->
-  body:Create_body.t ->
+  rule_id:string ->
+  body:Update_body.t ->
   unit ->
   Device_posture_rules.t Cloudflare_runtime.op
 (** Update posture rule.
@@ -1120,8 +1316,8 @@ Updates a device posture rule.
 @param rule_id API UUID. *)
 
 val delete :
-  rule_id:string ->
   account_id:string ->
+  rule_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete posture rule.

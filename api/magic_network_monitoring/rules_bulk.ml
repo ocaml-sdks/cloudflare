@@ -190,6 +190,22 @@ module Mnm_rule_create = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zscore_target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automatic_advertisement ?bandwidth_threshold ?duration ~name
+      ?packet_threshold ?prefix_match ~prefixes ~type_ ?zscore_sensitivity
+      ?zscore_target () =
+    {
+      automatic_advertisement;
+      bandwidth_threshold;
+      duration;
+      name;
+      packet_threshold;
+      prefix_match;
+      prefixes;
+      type_;
+      zscore_sensitivity;
+      zscore_target;
+    }
 end
 
 module Mnm_rule = struct
@@ -269,6 +285,23 @@ module Mnm_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zscore_target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automatic_advertisement ?bandwidth_threshold ?duration ~id ~name
+      ?packet_threshold ?prefix_match ~prefixes ~type_ ?zscore_sensitivity
+      ?zscore_target () =
+    {
+      automatic_advertisement;
+      bandwidth_threshold;
+      duration;
+      id;
+      name;
+      packet_threshold;
+      prefix_match;
+      prefixes;
+      type_;
+      zscore_sensitivity;
+      zscore_target;
+    }
 end
 
 let create ~account_id ~body () =

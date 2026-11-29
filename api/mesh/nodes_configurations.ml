@@ -10,6 +10,8 @@ module Mesh_aws_config = struct
     |> Jsont.Object.mem "fnr_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.fnr_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~fnr_id () = { fnr_id }
 end
 
 module Mesh_vip_entry = struct
@@ -20,6 +22,8 @@ module Mesh_vip_entry = struct
     |> Jsont.Object.mem "address" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.address)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~address () = { address }
 end
 
 module Mesh_local_config = struct
@@ -40,6 +44,8 @@ module Mesh_local_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vips_previous)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~vips ?vips_previous () = { vips; vips_previous }
 end
 
 module Mesh_configuration_response_config = struct
@@ -135,6 +141,17 @@ module Mesh_configuration_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ~configuration_version ?(created_at = "") ~ha_mode
+      ?(tunnel_id = "") ?updated_at () =
+    {
+      config;
+      configuration_version;
+      created_at;
+      ha_mode;
+      tunnel_id;
+      updated_at;
+    }
 end
 
 module Mesh_configuration_request_body_config = struct
@@ -190,6 +207,8 @@ module Mesh_configuration_request_body = struct
     |> Jsont.Object.mem "ha_mode" Mesh_ha_mode.jsont ~enc:(fun (r : t) ->
         r.ha_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ~ha_mode () = { config; ha_mode }
 end
 
 let get ~account_id ~tunnel_id () =

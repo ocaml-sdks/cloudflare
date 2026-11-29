@@ -23,6 +23,9 @@ Example: [2026-10-01T09:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?expires_on:string -> ?not_before:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -46,6 +49,16 @@ Example: [https://i.imgur.com/test.jpg]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    custom_participant_id:string ->
+    ?name:string ->
+    ?picture:string ->
+    preset_name:string ->
+    ?token:Participant_token_validity.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-replace}. *)
@@ -62,6 +75,15 @@ module Replace_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    custom_participant_id:string ->
+    ?name:string ->
+    ?picture:string ->
+    preset_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -79,6 +101,9 @@ Example: [Jane Doe]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?picture:string -> ?preset_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -105,11 +130,11 @@ Returns all participants detail for the given meeting ID.
 
 @param app_id The app identifier tag.
 
+@param meeting_id ID of the meeting. Fetch the meeting ID using the create a meeting API.
+
 @param page_no The page number from which you want your page search results to be displayed.
 
-@param per_page Number of results per page
-
-@param meeting_id ID of the meeting. Fetch the meeting ID using the create a meeting API. *)
+@param per_page Number of results per page *)
 
 val create :
   account_id:string ->

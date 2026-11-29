@@ -92,6 +92,10 @@ module Web3_hostname = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_on ?description ?dnslink ?id ?modified_on ?name ?status
+      ?target () =
+    { created_on; description; dnslink; id; modified_on; name; status; target }
 end
 
 module Create_request = struct
@@ -116,6 +120,9 @@ module Create_request = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "target" Target.jsont ~enc:(fun (r : t) -> r.target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?dnslink ~name ~target () =
+    { description; dnslink; name; target }
 end
 
 module Modify_request = struct
@@ -131,6 +138,8 @@ module Modify_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dnslink)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?dnslink () = { description; dnslink }
 end
 
 module Delete_result = struct
@@ -141,6 +150,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(id = "") () = { id }
 end
 
 let list ~zone_id () =
@@ -178,7 +189,7 @@ let create ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Web3_hostname.jsont))
     ()
 
-let get ~identifier ~zone_id () =
+let get ~zone_id ~identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -193,7 +204,7 @@ let get ~identifier ~zone_id () =
          (Cloudflare_runtime.result_jsont Web3_hostname.jsont))
     ()
 
-let edit ~identifier ~zone_id ~body () =
+let edit ~zone_id ~identifier ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -209,7 +220,7 @@ let edit ~identifier ~zone_id ~body () =
          (Cloudflare_runtime.result_jsont Web3_hostname.jsont))
     ()
 
-let delete ~identifier ~zone_id () =
+let delete ~zone_id ~identifier () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

@@ -64,6 +64,16 @@ Example: [pool]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?reference_type:Resource_reference_reference_type.t ->
+    ?references:Jsont.json list ->
+    ?resource_id:string ->
+    ?resource_name:string ->
+    ?resource_type:Resource_reference_resource_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -75,6 +85,9 @@ module Search : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?resources:Resource_reference.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module List_references : sig

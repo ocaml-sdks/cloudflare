@@ -35,7 +35,18 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?migrated_at:int ->
+    migration_available:bool ->
+    platform:Get_result_platform.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Get_result
+(** Response of {!val-update}. *)
 
 (** {1 Operations}
 
@@ -52,7 +63,7 @@ Returns the canonical logging platform and migration availability for an account
 
 {b Plans:} business, enterprise, free, pro. *)
 
-val update : account_id:string -> unit -> Get_result.t Cloudflare_runtime.op
+val update : account_id:string -> unit -> Update_result.t Cloudflare_runtime.op
 (** Migrate AI Gateway logging to Workers Observability.
 
 Irreversibly migrates an eligible account to Workers Observability logging.

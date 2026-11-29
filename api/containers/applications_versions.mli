@@ -17,6 +17,9 @@ module User_ssh_public_key : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> public_key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An environment variable with a value set. *)
@@ -28,6 +31,9 @@ module Environment_variable : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Observability logging settings. *)
@@ -36,6 +42,9 @@ module Observability_logs : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Settings for deployment observability such as logging. *)
@@ -46,6 +55,9 @@ module Deployment_observability : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?logs:Observability_logs.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** User-specified container configuration changes. *)
@@ -87,6 +99,18 @@ module Modify_user_deployment_configuration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?authorized_keys:User_ssh_public_key.t list ->
+    ?command:string list ->
+    ?entrypoint:string list ->
+    ?environment_variables:Environment_variable.t list ->
+    ?image:string ->
+    ?instance_type:string ->
+    ?observability:Deployment_observability.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An application with the configuration of its version. *)
@@ -100,6 +124,14 @@ module Application_version : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    configuration:Modify_user_deployment_configuration.t ->
+    percentage:int ->
+    version:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

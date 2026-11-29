@@ -15,6 +15,8 @@ module List_result_asn_info_value = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ?country ?name () = { asn; country; name }
 end
 
 module List_result_meta = struct
@@ -39,6 +41,9 @@ module List_result_meta = struct
     |> Jsont.Object.mem "stale" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.stale)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?data_time ?effective_collector ?query_time ~stale () =
+    { data_time; effective_collector; query_time; stale }
 end
 
 module List_result_paths_item = struct
@@ -66,6 +71,9 @@ module List_result_paths_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.segment)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~collectors ~paths_count ~peers_count ~segment () =
+    { collectors; paths_count; peers_count; segment }
 end
 
 module List_result = struct
@@ -97,6 +105,9 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.paths)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?asn_info ~collectors ~meta ~paths () =
+    { asn_info; collectors; meta; paths }
 end
 
 module List_ip_version = struct

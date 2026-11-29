@@ -31,6 +31,9 @@ module Insights_database_usage = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rows_written)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?database_id ?database_name ?queries ?rows_read ?rows_written () =
+    { database_id; database_name; queries; rows_read; rows_written }
 end
 
 module Databases_order_by = struct
@@ -112,6 +115,19 @@ module Insights_query_usage = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_duration_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?avg_duration_ms ?database_id ?executions ?query ?rows_read
+      ?rows_returned ?rows_written ?total_duration_ms () =
+    {
+      avg_duration_ms;
+      database_id;
+      executions;
+      query;
+      rows_read;
+      rows_returned;
+      rows_written;
+      total_duration_ms;
+    }
 end
 
 module Queries_order_by = struct
@@ -170,6 +186,15 @@ module Insights_recommendation_impacted_queries_item_metrics = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.total_rows_written)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~execution_count ~p95_query_duration_ms ~total_rows_read
+      ~total_rows_written () =
+    {
+      execution_count;
+      p95_query_duration_ms;
+      total_rows_read;
+      total_rows_written;
+    }
 end
 
 module Insights_recommendation_impacted_queries_item = struct
@@ -187,6 +212,8 @@ module Insights_recommendation_impacted_queries_item = struct
     |> Jsont.Object.mem "query" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~metrics ~query () = { metrics; query }
 end
 
 module Insights_recommendation_priority = struct
@@ -211,6 +238,8 @@ module Insights_recommendation_query_window = struct
     |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~from ~to_ () = { from; to_ }
 end
 
 module Insights_recommendation_suggestions_item = struct
@@ -224,6 +253,8 @@ module Insights_recommendation_suggestions_item = struct
     |> Jsont.Object.mem "sql" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~kind ~sql () = { kind; sql }
 end
 
 module Insights_recommendation = struct
@@ -302,6 +333,23 @@ module Insights_recommendation = struct
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(database_id = "") ~database_name ~generated_at ~id
+      ~impacted_queries ~priority ~query_window ~reasoning ~suggestions ~summary
+      ~type_ () =
+    {
+      database_id;
+      database_name;
+      generated_at;
+      id;
+      impacted_queries;
+      priority;
+      query_window;
+      reasoning;
+      suggestions;
+      summary;
+      type_;
+    }
 end
 
 module Recommendations_result_recommendations = struct
@@ -315,6 +363,8 @@ module Recommendations_result_recommendations = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?items () = { items }
 end
 
 module Recommendations_result = struct
@@ -328,6 +378,8 @@ module Recommendations_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.recommendations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?recommendations () = { recommendations }
 end
 
 let databases ~account_id ?order_by ?database_name ?exact ?since ?until ?limit

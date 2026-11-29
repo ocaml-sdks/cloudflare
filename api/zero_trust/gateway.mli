@@ -27,7 +27,14 @@ Example: [Cloudflare]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?gateway_tag:string -> ?id:string -> ?provider_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Create_result = List_result
+(** Response of {!val-create}. *)
 
 (** {1 Operations}
 
@@ -44,7 +51,7 @@ Retrieve information about the current Zero Trust account.
 
 @param account_id Specify the Cloudflare account identifier. *)
 
-val create : account_id:string -> unit -> List_result.t Cloudflare_runtime.op
+val create : account_id:string -> unit -> Create_result.t Cloudflare_runtime.op
 (** Create Zero Trust account.
 
 Create a Zero Trust account for an existing Cloudflare account.

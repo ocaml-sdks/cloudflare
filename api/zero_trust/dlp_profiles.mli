@@ -36,6 +36,9 @@ module Skip_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : files:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Scan the context of predefined entries to only return matches surrounded by keywords. *)
@@ -49,6 +52,9 @@ module Context_awareness : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> skip:Skip_config.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [pattern] member of {!Entry_Custom.t}. *)
@@ -60,6 +66,9 @@ module Pattern : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : regex:string -> ?validation:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Custom Entry *)
@@ -79,6 +88,18 @@ Returned by the entry endpoints. Not returned on entries embedded in other respo
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?description:string ->
+    enabled:bool ->
+    pattern:Pattern.t ->
+    ?profile_id:string ->
+    updated_at:string ->
+    ?validator_ids:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Custom Prompt Topic Entry *)
@@ -93,6 +114,15 @@ module Entry_Custom_prompt_topic : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?description:string ->
+    enabled:bool ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidence] member of {!Entry_Predefined.t}. *)
@@ -106,6 +136,9 @@ module Entry_confidence : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ai_context_available:bool -> available:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [topic_type] member of {!Predefined_entry_variant_Prompt_topic.t}. *)
@@ -135,6 +168,9 @@ module Predefined_entry_variant_Prompt_topic : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> topic_type:Prompt_topic_type.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A general predefined entry. *)
@@ -146,6 +182,9 @@ module Predefined_entry_variant_General : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [variant] member of {!Entry_Predefined.t}. *)
@@ -161,6 +200,9 @@ module Predefined_entry_variant : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Predefined Entry *)
@@ -176,6 +218,16 @@ module Entry_Predefined : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    confidence:Entry_confidence.t ->
+    ?deprecated:bool ->
+    enabled:bool ->
+    ?profile_id:string ->
+    ?variant:Predefined_entry_variant.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Integration Entry *)
@@ -189,6 +241,15 @@ module Entry_Integration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    enabled:bool ->
+    ?profile_id:string ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Exact Data Entry *)
@@ -206,6 +267,17 @@ module Entry_Exact_data : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    case_sensitive:bool ->
+    created_at:string ->
+    ?description:string ->
+    enabled:bool ->
+    secret:bool ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Document Fingerprint Entry *)
@@ -220,6 +292,15 @@ module Entry_Document_fingerprint : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?description:string ->
+    enabled:bool ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Word List Entry *)
@@ -234,6 +315,16 @@ module Entry_Word_list : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    enabled:bool ->
+    ?profile_id:string ->
+    updated_at:string ->
+    word_list:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [entries] member of {!Profile_Custom.t}. *)
@@ -258,6 +349,9 @@ module Entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> name:string -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A reference pairing a sensitivity group with a specific level within that group. *)
@@ -266,6 +360,9 @@ module Sensitivity_level_ref : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : group_id:string -> level_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Custom Profile *)
@@ -299,6 +396,26 @@ Example: [5]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_context_enabled:bool ->
+    allowed_match_count:int ->
+    ?confidence_threshold:Confidence.t ->
+    ?context_awareness:Context_awareness.t ->
+    created_at:string ->
+    ?data_classes:string list ->
+    ?data_tags:string list ->
+    ?description:string ->
+    ?entries:Entry.t list ->
+    id:string ->
+    name:string ->
+    ocr_enabled:bool ->
+    ?sensitivity_levels:Sensitivity_level_ref.t list ->
+    ?shared_entries:Entry.t list ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Predefined Profile *)
@@ -321,6 +438,20 @@ module Profile_Predefined : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?ai_context_enabled:bool ->
+    allowed_match_count:int ->
+    ?confidence_threshold:Confidence.t ->
+    ?context_awareness:Context_awareness.t ->
+    entries:Entry.t list ->
+    id:string ->
+    name:string ->
+    ?ocr_enabled:bool ->
+    ?open_access:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Integration Profile *)
@@ -338,6 +469,19 @@ module Profile_Integration : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:string ->
+    ?description:string ->
+    entries:Entry.t list ->
+    id:string ->
+    ?integration_id:string ->
+    name:string ->
+    shared_entries:Entry.t list ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -354,6 +498,9 @@ module Profile : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -48,6 +48,16 @@ module Phish_guard_report_fields : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?from:string ->
+    ?occurred_at:string ->
+    ?postfix_id:string ->
+    to_:string list ->
+    ?ts:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tags] member of {!Phish_guard_report.t}. *)
@@ -56,6 +66,9 @@ module Phish_guard_report_tag : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : category:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -79,6 +92,21 @@ module Phish_guard_report : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    content:string ->
+    ?created_at:string ->
+    disposition:Disposition_label.t ->
+    fields:Phish_guard_report_fields.t ->
+    id:int ->
+    priority:string ->
+    ?tags:Phish_guard_report_tag.t list ->
+    title:string ->
+    ?ts:string ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

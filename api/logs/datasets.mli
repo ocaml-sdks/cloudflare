@@ -46,6 +46,19 @@ module Dataset_summary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    dataset:string ->
+    ?dataset_id:string ->
+    deletion_protection:bool ->
+    enabled:bool ->
+    ?object_id:string ->
+    object_type:Dataset_summary_object_type.t ->
+    ?updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)
@@ -74,6 +87,9 @@ module Log_field : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : enabled:bool -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -91,6 +107,15 @@ module Create_dataset_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset:string ->
+    ?fields:Log_field.t list ->
+    ?filter:string ->
+    ?filter_attack_traffic:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A Log Explorer dataset summary. List endpoints return this type and omit field configuration; use the single-dataset endpoint to retrieve it. *)
@@ -119,6 +144,22 @@ module Dataset_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_at:string ->
+    dataset:string ->
+    ?dataset_id:string ->
+    deletion_protection:bool ->
+    enabled:bool ->
+    ?object_id:string ->
+    object_type:Dataset_summary_object_type.t ->
+    ?updated_at:string ->
+    fields:Log_field.t list ->
+    ?filter:string ->
+    ?filter_attack_traffic:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Whether this dataset type is account-scoped or zone-scoped. *)
@@ -148,6 +189,14 @@ module Available_destination_schema : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?properties:Jsont.json ->
+    ?required:string list ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A dataset type that the account or zone can create. *)
@@ -164,6 +213,15 @@ module Available_destination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    dataset:string ->
+    object_type:Available_destination_object_type.t ->
+    schema:Available_destination_schema.t ->
+    timestamp_field:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -189,6 +247,16 @@ module Update_dataset_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?deletion_protection:bool ->
+    enabled:bool ->
+    ?fields:Log_field.t list ->
+    ?filter:string ->
+    ?filter_attack_traffic:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -46,6 +46,8 @@ module Start_body_video_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?height ?width () = { height; width }
 end
 
 module Start_body = struct
@@ -65,6 +67,8 @@ module Start_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.video_config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?video_config () = { name; video_config }
 end
 
 let list ~account_id ~app_id ?exclude_meetings ?per_page ?page_no ?status

@@ -39,6 +39,10 @@ module Sinkhole_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.r2_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?account_tag ?created_on ?id ?modified_on ?name ?r2_bucket ?r2_id ()
+      =
+    { account_tag; created_on; id; modified_on; name; r2_bucket; r2_id }
 end
 
 module Sinkhole_create_params = struct
@@ -65,6 +69,9 @@ module Sinkhole_create_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.r2_secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?r2_bucket ?r2_id ?r2_secret () =
+    { name; r2_bucket; r2_id; r2_secret }
 end
 
 let list ~account_id () =

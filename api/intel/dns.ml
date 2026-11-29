@@ -22,6 +22,9 @@ module Passive_dns_by_ip_reverse_records_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?first_seen ?hostname ?last_seen () =
+    { first_seen; hostname; last_seen }
 end
 
 module Passive_dns_by_ip = struct
@@ -51,6 +54,9 @@ module Passive_dns_by_ip = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reverse_records)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count ?page ?per_page ?reverse_records () =
+    { count; page; per_page; reverse_records }
 end
 
 module Start_end_params = struct
@@ -66,6 +72,8 @@ module Start_end_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?end_ ?start () = { end_; start }
 end
 
 let list ~account_id ?start_end_params ?ipv4 ?page ?per_page () =

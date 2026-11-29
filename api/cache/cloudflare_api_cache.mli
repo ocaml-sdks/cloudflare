@@ -22,6 +22,9 @@ module Flex_purge_by_tags : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?tags:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Invalidate_environment_body.t}. *)
@@ -38,6 +41,9 @@ module Flex_purge_by_hostnames : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?hosts:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Invalidate_environment_body.t}. *)
@@ -57,6 +63,9 @@ module Flex_purge_by_prefixes : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?prefixes:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Invalidate_environment_body.t}. *)
@@ -70,6 +79,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?purge_everything:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Invalidate_environment_body.t}. *)
@@ -88,6 +100,9 @@ module Single_file : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?files:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [files] member of {!Single_file_with_url_and_headers.t}. *)
@@ -105,6 +120,10 @@ Example: [https://www.example.com/cat_picture.jpg]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?headers:string Cloudflare_runtime.String_map.t -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Invalidate_environment_body.t}. *)
@@ -120,6 +139,10 @@ See {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-singl
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?files:Single_file_with_url_and_headers_files_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-invalidate_environment}. *)
@@ -146,7 +169,28 @@ module Invalidate_environment_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Purge_environment_body = Invalidate_environment_body
+(** Request body of {!val-purge_environment}. *)
+
+module Purge_environment_result = Invalidate_environment_result
+(** Response of {!val-purge_environment}. *)
+
+module Invalidate_body = Invalidate_environment_body
+(** Request body of {!val-invalidate}. *)
+
+module Invalidate_result = Invalidate_environment_result
+(** Response of {!val-invalidate}. *)
+
+module Purge_body = Invalidate_environment_body
+(** Request body of {!val-purge}. *)
+
+module Purge_result = Invalidate_environment_result
+(** Response of {!val-purge}. *)
 
 (** {1 Operations}
 
@@ -181,9 +225,9 @@ Rate limits and the number of items you can send in one request depend on your p
 val purge_environment :
   zone_id:string ->
   environment_id:string ->
-  body:Invalidate_environment_body.t ->
+  body:Purge_environment_body.t ->
   unit ->
-  Invalidate_environment_result.t option Cloudflare_runtime.op
+  Purge_environment_result.t option Cloudflare_runtime.op
 (** Purge Cached Content by Environment.
 
 Deletes cached content for one environment of the zone. Content cached for the zone's other environments, including production, is not affected. Otherwise this works like [POST /zones/{zone_id}/purge_cache]: the next request for purged content is a cache [MISS], and the request body takes the same fields.
@@ -206,9 +250,9 @@ Rate limits and the number of items you can send in one request depend on your p
 
 val invalidate :
   zone_id:string ->
-  body:Invalidate_environment_body.t ->
+  body:Invalidate_body.t ->
   unit ->
-  Invalidate_environment_result.t option Cloudflare_runtime.op
+  Invalidate_result.t option Cloudflare_runtime.op
 (** Invalidate Cached Content.
 
 Marks cached content as stale in every Cloudflare data center and cache tier, including Cache Reserve. The content stays in cache. The next request for it makes Cloudflare revalidate it with your origin, using the [ETag] and [Last-Modified] values it was cached with:
@@ -254,9 +298,9 @@ Rate limits and the number of items you can send in one request depend on your p
 
 val purge :
   zone_id:string ->
-  body:Invalidate_environment_body.t ->
+  body:Purge_body.t ->
   unit ->
-  Invalidate_environment_result.t option Cloudflare_runtime.op
+  Purge_result.t option Cloudflare_runtime.op
 (** Purge Cached Content.
 
 Deletes cached content in every Cloudflare data center and cache tier, including Cache Reserve. The next request for purged content is a cache [MISS]: Cloudflare fetches the full response from your origin and caches it again. Cloudflare does not serve purged content from cache again, even if your origin is unavailable.

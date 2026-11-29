@@ -103,6 +103,27 @@ module Account_billing_history = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?action ?amount ?amount_to_pay ?currency ?description
+      ?external_invoice_id ?hosted_invoice_url ?id ?invoice_id ?occurred_at
+      ?receipt_id ?source ?source_invoice_id ?status ?type_ () =
+    {
+      action;
+      amount;
+      amount_to_pay;
+      currency;
+      description;
+      external_invoice_id;
+      hosted_invoice_url;
+      id;
+      invoice_id;
+      occurred_at;
+      receipt_id;
+      source;
+      source_invoice_id;
+      status;
+      type_;
+    }
 end
 
 module Bad_debt_info = struct
@@ -131,6 +152,9 @@ module Bad_debt_info = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_debt_amount)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?already_paid ?bad_debt_status ?invoices ?total_debt_amount () =
+    { already_paid; bad_debt_status; invoices; total_debt_amount }
 end
 
 module Get_credits_result = struct
@@ -204,6 +228,22 @@ module Get_credits_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.valid_to)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?confirmed_balance_cents ?currency ?days_remaining ?eligible
+      ?has_record ?original_amount_cents ?percent_consumed
+      ?projected_depletion_date ?valid_from ?valid_to () =
+    {
+      confirmed_balance_cents;
+      currency;
+      days_remaining;
+      eligible;
+      has_record;
+      original_amount_cents;
+      percent_consumed;
+      projected_depletion_date;
+      valid_from;
+      valid_to;
+    }
 end
 
 module Get_unpaid_invoices_result = struct
@@ -217,6 +257,8 @@ module Get_unpaid_invoices_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.invoices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?invoices () = { invoices }
 end
 
 module Create_setup_intent_result = struct
@@ -229,6 +271,8 @@ module Create_setup_intent_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_secret () = { client_secret }
 end
 
 module Toggle_pdf_invoices_body = struct
@@ -240,6 +284,8 @@ module Toggle_pdf_invoices_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.toggle)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?toggle () = { toggle }
 end
 
 module Toggle_pdf_invoices_result = struct
@@ -285,7 +331,12 @@ module Pay_invoice_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validate_payment_method)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?invoice_id ?payment_method_id ?validate_payment_method () =
+    { invoice_id; payment_method_id; validate_payment_method }
 end
+
+module Pay_invoice_result = Create_setup_intent_result
 
 let get_bad_debt ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -370,7 +421,7 @@ let pay_invoice ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Pay_invoice_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_setup_intent_result.jsont))
+         (Cloudflare_runtime.result_jsont Pay_invoice_result.jsont))
     ()
 
 let get_receipt_pdf ~account_id ~receipt_id ?doctype () =

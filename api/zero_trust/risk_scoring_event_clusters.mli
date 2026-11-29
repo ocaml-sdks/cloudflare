@@ -52,6 +52,17 @@ Example: [2026-04-08T13:48:01Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?event_details:Jsont.json ->
+    id:string ->
+    name:string ->
+    points:int ->
+    risk_level:Risk_level.t ->
+    timestamp:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Highest risk level. The value is unset when no event maps to a configured behavior. *)
@@ -93,6 +104,19 @@ module Risk_event_cluster : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    end_time:string ->
+    event_count:int ->
+    events:Risk_event.t list ->
+    first_event_time:string ->
+    highest_risk_level:Max_risk_level.t ->
+    last_event_time:string ->
+    points:int ->
+    start_time:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Risk level, last reset time, and daily risk event clusters of one user. *)
@@ -117,6 +141,17 @@ Example: [Alice Johnson]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clusters:Risk_event_cluster.t list ->
+    email:string ->
+    ?last_reset_time:string ->
+    name:string ->
+    range_event_count:int ->
+    ?risk_level:Risk_level.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

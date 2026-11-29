@@ -30,6 +30,8 @@ module User_limits = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cpu_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cpu_ms () = { cpu_ms }
 end
 
 module Get_result = struct
@@ -48,7 +50,12 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_limits)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?usage_model ?user_limits () = { usage_model; user_limits }
 end
+
+module Update_body = Get_result
+module Update_result = Get_result
 
 let get ~account_id ~script_name () =
   Cloudflare_runtime.make ~meth:`GET
@@ -77,8 +84,8 @@ let update ~account_id ~script_name ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id script_name);
            "/usage-model";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Get_result.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Get_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()

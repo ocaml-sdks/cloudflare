@@ -47,6 +47,8 @@ module Issue_payload = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?detection_method ?zone_tag () = { detection_method; zone_tag }
 end
 
 module Issue_severity = struct
@@ -224,6 +226,27 @@ module Issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_classification)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dismissed ?has_extended_context ?id ?issue_class ?issue_type
+      ?payload ?resolve_link ?resolve_text ?severity ?since ?source ?status
+      ?subject ?timestamp ?user_classification () =
+    {
+      dismissed;
+      has_extended_context;
+      id;
+      issue_class;
+      issue_type;
+      payload;
+      resolve_link;
+      resolve_text;
+      severity;
+      since;
+      source;
+      status;
+      subject;
+      timestamp;
+      user_classification;
+    }
 end
 
 module List_result = struct
@@ -251,6 +274,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.per_page)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?count ?issues ?page ?per_page () = { count; issues; page; per_page }
 end
 
 module List_account_or_zone = struct
@@ -308,6 +333,8 @@ module User_classification_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rationale)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?classification ?rationale () = { classification; rationale }
 end
 
 module Dismiss_body = struct
@@ -319,6 +346,8 @@ module Dismiss_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dismiss)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dismiss () = { dismiss }
 end
 
 let list ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class

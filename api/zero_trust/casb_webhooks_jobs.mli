@@ -25,6 +25,10 @@ module Create_webhook_jobs_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    finding_instance_ids:string list -> webhook_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Reason for webhook job failure. *)
@@ -57,6 +61,9 @@ Example: [3f7b8c9d-6e5a-4f3b-9c2d-1e0a8b7c6d5e]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : finding_instance_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Status of a webhook job. *)
@@ -136,6 +143,23 @@ Example: [a1b2c3d4-e5f6-7890-abcd-ef1234567890]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    asset_data:Jsont.json ->
+    created_at:string ->
+    ?failure_details:Jsont.json ->
+    ?failure_reason:Webhook_job_failure_reason_enum.t ->
+    id:string ->
+    integration_id:string ->
+    last_updated_at:string ->
+    parameters:Webhook_job_parameters.t ->
+    status:Webhook_job_status_enum.t ->
+    triggered_by_actor:Webhook_job_actor_type_enum.t ->
+    triggered_by_id:string ->
+    webhook_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Information about a failed webhook job creation. *)
@@ -157,6 +181,10 @@ Example: [a1b2c3d4-e5f6-7890-abcd-ef1234567890]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    error:string -> finding_instance_id:string -> webhook_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -169,6 +197,10 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created:Webhook_job.t list -> failed:Webhook_job_failure.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

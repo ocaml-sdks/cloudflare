@@ -14,6 +14,8 @@ module List_result_traffic_anomalies_item_asn_details_location = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ~name () = { code; name }
 end
 
 module List_result_traffic_anomalies_item_asn_details = struct
@@ -35,6 +37,8 @@ module List_result_traffic_anomalies_item_asn_details = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~asn ?location ?name () = { asn; location; name }
 end
 
 module List_result_traffic_anomalies_item_origin_details = struct
@@ -48,6 +52,8 @@ module List_result_traffic_anomalies_item_origin_details = struct
     |> Jsont.Object.mem "origin" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.origin)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ~origin () = { name; origin }
 end
 
 module List_result_traffic_anomalies_item = struct
@@ -118,6 +124,21 @@ module List_result_traffic_anomalies_item = struct
          ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.visible_in_data_sources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?asn_details ?end_date ?location_details ?origin_details ?outage_id
+      ~start_date ~status ~type_ ~uuid ?visible_in_data_sources () =
+    {
+      asn_details;
+      end_date;
+      location_details;
+      origin_details;
+      outage_id;
+      start_date;
+      status;
+      type_;
+      uuid;
+      visible_in_data_sources;
+    }
 end
 
 module List_result = struct
@@ -132,6 +153,8 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.traffic_anomalies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~traffic_anomalies () = { traffic_anomalies }
 end
 
 module List_status = struct
@@ -338,6 +361,21 @@ module Get_result_traffic_anomaly = struct
          ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.visible_in_data_sources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?asn_details ?end_date ?location_details ?origin_details ?outage_id
+      ~start_date ~status ~type_ ~uuid ?visible_in_data_sources () =
+    {
+      asn_details;
+      end_date;
+      location_details;
+      origin_details;
+      outage_id;
+      start_date;
+      status;
+      type_;
+      uuid;
+      visible_in_data_sources;
+    }
 end
 
 module Get_result = struct
@@ -349,6 +387,8 @@ module Get_result = struct
     |> Jsont.Object.mem "trafficAnomaly" Get_result_traffic_anomaly.jsont
          ~enc:(fun (r : t) -> r.traffic_anomaly)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~traffic_anomaly () = { traffic_anomaly }
 end
 
 let list ?limit ?offset ?date_range ?date_start ?date_end ?status ?type_

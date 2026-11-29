@@ -45,6 +45,8 @@ module Additional_audio = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ?label ?status ?uid () = { default; label; status; uid }
 end
 
 module List_result = struct
@@ -57,6 +59,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.audio)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?audio () = { audio }
 end
 
 module Copy_audio_track = struct
@@ -70,6 +74,8 @@ module Copy_audio_track = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~label ?url () = { label; url }
 end
 
 module Edit_audio_track = struct
@@ -85,6 +91,8 @@ module Edit_audio_track = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ?label () = { default; label }
 end
 
 let list ~account_id ~identifier () =

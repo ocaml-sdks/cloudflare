@@ -28,6 +28,9 @@ module Dns_record_response_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.shadowed_records_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dead_glue ?is_glue ?shadowed_by ?shadowed_records_count () =
+    { dead_glue; is_glue; shadowed_by; shadowed_records_count }
 end
 
 module Settings = struct
@@ -43,6 +46,8 @@ module Settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ipv6_only)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ipv4_only ?ipv6_only () = { ipv4_only; ipv6_only }
 end
 
 module A_record = struct
@@ -65,6 +70,9 @@ module A_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_routing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?private_routing () =
+    { settings; content; private_routing }
 end
 
 module Aaaa_record = struct
@@ -88,6 +96,9 @@ module Aaaa_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_routing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?private_routing () =
+    { settings; content; private_routing }
 end
 
 module Cname_record_settings = struct
@@ -111,6 +122,9 @@ module Cname_record_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.flatten_cname)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ipv4_only ?ipv6_only ?flatten_cname () =
+    { ipv4_only; ipv6_only; flatten_cname }
 end
 
 module Cname_record = struct
@@ -129,6 +143,8 @@ module Cname_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content () = { settings; content }
 end
 
 module Mx_record = struct
@@ -151,6 +167,8 @@ module Mx_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?priority () = { settings; content; priority }
 end
 
 module Ns_record = struct
@@ -166,6 +184,8 @@ module Ns_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content () = { settings; content }
 end
 
 module Openpgpkey_record = struct
@@ -181,6 +201,8 @@ module Openpgpkey_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content () = { settings; content }
 end
 
 module Ptr_record = struct
@@ -196,6 +218,8 @@ module Ptr_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content () = { settings; content }
 end
 
 module Txt_record = struct
@@ -211,6 +235,8 @@ module Txt_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content () = { settings; content }
 end
 
 module Caa_record_data = struct
@@ -229,6 +255,8 @@ module Caa_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?flags ?tag ?value () = { flags; tag; value }
 end
 
 module Caa_record = struct
@@ -251,6 +279,8 @@ module Caa_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data () = { settings; content; data }
 end
 
 module Cert_record_data = struct
@@ -278,6 +308,9 @@ module Cert_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?algorithm ?certificate ?key_tag ?type_ () =
+    { algorithm; certificate; key_tag; type_ }
 end
 
 module Cert_record = struct
@@ -300,6 +333,8 @@ module Cert_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data () = { settings; content; data }
 end
 
 module Dnskey_record_data = struct
@@ -327,6 +362,9 @@ module Dnskey_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?algorithm ?flags ?protocol ?public_key () =
+    { algorithm; flags; protocol; public_key }
 end
 
 module Dnskey_record = struct
@@ -349,6 +387,8 @@ module Dnskey_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data () = { settings; content; data }
 end
 
 module Ds_record_data = struct
@@ -376,6 +416,9 @@ module Ds_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?algorithm ?digest ?digest_type ?key_tag () =
+    { algorithm; digest; digest_type; key_tag }
 end
 
 module Ds_record = struct
@@ -398,6 +441,8 @@ module Ds_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data () = { settings; content; data }
 end
 
 module Https_record_data = struct
@@ -420,6 +465,8 @@ module Https_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?priority ?target ?value () = { priority; target; value }
 end
 
 module Https_record = struct
@@ -442,6 +489,8 @@ module Https_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data () = { settings; content; data }
 end
 
 module Loc_record_data_lat_direction = struct
@@ -551,6 +600,24 @@ module Loc_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?altitude ?lat_degrees ?lat_direction ?lat_minutes ?lat_seconds
+      ?long_degrees ?long_direction ?long_minutes ?long_seconds ?precision_horz
+      ?precision_vert ?size () =
+    {
+      altitude;
+      lat_degrees;
+      lat_direction;
+      lat_minutes;
+      lat_seconds;
+      long_degrees;
+      long_direction;
+      long_minutes;
+      long_seconds;
+      precision_horz;
+      precision_vert;
+      size;
+    }
 end
 
 module Loc_record = struct
@@ -573,6 +640,8 @@ module Loc_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data () = { settings; content; data }
 end
 
 module Naptr_record_data = struct
@@ -608,6 +677,9 @@ module Naptr_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?flags ?order ?preference ?regex ?replacement ?service () =
+    { flags; order; preference; regex; replacement; service }
 end
 
 module Naptr_record = struct
@@ -630,6 +702,8 @@ module Naptr_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data () = { settings; content; data }
 end
 
 module Smimea_record_data = struct
@@ -657,6 +731,9 @@ module Smimea_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?certificate ?matching_type ?selector ?usage () =
+    { certificate; matching_type; selector; usage }
 end
 
 module Smimea_record = struct
@@ -679,6 +756,8 @@ module Smimea_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data () = { settings; content; data }
 end
 
 module Srv_record_data = struct
@@ -705,6 +784,9 @@ module Srv_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.weight)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?port ?priority ?target ?weight () =
+    { port; priority; target; weight }
 end
 
 module Srv_record = struct
@@ -727,6 +809,8 @@ module Srv_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data () = { settings; content; data }
 end
 
 module Sshfp_record_data = struct
@@ -749,6 +833,8 @@ module Sshfp_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?algorithm ?fingerprint ?type_ () = { algorithm; fingerprint; type_ }
 end
 
 module Sshfp_record = struct
@@ -771,6 +857,8 @@ module Sshfp_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data () = { settings; content; data }
 end
 
 module Svcb_record_data = struct
@@ -793,6 +881,8 @@ module Svcb_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?priority ?target ?value () = { priority; target; value }
 end
 
 module Svcb_record = struct
@@ -815,6 +905,8 @@ module Svcb_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data () = { settings; content; data }
 end
 
 module Tlsa_record_data = struct
@@ -842,6 +934,9 @@ module Tlsa_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?certificate ?matching_type ?selector ?usage () =
+    { certificate; matching_type; selector; usage }
 end
 
 module Tlsa_record = struct
@@ -864,6 +959,8 @@ module Tlsa_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data () = { settings; content; data }
 end
 
 module Uri_record_data = struct
@@ -879,6 +976,8 @@ module Uri_record_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.weight)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?target ?weight () = { target; weight }
 end
 
 module Uri_record = struct
@@ -905,6 +1004,9 @@ module Uri_record = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?settings ?content ?data ?priority () =
+    { settings; content; data; priority }
 end
 
 module Dns_record_response = struct
@@ -1184,6 +1286,25 @@ module Dns_record_response = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ?comment_modified_on ?(created_on = "") ~id ~meta ?(modified_on = "")
+      ?(proxiable = false) ?tags_modified_on ?comment ~name ~proxied ~tags ~ttl
+      ~type_ () =
+    {
+      comment_modified_on;
+      created_on;
+      id;
+      meta;
+      modified_on;
+      proxiable;
+      tags_modified_on;
+      comment;
+      name;
+      proxied;
+      tags;
+      ttl;
+      type_;
+    }
 end
 
 module Type = struct
@@ -1551,6 +1672,9 @@ module Dns_record_post = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ?comment ?name ?proxied ?tags ?ttl ~type_ () =
+    { comment; name; proxied; tags; ttl; type_ }
 end
 
 module Dns_record_batch_delete = struct
@@ -1562,6 +1686,8 @@ module Dns_record_batch_delete = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Dns_record_batch_patch = struct
@@ -1794,6 +1920,9 @@ module Dns_record_batch_patch = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~id ?comment ?name ?proxied ?tags ?ttl ~type_ () =
+    { id; comment; name; proxied; tags; ttl; type_ }
 end
 
 module Dns_record_batch_post = struct
@@ -2023,6 +2152,9 @@ module Dns_record_batch_post = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ?comment ?name ?proxied ?tags ?ttl ~type_ () =
+    { comment; name; proxied; tags; ttl; type_ }
 end
 
 module Dns_record_batch_put = struct
@@ -2255,6 +2387,9 @@ module Dns_record_batch_put = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~id ?comment ?name ?proxied ?tags ?ttl ~type_ () =
+    { id; comment; name; proxied; tags; ttl; type_ }
 end
 
 module Dns_request_batch_object = struct
@@ -2285,6 +2420,8 @@ module Dns_request_batch_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.puts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deletes ?patches ?posts ?puts () = { deletes; patches; posts; puts }
 end
 
 module Dns_response_batch_object = struct
@@ -2315,6 +2452,8 @@ module Dns_response_batch_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.puts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deletes ?patches ?posts ?puts () = { deletes; patches; posts; puts }
 end
 
 module Import_result = struct
@@ -2331,7 +2470,12 @@ module Import_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_records_parsed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?recs_added ?total_records_parsed () =
+    { recs_added; total_records_parsed }
 end
+
+module Scan_result = Import_result
 
 module Dns_record_scan_batch_accept = struct
   type case =
@@ -2560,6 +2704,9 @@ module Dns_record_scan_batch_accept = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ?comment ?name ?proxied ?tags ?ttl ~type_ () =
+    { comment; name; proxied; tags; ttl; type_ }
 end
 
 module Dns_record_scan_batch_reject = struct
@@ -2571,6 +2718,8 @@ module Dns_record_scan_batch_reject = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Dns_request_review_scan_object = struct
@@ -2591,6 +2740,8 @@ module Dns_request_review_scan_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rejects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?accepts ?rejects () = { accepts; rejects }
 end
 
 module Dns_response_review_scan_object = struct
@@ -2611,6 +2762,8 @@ module Dns_response_review_scan_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rejects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?accepts ?rejects () = { accepts; rejects }
 end
 
 module Dns_record_patch = struct
@@ -2840,6 +2993,9 @@ module Dns_record_patch = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ?comment ?name ?proxied ?tags ?ttl ~type_ () =
+    { comment; name; proxied; tags; ttl; type_ }
 end
 
 module Delete_response_result = struct
@@ -2851,6 +3007,8 @@ module Delete_response_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id () = { id }
 end
 
 module Delete_response = struct
@@ -2862,6 +3020,8 @@ module Delete_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?result () = { result }
 end
 
 module Import_body = struct
@@ -2875,6 +3035,8 @@ module Import_body = struct
         | None -> []);
         [ ("file", r.file) ];
       ]
+
+  let make ~file ?proxied () = { file; proxied }
 end
 
 let list ~zone_id ?name ?name_exact ?name_contains ?name_startswith
@@ -3112,7 +3274,7 @@ let scan ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Import_result.jsont))
+         (Cloudflare_runtime.result_jsont Scan_result.jsont))
     ()
 
 let scan_list ~zone_id () =
@@ -3162,7 +3324,7 @@ let scan_trigger ~zone_id () =
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let get ~dns_record_id ~zone_id ?include_shadow_metadata () =
+let get ~zone_id ~dns_record_id ?include_shadow_metadata () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -3183,7 +3345,7 @@ let get ~dns_record_id ~zone_id ?include_shadow_metadata () =
          (Cloudflare_runtime.result_jsont Dns_record_response.jsont))
     ()
 
-let update ~dns_record_id ~zone_id ?include_shadow_metadata ~body () =
+let update ~zone_id ~dns_record_id ?include_shadow_metadata ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -3205,7 +3367,7 @@ let update ~dns_record_id ~zone_id ?include_shadow_metadata ~body () =
          (Cloudflare_runtime.result_jsont Dns_record_response.jsont))
     ()
 
-let edit ~dns_record_id ~zone_id ?include_shadow_metadata ~body () =
+let edit ~zone_id ~dns_record_id ?include_shadow_metadata ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -3227,7 +3389,7 @@ let edit ~dns_record_id ~zone_id ?include_shadow_metadata ~body () =
          (Cloudflare_runtime.result_jsont Dns_record_response.jsont))
     ()
 
-let delete ~dns_record_id ~zone_id () =
+let delete ~zone_id ~dns_record_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

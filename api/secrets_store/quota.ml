@@ -13,6 +13,8 @@ module Usage_quota_object = struct
     |> Jsont.Object.mem "usage" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~quota ~usage () = { quota; usage }
 end
 
 module Secrets_usage_object = struct
@@ -23,6 +25,8 @@ module Secrets_usage_object = struct
     |> Jsont.Object.mem "secrets" Usage_quota_object.jsont ~enc:(fun (r : t) ->
         r.secrets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~secrets () = { secrets }
 end
 
 let get ~account_id () =

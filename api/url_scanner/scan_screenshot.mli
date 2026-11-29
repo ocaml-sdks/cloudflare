@@ -31,8 +31,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  scan_id:string ->
   account_id:string ->
+  scan_id:string ->
   ?resolution:Get_resolution.t ->
   unit ->
   string Cloudflare_runtime.op
@@ -48,8 +48,8 @@ Get scan's screenshot by resolution (desktop/mobile/tablet).
 
 @deprecated
 
-@param scan_id Scan UUID.
-
 @param account_id Account ID.
+
+@param scan_id Scan UUID.
 
 @param resolution Target device type. *)

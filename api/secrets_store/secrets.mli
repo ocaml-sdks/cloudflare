@@ -85,6 +85,19 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?created:string ->
+    ?id:string ->
+    ?modified:string ->
+    name:string ->
+    ?scopes:Inheritable_scopes_item.t list ->
+    status:Secret_status.t ->
+    ?store_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [direction] parameter of {!val-list}. *)
@@ -149,6 +162,15 @@ Example: [api-token-secret-123]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    name:string ->
+    ?scopes:Inheritable_scopes_item.t list ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for bulk deleting secrets. *)
@@ -162,6 +184,9 @@ module Delete_secrets_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -186,6 +211,14 @@ Example: [api-token-secret-123]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?scopes:Inheritable_scopes_item.t list ->
+    ?value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-duplicate}. *)
@@ -209,6 +242,14 @@ Example: [MY_API_KEY]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    name:string ->
+    ?scopes:Inheritable_scopes_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -98,6 +98,28 @@ module List_result_feeds_item = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category_id ?category_name ~created_at ?curated_feed_id
+      ?display_name ~enabled ~id ?last_polled_at ~poll_interval_s ~source_type
+      ~status ?subscribed_at ~tagging_enabled ?title ~updated_at ~url () =
+    {
+      category_id;
+      category_name;
+      created_at;
+      curated_feed_id;
+      display_name;
+      enabled;
+      id;
+      last_polled_at;
+      poll_interval_s;
+      source_type;
+      status;
+      subscribed_at;
+      tagging_enabled;
+      title;
+      updated_at;
+      url;
+    }
 end
 
 module List_result = struct
@@ -151,6 +173,18 @@ module List_result = struct
     |> Jsont.Object.mem "total_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~count ~custom_feed_count ~custom_feed_limit ~feeds ~page ~per_page
+      ~total_count () =
+    {
+      count;
+      custom_feed_count;
+      custom_feed_limit;
+      feeds;
+      page;
+      per_page;
+      total_count;
+    }
 end
 
 module List_source_type = struct
@@ -286,6 +320,19 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category_id ?curated_feed_id ?display_name ?enabled ?poll_interval_s
+      ?tagging_enabled ?title ?url () =
+    {
+      category_id;
+      curated_feed_id;
+      display_name;
+      enabled;
+      poll_interval_s;
+      tagging_enabled;
+      title;
+      url;
+    }
 end
 
 module Create_result = struct
@@ -384,6 +431,28 @@ module Create_result = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category_id ?category_name ~created_at ?curated_feed_id
+      ?display_name ~enabled ~id ?last_polled_at ~poll_interval_s ~source_type
+      ~status ?subscribed_at ~tagging_enabled ?title ~updated_at ~url () =
+    {
+      category_id;
+      category_name;
+      created_at;
+      curated_feed_id;
+      display_name;
+      enabled;
+      id;
+      last_polled_at;
+      poll_interval_s;
+      source_type;
+      status;
+      subscribed_at;
+      tagging_enabled;
+      title;
+      updated_at;
+      url;
+    }
 end
 
 module Poll_result_feeds_item_status = struct
@@ -427,6 +496,9 @@ module Poll_result_feeds_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.workflow_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?feed_enabled ~feed_id ~status ~workflow_id () =
+    { feed_enabled; feed_id; status; workflow_id }
 end
 
 module Poll_result = struct
@@ -449,6 +521,8 @@ module Poll_result = struct
     |> Jsont.Object.mem "triggered" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.triggered)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~feeds ~triggered () = { errors; feeds; triggered }
 end
 
 module Update_body = struct
@@ -499,7 +573,21 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category_id ?display_name ?enabled ?poll_interval_s ?tagging_enabled
+      ?title () =
+    {
+      category_id;
+      display_name;
+      enabled;
+      poll_interval_s;
+      tagging_enabled;
+      title;
+    }
 end
+
+module Update_result = Create_result
+module Delete_result = Create_result
 
 let list ~account_id ?page ?per_page ?limit ?sort ?category ?source_type
     ?enabled ?status () =
@@ -574,7 +662,7 @@ let update ~account_id ~feed_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~feed_id () =
@@ -589,7 +677,7 @@ let delete ~account_id ~feed_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
 let get_raw ~account_id ~feed_id ?format () =

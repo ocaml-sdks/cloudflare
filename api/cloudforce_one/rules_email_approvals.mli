@@ -52,6 +52,14 @@ module Email_rule_scalar_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    field:string ->
+    operator:Email_rule_scalar_condition_operator.t ->
+    value:Email_rule_scalar_condition_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"scalar\"] in {!Email_rule_condition.t}."]
@@ -66,6 +74,14 @@ module Email_rule_array_condition_conditions_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operator:Email_rule_scalar_condition_operator.t ->
+    subfield:string ->
+    value:Email_rule_scalar_condition_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [quantifier] member of {!Email_rule_array_condition.t}. *)
@@ -94,6 +110,14 @@ module Email_rule_array_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    conditions:Email_rule_array_condition_conditions_item.t list ->
+    field:string ->
+    ?quantifier:Email_rule_array_condition_quantifier.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"array\"] in {!Email_rule_condition.t}."]
@@ -139,6 +163,15 @@ module Email_rule_header_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    header_name:string ->
+    match_type:Email_rule_header_condition_match_type.t ->
+    operator:Email_rule_scalar_condition_operator.t ->
+    value:Email_rule_header_condition_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"header\"] in {!Email_rule_condition.t}."]
@@ -169,6 +202,13 @@ module rec Email_rule_condition_group_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    conditions:Email_rule_condition.t list ->
+    operator:Email_rule_condition_group_2_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [conditions] member of {!Email_rule_condition_group_2.t}. *)
@@ -186,6 +226,9 @@ and Email_rule_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Nested condition groups support up to 10 levels of depth. *)
@@ -198,6 +241,14 @@ module Email_rule_condition_group : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    conditions:Email_rule_condition.t list ->
+    operator:Email_rule_condition_group_2_operator.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [value] member of {!Meta_input_entry.t}. *)
@@ -218,6 +269,9 @@ module Meta_input_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : key:string -> value:Meta_input_entry_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Disposition for matching email. This emits status metadata with the selected value. *)
@@ -286,6 +340,16 @@ module Replace_body_strings_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    identifier:string ->
+    ?match_type:Replace_body_strings_item_match_type.t ->
+    ?modifiers:Replace_body_strings_item_modifiers_item.t list ->
+    type_:string ->
+    value:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-replace}. *)
@@ -304,6 +368,18 @@ module Replace_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    condition:Email_rule_condition_group.t ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?meta:Meta_input_entry.t list ->
+    name:string ->
+    ?status:Replace_body_status.t ->
+    ?strings:Replace_body_strings_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [change_type] member of {!Edit_approval_response_approval.t}. *)
@@ -341,6 +417,21 @@ module Approval_proposed_changes_Create : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    created_at:float ->
+    created_by:string ->
+    description:string ->
+    enabled:bool ->
+    id:string ->
+    is_public:bool ->
+    namespaces:string list ->
+    path:string ->
+    ?structured_source:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"create\"] in {!Approval_proposed_changes.t}."]
@@ -358,6 +449,18 @@ module Approval_proposed_changes_Update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?is_public:bool ->
+    ?namespaces:string list ->
+    ?path:string ->
+    ?structured_source:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"update\"] in {!Approval_proposed_changes.t}."]
@@ -367,6 +470,9 @@ module Approval_proposed_changes_Delete : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"delete\"] in {!Approval_proposed_changes.t}."]
@@ -390,6 +496,15 @@ module Approval_proposed_changes : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    ?sync_message:string ->
+    ?sync_source:string ->
+    type_:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Review policy: general Nomos approvers for default; general approvers or Phishguard for email. *)
@@ -469,6 +584,14 @@ module Rule_meta_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    key:string ->
+    type_:Rule_meta_entry_type.t ->
+    value:Rule_meta_entry_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [type] member of {!Pending_rule_change.t}. *)
@@ -499,6 +622,15 @@ module Pending_rule_change : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    approval_id:float ->
+    requested_at:float ->
+    requested_by:string ->
+    type_:Pending_rule_change_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Edit_approval_response_approval_current_rule.t}. *)
@@ -535,6 +667,27 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string ->
+    created_at:float ->
+    created_by:string ->
+    description:string ->
+    enabled:bool ->
+    id:string ->
+    is_public:bool ->
+    ?meta:Rule_meta_entry.t list ->
+    name:string ->
+    namespaces:string list ->
+    path:string ->
+    ?pending_approval_id:float ->
+    ?pending_change:Pending_rule_change.t ->
+    ?structured_source:string ->
+    updated_at:float ->
+    updated_by:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [current_rule] member of {!Edit_approval_response_approval.t}. *)
@@ -610,6 +763,34 @@ Example: [12344]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    audit_log_id:float ->
+    can_review:bool ->
+    ?cancelled_at:float ->
+    ?cancelled_by:string ->
+    change_description:string ->
+    change_type:Edit_approval_response_approval_change_type.t ->
+    ?commit_message:string ->
+    id:float ->
+    ?proposed_changes:Approval_proposed_changes.t ->
+    ?rejection_reason:string ->
+    requested_at:float ->
+    requested_by:string ->
+    ?reviewed_at:float ->
+    ?reviewed_by:string ->
+    reviewer_scope:Edit_approval_response_approval_reviewer_scope.t ->
+    revision_number:int ->
+    rule_id:string ->
+    rule_name:string ->
+    ?source_account_id:int ->
+    status:Edit_approval_response_approval_status.t ->
+    ?superseded_by_approval_id:float ->
+    ?supersedes_approval_id:float ->
+    ?current_rule:Edit_approval_response_approval_current_rule.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-replace}. *)
@@ -618,7 +799,13 @@ module Edit_approval_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : approval:Edit_approval_response_approval.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Resubmit_body = Replace_body
+(** Request body of {!val-resubmit}. *)
 
 (** Response of {!val-resubmit}. *)
 module Resubmit_approval_response : sig
@@ -632,6 +819,16 @@ module Resubmit_approval_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    approval_id:float ->
+    message:string ->
+    requires_approval:bool ->
+    revision_number:int ->
+    supersedes_approval_id:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -661,7 +858,7 @@ val resubmit :
   account_id:string ->
   id:string ->
   ?module_:string ->
-  body:Replace_body.t ->
+  body:Resubmit_body.t ->
   unit ->
   Resubmit_approval_response.t Cloudflare_runtime.op
 (** Revise and resubmit a rejected structured email rule approval.

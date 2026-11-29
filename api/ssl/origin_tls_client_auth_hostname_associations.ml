@@ -70,6 +70,9 @@ module Hostname_assoc_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cert_id ?created_at ?enabled ?hostname ?status ?updated_at () =
+    { cert_id; created_at; enabled; hostname; status; updated_at }
 end
 
 module List_status = struct

@@ -28,6 +28,9 @@ Example: [user@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?primary:bool -> ?type_:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Resource metadata for a SCIM User. *)
@@ -41,6 +44,9 @@ Example: [User]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?resource_type:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The components of the user's real name. *)
@@ -62,6 +68,10 @@ Example: [Jane]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?family_name:string -> ?formatted:string -> ?given_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A SCIM 2.0 User resource representing an account member (RFC 7643 Section 4.1). *)
@@ -106,6 +116,21 @@ Example: [user@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    active:bool ->
+    ?display_name:string ->
+    ?emails:Scim_user_email_object.t list ->
+    ?external_id:string ->
+    ?groups:string list ->
+    ?id:string ->
+    ?meta:Scim_user_meta.t ->
+    ?name:Scim_user_name_object.t ->
+    schemas:string list ->
+    user_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** SCIM ListResponse envelope for User resources (RFC 7644 Section 3.4.2). *)
@@ -131,6 +156,16 @@ Example: [3]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    resources:Scim_user.t list ->
+    ?items_per_page:int ->
+    schemas:string list ->
+    ?start_index:int ->
+    total_results:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for creating a SCIM User (POST). The [emails] field is required with a primary email matching [userName], and [active] must be [true]. *)
@@ -164,6 +199,18 @@ Example: [user@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    active:bool ->
+    ?display_name:string ->
+    emails:Scim_user_email_object.t list ->
+    ?external_id:string ->
+    ?name:Scim_user_name_object.t ->
+    schemas:string list ->
+    user_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for replacing a SCIM User (PUT). Only [schemas] and [userName] are required; other fields are optional. *)
@@ -197,6 +244,18 @@ Example: [user@example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?active:bool ->
+    ?display_name:string ->
+    ?emails:Scim_user_email_object.t list ->
+    ?external_id:string ->
+    ?name:Scim_user_name_object.t ->
+    schemas:string list ->
+    user_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The operation to perform. Only [replace] is currently supported; [add] and [remove] are accepted without error but have no effect. Matched case-insensitively. *)
@@ -253,6 +312,14 @@ Example: [active]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    op:Scim_patch_operation_op.t ->
+    ?path:string ->
+    ?value:Scim_patch_operation_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body for a SCIM PATCH operation on a User resource (RFC 7644 Section 3.5.2). *)
@@ -270,6 +337,10 @@ module Scim_patch_op_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    operations:Scim_patch_operation.t list -> schemas:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

@@ -25,6 +25,9 @@ module Saml_certificate = struct
     |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~is_current ~not_after ~public_certificate ~uid () =
+    { is_current; not_after; public_certificate; uid }
 end
 
 module Saml_certificate_set = struct
@@ -62,6 +65,10 @@ module Saml_certificate_set = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?current_certificate ?previous_certificate ~uid
+      ~updated_at () =
+    { created_at; current_certificate; previous_certificate; uid; updated_at }
 end
 
 let create ~account_id ~identity_provider_id () =

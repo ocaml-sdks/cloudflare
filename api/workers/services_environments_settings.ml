@@ -23,6 +23,9 @@ module Script_settings_item_observability_agents = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.persist)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?head_sampling_rate ?persist () =
+    { enabled; head_sampling_rate; persist }
 end
 
 module Script_settings_item_observability_issues = struct
@@ -35,6 +38,8 @@ module Script_settings_item_observability_issues = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
 end
 
 module Script_settings_item_observability_logs = struct
@@ -66,6 +71,10 @@ module Script_settings_item_observability_logs = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.persist)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destinations ~enabled ?head_sampling_rate ~invocation_logs ?persist
+      () =
+    { destinations; enabled; head_sampling_rate; invocation_logs; persist }
 end
 
 module Script_settings_item_observability_traces_propagation_policy = struct
@@ -126,6 +135,10 @@ module Script_settings_item_observability_traces = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.propagation_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?destinations ?enabled ?head_sampling_rate ?persist
+      ?propagation_policy () =
+    { destinations; enabled; head_sampling_rate; persist; propagation_policy }
 end
 
 module Script_settings_item_observability = struct
@@ -184,6 +197,18 @@ module Script_settings_item_observability = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?agents ~enabled ?head_sampling_rate ?issues ?logs
+      ?redact_query_string ?traces () =
+    {
+      agents;
+      enabled;
+      head_sampling_rate;
+      issues;
+      logs;
+      redact_query_string;
+      traces;
+    }
 end
 
 module Tail_consumers_script = struct
@@ -205,6 +230,9 @@ module Tail_consumers_script = struct
     |> Jsont.Object.mem "service" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?environment ?namespace ~service () =
+    { environment; namespace; service }
 end
 
 module Script_settings_item = struct
@@ -235,6 +263,9 @@ module Script_settings_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tail_consumers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?logpush ?observability ?tags ?tail_consumers () =
+    { logpush; observability; tags; tail_consumers }
 end
 
 module Messages_item_source = struct
@@ -246,6 +277,8 @@ module Messages_item_source = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pointer)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?pointer () = { pointer }
 end
 
 module Messages_item = struct
@@ -271,6 +304,9 @@ module Messages_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ?documentation_url ~message ?source () =
+    { code; documentation_url; message; source }
 end
 
 module Script_settings_response = struct
@@ -298,6 +334,9 @@ module Script_settings_response = struct
     |> Jsont.Object.mem "result" Script_settings_item.jsont ~enc:(fun (r : t) ->
         r.result)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~messages ~success ~result () =
+    { errors; messages; success; result }
 end
 
 let get ~account_id ~service_name ~environment_name () =

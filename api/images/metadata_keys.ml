@@ -16,6 +16,8 @@ module List_result = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.truncated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~keys ~truncated () = { keys; truncated }
 end
 
 let list ~account_id () =

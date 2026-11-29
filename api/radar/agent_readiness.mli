@@ -20,6 +20,9 @@ Example: [News & Media]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -54,6 +57,9 @@ module Summary_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [meta] member of {!Summary_result.t}. *)
@@ -77,6 +83,18 @@ Example: [2026-03-24]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    date:string ->
+    domain_categories:Summary_result_meta_domain_categories_item.t list ->
+    last_updated:string ->
+    normalization:Summary_result_meta_normalization.t ->
+    successful_domains:int ->
+    total_domains:int ->
+    units:Summary_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-summary}. *)
@@ -91,6 +109,13 @@ module Summary_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Summary_result_meta.t ->
+    summary_0:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Format in which results will be returned. *)

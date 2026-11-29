@@ -40,6 +40,9 @@ module Image_registry_credentials_configuration = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?expiration_minutes ?permissions () =
+    { expiration_minutes; permissions }
 end
 
 module Containers_account_registry_token = struct
@@ -65,6 +68,9 @@ module Containers_account_registry_token = struct
     |> Jsont.Object.mem "username" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.username)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~account_id ~password ~registry_host ~username () =
+    { account_id; password; registry_host; username }
 end
 
 let generate ~account_id ~domain ~body () =

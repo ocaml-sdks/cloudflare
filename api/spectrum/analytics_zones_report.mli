@@ -18,6 +18,9 @@ module Zone_report_totals_bandwidth : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : all:float -> egress:float -> ingress:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [totals] member of {!Zone_report.t}. *)
@@ -26,6 +29,9 @@ module Zone_report_totals : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : bandwidth:Zone_report_totals_bandwidth.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -40,6 +46,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : totals:Zone_report_totals.t -> zone_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

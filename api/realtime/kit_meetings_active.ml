@@ -13,6 +13,8 @@ module Kick_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.participant_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~participant_ids () = { participant_ids }
 end
 
 module Mute_body = struct
@@ -26,6 +28,8 @@ module Mute_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.participant_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~participant_ids () = { participant_ids }
 end
 
 module Mute_all_body = struct
@@ -38,6 +42,8 @@ module Mute_all_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_unmute)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?allow_unmute () = { allow_unmute }
 end
 
 let get ~account_id ~app_id ~meeting_id () =

@@ -30,6 +30,10 @@ module Remediation_type = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.remediation_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~description ~display_name ~finding_type_id ~id ~remediation_type ()
+      =
+    { description; display_name; finding_type_id; id; remediation_type }
 end
 
 let list ~account_id ~finding_type_id ?integration_id ?cursor ?page ?per_page ()

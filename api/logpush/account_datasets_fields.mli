@@ -84,8 +84,8 @@ end
 
 val get :
   account_or_zone:Get_account_or_zone.t ->
-  dataset_id:Dataset.t ->
   account_or_zone_id:string ->
+  dataset_id:Dataset.t ->
   unit ->
   string Cloudflare_runtime.String_map.t Cloudflare_runtime.op
 (** List fields.
@@ -100,6 +100,6 @@ Lists all fields available for a dataset. The response result is. an object with
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param dataset_id Name of the dataset. A list of supported datasets can be found on the {{:https://developers.cloudflare.com/logs/reference/log-fields/} Developer Docs}.
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param dataset_id Name of the dataset. A list of supported datasets can be found on the {{:https://developers.cloudflare.com/logs/reference/log-fields/} Developer Docs}. *)

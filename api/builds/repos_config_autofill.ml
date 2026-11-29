@@ -86,6 +86,17 @@ module Config_autofill_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scripts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config_file ?default_worker_name ?deploy_tool ?env_worker_names
+      ?package_manager ?scripts () =
+    {
+      config_file;
+      default_worker_name;
+      deploy_tool;
+      env_worker_names;
+      package_manager;
+      scripts;
+    }
 end
 
 module Scm_provider_type = struct

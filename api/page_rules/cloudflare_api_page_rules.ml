@@ -23,6 +23,8 @@ module Automatic_https_rewrites = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Browser_cache_ttl = struct
@@ -34,6 +36,8 @@ module Browser_cache_ttl = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Browser_check_value = struct
@@ -56,6 +60,8 @@ module Browser_check = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Bypass_cache_on_cookie = struct
@@ -67,6 +73,8 @@ module Bypass_cache_on_cookie = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Cache_by_device_type_value = struct
@@ -89,6 +97,8 @@ module Cache_by_device_type = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Cache_deception_armor_value = struct
@@ -111,6 +121,8 @@ module Cache_deception_armor = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Cache_key_fields_value_cookie = struct
@@ -131,6 +143,8 @@ module Cache_key_fields_value_cookie = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?check_presence ?include_ () = { check_presence; include_ }
 end
 
 module Cache_key_fields_value_header = struct
@@ -157,6 +171,9 @@ module Cache_key_fields_value_header = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?check_presence ?exclude ?include_ () =
+    { check_presence; exclude; include_ }
 end
 
 module Cache_key_fields_value_host = struct
@@ -169,6 +186,8 @@ module Cache_key_fields_value_host = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resolved)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?resolved () = { resolved }
 end
 
 module Cache_key_fields_value_query_string_exclude = struct
@@ -237,6 +256,8 @@ module Cache_key_fields_value_query_string = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?exclude ?include_ () = { exclude; include_ }
 end
 
 module Cache_key_fields_value_user = struct
@@ -255,6 +276,8 @@ module Cache_key_fields_value_user = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.lang)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?device_type ?geo ?lang () = { device_type; geo; lang }
 end
 
 module Cache_key_fields_value = struct
@@ -289,6 +312,9 @@ module Cache_key_fields_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cookie ?header ?host ?query_string ?user () =
+    { cookie; header; host; query_string; user }
 end
 
 module Cache_key_fields = struct
@@ -300,6 +326,8 @@ module Cache_key_fields = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Cache_level_value = struct
@@ -341,6 +369,8 @@ module Cache_level = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Cache_on_cookie = struct
@@ -352,6 +382,8 @@ module Cache_on_cookie = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Cache_ttl_by_status_value_value_1 = struct
@@ -415,6 +447,8 @@ module Cache_ttl_by_status = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Edge_cache_ttl = struct
@@ -426,6 +460,8 @@ module Edge_cache_ttl = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Email_obfuscation_value = struct
@@ -448,6 +484,8 @@ module Email_obfuscation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Explicit_cache_control_value = struct
@@ -471,6 +509,8 @@ module Explicit_cache_control = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Forwarding_url_value = struct
@@ -486,6 +526,8 @@ module Forwarding_url_value = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?status_code ?url () = { status_code; url }
 end
 
 module Forwarding_url = struct
@@ -497,6 +539,8 @@ module Forwarding_url = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Host_header_override = struct
@@ -508,6 +552,8 @@ module Host_header_override = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Ip_geolocation_value = struct
@@ -530,6 +576,8 @@ module Ip_geolocation = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Mirage_value = struct
@@ -551,6 +599,8 @@ module Mirage = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Opportunistic_encryption_value = struct
@@ -574,6 +624,8 @@ module Opportunistic_encryption = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Origin_error_page_pass_thru_value = struct
@@ -598,6 +650,8 @@ module Origin_error_page_pass_thru = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Polish_value = struct
@@ -628,6 +682,8 @@ module Polish = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Resolve_override = struct
@@ -639,6 +695,8 @@ module Resolve_override = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Respect_strong_etag_value = struct
@@ -661,6 +719,8 @@ module Respect_strong_etag = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Response_buffering_value = struct
@@ -683,6 +743,8 @@ module Response_buffering = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Rocket_loader_value = struct
@@ -705,6 +767,8 @@ module Rocket_loader = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Security_level_value = struct
@@ -749,6 +813,8 @@ module Security_level = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Sort_query_string_for_cache_value = struct
@@ -773,6 +839,8 @@ module Sort_query_string_for_cache = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Ssl_value = struct
@@ -807,6 +875,8 @@ module Ssl = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module True_client_ip_header_value = struct
@@ -829,6 +899,8 @@ module True_client_ip_header = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Waf_value = struct
@@ -850,6 +922,8 @@ module Waf = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?value () = { value }
 end
 
 module Actions_item = struct
@@ -1192,6 +1266,8 @@ module Actions_item = struct
              make case_other;
            ]
     |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 module Status = struct
@@ -1252,6 +1328,8 @@ module Target_constraint = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operator ~value () = { operator; value }
 end
 
 module Target = struct
@@ -1290,6 +1368,8 @@ module Target = struct
                  (Cloudflare_runtime.Tagged.encode_other tagged j))
          Jsont.Object.Case.[ make case_Url; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~constraint_ ~target () = { constraint_; target }
 end
 
 module Page_rule = struct
@@ -1327,6 +1407,10 @@ module Page_rule = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ?(created_on = "") ~id ?(modified_on = "") ~priority ~status
+      ~targets () =
+    { actions; created_on; id; modified_on; priority; status; targets }
 end
 
 module List_order = struct
@@ -1409,7 +1493,12 @@ module Create_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~actions ?priority ?status ~targets () =
+    { actions; priority; status; targets }
 end
+
+module Update_body = Create_body
 
 module Edit_body = struct
   type t = {
@@ -1437,6 +1526,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?actions ?priority ?status ?targets () =
+    { actions; priority; status; targets }
 end
 
 module Delete_result = struct
@@ -1447,6 +1539,8 @@ module Delete_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id () = { id }
 end
 
 let list ~zone_id ?order ?direction ?match_ ?status () =
@@ -1486,7 +1580,7 @@ let create ~zone_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Page_rule.jsont))
     ()
 
-let get ~pagerule_id ~zone_id () =
+let get ~zone_id ~pagerule_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1500,7 +1594,7 @@ let get ~pagerule_id ~zone_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Page_rule.jsont))
     ()
 
-let update ~pagerule_id ~zone_id ~body () =
+let update ~zone_id ~pagerule_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -1510,12 +1604,12 @@ let update ~pagerule_id ~zone_id ~body () =
            "/pagerules/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id pagerule_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Page_rule.jsont))
     ()
 
-let edit ~pagerule_id ~zone_id ~body () =
+let edit ~zone_id ~pagerule_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -1530,7 +1624,7 @@ let edit ~pagerule_id ~zone_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Page_rule.jsont))
     ()
 
-let delete ~pagerule_id ~zone_id () =
+let delete ~zone_id ~pagerule_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

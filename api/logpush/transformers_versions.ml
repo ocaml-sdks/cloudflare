@@ -22,6 +22,8 @@ module Transformer_version = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?created_at ?id ?version () = { created_at; id; version }
 end
 
 let list ~account_id ~transformer_id ?limit () =

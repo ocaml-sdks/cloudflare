@@ -27,6 +27,10 @@ module Ppu_usage_stats_buyer = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operator_id ~operator_name ~total_price_usd_microcents ~usage_count
+      () =
+    { operator_id; operator_name; total_price_usd_microcents; usage_count }
 end
 
 module Ppu_usage_stats_data_point = struct
@@ -70,6 +74,16 @@ module Ppu_usage_stats_data_point = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~operator_id ~operator_name ~period_start ~total_price_usd_microcents
+      ~usage_count () =
+    {
+      operator_id;
+      operator_name;
+      period_start;
+      total_price_usd_microcents;
+      usage_count;
+    }
 end
 
 module Ppu_usage_stats_interval = struct
@@ -97,6 +111,9 @@ module Ppu_usage_stats_totals = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~total_price_usd_microcents ~usage_count () =
+    { total_price_usd_microcents; usage_count }
 end
 
 module Ppu_usage_stats = struct
@@ -135,6 +152,9 @@ module Ppu_usage_stats = struct
     |> Jsont.Object.mem "until" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~buyers ~data ~interval ?last_updated_at ~since ~totals ~until () =
+    { buyers; data; interval; last_updated_at; since; totals; until }
 end
 
 module Get_account_account_or_zone = struct

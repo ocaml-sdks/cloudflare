@@ -27,6 +27,9 @@ Example: [/one/casb/remediations/rj_001]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> type_:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A webhook job dispatched during a policy invocation. *)
@@ -44,6 +47,9 @@ Example: [/one/casb/webhooks/wh_001]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : nickname:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Actions dispatched by the policy consumer for this invocation. Both arrays are always present and may be empty. *)
@@ -57,6 +63,13 @@ module Policy_log_actions_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    remediations:Policy_log_remediation_response.t list ->
+    webhooks:Policy_log_webhook_response.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The policy configuration that fired. *)
@@ -74,6 +87,9 @@ Example: []. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The finding instance that caused the policy to fire. *)
@@ -110,6 +126,17 @@ Example: [/one/casb/integrations/int_001]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    date_detected:string ->
+    ?fields_of_interest:Jsont.json ->
+    finding_type_name:string ->
+    instance_asset:string ->
+    integration_name:string ->
+    integration_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A single policy invocation log entry. Each entry represents one execution of a policy against a finding instance. *)
@@ -129,6 +156,15 @@ Example: [2026-04-07T13:00:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    actions:Policy_log_actions_response.t ->
+    policy:Policy_log_policy_response.t ->
+    timestamp:string ->
+    trigger:Policy_log_trigger_response.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

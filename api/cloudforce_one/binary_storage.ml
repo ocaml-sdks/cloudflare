@@ -23,12 +23,16 @@ module Create_response = struct
     |> Jsont.Object.mem "sha256" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sha256)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content_type ~md5 ~sha1 ~sha256 () =
+    { content_type; md5; sha1; sha256 }
 end
 
 module Create_body = struct
   type t = { file : Cloudflare_runtime.Multipart.file }
 
   let to_parts (r : t) = Stdlib.List.concat [ [ ("file", r.file) ] ]
+  let make ~file () = { file }
 end
 
 let create ~account_id ~body () =

@@ -23,7 +23,16 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?icmp_proxy_enabled:bool -> ?offramp_warp_enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Edit_body = Get_result
+(** Request body of {!val-edit}. *)
+
+module Edit_result = Get_result
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -42,9 +51,9 @@ Gets the Zero Trust Connectivity Settings for the given account.
 
 val edit :
   account_id:string ->
-  body:Get_result.t ->
+  body:Edit_body.t ->
   unit ->
-  Get_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Updates the Zero Trust Connectivity Settings.
 
 Updates the Zero Trust Connectivity Settings for the given account.

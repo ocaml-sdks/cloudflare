@@ -14,6 +14,8 @@ module Integration_v2_list_item_auth_method = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~display_name ~id () = { display_name; id }
 end
 
 module Selected_git_lab_resource = struct
@@ -30,6 +32,8 @@ module Selected_git_lab_resource = struct
     |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~display_name ~id ~path () = { display_name; id; path }
 end
 
 module Selected_git_lab_integration_configuration = struct
@@ -52,6 +56,8 @@ module Selected_git_lab_integration_configuration = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.projects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~groups ~projects () = { groups; projects }
 end
 
 module Integration_config = struct
@@ -64,6 +70,8 @@ module Integration_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.gitlab)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?gitlab () = { gitlab }
 end
 
 module Integration_v2_list_item = struct
@@ -134,6 +142,22 @@ module Integration_v2_list_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.use_cases)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(application = Cloudflare_runtime.String_map.empty) ?auth_method
+      ~config ?(created = "") ?(id = "") ?(is_paused = false) ?(name = "")
+      ~status ?(updated = "") ?(use_cases = []) () =
+    {
+      application;
+      auth_method;
+      config;
+      created;
+      id;
+      is_paused;
+      name;
+      status;
+      updated;
+      use_cases;
+    }
 end
 
 module List_direction = struct
@@ -326,6 +350,18 @@ module Integration_v2_create_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.use_cases)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~application ?auth_method ~credentials ?dlp_profiles ~name
+      ?permissions ~use_cases () =
+    {
+      application;
+      auth_method;
+      credentials;
+      dlp_profiles;
+      name;
+      permissions;
+      use_cases;
+    }
 end
 
 module Integration_v2_detail_authorization_link = struct
@@ -339,6 +375,8 @@ module Integration_v2_detail_authorization_link = struct
     |> Jsont.Object.mem "link" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.link)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?components ?link () = { components; link }
 end
 
 module Integration_v2_detail = struct
@@ -443,6 +481,29 @@ module Integration_v2_detail = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.use_cases)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(application = Cloudflare_runtime.String_map.empty) ?auth_method
+      ?authorization_link ~config ?(created = "") ?(credentials_expiry = "")
+      ?(dlp_profiles = []) ?(health_details = []) ?(id = "")
+      ?(is_paused = false) ?(last_hydrated = "") ?(name = "") ~status
+      ?(updated = "") ?(use_cases = []) () =
+    {
+      application;
+      auth_method;
+      authorization_link;
+      config;
+      created;
+      credentials_expiry;
+      dlp_profiles;
+      health_details;
+      id;
+      is_paused;
+      last_hydrated;
+      name;
+      status;
+      updated;
+      use_cases;
+    }
 end
 
 module Git_lab_integration_configuration_request = struct
@@ -460,6 +521,8 @@ module Git_lab_integration_configuration_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.project_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?group_ids ?project_ids () = { group_ids; project_ids }
 end
 
 module Update_integration_config_request = struct
@@ -473,6 +536,8 @@ module Update_integration_config_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.gitlab)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?gitlab () = { gitlab }
 end
 
 module Patched_update_integration_v2_request = struct
@@ -513,6 +578,9 @@ module Patched_update_integration_v2_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.use_cases)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ?credentials ?dlp_profiles ?name ?permissions ?use_cases () =
+    { config; credentials; dlp_profiles; name; permissions; use_cases }
 end
 
 let list ~account_id ?application ?direction ?dlp_enabled ?order ?page

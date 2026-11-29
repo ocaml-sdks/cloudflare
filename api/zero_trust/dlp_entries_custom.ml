@@ -14,6 +14,8 @@ module Pattern = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~regex ?validation () = { regex; validation }
 end
 
 module Custom_entry_update = struct
@@ -42,6 +44,9 @@ module Custom_entry_update = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~name ~pattern ?validator_ids ~enabled () =
+    { description; name; pattern; validator_ids; enabled }
 end
 
 module Custom_entry = struct
@@ -105,6 +110,20 @@ module Custom_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validator_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?description ~enabled ~id ~name ~pattern ?profile_id
+      ~updated_at ?validator_ids () =
+    {
+      created_at;
+      description;
+      enabled;
+      id;
+      name;
+      pattern;
+      profile_id;
+      updated_at;
+      validator_ids;
+    }
 end
 
 let update ~account_id ~entry_id ~body () =

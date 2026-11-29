@@ -19,6 +19,9 @@ Example: [prompt]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : expression:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Extractor_result.t}. *)
@@ -33,6 +36,10 @@ Example: [openai-chat]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string -> fields:Field_output.t list -> ref:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -46,6 +53,9 @@ Example: [llm_prompts]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?extractor:string -> rules:Rule_output.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [fields] member of {!Update_body_rules_item.t}. *)
@@ -54,6 +64,9 @@ module Update_body_rules_item_fields_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : expression:string -> name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Update_body.t}. *)
@@ -66,6 +79,14 @@ module Update_body_rules_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    fields:Update_body_rules_item_fields_item.t list ->
+    ref:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -74,6 +95,9 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : rules:Update_body_rules_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

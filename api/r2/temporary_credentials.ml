@@ -155,6 +155,18 @@ module Temp_access_creds_request = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.ttl_seconds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?actions ~bucket ?objects ~parent_access_key_id ?permission ?prefixes
+      ~ttl_seconds () =
+    {
+      actions;
+      bucket;
+      objects;
+      parent_access_key_id;
+      permission;
+      prefixes;
+      ttl_seconds;
+    }
 end
 
 module Temp_access_creds_response = struct
@@ -178,6 +190,9 @@ module Temp_access_creds_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?access_key_id ?secret_access_key ?session_token () =
+    { access_key_id; secret_access_key; session_token }
 end
 
 let create ~account_id ~body () =

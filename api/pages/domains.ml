@@ -120,6 +120,9 @@ module Domain_validation_data = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.txt_value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error_message ~method_ ~status ?txt_name ?txt_value () =
+    { error_message; method_; status; txt_name; txt_value }
 end
 
 module Domain_verification_data_status = struct
@@ -161,6 +164,8 @@ module Domain_verification_data = struct
     |> Jsont.Object.mem "status" Domain_verification_data_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?error_message ~status () = { error_message; status }
 end
 
 module Domain = struct
@@ -221,6 +226,21 @@ module Domain = struct
     |> Jsont.Object.mem "zone_tag" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~certificate_authority ?(created_on = "") ?(domain_id = "")
+      ?(id = "") ~name ~status ~validation_data ~verification_data
+      ?(zone_tag = "") () =
+    {
+      certificate_authority;
+      created_on;
+      domain_id;
+      id;
+      name;
+      status;
+      validation_data;
+      verification_data;
+      zone_tag;
+    }
 end
 
 module Create_body = struct
@@ -231,9 +251,11 @@ module Create_body = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
 end
 
-let list ~project_name ~account_id ?page ?per_page () =
+let list ~account_id ~project_name ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -260,7 +282,7 @@ let list ~project_name ~account_id ?page ?per_page () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Domain.jsont))
     ()
 
-let create ~project_name ~account_id ~body () =
+let create ~account_id ~project_name ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -276,7 +298,7 @@ let create ~project_name ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Domain.jsont))
     ()
 
-let get ~domain_name ~project_name ~account_id () =
+let get ~account_id ~project_name ~domain_name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -292,7 +314,7 @@ let get ~domain_name ~project_name ~account_id () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Domain.jsont))
     ()
 
-let delete ~domain_name ~project_name ~account_id () =
+let delete ~account_id ~project_name ~domain_name () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

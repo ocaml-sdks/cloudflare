@@ -62,6 +62,19 @@ module Interconnect_bgp_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.md5_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?as_no ?cloudflare_endpoint ?customer_asn ?customer_endpoint
+      ?export_filter_id ?extra_prefixes ?import_filter_id ?md5_key () =
+    {
+      as_no;
+      cloudflare_endpoint;
+      customer_asn;
+      customer_endpoint;
+      export_filter_id;
+      extra_prefixes;
+      import_filter_id;
+      md5_key;
+    }
 end
 
 module Interconnect_gre = struct
@@ -74,6 +87,8 @@ module Interconnect_gre = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cloudflare_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cloudflare_endpoint () = { cloudflare_endpoint }
 end
 
 module Interconnect_health_check_rate = struct
@@ -109,6 +124,8 @@ module Health_check_target = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saved)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?effective ?saved () = { effective; saved }
 end
 
 module Interconnect_health_check_target = struct
@@ -212,6 +229,9 @@ module Interconnect_health_check = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?rate ?target ?type_ ?direction ?source () =
+    { enabled; rate; target; type_; direction; source }
 end
 
 module Interconnect = struct
@@ -317,6 +337,27 @@ module Interconnect = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_port_reservation_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automatic_return_routing ?bgp ?colo_name ?created_on ?description
+      ?gre ?health_check ?id ?interface_address ?interface_address6 ?modified_on
+      ?mtu ?name ?version ?virtual_port_reservation_id () =
+    {
+      automatic_return_routing;
+      bgp;
+      colo_name;
+      created_on;
+      description;
+      gre;
+      health_check;
+      id;
+      interface_address;
+      interface_address6;
+      modified_on;
+      mtu;
+      name;
+      version;
+      virtual_port_reservation_id;
+    }
 end
 
 module List_result = struct
@@ -330,6 +371,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.interconnects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?interconnects () = { interconnects }
 end
 
 module Bulk_update_result = struct
@@ -350,6 +393,9 @@ module Bulk_update_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_interconnects)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified ?modified_interconnects () =
+    { modified; modified_interconnects }
 end
 
 module Get_result = struct
@@ -361,6 +407,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.interconnect)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?interconnect () = { interconnect }
 end
 
 module Interconnect_tunnel_update_request_gre = struct
@@ -373,6 +421,8 @@ module Interconnect_tunnel_update_request_gre = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cloudflare_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cloudflare_endpoint () = { cloudflare_endpoint }
 end
 
 module Interconnect_tunnel_update_request = struct
@@ -442,6 +492,20 @@ module Interconnect_tunnel_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automatic_return_routing ?bgp ?description ?gre ?health_check
+      ?interface_address ?interface_address6 ?mtu ?name () =
+    {
+      automatic_return_routing;
+      bgp;
+      description;
+      gre;
+      health_check;
+      interface_address;
+      interface_address6;
+      mtu;
+      name;
+    }
 end
 
 module Update_result = struct
@@ -462,6 +526,9 @@ module Update_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_interconnect)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified ?modified_interconnect () =
+    { modified; modified_interconnect }
 end
 
 let list ~account_id ?x_magic_new_hc_target () =
@@ -505,7 +572,7 @@ let bulk_update ~account_id ?x_magic_new_hc_target ~body () =
          (Cloudflare_runtime.result_jsont Bulk_update_result.jsont))
     ()
 
-let get ~cf_interconnect_id ~account_id ?x_magic_new_hc_target () =
+let get ~account_id ~cf_interconnect_id ?x_magic_new_hc_target () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -526,7 +593,7 @@ let get ~cf_interconnect_id ~account_id ?x_magic_new_hc_target () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~cf_interconnect_id ~account_id ?x_magic_new_hc_target ~body () =
+let update ~account_id ~cf_interconnect_id ?x_magic_new_hc_target ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""

@@ -49,6 +49,8 @@ module Attached_entry = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "type" Entry_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~name ~type_ () = { id; name; type_ }
 end
 
 module Validator_references = struct
@@ -64,6 +66,8 @@ module Validator_references = struct
     |> Jsont.Object.mem "entry_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.entry_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~entries ~entry_count () = { entries; entry_count }
 end
 
 module Proximity_weight = struct
@@ -97,6 +101,8 @@ module Proximity_word = struct
     |> Jsont.Object.mem "word" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.word)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~weight ~word () = { weight; word }
 end
 
 module Validator_Proximity_words = struct
@@ -112,6 +118,8 @@ module Validator_Proximity_words = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.words)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~words () = { name; words }
 end
 
 module Worker_default = struct
@@ -156,6 +164,8 @@ module Validator_Worker = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.script_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?default ~name ~script_tag () = { default; name; script_tag }
 end
 
 module Validator = struct
@@ -217,6 +227,9 @@ module Validator = struct
          Jsont.Object.Case.
            [ make case_Proximity_words; make case_Worker; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~created_at ~id ~referenced_by ~updated_at ~kind () =
+    { created_at; id; referenced_by; updated_at; kind }
 end
 
 module Validator_kind = struct

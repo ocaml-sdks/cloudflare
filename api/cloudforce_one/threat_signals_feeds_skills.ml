@@ -83,6 +83,21 @@ module Get_result_skills_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config ~created_at ~id ~is_active ~name ?output_schema ~prompt
+      ~source ~type_ ~updated_at () =
+    {
+      config;
+      created_at;
+      id;
+      is_active;
+      name;
+      output_schema;
+      prompt;
+      source;
+      type_;
+      updated_at;
+    }
 end
 
 module Get_result = struct
@@ -99,6 +114,8 @@ module Get_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.skills)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~feed_id ~skills () = { feed_id; skills }
 end
 
 module Update_body = struct
@@ -111,6 +128,8 @@ module Update_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.skill_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~skill_ids () = { skill_ids }
 end
 
 module Update_result_skills_item = struct
@@ -124,6 +143,8 @@ module Update_result_skills_item = struct
     |> Jsont.Object.mem "skill_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~position ~skill_id () = { position; skill_id }
 end
 
 module Update_result = struct
@@ -140,6 +161,8 @@ module Update_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.skills)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~feed_id ~skills () = { feed_id; skills }
 end
 
 let get ~account_id ~feed_id () =

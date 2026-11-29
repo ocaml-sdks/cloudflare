@@ -19,6 +19,9 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?failover_across_pools:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Location_strategy_mode : sig
@@ -98,6 +101,13 @@ module Location_strategy : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?mode:Location_strategy_mode.t ->
+    ?prefer_ecs:Location_strategy_prefer_ecs.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A collection of fields used to directly respond to the client instead of routing to a pool. When supplied on a rule, that rule stops further rule evaluation. *)
@@ -120,6 +130,15 @@ Example: [Testing Hello]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content_type:string ->
+    ?location:string ->
+    ?message_body:string ->
+    ?status_code:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Topology_match : sig
@@ -134,6 +153,14 @@ module Topology_match : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?countries:string list ->
+    ?pops:string list ->
+    ?regions:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Matches requests by location. Set any combination of [pops], [countries], \
@@ -157,6 +184,9 @@ module Match : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?default:bool -> ?topology:Topology_match.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Steering_policy : sig
@@ -258,6 +288,16 @@ Example: [0.2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?fallback_pool:string ->
+    ?pool_default_weight:float ->
+    ?pool_weights:float Cloudflare_runtime.String_map.t ->
+    ?pools:string list ->
+    ?steering_policy:Steering_policy.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** One entry in a load balancer's [pool_sets]. Pool sets are evaluated in array order; the first whose [match] succeeds applies its [overrides] (or [fixed_response]), and evaluation stops there. *)
@@ -279,6 +319,16 @@ Example: [wnam-primary]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?disabled:bool ->
+    ?fixed_response:Fixed_response.t ->
+    ?match_:Match.t ->
+    ?name:string ->
+    ?overrides:Pool_set_overrides.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Random_steering : sig
@@ -297,6 +347,13 @@ Example: [0.2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_weight:float ->
+    ?pool_weights:float Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Configures pool weights.\n\n\
@@ -324,6 +381,13 @@ Example: [0.2]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?default_weight:float ->
+    ?pool_weights:float Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Configures pool weights for a rule override. An omitted default_weight \
@@ -513,6 +577,17 @@ Example: [100]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?drain_duration:float ->
+    ?headers:string list ->
+    ?require_all_headers:bool ->
+    ?samesite:Session_affinity_attributes_samesite.t ->
+    ?secure:Session_affinity_attributes_secure.t ->
+    ?zero_downtime_failover:Session_affinity_attributes_zero_downtime_failover.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A collection of overrides to apply when this rule's condition (or a pool set's [match]) is true. All fields are optional. *)
@@ -643,6 +718,27 @@ Example: [30]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?adaptive_routing:Adaptive_routing.t ->
+    ?country_pools:string list Cloudflare_runtime.String_map.t ->
+    ?default_pools:string list ->
+    ?fallback_pool:string ->
+    ?location_strategy:Location_strategy.t ->
+    ?pool_default_weight:float ->
+    ?pool_weights:float Cloudflare_runtime.String_map.t ->
+    ?pools:string list ->
+    ?pop_pools:string list Cloudflare_runtime.String_map.t ->
+    ?random_steering:Rule_overrides_random_steering.t ->
+    ?region_pools:string list Cloudflare_runtime.String_map.t ->
+    ?session_affinity:Session_affinity.t ->
+    ?session_affinity_attributes:Session_affinity_attributes.t ->
+    ?session_affinity_ttl:float ->
+    ?steering_policy:Steering_policy.t ->
+    ?ttl:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A rule object containing conditions and overrides for this load balancer to evaluate. *)
@@ -674,6 +770,18 @@ Example: [route the path /testing to testing datacenter.]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?condition:string ->
+    ?disabled:bool ->
+    ?fixed_response:Fixed_response.t ->
+    ?name:string ->
+    ?overrides:Rule_overrides.t ->
+    ?priority:int ->
+    ?terminates:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -813,6 +921,35 @@ Example: [30]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?adaptive_routing:Adaptive_routing.t ->
+    ?country_pools:string list Cloudflare_runtime.String_map.t ->
+    ?created_on:string ->
+    ?default_pools:string list ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?fallback_pool:string ->
+    ?id:string ->
+    ?location_strategy:Location_strategy.t ->
+    ?modified_on:string ->
+    ?name:string ->
+    ?networks:string list ->
+    ?pool_sets:Pool_set.t list ->
+    ?pop_pools:string list Cloudflare_runtime.String_map.t ->
+    ?proxied:bool ->
+    ?random_steering:Random_steering.t ->
+    ?region_pools:string list Cloudflare_runtime.String_map.t ->
+    ?rules:Rules_item.t list ->
+    ?session_affinity:Session_affinity.t ->
+    ?session_affinity_attributes:Session_affinity_attributes.t ->
+    ?session_affinity_ttl:float ->
+    ?steering_policy:Steering_policy.t ->
+    ?ttl:float ->
+    ?zone_name:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [account_or_zone] parameter of {!val-list}. *)
@@ -965,7 +1102,35 @@ Example: [30]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?adaptive_routing:Adaptive_routing.t ->
+    ?country_pools:string list Cloudflare_runtime.String_map.t ->
+    default_pools:string list ->
+    ?description:string ->
+    ?enabled:bool ->
+    fallback_pool:string ->
+    ?location_strategy:Location_strategy.t ->
+    name:string ->
+    ?networks:string list ->
+    ?pool_sets:Pool_set.t list ->
+    ?pop_pools:string list Cloudflare_runtime.String_map.t ->
+    ?proxied:bool ->
+    ?random_steering:Random_steering.t ->
+    ?region_pools:string list Cloudflare_runtime.String_map.t ->
+    ?rules:Rules_item.t list ->
+    ?session_affinity:Session_affinity.t ->
+    ?session_affinity_attributes:Session_affinity_attributes.t ->
+    ?session_affinity_ttl:float ->
+    ?steering_policy:Steering_policy.t ->
+    ?ttl:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_body = Create_body
+(** Request body of {!val-update}. *)
 
 (** The editable properties shared by load balancer create, update, and patch requests. Operations layer their own [required] constraints on top via [allOf]. *)
 module Load_balancer_editable : sig
@@ -1100,6 +1265,31 @@ Example: [30]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?adaptive_routing:Adaptive_routing.t ->
+    ?country_pools:string list Cloudflare_runtime.String_map.t ->
+    ?default_pools:string list ->
+    ?description:string ->
+    ?enabled:bool ->
+    ?fallback_pool:string ->
+    ?location_strategy:Location_strategy.t ->
+    ?name:string ->
+    ?networks:string list ->
+    ?pool_sets:Pool_set.t list ->
+    ?pop_pools:string list Cloudflare_runtime.String_map.t ->
+    ?proxied:bool ->
+    ?random_steering:Random_steering.t ->
+    ?region_pools:string list Cloudflare_runtime.String_map.t ->
+    ?rules:Rules_item.t list ->
+    ?session_affinity:Session_affinity.t ->
+    ?session_affinity_attributes:Session_affinity_attributes.t ->
+    ?session_affinity_ttl:float ->
+    ?steering_policy:Steering_policy.t ->
+    ?ttl:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -1110,6 +1300,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -1167,7 +1360,7 @@ val update :
   account_or_zone:List_account_or_zone.t ->
   account_or_zone_id:string ->
   load_balancer_id:string ->
-  body:Create_body.t ->
+  body:Update_body.t ->
   unit ->
   Load_balancer.t Cloudflare_runtime.op
 (** Update account or zone Load Balancer.

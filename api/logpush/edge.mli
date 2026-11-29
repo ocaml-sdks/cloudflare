@@ -35,6 +35,16 @@ Example: [99d471b1ca3c23cc8e30b6acec5db987]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?destination_conf:string ->
+    ?fields:string ->
+    ?filter:string ->
+    ?sample:int ->
+    ?session_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -56,6 +66,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?fields:string -> ?filter:string -> ?sample:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

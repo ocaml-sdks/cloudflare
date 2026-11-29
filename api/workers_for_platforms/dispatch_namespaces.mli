@@ -53,6 +53,19 @@ Example: [800]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?created_by:string ->
+    ?created_on:string ->
+    ?modified_by:string ->
+    ?modified_on:string ->
+    ?namespace_id:string ->
+    ?namespace_name:string ->
+    ?script_count:int ->
+    ?trusted_workers:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -76,6 +89,9 @@ Example: [my-dispatch-namespace]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?trusted_workers:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -99,6 +115,9 @@ Example: [my-dispatch-namespace]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?trusted_workers:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -122,6 +141,9 @@ Example: [my-dispatch-namespace]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?name:string -> ?trusted_workers:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

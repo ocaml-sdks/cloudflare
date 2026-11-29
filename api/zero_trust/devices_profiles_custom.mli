@@ -35,6 +35,13 @@ module Browser_extension_config : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    proxy_control:Browser_extension_config_proxy_control.t ->
+    proxy_enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dns_search_suffixes] member of {!Device_settings_policy.t}. *)
@@ -52,6 +59,9 @@ Example: [internal.corp]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> suffix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel.t}. *)
@@ -69,6 +79,9 @@ Example: [Exclude testing domains from the tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel.t}. *)
@@ -86,6 +99,9 @@ Example: [*.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [exclude] member of {!Device_settings_policy.t}. *)
@@ -116,6 +132,10 @@ Example: [example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string -> ?dns_server:string list -> suffix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/. *)
@@ -151,6 +171,17 @@ Example: [true]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_manual_override:bool ->
+    api_endpoints:string list ->
+    ?autoswitch:bool ->
+    enabled:bool ->
+    masque_endpoints:string list ->
+    wireguard_endpoints:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_include.t}. *)
@@ -168,6 +199,9 @@ Example: [Include testing domains in the tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_include.t}. *)
@@ -185,6 +219,9 @@ Example: [*.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [include] member of {!Device_settings_policy.t}. *)
@@ -230,6 +267,9 @@ Example: [3000]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?mode:string -> ?port:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [target_tests] member of {!Device_settings_policy.t}. *)
@@ -241,6 +281,9 @@ module Target_dex_test : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> ?name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Virtual network access settings for the device. *)
@@ -259,6 +302,9 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : allowed:string list -> default:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -387,6 +433,46 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_mode_switch:bool ->
+    ?allow_updates:bool ->
+    ?allowed_to_leave:bool ->
+    ?auto_connect:float ->
+    ?browser_extension_config:Browser_extension_config.t ->
+    ?captive_portal:float ->
+    ?default:bool ->
+    ?description:string ->
+    ?disable_auto_fallback:bool ->
+    ?dns_search_suffixes:Dns_search_suffix.t list ->
+    ?enable_device_credential_authentication:bool ->
+    ?enable_netbt:bool ->
+    ?enabled:bool ->
+    ?exclude:Split_tunnel.t list ->
+    ?exclude_office_ips:bool ->
+    ?fallback_domains:Fallback_domain.t list ->
+    ?gateway_unique_id:string ->
+    ?global_acceleration:Global_acceleration.t ->
+    ?include_:Split_tunnel_include.t list ->
+    ?lan_allow_minutes:float ->
+    ?lan_allow_subnet_size:float ->
+    ?match_:string ->
+    ?name:string ->
+    ?policy_id:string ->
+    ?precedence:float ->
+    ?profile_type:Profile_type.t ->
+    ?register_interface_ip_with_dns:bool ->
+    ?sccm_vpn_boundary_support:bool ->
+    ?service_mode_v2:Service_mode_v2.t ->
+    ?support_url:string ->
+    ?switch_locked:bool ->
+    ?target_tests:Target_dex_test.t list ->
+    ?tunnel_protocol:string ->
+    ?uninstall_protection:bool ->
+    ?virtual_networks:Virtual_networks.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_request.t}. *)
@@ -404,6 +490,9 @@ Example: [Exclude testing domains from the tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_request.t}. *)
@@ -421,6 +510,9 @@ Example: [*.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [exclude] member of {!Create_body.t}. *)
@@ -451,6 +543,9 @@ Example: [Include testing domains in the tunnel]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : address:string -> ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_include_request.t}. *)
@@ -468,6 +563,9 @@ Example: [*.example.com]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> host:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [include] member of {!Create_body.t}. *)
@@ -604,6 +702,43 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_mode_switch:bool ->
+    ?allow_updates:bool ->
+    ?allowed_to_leave:bool ->
+    ?auto_connect:float ->
+    ?browser_extension_config:Browser_extension_config.t ->
+    ?captive_portal:float ->
+    ?default:bool ->
+    ?description:string ->
+    ?disable_auto_fallback:bool ->
+    ?dns_search_suffixes:Dns_search_suffix.t list ->
+    ?enable_device_credential_authentication:bool ->
+    ?enable_netbt:bool ->
+    ?enabled:bool ->
+    ?exclude:Split_tunnel_request.t list ->
+    ?exclude_office_ips:bool ->
+    ?fallback_domains:Fallback_domain.t list ->
+    ?global_acceleration:Global_acceleration.t ->
+    ?include_:Split_tunnel_include_request.t list ->
+    ?lan_allow_minutes:float ->
+    ?lan_allow_subnet_size:float ->
+    ?match_:string ->
+    name:string ->
+    ?precedence:float ->
+    ?profile_type:Profile_type.t ->
+    ?register_interface_ip_with_dns:bool ->
+    ?sccm_vpn_boundary_support:bool ->
+    ?service_mode_v2:Service_mode_v2.t ->
+    ?support_url:string ->
+    ?switch_locked:bool ->
+    ?tunnel_protocol:string ->
+    ?uninstall_protection:bool ->
+    ?virtual_networks:Virtual_networks.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -722,6 +857,41 @@ Example: [false]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_mode_switch:bool ->
+    ?allow_updates:bool ->
+    ?allowed_to_leave:bool ->
+    ?auto_connect:float ->
+    ?browser_extension_config:Browser_extension_config.t ->
+    ?captive_portal:float ->
+    ?default:bool ->
+    ?description:string ->
+    ?disable_auto_fallback:bool ->
+    ?dns_search_suffixes:Dns_search_suffix.t list ->
+    ?enable_device_credential_authentication:bool ->
+    ?enable_netbt:bool ->
+    ?enabled:bool ->
+    ?exclude:Split_tunnel_request.t list ->
+    ?exclude_office_ips:bool ->
+    ?global_acceleration:Global_acceleration.t ->
+    ?include_:Split_tunnel_include_request.t list ->
+    ?lan_allow_minutes:float ->
+    ?lan_allow_subnet_size:float ->
+    ?match_:string ->
+    ?name:string ->
+    ?precedence:float ->
+    ?register_interface_ip_with_dns:bool ->
+    ?sccm_vpn_boundary_support:bool ->
+    ?service_mode_v2:Service_mode_v2.t ->
+    ?support_url:string ->
+    ?switch_locked:bool ->
+    ?tunnel_protocol:string ->
+    ?uninstall_protection:bool ->
+    ?virtual_networks:Virtual_networks.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -757,8 +927,8 @@ Creates a device settings profile to be applied to certain devices matching the 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
 
 val get :
-  policy_id:string ->
   account_id:string ->
+  policy_id:string ->
   unit ->
   Device_settings_policy.t Cloudflare_runtime.op
 (** Get device settings profile by ID.
@@ -768,8 +938,8 @@ Fetches a device settings profile by ID.
 {b Request:} [GET /accounts/{account_id}/devices/policy/{policy_id}] *)
 
 val update :
-  policy_id:string ->
   account_id:string ->
+  policy_id:string ->
   body:Update_body.t ->
   unit ->
   Device_settings_policy.t Cloudflare_runtime.op
@@ -782,8 +952,8 @@ Updates a configured device settings profile.
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
 
 val delete :
-  policy_id:string ->
   account_id:string ->
+  policy_id:string ->
   unit ->
   Device_settings_policy.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Delete a device settings profile.

@@ -60,6 +60,14 @@ Example: [block]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    validation_default_mitigation_action:
+      Global_settings_validation_default_mitigation_action.t ->
+    ?validation_override_mitigation_action:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Update_body_validation_default_mitigation_action : sig
@@ -112,6 +120,14 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    validation_default_mitigation_action:
+      Update_body_validation_default_mitigation_action.t ->
+    ?validation_override_mitigation_action:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-edit}. *)
@@ -140,6 +156,14 @@ module Global_setting_change_base : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?validation_default_mitigation_action:
+      Update_body_validation_default_mitigation_action.t ->
+    ?validation_override_mitigation_action:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

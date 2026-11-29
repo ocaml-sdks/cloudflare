@@ -16,6 +16,8 @@ module New_predefined_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled ~entry_id ?profile_id () = { enabled; entry_id; profile_id }
 end
 
 module Integration_entry = struct
@@ -48,6 +50,9 @@ module Integration_entry = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ~enabled ~id ~name ?profile_id ~updated_at () =
+    { created_at; enabled; id; name; profile_id; updated_at }
 end
 
 module Predefined_entry_update = struct
@@ -59,6 +64,8 @@ module Predefined_entry_update = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
 let create ~account_id ~body () =

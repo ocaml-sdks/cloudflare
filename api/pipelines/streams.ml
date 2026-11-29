@@ -61,6 +61,9 @@ module Format_Json = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unstructured)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?decimal_encoding ?timestamp_format ?unstructured () =
+    { decimal_encoding; timestamp_format; unstructured }
 end
 
 module Parquet_compression = struct
@@ -103,6 +106,8 @@ module Format_Parquet = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.row_group_bytes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?compression ?row_group_bytes () = { compression; row_group_bytes }
 end
 
 module Format = struct
@@ -146,6 +151,8 @@ module Format = struct
          Jsont.Object.Case.
            [ make case_Json; make case_Parquet; make case_other ]
     |> Jsont.Object.finish
+
+  let make ~type_ () = { type_ }
 end
 
 module List_item_http_cors = struct
@@ -158,6 +165,8 @@ module List_item_http_cors = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origins)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?origins () = { origins }
 end
 
 module List_item_http = struct
@@ -179,6 +188,8 @@ module List_item_http = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~authentication ?cors ~enabled () = { authentication; cors; enabled }
 end
 
 module Timestamp_unit = struct
@@ -211,6 +222,8 @@ module Source_field_Timestamp = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?unit () = { unit }
 end
 
 module rec Source_field_Struct_rec : sig
@@ -434,18 +447,23 @@ module Source_field_Struct = struct
   include Source_field_Struct_rec
 
   let jsont = Lazy.force self
+  let make ~fields () = { fields }
 end
 
 module Source_field_List = struct
   include Source_field_List_rec
 
   let jsont = Lazy.force self
+  let make ~items () = { items }
 end
 
 module Source_field = struct
   include Source_field_rec
 
   let jsont = Lazy.force self
+
+  let make ?metadata_key ~name ?required ?sql_name ~type_ () =
+    { metadata_key; name; required; sql_name; type_ }
 end
 
 module Connection_schema = struct
@@ -462,6 +480,8 @@ module Connection_schema = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.inferred)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?fields ?inferred () = { fields; inferred }
 end
 
 module List_item_worker_binding = struct
@@ -473,6 +493,8 @@ module List_item_worker_binding = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
 module List_item = struct
@@ -540,6 +562,21 @@ module List_item = struct
     |> Jsont.Object.mem "worker_binding" List_item_worker_binding.jsont
          ~enc:(fun (r : t) -> r.worker_binding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?endpoint ?format ~http ~id ~modified_at ~name ?schema
+      ~version ~worker_binding () =
+    {
+      created_at;
+      endpoint;
+      format;
+      http;
+      id;
+      modified_at;
+      name;
+      schema;
+      version;
+      worker_binding;
+    }
 end
 
 module List_order_by = struct
@@ -588,6 +625,8 @@ module Create_body_http = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~authentication ?cors ~enabled () = { authentication; cors; enabled }
 end
 
 module Create_body_worker_binding = struct
@@ -599,6 +638,8 @@ module Create_body_worker_binding = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
 end
 
 module Create_body = struct
@@ -630,6 +671,9 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.worker_binding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?format ?http ~name ?schema ?worker_binding () =
+    { format; http; name; schema; worker_binding }
 end
 
 module Create_result = struct
@@ -697,7 +741,24 @@ module Create_result = struct
     |> Jsont.Object.mem "worker_binding" List_item_worker_binding.jsont
          ~enc:(fun (r : t) -> r.worker_binding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_at ?endpoint ?format ~http ~id ~modified_at ~name ?schema
+      ~version ~worker_binding () =
+    {
+      created_at;
+      endpoint;
+      format;
+      http;
+      id;
+      modified_at;
+      name;
+      schema;
+      version;
+      worker_binding;
+    }
 end
+
+module Get_result = Create_result
 
 module Update_body = struct
   type t = {
@@ -716,7 +777,11 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.worker_binding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?http ?worker_binding () = { http; worker_binding }
 end
+
+module Update_result = Create_result
 
 let list ~account_id ?pipeline_id ?name ?order_by ?direction ?page ?per_page ()
     =
@@ -779,7 +844,7 @@ let get ~account_id ~stream_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
 let update ~account_id ~stream_id ~body () =
@@ -795,7 +860,7 @@ let update ~account_id ~stream_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Create_result.jsont))
+         (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
 let delete ~account_id ~stream_id () =

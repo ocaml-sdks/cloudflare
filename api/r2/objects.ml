@@ -49,6 +49,17 @@ module R2_object_http_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?cache_control ?cache_expiry ?content_disposition ?content_encoding
+      ?content_language ?content_type () =
+    {
+      cache_control;
+      cache_expiry;
+      content_disposition;
+      content_encoding;
+      content_language;
+      content_type;
+    }
 end
 
 module Storage_class = struct
@@ -129,6 +140,19 @@ module R2_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.storage_class)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?custom_metadata ?etag ?http_metadata ?key ?last_modified ?size ?ssec
+      ?storage_class () =
+    {
+      custom_metadata;
+      etag;
+      http_metadata;
+      key;
+      last_modified;
+      size;
+      ssec;
+      storage_class;
+    }
 end
 
 module List_cf_r2_jurisdiction = struct
@@ -165,6 +189,8 @@ module Errors_item = struct
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ~message () = { code; message }
 end
 
 module R2_delete_object_result = struct
@@ -176,6 +202,8 @@ module R2_delete_object_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?key () = { key }
 end
 
 module Bulk_delete_response_all_keys_deleted = struct
@@ -206,6 +234,9 @@ module Bulk_delete_response_all_keys_deleted = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~messages ~result ~success () =
+    { errors; messages; result; success }
 end
 
 module V4_response_failure = struct
@@ -233,6 +264,9 @@ module V4_response_failure = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~messages ?result ~success () =
+    { errors; messages; result; success }
 end
 
 module Prefix_delete_job_prefix_delete = struct
@@ -255,6 +289,9 @@ module Prefix_delete_job_prefix_delete = struct
     |> Jsont.Object.mem "prefix" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~deleted_objects ?is_bucket_clear ~prefix () =
+    { deleted_objects; is_bucket_clear; prefix }
 end
 
 module R2_bucket_job_status = struct
@@ -315,6 +352,9 @@ module Prefix_delete_job = struct
     |> Jsont.Object.mem "status" R2_bucket_job_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?end_time ~id ~job_type ~prefix_delete ~start_time ~status () =
+    { end_time; id; job_type; prefix_delete; start_time; status }
 end
 
 module Bulk_delete_response_prefix_delete_job_created_deprecated = struct
@@ -343,14 +383,16 @@ module Bulk_delete_response_prefix_delete_job_created_deprecated = struct
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~messages ~result ~success () =
+    { errors; messages; result; success }
 end
 
 module Bulk_delete_response = struct
   type t =
-    | Bulk_delete_response_all_keys_deleted of
-        Bulk_delete_response_all_keys_deleted.t
+    | All_keys_deleted of Bulk_delete_response_all_keys_deleted.t
     | V4_response_failure of V4_response_failure.t
-    | Bulk_delete_response_prefix_delete_job_created_deprecated of
+    | Prefix_delete_job_created_deprecated of
         Bulk_delete_response_prefix_delete_job_created_deprecated.t
     | Other of Jsont.json
 
@@ -364,7 +406,7 @@ module Bulk_delete_response = struct
                ( [ "errors"; "messages"; "result"; "success" ],
                  [ "success"; "errors"; "messages"; "result" ] ))
             Bulk_delete_response_all_keys_deleted.jsont
-            (fun x -> Bulk_delete_response_all_keys_deleted x);
+            (fun x -> All_keys_deleted x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ( [ "errors"; "messages"; "result"; "success" ],
@@ -376,17 +418,16 @@ module Bulk_delete_response = struct
                ( [ "errors"; "messages"; "result"; "success" ],
                  [ "success"; "errors"; "messages"; "result" ] ))
             Bulk_delete_response_prefix_delete_job_created_deprecated.jsont
-            (fun x ->
-              Bulk_delete_response_prefix_delete_job_created_deprecated x);
+            (fun x -> Prefix_delete_job_created_deprecated x);
         ]
     in
     let enc = function
-      | Bulk_delete_response_all_keys_deleted x ->
+      | All_keys_deleted x ->
           Cloudflare_runtime.Untagged.encode
             Bulk_delete_response_all_keys_deleted.jsont x
       | V4_response_failure x ->
           Cloudflare_runtime.Untagged.encode V4_response_failure.jsont x
-      | Bulk_delete_response_prefix_delete_job_created_deprecated x ->
+      | Prefix_delete_job_created_deprecated x ->
           Cloudflare_runtime.Untagged.encode
             Bulk_delete_response_prefix_delete_job_created_deprecated.jsont x
       | Other j -> j
@@ -427,6 +468,9 @@ module R2_put_object_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?etag ?key ?size ?storage_class ?uploaded ?version () =
+    { etag; key; size; storage_class; uploaded; version }
 end
 
 let list ~account_id ~bucket_name ?per_page ?prefix ?delimiter ?cursor

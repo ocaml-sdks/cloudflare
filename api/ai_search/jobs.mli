@@ -39,6 +39,18 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?end_reason:string ->
+    ?ended_at:string ->
+    id:string ->
+    ?last_seen_at:string ->
+    source:List_item_source.t ->
+    ?started_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create_account}. *)
@@ -47,6 +59,9 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?description:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create_account}. *)
@@ -63,7 +78,22 @@ module Create_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    ?end_reason:string ->
+    ?ended_at:string ->
+    id:string ->
+    ?last_seen_at:string ->
+    source:List_item_source.t ->
+    ?started_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result = Create_result
+(** Response of {!val-get_account}. *)
 
 (** Request body of {!val-cancel_account}. *)
 module Cancel_body : sig
@@ -71,7 +101,13 @@ module Cancel_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : action:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Cancel_result = Create_result
+(** Response of {!val-cancel_account}. *)
 
 (** Response of {!val-logs_account}. *)
 module Logs_item : sig
@@ -84,15 +120,30 @@ module Logs_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    created_at:float ->
+    id:int ->
+    message:string ->
+    message_type:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Get_result_2 = Create_result
+(** Response of {!val-get_account_2}. *)
+
+module Cancel_result_2 = Create_result
+(** Response of {!val-cancel_account_2}. *)
 
 (** {1 Operations}
 
     Each function describes a request; run it with a transport. *)
 
 val list_account :
-  id:string ->
   account_id:string ->
+  id:string ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -114,8 +165,8 @@ Deprecated: use /accounts/\{account_id\}/ai-search/namespaces/\{namespace\}/inst
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val create_account :
-  id:string ->
   account_id:string ->
+  id:string ->
   body:Create_body.t ->
   unit ->
   Create_result.t Cloudflare_runtime.op
@@ -136,11 +187,11 @@ Deprecated: use /accounts/\{account_id\}/ai-search/namespaces/\{namespace\}/inst
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val get_account :
+  account_id:string ->
   id:string ->
   job_id:string ->
-  account_id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result.t Cloudflare_runtime.op
 (** Get a Job Details.
 
 Retrieves details for a specific AI Search indexing job.
@@ -158,12 +209,12 @@ Deprecated: use /accounts/\{account_id\}/ai-search/namespaces/\{namespace\}/inst
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val cancel_account :
+  account_id:string ->
   id:string ->
   job_id:string ->
-  account_id:string ->
   body:Cancel_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Cancel_result.t Cloudflare_runtime.op
 (** Cancel an indexing job.
 
 Cancels an in-progress indexing job for an AI Search instance.
@@ -181,9 +232,9 @@ Deprecated: use /accounts/\{account_id\}/ai-search/namespaces/\{namespace\}/inst
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val logs_account :
+  account_id:string ->
   id:string ->
   job_id:string ->
-  account_id:string ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -205,9 +256,9 @@ Deprecated: use /accounts/\{account_id\}/ai-search/namespaces/\{namespace\}/inst
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val list_account_2 :
-  id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -222,14 +273,14 @@ Lists indexing jobs for an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val create_account_2 :
-  id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
   body:Create_body.t ->
   unit ->
   Create_result.t Cloudflare_runtime.op
@@ -243,17 +294,17 @@ Creates a new indexing job for an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val get_account_2 :
-  id:string ->
-  job_id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
+  job_id:string ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Get_result_2.t Cloudflare_runtime.op
 (** Get a Job Details.
 
 Retrieves details for a specific AI Search indexing job.
@@ -264,18 +315,18 @@ Retrieves details for a specific AI Search indexing job.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val cancel_account_2 :
-  id:string ->
-  job_id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
+  job_id:string ->
   body:Cancel_body.t ->
   unit ->
-  Create_result.t Cloudflare_runtime.op
+  Cancel_result_2.t Cloudflare_runtime.op
 (** Cancel an indexing job.
 
 Cancels an in-progress indexing job for an AI Search instance.
@@ -286,15 +337,15 @@ Cancels an in-progress indexing job for an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val logs_account_2 :
-  id:string ->
-  job_id:string ->
   account_id:string ->
   namespace:string ->
+  id:string ->
+  job_id:string ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -309,6 +360,6 @@ Lists log entries for an AI Search indexing job.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+@param namespace Namespace name.
 
-@param namespace Namespace name. *)
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)

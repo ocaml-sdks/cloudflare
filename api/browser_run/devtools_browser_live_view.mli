@@ -14,6 +14,9 @@ module Create_body_guardrails : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** UI mode: 'devtools' (Chrome DevTools), 'tab' (single tab view), 'full' (multi-tab browser) *)
@@ -49,6 +52,15 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?expires_in_ms:float ->
+    ?guardrails:Create_body_guardrails.t ->
+    ?mode:Create_body_mode.t ->
+    ?target_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Connection guardrails applied to this link *)
@@ -57,6 +69,9 @@ module Create_response_options_guardrails : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** UI mode for the live view *)
@@ -87,6 +102,13 @@ module Create_response_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?guardrails:Create_response_options_guardrails.t ->
+    mode:Create_response_options_mode.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
@@ -101,6 +123,15 @@ module Create_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    devtools_frontend_url:string ->
+    id:string ->
+    options:Create_response_options.t ->
+    web_socket_debugger_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

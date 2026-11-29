@@ -131,6 +131,23 @@ Example: [none]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?canonical_values:string list ->
+    case_exact:bool ->
+    description:string ->
+    multi_valued:bool ->
+    mutability:Scim_schema_attr_mutability.t ->
+    name:string ->
+    ?reference_types:string list ->
+    required:bool ->
+    returned:Scim_schema_attr_returned.t ->
+    ?sub_attributes:t list ->
+    type_:Scim_schema_attr_type.t ->
+    uniqueness:Scim_schema_attr_uniqueness.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for a SCIM Schema resource. *)
@@ -145,6 +162,9 @@ Example: [Schema]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?location:string -> ?resource_type:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A SCIM Schema resource (RFC 7643 Section 7). Defines the attributes of a SCIM resource type (e.g. User or Group). *)
@@ -172,6 +192,17 @@ Example: [User]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attributes:Scim_schema_attr.t list ->
+    ?description:string ->
+    id:string ->
+    ?meta:Scim_schema_meta.t ->
+    name:string ->
+    schemas:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** SCIM ListResponse envelope for Schema resources (RFC 7644 Section 4). *)
@@ -188,6 +219,16 @@ module Scim_schema_list_response : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    resources:Scim_schema.t list ->
+    ?items_per_page:int ->
+    schemas:string list ->
+    ?start_index:int ->
+    total_results:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

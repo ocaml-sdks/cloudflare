@@ -38,6 +38,16 @@ module Bgp_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.md5_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~customer_asn ?export_filter_id ?extra_prefixes ?import_filter_id
+      ?md5_key () =
+    {
+      customer_asn;
+      export_filter_id;
+      extra_prefixes;
+      import_filter_id;
+      md5_key;
+    }
 end
 
 module Bgp_status_with_state_state = struct
@@ -118,6 +128,19 @@ module Bgp_status_with_state = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bgp_state ?cf_speaker_ip ?cf_speaker_port ?customer_speaker_ip
+      ?customer_speaker_port ~state ~tcp_established ~updated_at () =
+    {
+      bgp_state;
+      cf_speaker_ip;
+      cf_speaker_port;
+      customer_speaker_ip;
+      customer_speaker_port;
+      state;
+      tcp_established;
+      updated_at;
+    }
 end
 
 module Tunnel_health_check_rate = struct
@@ -153,6 +176,8 @@ module Health_check_target = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saved)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?effective ?saved () = { effective; saved }
 end
 
 module Tunnel_health_check_target = struct
@@ -249,6 +274,9 @@ module Tunnel_health_check = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.direction)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled ?rate ?target ?type_ ?direction () =
+    { enabled; rate; target; type_; direction }
 end
 
 module Gre_tunnel = struct
@@ -350,6 +378,27 @@ module Gre_tunnel = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automatic_return_routing ?bgp ?bgp_status ~cloudflare_gre_endpoint
+      ?created_on ~customer_gre_endpoint ?description ?health_check ?(id = "")
+      ~interface_address ?interface_address6 ?modified_on ?mtu ~name ?ttl () =
+    {
+      automatic_return_routing;
+      bgp;
+      bgp_status;
+      cloudflare_gre_endpoint;
+      created_on;
+      customer_gre_endpoint;
+      description;
+      health_check;
+      id;
+      interface_address;
+      interface_address6;
+      modified_on;
+      mtu;
+      name;
+      ttl;
+    }
 end
 
 module List_result = struct
@@ -362,6 +411,8 @@ module List_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.gre_tunnels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?gre_tunnels () = { gre_tunnels }
 end
 
 module Create_gre_tunnel_request = struct
@@ -440,6 +491,23 @@ module Create_gre_tunnel_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automatic_return_routing ?bgp ~cloudflare_gre_endpoint
+      ~customer_gre_endpoint ?description ?health_check ~interface_address
+      ?interface_address6 ?mtu ~name ?ttl () =
+    {
+      automatic_return_routing;
+      bgp;
+      cloudflare_gre_endpoint;
+      customer_gre_endpoint;
+      description;
+      health_check;
+      interface_address;
+      interface_address6;
+      mtu;
+      name;
+      ttl;
+    }
 end
 
 module Bulk_update_result = struct
@@ -459,6 +527,9 @@ module Bulk_update_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_gre_tunnels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified ?modified_gre_tunnels () =
+    { modified; modified_gre_tunnels }
 end
 
 module Get_result = struct
@@ -470,6 +541,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.gre_tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?gre_tunnel () = { gre_tunnel }
 end
 
 module Gre_tunnel_update_request = struct
@@ -542,6 +615,22 @@ module Gre_tunnel_update_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?automatic_return_routing ~cloudflare_gre_endpoint
+      ~customer_gre_endpoint ?description ?health_check ~interface_address
+      ?interface_address6 ?mtu ~name ?ttl () =
+    {
+      automatic_return_routing;
+      cloudflare_gre_endpoint;
+      customer_gre_endpoint;
+      description;
+      health_check;
+      interface_address;
+      interface_address6;
+      mtu;
+      name;
+      ttl;
+    }
 end
 
 module Update_result = struct
@@ -557,6 +646,8 @@ module Update_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_gre_tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?modified ?modified_gre_tunnel () = { modified; modified_gre_tunnel }
 end
 
 module Delete_result = struct
@@ -572,6 +663,8 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_gre_tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?deleted ?deleted_gre_tunnel () = { deleted; deleted_gre_tunnel }
 end
 
 let list ~account_id ?x_magic_new_hc_target () =
@@ -636,7 +729,7 @@ let bulk_update ~account_id ?x_magic_new_hc_target ~body () =
          (Cloudflare_runtime.result_jsont Bulk_update_result.jsont))
     ()
 
-let get ~gre_tunnel_id ~account_id ?x_magic_new_hc_target () =
+let get ~account_id ~gre_tunnel_id ?x_magic_new_hc_target () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -657,7 +750,7 @@ let get ~gre_tunnel_id ~account_id ?x_magic_new_hc_target () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~gre_tunnel_id ~account_id ?x_magic_new_hc_target ~body () =
+let update ~account_id ~gre_tunnel_id ?x_magic_new_hc_target ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -679,7 +772,7 @@ let update ~gre_tunnel_id ~account_id ?x_magic_new_hc_target ~body () =
          (Cloudflare_runtime.result_jsont Update_result.jsont))
     ()
 
-let delete ~gre_tunnel_id ~account_id ?x_magic_new_hc_target () =
+let delete ~account_id ~gre_tunnel_id ?x_magic_new_hc_target () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""

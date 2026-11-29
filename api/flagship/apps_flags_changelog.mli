@@ -67,6 +67,14 @@ module Base_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    attribute:string ->
+    operator:Base_condition_operator.t ->
+    value:Json_value.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [logical_operator] member of {!Logical_condition4.t}. *)
@@ -95,6 +103,13 @@ module Logical_condition4 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Base_condition.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Logical_condition3.t}. *)
@@ -117,6 +132,13 @@ module Logical_condition3 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Condition4.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Logical_condition2.t}. *)
@@ -139,6 +161,13 @@ module Logical_condition2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Condition3.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Logical_condition1.t}. *)
@@ -161,6 +190,13 @@ module Logical_condition1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Condition2.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [clauses] member of {!Logical_condition.t}. *)
@@ -183,6 +219,13 @@ module Logical_condition : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    clauses:Condition1.t list ->
+    logical_operator:Logical_condition4_logical_operator.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [conditions] member of {!Rule.t}. *)
@@ -207,6 +250,9 @@ module Rule_rollout : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?attribute:string -> percentage:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [rules] member of {!Flag.t}. *)
@@ -223,6 +269,15 @@ module Rule : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    conditions:Condition.t list ->
+    priority:int ->
+    ?rollout:Rule_rollout.t ->
+    serve_variation:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Server-inferred value type shared by all of the flag's variations. *)
@@ -269,6 +324,21 @@ module Flag : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default_variation:string ->
+    ?description:string ->
+    enabled:bool ->
+    key:string ->
+    ?metadata:Flag_metadata_value.t Cloudflare_runtime.String_map.t ->
+    rules:Rule.t list ->
+    type_:Flag_type.t ->
+    ?updated_at:string ->
+    ?updated_by:string ->
+    variations:Json_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [diff] member of {!Changelog_entry_Update.t}. *)
@@ -277,6 +347,9 @@ module Changelog_entry_Update_diff_value : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?from:Json_value.t -> ?to_:Json_value.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Changelog_entry_Update : sig
@@ -286,6 +359,12 @@ module Changelog_entry_Update : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    diff:Changelog_entry_Update_diff_value.t Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [event = \"update\"] in {!Changelog_entry.t}."]
@@ -308,6 +387,9 @@ module Changelog_entry : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : after:Flag.t -> flag_key:string -> event:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

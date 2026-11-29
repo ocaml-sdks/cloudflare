@@ -12,6 +12,8 @@ module Manifest_value = struct
     |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hash ~size () = { hash; size }
 end
 
 module Create_assets_upload_session_object = struct
@@ -26,6 +28,8 @@ module Create_assets_upload_session_object = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.manifest)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~manifest () = { manifest }
 end
 
 module Create_session_result = struct
@@ -42,6 +46,8 @@ module Create_session_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jwt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?buckets ?jwt () = { buckets; jwt }
 end
 
 let create_session ~account_id ~dispatch_namespace ~script_name ~body () =

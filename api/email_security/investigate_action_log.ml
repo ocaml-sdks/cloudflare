@@ -71,6 +71,17 @@ module Action_entry_properties = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.submission_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?folder ?requested_by ?requested_disposition ?service ?submission_id
+      ?submission_type () =
+    {
+      folder;
+      requested_by;
+      requested_disposition;
+      service;
+      submission_id;
+      submission_type;
+    }
 end
 
 module Action_entry = struct
@@ -106,6 +117,10 @@ module Action_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?completed_at ~operation ?properties ?started_at ?status ?success ()
+      =
+    { completed_at; operation; properties; started_at; status; success }
 end
 
 let list ~account_id ~investigate_id ?page ?per_page () =

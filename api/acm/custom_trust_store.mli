@@ -68,6 +68,19 @@ Example: [2014-01-01T05:20:00Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    certificate:string ->
+    ?expires_on:string ->
+    ?id:string ->
+    ?issuer:string ->
+    ?signature:string ->
+    status:Status_7.t ->
+    ?updated_at:string ->
+    ?uploaded_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -81,6 +94,9 @@ Example: [-----BEGIN CERTIFICATE----- MIIDdjCCAl6gAwIBAgIJAPnMg0Fs+/B0MA0GCSqGSI
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : certificate:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -94,6 +110,9 @@ Example: [2458ce5a-0c35-4c7f-82c7-8e9487d3ff60]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -146,8 +165,8 @@ Upload a root CA certificate to the Custom Origin Trust Store for a Zone. Only r
 @param zone_id Identifier. *)
 
 val get :
-  custom_origin_trust_store_id:string ->
   zone_id:string ->
+  custom_origin_trust_store_id:string ->
   unit ->
   Custom_trust_store.t Cloudflare_runtime.op
 (** Custom Origin Trust Store Details.
@@ -160,13 +179,13 @@ Retrieves details about a specific root CA certificate in the custom origin trus
 
 {b Plans:} business, enterprise, free, pro.
 
-@param custom_origin_trust_store_id Certificate identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param custom_origin_trust_store_id Certificate identifier tag. *)
 
 val delete :
-  custom_origin_trust_store_id:string ->
   zone_id:string ->
+  custom_origin_trust_store_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Custom Origin Trust Store.
@@ -179,6 +198,6 @@ Removes a root CA certificate from the custom origin trust store. Origins using 
 
 {b Plans:} business, enterprise, free, pro.
 
-@param custom_origin_trust_store_id Certificate identifier tag.
+@param zone_id Identifier.
 
-@param zone_id Identifier. *)
+@param custom_origin_trust_store_id Certificate identifier tag. *)

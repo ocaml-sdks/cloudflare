@@ -14,6 +14,9 @@ module Get_result_by_month_value_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?disposition:string -> ?total:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -27,6 +30,13 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?by_month:
+      Get_result_by_month_value_item.t list Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

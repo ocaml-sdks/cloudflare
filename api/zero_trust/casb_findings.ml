@@ -130,6 +130,8 @@ module Finding_type_category = struct
     |> Jsont.Object.mem "type" Finding_category_type_enum.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~observation ~product ~type_ () = { observation; product; type_ }
 end
 
 module Finding_type_origin = struct
@@ -201,6 +203,10 @@ module Finding_remediation = struct
     |> Jsont.Object.mem "threat" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.threat)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(frameworks = []) ~guide ?(id = "") ~impact ?(locale = "") ~threat
+      () =
+    { frameworks; guide; id; impact; locale; threat }
 end
 
 module Finding_type = struct
@@ -318,6 +324,31 @@ module Finding_type = struct
     |> Jsont.Object.mem "remediation" (Jsont.option Finding_remediation.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.remediation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?applies_to_all_integrations ?asset_class ?asset_vendor ~category
+      ?created_at ?description ?expression ?(id = "") ?integration_ids
+      ?match_count ~name ?origin ?quarantined ~severity ?updated_at
+      ?(vendor = "") ?version ?remediation () =
+    {
+      applies_to_all_integrations;
+      asset_class;
+      asset_vendor;
+      category;
+      created_at;
+      description;
+      expression;
+      id;
+      integration_ids;
+      match_count;
+      name;
+      origin;
+      quarantined;
+      severity;
+      updated_at;
+      vendor;
+      version;
+      remediation;
+    }
 end
 
 module Credential_health_status_enum = struct
@@ -386,6 +417,10 @@ module Integration_policy = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?client_id ?compliance_level ?dlp_enabled ?id ?link ?name
+      ?permissions () =
+    { client_id; compliance_level; dlp_enabled; id; link; name; permissions }
 end
 
 module Vendor = struct
@@ -445,6 +480,19 @@ module Vendor = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.zt_enrollments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~display_name ~id ~logo ~name ?policies ~static_logo
+      ~zt_enrollments () =
+    {
+      description;
+      display_name;
+      id;
+      logo;
+      name;
+      policies;
+      static_logo;
+      zt_enrollments;
+    }
 end
 
 module Zero_trust_product = struct
@@ -472,6 +520,9 @@ module Zero_trust_product = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?display_name ?enabled ?id () =
+    { description; display_name; enabled; id }
 end
 
 module Integration_summary = struct
@@ -571,6 +622,28 @@ module Integration_summary = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.zt_enrollments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(created = "") ?credential_health_status ?credentials_expiry ?id
+      ?is_paused ?(last_hydrated = "") ~name ?(permissions = []) ~policy
+      ?(status = "") ?(updated = "") ?(upgradable = false) ?upgrade_dismissed
+      ~vendor ?(zt_enrollments = []) () =
+    {
+      created;
+      credential_health_status;
+      credentials_expiry;
+      id;
+      is_paused;
+      last_hydrated;
+      name;
+      permissions;
+      policy;
+      status;
+      updated;
+      upgradable;
+      upgrade_dismissed;
+      vendor;
+      zt_enrollments;
+    }
 end
 
 module Severity_enum = struct
@@ -606,6 +679,8 @@ module Finding_severity_override = struct
     |> Jsont.Object.mem "severity" Severity_enum.jsont ~enc:(fun (r : t) ->
         r.severity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~created_by ~severity () = { created_by; severity }
 end
 
 module Finding = struct
@@ -669,6 +744,21 @@ module Finding = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.severity_override)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?(active_count = 0) ?(archived_count = 0) ~finding ?(id = "")
+      ?(ignored = false) ?(instance_count = 0) ~integration
+      ?(latest_affliction_date = "") ?severity_override () =
+    {
+      active_count;
+      archived_count;
+      finding;
+      id;
+      ignored;
+      instance_count;
+      integration;
+      latest_affliction_date;
+      severity_override;
+    }
 end
 
 module List_direction = struct
@@ -897,6 +987,8 @@ module Finding_export_order_filter_request = struct
     |> Jsont.Object.mem "name" Finding_export_order_filter_request_name.jsont
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~direction ~name () = { direction; name }
 end
 
 module Finding_export_filter_request_product = struct
@@ -1001,6 +1093,20 @@ module Finding_export_filter_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vendors)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?ignored ?integration_id ?max_affliction_date ?min_affliction_date
+      ?orders ?product ?search ?severities ?vendors () =
+    {
+      ignored;
+      integration_id;
+      max_affliction_date;
+      min_affliction_date;
+      orders;
+      product;
+      search;
+      severities;
+      vendors;
+    }
 end
 
 module Status_enum = struct
@@ -1105,6 +1211,10 @@ module Export_job = struct
     |> Jsont.Object.mem "user_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?download_url ?errors ?file_name ?file_path ~id ~status ~type_
+      ~user_id () =
+    { download_url; errors; file_name; file_path; id; status; type_; user_id }
 end
 
 module Finding_bulk_action_request = struct
@@ -1118,6 +1228,8 @@ module Finding_bulk_action_request = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.checks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~checks () = { checks }
 end
 
 module Tune_finding_severity_request = struct
@@ -1129,6 +1241,8 @@ module Tune_finding_severity_request = struct
     |> Jsont.Object.mem "new_severity" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.new_severity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~new_severity () = { new_severity }
 end
 
 let list ~account_id ?cursor ?direction ?ignored ?integration_id

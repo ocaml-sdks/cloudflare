@@ -48,6 +48,18 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?code:string ->
+    geo_id:string ->
+    latitude:string ->
+    ?locale:string ->
+    longitude:string ->
+    name:string ->
+    type_:List_result_geolocations_item_parent_parent_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [parent] member of {!List_result_geolocations_item.t}. *)
@@ -73,6 +85,19 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?code:string ->
+    geo_id:string ->
+    latitude:string ->
+    ?locale:string ->
+    longitude:string ->
+    name:string ->
+    parent:List_result_geolocations_item_parent_parent.t ->
+    type_:List_result_geolocations_item_parent_parent_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [geolocations] member of {!List_result.t}. *)
@@ -98,6 +123,19 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?code:string ->
+    geo_id:string ->
+    latitude:string ->
+    ?locale:string ->
+    longitude:string ->
+    name:string ->
+    parent:List_result_geolocations_item_parent.t ->
+    type_:List_result_geolocations_item_parent_parent_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -106,6 +144,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : geolocations:List_result_geolocations_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Format in which results will be returned. *)
@@ -148,6 +189,19 @@ Example: [10]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?code:string ->
+    geo_id:string ->
+    latitude:string ->
+    ?locale:string ->
+    longitude:string ->
+    name:string ->
+    parent:List_result_geolocations_item_parent.t ->
+    type_:List_result_geolocations_item_parent_parent_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -156,6 +210,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : geolocation:Get_result_geolocation.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

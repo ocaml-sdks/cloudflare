@@ -72,6 +72,9 @@ module Request_init_cf_properties_vary_header : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : action:Request_init_cf_properties_vary_action.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Vary behavior for the [accept] request header. *)
@@ -88,6 +91,13 @@ module Request_init_cf_properties_vary_accept_header : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Request_init_cf_properties_vary_action.t ->
+    ?media_types:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Vary behavior for the [accept-language] request header. *)
@@ -102,6 +112,13 @@ module Request_init_cf_properties_vary_accept_language_header : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    action:Request_init_cf_properties_vary_action.t ->
+    ?languages:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Lowercase request header names and their Vary behavior.
@@ -119,6 +136,13 @@ module Request_init_cf_properties_vary_headers : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?accept:Request_init_cf_properties_vary_accept_header.t ->
+    ?accept_language:Request_init_cf_properties_vary_accept_language_header.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Configuration for Workers Standard Vary support. *)
@@ -137,6 +161,13 @@ module Request_init_cf_properties_vary : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    default:Request_init_cf_properties_vary_header.t ->
+    ?headers:Request_init_cf_properties_vary_headers.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Request_init_cf_properties_grpc_web : sig
@@ -189,6 +220,14 @@ module Basic_image_transformations_gravity_coordinates : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?x:float ->
+    ?y:float ->
+    ?mode:Basic_image_transformations_gravity_coordinates_mode.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Request_init_cf_properties_image_gravity_2 : sig
@@ -284,7 +323,7 @@ module Request_init_cf_properties_image_fit : sig
   (** JSON codec. *)
 end
 
-module Request_init_cf_properties_image_trim_1_border_2 : sig
+module Request_init_cf_properties_image_trim_with_top_border_with_color : sig
   type t = {
     color : string option;
     tolerance : float option;
@@ -293,20 +332,23 @@ module Request_init_cf_properties_image_trim_1_border_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?color:string -> ?tolerance:float -> ?keep:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
-module Request_init_cf_properties_image_trim_1_border : sig
+module Request_init_cf_properties_image_trim_with_top_border : sig
   type t =
     | Bool of bool
-    | Request_init_cf_properties_image_trim_1_border_2 of
-        Request_init_cf_properties_image_trim_1_border_2.t
+    | With_color of
+        Request_init_cf_properties_image_trim_with_top_border_with_color.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-module Request_init_cf_properties_image_trim_1 : sig
+module Request_init_cf_properties_image_trim_with_top : sig
   type t = {
     top : float option;
     bottom : float option;
@@ -314,11 +356,23 @@ module Request_init_cf_properties_image_trim_1 : sig
     right : float option;
     width : float option;
     height : float option;
-    border : Request_init_cf_properties_image_trim_1_border.t option;
+    border : Request_init_cf_properties_image_trim_with_top_border.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?top:float ->
+    ?bottom:float ->
+    ?left:float ->
+    ?right:float ->
+    ?width:float ->
+    ?height:float ->
+    ?border:Request_init_cf_properties_image_trim_with_top_border.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Allows you to trim your image. Takes dpr into account and is performed
@@ -344,8 +398,7 @@ end
     } *)
 module Request_init_cf_properties_image_trim : sig
   type t =
-    | Request_init_cf_properties_image_trim_1 of
-        Request_init_cf_properties_image_trim_1.t
+    | With_top of Request_init_cf_properties_image_trim_with_top.t
     | String of string
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -373,7 +426,7 @@ module Request_init_cf_properties_image_flip : sig
   (** JSON codec. *)
 end
 
-module Request_init_cf_properties_image_border_1 : sig
+module Request_init_cf_properties_image_border_with_top : sig
   type t = {
     color : string;
     top : float;
@@ -384,13 +437,26 @@ module Request_init_cf_properties_image_border_1 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    color:string ->
+    top:float ->
+    right:float ->
+    bottom:float ->
+    left:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-module Request_init_cf_properties_image_border_2 : sig
+module Request_init_cf_properties_image_border_with_width : sig
   type t = { color : string; width : float }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : color:string -> width:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Adds a border around the image. The border is added after resizing. Border
@@ -398,10 +464,8 @@ end
     width property, or individually for each side. *)
 module Request_init_cf_properties_image_border : sig
   type t =
-    | Request_init_cf_properties_image_border_1 of
-        Request_init_cf_properties_image_border_1.t
-    | Request_init_cf_properties_image_border_2 of
-        Request_init_cf_properties_image_border_2.t
+    | With_top of Request_init_cf_properties_image_border_with_top.t
+    | With_width of Request_init_cf_properties_image_border_with_width.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -752,6 +816,38 @@ module Request_init_cf_properties_image_draw : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?width:float ->
+    ?height:float ->
+    ?gravity:Request_init_cf_properties_image_gravity.t ->
+    ?zoom:float ->
+    ?fit:Request_init_cf_properties_image_fit.t ->
+    ?trim:Request_init_cf_properties_image_trim.t ->
+    ?background:string ->
+    ?flip:Request_init_cf_properties_image_flip.t ->
+    ?rotate:float ->
+    ?sharpen:float ->
+    ?blur:float ->
+    ?contrast:float ->
+    ?brightness:float ->
+    ?gamma:float ->
+    ?saturation:float ->
+    ?dpr:float ->
+    ?border:Request_init_cf_properties_image_border.t ->
+    ?segment:string ->
+    ?upscale:Request_init_cf_properties_image_upscale.t ->
+    url:string ->
+    ?opacity:float ->
+    ?repeat:Request_init_cf_properties_image_draw_repeat.t ->
+    ?composite:Request_init_cf_properties_image_draw_composite.t ->
+    ?top:float ->
+    ?left:float ->
+    ?bottom:float ->
+    ?right:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Request_init_cf_properties_image : sig
@@ -945,6 +1041,37 @@ module Request_init_cf_properties_image : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?width:float ->
+    ?height:float ->
+    ?gravity:Request_init_cf_properties_image_gravity.t ->
+    ?zoom:float ->
+    ?fit:Request_init_cf_properties_image_fit.t ->
+    ?trim:Request_init_cf_properties_image_trim.t ->
+    ?background:string ->
+    ?flip:Request_init_cf_properties_image_flip.t ->
+    ?rotate:float ->
+    ?sharpen:float ->
+    ?blur:float ->
+    ?contrast:float ->
+    ?brightness:float ->
+    ?gamma:float ->
+    ?saturation:float ->
+    ?dpr:float ->
+    ?border:Request_init_cf_properties_image_border.t ->
+    ?segment:string ->
+    ?upscale:Request_init_cf_properties_image_upscale.t ->
+    ?quality:Request_init_cf_properties_image_quality.t ->
+    ?format:Request_init_cf_properties_image_format.t ->
+    ?anim:bool ->
+    ?metadata:Request_init_cf_properties_image_metadata.t ->
+    ?draw:Request_init_cf_properties_image_draw.t list ->
+    ?origin_auth:string ->
+    ?compression:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Request_init_cf_properties_image_minify : sig
@@ -952,6 +1079,9 @@ module Request_init_cf_properties_image_minify : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?javascript:bool -> ?css:bool -> ?html:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Request_init_cf_properties_polish : sig
@@ -979,6 +1109,9 @@ module Request_init_cf_properties_r2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?bucket_colo_id:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** In addition to the properties you can set in the RequestInit dict that you
@@ -1085,6 +1218,34 @@ module Request_init_cf_properties : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?cache_everything:bool ->
+    ?cache_key:string ->
+    ?cache_tags:string list ->
+    ?cache_ttl:float ->
+    ?cache_ttl_by_status:float Cloudflare_runtime.String_map.t ->
+    ?origin_range_requests:Request_init_cf_properties_origin_range_requests.t ->
+    ?vary:Request_init_cf_properties_vary.t ->
+    ?cache_control:string ->
+    ?cache_reserve_eligible:bool ->
+    ?respect_strong_etag:bool ->
+    ?strip_etags:bool ->
+    ?strip_last_modified:bool ->
+    ?cache_deception_armor:bool ->
+    ?cache_reserve_minimum_file_size:float ->
+    ?scrape_shield:bool ->
+    ?apps:bool ->
+    ?grpc_web:Request_init_cf_properties_grpc_web.t ->
+    ?image:Request_init_cf_properties_image.t ->
+    ?minify:Request_init_cf_properties_image_minify.t ->
+    ?mirage:bool ->
+    ?polish:Request_init_cf_properties_polish.t ->
+    ?r2:Request_init_cf_properties_r2.t ->
+    ?resolve_override:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata about the request's TLS handshake *)
@@ -1110,10 +1271,19 @@ module Incoming_request_cf_properties_exported_authenticator_metadata : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    client_handshake:string ->
+    server_handshake:string ->
+    client_finished:string ->
+    server_finished:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Results of Cloudflare's Bot Management analysis *)
-module Fetch_init_cf_2_bot_management : sig
+module Fetch_init_cf_with_colo_bot_management : sig
   type t = {
     score : float;
         (** Cloudflare’s
@@ -1147,6 +1317,17 @@ module Fetch_init_cf_2_bot_management : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    score:float ->
+    verified_bot:bool ->
+    corporate_proxy:bool ->
+    static_resource:bool ->
+    detection_ids:float list ->
+    ja3_hash:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The 2-letter continent codes Cloudflare uses *)
@@ -1289,6 +1470,31 @@ module Incoming_request_cf_properties_tls_client_auth : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cert_verified:Incoming_request_cf_properties_tls_client_auth_cert_verified.t ->
+    cert_revoked:Incoming_request_cf_properties_tls_client_auth_cert_revoked.t ->
+    cert_issuer_dn:string ->
+    cert_subject_dn:string ->
+    cert_issuer_dnrfc2253:string ->
+    cert_subject_dnrfc2253:string ->
+    cert_issuer_dn_legacy:string ->
+    cert_subject_dn_legacy:string ->
+    cert_serial:string ->
+    cert_issuer_serial:string ->
+    cert_ski:string ->
+    cert_issuer_ski:string ->
+    cert_fingerprint_sha1:string ->
+    cert_fingerprint_sha256:string ->
+    cert_not_before:string ->
+    cert_not_after:string ->
+    cert_rfc9440:string ->
+    cert_rfc9440_too_large:bool ->
+    cert_chain_rfc9440:string ->
+    cert_chain_rfc9440_too_large:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Placeholder values for TLS Client Authorization *)
@@ -1318,9 +1524,34 @@ module Incoming_request_cf_properties_tls_client_auth_placeholder : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    cert_verified:string ->
+    cert_revoked:string ->
+    cert_issuer_dn:string ->
+    cert_subject_dn:string ->
+    cert_issuer_dnrfc2253:string ->
+    cert_subject_dnrfc2253:string ->
+    cert_issuer_dn_legacy:string ->
+    cert_subject_dn_legacy:string ->
+    cert_serial:string ->
+    cert_issuer_serial:string ->
+    cert_ski:string ->
+    cert_issuer_ski:string ->
+    cert_fingerprint_sha1:string ->
+    cert_fingerprint_sha256:string ->
+    cert_not_before:string ->
+    cert_not_after:string ->
+    cert_rfc9440:string ->
+    cert_rfc9440_too_large:bool ->
+    cert_chain_rfc9440:string ->
+    cert_chain_rfc9440_too_large:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
-module Fetch_init_cf_2_tls_client_auth : sig
+module Fetch_init_cf_with_colo_tls_client_auth : sig
   type case =
     | M1 of Incoming_request_cf_properties_tls_client_auth.t
     | M0 of Incoming_request_cf_properties_tls_client_auth_placeholder.t
@@ -1335,6 +1566,9 @@ module Fetch_init_cf_2_tls_client_auth : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : cert_presented:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Information about the client certificate presented to Cloudflare.\n\n\
@@ -1346,7 +1580,7 @@ end
    The property [certPresented] will be set to [\"1\"] when the object is \
    populated (i.e. the above conditions were met)."]
 
-module Fetch_init_cf_2 : sig
+module Fetch_init_cf_with_colo : sig
   type t = {
     asn : float option;
         (** {{:https://www.iana.org/assignments/as-numbers/as-numbers.xhtml}
@@ -1395,7 +1629,7 @@ module Fetch_init_cf_2 : sig
 
             If the incoming request was served over plaintext (without TLS) this
             field is undefined. *)
-    bot_management : Fetch_init_cf_2_bot_management.t;
+    bot_management : Fetch_init_cf_with_colo_bot_management.t;
         (** Results of Cloudflare's Bot Management analysis *)
     client_trust_score : float;  (** Duplicate of [botManagement.score]. *)
     host_metadata : Jsont.json option;
@@ -1436,7 +1670,7 @@ module Fetch_init_cf_2 : sig
         (** If known, the ISO 3166-2 code for the first-level region associated
             with the IP address of the incoming request *)
     metro_code : string option;  (** Metro code (DMA) of the incoming request *)
-    tls_client_auth : Fetch_init_cf_2_tls_client_auth.t;
+    tls_client_auth : Fetch_init_cf_with_colo_tls_client_auth.t;
         [@ocaml.doc
           "Information about the client certificate presented to Cloudflare.\n\n\
            This is populated when the incoming request is served over TLS \
@@ -1451,6 +1685,38 @@ module Fetch_init_cf_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?asn:float ->
+    ?as_organization:string ->
+    ?client_accept_encoding:string ->
+    ?client_tcp_rtt:float ->
+    colo:string ->
+    edge_request_keep_alive_status:float ->
+    http_protocol:string ->
+    request_priority:string ->
+    tls_version:string ->
+    tls_cipher:string ->
+    ?tls_exported_authenticator:
+      Incoming_request_cf_properties_exported_authenticator_metadata.t ->
+    bot_management:Fetch_init_cf_with_colo_bot_management.t ->
+    client_trust_score:float ->
+    ?host_metadata:Jsont.json ->
+    ?country:string ->
+    ?is_eu_country:string ->
+    ?continent:Continent_code.t ->
+    ?city:string ->
+    ?postal_code:string ->
+    ?latitude:string ->
+    ?longitude:string ->
+    ?timezone:string ->
+    ?region:string ->
+    ?region_code:string ->
+    ?metro_code:string ->
+    tls_client_auth:Fetch_init_cf_with_colo_tls_client_auth.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Fetch_init_cf : sig
@@ -1463,7 +1729,7 @@ module Fetch_init_cf : sig
 
             Note: Currently, these properties cannot be tested in the
             playground. *)
-    | Fetch_init_cf_2 of Fetch_init_cf_2.t
+    | With_colo of Fetch_init_cf_with_colo.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -1518,6 +1784,21 @@ module Fetch_init : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?method_:string ->
+    ?headers:Jsont.json ->
+    ?body:Jsont.json ->
+    ?redirect:string ->
+    ?fetcher:Jsont.json ->
+    ?cf:Fetch_init_cf.t ->
+    ?cache:Fetch_init_cache.t ->
+    ?integrity:string ->
+    ?signal:Jsont.json ->
+    ?encode_response_body:Fetch_init_encode_response_body.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Screenshot_options_add_script_tag_item : sig
@@ -1530,6 +1811,10 @@ module Screenshot_options_add_script_tag_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?content:string -> ?url:string -> ?type_:string -> ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Screenshot_options_add_style_tag_item : sig
@@ -1537,6 +1822,9 @@ module Screenshot_options_add_style_tag_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?content:string -> ?url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Provide credentials for HTTP authentication. *)
@@ -1545,6 +1833,9 @@ module Screenshot_options_authenticate : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : username:string -> password:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Screenshot_options_cookies_item_same_site : sig
@@ -1618,6 +1909,25 @@ module Screenshot_options_cookies_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    value:string ->
+    ?url:string ->
+    ?domain:string ->
+    ?path:string ->
+    ?secure:bool ->
+    ?http_only:bool ->
+    ?same_site:Screenshot_options_cookies_item_same_site.t ->
+    ?expires:float ->
+    ?priority:Screenshot_options_cookies_item_priority.t ->
+    ?same_party:bool ->
+    ?source_scheme:Screenshot_options_cookies_item_source_scheme.t ->
+    ?source_port:float ->
+    ?partition_key:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Lifecycle_event : sig
@@ -1662,6 +1972,15 @@ module Screenshot_options_goto_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?timeout:float ->
+    ?wait_until:Screenshot_options_goto_options_wait_until.t ->
+    ?referer:string ->
+    ?referrer_policy:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Resource_type : sig
@@ -1709,6 +2028,17 @@ module Screenshot_options_viewport : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    width:float ->
+    height:float ->
+    ?device_scale_factor:float ->
+    ?is_mobile:bool ->
+    ?is_landscape:bool ->
+    ?has_touch:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Wait for a CSS selector to appear in the page before proceeding. *)
@@ -1722,6 +2052,15 @@ module Screenshot_options_wait_for_selector : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    selector:string ->
+    ?hidden:bool ->
+    ?visible:bool ->
+    ?timeout:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Puppeteer_screenshot_options_type : sig
@@ -1768,6 +2107,16 @@ module Puppeteer_screenshot_options_clip : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    x:float ->
+    y:float ->
+    width:float ->
+    height:float ->
+    ?scale:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Puppeteer_screenshot_options : sig
@@ -1785,6 +2134,20 @@ module Puppeteer_screenshot_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?type_:Puppeteer_screenshot_options_type.t ->
+    ?encoding:Puppeteer_screenshot_options_encoding.t ->
+    ?quality:float ->
+    ?full_page:bool ->
+    ?clip:Puppeteer_screenshot_options_clip.t ->
+    ?omit_background:bool ->
+    ?optimize_for_speed:bool ->
+    ?capture_beyond_viewport:bool ->
+    ?from_surface:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Screenshot_options : sig
@@ -1850,6 +2213,36 @@ module Screenshot_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?add_script_tag:Screenshot_options_add_script_tag_item.t list ->
+    ?add_style_tag:Screenshot_options_add_style_tag_item.t list ->
+    ?authenticate:Screenshot_options_authenticate.t ->
+    ?cookies:Screenshot_options_cookies_item.t list ->
+    ?emulate_media_type:string ->
+    ?goto_options:Screenshot_options_goto_options.t ->
+    ?reject_request_pattern:string list ->
+    ?allow_request_pattern:string list ->
+    ?reject_resource_types:Resource_type.t list ->
+    ?allow_resource_types:Resource_type.t list ->
+    ?set_extra_http_headers:string Cloudflare_runtime.String_map.t ->
+    ?set_java_script_enabled:bool ->
+    ?user_agent:string ->
+    ?viewport:Screenshot_options_viewport.t ->
+    ?wait_for_selector:Screenshot_options_wait_for_selector.t ->
+    ?wait_for_timeout:float ->
+    ?best_attempt:bool ->
+    ?action_timeout:float ->
+    ?cache_ttl:float ->
+    ?browser:string ->
+    ?url:string ->
+    ?html:string ->
+    ?selector:string ->
+    ?scroll_page:bool ->
+    ?screenshot_options:Puppeteer_screenshot_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Pdf_options_pdf_options_format : sig
@@ -1897,6 +2290,15 @@ module Pdf_options_pdf_options_margin : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?top:Pdf_options_pdf_options_width.t ->
+    ?right:Pdf_options_pdf_options_width.t ->
+    ?bottom:Pdf_options_pdf_options_width.t ->
+    ?left:Pdf_options_pdf_options_width.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Pdf_options_pdf_options : sig
@@ -1921,6 +2323,27 @@ module Pdf_options_pdf_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?scale:float ->
+    ?display_header_footer:bool ->
+    ?header_template:string ->
+    ?footer_template:string ->
+    ?print_background:bool ->
+    ?landscape:bool ->
+    ?page_ranges:string ->
+    ?format:Pdf_options_pdf_options_format.t ->
+    ?width:Pdf_options_pdf_options_width.t ->
+    ?height:Pdf_options_pdf_options_width.t ->
+    ?prefer_css_page_size:bool ->
+    ?margin:Pdf_options_pdf_options_margin.t ->
+    ?omit_background:bool ->
+    ?tagged:bool ->
+    ?outline:bool ->
+    ?timeout:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Pdf_options : sig
@@ -1983,6 +2406,34 @@ module Pdf_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?add_script_tag:Screenshot_options_add_script_tag_item.t list ->
+    ?add_style_tag:Screenshot_options_add_style_tag_item.t list ->
+    ?authenticate:Screenshot_options_authenticate.t ->
+    ?cookies:Screenshot_options_cookies_item.t list ->
+    ?emulate_media_type:string ->
+    ?goto_options:Screenshot_options_goto_options.t ->
+    ?reject_request_pattern:string list ->
+    ?allow_request_pattern:string list ->
+    ?reject_resource_types:Resource_type.t list ->
+    ?allow_resource_types:Resource_type.t list ->
+    ?set_extra_http_headers:string Cloudflare_runtime.String_map.t ->
+    ?set_java_script_enabled:bool ->
+    ?user_agent:string ->
+    ?viewport:Screenshot_options_viewport.t ->
+    ?wait_for_selector:Screenshot_options_wait_for_selector.t ->
+    ?wait_for_timeout:float ->
+    ?best_attempt:bool ->
+    ?action_timeout:float ->
+    ?cache_ttl:float ->
+    ?browser:string ->
+    ?url:string ->
+    ?html:string ->
+    ?pdf_options:Pdf_options_pdf_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Common options shared by all quick actions. Exactly one of [url] or [html]
@@ -2046,6 +2497,33 @@ module Content_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?add_script_tag:Screenshot_options_add_script_tag_item.t list ->
+    ?add_style_tag:Screenshot_options_add_style_tag_item.t list ->
+    ?authenticate:Screenshot_options_authenticate.t ->
+    ?cookies:Screenshot_options_cookies_item.t list ->
+    ?emulate_media_type:string ->
+    ?goto_options:Screenshot_options_goto_options.t ->
+    ?reject_request_pattern:string list ->
+    ?allow_request_pattern:string list ->
+    ?reject_resource_types:Resource_type.t list ->
+    ?allow_resource_types:Resource_type.t list ->
+    ?set_extra_http_headers:string Cloudflare_runtime.String_map.t ->
+    ?set_java_script_enabled:bool ->
+    ?user_agent:string ->
+    ?viewport:Screenshot_options_viewport.t ->
+    ?wait_for_selector:Screenshot_options_wait_for_selector.t ->
+    ?wait_for_timeout:float ->
+    ?best_attempt:bool ->
+    ?action_timeout:float ->
+    ?cache_ttl:float ->
+    ?browser:string ->
+    ?url:string ->
+    ?html:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Scrape_options_elements_item : sig
@@ -2053,6 +2531,9 @@ module Scrape_options_elements_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : selector:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Scrape_options : sig
@@ -2116,6 +2597,34 @@ module Scrape_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?add_script_tag:Screenshot_options_add_script_tag_item.t list ->
+    ?add_style_tag:Screenshot_options_add_style_tag_item.t list ->
+    ?authenticate:Screenshot_options_authenticate.t ->
+    ?cookies:Screenshot_options_cookies_item.t list ->
+    ?emulate_media_type:string ->
+    ?goto_options:Screenshot_options_goto_options.t ->
+    ?reject_request_pattern:string list ->
+    ?allow_request_pattern:string list ->
+    ?reject_resource_types:Resource_type.t list ->
+    ?allow_resource_types:Resource_type.t list ->
+    ?set_extra_http_headers:string Cloudflare_runtime.String_map.t ->
+    ?set_java_script_enabled:bool ->
+    ?user_agent:string ->
+    ?viewport:Screenshot_options_viewport.t ->
+    ?wait_for_selector:Screenshot_options_wait_for_selector.t ->
+    ?wait_for_timeout:float ->
+    ?best_attempt:bool ->
+    ?action_timeout:float ->
+    ?cache_ttl:float ->
+    ?browser:string ->
+    ?url:string ->
+    ?html:string ->
+    elements:Scrape_options_elements_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Links_options : sig
@@ -2181,6 +2690,35 @@ module Links_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?add_script_tag:Screenshot_options_add_script_tag_item.t list ->
+    ?add_style_tag:Screenshot_options_add_style_tag_item.t list ->
+    ?authenticate:Screenshot_options_authenticate.t ->
+    ?cookies:Screenshot_options_cookies_item.t list ->
+    ?emulate_media_type:string ->
+    ?goto_options:Screenshot_options_goto_options.t ->
+    ?reject_request_pattern:string list ->
+    ?allow_request_pattern:string list ->
+    ?reject_resource_types:Resource_type.t list ->
+    ?allow_resource_types:Resource_type.t list ->
+    ?set_extra_http_headers:string Cloudflare_runtime.String_map.t ->
+    ?set_java_script_enabled:bool ->
+    ?user_agent:string ->
+    ?viewport:Screenshot_options_viewport.t ->
+    ?wait_for_selector:Screenshot_options_wait_for_selector.t ->
+    ?wait_for_timeout:float ->
+    ?best_attempt:bool ->
+    ?action_timeout:float ->
+    ?cache_ttl:float ->
+    ?browser:string ->
+    ?url:string ->
+    ?html:string ->
+    ?visible_links_only:bool ->
+    ?exclude_external_links:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Snapshot_format : sig
@@ -2215,6 +2753,19 @@ module Snapshot_options_screenshot_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?type_:Puppeteer_screenshot_options_type.t ->
+    ?quality:float ->
+    ?full_page:bool ->
+    ?clip:Puppeteer_screenshot_options_clip.t ->
+    ?omit_background:bool ->
+    ?optimize_for_speed:bool ->
+    ?capture_beyond_viewport:bool ->
+    ?from_surface:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Snapshot_options : sig
@@ -2281,6 +2832,35 @@ module Snapshot_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?add_script_tag:Screenshot_options_add_script_tag_item.t list ->
+    ?add_style_tag:Screenshot_options_add_style_tag_item.t list ->
+    ?authenticate:Screenshot_options_authenticate.t ->
+    ?cookies:Screenshot_options_cookies_item.t list ->
+    ?emulate_media_type:string ->
+    ?goto_options:Screenshot_options_goto_options.t ->
+    ?reject_request_pattern:string list ->
+    ?allow_request_pattern:string list ->
+    ?reject_resource_types:Resource_type.t list ->
+    ?allow_resource_types:Resource_type.t list ->
+    ?set_extra_http_headers:string Cloudflare_runtime.String_map.t ->
+    ?set_java_script_enabled:bool ->
+    ?user_agent:string ->
+    ?viewport:Screenshot_options_viewport.t ->
+    ?wait_for_selector:Screenshot_options_wait_for_selector.t ->
+    ?wait_for_timeout:float ->
+    ?best_attempt:bool ->
+    ?action_timeout:float ->
+    ?cache_ttl:float ->
+    ?browser:string ->
+    ?url:string ->
+    ?html:string ->
+    ?formats:Snapshot_format.t list ->
+    ?screenshot_options:Snapshot_options_screenshot_options.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Json_options_custom_ai_item : sig
@@ -2295,6 +2875,9 @@ module Json_options_custom_ai_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : model:string -> ?authorization:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Ai_text_generation_response_format : sig
@@ -2302,6 +2885,9 @@ module Ai_text_generation_response_format : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : type_:string -> ?json_schema:Jsont.json -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options for the [json] quick action. At least one of [prompt] or
@@ -2372,6 +2958,36 @@ module Json_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?add_script_tag:Screenshot_options_add_script_tag_item.t list ->
+    ?add_style_tag:Screenshot_options_add_style_tag_item.t list ->
+    ?authenticate:Screenshot_options_authenticate.t ->
+    ?cookies:Screenshot_options_cookies_item.t list ->
+    ?emulate_media_type:string ->
+    ?goto_options:Screenshot_options_goto_options.t ->
+    ?reject_request_pattern:string list ->
+    ?allow_request_pattern:string list ->
+    ?reject_resource_types:Resource_type.t list ->
+    ?allow_resource_types:Resource_type.t list ->
+    ?set_extra_http_headers:string Cloudflare_runtime.String_map.t ->
+    ?set_java_script_enabled:bool ->
+    ?user_agent:string ->
+    ?viewport:Screenshot_options_viewport.t ->
+    ?wait_for_selector:Screenshot_options_wait_for_selector.t ->
+    ?wait_for_timeout:float ->
+    ?best_attempt:bool ->
+    ?action_timeout:float ->
+    ?cache_ttl:float ->
+    ?browser:string ->
+    ?url:string ->
+    ?html:string ->
+    ?custom_ai:Json_options_custom_ai_item.t list ->
+    ?prompt:string ->
+    ?response_format:Ai_text_generation_response_format.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Common options shared by all quick actions. Exactly one of [url] or [html]
@@ -2435,6 +3051,33 @@ module Markdown_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?add_script_tag:Screenshot_options_add_script_tag_item.t list ->
+    ?add_style_tag:Screenshot_options_add_style_tag_item.t list ->
+    ?authenticate:Screenshot_options_authenticate.t ->
+    ?cookies:Screenshot_options_cookies_item.t list ->
+    ?emulate_media_type:string ->
+    ?goto_options:Screenshot_options_goto_options.t ->
+    ?reject_request_pattern:string list ->
+    ?allow_request_pattern:string list ->
+    ?reject_resource_types:Resource_type.t list ->
+    ?allow_resource_types:Resource_type.t list ->
+    ?set_extra_http_headers:string Cloudflare_runtime.String_map.t ->
+    ?set_java_script_enabled:bool ->
+    ?user_agent:string ->
+    ?viewport:Screenshot_options_viewport.t ->
+    ?wait_for_selector:Screenshot_options_wait_for_selector.t ->
+    ?wait_for_timeout:float ->
+    ?best_attempt:bool ->
+    ?action_timeout:float ->
+    ?cache_ttl:float ->
+    ?browser:string ->
+    ?url:string ->
+    ?html:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options for the [accessibilityTree] quick action. *)
@@ -2505,6 +3148,35 @@ module Accessibility_tree_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?add_script_tag:Screenshot_options_add_script_tag_item.t list ->
+    ?add_style_tag:Screenshot_options_add_style_tag_item.t list ->
+    ?authenticate:Screenshot_options_authenticate.t ->
+    ?cookies:Screenshot_options_cookies_item.t list ->
+    ?emulate_media_type:string ->
+    ?goto_options:Screenshot_options_goto_options.t ->
+    ?reject_request_pattern:string list ->
+    ?allow_request_pattern:string list ->
+    ?reject_resource_types:Resource_type.t list ->
+    ?allow_resource_types:Resource_type.t list ->
+    ?set_extra_http_headers:string Cloudflare_runtime.String_map.t ->
+    ?set_java_script_enabled:bool ->
+    ?user_agent:string ->
+    ?viewport:Screenshot_options_viewport.t ->
+    ?wait_for_selector:Screenshot_options_wait_for_selector.t ->
+    ?wait_for_timeout:float ->
+    ?best_attempt:bool ->
+    ?action_timeout:float ->
+    ?cache_ttl:float ->
+    ?browser:string ->
+    ?url:string ->
+    ?html:string ->
+    ?interesting_only:bool ->
+    ?root:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Session-scoped guardrails applied when acquiring a browser session. *)
@@ -2519,6 +3191,13 @@ module Acquire_guardrails : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allowed_domains:string list ->
+    ?allowed_domain_sets:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options for acquiring a new browser session. *)
@@ -2541,6 +3220,18 @@ module Acquire_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?keep_alive:float ->
+    ?recording:bool ->
+    ?location:string ->
+    ?outbound_by_host:Jsont.json Cloudflare_runtime.String_map.t ->
+    ?guardrails:Acquire_guardrails.t ->
+    ?targets:bool ->
+    ?live_view_url_expires_in_ms:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A browser target returned by the DevTools JSON methods. *)
@@ -2557,6 +3248,18 @@ module Dev_tools_target : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    id:string ->
+    type_:string ->
+    url:string ->
+    ?title:string ->
+    ?description:string ->
+    ?web_socket_debugger_url:string ->
+    ?devtools_frontend_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata returned when a browser session is acquired. *)
@@ -2565,6 +3268,9 @@ module Acquire_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : session_id:string -> ?targets:Dev_tools_target.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Connection capability returned by [connectSession()] and [launch()]. *)
@@ -2579,6 +3285,14 @@ module Connection : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    session_id:string ->
+    web_socket:Jsont.json ->
+    ?targets:Dev_tools_target.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options for connecting to an already-acquired browser session. *)
@@ -2591,6 +3305,9 @@ module Connect_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?target_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** The UI mode for a live-view link. *)
@@ -2617,6 +3334,9 @@ module Connection_guardrails : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : mode:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options for minting a live-view link. *)
@@ -2631,6 +3351,15 @@ module Live_view_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?mode:Live_view_mode.t ->
+    ?target_id:string ->
+    ?expires_in_ms:float ->
+    ?guardrails:Connection_guardrails.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Live_view_options_2 : sig
@@ -2642,6 +3371,10 @@ module Live_view_options_2 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    mode:Live_view_mode.t -> ?guardrails:Connection_guardrails.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Live-view link metadata. *)
@@ -2655,6 +3388,15 @@ module Live_view : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    web_socket_debugger_url:string ->
+    devtools_frontend_url:string ->
+    id:string ->
+    options:Live_view_options_2.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options for listing active browser sessions. *)
@@ -2663,6 +3405,9 @@ module List_sessions_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?limit:float -> ?offset:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** A browser session returned by the session-management methods. *)
@@ -2683,6 +3428,22 @@ module Session : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    session_id:string ->
+    ?start_time:float ->
+    ?end_time:float ->
+    ?close_reason:float ->
+    ?close_reason_text:string ->
+    ?connection_id:string ->
+    ?connection_start_time:float ->
+    ?connection_end_time:float ->
+    ?last_updated:float ->
+    ?web_socket_debugger_url:string ->
+    ?devtools_frontend_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options for listing session history. *)
@@ -2691,6 +3452,9 @@ module History_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?limit:float -> ?offset:float -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Limits_active_sessions_item : sig
@@ -2698,6 +3462,9 @@ module Limits_active_sessions_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Account browser-session and browser-time limits. *)
@@ -2712,6 +3479,16 @@ module Limits : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    active_sessions:Limits_active_sessions_item.t list ->
+    max_concurrent_sessions:float ->
+    allowed_browser_acquisitions:float ->
+    time_until_next_allowed_browser_acquisition:float ->
+    ?used_browser_time_seconds:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Close_session_result_status : sig
@@ -2736,6 +3513,9 @@ module Close_session_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : status:Close_session_result_status.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Library the script runs against. Omit it to receive a raw CDP client. *)
@@ -2780,6 +3560,17 @@ module Script_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?library:Script_library.t ->
+    ?timeout:float ->
+    ?keep_alive:float ->
+    ?lab:bool ->
+    ?recording:bool ->
+    ?browser:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Options for [script()] in an existing browser session. *)
@@ -2803,6 +3594,15 @@ module Script_session_options : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    session_id:string ->
+    ?target_id:string ->
+    ?library:Script_library.t ->
+    ?timeout:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 [BrowserRun]} *)

@@ -12,6 +12,8 @@ module Pages_assets_upload_request_item_metadata = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.content_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content_type () = { content_type }
 end
 
 module Pages_assets_upload_request_item = struct
@@ -35,6 +37,8 @@ module Pages_assets_upload_request_item = struct
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~base64 ~key ~metadata ~value () = { base64; key; metadata; value }
 end
 
 let upload ~body () =

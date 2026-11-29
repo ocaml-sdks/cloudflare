@@ -52,6 +52,21 @@ Example: [gptbot]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_level:string ->
+    categories:string list ->
+    category:string ->
+    ?content_use:string ->
+    description:string ->
+    kind:string ->
+    name:string ->
+    operator:string ->
+    slug:string ->
+    user_agent_patterns:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-list}. *)
@@ -60,6 +75,9 @@ module List_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : bots:List_result_bots_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Filters results by bot category. [ACCESSIBILITY], [AGGREGATOR], [AI_SEARCH], [ARCHIVER], [SOCIAL_MEDIA_MARKETING] and [WEBHOOKS] are deprecated legacy categories that match only that exact category. *)
@@ -209,6 +227,20 @@ module Summary_result_meta_confidence_info_annotations_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    data_source:
+      Summary_result_meta_confidence_info_annotations_item_data_source.t ->
+    description:string ->
+    end_date:string ->
+    event_type:Summary_result_meta_confidence_info_annotations_item_event_type.t ->
+    is_instantaneous:bool ->
+    linked_url:string ->
+    start_date:string ->
+    ?tags:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [confidenceInfo] member of {!Summary_result_meta.t}. *)
@@ -221,6 +253,13 @@ module Summary_result_meta_confidence_info : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    annotations:Summary_result_meta_confidence_info_annotations_item.t list ->
+    level:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dateRange] member of {!Summary_result_meta.t}. *)
@@ -238,6 +277,9 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : end_time:string -> start_time:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
@@ -272,6 +314,9 @@ module Summary_result_meta_units_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Metadata for the results. *)
@@ -288,6 +333,16 @@ module Summary_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    confidence_info:Summary_result_meta_confidence_info.t ->
+    date_range:Summary_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Summary_result_meta_normalization.t ->
+    units:Summary_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-summary}. *)
@@ -302,6 +357,13 @@ module Summary_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Summary_result_meta.t ->
+    summary_0:string Cloudflare_runtime.String_map.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the attribute by which to group the results. *)
@@ -409,6 +471,17 @@ module Timeseries_result_meta : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    agg_interval:Timeseries_result_meta_agg_interval.t ->
+    confidence_info:Summary_result_meta_confidence_info.t ->
+    date_range:Summary_result_meta_date_range_item.t list ->
+    last_updated:string ->
+    normalization:Summary_result_meta_normalization.t ->
+    units:Summary_result_meta_units_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-timeseries}. *)
@@ -417,6 +490,9 @@ module Timeseries_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : meta:Timeseries_result_meta.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
@@ -444,6 +520,9 @@ module Timeseries_groups_result_serie_0 : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamps:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-timeseries_groups}. *)
@@ -458,6 +537,13 @@ module Timeseries_groups_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    meta:Timeseries_result_meta.t ->
+    serie_0:Timeseries_groups_result_serie_0.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [bot] member of {!Get_result.t}. *)
@@ -523,6 +609,26 @@ Example: [gptbot]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?access_level:string ->
+    categories:string list ->
+    category:string ->
+    ?content_use:string ->
+    description:string ->
+    ?documentation_url:string ->
+    kind:string ->
+    name:string ->
+    operator:string ->
+    operator_url:string ->
+    ?operator_website_url:string ->
+    ?signature_agent_url:string ->
+    slug:string ->
+    user_agent_patterns:string list ->
+    user_agents:string list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -531,6 +637,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : bot:Get_result_bot.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}

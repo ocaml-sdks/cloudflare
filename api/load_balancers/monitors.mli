@@ -94,6 +94,30 @@ Example: [https]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_insecure:bool ->
+    ?consecutive_down:int ->
+    ?consecutive_up:int ->
+    ?description:string ->
+    ?expected_body:string ->
+    ?expected_codes:string ->
+    ?follow_redirects:bool ->
+    ?header:string list Cloudflare_runtime.String_map.t ->
+    ?interval:int ->
+    ?method_:string ->
+    ?path:string ->
+    ?port:int ->
+    ?probe_zone:string ->
+    ?retries:int ->
+    ?timeout:int ->
+    ?type_:Type.t ->
+    ?created_on:string ->
+    ?id:string ->
+    ?modified_on:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -158,6 +182,27 @@ Example: [https]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?allow_insecure:bool ->
+    ?consecutive_down:int ->
+    ?consecutive_up:int ->
+    ?description:string ->
+    ?expected_body:string ->
+    ?expected_codes:string ->
+    ?follow_redirects:bool ->
+    ?header:string list Cloudflare_runtime.String_map.t ->
+    ?interval:int ->
+    ?method_:string ->
+    ?path:string ->
+    ?port:int ->
+    ?probe_zone:string ->
+    ?retries:int ->
+    ?timeout:int ->
+    ?type_:Type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-delete}. *)
@@ -168,6 +213,9 @@ module Delete_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -204,8 +252,8 @@ Create a configured monitor.
 @param account_id Identifier. *)
 
 val get :
-  monitor_id:string ->
   account_id:string ->
+  monitor_id:string ->
   unit ->
   Monitor.t Cloudflare_runtime.op
 (** Monitor Details.
@@ -219,8 +267,8 @@ Fetch a single configured monitor for an account.
 @param account_id Identifier. *)
 
 val update :
-  monitor_id:string ->
   account_id:string ->
+  monitor_id:string ->
   body:Monitor_editable.t ->
   unit ->
   Monitor.t Cloudflare_runtime.op
@@ -235,8 +283,8 @@ Modify a configured monitor.
 @param account_id Identifier. *)
 
 val edit :
-  monitor_id:string ->
   account_id:string ->
+  monitor_id:string ->
   body:Monitor_editable.t ->
   unit ->
   Monitor.t Cloudflare_runtime.op
@@ -251,8 +299,8 @@ Apply changes to an existing monitor, overwriting the supplied properties.
 @param account_id Identifier. *)
 
 val delete :
-  monitor_id:string ->
   account_id:string ->
+  monitor_id:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
 (** Delete Monitor.

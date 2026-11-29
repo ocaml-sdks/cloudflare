@@ -101,6 +101,28 @@ module List_item_activity_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?automation_id:string ->
+    ?automation_name:string ->
+    ?automation_revision:float ->
+    created:float ->
+    id:string ->
+    ?inactivity_seconds:float ->
+    initiated_by:List_item_activity_item_initiated_by.t ->
+    issue_count:float ->
+    issue_id:string ->
+    ?last_error:string ->
+    policy_id:string ->
+    ?scope:List_item_activity_item_scope.t ->
+    status:List_item_activity_item_status.t ->
+    ?terminal_at:float ->
+    ?threshold:float ->
+    ?trigger_type:List_item_activity_item_trigger_type.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [members] member of {!List_item.t}. *)
@@ -109,6 +131,9 @@ module List_item_members_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : fingerprint:string -> issue_id:string -> title:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [status] parameter of {!val-list}. *)
@@ -150,6 +175,25 @@ module List_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    activity:List_item_activity_item.t list ->
+    count:float ->
+    created:float ->
+    ?fingerprint:string ->
+    first_observed:float ->
+    id:string ->
+    last_observed:float ->
+    ?members:List_item_members_item.t list ->
+    service:string ->
+    status:List_item_status.t ->
+    status_updated:float ->
+    title:string ->
+    ?type_:string ->
+    updated:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [order] parameter of {!val-list}. *)
@@ -201,6 +245,9 @@ module Group_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : issue_ids:string list -> title:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-group}. *)
@@ -223,6 +270,24 @@ module Group_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float ->
+    created:float ->
+    ?fingerprint:string ->
+    first_observed:float ->
+    id:string ->
+    last_observed:float ->
+    ?members:List_item_members_item.t list ->
+    service:string ->
+    status:List_item_status.t ->
+    status_updated:float ->
+    title:string ->
+    ?type_:string ->
+    updated:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-ungroup}. *)
@@ -231,6 +296,9 @@ module Ungroup_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : deleted:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-add}. *)
@@ -239,7 +307,13 @@ module Add_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : issue_ids:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Add_result = Group_result
+(** Response of {!val-add}. *)
 
 (** Response of {!val-remove}. *)
 module Remove_result : sig
@@ -261,6 +335,24 @@ module Remove_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    count:float ->
+    created:float ->
+    ?fingerprint:string ->
+    first_observed:float ->
+    id:string ->
+    last_observed:float ->
+    ?members:List_item_members_item.t list ->
+    service:string ->
+    status:List_item_status.t ->
+    status_updated:float ->
+    title:string ->
+    ?type_:string ->
+    updated:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-summary}. *)
@@ -274,6 +366,15 @@ module Summary_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    active_issues:float ->
+    active_occurrences:float ->
+    ?last_issue:float ->
+    resolved_issues:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [issue] member of {!Get_result.t}. *)
@@ -297,6 +398,25 @@ module Get_result_issue : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    activity:List_item_activity_item.t list ->
+    count:float ->
+    created:float ->
+    ?fingerprint:string ->
+    first_observed:float ->
+    id:string ->
+    last_observed:float ->
+    ?members:List_item_members_item.t list ->
+    service:string ->
+    status:List_item_status.t ->
+    status_updated:float ->
+    title:string ->
+    ?type_:string ->
+    updated:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
@@ -305,6 +425,9 @@ module Get_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : issue:Get_result_issue.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -313,7 +436,13 @@ module Update_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?status:List_item_status.t -> ?title:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
+
+module Update_result = Group_result
+(** Response of {!val-update}. *)
 
 (** Request body of {!val-notify}. *)
 module Notify_body : sig
@@ -321,6 +450,9 @@ module Notify_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?policy_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [run] member of {!Notify_result.t}. *)
@@ -346,6 +478,27 @@ module Notify_result_run : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?automation_id:string ->
+    ?automation_name:string ->
+    ?automation_revision:float ->
+    created:float ->
+    id:string ->
+    ?inactivity_seconds:float ->
+    initiated_by:List_item_activity_item_initiated_by.t ->
+    issue_count:float ->
+    issue_id:string ->
+    ?last_error:string ->
+    policy_id:string ->
+    ?scope:List_item_activity_item_scope.t ->
+    status:List_item_activity_item_status.t ->
+    ?terminal_at:float ->
+    ?threshold:float ->
+    ?trigger_type:List_item_activity_item_trigger_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-notify}. *)
@@ -354,6 +507,9 @@ module Notify_result : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : run:Notify_result_run.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [context] member of {!Issue_occurrence.t}. *)
@@ -366,6 +522,9 @@ module Issue_occurrence_context : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?account:string -> ?session:string -> ?user:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [mechanism] member of {!Issue_occurrence_error.t}. *)
@@ -402,6 +561,17 @@ module Issue_occurrence_error : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    handled:bool ->
+    mechanism:Issue_occurrence_error_mechanism.t ->
+    message:string ->
+    name:string ->
+    signature:string ->
+    ?stack:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [invocation] member of {!Issue_occurrence.t}. *)
@@ -430,6 +600,30 @@ module Issue_occurrence_invocation : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?batch_size:float ->
+    ?cron:string ->
+    id:string ->
+    ?jsrpc_method:string ->
+    ?mail_from:string ->
+    ?method_:string ->
+    ?path:string ->
+    ?queue:string ->
+    ?raw_size:float ->
+    ?ray_id:string ->
+    ?rcpt_to:string ->
+    ?scheduled_time:float ->
+    ?span_id:string ->
+    ?status_code:int ->
+    trace_id:string ->
+    type_:string ->
+    ?url:string ->
+    ?websocket_close_code:float ->
+    ?websocket_event:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [request] member of {!Issue_occurrence.t}. *)
@@ -438,6 +632,9 @@ module Issue_occurrence_request : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : headers:string Cloudflare_runtime.String_map.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 module Issue_occurrence_trail_item_Log : sig
@@ -445,6 +642,9 @@ module Issue_occurrence_trail_item_Log : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : level:string -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"log\"] in {!Issue_occurrence_trail_item.t}."]
@@ -459,6 +659,15 @@ module Issue_occurrence_trail_item_Span : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ongoing:bool ->
+    ?parent_span_id:string ->
+    span_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc
   "Members specific to [type = \"span\"] in {!Issue_occurrence_trail_item.t}."]
@@ -479,6 +688,9 @@ module Issue_occurrence_trail_item : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : timestamp:float -> type_:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [scriptVersion] member of {!Issue_occurrence_worker.t}. *)
@@ -487,6 +699,9 @@ module Issue_occurrence_worker_script_version : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : id:string -> ?tag:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [worker] member of {!Issue_occurrence.t}. *)
@@ -502,6 +717,17 @@ module Issue_occurrence_worker : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?dispatch_namespace:string ->
+    ?entrypoint:string ->
+    execution_model:string ->
+    script_name:string ->
+    script_tags:string list ->
+    ?script_version:Issue_occurrence_worker_script_version.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-occurrences}. *)
@@ -519,6 +745,19 @@ module Issue_occurrence : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make :
+    ?context:Issue_occurrence_context.t ->
+    error:Issue_occurrence_error.t ->
+    id:string ->
+    invocation:Issue_occurrence_invocation.t ->
+    ?request:Issue_occurrence_request.t ->
+    timestamp:float ->
+    trail:Issue_occurrence_trail_item.t list ->
+    worker:Issue_occurrence_worker.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** {1 Operations}
@@ -582,7 +821,7 @@ val add :
   group_id:string ->
   body:Add_body.t ->
   unit ->
-  Group_result.t Cloudflare_runtime.op
+  Add_result.t Cloudflare_runtime.op
 (** Add issue group members.
 
 Add one or more ungrouped issues to an existing issue group.
@@ -644,7 +883,7 @@ val update :
   issue_id:string ->
   body:Update_body.t ->
   unit ->
-  Group_result.t Cloudflare_runtime.op
+  Update_result.t Cloudflare_runtime.op
 (** Modify an issue.
 
 Modify an issue status or group title.
