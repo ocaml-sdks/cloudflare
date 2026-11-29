@@ -94,7 +94,8 @@ let () =
       Printf.printf "R2 %d MiB %s length: %s (up %.1fs, down %.1fs)\n%!" mb (if with_length then "with" else "without")
         (verdict ~n ~expected:(gen_sum n) (bytes, chunks, sum)) (t1 -. t0) (t2 -. t1))
     [ true; false ];
-  (* An upload that cannot finish in time. *)
+  (* A 2 s idle timeout: the body is sent (it keeps moving), but R2 then
+     takes longer than that to answer, so the upload times out. *)
   let key = Printf.sprintf "cfgen-test/stream-eio/%08x" (Random.bits ()) in
   let t0 = Unix.gettimeofday () in
   let r =
@@ -105,6 +106,6 @@ let () =
       "NOT TIMED OUT"
     with R.Error e -> Format.asprintf "%a" R.pp_error e
   in
-  Printf.printf "R2 %d MiB upload, timeout 2s: %s (%.1fs)\n%!" mb r (Unix.gettimeofday () -. t0);
+  Printf.printf "R2 %d MiB upload, idle timeout 2s: %s (%.1fs)\n%!" mb r (Unix.gettimeofday () -. t0);
   ignore (try Some (Cloudflare_eio.run ~auth client (Objects.delete ~account_id ~bucket_name:bucket ~object_key:key ())) with R.Error _ -> None);
   Printf.printf "peak memory: %d MiB\n" (peak_kib () / 1024)

@@ -84,7 +84,8 @@ let main () =
              (match transfer with Ok () -> "" | Error e -> Format.asprintf " (transfer: %a)" R.pp_error e)
              (t1 -. t0) (t2 -. t1)))
   in
-  (* An upload that cannot finish in time. *)
+  (* A 2 s idle timeout: the body is sent (it keeps moving), but R2 then
+     takes longer than that to answer, so the upload times out. *)
   let key = Printf.sprintf "cfgen-test/stream-async/%08x" (Random.bits ()) in
   let gen = generator n in
   let source =
@@ -97,7 +98,7 @@ let main () =
     try_cf (fun () ->
         Cloudflare_async.upload ~timeout:2. ~length:n ~auth source (Objects.put ~account_id ~bucket_name:bucket ~object_key:key ~body:"" ()))
   in
-  Printf.printf "R2 %d MiB upload, timeout 2s: %s (%.1fs)\n%!" mb
+  Printf.printf "R2 %d MiB upload, idle timeout 2s: %s (%.1fs)\n%!" mb
     (match r with Ok _ -> "NOT TIMED OUT" | Error e -> Format.asprintf "%a" R.pp_error e)
     (Unix.gettimeofday () -. t0);
   let* _ = try_cf (fun () -> Cloudflare_async.run ~auth (Objects.delete ~account_id ~bucket_name:bucket ~object_key:key ())) in

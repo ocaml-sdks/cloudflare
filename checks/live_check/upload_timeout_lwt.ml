@@ -20,5 +20,5 @@ let () =
       "NOT TIMED OUT"
     with R.Error e -> Format.asprintf "%a" R.pp_error e
   in
-  Printf.printf "R2 %d MiB upload, timeout 2s: %s (%.1fs)\n%!" mb r (Unix.gettimeofday () -. t0);
+  Printf.printf "R2 %d MiB upload, idle timeout 2s: %s (%.1fs)\n%!" mb r (Unix.gettimeofday () -. t0);
   ignore (try Some (Lwt_main.run (Cloudflare_lwt.run ~auth (Objects.delete ~account_id ~bucket_name:bucket ~object_key:key ()))) with R.Error _ -> None)
