@@ -30,5 +30,12 @@ val raw_string : Cloudflare_worker_bindings.Incoming_email.t -> string Lwt.t
 (** The whole message (RFC 5322), in memory; [Cloudflare_worker_bindings.Incoming_email.raw] streams
     it. *)
 
-val forward : ?headers:(string * string) list -> Cloudflare_worker_bindings.Incoming_email.t -> string -> Cloudflare_worker_bindings.Incoming_email.Send_result.t Lwt.t
-(** [forward msg rcpt], adding [headers] (only [X-] headers are allowed). *)
+val forward :
+  ?headers:(string * string) list ->
+  Cloudflare_worker_bindings.Incoming_email.t ->
+  string ->
+  Cloudflare_worker_bindings.Incoming_email.Send_result.t option Lwt.t
+(** [forward msg rcpt], adding [headers] (only [X-] headers are allowed).
+    The result is [None] on Cloudflare's edge, which gives no message ID
+    for a forward (checked on 2026-11-29), contrary to the runtime's type
+    declarations; local workerd gives one. *)

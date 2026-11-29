@@ -76,8 +76,8 @@ First release.
   - RPC: typed methods shared by callers and implementations, service
     bindings, and typed calls to TypeScript Workers (generated from their
     sources);
-  - HTMLRewriter, email (receiving and sending), tail Workers, Analytics
-    Engine, rate limiting.
+  - HTMLRewriter, email (receiving, forwarding, replying and sending,
+    checked on the edge), tail Workers, Analytics Engine, rate limiting.
   - TCP sockets (`cloudflare-worker.socket`, `connect` from
     `cloudflare:sockets`), with TLS and STARTTLS; Hyperdrive's `connect`
     returns them.

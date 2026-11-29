@@ -205,6 +205,21 @@
       "class": "ForwardableEmailMessage",
       "prefix": "Email",
       "title": "An email received by a Worker (Cloudflare_email.handle): read it, forward it, reply to it, or reject it.",
+      "overrides": {
+        "ForwardableEmailMessage.forward": {
+          "returns": {
+            "ref": "Promise",
+            "args": [
+              {
+                "union": [
+                  { "ref": "EmailSendResult", "args": [] },
+                  { "kw": "undefined" }
+                ]
+              }
+            ]
+          }
+        }
+      },
       "overloads": {
         "ForwardableEmailMessage.reply": [
           "reply_message",

@@ -237,8 +237,9 @@ let set_reject t reason =
 let forward ?headers t rcpt_to =
   Lwt.map
     (fun r ->
-      (Cloudflare_js.decode ~what:"ForwardableEmailMessage.forward"
-         Send_result.jsont)
+      Cloudflare_js.opt
+        (Cloudflare_js.decode ~what:"ForwardableEmailMessage.forward"
+           Send_result.jsont)
         r)
     (Cloudflare_js.call ~what:"ForwardableEmailMessage.forward" t "forward"
        (Cloudflare_js.args

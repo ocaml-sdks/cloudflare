@@ -27,7 +27,11 @@ let () =
               Cloudflare_email.forward ~headers:[ ("X-Forwarded-By", "OCaml") ] msg
                 (address env "FORWARD_TO" "archive@example.com")
             in
-            "forwarded (message id " ^ (if r.message_id = "" then "empty" else "present") ^ ")"
+            "forwarded ("
+            ^ (match r with
+              | Some r -> "message id " ^ if r.message_id = "" then "empty" else "present"
+              | None -> "no result")
+            ^ ")"
         | "reply me" ->
             let+ r =
               Cloudflare_worker_bindings.Incoming_email.reply msg

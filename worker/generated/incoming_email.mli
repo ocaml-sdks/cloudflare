@@ -130,7 +130,10 @@ val set_reject : t -> string -> unit
     @return void *)
 
 val forward :
-  ?headers:Js_of_ocaml.Js.Unsafe.any -> t -> string -> Send_result.t Lwt.t
+  ?headers:Js_of_ocaml.Js.Unsafe.any ->
+  t ->
+  string ->
+  Send_result.t option Lwt.t
 (** Forward this email message to a verified destination address of the account.
 
     @param rcpt_to Verified destination address.

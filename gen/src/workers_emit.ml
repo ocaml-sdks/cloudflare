@@ -492,7 +492,8 @@ let emit_class st ~cls ~indent mli ml (methods, properties) =
 
 (* Corrections to the declarations, found against the live APIs:
    "overrides": {"Decl.member": TYPE} in BINDINGS.json, TYPE in the
-   extractor's format (e.g. {"kw": "string"}). *)
+   extractor's format (e.g. {"kw": "string"}); for a method,
+   {"returns": TYPE} replaces its result type. *)
 let apply_overrides decls overrides =
   List.fold_left
     (fun decls (key, ty) ->
@@ -502,10 +503,16 @@ let apply_overrides decls overrides =
           let dname = String.sub key 0 i and mname = String.sub key (i + 1) (String.length key - i - 1) in
           let found = ref false in
           let patch_member m =
-            if str "name" m = Some mname && member "type" m <> None then (
-              found := true;
-              match m with `Assoc l -> `Assoc (List.map (fun (k, v) -> if k = "type" then (k, ty) else (k, v)) l) | m -> m)
-            else m
+            match (member "returns" ty, member "sig" m) with
+            | Some ret, Some (`Assoc sig_) when str "name" m = Some mname -> (
+                found := true;
+                let sig_ = `Assoc (List.map (fun (k, v) -> if k = "returns" then (k, ret) else (k, v)) sig_) in
+                match m with `Assoc l -> `Assoc (List.map (fun (k, v) -> if k = "sig" then (k, sig_) else (k, v)) l) | m -> m)
+            | _ ->
+                if str "name" m = Some mname && member "type" m <> None then (
+                  found := true;
+                  match m with `Assoc l -> `Assoc (List.map (fun (k, v) -> if k = "type" then (k, ty) else (k, v)) l) | m -> m)
+                else m
           in
           let rec patch_type t =
             match t with
