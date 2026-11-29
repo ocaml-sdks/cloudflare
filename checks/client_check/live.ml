@@ -95,4 +95,21 @@ let () =
             | e -> Lwt.fail e)
   in
   Printf.printf "log events: %d\n" !events;
-  Lwt.return ()
+  (* TLS: certificates that must be rejected (no Cloudflare call). *)
+  Lwt_list.iter_s
+    (fun host ->
+      let* r =
+        Lwt.catch
+          (fun () ->
+            Lwt.map Result.ok
+              (Cloudflare_lwt.run ~base_url:("https://" ^ host) ~retry:Cloudflare_lwt.no_retry ~auth:(R.Token "not-a-token")
+                 (Cloudflare_api_zones.list ())))
+          (function Cloudflare_lwt.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
+      in
+      Lwt.return
+        (Printf.printf "TLS %-26s %s\n" host
+           (match r with
+           | Error (R.Transport msg) -> "rejected: " ^ msg
+           | Error e -> Format.asprintf "NOT REJECTED (got %a)" R.pp_error e
+           | Ok _ -> "NOT REJECTED")))
+    [ "expired.badssl.com"; "wrong.host.badssl.com"; "self-signed.badssl.com" ]

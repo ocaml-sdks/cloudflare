@@ -21,18 +21,22 @@ let describe (r : Dns.Dns_record_response.t) =
 
 (* Look a zone up by name, then list its records, [per_page] at a time.
    Errors are Lwt failures (exception Cloudflare_lwt.Error). *)
-let report ~auth ~zone_name ~per_page =
+let report ~client ~zone_name ~per_page =
   let b = Buffer.create 256 in
-  let line fmt = Printf.ksprintf (fun s -> Buffer.add_string b (s ^ "\n")) fmt in
+  let line fmt =
+    Printf.ksprintf (fun s -> Buffer.add_string b (s ^ "\n")) fmt
+  in
   Lwt.catch
     (fun () ->
-      let* zones = Cloudflare_lwt.all ~auth (Zones.list ~name:zone_name ()) in
+      let* zones =
+        Cloudflare_lwt.Client.all client (Zones.list ~name:zone_name ())
+      in
       match zones with
       | [] -> Lwt.return (line "no zone %s" zone_name)
       | zone :: _ ->
           line "zone %s (%s)" zone.name zone.id;
           let* pages =
-            Cloudflare_lwt.fold_pages ~auth
+            Cloudflare_lwt.Client.fold_pages client
               (fun n (p : _ R.page) ->
                 List.iter (fun r -> line "  %s" (describe r)) p.items;
                 Lwt.return (n + 1))
@@ -42,12 +46,20 @@ let report ~auth ~zone_name ~per_page =
           line "(%d pages of %.0f)" pages per_page;
           Lwt.catch
             (fun () ->
-              let* _ = Cloudflare_lwt.run ~auth (Dns.get ~zone_id:zone.id ~dns_record_id:"00000000000000000000000000000000" ()) in
+              let* _ =
+                Cloudflare_lwt.Client.run client
+                  (Dns.get ~zone_id:zone.id
+                     ~dns_record_id:"00000000000000000000000000000000" ())
+              in
               Lwt.return (line "get missing record: unexpected success"))
             (function
-              | Cloudflare_lwt.Error e -> Lwt.return (line "get missing record: %s" (Format.asprintf "%a" R.pp_error e))
+              | Cloudflare_lwt.Error e ->
+                  Lwt.return
+                    (line "get missing record: %s"
+                       (Format.asprintf "%a" R.pp_error e))
               | e -> Lwt.fail e))
     (function
-      | Cloudflare_lwt.Error e -> Lwt.return (line "error: %s" (Format.asprintf "%a" R.pp_error e))
+      | Cloudflare_lwt.Error e ->
+          Lwt.return (line "error: %s" (Format.asprintf "%a" R.pp_error e))
       | e -> Lwt.fail e)
   |> Lwt.map (fun () -> Buffer.contents b)

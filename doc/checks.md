@@ -12,7 +12,7 @@ All of these were run on 2026-11-27, with read-only or test resources
   - DNS records with offset and cursor pagination;
   - error decoding (404, 9106);
   - TLS rejection of bad certificates (badssl.com), for both the curl and
-    cohttp backends;
+    cohttp backends (`checks/client_check`);
   - the KV, R2 and D1 scenarios.
 - **Bindings, in local workerd:** the KV, R2 and D1 scenarios, and
   streaming (25 MB), under both js_of_ocaml and wasm_of_ocaml. Also the

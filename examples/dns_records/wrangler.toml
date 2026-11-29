@@ -1,3 +1,5 @@
+# The token: wrangler secret put CLOUDFLARE_API_TOKEN (deployed), or a
+# .dev.vars file with CLOUDFLARE_API_TOKEN=... (wrangler dev).
 name = "cloudflare-dns-records-demo"
 main = "../../_build/default/examples/dns_records/dist/index.js"
 compatibility_date = "2026-11-01"

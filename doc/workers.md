@@ -35,10 +35,16 @@ let () =
       `LinkError`. The shim reports it: the loader's own promise is not
       awaited, and workerd fires no `unhandledrejection` event during
       startup.
-- **Typed environment:** `worker/gen-env.sh wrangler.toml DIR` writes
+- **Typed environment:** `cfgen-env --wrangler wrangler.toml DIR` (from
+  the `cfgen` package), run in the Worker's project directory, writes
   `env.ml`/`env.mli`, with typed accessors for the Worker's bindings, from
   `wrangler types`. Bindings with an OCaml implementation get their OCaml
-  types (see "Other bindings" for the list); variables become strings.
+  types (see "Other bindings" for the list); variables become strings. The
+  project needs wrangler and TypeScript from npm
+  (`npm install --save-dev wrangler typescript`): `cfgen-env` runs
+  `wrangler types`, then its TypeScript extractor with the project's
+  TypeScript. In this repository, `worker/gen-env.sh` does the same.
+  `examples/kv_counter` and `examples/do_counter` use it.
 - **`Cloudflare_worker`:** `run ~fetch ~methods ~scheduled ~queue`, `Request`
   and `Response` (bytes, text, JSON with jsont, streams; `Request.make` and
   the `Response` accessors for outgoing requests), `fetch`, `wait_until`,

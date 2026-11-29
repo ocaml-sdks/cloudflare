@@ -28,7 +28,8 @@ raw JS values.
 
 ### Typed RPC to TypeScript Workers
 
-`worker/gen-env.sh wrangler.toml DIR target/wrangler.toml…` takes the
+`cfgen-env --wrangler wrangler.toml DIR target/wrangler.toml…` (or
+`worker/gen-env.sh`, with the same arguments, in this repository) takes the
 configurations of the Workers that service bindings point to. With them,
 `wrangler types` types each such binding as
 `Service<typeof import("…/src/index").default>`.

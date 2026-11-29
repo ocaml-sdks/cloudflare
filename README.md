@@ -118,7 +118,10 @@ the REST API's, converted from the OpenAPI specification. The guides:
     `ts_schema.ml`, `workers_emit.ml`, `workers_gen.ml` (`cfgen-workers`,
     also used by `cfgen-env`).
   - `workers/extract/`: the TypeScript-to-JSON extractor.
-- `examples/`: small programs to start from.
+- `examples/`: small programs to start from. Their dune files use the
+  packages' public names and `%{bin:worker-bundle}`, so they build outside
+  this repository too (their wasm builds use
+  `--effects=double-translation`: wasm_of_ocaml from master, see above).
   - `dns_records`: the same code natively and in a Worker (the DNS
     records of a zone, through the REST API);
   - `kv_counter`: a Worker with a typed environment, counting visits in

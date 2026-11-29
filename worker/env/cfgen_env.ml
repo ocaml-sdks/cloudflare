@@ -119,8 +119,11 @@ let rpc_module ~externals ~targets ~binding (path, cls) =
           let _, mli, ml, _ = Cfgen.Workers_emit.generate ~decls ~externals b in
           Some (name, mli, ml))
 
-let () =
-  let argv = Sys.argv in
+let usage =
+  "usage: cfgen-env --wrangler WRANGLER_CONFIG OUTDIR [TARGET_CONFIG...]\n\
+  \       cfgen-env ENV.json OUTDIR [BINDINGS.json [TARGETS.json]]"
+
+let generate argv =
   let n = Array.length argv in
   let known = known @ (if n >= 4 then generated argv.(3) else []) in
   let externals = if n >= 4 then fst (Cfgen.Workers_emit.config (Yojson.Safe.from_file argv.(3))) else [] in
@@ -214,5 +217,53 @@ let () =
       write "env.ml" (Buffer.contents ml);
       Printf.printf "env: %d bindings\n" (List.length members)
   | _ ->
-      prerr_endline "usage: cfgen-env ENV.json OUTDIR [BINDINGS.json [TARGETS.json]]";
+      prerr_endline usage;
       exit 2
+
+(* cfgen-env WRANGLER_CONFIG OUTDIR [TARGET_CONFIG...], in a Worker's
+   project directory: what gen-env.sh does in this repository, with the
+   extractor and bindings.json embedded. [wrangler types] gives the
+   Worker's environment as TypeScript, which the extractor (run with the
+   project's TypeScript: the scripts are written under its node_modules)
+   turns into JSON. *)
+let from_wrangler config outdir others =
+  let fail fmt = Printf.ksprintf (fun m -> prerr_endline ("cfgen-env: " ^ m); exit 1) fmt in
+  if not (Sys.file_exists "node_modules/typescript") then
+    fail "run in the Worker's project directory, with wrangler and typescript installed by npm (npm install --save-dev wrangler typescript)";
+  let mkdir d = if not (Sys.file_exists d) then Sys.mkdir d 0o755 in
+  let dir = Filename.concat "node_modules" ".cfgen-env" in
+  mkdir dir;
+  let write path s = Out_channel.with_open_bin path (fun oc -> output_string oc s) in
+  write (Filename.concat dir "extract.mjs") Embedded.extract_mjs;
+  write (Filename.concat dir "targets.mjs") Embedded.targets_mjs;
+  let tmp = Filename.temp_file "cfgen-env" "" in
+  Sys.remove tmp;
+  mkdir tmp;
+  let in_tmp f = Filename.concat tmp f in
+  let bindings = in_tmp "bindings.json" in
+  write bindings Embedded.bindings_json;
+  let run ?(stdout = in_tmp "log") cmd args =
+    let c = Filename.quote_command cmd args ~stdout ~stderr:(in_tmp "log") in
+    if Sys.command c <> 0 then begin
+      (try print_string (In_channel.with_open_bin (in_tmp "log") In_channel.input_all) with Sys_error _ -> ());
+      fail "%s failed" (String.concat " " (cmd :: args))
+    end
+  in
+  let configs = List.concat_map (fun c -> [ "-c"; c ]) (config :: others) in
+  run "npx" ([ "wrangler"; "types"; "--include-runtime=false" ] @ configs @ [ in_tmp "env.d.ts" ]);
+  run ~stdout:(in_tmp "env.json") "node" [ Filename.concat dir "extract.mjs"; in_tmp "env.d.ts" ];
+  run ~stdout:(in_tmp "targets.json") "node" [ Filename.concat dir "targets.mjs"; in_tmp "env.d.ts" ];
+  let rec mkdir_p d =
+    if not (Sys.file_exists d) then begin
+      mkdir_p (Filename.dirname d);
+      Sys.mkdir d 0o755
+    end
+  in
+  mkdir_p outdir;
+  generate [| "cfgen-env"; in_tmp "env.json"; outdir; bindings; in_tmp "targets.json" |];
+  ignore (Sys.command (Filename.quote_command "rm" [ "-rf"; tmp ]))
+
+let () =
+  match Array.to_list Sys.argv with
+  | _ :: "--wrangler" :: config :: outdir :: others -> from_wrangler config outdir others
+  | _ -> generate Sys.argv

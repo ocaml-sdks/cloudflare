@@ -19,7 +19,7 @@ module Point = struct
          ~enc:(fun (r : t) -> r.x)
     |> Jsont.Object.mem "y" (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.y)
-    |> Jsont.Object.mem "label" (Jsont.option Jsont.string) ~dec_absent:None ~enc_omit:Stdlib.Option.is_none
+    |> Jsont.Object.mem "label" (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 end
@@ -58,23 +58,21 @@ module Shape = struct
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"kind" in
     let known = [ "circle"; "square" ] in
-    let norm s = if Stdlib.List.mem s known then s else "" in
-    (* All unknown tags compare equal, so that [case_other] catches them. *)
-    let tag_compare a b = Stdlib.String.compare (norm a) (norm b) in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Circle =
-      Jsont.Object.Case.map "circle" Shape_Circle.jsont ~dec:(fun x -> Cloudflare_runtime.Tagged.known tagged; Circle x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "circle") Shape_Circle.jsont ~dec:(fun x -> Circle x)
     in
     let case_Square =
-      Jsont.Object.Case.map "square" Shape_Square.jsont ~dec:(fun x -> Cloudflare_runtime.Tagged.known tagged; Square x)
+      Jsont.Object.Case.map (Stdlib.Option.Some "square") Shape_Square.jsont ~dec:(fun x -> Square x)
     in
     let case_other =
-      Jsont.Object.Case.map ""
+      Jsont.Object.Case.map Stdlib.Option.None
         (Jsont.Object.map Stdlib.Fun.id |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
          |> Jsont.Object.finish)
         ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Shape" (fun kind -> { kind })
-    |> Jsont.Object.case_mem "kind" (Cloudflare_runtime.Tagged.tag_jsont tagged) ~tag_compare ~enc:(fun (r : t) -> r.kind)
+    |> Jsont.Object.case_mem "kind" (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known) ~tag_compare ~enc:(fun (r : t) -> r.kind)
          ~enc_case:(function
            | Circle x -> Jsont.Object.Case.value case_Circle x
            | Square x -> Jsont.Object.Case.value case_Square x

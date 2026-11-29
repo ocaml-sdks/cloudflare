@@ -1,8 +1,17 @@
 ; Read-only checks of the clients against the live API (no resource is
 ; created or changed): credentials from the environment, logging,
-; pagination, and a service (KV) through a client.
+; pagination, and a service (KV) through a client; and the rejection of
+; bad TLS certificates (badssl.com), with the curl and cohttp backends.
 (executable
  (name live)
  (modules live)
  (libraries cloudflare_lwt cloudflare_lwt_unix cloudflare_runtime cloudflare_api_accounts cloudflare_api_zones cloudflare_api_dns
+  cloudflare_api_kv cloudflare_services_lwt lwt lwt.unix))
+
+(rule (copy live.ml live_cohttp.ml))
+
+(executable
+ (name live_cohttp)
+ (modules live_cohttp)
+ (libraries cloudflare_lwt cloudflare_lwt_cohttp cloudflare_runtime cloudflare_api_accounts cloudflare_api_zones cloudflare_api_dns
   cloudflare_api_kv cloudflare_services_lwt lwt lwt.unix))

@@ -3,7 +3,7 @@
  (name worker)
  (modules worker env)
  (modes js wasm)
- (libraries cloudflare_durable_object cloudflare_worker cloudflare_lwt_js jsont lwt)
+ (libraries cloudflare-worker.durable-object cloudflare-worker cloudflare-api-lwt-js jsont lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))
 
@@ -11,9 +11,9 @@
 (rule
  (targets (dir dist))
  (deps worker.bc.wasm.js worker.bc.wasm.assets)
- (action (run %{exe:../../worker/bundle/worker_bundle.exe} --durable-object Counter worker.bc.wasm.js dist)))
+ (action (run %{bin:worker-bundle} --durable-object Counter worker.bc.wasm.js dist)))
 
 (rule
  (targets (dir dist-js))
  (deps worker.bc.js)
- (action (run %{exe:../../worker/bundle/worker_bundle.exe} --durable-object Counter worker.bc.js dist-js)))
+ (action (run %{bin:worker-bundle} --durable-object Counter worker.bc.js dist-js)))

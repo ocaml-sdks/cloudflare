@@ -3,4 +3,4 @@
 (executable
  (name zone_report)
  (optional)
- (libraries cloudflare_eio cloudflare_api_zones cloudflare_api_dns cloudflare_runtime eio eio_main jsont))
+ (libraries cloudflare-api-eio cloudflare-api.zones cloudflare-api.dns cloudflare-api.runtime eio eio_main jsont))
