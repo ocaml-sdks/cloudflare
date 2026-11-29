@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Backend of cloudflare-api-lwt using cohttp-lwt-unix"
 description: "With OpenSSL 4, needs ssl >= 0.8.1."
-maintainer: ["Jérôme Vouillon"]
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
 homepage: "https://github.com/vouillon/cloudflare"

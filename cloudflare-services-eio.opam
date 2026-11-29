@@ -4,7 +4,7 @@ synopsis:
   "Workers KV, R2, D1, Queues and Workers AI over the REST API, with Eio"
 description:
   "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-eio."
-maintainer: ["Jérôme Vouillon"]
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
 homepage: "https://github.com/vouillon/cloudflare"

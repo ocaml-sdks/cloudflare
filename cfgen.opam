@@ -3,7 +3,7 @@ opam-version: "2.0"
 synopsis: "Generator of the Cloudflare API bindings (development tool)"
 description:
   "Generates cloudflare-api from Cloudflare's OpenAPI specification (gen/gen-api.sh), Worker bindings from the Workers runtime's TypeScript declarations (cfgen-workers), and typed Worker environments from wrangler configurations (cfgen-env)."
-maintainer: ["Jérôme Vouillon"]
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
 homepage: "https://github.com/vouillon/cloudflare"

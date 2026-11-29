@@ -4,7 +4,7 @@
 (generate_opam_files true)
 (license ISC)
 (authors "Jérôme Vouillon")
-(maintainers "Jérôme Vouillon")
+(maintainers "Jérôme Vouillon <jerome.vouillon@gmail.com>")
 (source (github vouillon/cloudflare))
 (maintenance_intent "(latest)")
 

@@ -4,7 +4,7 @@ synopsis:
   "Backend of cloudflare-api-lwt using fetch (js_of_ocaml / wasm_of_ocaml)"
 description:
   "Uses Js_of_ocaml.Fetch, Js_of_ocaml.Promise and Js_of_ocaml_lwt.Promise, released in js_of_ocaml 6.4.0."
-maintainer: ["Jérôme Vouillon"]
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
 homepage: "https://github.com/vouillon/cloudflare"

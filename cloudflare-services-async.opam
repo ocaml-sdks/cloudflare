@@ -4,7 +4,7 @@ synopsis:
   "Workers KV, R2, D1, Queues and Workers AI over the REST API, with Async"
 description:
   "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-async."
-maintainer: ["Jérôme Vouillon"]
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
 homepage: "https://github.com/vouillon/cloudflare"

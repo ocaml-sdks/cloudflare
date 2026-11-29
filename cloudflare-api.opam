@@ -4,7 +4,7 @@ synopsis:
   "Bindings for the whole Cloudflare REST API, generated from its OpenAPI specification"
 description:
   "One library per area of the API (cloudflare-api.dns, cloudflare-api.zones, ...). Operations describe requests and decode responses with jsont codecs, without performing any I/O: run them with cloudflare-api-lwt, cloudflare-api-eio or cloudflare-api-async."
-maintainer: ["Jérôme Vouillon"]
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
 homepage: "https://github.com/vouillon/cloudflare"

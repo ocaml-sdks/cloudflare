@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Run Cloudflare API operations with Async"
 description: "libcurl, run in Async's thread pool."
-maintainer: ["Jérôme Vouillon"]
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
 homepage: "https://github.com/vouillon/cloudflare"

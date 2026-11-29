@@ -4,7 +4,7 @@ synopsis:
   "Workers KV, R2, D1, Queues and Workers AI, with one interface for Worker bindings and the REST API"
 description:
   "Cloudflare_kv.S, Cloudflare_r2.S, Cloudflare_d1.S, Cloudflare_queues and Cloudflare_ai.S, and their implementations over the REST API for any I/O library (functors over a runner). Instances: cloudflare-services-lwt, cloudflare-services-eio, cloudflare-services-async; over Worker bindings: cloudflare-worker."
-maintainer: ["Jérôme Vouillon"]
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
 homepage: "https://github.com/vouillon/cloudflare"

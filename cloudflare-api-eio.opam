@@ -3,7 +3,7 @@ opam-version: "2.0"
 synopsis: "Run Cloudflare API operations with Eio (natively)"
 description:
   "cohttp-eio, with TLS from tls-eio and the system's CA certificates."
-maintainer: ["Jérôme Vouillon"]
+maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
 homepage: "https://github.com/vouillon/cloudflare"
