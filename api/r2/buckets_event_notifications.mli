@@ -234,7 +234,7 @@ val delete :
   ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
   body:Delete_body.t ->
   unit ->
-  Jsont.json Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete Event Notification Rules.
 
 Deletes the specified event notification rules for an R2 bucket and Cloudflare Queue. Provide ruleIds in the request body to select rules. If no body is provided, all rules for that bucket and queue are deleted.

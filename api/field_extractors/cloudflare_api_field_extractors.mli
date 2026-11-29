@@ -114,10 +114,7 @@ Replaces all custom extraction rules for an extractor type. Omitted rules are de
 @param body Desired-state replacement of all rules for this extractor type. *)
 
 val delete :
-  account_id:string ->
-  extractor:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> extractor:string -> unit -> unit Cloudflare_runtime.op
 (** Delete Field Extractor.
 
 Deletes all custom extraction rules for an extractor type.

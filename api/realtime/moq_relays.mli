@@ -254,10 +254,7 @@ Updates a relay's name and/or configuration. The relay ID goes in the URL path �
 @param relay_id Relay unique identifier (32 hex characters). *)
 
 val delete :
-  account_id:string ->
-  relay_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> relay_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a relay.
 
 Soft-deletes a MoQ relay. The relay ID goes in the URL path — [DELETE /accounts/{account_id}/moq/relays/{relay_id}] — not the request body; there is no collection-level delete endpoint.

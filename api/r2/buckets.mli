@@ -269,7 +269,7 @@ val delete :
   account_id:string ->
   ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
   unit ->
-  Jsont.json Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete Bucket.
 
 Deletes an empty R2 bucket and its configuration. The bucket must have no objects, no in-progress multipart uploads, and no event notification rules; otherwise the request fails.

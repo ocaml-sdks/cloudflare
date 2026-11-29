@@ -233,7 +233,7 @@ val delete :
   project_name:string ->
   account_id:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete a Pages custom domain.
 
 Remove a custom domain from a Cloudflare Pages project.

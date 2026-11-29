@@ -278,11 +278,7 @@ let bulk_delete ~account_id ~store_id ~body () =
            "/secrets";
          ])
     ~body:(Cloudflare_runtime.Json_body (Delete_secrets_request.jsont, body))
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let get ~account_id ~store_id ~secret_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -331,11 +327,7 @@ let delete ~account_id ~store_id ~secret_id () =
            "/secrets/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id secret_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let duplicate ~account_id ~store_id ~secret_id ~body () =
   Cloudflare_runtime.make ~meth:`POST

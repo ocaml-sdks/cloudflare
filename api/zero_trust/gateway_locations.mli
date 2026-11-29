@@ -385,10 +385,7 @@ Update a configured Zero Trust Gateway location.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val delete :
-  location_id:string ->
-  account_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  location_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a Zero Trust Gateway location.
 
 Delete a configured Zero Trust Gateway location.

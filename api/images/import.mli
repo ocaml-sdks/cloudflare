@@ -257,10 +257,7 @@ Get the configuration and status of a CF Images import.
 @param migration_id Sourcing kit resource identifier. *)
 
 val delete :
-  account_id:string ->
-  migration_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  account_id:string -> migration_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a sourcing kit migration.
 
 Delete a completed, failed, or aborted CF Images import.

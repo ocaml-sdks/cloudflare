@@ -1099,11 +1099,7 @@ let delete ~account_id ~database_id () =
            "/d1/database/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id database_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let export ~account_id ~database_id ~body () =
   Cloudflare_runtime.make ~meth:`POST

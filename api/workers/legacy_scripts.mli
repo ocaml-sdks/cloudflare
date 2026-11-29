@@ -2349,7 +2349,7 @@ val delete :
   script_name:string ->
   ?force:bool ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete Worker.
 
 Delete your worker. This call has no response body on a successful delete.

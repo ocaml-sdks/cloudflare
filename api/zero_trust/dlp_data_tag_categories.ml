@@ -226,8 +226,4 @@ let delete ~account_id ~category_id () =
            "/dlp/data_tag_categories/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id category_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

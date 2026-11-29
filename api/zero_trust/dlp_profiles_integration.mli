@@ -17,7 +17,7 @@ val delete :
   profile_id:string ->
   ?recursive:int ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete integration profile.
 
 Deletes a DLP integration profile whose integration no longer exists. If the profile owns entries, [recursive=1] is required. This also deletes the entries and removes all references to them, as listed by the references endpoint.

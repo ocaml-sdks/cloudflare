@@ -20,6 +20,11 @@ First release.
   `oneOf` only says which members are required. What remains `Jsont.json`
   is free-form in the spec (metadata, user data, results it leaves
   untyped), plus the `Other` fallback of unions.
+- A DELETE whose result the spec declares as an object without members
+  returns `unit` (about 75 operations): checked live, KV, D1, Queues and
+  R2 return `null` or `{}`. Other methods keep a JSON value, since some
+  return data the spec does not declare (setting an R2 bucket lock returns
+  its rules).
 - Runners: `cloudflare-api-lwt`, with curl or cohttp backends natively and
   a `fetch` one in Workers; `cloudflare-api-eio`; `cloudflare-api-async`.
   Retries with backoff, timeouts, pagination, and streamed request and

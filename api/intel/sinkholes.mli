@@ -111,10 +111,7 @@ Replaces the name or R2 configuration of the specified sinkhole. This is a full 
 @param sinkhole_id The unique identifier for the sinkhole. *)
 
 val delete :
-  account_id:string ->
-  sinkhole_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  account_id:string -> sinkhole_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a sinkhole.
 
 Delete the specified sinkhole. The sinkhole must not have any active ingress rules defined. A 409 response code indicates that this condition is not met.

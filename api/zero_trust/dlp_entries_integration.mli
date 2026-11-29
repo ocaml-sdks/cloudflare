@@ -82,10 +82,7 @@ Updates a DLP entry.
 @param body Enable or disable integration entry in owning profile. *)
 
 val delete :
-  account_id:string ->
-  entry_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> entry_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete integration entry.
 
 This is a no-op as integration entires can't be deleted but is needed for our generated terraform API.

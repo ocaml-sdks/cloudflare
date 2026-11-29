@@ -782,9 +782,7 @@ let delete ~account_id ~pipeline_id () =
            "/pipelines/v1/pipelines/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id pipeline_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let update_tables ~account_id ~pipeline_id () =
   Cloudflare_runtime.make ~meth:`POST

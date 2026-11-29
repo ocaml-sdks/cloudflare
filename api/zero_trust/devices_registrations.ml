@@ -292,11 +292,7 @@ let bulk_delete ~account_id ~id () =
     ~query:
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.list "id" Stdlib.Fun.id id ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let revoke ~account_id ~id () =
   Cloudflare_runtime.make ~meth:`POST
@@ -362,11 +358,7 @@ let delete ~registration_id ~account_id () =
            "/devices/registrations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id registration_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 (** {1 Subgroups} *)
 

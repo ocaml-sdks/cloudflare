@@ -258,8 +258,4 @@ let delete ~account_id ~script_name ~secret_name ?url_encoded () =
            Cloudflare_runtime.Query.opt "url_encoded" Stdlib.string_of_bool
              url_encoded;
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

@@ -599,10 +599,7 @@ Get Pipeline details.
 @param pipeline_id Specifies the public ID of the pipeline. *)
 
 val delete :
-  account_id:string ->
-  pipeline_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  account_id:string -> pipeline_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete Pipeline.
 
 Delete Pipeline in Account.

@@ -108,7 +108,7 @@ val cleanup :
   tunnel_id:string ->
   ?client_id:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Clean up Cloudflare Tunnel connections.
 
 Removes a connection (aka Cloudflare Tunnel Connector) from a Cloudflare Tunnel independently of its current state. If no connector id (client_id) is provided all connectors will be removed. We recommend running this command after rotating tokens.

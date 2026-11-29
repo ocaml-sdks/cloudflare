@@ -729,11 +729,7 @@ let delete ~deployment_id ~project_name ~account_id ?force () =
     ~query:
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.opt "force" Stdlib.string_of_bool force ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let retry ~deployment_id ~project_name ~account_id () =
   Cloudflare_runtime.make ~meth:`POST

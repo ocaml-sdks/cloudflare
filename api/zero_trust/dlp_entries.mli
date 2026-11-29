@@ -642,10 +642,7 @@ Updates a DLP entry.
 @param body Update to be applied to the entry. *)
 
 val delete :
-  account_id:string ->
-  entry_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> entry_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete custom entry.
 
 Deletes a DLP custom entry.

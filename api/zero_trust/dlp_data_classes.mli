@@ -122,7 +122,7 @@ val delete :
   account_id:string ->
   data_class_id:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete a single data class.
 
 Deletes a data class from the account.

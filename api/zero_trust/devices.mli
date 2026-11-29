@@ -317,10 +317,7 @@ Updates properties of a WARP device.
 {b Request:} [PATCH /accounts/{account_id}/devices/physical-devices/{device_id}] *)
 
 val delete :
-  device_id:string ->
-  account_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  device_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete device.
 
 Deletes a WARP device.

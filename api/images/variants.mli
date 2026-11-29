@@ -203,10 +203,7 @@ Update a CF Images variant. This will purge the cache for all images associated 
 @param account_id Account identifier tag. *)
 
 val delete :
-  variant_id:string ->
-  account_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  variant_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a variant.
 
 Delete a CF Images variant. This will purge the cache for all images associated with the variant.

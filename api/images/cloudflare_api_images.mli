@@ -273,10 +273,7 @@ Update a CF Images image's metadata, creator, or access control. On access contr
 @param account_id Account identifier tag. *)
 
 val delete :
-  image_id:string ->
-  account_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  image_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete image.
 
 Delete an image on Cloudflare Images. On success, all copies of the image are deleted and purged from cache.

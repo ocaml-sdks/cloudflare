@@ -139,7 +139,7 @@ val delete :
   account_id:string ->
   ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
   unit ->
-  Jsont.json Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete Bucket Lock Rules.
 
 Delete all lock rules for a bucket.

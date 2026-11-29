@@ -202,10 +202,7 @@ Updates a specific user's name for an account. Requires the user's current email
 @param account_id Identifier. *)
 
 val delete :
-  user_id:string ->
-  account_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  user_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a user.
 
 Deletes a specific user for an account. This will also revoke any active seats and tokens for the user.

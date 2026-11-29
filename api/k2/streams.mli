@@ -182,10 +182,7 @@ Update a K2 stream. Omitted [http] settings, such as [authentication] and [cors]
 @param stream_id Specifies the public ID of the K2 stream. *)
 
 val delete :
-  account_id:string ->
-  stream_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  account_id:string -> stream_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete K2 stream.
 
 Delete a K2 stream in an account. Deleting a stream that does not exist also succeeds.

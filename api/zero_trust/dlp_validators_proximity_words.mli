@@ -204,10 +204,7 @@ Replaces the name and word list of a [proximity_words] validator. Attachments to
 @param body Attributes of the validator to update. *)
 
 val delete :
-  account_id:string ->
-  validator_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> validator_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a proximity word validator.
 
 Deletes a [proximity_words] validator. Fails with [409] while any detection entry is still attached to it; detach it from those entries first.

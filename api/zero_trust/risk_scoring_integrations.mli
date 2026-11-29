@@ -125,7 +125,7 @@ val delete :
   account_id:string ->
   integration_id:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete a risk score integration.
 
 Removes a Zero Trust risk score integration, disconnecting the external risk signal source.

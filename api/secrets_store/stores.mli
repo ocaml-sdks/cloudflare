@@ -156,7 +156,7 @@ val delete :
   store_id:string ->
   ?force:bool ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 [@@ocaml.doc
   "Delete a store.\n\n\
    Deletes a single store. By default, a store that still contains secrets \

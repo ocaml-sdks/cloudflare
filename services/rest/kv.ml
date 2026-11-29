@@ -57,7 +57,7 @@ module Make (R : Rt.RUNNER) = struct
     Io.map ignore (run t op)
 
   let delete_op t key = Keys.delete ~key_name:key ~namespace_id:t.namespace_id ~account_id:t.account_id ()
-  let delete t key = Io.map ignore (run t (delete_op t key))
+  let delete t key = run t (delete_op t key)
 
   let list_op ?prefix ?limit ?cursor t =
     Keys.list ~namespace_id:t.namespace_id ~account_id:t.account_id ?prefix ?cursor ?limit:(Option.map float limit) ()

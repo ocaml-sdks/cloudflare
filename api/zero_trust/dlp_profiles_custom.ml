@@ -1303,8 +1303,4 @@ let delete ~account_id ~profile_id () =
            "/dlp/profiles/custom/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id profile_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

@@ -140,10 +140,7 @@ Enables or disables validation for an uploaded OpenAPI schema without changing t
 @param schema_id The unique identifier of the schema *)
 
 val delete :
-  zone_id:string ->
-  schema_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  zone_id:string -> schema_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a schema.
 
 Permanently removes an uploaded OpenAPI schema from API Security. Operations using this schema will lose their validation rules.

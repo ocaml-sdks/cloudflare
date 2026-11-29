@@ -172,10 +172,7 @@ Replaces the name, script tag and fallback verdict of a [worker] validator. Atta
 @param body Attributes of the validator to update. *)
 
 val delete :
-  account_id:string ->
-  validator_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> validator_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a worker validator.
 
 Deletes a [worker] validator. Fails with [409] while any detection entry is still attached to it; detach it from those entries first.

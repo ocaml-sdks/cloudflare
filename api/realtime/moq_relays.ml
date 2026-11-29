@@ -324,11 +324,7 @@ let delete ~account_id ~relay_id () =
            "/moq/relays/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id relay_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 (** {1 Subgroups} *)
 

@@ -251,10 +251,7 @@ val list :
    be included in the registration response. Supported values are: \"policy\"."]
 
 val bulk_delete :
-  account_id:string ->
-  id:string list ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> id:string list -> unit -> unit Cloudflare_runtime.op
 (** Delete registrations.
 
 Deletes a list of WARP registrations.
@@ -315,7 +312,7 @@ val delete :
   registration_id:string ->
   account_id:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete registration.
 
 Deletes a WARP registration.

@@ -184,10 +184,7 @@ Update a configured Zero Trust Gateway PAC file.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val delete :
-  pacfile_id:string ->
-  account_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  pacfile_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a PAC file.
 
 Delete a configured Zero Trust Gateway PAC file.

@@ -425,8 +425,4 @@ let delete ~key_name ~namespace_id ~account_id () =
            "/values/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id key_name);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

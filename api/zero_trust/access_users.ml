@@ -231,11 +231,7 @@ let delete ~user_id ~account_id () =
            "/access/users/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id user_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let revoke ~account_or_zone ~account_or_zone_id ?devices ~body () =
   Cloudflare_runtime.make ~meth:`POST

@@ -719,10 +719,7 @@ Update a Sink's credentials or rolling policy, creating a new version of the Sin
 @param sink_id Specifies the publid ID of the sink. *)
 
 val delete :
-  account_id:string ->
-  sink_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  account_id:string -> sink_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete Sink.
 
 Delete Sink in Account.

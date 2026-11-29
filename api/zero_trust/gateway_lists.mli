@@ -428,10 +428,7 @@ Appends or removes an item from a configured Zero Trust list.
 @param account_id Specify the Cloudflare account identifier. *)
 
 val delete :
-  list_id:string ->
-  account_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  list_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete Zero Trust list.
 
 Deletes a Zero Trust list.

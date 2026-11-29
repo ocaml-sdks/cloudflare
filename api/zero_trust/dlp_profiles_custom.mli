@@ -583,10 +583,7 @@ Updates a DLP custom profile.
 @param body The updated parameters for the profile. *)
 
 val delete :
-  account_id:string ->
-  profile_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> profile_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete custom profile.
 
 Deletes a DLP custom profile.

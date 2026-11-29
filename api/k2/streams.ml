@@ -232,9 +232,7 @@ let delete ~account_id ~stream_id () =
            "/k2/streams/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id stream_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 (** {1 Subgroups} *)
 

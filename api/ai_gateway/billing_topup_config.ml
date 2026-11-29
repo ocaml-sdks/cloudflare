@@ -294,6 +294,4 @@ let delete ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/ai-gateway/billing/topup/config";
          ])
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

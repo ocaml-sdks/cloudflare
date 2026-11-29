@@ -450,11 +450,7 @@ Replace the supplied network matchers for a custom application and create a new 
 
 @param id Application ID. *)
 
-val delete :
-  account_id:string ->
-  id:int64 ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+val delete : account_id:string -> id:int64 -> unit -> unit Cloudflare_runtime.op
 (** Delete application.
 
 Delete a custom application and all of its versions. Deletion is rejected when other resources reference the application.

@@ -252,6 +252,4 @@ let delete ~proxy_endpoint_id ~account_id () =
            "/gateway/proxy_endpoints/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id proxy_endpoint_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

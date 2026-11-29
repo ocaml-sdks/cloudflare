@@ -485,9 +485,7 @@ let delete ~list_id ~account_id () =
            "/gateway/lists/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id list_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 (** {1 Subgroups} *)
 

@@ -245,10 +245,7 @@ Rename a source configured for CF Images imports.
 @param source_id Sourcing kit resource identifier. *)
 
 val delete :
-  account_id:string ->
-  source_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  account_id:string -> source_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a sourcing kit source.
 
 Delete a source configured for CF Images imports. Sources used by active imports cannot be deleted.

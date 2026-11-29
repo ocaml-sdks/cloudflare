@@ -261,9 +261,7 @@ let delete ~account_id ~source_id () =
            "/images/v2/sourcingkit/sources/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id source_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let check ~account_id ~source_id () =
   Cloudflare_runtime.make ~meth:`GET

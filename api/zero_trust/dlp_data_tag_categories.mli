@@ -150,10 +150,7 @@ Updates a data tag category and its tags.
 @param body Attributes of the data tag category to update. *)
 
 val delete :
-  account_id:string ->
-  category_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> category_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a single data tag category.
 
 Deletes a data tag category and its tags.

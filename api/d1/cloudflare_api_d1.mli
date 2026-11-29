@@ -740,10 +740,7 @@ Partially update a D1 database's configuration.
 @param database_id D1 database identifier (UUID). *)
 
 val delete :
-  account_id:string ->
-  database_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> database_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete D1 Database.
 
 Delete a D1 database.

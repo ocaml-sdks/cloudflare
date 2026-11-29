@@ -111,10 +111,7 @@ Updates a DLP custom prompt topic entry.
 @param body Update to be applied to the custom prompt topic. *)
 
 val delete :
-  account_id:string ->
-  entry_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> entry_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete custom prompt topic.
 
 Deletes a DLP custom prompt topic entry.

@@ -186,8 +186,4 @@ let delete ~namespace_id ~account_id () =
            "/storage/kv/namespaces/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id namespace_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

@@ -93,8 +93,7 @@ Replaces the browser extension configuration for an account. The configuration m
 
 @param account_id Cloudflare account ID. *)
 
-val delete :
-  account_id:string -> unit -> Jsont.json option Cloudflare_runtime.op
+val delete : account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete browser extension configuration.
 
 Deletes the browser extension configuration for an account. The shard mapping is preserved and not deleted.

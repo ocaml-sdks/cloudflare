@@ -94,10 +94,7 @@ Sets the [/cdn-cgi/image/] URL transformations setting for requests served by a 
 @param script_name Name of the Worker script. *)
 
 val delete :
-  account_id:string ->
-  script_name:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> script_name:string -> unit -> unit Cloudflare_runtime.op
 (** Delete Image Transformations setting for a Worker.
 
 Removes the Worker's [/cdn-cgi/image/] URL transformations setting, so the zone-level Image Transformations settings apply again.

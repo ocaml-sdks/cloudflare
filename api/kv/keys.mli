@@ -376,7 +376,7 @@ val delete :
   namespace_id:string ->
   account_id:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete a key-value pair.
 
 Deletes the specified key and its value from the Workers KV namespace. Use URL-encoding for special characters (for example, [:], [!], [%]) in the key name when constructing the request URL.

@@ -128,9 +128,7 @@ let delete ~zone_id ~sinkhole_id ~ingress_id () =
            "/ingresses/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id ingress_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let list ~account_or_zone ~account_or_zone_id ~sinkhole_id () =
   Cloudflare_runtime.make ~meth:`GET

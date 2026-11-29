@@ -209,7 +209,7 @@ Configure auto top-up with a balance threshold and top-up amount. Requests that 
 
 @param account_id Cloudflare account ID. *)
 
-val delete : account_id:string -> unit -> Jsont.json Cloudflare_runtime.op
+val delete : account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete auto top-up configuration.
 
 Remove the auto top-up configuration for the account. Dashboard sessions only: API token, OAuth, and service credentials are rejected with 403.

@@ -137,9 +137,7 @@ let delete ~account_id ~sinkhole_id () =
            "/intel/sinkholes/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id sinkhole_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 (** {1 Subgroups} *)
 

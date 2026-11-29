@@ -107,7 +107,7 @@ val delete :
   category_id:string ->
   tag_id:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete a single data tag.
 
 Deletes a data tag from a category.

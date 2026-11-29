@@ -268,6 +268,4 @@ let delete ~queue_id ~bucket_name ~account_id ?cf_r2_jurisdiction ~body () =
              List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~body:(Cloudflare_runtime.Json_body (Delete_body.jsont, body))
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

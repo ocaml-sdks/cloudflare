@@ -220,8 +220,4 @@ let delete ~account_id ~validator_id () =
            "/dlp/validators/proximity_words/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id validator_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

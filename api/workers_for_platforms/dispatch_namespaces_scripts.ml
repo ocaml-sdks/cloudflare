@@ -3384,11 +3384,7 @@ let delete ~account_id ~dispatch_namespace ~script_name ?force () =
     ~query:
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.opt "force" Stdlib.string_of_bool force ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 (** {1 Subgroups} *)
 

@@ -206,10 +206,7 @@ Changes the title of the specified Workers KV namespace and returns the updated 
 @param account_id ID of the Cloudflare account that owns the Workers KV namespaces. *)
 
 val delete :
-  namespace_id:string ->
-  account_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  namespace_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a namespace.
 
 Deletes the specified Workers KV namespace and its stored key-value pairs from the account.

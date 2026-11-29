@@ -54,8 +54,7 @@ Updates CMB config.
 
 @param account_id Identifier. *)
 
-val delete :
-  account_id:string -> unit -> Jsont.json option Cloudflare_runtime.op
+val delete : account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete CMB config.
 
 Deletes CMB config.

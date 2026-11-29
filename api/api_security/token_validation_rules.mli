@@ -523,7 +523,7 @@ Updates only the supplied fields on a token validation rule.
 @param rule_id Token Validation Rule ID *)
 
 val delete :
-  zone_id:string -> rule_id:string -> unit -> Jsont.json Cloudflare_runtime.op
+  zone_id:string -> rule_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a token validation rule.
 
 Deletes a token validation rule from the zone.

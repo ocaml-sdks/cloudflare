@@ -136,7 +136,7 @@ Deprecated: spending limits can no longer be created, enabled, or modified and t
 
 @param account_id Cloudflare account ID. *)
 
-val delete : account_id:string -> unit -> Jsont.json Cloudflare_runtime.op
+val delete : account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete spending limit (deprecated).
 
 Remove the spending limit for the account.

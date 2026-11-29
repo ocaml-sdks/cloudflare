@@ -225,7 +225,7 @@ val delete :
   secret_name:string ->
   ?url_encoded:bool ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 [@@ocaml.doc
   "Delete Worker script secret.\n\n\
    Remove a secret from a Worker script by creating a new version without that \

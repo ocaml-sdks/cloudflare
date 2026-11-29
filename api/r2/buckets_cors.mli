@@ -138,7 +138,7 @@ val delete :
   account_id:string ->
   ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
   unit ->
-  Jsont.json Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete Bucket CORS Policy.
 
 Delete the CORS policy for a bucket.

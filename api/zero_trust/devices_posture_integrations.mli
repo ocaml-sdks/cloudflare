@@ -392,7 +392,7 @@ val delete :
   integration_id:string ->
   account_id:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete posture integration.
 
 Delete a configured device posture integration.

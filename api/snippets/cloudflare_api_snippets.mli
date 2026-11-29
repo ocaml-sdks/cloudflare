@@ -126,10 +126,7 @@ Creates or updates a snippet belonging to the zone.
 @param snippet_name Identify the snippet. *)
 
 val delete :
-  zone_id:string ->
-  snippet_name:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  zone_id:string -> snippet_name:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a zone snippet.
 
 Deletes a snippet belonging to the zone. Returns a 4XX response if the zone or snippet no longer exists.

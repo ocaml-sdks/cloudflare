@@ -107,7 +107,7 @@ val delete :
   sensitivity_group_id:string ->
   sensitivity_level_id:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete a single sensitivity level.
 
 Deletes a sensitivity level from a group.

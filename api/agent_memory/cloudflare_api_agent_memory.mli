@@ -486,7 +486,7 @@ val delete_namespace :
   account_id:string ->
   namespace_name:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete a namespace.
 
 Deletes a namespace.
@@ -523,7 +523,7 @@ val delete_profile :
   namespace_name:string ->
   profile_name:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete a profile.
 
 Marks a profile for deletion.
@@ -671,7 +671,7 @@ val delete_session :
   profile_name:string ->
   session_id:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete a session.
 
 Marks all memories and messages in a profile that are tagged with the given session ID for deletion.

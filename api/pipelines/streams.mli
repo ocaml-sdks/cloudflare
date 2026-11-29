@@ -474,10 +474,7 @@ Update a Stream.
 @param stream_id Specifies the public ID of the stream. *)
 
 val delete :
-  account_id:string ->
-  stream_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  account_id:string -> stream_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete Stream.
 
 Delete Stream in Account.

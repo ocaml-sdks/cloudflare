@@ -430,6 +430,4 @@ let delete ~location_id ~account_id () =
            "/gateway/locations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id location_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

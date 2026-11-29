@@ -152,10 +152,7 @@ Updates a DLP entry.
 @param body Settings to enable or disable predefined entry in owning profile. *)
 
 val delete :
-  account_id:string ->
-  entry_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> entry_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete predefined entry.
 
 This is a no-op as predefined entires can't be deleted but is needed for our generated terraform API.

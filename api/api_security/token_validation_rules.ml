@@ -619,6 +619,4 @@ let delete ~zone_id ~rule_id () =
            "/token_validation/rules/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id rule_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

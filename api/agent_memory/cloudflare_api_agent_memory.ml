@@ -480,11 +480,7 @@ let delete_namespace ~account_id ~namespace_name () =
            "/agent-memory/namespaces/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id namespace_name);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let list_profiles ~account_id ~namespace_name ?per_page ?cursor () =
   Cloudflare_runtime.make ~meth:`GET
@@ -526,11 +522,7 @@ let delete_profile ~account_id ~namespace_name ~profile_name () =
            "/profiles/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id profile_name);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let ingest ~account_id ~namespace_name ~profile_name ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -676,11 +668,7 @@ let delete_session ~account_id ~namespace_name ~profile_name ~session_id () =
            "/sessions/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let summary ~account_id ~namespace_name ~profile_name ~body () =
   Cloudflare_runtime.make ~meth:`POST

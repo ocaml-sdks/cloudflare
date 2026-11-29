@@ -1094,10 +1094,7 @@ Update select fields of an existing Zero Trust Gateway rule. Only the fields pro
 @param account_id Specify the Cloudflare account identifier. *)
 
 val delete :
-  rule_id:string ->
-  account_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  rule_id:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a Zero Trust Gateway rule.
 
 Delete a Zero Trust Gateway rule.

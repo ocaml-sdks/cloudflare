@@ -644,7 +644,7 @@ val delete :
   account_id:string ->
   hyperdrive_id:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete Hyperdrive.
 
 Deletes the specified Hyperdrive.

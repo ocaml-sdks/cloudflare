@@ -1356,10 +1356,7 @@ Update the build, deployment, source, or environment settings for a Cloudflare P
 @param account_id Identifier. *)
 
 val delete :
-  project_name:string ->
-  account_id:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  project_name:string -> account_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a Cloudflare Pages project.
 
 Permanently delete a Cloudflare Pages project and its deployments.

@@ -573,7 +573,7 @@ val delete :
   account_id:string ->
   ?force:bool ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete a Pages deployment.
 
 Remove a deployment from a Cloudflare Pages project.

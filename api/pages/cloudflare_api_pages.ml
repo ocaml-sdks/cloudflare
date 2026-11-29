@@ -1953,11 +1953,7 @@ let delete ~project_name ~account_id () =
            "/pages/projects/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id project_name);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 (** {1 Subgroups} *)
 

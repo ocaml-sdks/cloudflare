@@ -541,11 +541,7 @@ let delete ~account_id ~id () =
            "/resource-library/applications/";
            Cloudflare_runtime.path_segment (Stdlib.Int64.to_string id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let references ~account_id ~id () =
   Cloudflare_runtime.make ~meth:`GET

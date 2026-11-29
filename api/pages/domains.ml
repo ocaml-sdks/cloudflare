@@ -304,11 +304,7 @@ let delete ~domain_name ~project_name ~account_id () =
            "/domains/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id domain_name);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 (** {1 Subgroups} *)
 

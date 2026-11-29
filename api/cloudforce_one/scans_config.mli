@@ -136,10 +136,7 @@ Updates an existing scan configuration in Cloudforce One's network scanning serv
 @param config_id Defines the Config ID. *)
 
 val delete :
-  account_id:string ->
-  config_id:string ->
-  unit ->
-  Jsont.json Cloudflare_runtime.op
+  account_id:string -> config_id:string -> unit -> unit Cloudflare_runtime.op
 (** Delete a Scan Config.
 
 Deletes a scan configuration from Cloudforce One's network scanning service.

@@ -229,10 +229,7 @@ Updates and returns the specified Vectorize Index.
 @param account_id Identifier *)
 
 val delete :
-  account_id:string ->
-  index_name:string ->
-  unit ->
-  Jsont.json option Cloudflare_runtime.op
+  account_id:string -> index_name:string -> unit -> unit Cloudflare_runtime.op
 (** Delete Vectorize Index (Deprecated).
 
 Deletes the specified Vectorize Index.

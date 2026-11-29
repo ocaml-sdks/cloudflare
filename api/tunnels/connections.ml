@@ -140,8 +140,4 @@ let cleanup ~account_id ~tunnel_id ?client_id () =
     ~query:
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.opt "client_id" Stdlib.Fun.id client_id ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

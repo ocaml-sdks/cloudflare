@@ -34,7 +34,7 @@ module type S = sig
   (** {!put}'s: the value as the raw body, or, with [metadata], as
       [multipart/form-data]. *)
 
-  val delete_op : t -> string -> Jsont.json option Cloudflare_runtime.op
+  val delete_op : t -> string -> unit Cloudflare_runtime.op
 
   val list_op :
     ?prefix:string ->

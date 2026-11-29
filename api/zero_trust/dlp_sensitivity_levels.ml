@@ -141,8 +141,4 @@ let delete ~account_id ~sensitivity_group_id ~sensitivity_level_id () =
            "/levels/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id sensitivity_level_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

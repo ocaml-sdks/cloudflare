@@ -216,7 +216,7 @@ val delete :
   proxy_endpoint_id:string ->
   account_id:string ->
   unit ->
-  Jsont.json Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete a proxy endpoint.
 
 Delete a configured Zero Trust Gateway proxy endpoint.

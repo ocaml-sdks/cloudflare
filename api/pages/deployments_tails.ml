@@ -59,8 +59,4 @@ let delete ~tail_id ~deployment_id ~project_name ~account_id () =
            "/tails/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id tail_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

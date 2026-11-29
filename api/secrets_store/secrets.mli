@@ -277,7 +277,7 @@ val bulk_delete :
   store_id:string ->
   body:Delete_secrets_request.t ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete secrets.
 
 Deletes one or more secrets.
@@ -342,7 +342,7 @@ val delete :
   store_id:string ->
   secret_id:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete a secret.
 
 Deletes a single secret.

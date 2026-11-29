@@ -271,11 +271,7 @@ let delete ~account_id ~index_name () =
            "/vectorize/v2/indexes/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id index_name);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let info ~account_id ~index_name () =
   Cloudflare_runtime.make ~meth:`GET

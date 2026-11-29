@@ -212,7 +212,7 @@ val delete :
   account_id:string ->
   dispatch_namespace:string ->
   unit ->
-  Jsont.json option Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete Workers for Platforms Dispatch Namespace.
 
 Delete a Workers for Platforms dispatch namespace.

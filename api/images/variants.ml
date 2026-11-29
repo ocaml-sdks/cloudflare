@@ -235,6 +235,4 @@ let delete ~variant_id ~account_id () =
            "/images/v1/variants/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id variant_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

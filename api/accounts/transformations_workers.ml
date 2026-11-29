@@ -77,8 +77,4 @@ let delete ~account_id ~script_name () =
            "/settings/transformations/workers/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id script_name);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

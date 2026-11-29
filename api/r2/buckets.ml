@@ -302,9 +302,7 @@ let delete ~bucket_name ~account_id ?cf_r2_jurisdiction () =
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
              List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
-    ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 (** {1 Subgroups} *)
 

@@ -500,8 +500,4 @@ let delete ~integration_id ~account_id () =
            "/devices/posture/integration/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id integration_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

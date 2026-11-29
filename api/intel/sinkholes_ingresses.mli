@@ -123,7 +123,7 @@ val delete :
   sinkhole_id:string ->
   ingress_id:string ->
   unit ->
-  Jsont.json Cloudflare_runtime.op
+  unit Cloudflare_runtime.op
 (** Delete an ingress rule.
 
 Delete the specified ingress rule. The sinkhole must belong to the same account as the zone.

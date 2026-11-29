@@ -239,11 +239,7 @@ let delete ~account_id ~sensitivity_group_id () =
            "/dlp/sensitivity_groups/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id sensitivity_group_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let get_level_order ~account_id ~sensitivity_group_id () =
   Cloudflare_runtime.make ~meth:`GET

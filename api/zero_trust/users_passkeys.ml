@@ -14,8 +14,4 @@ let delete ~user_id ~account_id ~authenticator_id () =
            "/passkeys/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id authenticator_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

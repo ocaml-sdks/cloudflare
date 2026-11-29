@@ -974,11 +974,7 @@ let delete ~account_id ~hyperdrive_id () =
            "/hyperdrive/configs/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id hyperdrive_id);
          ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
-            (Jsont.option Jsont.json)))
-    ()
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
 let restart ~account_id ~hyperdrive_id () =
   Cloudflare_runtime.make ~meth:`POST
