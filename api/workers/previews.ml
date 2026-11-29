@@ -461,6 +461,12 @@ let list ~account_id ~worker_id ?page ?per_page ?order_by ?order ?slug ?name ()
            Cloudflare_runtime.Query.opt "slug" Stdlib.Fun.id slug;
            Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Preview.jsont))
     ()

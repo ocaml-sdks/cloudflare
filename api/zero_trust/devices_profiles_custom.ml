@@ -1100,6 +1100,12 @@ let list ~account_id ?profile_type () =
            Cloudflare_runtime.Query.opt "profile_type" Profile_type.to_string
              profile_type;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Device_settings_policy.jsont))
@@ -1161,6 +1167,12 @@ let delete ~policy_id ~account_id () =
            "/devices/policy/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id policy_id);
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Device_settings_policy.jsont))

@@ -456,6 +456,12 @@ let list ~account_id ~bucket_name ?per_page ?prefix ?delimiter ?cursor
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
              List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont R2_object.jsont))
     ()

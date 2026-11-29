@@ -136,6 +136,12 @@ end
 let list () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/user/invites" ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont User_invite.jsont))
     ()

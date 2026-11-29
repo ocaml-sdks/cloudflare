@@ -107,6 +107,12 @@ let list ~account_id ?per_page ?before ?page ?since () =
              page;
            Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont History.jsont))
     ()

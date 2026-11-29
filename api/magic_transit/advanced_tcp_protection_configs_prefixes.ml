@@ -81,6 +81,12 @@ let list ~account_id ?page ?per_page ?order ?direction () =
            Cloudflare_runtime.Query.opt "order" Stdlib.Fun.id order;
            Cloudflare_runtime.Query.opt "direction" Stdlib.Fun.id direction;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Prefix.jsont))
     ()

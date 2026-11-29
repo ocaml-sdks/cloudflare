@@ -1,0 +1,19 @@
+rulesets list accepts: cursor cursor, page -, offset -
+organizations list accepts: cursor page_token, page -, offset -
+DNS records list accepts: cursor cursor, page page, offset -
+rulesets, cursors.after: next page with cursor=NEXT
+rulesets, no cursor: last page
+organizations, next_page_token: next page with page_token=T2
+organizations, empty token: last page
+next_cursor: next page with cursor=C2
+same cursor again: last page
+DNS records, pages 1/3: next page with page=2
+DNS records, page 3/3: last page
+page, per_page and total_count: next page with page=3
+page, full, no totals: next page with page=2
+page, short, no totals: last page
+offset 0 of 5: next page with offset=2
+offset 4 of 5: last page
+no paging, one page: last page
+no paging, more pages: Invalid_argument "Cloudflare_runtime.next_page: GET /items has more pages, which its query parameters cannot select (set the page in the request instead)"
+no result_info members: last page

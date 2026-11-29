@@ -218,6 +218,12 @@ let get ~zone_id ?subdomain () =
     ~query:
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.opt "subdomain" Stdlib.Fun.id subdomain ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Dns_record.jsont))
     ()

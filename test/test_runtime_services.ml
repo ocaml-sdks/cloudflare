@@ -18,7 +18,7 @@ let check_raises f pred msg =
 let test_pagination () =
   let base_op = R.make ~meth:`GET ~path:"/items" ~response:(R.Json (R.page_jsont Jsont.int)) () in
   let make_page ?page ?per_page ?count ?total_count ?total_pages ?cursor () =
-    { R.items = [ 1 ]; info = Some { page; per_page; count; total_count; total_pages; cursor } }
+    { R.items = [ 1 ]; info = Some { page; per_page; count; total_count; total_pages; cursor; raw = Jsont.Json.null () } }
   in
   (* Cursor progression + repeated-cursor termination. *)
   (match R.next_page base_op (make_page ~cursor:"c1" ()) with

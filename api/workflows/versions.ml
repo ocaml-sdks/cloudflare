@@ -1193,6 +1193,12 @@ let list ~workflow_name ~account_id ?per_page ?page () =
            Cloudflare_runtime.Query.opt "page" Cloudflare_runtime.Query.float
              page;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()

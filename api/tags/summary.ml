@@ -28,6 +28,12 @@ let get ~account_id ?cursor () =
     ~query:
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Tag_key_summary.jsont))

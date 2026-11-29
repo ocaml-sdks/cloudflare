@@ -343,6 +343,12 @@ let list ~account_id ?page ?per_page ?search ?order ?direction ?provenance () =
            Cloudflare_runtime.Query.opt "provenance" Provenance.to_string
              provenance;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Impersonation_registry.jsont))

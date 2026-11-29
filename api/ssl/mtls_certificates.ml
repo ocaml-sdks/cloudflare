@@ -237,6 +237,12 @@ let list ~account_id ?page ?per_page ?limit ?offset ?type_ () =
            Cloudflare_runtime.Query.opt_csv "type" List_type_item.to_string
              type_;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.Some "offset";
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Certificate_object_3.jsont))

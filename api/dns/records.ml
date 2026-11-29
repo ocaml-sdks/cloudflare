@@ -2958,6 +2958,12 @@ let list ~zone_id ?name ?name_exact ?name_contains ?name_startswith
            Cloudflare_runtime.Query.opt "shadowing_name" Stdlib.Fun.id
              shadowing_name;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Dns_record_response.jsont))
@@ -3118,6 +3124,12 @@ let scan_list ~zone_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
            "/dns_records/scan/review";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Dns_record_response.jsont))

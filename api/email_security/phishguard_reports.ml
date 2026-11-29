@@ -179,6 +179,12 @@ let list ~account_id ?start ?end_ ?from_date ?to_date ?page ?per_page () =
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Phish_guard_report.jsont))

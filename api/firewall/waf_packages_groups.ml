@@ -143,6 +143,12 @@ let list ~package_id ~zone_id ?mode ?page ?per_page ?order ?direction ?match_
            Cloudflare_runtime.Query.opt "rules_count"
              Cloudflare_runtime.Query.float rules_count;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Schemas_group.jsont))

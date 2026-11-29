@@ -265,6 +265,12 @@ let list ~account_id ?comment ?is_deleted ?network_subset ?network_superset
            Cloudflare_runtime.Query.opt "page" Cloudflare_runtime.Query.float
              page;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Teamnet.jsont))
     ()

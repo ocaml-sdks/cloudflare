@@ -231,6 +231,12 @@ let list ~account_id ~store_id ?direction ?page ?per_page ?search ?order ?scopes
            Cloudflare_runtime.Query.opt_csv "scopes"
              Inheritable_scopes_item.to_string scopes;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Secret_object.jsont))
@@ -249,6 +255,12 @@ let create ~account_id ~store_id ~body () =
          ])
     ~body:
       (Cloudflare_runtime.Json_body (Jsont.list Create_secret_object.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Secret_object.jsont))

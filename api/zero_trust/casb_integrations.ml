@@ -541,6 +541,12 @@ let list ~account_id ?application ?direction ?dlp_enabled ?order ?page
            Cloudflare_runtime.Query.opt "status" List_status.to_string status;
            Cloudflare_runtime.Query.opt "use_cases" Stdlib.Fun.id use_cases;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Integration_v2_list_item.jsont))

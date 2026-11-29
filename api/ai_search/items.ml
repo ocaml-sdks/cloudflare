@@ -739,6 +739,12 @@ let list ~id ~account_id ~namespace ?page ?per_page ?search ?sort_by ?status
            Cloudflare_runtime.Query.opt "item_id" Stdlib.Fun.id item_id;
            Cloudflare_runtime.Query.opt "key" Stdlib.Fun.id key;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
@@ -860,6 +866,12 @@ let chunks ~id ~item_id ~account_id ~namespace ?limit ?offset () =
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.Some "offset";
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Chunks_item.jsont))
     ()
@@ -902,6 +914,12 @@ let logs ~id ~item_id ~account_id ~namespace ?limit ?cursor () =
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Logs_item.jsont))
     ()

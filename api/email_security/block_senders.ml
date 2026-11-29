@@ -491,6 +491,12 @@ let list ~account_id ?page ?per_page ?search ?order ?direction ?pattern_type
            Cloudflare_runtime.Query.opt "pattern" Stdlib.Fun.id pattern;
            Cloudflare_runtime.Query.opt "expired" Stdlib.string_of_bool expired;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Blocked_sender.jsont))

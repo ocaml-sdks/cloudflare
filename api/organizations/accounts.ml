@@ -341,6 +341,12 @@ let list ~organization_id ?account_pubname ?account_pubname_starts_with
     ~headers:
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.opt "Accept" Stdlib.Fun.id accept ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "page_token";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()

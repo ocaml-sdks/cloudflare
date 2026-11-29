@@ -429,6 +429,12 @@ let list_namespaces ~account_id ?per_page ?order ?direction ?cursor () =
              List_namespaces_direction.to_string direction;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont List_namespaces_item.jsont))
@@ -497,6 +503,12 @@ let list_profiles ~account_id ~namespace_name ?per_page ?cursor () =
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont List_profiles_item.jsont))
@@ -563,6 +575,12 @@ let list_memories ~account_id ~namespace_name ~profile_name ?per_page ?cursor
            Cloudflare_runtime.Query.opt "type" List_memories_type.to_string
              type_;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont List_memories_item.jsont))

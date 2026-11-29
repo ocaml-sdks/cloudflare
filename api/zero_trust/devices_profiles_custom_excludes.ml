@@ -141,6 +141,12 @@ let get ~policy_id ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id policy_id);
            "/exclude";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Split_tunnel.jsont))
@@ -159,6 +165,12 @@ let update ~policy_id ~account_id ~body () =
          ])
     ~body:
       (Cloudflare_runtime.Json_body (Jsont.list Split_tunnel_request.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Split_tunnel.jsont))
@@ -181,6 +193,12 @@ let delete ~policy_id ~account_id ?reset_defaults () =
            Cloudflare_runtime.Query.opt "reset_defaults" Stdlib.string_of_bool
              reset_defaults;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Split_tunnel.jsont))

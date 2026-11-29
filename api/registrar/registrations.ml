@@ -962,6 +962,12 @@ let list ~account_id ?cursor ?per_page ?direction ?sort_by () =
              direction;
            Cloudflare_runtime.Query.opt "sort_by" List_sort_by.to_string sort_by;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Registration.jsont))

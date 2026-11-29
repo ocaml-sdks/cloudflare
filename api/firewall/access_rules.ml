@@ -390,6 +390,12 @@ let list ~account_or_zone ~account_or_zone_id ?mode ?configuration_target
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Schemas_rule.jsont))

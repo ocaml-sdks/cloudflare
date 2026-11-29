@@ -172,6 +172,12 @@ let list_account ~id ~account_id ?page ?per_page () =
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
@@ -247,6 +253,12 @@ let logs_account ~id ~job_id ~account_id ?page ?per_page () =
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Logs_item.jsont))
     ()
@@ -270,6 +282,12 @@ let list_account_2 ~id ~account_id ~namespace ?page ?per_page () =
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
@@ -353,6 +371,12 @@ let logs_account_2 ~id ~job_id ~account_id ~namespace ?page ?per_page () =
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Logs_item.jsont))
     ()

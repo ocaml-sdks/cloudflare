@@ -82,6 +82,12 @@ let list_apis ?cursor ?per_page ?application ?name ?variants () =
            Cloudflare_runtime.Query.opt "variants" Stdlib.string_of_bool
              variants;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Category_name.jsont))
@@ -98,6 +104,12 @@ let list_applications ?cursor ?per_page ?name () =
              per_page;
            Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Category_application.jsont))
@@ -118,6 +130,12 @@ let list_operations ?cursor ?per_page ?application ?api ?name ?variants () =
            Cloudflare_runtime.Query.opt "variants" Stdlib.string_of_bool
              variants;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Category_name.jsont))

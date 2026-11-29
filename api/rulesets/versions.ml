@@ -3488,6 +3488,12 @@ let list ~account_or_zone ~ruleset_id ~account_or_zone_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id ruleset_id);
            "/versions";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()

@@ -270,6 +270,12 @@ let list ~account_id ?name ?is_deleted ?existed_at ?uuid ?was_active_at
            Cloudflare_runtime.Query.opt "page" Cloudflare_runtime.Query.float
              page;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Warp_connector_tunnel.jsont))

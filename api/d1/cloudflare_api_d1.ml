@@ -1007,6 +1007,12 @@ let list ~account_id ?name ?page ?per_page ?fields () =
            Cloudflare_runtime.Query.opt_csv "fields" List_fields_item.to_string
              fields;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Database_response.jsont))

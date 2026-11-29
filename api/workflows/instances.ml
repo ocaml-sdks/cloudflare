@@ -927,6 +927,12 @@ let list ~workflow_name ~account_id ?page ?per_page ?cursor ?direction ?status
            Cloudflare_runtime.Query.opt "date_start" Stdlib.Fun.id date_start;
            Cloudflare_runtime.Query.opt "date_end" Stdlib.Fun.id date_end;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()

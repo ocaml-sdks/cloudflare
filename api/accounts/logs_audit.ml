@@ -552,6 +552,12 @@ let list ~account_id ?account_name ?action_result ?action_type ?actor_context
              limit;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Audit_logs_v2.jsont))
@@ -596,6 +602,12 @@ let history ~account_id ~id ~action_time ~since ~before ?direction ?limit
              limit;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Audit_logs_v2.jsont))

@@ -33,6 +33,12 @@ let query_get ~account_or_zone ~account_or_zone_id ~query () =
            "/logs/explorer/query/sql";
          ])
     ~query:(Stdlib.List.concat [ [ ("query", Stdlib.Fun.id query) ] ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Jsont.json))
     ()
@@ -51,6 +57,12 @@ let query ~account_or_zone ~account_or_zone_id ~body () =
          ])
     ~body:
       (Cloudflare_runtime.Raw_body { content_type = "text/plain"; data = body })
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Jsont.json))
     ()

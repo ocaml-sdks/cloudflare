@@ -371,6 +371,12 @@ let list ~user_id ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id user_id);
            "/active_sessions";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()

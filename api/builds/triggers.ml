@@ -897,6 +897,12 @@ let list ~account_id ~external_script_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id external_script_id);
            "/triggers";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Trigger_response.jsont))

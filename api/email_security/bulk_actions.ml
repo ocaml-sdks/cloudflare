@@ -555,6 +555,12 @@ let list ~account_id ?page ?per_page ?action_type ?status () =
            Cloudflare_runtime.Query.opt "status" Bulk_job_status.to_string
              status;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Bulk_job_detail.jsont))

@@ -218,6 +218,12 @@ let list ~account_id ~application_id ?per_page ?page_token ?state ?name_prefix
            Cloudflare_runtime.Query.opt "state" List_v1_state.to_string state;
            Cloudflare_runtime.Query.opt "name_prefix" Stdlib.Fun.id name_prefix;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "page_token";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Container_instance.jsont))

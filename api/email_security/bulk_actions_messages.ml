@@ -986,6 +986,12 @@ let list ~account_id ~job_id ?page ?per_page ?status () =
            Cloudflare_runtime.Query.opt "status"
              Bulk_action_message_status.to_string status;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Bulk_action_message_detail.jsont))

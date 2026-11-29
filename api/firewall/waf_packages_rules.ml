@@ -513,6 +513,12 @@ let list ~package_id ~zone_id ?mode ?group_id ?page ?per_page ?order ?direction
            Cloudflare_runtime.Query.opt "description" Stdlib.Fun.id description;
            Cloudflare_runtime.Query.opt "priority" Stdlib.Fun.id priority;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Rule.jsont))
     ()

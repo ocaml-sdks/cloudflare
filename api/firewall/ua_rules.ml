@@ -262,6 +262,12 @@ let list ~zone_id ?page ?description ?per_page ?user_agent ?paused () =
            Cloudflare_runtime.Query.opt "user_agent" Stdlib.Fun.id user_agent;
            Cloudflare_runtime.Query.opt "paused" Stdlib.string_of_bool paused;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Jsont.json))
     ()

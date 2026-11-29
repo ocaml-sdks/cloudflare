@@ -28,6 +28,12 @@ let list ~mtls_certificate_id ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id mtls_certificate_id);
            "/associations";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Association_object.jsont))

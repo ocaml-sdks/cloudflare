@@ -452,6 +452,12 @@ let list ~account_id ?filter ?limit ?offset ?cursor ?order_by ?search ?lookup
            Cloudflare_runtime.Query.opt "lookup" Stdlib.Fun.id lookup;
            Cloudflare_runtime.Query.opt "fields" Stdlib.Fun.id fields;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.Some "offset";
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Application_list_item.jsont))
@@ -491,6 +497,12 @@ let lookup ~account_id ?filter ?limit ?fields ~body () =
          ])
     ~body:
       (Cloudflare_runtime.Json_body (Lookup_applications_request.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Application_list_item.jsont))

@@ -51,6 +51,12 @@ let get ?since ?until ?cdn_traffic () =
            Cloudflare_runtime.Query.opt "cdn_traffic" Stdlib.string_of_bool
              cdn_traffic;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Zone_report.jsont))
     ()

@@ -587,6 +587,12 @@ let list ?name ?status ?type_ ?account_id ?account_name ?page ?per_page ?order
              direction;
            Cloudflare_runtime.Query.opt "match" List_match.to_string match_;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Zone.jsont))
     ()

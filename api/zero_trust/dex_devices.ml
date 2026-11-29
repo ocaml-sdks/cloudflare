@@ -570,6 +570,12 @@ let list ~account_id ~to_ ~from ~page ~per_page ?sort_by ?colo ?device_id ?mode
            Cloudflare_runtime.Query.opt "version" Stdlib.Fun.id version;
            Cloudflare_runtime.Query.opt "source" Source.to_string source;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Device.jsont))
     ()

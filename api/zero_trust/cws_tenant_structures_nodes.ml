@@ -209,6 +209,12 @@ let list ~account_id ~structure_id ?cursor ?per_page ?order ?direction
            Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt "parent" Stdlib.Fun.id parent;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Tenant_structure_node.jsont))

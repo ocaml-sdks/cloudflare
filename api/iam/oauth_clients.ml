@@ -644,6 +644,12 @@ let list ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/oauth_clients";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Oauth_client.jsont))

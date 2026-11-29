@@ -619,6 +619,12 @@ let list ~account_id ?page ?per_page ?direction ?include_expired () =
            Cloudflare_runtime.Query.opt "include_expired" Stdlib.string_of_bool
              include_expired;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Token_base.jsont))
     ()

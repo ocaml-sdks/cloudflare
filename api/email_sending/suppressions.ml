@@ -448,6 +448,12 @@ let list ~account_id ?per_page ?cursor ?email ?search ?reason ?scope_type
              scope_type;
            Cloudflare_runtime.Query.opt "scope_value" Stdlib.Fun.id scope_value;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()

@@ -125,6 +125,12 @@ let list ~zone_id ?page ?per_page ?status () =
              Cloudflare_runtime.Query.float per_page;
            Cloudflare_runtime.Query.opt "status" List_status.to_string status;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Hostname_assoc_object.jsont))

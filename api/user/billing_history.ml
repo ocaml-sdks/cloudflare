@@ -83,6 +83,12 @@ let list ?page ?per_page ?order ?occurred_at ?type_ ?action () =
            Cloudflare_runtime.Query.opt "type" Stdlib.Fun.id type_;
            Cloudflare_runtime.Query.opt "action" Stdlib.Fun.id action;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Billing_history.jsont))

@@ -25,6 +25,15 @@ let print_records ~zone_name =
   operations sit at the top (`Cloudflare_api_zones.list`).
 - **Results:** operations return the `result` of Cloudflare's response
   envelope, or a `'a Cloudflare_runtime.page` for paginated lists.
+- **Pagination:** `all` and `fold_pages` follow the pages with what the
+  response gives and what the operation accepts (its `paging`, from the
+  spec): the next cursor (whether in `cursor`, `cursors.after`,
+  `next_cursor` or `next_page_token`), the next page number while the
+  totals say there are more (or, without totals, while pages are full),
+  or the next offset. Some operations select their pages in the request
+  body (searches, mostly): when such a response says there are more
+  pages, `all` fails with `Invalid_argument` instead of returning only the
+  first page. `page.info.raw` keeps the whole `result_info`.
 - **Request bodies** are records for JSON bodies, strings for raw ones,
   and records with one field per part for `multipart/form-data` (text,
   JSON, or a `Cloudflare_runtime.Multipart.file` for files). Uploading a

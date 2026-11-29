@@ -230,6 +230,12 @@ let review ~account_id ~report_id ~body () =
            "/mitigations/appeal";
          ])
     ~body:(Cloudflare_runtime.Json_body (Mitigation_appeal_request.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Mitigation_list_item.jsont))

@@ -173,6 +173,12 @@ let list ~account_id ~tag_key ?type_ ?cursor () =
            Cloudflare_runtime.Query.opt "type" Resource_type.to_string type_;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Jsont.string))
     ()

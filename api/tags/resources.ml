@@ -882,6 +882,12 @@ let list ~account_id ?include_navigation ?type_ ?name ?id ?case_insensitive ?tag
            Cloudflare_runtime.Query.opt_list "tag" Stdlib.Fun.id tag;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Tagged_resource_object.jsont))

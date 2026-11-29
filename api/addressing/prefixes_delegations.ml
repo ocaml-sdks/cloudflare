@@ -81,6 +81,12 @@ let list ~prefix_id ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id prefix_id);
            "/delegations";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Ipam_delegations.jsont))

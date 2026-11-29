@@ -467,6 +467,12 @@ let list ~account_id ~application_id ?auth_method ?environment ?page ?page_size
            Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
              page_size;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Setup_flow.jsont))
     ()

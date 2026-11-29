@@ -617,6 +617,12 @@ let list ~zone_id ~schema_id ?feature ?host ?method_ ?endpoint ?page ?per_page
            Cloudflare_runtime.Query.opt "operation_status"
              List_operation_status.to_string operation_status;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()

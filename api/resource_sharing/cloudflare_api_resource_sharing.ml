@@ -459,6 +459,12 @@ let list ~account_id ?status ?kind ?target_type ?resource_types ?order
              List_include_tags_from.to_string include_tags_from;
            Cloudflare_runtime.Query.opt_list "tag" Stdlib.Fun.id tag;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Share_object.jsont))

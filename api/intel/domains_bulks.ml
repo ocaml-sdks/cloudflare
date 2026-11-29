@@ -171,6 +171,12 @@ let get ~account_id ?domain ?include_ranking ?skip_dns ?skip_ranking () =
            Cloudflare_runtime.Query.opt "skip_ranking" Stdlib.string_of_bool
              skip_ranking;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Get_item.jsont))
     ()

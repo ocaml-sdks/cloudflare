@@ -155,6 +155,12 @@ let list ~zone_id ?page ?per_page ?omit_source ?validation_enabled () =
            Cloudflare_runtime.Query.opt "validation_enabled"
              Stdlib.string_of_bool validation_enabled;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Old_public_schema.jsont))

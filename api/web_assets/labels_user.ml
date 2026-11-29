@@ -162,6 +162,12 @@ let bulk_create ~zone_id ~body () =
            "/api_gateway/labels/user";
          ])
     ~body:(Cloudflare_runtime.Json_body (Jsont.list Label_request.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Label.jsont))
     ()
@@ -176,6 +182,12 @@ let bulk_delete ~zone_id ~body () =
            "/api_gateway/labels/user";
          ])
     ~body:(Cloudflare_runtime.Json_body (Jsont.list Jsont.string, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Label.jsont))
     ()

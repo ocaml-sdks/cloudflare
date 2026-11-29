@@ -352,6 +352,12 @@ let databases ~account_id ?order_by ?database_name ?exact ?since ?until ?limit
            Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Insights_database_usage.jsont))
@@ -376,6 +382,12 @@ let queries ~account_id ?order_by ?database_id ?since ?until ?limit () =
            Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Insights_query_usage.jsont))

@@ -328,6 +328,12 @@ let list ~account_id ?cursor ?sort_by ?sort_order ?last_seen_user_email
              Stdlib.Fun.id last_seen_registration_policy_id;
            Cloudflare_runtime.Query.opt "include" Stdlib.Fun.id include_;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Physical_device.jsont))

@@ -237,6 +237,12 @@ let list ~organization_id ?status ?user_email ?user_email_contains
            Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
              page_size;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "page_token";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Member.jsont))
     ()

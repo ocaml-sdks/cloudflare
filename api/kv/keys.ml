@@ -331,6 +331,12 @@ let list ~namespace_id ~account_id ?limit ?prefix ?cursor () =
            Cloudflare_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Key.jsont))
     ()

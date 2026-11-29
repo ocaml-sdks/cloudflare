@@ -159,6 +159,12 @@ let list ~account_or_zone ~account_or_zone_id ?per_page ?cursor ?field_changed
            Cloudflare_runtime.Query.opt "before" Stdlib.Fun.id before;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Audit_log.jsont))
     ()
@@ -190,6 +196,12 @@ let get ~account_or_zone ~account_or_zone_id ~issue_id ?per_page ?cursor
            Cloudflare_runtime.Query.opt "before" Stdlib.Fun.id before;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Audit_log.jsont))
     ()

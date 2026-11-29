@@ -3989,6 +3989,12 @@ let list_account ~account_id ?page ?per_page ?search ?hostname ?namespace
            Cloudflare_runtime.Query.opt "order_by_direction"
              List_order_by_direction.to_string order_by_direction;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
@@ -4124,6 +4130,12 @@ let list_account_2 ~account_id ~namespace ?page ?per_page ?search ?hostname
            Cloudflare_runtime.Query.opt "order_by_direction"
              List_order_by_direction.to_string order_by_direction;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()

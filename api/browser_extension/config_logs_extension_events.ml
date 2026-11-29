@@ -396,6 +396,12 @@ let search ~account_id ~body () =
          ])
     ~body:
       (Cloudflare_runtime.Json_body (Extension_events_search_request.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Extension_event_log_row.jsont))

@@ -638,6 +638,12 @@ let list_account ~account_or_zone ~account_or_zone_id ?page ?per_page ?enabled
              Cloudflare_runtime.Query.float per_page;
            Cloudflare_runtime.Query.opt "enabled" Stdlib.string_of_bool enabled;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Account_rule.jsont))

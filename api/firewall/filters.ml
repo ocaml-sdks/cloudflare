@@ -106,6 +106,12 @@ let list ~zone_id ?paused ?expression ?description ?ref ?page ?per_page ?id () =
              Cloudflare_runtime.Query.float per_page;
            Cloudflare_runtime.Query.opt "id" Stdlib.Fun.id id;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Filter.jsont))
     ()
@@ -120,6 +126,12 @@ let create ~zone_id ~body () =
            "/filters";
          ])
     ~body:(Cloudflare_runtime.Json_body (Jsont.list Filter.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Filter.jsont))
     ()
@@ -136,6 +148,12 @@ let bulk_update ~zone_id ~body () =
     ~body:
       (Cloudflare_runtime.Json_body
          (Jsont.list Filter_rule_update_request.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Filter.jsont))
     ()
@@ -152,6 +170,12 @@ let bulk_delete ~zone_id ~id () =
     ~query:
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.list "id" Stdlib.Fun.id id ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Bulk_delete_item.jsont))

@@ -58,6 +58,12 @@ let create ~account_id ~body () =
            "/magic/advanced_tcp_protection/configs/prefixes/bulk";
          ])
     ~body:(Cloudflare_runtime.Json_body (Jsont.list New_prefix.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Prefix.jsont))
     ()

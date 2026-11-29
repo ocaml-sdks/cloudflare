@@ -387,6 +387,12 @@ let list ~zone_id ?description ?action ?page ?per_page ?id ?paused () =
            Cloudflare_runtime.Query.opt "id" Stdlib.Fun.id id;
            Cloudflare_runtime.Query.opt "paused" Stdlib.string_of_bool paused;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Filter_rule_response.jsont))
@@ -402,6 +408,12 @@ let create ~zone_id ~body () =
            "/firewall/rules";
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Filter_rule_response.jsont))
@@ -417,6 +429,12 @@ let bulk_update ~zone_id ~body () =
            "/firewall/rules";
          ])
     ~body:(Cloudflare_runtime.Json_body (Bulk_update_body.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Filter_rule_response.jsont))
@@ -432,6 +450,12 @@ let bulk_edit ~zone_id ~body () =
            "/firewall/rules";
          ])
     ~body:(Cloudflare_runtime.Json_body (Bulk_update_body.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Filter_rule_response.jsont))
@@ -447,6 +471,12 @@ let bulk_delete ~zone_id ~body () =
            "/firewall/rules";
          ])
     ~body:(Cloudflare_runtime.Json_body (Bulk_delete_body.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Filter_rule_response.jsont))
@@ -497,6 +527,12 @@ let edit ~rule_id ~zone_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id rule_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Filter_rule_response.jsont))

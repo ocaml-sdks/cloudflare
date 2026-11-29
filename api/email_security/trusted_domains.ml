@@ -471,6 +471,12 @@ let list ~account_id ?page ?per_page ?search ?order ?direction ?is_recent
              is_similarity;
            Cloudflare_runtime.Query.opt "pattern" Stdlib.Fun.id pattern;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Trusted_domain.jsont))

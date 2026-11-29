@@ -179,6 +179,12 @@ let list ~waiting_room_id ~zone_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id waiting_room_id);
            "/rules";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Rule_result.jsont))
     ()
@@ -195,6 +201,12 @@ let create ~waiting_room_id ~zone_id ~body () =
            "/rules";
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_rule.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Rule_result.jsont))
     ()
@@ -211,6 +223,12 @@ let update ~waiting_room_id ~zone_id ~body () =
            "/rules";
          ])
     ~body:(Cloudflare_runtime.Json_body (Jsont.list Create_rule.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Rule_result.jsont))
     ()
@@ -228,6 +246,12 @@ let edit ~rule_id ~waiting_room_id ~zone_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id rule_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Patch_rule.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Rule_result.jsont))
     ()
@@ -244,6 +268,12 @@ let delete ~rule_id ~waiting_room_id ~zone_id () =
            "/rules/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id rule_id);
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Rule_result.jsont))
     ()

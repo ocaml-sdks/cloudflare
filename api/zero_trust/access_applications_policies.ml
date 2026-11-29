@@ -1640,6 +1640,12 @@ let make_reusable ~app_id ~policy_id ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id policy_id);
            "/make_reusable";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont App_policy_result.jsont))
@@ -1665,6 +1671,12 @@ let list ~account_or_zone ~app_id ~account_or_zone_id ?page ?per_page () =
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont App_policy_result.jsont))

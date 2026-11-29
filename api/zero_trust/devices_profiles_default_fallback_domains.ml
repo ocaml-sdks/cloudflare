@@ -33,6 +33,12 @@ let get ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/devices/policy/fallback_domains";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Fallback_domain.jsont))
@@ -49,6 +55,12 @@ let update ~account_id ~body () =
          ])
     ~body:
       (Cloudflare_runtime.Json_body (Jsont.list Fallback_domain.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Fallback_domain.jsont))
@@ -69,6 +81,12 @@ let delete ~account_id ?reset_defaults () =
            Cloudflare_runtime.Query.opt "reset_defaults" Stdlib.string_of_bool
              reset_defaults;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Fallback_domain.jsont))

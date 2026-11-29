@@ -1279,6 +1279,12 @@ let list ~account_id ?page ?per_page ?order ?order_by ?search ?service ?type_
            Cloudflare_runtime.Query.opt "status" List_item_status.to_string
              status;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
@@ -1430,6 +1436,12 @@ let occurrences ~account_id ~issue_id ?cursor ?per_page () =
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Issue_occurrence.jsont))

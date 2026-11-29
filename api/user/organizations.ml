@@ -137,6 +137,12 @@ let list ?name ?page ?per_page ?order ?direction ?match_ ?status () =
            Cloudflare_runtime.Query.opt "match" List_match.to_string match_;
            Cloudflare_runtime.Query.opt "status" List_status.to_string status;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Organization.jsont))

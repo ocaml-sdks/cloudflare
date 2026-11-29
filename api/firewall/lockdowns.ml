@@ -215,6 +215,12 @@ let list ~zone_id ?page ?description ?modified_on ?ip ?priority ?uri_search
              description_search;
            Cloudflare_runtime.Query.opt "ip_search" Stdlib.Fun.id ip_search;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Zonelockdown.jsont))

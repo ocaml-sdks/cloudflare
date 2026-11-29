@@ -42,6 +42,12 @@ let list ~account_id ?limit ?offset ?cursor () =
            Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.Some "offset";
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Category.jsont))
     ()

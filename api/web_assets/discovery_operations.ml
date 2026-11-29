@@ -270,6 +270,12 @@ let list ~zone_id ?page ?per_page ?host ?method_ ?endpoint ?direction ?order
            Cloudflare_runtime.Query.opt "state" Api_discovery_state.to_string
              state;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Discovery_operation.jsont))
@@ -307,6 +313,12 @@ let get ~zone_id ~discovery_id () =
            "/api_gateway/discovery/operations/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id discovery_id);
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Discovery_operation.jsont))

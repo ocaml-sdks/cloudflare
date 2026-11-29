@@ -390,6 +390,12 @@ let list ~account_id ?limit ?period ?cursor () =
            Cloudflare_runtime.Query.opt "period" List_period.to_string period;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Policy_activity_event.jsont))

@@ -100,6 +100,12 @@ let list ~account_id ?cursor ?per_page ?order ?direction ?username
            Cloudflare_runtime.Query.opt "deployment_id" Stdlib.Fun.id
              deployment_id;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Basic_auth_credential.jsont))

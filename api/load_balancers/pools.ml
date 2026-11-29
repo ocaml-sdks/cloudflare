@@ -793,6 +793,12 @@ let list ~account_id ?monitor () =
     ~query:
       (Stdlib.List.concat
          [ Cloudflare_runtime.Query.opt "monitor" Stdlib.Fun.id monitor ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Pool.jsont))
     ()
@@ -821,6 +827,12 @@ let bulk_edit ~account_id ~body () =
            "/load_balancers/pools";
          ])
     ~body:(Cloudflare_runtime.Json_body (Bulk_edit_body.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Pool.jsont))
     ()

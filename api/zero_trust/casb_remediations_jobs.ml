@@ -670,6 +670,12 @@ let list ~account_id ?cursor ?page ?per_page ?search ?min_updated_at
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Remediation_job.jsont))

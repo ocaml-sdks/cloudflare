@@ -150,6 +150,12 @@ let list ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/devices/networks";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Device_managed_networks.jsont))
@@ -211,6 +217,12 @@ let delete ~network_id ~account_id () =
            "/devices/networks/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id network_id);
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Device_managed_networks.jsont))

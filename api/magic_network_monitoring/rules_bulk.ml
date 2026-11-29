@@ -282,6 +282,12 @@ let create ~account_id ~body () =
          ])
     ~body:
       (Cloudflare_runtime.Json_body (Jsont.list Mnm_rule_create.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Mnm_rule.jsont))
     ()
@@ -297,6 +303,12 @@ let update ~account_id ~body () =
          ])
     ~body:
       (Cloudflare_runtime.Json_body (Jsont.list Mnm_rule_create.jsont, body))
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Mnm_rule.jsont))
     ()

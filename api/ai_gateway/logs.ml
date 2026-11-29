@@ -680,6 +680,12 @@ let list ~account_id ~gateway_id ?search ?page ?per_page ?order_by
            Cloudflare_runtime.Query.opt "response_content_type" Stdlib.Fun.id
              response_content_type;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()

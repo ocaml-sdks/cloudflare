@@ -229,6 +229,12 @@ let list ~zone_id ?hosts ?page ?per_page ?order_by ?direction ?page_url ?export
            Cloudflare_runtime.Query.opt "path" Stdlib.Fun.id path;
            Cloudflare_runtime.Query.opt "domain" Stdlib.Fun.id domain;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Cookie.jsont))
     ()

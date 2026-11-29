@@ -19,6 +19,11 @@ First release.
   response bodies, with idle timeouts: a body may take any time while it
   moves, and one that stalls or is left unread is aborted (its connection
   and thread released), never cut short silently.
+- Pagination follows each operation's own parameters (cursor, page token,
+  page number or offset, recorded by the generator) and every
+  `result_info` shape (`cursor`, `cursors.after`, `next_cursor`,
+  `next_page_token`); operations paged in their request body fail loudly
+  instead of returning one page.
 - Clients (`Client` in each runner) holding credentials, base URL,
   timeout, retry policy, logger and User-Agent; credentials from
   `CLOUDFLARE_API_TOKEN` (or `CLOUDFLARE_API_KEY` and `CLOUDFLARE_EMAIL`,

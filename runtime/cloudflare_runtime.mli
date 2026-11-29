@@ -67,6 +67,18 @@ type 'a response =
       (** The undecoded response (for 2xx statuses). Generated operations
           never use it; replace [response] in an op to get headers. *)
 
+type paging = {
+  cursor_param : string option;  (** The query parameter taking a cursor ([cursor], [page_token]). *)
+  page_param : string option;  (** The query parameter taking a page number. *)
+  offset_param : string option;  (** The query parameter taking an offset. *)
+}
+(** How the pages of a paginated list are selected, by query parameters
+    (see {!next_page}). Generated operations say which parameters they
+    accept; none, when their pages are selected in the request body. *)
+
+val default_paging : paging
+(** [cursor] and [page]. *)
+
 type 'a op = {
   meth : meth;
   path : string;  (** Absolute path, already percent-encoded. *)
@@ -74,6 +86,7 @@ type 'a op = {
   headers : (string * string) list;  (** Extra request headers. *)
   body : body option;
   response : 'a response;
+  paging : paging;  (** For paginated lists. *)
 }
 (** A request returning a value of type ['a] on success. *)
 
@@ -83,9 +96,11 @@ val make :
   ?query:(string * string) list ->
   ?headers:(string * string) list ->
   ?body:body ->
+  ?paging:paging ->
   response:'a response ->
   unit ->
   'a op
+(** [paging] defaults to {!default_paging}. *)
 
 val base_url : string
 (** [https://api.cloudflare.com/client/v4] *)
@@ -124,7 +139,10 @@ type page_info = {
   count : int option;  (** Number of items on this page. *)
   total_count : int option;
   total_pages : int option;
-  cursor : string option;  (** Cursor of the next page, in cursor mode. *)
+  cursor : string option;
+      (** Cursor of the next page: from [cursor], [cursors.after],
+          [next_cursor] or [next_page_token], whichever the response has. *)
+  raw : Jsont.json;  (** The whole [result_info], whatever its members. *)
 }
 
 type 'a page = { items : 'a list; info : page_info option }
@@ -134,8 +152,14 @@ val page_jsont : 'a Jsont.t -> 'a page Jsont.t
 
 val next_page : 'a page op -> 'a page -> 'a page op option
 (** [next_page op p] is the request for the page after [p], [op] being the
-    request that returned [p], or [None] if [p] is the last page. Uses the
-    cursor when the response has one, and the page number otherwise. *)
+    request that returned [p], or [None] if [p] is the last page. It uses
+    what [p] says and what [op] accepts ([op.paging]), in this order: the
+    next cursor; the next page number, while the totals say there are more
+    pages (or, without totals, while pages are full); the next offset.
+    @raise Invalid_argument
+      if [p] says there are more pages but [op] cannot select them by its
+      query (e.g. a search paginated in its request body), rather than stop
+      or repeat the page: [Cloudflare_lwt.all] and the like then fail. *)
 
 (** {1 Untagged unions}
 

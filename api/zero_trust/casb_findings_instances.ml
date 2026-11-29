@@ -614,6 +614,12 @@ let list ~account_id ~finding_id ?archived ?cursor ?direction
              Stdlib.Fun.id finding_instance_ids;
            Cloudflare_runtime.Query.opt_list "asset_ids" Stdlib.Fun.id asset_ids;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Finding_instance.jsont))

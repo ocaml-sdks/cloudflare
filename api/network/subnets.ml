@@ -175,6 +175,12 @@ let list ~account_id ?name ?comment ?network ?existed_at ?address_family
            Cloudflare_runtime.Query.opt "page" Cloudflare_runtime.Query.float
              page;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Subnet.jsont))
     ()

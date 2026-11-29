@@ -105,6 +105,12 @@ let get ~tenant_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id tenant_id);
            "/custom_ns";
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Custom_ns_2.jsont))
     ()
@@ -134,6 +140,12 @@ let delete ~custom_ns_id ~tenant_id () =
            "/custom_ns/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id custom_ns_id);
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Jsont.string))
     ()

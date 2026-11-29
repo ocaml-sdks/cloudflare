@@ -173,6 +173,10 @@ type 'a response =
   | Empty : unit response
   | Raw : raw response
 
+type paging = { cursor_param : string option; page_param : string option; offset_param : string option }
+
+let default_paging = { cursor_param = Some "cursor"; page_param = Some "page"; offset_param = None }
+
 type 'a op = {
   meth : meth;
   path : string;
@@ -180,9 +184,11 @@ type 'a op = {
   headers : (string * string) list;
   body : body option;
   response : 'a response;
+  paging : paging;
 }
 
-let make ~meth ~path ?(query = []) ?(headers = []) ?body ~response () = { meth; path; query; headers; body; response }
+let make ~meth ~path ?(query = []) ?(headers = []) ?body ?(paging = default_paging) ~response () =
+  { meth; path; query; headers; body; response; paging }
 let base_url = "https://api.cloudflare.com/client/v4"
 
 let path_segment s =
@@ -236,27 +242,37 @@ type page_info = {
   total_count : int option;
   total_pages : int option;
   cursor : string option;
+  raw : Jsont.json;
 }
 
 type 'a page = { items : 'a list; info : page_info option }
 
-(* Counts are declared as JSON numbers. *)
-let count = Jsont.map ~dec:Float.to_int ~enc:Float.of_int Jsont.number
-
-let page_info_jsont =
-  let mem name f obj =
-    Jsont.Object.mem name (Jsont.option count) ~dec_absent:None ~enc_omit:Option.is_none ~enc:f obj
+(* [result_info], leniently: its members vary between operations. The next
+   page's cursor is in [cursor], [cursors.after], [next_cursor] or
+   [next_page_token]. *)
+let page_info_of_json (j : Jsont.json) =
+  let find o name = match o with Jsont.Object (m, _) -> List.find_map (fun ((n, _), v) -> if n = name then Some v else None) m | _ -> None in
+  let int name = match find j name with Some (Jsont.Number (f, _)) when Float.is_integer f -> Some (Float.to_int f) | _ -> None in
+  let str o name = match find o name with Some (Jsont.String (s, _)) when s <> "" -> Some s | _ -> None in
+  let cursor =
+    match str j "cursor" with
+    | Some c -> Some c
+    | None -> (
+        match Option.bind (find j "cursors") (fun c -> str c "after") with
+        | Some c -> Some c
+        | None -> ( match str j "next_cursor" with Some c -> Some c | None -> str j "next_page_token"))
   in
-  Jsont.Object.map ~kind:"result_info" (fun page per_page count total_count total_pages cursor ->
-      { page; per_page; count; total_count; total_pages; cursor })
-  |> mem "page" (fun i -> i.page)
-  |> mem "per_page" (fun i -> i.per_page)
-  |> mem "count" (fun i -> i.count)
-  |> mem "total_count" (fun i -> i.total_count)
-  |> mem "total_pages" (fun i -> i.total_pages)
-  |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string) ~dec_absent:None ~enc_omit:Option.is_none
-       ~enc:(fun i -> i.cursor)
-  |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+  {
+    page = int "page";
+    per_page = int "per_page";
+    count = int "count";
+    total_count = int "total_count";
+    total_pages = int "total_pages";
+    cursor;
+    raw = j;
+  }
+
+let page_info_jsont = Jsont.map ~kind:"result_info" ~dec:page_info_of_json ~enc:(fun i -> i.raw) Jsont.json
 
 let page_jsont t =
   Jsont.Object.map ~kind:"response" (fun items info -> { items; info })
@@ -267,16 +283,59 @@ let page_jsont t =
 
 let set_query k v q = List.filter (fun (k', _) -> k' <> k) q @ [ (k, v) ]
 
+(* The next page, by what the response says and what the operation
+   accepts: a cursor, a page number, or an offset. *)
 let next_page op p =
   match p.info with
-  | Some { cursor = Some c; _ } when c <> "" && List.assoc_opt "cursor" op.query <> Some c ->
-      Some { op with query = set_query "cursor" c op.query }
-  | Some { page = Some n; total_pages = Some t; _ } when n < t ->
-      Some { op with query = set_query "page" (string_of_int (n + 1)) op.query }
-  | Some { page = Some n; total_pages = None; per_page = Some pp; total_count = Some tc; _ }
-    when pp > 0 && p.items <> [] && n * pp < tc ->
-      Some { op with query = set_query "page" (string_of_int (n + 1)) op.query }
-  | _ -> None
+  | None -> None
+  | Some info -> (
+      let n_items = List.length p.items in
+      let next_cursor =
+        match (op.paging.cursor_param, info.cursor) with
+        | Some param, Some c when List.assoc_opt param op.query <> Some c -> Some (param, c)
+        | _ -> None
+      in
+      (* A page number: more pages by the totals, or (no totals) a full
+         page. *)
+      let more_pages =
+        match info with
+        | { page = Some n; total_pages = Some t; _ } -> Some (n < t)
+        | { page = Some n; per_page = Some pp; total_count = Some tc; _ } when pp > 0 -> Some (n * pp < tc)
+        | { page = Some _; per_page = Some pp; _ } when pp > 0 -> Some (n_items > 0 && n_items >= pp)
+        | _ -> None
+      in
+      let total name =
+        match info.raw with
+        | Jsont.Object (m, _) -> (
+            match List.find_map (fun ((n, _), v) -> if n = name then Some v else None) m with
+            | Some (Jsont.Number (f, _)) -> Some (Float.to_int f)
+            | _ -> None)
+        | _ -> None
+      in
+      match (next_cursor, op.paging, more_pages) with
+      | Some (param, c), _, _ -> Some { op with query = set_query param c op.query }
+      | None, { page_param = Some param; _ }, Some true ->
+          let n = Option.value info.page ~default:1 in
+          Some { op with query = set_query param (string_of_int (n + 1)) op.query }
+      | None, { offset_param = Some param; _ }, _ -> (
+          let offset = Option.value (Option.bind (List.assoc_opt param op.query) int_of_string_opt) ~default:0 in
+          let next = offset + n_items in
+          match (total "total", n_items) with
+          | Some t, _ when next < t && n_items > 0 -> Some { op with query = set_query param (string_of_int next) op.query }
+          | _ -> None)
+      | None, _, _ ->
+          (* More pages, but no way to ask for them in the query (e.g. a
+             search paginated in its request body): say so, rather than
+             stop at the first page or repeat it. *)
+          let cursor_left = info.cursor <> None && op.paging.cursor_param = None in
+          if cursor_left || (more_pages = Some true && op.paging.page_param = None) then
+            invalid_arg
+              (Printf.sprintf
+                 "Cloudflare_runtime.next_page: %s %s has more pages, which its query parameters cannot select (set \
+                  the page in the request instead)"
+                 (match op.meth with `GET -> "GET" | `POST -> "POST" | `PUT -> "PUT" | `PATCH -> "PATCH" | `DELETE -> "DELETE")
+                 op.path)
+          else None)
 
 module Untagged = struct
   type kind =

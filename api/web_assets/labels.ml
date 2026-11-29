@@ -132,6 +132,12 @@ let list ~zone_id ?page ?per_page ?order ?direction ?source ?filter
            Cloudflare_runtime.Query.opt "with_mapped_resource_counts"
              Stdlib.string_of_bool with_mapped_resource_counts;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Full_label.jsont))
     ()

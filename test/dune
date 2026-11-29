@@ -43,3 +43,9 @@
  (modules test_runtime_services)
  (libraries cloudflare_runtime cloudflare_services_rest cloudflare_kv cloudflare_r2
   cloudflare_d1 cloudflare_queues cloudflare_ai jsont jsont.bytesrw))
+
+; Pagination: result_info shapes and what operations accept.
+(test
+ (name test_pagination)
+ (modules test_pagination)
+ (libraries cloudflare_api_rulesets cloudflare_api_organizations cloudflare_api_dns cloudflare_runtime jsont))

@@ -106,6 +106,12 @@ let list ~account_id ?page ?per_page ?id ?name ?is_default ?is_default_network
            Cloudflare_runtime.Query.opt "is_deleted" Stdlib.string_of_bool
              is_deleted;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.page_jsont Virtual_network.jsont))

@@ -221,6 +221,12 @@ let list ~account_id ?per_page ?page ?order_by () =
              page;
            Cloudflare_runtime.Query.opt "order_by" Order_by.to_string order_by;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Site.jsont))
     ()

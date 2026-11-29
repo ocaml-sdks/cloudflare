@@ -85,6 +85,12 @@ let list ?until ?pool_name ?origin_healthy ?pool_id ?since ?origin_name
            Cloudflare_runtime.Query.opt "pool_healthy" Stdlib.string_of_bool
              pool_healthy;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Analytics.jsont))
     ()
