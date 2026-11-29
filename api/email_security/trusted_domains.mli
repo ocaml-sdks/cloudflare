@@ -97,7 +97,10 @@ end
 (** A trusted email domain. *)
 module Create_trusted_domain : sig
   type t = {
-    comments : string option;  (** Example: [Trusted partner domain]. *)
+    comments : string option option;
+        (** Example: [Trusted partner domain].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string option;
         (** Trusted domain identifier.
@@ -132,7 +135,7 @@ Example: [example.com]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
     ?id:string ->
     ?is_recent:bool ->
@@ -165,7 +168,10 @@ end
 (** A trusted email domain. *)
 module Bulk_apply_body_patches_item : sig
   type t = {
-    comments : string option;  (** Example: [Trusted partner domain]. *)
+    comments : string option option;
+        (** Example: [Trusted partner domain].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string;
         (** Trusted domain identifier.
@@ -200,7 +206,7 @@ Example: [example.com]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
     id:string ->
     ?is_recent:bool ->
@@ -217,7 +223,10 @@ end
 (** A trusted email domain. *)
 module Bulk_apply_body_puts_item : sig
   type t = {
-    comments : string option;  (** Example: [Trusted partner domain]. *)
+    comments : string option option;
+        (** Example: [Trusted partner domain].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string;
         (** Trusted domain identifier.
@@ -252,7 +261,7 @@ Example: [example.com]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
     id:string ->
     ?is_recent:bool ->
@@ -333,7 +342,10 @@ end
 (** A trusted email domain. *)
 module Update_trusted_domain : sig
   type t = {
-    comments : string option;  (** Example: [Trusted partner domain]. *)
+    comments : string option option;
+        (** Example: [Trusted partner domain].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string option;
         (** Trusted domain identifier.
@@ -368,7 +380,7 @@ Example: [example.com]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
     ?id:string ->
     ?is_recent:bool ->

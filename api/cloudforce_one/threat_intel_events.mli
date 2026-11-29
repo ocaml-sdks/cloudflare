@@ -575,8 +575,10 @@ module Create_body_source : sig
     resource_id : string;
     resource_type : string;
     system : string;
-    title : string option;
-        (** Threat Signals article title; null for historical provenance without a stored title. *)
+    title : string option option;
+        (** Threat Signals article title; null for historical provenance without a stored title.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -586,7 +588,7 @@ module Create_body_source : sig
     resource_id:string ->
     resource_type:string ->
     system:string ->
-    ?title:string ->
+    ?title:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -596,7 +598,10 @@ end
 module Create_body : sig
   type t = {
     account_id : float option;  (** Example: [123456]. *)
-    attacker : string option;  (** Example: [Flying Yeti]. *)
+    attacker : string option option;
+        (** Example: [Flying Yeti].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     attacker_country : string option;  (** Example: [CN]. *)
     category : string;  (** Example: [Domain Resolution]. *)
     dataset_id : string option;  (** Example: [durableObjectName]. *)
@@ -623,7 +628,7 @@ module Create_body : sig
 
   val make :
     ?account_id:float ->
-    ?attacker:string ->
+    ?attacker:string option ->
     ?attacker_country:string ->
     category:string ->
     ?dataset_id:string ->
@@ -721,7 +726,10 @@ end
 module Bulk_create_body_data_item : sig
   type t = {
     account_id : float option;  (** Example: [123456]. *)
-    attacker : string option;  (** Example: [Flying Yeti]. *)
+    attacker : string option option;
+        (** Example: [Flying Yeti].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     attacker_country : string option;  (** Example: [CN]. *)
     category : string;  (** Example: [Domain Resolution]. *)
     dataset_id : string option;  (** Example: [durableObjectName]. *)
@@ -746,7 +754,7 @@ module Bulk_create_body_data_item : sig
 
   val make :
     ?account_id:float ->
-    ?attacker:string ->
+    ?attacker:string option ->
     ?attacker_country:string ->
     category:string ->
     ?dataset_id:string ->
@@ -977,7 +985,8 @@ end
 (** Type of the [raw] member of {!Bulk_update_body_updates.t}. *)
 module Bulk_update_body_updates_raw : sig
   type t = {
-    data : Jsont.json option;
+    data : Jsont.json option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     source : string option;  (** Example: [example.com]. *)
     tlp : string option;  (** Example: [amber]. *)
   }
@@ -985,14 +994,18 @@ module Bulk_update_body_updates_raw : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?data:Jsont.json -> ?source:string -> ?tlp:string -> unit -> t
+  val make :
+    ?data:Jsont.json option -> ?source:string -> ?tlp:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Fields to update on all specified events. All fields including 'insight' are supported, except 'date' which requires shard migration. *)
 module Bulk_update_body_updates : sig
   type t = {
-    attacker : string option;  (** Example: [Flying Yeti]. *)
+    attacker : string option option;
+        (** Example: [Flying Yeti].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     attacker_country : string option;  (** Example: [CN]. *)
     category : string option;  (** Example: [Domain Resolution]. *)
     created_at : string option;  (** Example: [2025-12-19T00:00:00Z]. *)
@@ -1012,7 +1025,7 @@ module Bulk_update_body_updates : sig
   (** JSON codec. *)
 
   val make :
-    ?attacker:string ->
+    ?attacker:string option ->
     ?attacker_country:string ->
     ?category:string ->
     ?created_at:string ->
@@ -1094,7 +1107,10 @@ end
 (** Request body of {!val-replace}. *)
 module Replace_body : sig
   type t = {
-    attacker : string option;  (** Example: [Flying Yeti]. *)
+    attacker : string option option;
+        (** Example: [Flying Yeti].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     attacker_country : string option;  (** Example: [CN]. *)
     category : string option;  (** Example: [Domain Resolution]. *)
     created_at : string option;  (** Example: [2025-12-19T00:00:00Z]. *)
@@ -1118,7 +1134,7 @@ Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
   (** JSON codec. *)
 
   val make :
-    ?attacker:string ->
+    ?attacker:string option ->
     ?attacker_country:string ->
     ?category:string ->
     ?created_at:string ->

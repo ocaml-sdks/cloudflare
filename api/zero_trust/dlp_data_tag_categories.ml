@@ -77,12 +77,12 @@ module Data_tag_category = struct
 end
 
 module New_data_tag = struct
-  type t = { description : string option; name : string }
+  type t = { description : string option option; name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"New_data_tag" (fun description name ->
         { description; name })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -94,17 +94,17 @@ end
 
 module New_data_tag_category = struct
   type t = {
-    description : string option;
+    description : string option option;
     name : string;
     tags : New_data_tag.t list option;
-    template_id : string option;
+    template_id : string option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"New_data_tag_category"
       (fun description name tags template_id ->
         { description; name; tags; template_id })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -113,7 +113,7 @@ module New_data_tag_category = struct
          (Jsont.option (Jsont.list New_data_tag.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "template_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "template_id" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.template_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -124,21 +124,21 @@ end
 
 module Data_tag_category_tag_update = struct
   type t = {
-    description : string option;
-    name : string option;
-    id : string option;
+    description : string option option;
+    name : string option option;
+    id : string option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Data_tag_category_tag_update"
       (fun description name id -> { description; name; id })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -148,22 +148,23 @@ end
 
 module Data_tag_category_update = struct
   type t = {
-    description : string option;
-    name : string option;
-    tags : Data_tag_category_tag_update.t list option;
+    description : string option option;
+    name : string option option;
+    tags : Data_tag_category_tag_update.t list option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Data_tag_category_update"
       (fun description name tags -> { description; name; tags })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.list Data_tag_category_tag_update.jsont))
+         (Cloudflare_runtime.nullable
+            (Jsont.list Data_tag_category_tag_update.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

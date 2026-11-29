@@ -22,7 +22,7 @@ end
 module Environment = struct
   type t = {
     expression : string;
-    http_application_id : string option;
+    http_application_id : string option option;
     locked_on_deployment : bool option;
     name : string;
     position : Environment_position.t;
@@ -53,7 +53,8 @@ module Environment = struct
     |> Jsont.Object.mem "expression"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "http_application_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "http_application_id"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.http_application_id)
     |> Jsont.Object.mem "locked_on_deployment" (Jsont.option Jsont.bool)

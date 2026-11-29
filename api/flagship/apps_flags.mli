@@ -433,15 +433,20 @@ module Create_body : sig
   type t = {
     default_variation : string;
         (** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in [variations]. *)
-    description : string option;
-        (** Optional operator-facing description. It does not affect flag evaluation. *)
+    description : string option option;
+        (** Optional operator-facing description. It does not affect flag evaluation.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool;
         (** When false, the flag bypasses all rules and always serves [default_variation]. *)
     key : string;
         (** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. *)
     metadata :
-      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option;
-        (** Key-value metadata associated with the flag. [null] or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). *)
+      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option
+      option;
+        (** Key-value metadata associated with the flag. [null] or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     rules : Rule.t list;
         (** Targeting rules evaluated in ascending [priority]; the first matching rule wins. An empty array means the flag always serves [default_variation]. *)
     type_ : Create_body_type.t option;
@@ -457,10 +462,11 @@ module Create_body : sig
 
   val make :
     default_variation:string ->
-    ?description:string ->
+    ?description:string option ->
     enabled:bool ->
     key:string ->
-    ?metadata:Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t ->
+    ?metadata:
+      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option ->
     rules:Rule.t list ->
     ?type_:Create_body_type.t ->
     variations:Json_value.t Cloudflare_runtime.String_map.t ->
@@ -477,13 +483,18 @@ module Patch_body : sig
   type t = {
     default_variation : string option;
         (** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in [variations]. *)
-    description : string option;
-        (** Optional operator-facing description. It does not affect flag evaluation. *)
+    description : string option option;
+        (** Optional operator-facing description. It does not affect flag evaluation.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool option;
         (** When false, the flag bypasses all rules and always serves [default_variation]. *)
     metadata :
-      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option;
-        (** Key-value metadata associated with the flag. [null] or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). *)
+      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option
+      option;
+        (** Key-value metadata associated with the flag. [null] or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -491,9 +502,10 @@ module Patch_body : sig
 
   val make :
     ?default_variation:string ->
-    ?description:string ->
+    ?description:string option ->
     ?enabled:bool ->
-    ?metadata:Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t ->
+    ?metadata:
+      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

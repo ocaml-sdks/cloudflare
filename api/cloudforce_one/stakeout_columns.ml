@@ -26,7 +26,7 @@ end
 
 module Create_body = struct
   type t = {
-    default : Jsont.json option;
+    default : Jsont.json option option;
     name : string;
     required : bool option;
     type_ : Create_body_type.t;
@@ -35,7 +35,7 @@ module Create_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Create_body" (fun default name required type_ ->
         { default; name; required; type_ })
-    |> Jsont.Object.mem "default" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "default" (Cloudflare_runtime.nullable Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

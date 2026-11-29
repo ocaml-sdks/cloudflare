@@ -144,14 +144,14 @@ module Webhook = struct
 end
 
 module Webhook_header_input = struct
-  type t = { key : string; value : string option }
+  type t = { key : string; value : string option option }
 
   let jsont =
     Jsont.Object.map ~kind:"Webhook_header_input" (fun key value ->
         { key; value })
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "value" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

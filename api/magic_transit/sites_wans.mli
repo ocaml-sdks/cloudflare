@@ -227,10 +227,12 @@ Example: [192.0.2.1]. *)
         (** A valid CIDR notation representing an IP range.
 
 Example: [192.0.2.0/24]. *)
-    secondary_gateway_address : string option;
+    secondary_gateway_address : string option option;
         (** Gateway address for the secondary connector of a high availability site. Set to null to remove it.
 
-Example: [192.0.2.1]. *)
+Example: [192.0.2.1].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -240,7 +242,7 @@ Example: [192.0.2.1]. *)
     ?address:string ->
     ?gateway_address:string ->
     ?secondary_address:string ->
-    ?secondary_gateway_address:string ->
+    ?secondary_gateway_address:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -253,18 +255,23 @@ module Wan_update_request : sig
         (** Magic WAN health check rate for tunnels created on this link.
 
 Example: [low]. *)
-    load_balance_inner_flows : bool option;
+    load_balance_inner_flows : bool option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string option;
     physport : int option;  (** Example: [1]. *)
     priority : int option;
-    provisioned_download_kbps : int option;
+    provisioned_download_kbps : int option option;
         (** Provisioned download rate of the WAN circuit in kilobits per second. Set to null to remove it.
 
-Example: [500]. *)
-    provisioned_upload_kbps : int option;
+Example: [500].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    provisioned_upload_kbps : int option option;
         (** Provisioned upload rate of the WAN circuit in kilobits per second. Set to null to remove it.
 
-Example: [100]. *)
+Example: [100].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     static_addressing : Wan_static_addressing_update.t option;
         (** Static addressing configuration. PATCH updates only the fields provided, and PUT replaces the configuration. *)
     vlan_tag : int option;
@@ -278,12 +285,12 @@ Example: [42]. *)
 
   val make :
     ?health_check_rate:Wan_update_request_health_check_rate.t ->
-    ?load_balance_inner_flows:bool ->
+    ?load_balance_inner_flows:bool option ->
     ?name:string ->
     ?physport:int ->
     ?priority:int ->
-    ?provisioned_download_kbps:int ->
-    ?provisioned_upload_kbps:int ->
+    ?provisioned_download_kbps:int option ->
+    ?provisioned_upload_kbps:int option ->
     ?static_addressing:Wan_static_addressing_update.t ->
     ?vlan_tag:int ->
     unit ->

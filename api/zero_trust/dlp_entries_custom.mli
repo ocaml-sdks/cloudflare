@@ -25,7 +25,8 @@ end
 (** Request body of {!val-update}. *)
 module Custom_entry_update : sig
   type t = {
-    description : string option;
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string;
     pattern : Pattern.t;
     validator_ids : string list option;
@@ -39,7 +40,7 @@ Optional, unlike the rest of this body: omitting it leaves the current attachmen
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
+    ?description:string option ->
     name:string ->
     pattern:Pattern.t ->
     ?validator_ids:string list ->

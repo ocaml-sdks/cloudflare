@@ -137,20 +137,26 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    category_id : Create_body_category_id.t option;
-        (** One of the predefined Threat Signals feed categories; see GET /:account_id/v2/threat-signals/categories. *)
+    category_id : Create_body_category_id.t option option;
+        (** One of the predefined Threat Signals feed categories; see GET /:account_id/v2/threat-signals/categories.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     curated_feed_id : string option;
         (** UUID of a curated feed to subscribe to. Provide exactly one of url or curated_feed_id. The account must have feed creation entitlement and not exceed feed allowance. *)
-    display_name : string option;
-        (** Override the feed's display name. Null clears it; omit to keep existing or derived value. *)
+    display_name : string option option;
+        (** Override the feed's display name. Null clears it; omit to keep existing or derived value.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool option;
         (** Whether to actively poll the feed. Default true. *)
     poll_interval_s : int option;
         (** Polling interval in seconds (60-86400). Default 300s (5 minutes). *)
     tagging_enabled : bool option;
         (** When enabled, new articles from this feed are tagged automatically by AI. Changes apply to articles processed afterwards. Default false. *)
-    title : string option;
-        (** Override the feed's title. Null clears it; omit to keep existing or derived value. *)
+    title : string option option;
+        (** Override the feed's title. Null clears it; omit to keep existing or derived value.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     url : string option;
         (** HTTPS RSS feed URL. Provide exactly one of url or curated_feed_id. The account must have feed creation entitlement and not exceed feed allowance. *)
   }
@@ -159,13 +165,13 @@ module Create_body : sig
   (** JSON codec. *)
 
   val make :
-    ?category_id:Create_body_category_id.t ->
+    ?category_id:Create_body_category_id.t option ->
     ?curated_feed_id:string ->
-    ?display_name:string ->
+    ?display_name:string option ->
     ?enabled:bool ->
     ?poll_interval_s:int ->
     ?tagging_enabled:bool ->
-    ?title:string ->
+    ?title:string option ->
     ?url:string ->
     unit ->
     t
@@ -290,30 +296,36 @@ end
 (** Request body of {!val-update}. *)
 module Update_body : sig
   type t = {
-    category_id : Create_body_category_id.t option;
-        (** One of the predefined Threat Signals feed categories; see GET /:account_id/v2/threat-signals/categories. *)
-    display_name : string option;
-        (** Override the feed's display name. Null clears it; omit to keep existing or derived value. *)
+    category_id : Create_body_category_id.t option option;
+        (** One of the predefined Threat Signals feed categories; see GET /:account_id/v2/threat-signals/categories.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    display_name : string option option;
+        (** Override the feed's display name. Null clears it; omit to keep existing or derived value.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool option;
         (** Whether to actively poll the feed. Omit to keep current value. *)
     poll_interval_s : int option;
         (** New polling interval in seconds (60-86400). Omit to keep current value. *)
     tagging_enabled : bool option;
         (** When enabled, new articles from this feed are tagged automatically by AI. Changes apply to articles processed afterwards. Omit to keep current value. *)
-    title : string option;
-        (** Override the feed's title. Null clears it; omit to keep existing or derived value. *)
+    title : string option option;
+        (** Override the feed's title. Null clears it; omit to keep existing or derived value.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?category_id:Create_body_category_id.t ->
-    ?display_name:string ->
+    ?category_id:Create_body_category_id.t option ->
+    ?display_name:string option ->
     ?enabled:bool ->
     ?poll_interval_s:int ->
     ?tagging_enabled:bool ->
-    ?title:string ->
+    ?title:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

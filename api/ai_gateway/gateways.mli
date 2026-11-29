@@ -586,32 +586,50 @@ module Create_body : sig
     cache_ttl : int option;
     collect_logs : bool;
     dlp : List_result_item_dlp.t option;
-    guardrails : List_result_item_guardrails.t option;
+    guardrails : List_result_item_guardrails.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string;
         (** Unique identifier of the AI Gateway within the account.
 
 Example: [my-gateway]. *)
     log_classification : bool option;
-    log_management : int option;
-    log_management_strategy : List_result_item_log_management_strategy.t option;
+    log_management : int option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    log_management_strategy :
+      List_result_item_log_management_strategy.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     logpush : bool option;
-    logpush_public_key : string option;
+    logpush_public_key : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     multiprovider_enabled : bool option;
         (** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. *)
-    otel : List_result_item_otel_item.t list option;
+    otel : List_result_item_otel_item.t list option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     rate_limiting_interval : int option;
     rate_limiting_limit : int option;
-    rate_limiting_technique : List_result_item_rate_limiting_technique.t option;
-    retry_backoff : List_result_item_retry_backoff.t option;
-        (** Backoff strategy for retry delays *)
-    retry_delay : int option;
-        (** Delay between retry attempts in milliseconds (0-60000) *)
-    retry_max_attempts : int option;
-        (** Maximum number of retry attempts for failed requests (1-5) *)
-    spend_limits : List_result_item_spend_limits.t option;
-    store_id : string option;
-        (** Secrets Store used by this gateway. Omit on update to keep the current store. Cannot be cleared while stored keys or secret references depend on it. *)
-    stripe : List_result_item_stripe.t option;
+    rate_limiting_technique :
+      List_result_item_rate_limiting_technique.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    retry_backoff : List_result_item_retry_backoff.t option option;
+        (** Backoff strategy for retry delays
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    retry_delay : int option option;
+        (** Delay between retry attempts in milliseconds (0-60000)
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    retry_max_attempts : int option option;
+        (** Maximum number of retry attempts for failed requests (1-5)
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    spend_limits : List_result_item_spend_limits.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    store_id : string option option;
+        (** Secrets Store used by this gateway. Omit on update to keep the current store. Cannot be cleared while stored keys or secret references depend on it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    stripe : List_result_item_stripe.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     workers_ai_billing_mode : List_result_item_workers_ai_billing_mode.t option;
         (** Controls how Workers AI inference calls routed through this gateway are billed. 'postpaid' bills the account directly through Workers AI; 'unified' deducts credits via AI Gateway using neuron-based pricing and delegates billing to AI Gateway. *)
     zdr : bool option;
@@ -627,24 +645,24 @@ Example: [my-gateway]. *)
     ?cache_ttl:int ->
     collect_logs:bool ->
     ?dlp:List_result_item_dlp.t ->
-    ?guardrails:List_result_item_guardrails.t ->
+    ?guardrails:List_result_item_guardrails.t option ->
     id:string ->
     ?log_classification:bool ->
-    ?log_management:int ->
-    ?log_management_strategy:List_result_item_log_management_strategy.t ->
+    ?log_management:int option ->
+    ?log_management_strategy:List_result_item_log_management_strategy.t option ->
     ?logpush:bool ->
-    ?logpush_public_key:string ->
+    ?logpush_public_key:string option ->
     ?multiprovider_enabled:bool ->
-    ?otel:List_result_item_otel_item.t list ->
+    ?otel:List_result_item_otel_item.t list option ->
     ?rate_limiting_interval:int ->
     ?rate_limiting_limit:int ->
-    ?rate_limiting_technique:List_result_item_rate_limiting_technique.t ->
-    ?retry_backoff:List_result_item_retry_backoff.t ->
-    ?retry_delay:int ->
-    ?retry_max_attempts:int ->
-    ?spend_limits:List_result_item_spend_limits.t ->
-    ?store_id:string ->
-    ?stripe:List_result_item_stripe.t ->
+    ?rate_limiting_technique:List_result_item_rate_limiting_technique.t option ->
+    ?retry_backoff:List_result_item_retry_backoff.t option ->
+    ?retry_delay:int option ->
+    ?retry_max_attempts:int option ->
+    ?spend_limits:List_result_item_spend_limits.t option ->
+    ?store_id:string option ->
+    ?stripe:List_result_item_stripe.t option ->
     ?workers_ai_billing_mode:List_result_item_workers_ai_billing_mode.t ->
     ?zdr:bool ->
     unit ->
@@ -777,28 +795,46 @@ module Update_body : sig
     cache_ttl : int option;
     collect_logs : bool;
     dlp : List_result_item_dlp.t option;
-    guardrails : List_result_item_guardrails.t option;
+    guardrails : List_result_item_guardrails.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     log_classification : bool option;
-    log_management : int option;
-    log_management_strategy : List_result_item_log_management_strategy.t option;
+    log_management : int option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    log_management_strategy :
+      List_result_item_log_management_strategy.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     logpush : bool option;
-    logpush_public_key : string option;
+    logpush_public_key : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     multiprovider_enabled : bool option;
         (** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. *)
-    otel : List_result_item_otel_item.t list option;
+    otel : List_result_item_otel_item.t list option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     rate_limiting_interval : int option;
     rate_limiting_limit : int option;
-    rate_limiting_technique : List_result_item_rate_limiting_technique.t option;
-    retry_backoff : List_result_item_retry_backoff.t option;
-        (** Backoff strategy for retry delays *)
-    retry_delay : int option;
-        (** Delay between retry attempts in milliseconds (0-60000) *)
-    retry_max_attempts : int option;
-        (** Maximum number of retry attempts for failed requests (1-5) *)
-    spend_limits : List_result_item_spend_limits.t option;
-    store_id : string option;
-        (** Secrets Store used by this gateway. Omit on update to keep the current store. Cannot be cleared while stored keys or secret references depend on it. *)
-    stripe : List_result_item_stripe.t option;
+    rate_limiting_technique :
+      List_result_item_rate_limiting_technique.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    retry_backoff : List_result_item_retry_backoff.t option option;
+        (** Backoff strategy for retry delays
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    retry_delay : int option option;
+        (** Delay between retry attempts in milliseconds (0-60000)
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    retry_max_attempts : int option option;
+        (** Maximum number of retry attempts for failed requests (1-5)
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    spend_limits : List_result_item_spend_limits.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    store_id : string option option;
+        (** Secrets Store used by this gateway. Omit on update to keep the current store. Cannot be cleared while stored keys or secret references depend on it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    stripe : List_result_item_stripe.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     workers_ai_billing_mode : Update_body_workers_ai_billing_mode.t option;
         (** Controls how Workers AI inference calls routed through this gateway are billed. 'postpaid' bills the account directly through Workers AI; 'unified' deducts credits via AI Gateway using neuron-based pricing and delegates billing to AI Gateway. *)
     zdr : bool option;
@@ -814,23 +850,23 @@ module Update_body : sig
     ?cache_ttl:int ->
     collect_logs:bool ->
     ?dlp:List_result_item_dlp.t ->
-    ?guardrails:List_result_item_guardrails.t ->
+    ?guardrails:List_result_item_guardrails.t option ->
     ?log_classification:bool ->
-    ?log_management:int ->
-    ?log_management_strategy:List_result_item_log_management_strategy.t ->
+    ?log_management:int option ->
+    ?log_management_strategy:List_result_item_log_management_strategy.t option ->
     ?logpush:bool ->
-    ?logpush_public_key:string ->
+    ?logpush_public_key:string option ->
     ?multiprovider_enabled:bool ->
-    ?otel:List_result_item_otel_item.t list ->
+    ?otel:List_result_item_otel_item.t list option ->
     ?rate_limiting_interval:int ->
     ?rate_limiting_limit:int ->
-    ?rate_limiting_technique:List_result_item_rate_limiting_technique.t ->
-    ?retry_backoff:List_result_item_retry_backoff.t ->
-    ?retry_delay:int ->
-    ?retry_max_attempts:int ->
-    ?spend_limits:List_result_item_spend_limits.t ->
-    ?store_id:string ->
-    ?stripe:List_result_item_stripe.t ->
+    ?rate_limiting_technique:List_result_item_rate_limiting_technique.t option ->
+    ?retry_backoff:List_result_item_retry_backoff.t option ->
+    ?retry_delay:int option ->
+    ?retry_max_attempts:int option ->
+    ?spend_limits:List_result_item_spend_limits.t option ->
+    ?store_id:string option ->
+    ?stripe:List_result_item_stripe.t option ->
     ?workers_ai_billing_mode:Update_body_workers_ai_billing_mode.t ->
     ?zdr:bool ->
     unit ->

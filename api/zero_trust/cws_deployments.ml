@@ -183,7 +183,7 @@ module Create_deployment_input_body = struct
     basic_auth_credential_ids : string list option;
     default_mode : Create_deployment_input_body_default_mode.t;
     description : string option;
-    domain_acl_id : string option;
+    domain_acl_id : string option option;
     name : string;
     on_error_action : Create_deployment_input_body_on_error_action.t option;
     policy_set_ids : string list option;
@@ -225,7 +225,8 @@ module Create_deployment_input_body = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "domain_acl_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "domain_acl_id"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.domain_acl_id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -278,7 +279,7 @@ module Update_deployment_input_body = struct
     basic_auth_credential_ids : string list option;
     default_mode : Create_deployment_input_body_default_mode.t;
     description : string option;
-    domain_acl_id : string option;
+    domain_acl_id : string option option;
     name : string;
     on_error_action : Update_deployment_input_body_on_error_action.t option;
     policy_set_ids : string list option;
@@ -320,7 +321,8 @@ module Update_deployment_input_body = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "domain_acl_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "domain_acl_id"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.domain_acl_id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

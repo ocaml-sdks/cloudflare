@@ -226,22 +226,22 @@ end
 module Bulk_search_params = struct
   type t = {
     action_log : bool option;
-    alert_id : string option;
-    delivery_status : Message_delivery_status.t option;
+    alert_id : string option option;
+    delivery_status : Message_delivery_status.t option option;
     detections_only : bool option;
-    domain : string option;
+    domain : string option option;
     end_ : string option;
-    exact_subject : string option;
-    final_disposition : Disposition_label.t option;
-    message_action : Bulk_search_params_message_action.t option;
-    message_id : string option;
-    metric : string option;
-    query : string option;
-    recipient : string option;
-    sender : string option;
-    smtp_helo_ip : string option;
+    exact_subject : string option option;
+    final_disposition : Disposition_label.t option option;
+    message_action : Bulk_search_params_message_action.t option option;
+    message_id : string option option;
+    metric : string option option;
+    query : string option option;
+    recipient : string option option;
+    sender : string option option;
+    smtp_helo_ip : string option option;
     start : string option;
-    subject : string option;
+    subject : string option option;
     submissions : bool option;
   }
 
@@ -290,55 +290,57 @@ module Bulk_search_params = struct
     |> Jsont.Object.mem "action_log" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.action_log)
-    |> Jsont.Object.mem "alert_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "alert_id" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.alert_id)
     |> Jsont.Object.mem "delivery_status"
-         (Jsont.option Message_delivery_status.jsont)
+         (Cloudflare_runtime.nullable Message_delivery_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delivery_status)
     |> Jsont.Object.mem "detections_only" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.detections_only)
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "domain" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "end" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_)
-    |> Jsont.Object.mem "exact_subject" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "exact_subject"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exact_subject)
     |> Jsont.Object.mem "final_disposition"
-         (Jsont.option Disposition_label.jsont)
+         (Cloudflare_runtime.nullable Disposition_label.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.final_disposition)
     |> Jsont.Object.mem "message_action"
-         (Jsont.option Bulk_search_params_message_action.jsont)
+         (Cloudflare_runtime.nullable Bulk_search_params_message_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message_action)
-    |> Jsont.Object.mem "message_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "message_id" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message_id)
-    |> Jsont.Object.mem "metric" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "metric" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metric)
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "query" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "recipient" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "recipient" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.recipient)
-    |> Jsont.Object.mem "sender" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "sender" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.mem "smtp_helo_ip" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "smtp_helo_ip"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.smtp_helo_ip)
     |> Jsont.Object.mem "start" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start)
-    |> Jsont.Object.mem "subject" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "subject" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subject)
     |> Jsont.Object.mem "submissions" (Jsont.option Jsont.bool)
@@ -551,9 +553,9 @@ end
 module Bulk_action_request = struct
   type t = {
     action : Bulk_action_request_action.t;
-    comment : string option;
+    comment : string option option;
     destination : Mailbox_destination.t option;
-    expected_disposition : Disposition_label.t option;
+    expected_disposition : Disposition_label.t option option;
     search_params : Bulk_search_params.t;
   }
 
@@ -563,14 +565,14 @@ module Bulk_action_request = struct
         { action; comment; destination; expected_disposition; search_params })
     |> Jsont.Object.mem "action" Bulk_action_request_action.jsont
          ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "destination" (Jsont.option Mailbox_destination.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destination)
     |> Jsont.Object.mem "expected_disposition"
-         (Jsont.option Disposition_label.jsont)
+         (Cloudflare_runtime.nullable Disposition_label.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expected_disposition)
     |> Jsont.Object.mem "search_params" Bulk_search_params.jsont

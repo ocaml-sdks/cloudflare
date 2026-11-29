@@ -361,9 +361,9 @@ module Get_response = Create_response
 module Update_body = struct
   type t = {
     domain : string option;
-    match_id : int option;
-    match_type : List_response_notices_item_match_type.t option;
-    query_id : int option;
+    match_id : int option option;
+    match_type : List_response_notices_item_match_type.t option option;
+    query_id : int option option;
     status : List_response_notices_item_status.t option;
   }
 
@@ -374,14 +374,15 @@ module Update_body = struct
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "matchId" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "matchId" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.match_id)
     |> Jsont.Object.mem "matchType"
-         (Jsont.option List_response_notices_item_match_type.jsont)
+         (Cloudflare_runtime.nullable
+            List_response_notices_item_match_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.match_type)
-    |> Jsont.Object.mem "queryId" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "queryId" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query_id)
     |> Jsont.Object.mem "status"

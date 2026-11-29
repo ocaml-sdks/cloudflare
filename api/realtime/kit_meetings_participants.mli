@@ -33,14 +33,18 @@ module Create_body : sig
   type t = {
     custom_participant_id : string;
         (** A unique participant ID. You must specify a unique ID for the participant, for example, UUID, email address, and so on. *)
-    name : string option;
+    name : string option option;
         (** (Optional) Name of the participant.
 
-Example: [Mary Sue]. *)
-    picture : string option;
+Example: [Mary Sue].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    picture : string option option;
         (** (Optional) A URL to a picture to be used for the participant.
 
-Example: [https://i.imgur.com/test.jpg]. *)
+Example: [https://i.imgur.com/test.jpg].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     preset_name : string;
         (** Name of the preset to apply to this participant. *)
     token : Participant_token_validity.t option;
@@ -52,8 +56,8 @@ Example: [https://i.imgur.com/test.jpg]. *)
 
   val make :
     custom_participant_id:string ->
-    ?name:string ->
-    ?picture:string ->
+    ?name:string option ->
+    ?picture:string option ->
     preset_name:string ->
     ?token:Participant_token_validity.t ->
     unit ->
@@ -66,9 +70,14 @@ module Replace_body : sig
   type t = {
     custom_participant_id : string;
         (** Unique participant ID accepted by the replace participant API. *)
-    name : string option;  (** (Optional) Name of the participant. *)
-    picture : string option;
-        (** (Optional) A URL to a picture to be used for the participant. *)
+    name : string option option;
+        (** (Optional) Name of the participant.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    picture : string option option;
+        (** (Optional) A URL to a picture to be used for the participant.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     preset_name : string;
         (** Name of the preset to apply to this participant. *)
   }
@@ -78,8 +87,8 @@ module Replace_body : sig
 
   val make :
     custom_participant_id:string ->
-    ?name:string ->
-    ?picture:string ->
+    ?name:string option ->
+    ?picture:string option ->
     preset_name:string ->
     unit ->
     t
@@ -89,20 +98,31 @@ end
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
   type t = {
-    name : string option;
+    name : string option option;
         (** (Optional) Name of the participant.
 
-Example: [Jane Doe]. *)
-    picture : string option;
-        (** (Optional) A URL to a picture to be used for the participant. *)
-    preset_name : string option;
-        (** (Optional) Name of the preset to apply to this participant. *)
+Example: [Jane Doe].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    picture : string option option;
+        (** (Optional) A URL to a picture to be used for the participant.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    preset_name : string option option;
+        (** (Optional) Name of the preset to apply to this participant.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?name:string -> ?picture:string -> ?preset_name:string -> unit -> t
+  val make :
+    ?name:string option ->
+    ?picture:string option ->
+    ?preset_name:string option ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

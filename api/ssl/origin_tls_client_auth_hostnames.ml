@@ -5,7 +5,7 @@
 module Hostname_certid_input = struct
   type t = {
     cert_id : string option;
-    enabled : bool option;
+    enabled : bool option option;
     hostname : string option;
   }
 
@@ -15,7 +15,7 @@ module Hostname_certid_input = struct
     |> Jsont.Object.mem "cert_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cert_id)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)

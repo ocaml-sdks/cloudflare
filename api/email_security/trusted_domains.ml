@@ -112,7 +112,7 @@ end
 
 module Create_trusted_domain = struct
   type t = {
-    comments : string option;
+    comments : string option option;
     created_at : string option;
     id : string option;
     is_recent : bool option;
@@ -147,7 +147,7 @@ module Create_trusted_domain = struct
           modified_at;
           pattern;
         })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
@@ -205,7 +205,7 @@ end
 
 module Bulk_apply_body_patches_item = struct
   type t = {
-    comments : string option;
+    comments : string option option;
     created_at : string option;
     id : string;
     is_recent : bool option;
@@ -240,7 +240,7 @@ module Bulk_apply_body_patches_item = struct
           modified_at;
           pattern;
         })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
@@ -285,7 +285,7 @@ end
 
 module Bulk_apply_body_puts_item = struct
   type t = {
-    comments : string option;
+    comments : string option option;
     created_at : string option;
     id : string;
     is_recent : bool option;
@@ -320,7 +320,7 @@ module Bulk_apply_body_puts_item = struct
           modified_at;
           pattern;
         })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
@@ -445,7 +445,7 @@ end
 
 module Update_trusted_domain = struct
   type t = {
-    comments : string option;
+    comments : string option option;
     created_at : string option;
     id : string option;
     is_recent : bool option;
@@ -480,7 +480,7 @@ module Update_trusted_domain = struct
           modified_at;
           pattern;
         })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)

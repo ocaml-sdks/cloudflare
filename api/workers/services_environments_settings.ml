@@ -5,7 +5,7 @@
 module Script_settings_item_observability_agents = struct
   type t = {
     enabled : bool option;
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
     persist : bool option;
   }
 
@@ -16,7 +16,8 @@ module Script_settings_item_observability_agents = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "head_sampling_rate"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
@@ -46,7 +47,7 @@ module Script_settings_item_observability_logs = struct
   type t = {
     destinations : string list option;
     enabled : bool;
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
     invocation_logs : bool;
     persist : bool option;
   }
@@ -61,7 +62,8 @@ module Script_settings_item_observability_logs = struct
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "head_sampling_rate"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "invocation_logs"
@@ -100,10 +102,11 @@ module Script_settings_item_observability_traces = struct
   type t = {
     destinations : string list option;
     enabled : bool option;
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
     persist : bool option;
     propagation_policy :
-      Script_settings_item_observability_traces_propagation_policy.t option;
+      Script_settings_item_observability_traces_propagation_policy.t option
+      option;
   }
 
   let jsont =
@@ -123,14 +126,15 @@ module Script_settings_item_observability_traces = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "head_sampling_rate"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.persist)
     |> Jsont.Object.mem "propagation_policy"
-         (Jsont.option
+         (Cloudflare_runtime.nullable
             Script_settings_item_observability_traces_propagation_policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.propagation_policy)
@@ -143,13 +147,13 @@ end
 
 module Script_settings_item_observability = struct
   type t = {
-    agents : Script_settings_item_observability_agents.t option;
+    agents : Script_settings_item_observability_agents.t option option;
     enabled : bool;
-    head_sampling_rate : float option;
-    issues : Script_settings_item_observability_issues.t option;
-    logs : Script_settings_item_observability_logs.t option;
+    head_sampling_rate : float option option;
+    issues : Script_settings_item_observability_issues.t option option;
+    logs : Script_settings_item_observability_logs.t option option;
     redact_query_string : bool option;
-    traces : Script_settings_item_observability_traces.t option;
+    traces : Script_settings_item_observability_traces.t option option;
   }
 
   let jsont =
@@ -173,27 +177,32 @@ module Script_settings_item_observability = struct
           traces;
         })
     |> Jsont.Object.mem "agents"
-         (Jsont.option Script_settings_item_observability_agents.jsont)
+         (Cloudflare_runtime.nullable
+            Script_settings_item_observability_agents.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "head_sampling_rate"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "issues"
-         (Jsont.option Script_settings_item_observability_issues.jsont)
+         (Cloudflare_runtime.nullable
+            Script_settings_item_observability_issues.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issues)
     |> Jsont.Object.mem "logs"
-         (Jsont.option Script_settings_item_observability_logs.jsont)
+         (Cloudflare_runtime.nullable
+            Script_settings_item_observability_logs.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logs)
     |> Jsont.Object.mem "redact_query_string" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.redact_query_string)
     |> Jsont.Object.mem "traces"
-         (Jsont.option Script_settings_item_observability_traces.jsont)
+         (Cloudflare_runtime.nullable
+            Script_settings_item_observability_traces.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -240,7 +249,7 @@ module Script_settings_item = struct
     logpush : bool option;
     observability : Script_settings_item_observability.t option;
     tags : string list option;
-    tail_consumers : Tail_consumers_script.t list option;
+    tail_consumers : Tail_consumers_script.t list option option;
   }
 
   let jsont =
@@ -259,7 +268,7 @@ module Script_settings_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tail_consumers"
-         (Jsont.option (Jsont.list Tail_consumers_script.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Tail_consumers_script.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tail_consumers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

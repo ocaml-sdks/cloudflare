@@ -70,4 +70,4 @@
  (package cloudflare-api)
  (modules test_usage)
  (libraries cloudflare_api_dns cloudflare_api_zones cloudflare_api_workers cloudflare_api_r2 cloudflare_runtime
-  jsont str))
+  jsont jsont.bytesrw str))

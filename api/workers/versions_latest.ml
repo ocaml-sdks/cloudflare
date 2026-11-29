@@ -100,7 +100,7 @@ end
 
 module Version_assets_config = struct
   type t = {
-    base_path : string option;
+    base_path : string option option;
     html_handling : Version_assets_config_html_handling.t option;
     not_found_handling : Version_assets_config_not_found_handling.t option;
     run_worker_first : Version_assets_config_run_worker_first.t option;
@@ -110,7 +110,7 @@ module Version_assets_config = struct
     Jsont.Object.map ~kind:"Version_assets_config"
       (fun base_path html_handling not_found_handling run_worker_first ->
         { base_path; html_handling; not_found_handling; run_worker_first })
-    |> Jsont.Object.mem "base_path" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "base_path" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.base_path)
     |> Jsont.Object.mem "html_handling"

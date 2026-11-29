@@ -1084,14 +1084,18 @@ Example: [build]. *)
         (** Directory to run the command.
 
 Example: [/]. *)
-    web_analytics_tag : string option;
+    web_analytics_tag : string option option;
         (** The classifying tag for analytics.
 
-Example: [cee1c73f6e4743d0b5e6bb1a0bcaabcc]. *)
-    web_analytics_token : string option;
+Example: [cee1c73f6e4743d0b5e6bb1a0bcaabcc].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    web_analytics_token : string option option;
         (** The auth token for analytics.
 
-Example: [021e1057c18547eca7b79f2516f06o7x]. *)
+Example: [021e1057c18547eca7b79f2516f06o7x].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -1102,8 +1106,8 @@ Example: [021e1057c18547eca7b79f2516f06o7x]. *)
     ?build_command:string ->
     ?destination_dir:string ->
     ?root_dir:string ->
-    ?web_analytics_tag:string ->
-    ?web_analytics_token:string ->
+    ?web_analytics_tag:string option ->
+    ?web_analytics_token:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1224,10 +1228,12 @@ end
 (** R2 binding. *)
 module Deployment_config_values_request_r2_buckets_value : sig
   type t = {
-    jurisdiction : string option;
+    jurisdiction : string option option;
         (** Jurisdiction of the R2 bucket.
 
-Example: [eu]. *)
+Example: [eu].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string;  (** Name of the R2 bucket.
 
 Example: [some-bucket]. *)
@@ -1236,14 +1242,17 @@ Example: [some-bucket]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?jurisdiction:string -> name:string -> unit -> t
+  val make : ?jurisdiction:string option -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Service binding. *)
 module Deployment_config_values_request_services_value : sig
   type t = {
-    entrypoint : string option;  (** The entrypoint to bind to. *)
+    entrypoint : string option option;
+        (** The entrypoint to bind to.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     environment : string option;  (** The Service environment. *)
     service : string;  (** The Service name. *)
   }
@@ -1252,7 +1261,11 @@ module Deployment_config_values_request_services_value : sig
   (** JSON codec. *)
 
   val make :
-    ?entrypoint:string -> ?environment:string -> service:string -> unit -> t
+    ?entrypoint:string option ->
+    ?environment:string ->
+    service:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

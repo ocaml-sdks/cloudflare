@@ -320,7 +320,7 @@ module Update_dataset_request = struct
     deletion_protection : bool option;
     enabled : bool;
     fields : Log_field.t list option;
-    filter : string option;
+    filter : string option option;
     filter_attack_traffic : bool option;
   }
 
@@ -337,7 +337,7 @@ module Update_dataset_request = struct
          (Jsont.option (Jsont.list Log_field.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "filter" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.mem "filter_attack_traffic" (Jsont.option Jsont.bool)

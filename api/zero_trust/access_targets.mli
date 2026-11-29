@@ -145,8 +145,10 @@ module Create_body : sig
 Example: [infra-access-target]. *)
     ip : Ip_info.t;
         (** The IPv4/IPv6 address that identifies where to reach a target *)
-    tags : string Cloudflare_runtime.String_map.t option;
-        (** Optional tags to associate with the target. Keys and values are user-defined strings. *)
+    tags : string Cloudflare_runtime.String_map.t option option;
+        (** Optional tags to associate with the target. Keys and values are user-defined strings.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -155,7 +157,7 @@ Example: [infra-access-target]. *)
   val make :
     hostname:string ->
     ip:Ip_info.t ->
-    ?tags:string Cloudflare_runtime.String_map.t ->
+    ?tags:string Cloudflare_runtime.String_map.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -170,8 +172,10 @@ module Bulk_create_body_item : sig
 Example: [infra-access-target]. *)
     ip : Ip_info.t;
         (** The IPv4/IPv6 address that identifies where to reach a target *)
-    tags : string Cloudflare_runtime.String_map.t option;
-        (** Optional tags to associate with the target. Keys and values are user-defined strings. *)
+    tags : string Cloudflare_runtime.String_map.t option option;
+        (** Optional tags to associate with the target. Keys and values are user-defined strings.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -180,7 +184,7 @@ Example: [infra-access-target]. *)
   val make :
     hostname:string ->
     ip:Ip_info.t ->
-    ?tags:string Cloudflare_runtime.String_map.t ->
+    ?tags:string Cloudflare_runtime.String_map.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

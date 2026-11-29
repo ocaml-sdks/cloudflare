@@ -33,12 +33,12 @@ module List_direction = struct
 end
 
 module Create_basic_auth_secret_body = struct
-  type t = { expires_at : string option; password : string }
+  type t = { expires_at : string option option; password : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_basic_auth_secret_body"
       (fun expires_at password -> { expires_at; password })
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "password" (Cloudflare_runtime.lenient "" Jsont.string)

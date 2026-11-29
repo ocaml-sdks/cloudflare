@@ -140,22 +140,22 @@ end
 
 module Update_document_fingerprint = struct
   type t = {
-    description : string option;
-    match_percent : int option;
-    name : string option;
+    description : string option option;
+    match_percent : int option option;
+    name : string option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_document_fingerprint"
       (fun description match_percent name ->
         { description; match_percent; name })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "match_percent" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "match_percent" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.match_percent)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

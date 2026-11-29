@@ -83,7 +83,7 @@ end
 
 module Create_sending_domain_restriction = struct
   type t = {
-    comments : string option;
+    comments : string option option;
     created_at : string option;
     domain : string option;
     exclude : string list option;
@@ -104,7 +104,7 @@ module Create_sending_domain_restriction = struct
           last_modified;
           modified_at;
         })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
@@ -177,7 +177,7 @@ end
 
 module Update_sending_domain_restriction = struct
   type t = {
-    comments : string option;
+    comments : string option option;
     created_at : string option;
     domain : string option;
     exclude : string list option;
@@ -198,7 +198,7 @@ module Update_sending_domain_restriction = struct
           last_modified;
           modified_at;
         })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)

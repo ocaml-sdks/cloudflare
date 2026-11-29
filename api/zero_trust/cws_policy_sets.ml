@@ -149,8 +149,8 @@ end
 module Create_policy_set_input_body = struct
   type t = {
     description : string option;
-    exclude_workload_ids : string list option;
-    include_workload_ids : string list option;
+    exclude_workload_ids : string list option option;
+    include_workload_ids : string list option option;
     name : string;
     policies : Policy_set_policy_input.t list option;
     tags : string Cloudflare_runtime.String_map.t option;
@@ -178,11 +178,11 @@ module Create_policy_set_input_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "exclude_workload_ids"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude_workload_ids)
     |> Jsont.Object.mem "include_workload_ids"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_workload_ids)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -212,8 +212,8 @@ end
 module Update_policy_set_input_body = struct
   type t = {
     description : string option;
-    exclude_workload_ids : string list option;
-    include_workload_ids : string list option;
+    exclude_workload_ids : string list option option;
+    include_workload_ids : string list option option;
     name : string;
     policies : Policy_set_policy_input.t list option;
     tags : string Cloudflare_runtime.String_map.t option;
@@ -241,11 +241,11 @@ module Update_policy_set_input_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "exclude_workload_ids"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude_workload_ids)
     |> Jsont.Object.mem "include_workload_ids"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_workload_ids)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

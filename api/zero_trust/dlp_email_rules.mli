@@ -17,14 +17,15 @@ module Email_rule_action : sig
             object's members other than the common ones, [action] included. *)
 
   type t = {
-    message : string option;
+    message : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     action : case;  (** The member [action] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?message:string -> action:case -> unit -> t
+  val make : ?message:string option -> action:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -135,7 +136,8 @@ module Create_email_rule : sig
     action : Email_rule_action.t;
     conditions : Email_rule_condition.t list;
         (** Triggered if all conditions match. *)
-    description : string option;
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool;
     name : string;
   }
@@ -146,7 +148,7 @@ module Create_email_rule : sig
   val make :
     action:Email_rule_action.t ->
     conditions:Email_rule_condition.t list ->
-    ?description:string ->
+    ?description:string option ->
     enabled:bool ->
     name:string ->
     unit ->

@@ -4438,10 +4438,12 @@ Example: [Please enter a justification for entering this protected domain.]. *)
         (** Require users to enter a justification when they log in to the application.
 
 Example: [true]. *)
-    session_duration : string option;
+    session_duration : string option option;
         (** The amount of time that tokens issued for the application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
-Example: [24h]. *)
+Example: [24h].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     decision : Decision.t;
         (** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
 
@@ -4473,7 +4475,7 @@ Example: [Allow devs]. *)
     ?mfa_config:Mfa_config.t ->
     ?purpose_justification_prompt:string ->
     ?purpose_justification_required:bool ->
-    ?session_duration:string ->
+    ?session_duration:string option ->
     decision:Decision.t ->
     ?exclude:Rule.t list ->
     include_:Rule.t list ->

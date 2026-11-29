@@ -115,8 +115,10 @@ end
 (** Request body of {!val-create}. *)
 module Dns_firewall_cluster_post : sig
   type t = {
-    attack_mitigation : Attack_mitigation.t option;
-        (** Attack mitigation settings *)
+    attack_mitigation : Attack_mitigation.t option option;
+        (** Attack mitigation settings
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     deprecate_any_requests : bool option;
         (** Whether to refuse to answer queries for the ANY type
 
@@ -143,16 +145,20 @@ Example: [60]. *)
         (** DNS Firewall cluster name
 
 Example: [My Awesome DNS Firewall cluster]. *)
-    negative_cache_ttl : float option;
+    negative_cache_ttl : float option option;
         (** This setting controls how long DNS Firewall should cache negative responses (e.g., NXDOMAIN) from the upstream servers.
 
 This setting does not affect the TTL value in the DNS response Cloudflare returns to clients. Cloudflare will always forward the TTL value received from upstream nameservers.
 
-Example: [900]. *)
-    ratelimit : float option;
+Example: [900].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    ratelimit : float option option;
         (** Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting.
 
-Example: [600]. *)
+Example: [600].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     retries : float option;
         (** Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt)
 
@@ -170,14 +176,14 @@ Example: [2]. *)
   (** JSON codec. *)
 
   val make :
-    ?attack_mitigation:Attack_mitigation.t ->
+    ?attack_mitigation:Attack_mitigation.t option ->
     ?deprecate_any_requests:bool ->
     ?ecs_fallback:bool ->
     ?maximum_cache_ttl:float ->
     ?minimum_cache_ttl:float ->
     name:string ->
-    ?negative_cache_ttl:float ->
-    ?ratelimit:float ->
+    ?negative_cache_ttl:float option ->
+    ?ratelimit:float option ->
     ?retries:float ->
     upstream_ips:string list ->
     ?dns_firewall_ip_count:int ->
@@ -189,8 +195,10 @@ end
 (** Request body of {!val-edit}. *)
 module Dns_firewall_cluster_patch : sig
   type t = {
-    attack_mitigation : Attack_mitigation.t option;
-        (** Attack mitigation settings *)
+    attack_mitigation : Attack_mitigation.t option option;
+        (** Attack mitigation settings
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     deprecate_any_requests : bool option;
         (** Whether to refuse to answer queries for the ANY type
 
@@ -217,16 +225,20 @@ Example: [60]. *)
         (** DNS Firewall cluster name
 
 Example: [My Awesome DNS Firewall cluster]. *)
-    negative_cache_ttl : float option;
+    negative_cache_ttl : float option option;
         (** This setting controls how long DNS Firewall should cache negative responses (e.g., NXDOMAIN) from the upstream servers.
 
 This setting does not affect the TTL value in the DNS response Cloudflare returns to clients. Cloudflare will always forward the TTL value received from upstream nameservers.
 
-Example: [900]. *)
-    ratelimit : float option;
+Example: [900].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    ratelimit : float option option;
         (** Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting.
 
-Example: [600]. *)
+Example: [600].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     retries : float option;
         (** Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt)
 
@@ -240,14 +252,14 @@ Example: [2]. *)
   (** JSON codec. *)
 
   val make :
-    ?attack_mitigation:Attack_mitigation.t ->
+    ?attack_mitigation:Attack_mitigation.t option ->
     ?deprecate_any_requests:bool ->
     ?ecs_fallback:bool ->
     ?maximum_cache_ttl:float ->
     ?minimum_cache_ttl:float ->
     ?name:string ->
-    ?negative_cache_ttl:float ->
-    ?ratelimit:float ->
+    ?negative_cache_ttl:float option ->
+    ?ratelimit:float option ->
     ?retries:float ->
     ?upstream_ips:string list ->
     unit ->

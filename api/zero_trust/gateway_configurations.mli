@@ -11,16 +11,18 @@
 (** Specify activity log settings. *)
 module Activity_log_settings : sig
   type t = {
-    enabled : bool option;
+    enabled : bool option option;
         (** Specify whether to log activity.
 
-Example: [true]. *)
+Example: [true].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool -> unit -> t
+  val make : ?enabled:bool option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -52,30 +54,38 @@ end
 (** Specify anti-virus settings. *)
 module Anti_virus_settings : sig
   type t = {
-    enabled_download_phase : bool option;
+    enabled_download_phase : bool option option;
         (** Specify whether to enable anti-virus scanning on downloads.
 
-Example: [false]. *)
-    enabled_upload_phase : bool option;
+Example: [false].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    enabled_upload_phase : bool option option;
         (** Specify whether to enable anti-virus scanning on uploads.
 
-Example: [false]. *)
-    fail_closed : bool option;
+Example: [false].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    fail_closed : bool option option;
         (** Specify whether to block requests for unscannable files.
 
-Example: [false]. *)
-    notification_settings : Notification_settings.t option;
-        (** Configure the message the user's device shows during an antivirus scan. *)
+Example: [false].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    notification_settings : Notification_settings.t option option;
+        (** Configure the message the user's device shows during an antivirus scan.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?enabled_download_phase:bool ->
-    ?enabled_upload_phase:bool ->
-    ?fail_closed:bool ->
-    ?notification_settings:Notification_settings.t ->
+    ?enabled_download_phase:bool option ->
+    ?enabled_upload_phase:bool option ->
+    ?fail_closed:bool option ->
+    ?notification_settings:Notification_settings.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -104,10 +114,12 @@ module Block_page_settings : sig
   type t = {
     background_color : string option;
         (** Specify the block page background color in [#rrggbb] format when the mode is customized_block_page. *)
-    enabled : bool option;
+    enabled : bool option option;
         (** Specify whether to enable the custom block page.
 
-Example: [true]. *)
+Example: [true].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     footer_text : string option;
         (** Specify the block page footer text when the mode is customized_block_page.
 
@@ -157,7 +169,7 @@ Example: [1]. *)
 
   val make :
     ?background_color:string ->
-    ?enabled:bool ->
+    ?enabled:bool option ->
     ?footer_text:string ->
     ?header_text:string ->
     ?include_context:bool ->
@@ -284,10 +296,12 @@ end
 (** Configures user email settings for firewall policies. When you enable this, the system standardizes email addresses in the identity portion of the rule to match extended email variants in firewall policies. When you disable this setting, the system matches email addresses exactly as you provide them. Enable this setting if your email uses [.] or [+] modifiers. *)
 module Extended_email_matching : sig
   type t = {
-    enabled : bool option;
+    enabled : bool option option;
         (** Specify whether to match all variants of user emails (with + or . modifiers) used as criteria in Firewall policies.
 
-Example: [true]. *)
+Example: [true].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     read_only : bool option;
         (** Indicate that this setting was shared via the Orgs API and read only for the current account. *)
     source_account : string option;
@@ -302,7 +316,7 @@ Example: [1]. *)
   (** JSON codec. *)
 
   val make :
-    ?enabled:bool ->
+    ?enabled:bool option ->
     ?read_only:bool ->
     ?source_account:string ->
     ?version:int ->
@@ -330,16 +344,18 @@ end
 (** Enable host selection in egress policies. *)
 module Host_selector_settings : sig
   type t = {
-    enabled : bool option;
+    enabled : bool option option;
         (** Specify whether to enable filtering via hosts for egress policies.
 
-Example: [false]. *)
+Example: [false].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool -> unit -> t
+  val make : ?enabled:bool option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -379,16 +395,18 @@ end
 (** Specify whether to detect protocols from the initial bytes of client traffic. *)
 module Protocol_detection : sig
   type t = {
-    enabled : bool option;
+    enabled : bool option option;
         (** Specify whether to detect protocols from the initial bytes of client traffic.
 
-Example: [true]. *)
+Example: [true].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool -> unit -> t
+  val make : ?enabled:bool option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -411,8 +429,10 @@ end
 (** Specify the TLS interception and certificate settings Gateway applies to traffic routed through this region. *)
 module Region_setting : sig
   type t = {
-    certificate : Certificate_settings.t option;
-        (** Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception. *)
+    certificate : Certificate_settings.t option option;
+        (** Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     tls_decrypt : Tls_settings.t option;
         (** Specify whether to inspect encrypted HTTP traffic. *)
   }
@@ -421,7 +441,7 @@ module Region_setting : sig
   (** JSON codec. *)
 
   val make :
-    ?certificate:Certificate_settings.t ->
+    ?certificate:Certificate_settings.t option ->
     ?tls_decrypt:Tls_settings.t ->
     unit ->
     t
@@ -448,10 +468,12 @@ end
 (** Specify whether to enable the sandbox. *)
 module Sandbox : sig
   type t = {
-    enabled : bool option;
+    enabled : bool option option;
         (** Specify whether to enable the sandbox.
 
-Example: [true]. *)
+Example: [true].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     fallback_action : Sandbox_fallback_action.t option;
         (** Specify the action to take when the system cannot scan the file. *)
   }
@@ -460,43 +482,73 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?enabled:bool -> ?fallback_action:Sandbox_fallback_action.t -> unit -> t
+    ?enabled:bool option ->
+    ?fallback_action:Sandbox_fallback_action.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Specify account settings. *)
 module Get_result_settings : sig
   type t = {
-    activity_log : Activity_log_settings.t option;
-        (** Specify activity log settings. *)
-    antivirus : Anti_virus_settings.t option;
-        (** Specify anti-virus settings. *)
-    block_page : Block_page_settings.t option;
-        (** Specify block page layout settings. *)
-    body_scanning : Body_scanning_settings.t option;
-        (** Specify the DLP inspection mode. *)
-    browser_isolation : Browser_isolation_settings.t option;
-        (** Specify Clientless Browser Isolation settings. *)
-    certificate : Certificate_settings.t option;
-        (** Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception. *)
-    custom_certificate : Custom_certificate_settings.t option;
+    activity_log : Activity_log_settings.t option option;
+        (** Specify activity log settings.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    antivirus : Anti_virus_settings.t option option;
+        (** Specify anti-virus settings.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    block_page : Block_page_settings.t option option;
+        (** Specify block page layout settings.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    body_scanning : Body_scanning_settings.t option option;
+        (** Specify the DLP inspection mode.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    browser_isolation : Browser_isolation_settings.t option option;
+        (** Specify Clientless Browser Isolation settings.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    certificate : Certificate_settings.t option option;
+        (** Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    custom_certificate : Custom_certificate_settings.t option option;
         (** Specify custom certificate settings for BYO-PKI. This field is deprecated; use [certificate] instead.
 
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+
 {b Deprecated.} *)
-    extended_email_matching : Extended_email_matching.t option;
-        (** Configures user email settings for firewall policies. When you enable this, the system standardizes email addresses in the identity portion of the rule to match extended email variants in firewall policies. When you disable this setting, the system matches email addresses exactly as you provide them. Enable this setting if your email uses [.] or [+] modifiers. *)
-    fips : Fips_settings.t option;  (** Specify FIPS settings. *)
-    host_selector : Host_selector_settings.t option;
-        (** Enable host selection in egress policies. *)
-    inspection : Inspection_settings.t option;
-        (** Define the proxy inspection mode. *)
-    max_ttl_secs : int option;
+    extended_email_matching : Extended_email_matching.t option option;
+        (** Configures user email settings for firewall policies. When you enable this, the system standardizes email addresses in the identity portion of the rule to match extended email variants in firewall policies. When you disable this setting, the system matches email addresses exactly as you provide them. Enable this setting if your email uses [.] or [+] modifiers.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    fips : Fips_settings.t option option;
+        (** Specify FIPS settings.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    host_selector : Host_selector_settings.t option option;
+        (** Enable host selection in egress policies.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    inspection : Inspection_settings.t option option;
+        (** Define the proxy inspection mode.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    max_ttl_secs : int option option;
         (** Account-level cap on DNS response TTLs, in seconds. Gateway rewrites DNS responses so returned record TTLs do not exceed this value. Null means no cap. Each DNS location can inherit, override, or disable it through the location [max_ttl] setting.
 
-Example: [3600]. *)
-    protocol_detection : Protocol_detection.t option;
-        (** Specify whether to detect protocols from the initial bytes of client traffic. *)
-    regions : Region_setting.t Cloudflare_runtime.String_map.t option;
+Example: [3600].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    protocol_detection : Protocol_detection.t option option;
+        (** Specify whether to detect protocols from the initial bytes of client traffic.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    regions : Region_setting.t Cloudflare_runtime.String_map.t option option;
         [@ocaml.doc
           "Specify per-region TLS interception and certificate settings for \
            Gateway, keyed by Data Localization Suite region key. Relies on the \
@@ -504,32 +556,38 @@ Example: [3600]. *)
            /accounts/{account_id}/zerotrust/region]) - the account must select \
            a region before Gateway applies these settings for it.\n\n\
            Example: \
-           [{\"wnam\":{\"certificate\":{\"id\":\"d1b364c5-1311-466e-a194-f0e943e0799f\"},\"tls_decrypt\":{\"enabled\":true}}}]."]
-    sandbox : Sandbox.t option;  (** Specify whether to enable the sandbox. *)
-    tls_decrypt : Tls_settings.t option;
-        (** Specify whether to inspect encrypted HTTP traffic. *)
+           [{\"wnam\":{\"certificate\":{\"id\":\"d1b364c5-1311-466e-a194-f0e943e0799f\"},\"tls_decrypt\":{\"enabled\":true}}}].\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+    sandbox : Sandbox.t option option;
+        (** Specify whether to enable the sandbox.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    tls_decrypt : Tls_settings.t option option;
+        (** Specify whether to inspect encrypted HTTP traffic.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?activity_log:Activity_log_settings.t ->
-    ?antivirus:Anti_virus_settings.t ->
-    ?block_page:Block_page_settings.t ->
-    ?body_scanning:Body_scanning_settings.t ->
-    ?browser_isolation:Browser_isolation_settings.t ->
-    ?certificate:Certificate_settings.t ->
-    ?custom_certificate:Custom_certificate_settings.t ->
-    ?extended_email_matching:Extended_email_matching.t ->
-    ?fips:Fips_settings.t ->
-    ?host_selector:Host_selector_settings.t ->
-    ?inspection:Inspection_settings.t ->
-    ?max_ttl_secs:int ->
-    ?protocol_detection:Protocol_detection.t ->
-    ?regions:Region_setting.t Cloudflare_runtime.String_map.t ->
-    ?sandbox:Sandbox.t ->
-    ?tls_decrypt:Tls_settings.t ->
+    ?activity_log:Activity_log_settings.t option ->
+    ?antivirus:Anti_virus_settings.t option ->
+    ?block_page:Block_page_settings.t option ->
+    ?body_scanning:Body_scanning_settings.t option ->
+    ?browser_isolation:Browser_isolation_settings.t option ->
+    ?certificate:Certificate_settings.t option ->
+    ?custom_certificate:Custom_certificate_settings.t option ->
+    ?extended_email_matching:Extended_email_matching.t option ->
+    ?fips:Fips_settings.t option ->
+    ?host_selector:Host_selector_settings.t option ->
+    ?inspection:Inspection_settings.t option ->
+    ?max_ttl_secs:int option ->
+    ?protocol_detection:Protocol_detection.t option ->
+    ?regions:Region_setting.t Cloudflare_runtime.String_map.t option ->
+    ?sandbox:Sandbox.t option ->
+    ?tls_decrypt:Tls_settings.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

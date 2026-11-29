@@ -267,12 +267,12 @@ module Table_maintenance_update_request = struct
 end
 
 module Queue_maintenance_request = struct
-  type t = { request_id : string option }
+  type t = { request_id : string option option }
 
   let jsont =
     Jsont.Object.map ~kind:"Queue_maintenance_request" (fun request_id ->
         { request_id })
-    |> Jsont.Object.mem "request_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "request_id" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.request_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

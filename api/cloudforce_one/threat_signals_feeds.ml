@@ -262,13 +262,13 @@ end
 
 module Create_body = struct
   type t = {
-    category_id : Create_body_category_id.t option;
+    category_id : Create_body_category_id.t option option;
     curated_feed_id : string option;
-    display_name : string option;
+    display_name : string option option;
     enabled : bool option;
     poll_interval_s : int option;
     tagging_enabled : bool option;
-    title : string option;
+    title : string option option;
     url : string option;
   }
 
@@ -295,13 +295,14 @@ module Create_body = struct
           url;
         })
     |> Jsont.Object.mem "category_id"
-         (Jsont.option Create_body_category_id.jsont)
+         (Cloudflare_runtime.nullable Create_body_category_id.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.category_id)
     |> Jsont.Object.mem "curated_feed_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.curated_feed_id)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "display_name"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.display_name)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -313,7 +314,7 @@ module Create_body = struct
     |> Jsont.Object.mem "tagging_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tagging_enabled)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "title" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -527,12 +528,12 @@ end
 
 module Update_body = struct
   type t = {
-    category_id : Create_body_category_id.t option;
-    display_name : string option;
+    category_id : Create_body_category_id.t option option;
+    display_name : string option option;
     enabled : bool option;
     poll_interval_s : int option;
     tagging_enabled : bool option;
-    title : string option;
+    title : string option option;
   }
 
   let jsont =
@@ -554,10 +555,11 @@ module Update_body = struct
           title;
         })
     |> Jsont.Object.mem "category_id"
-         (Jsont.option Create_body_category_id.jsont)
+         (Cloudflare_runtime.nullable Create_body_category_id.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.category_id)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "display_name"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.display_name)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -569,7 +571,7 @@ module Update_body = struct
     |> Jsont.Object.mem "tagging_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tagging_enabled)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "title" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

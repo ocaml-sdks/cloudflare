@@ -70,10 +70,12 @@ Example: [true].
         (** Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).
 
 Example: [GTM-P2F3N47Q]. *)
-    set_up_tag : bool option;
+    set_up_tag : bool option option;
         (** Set up the associated Google Tag on the zone automatically when enabled.
 
-Example: [true]. *)
+Example: [true].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -84,7 +86,7 @@ Example: [true]. *)
     endpoint:string ->
     ?hide_original_ip:bool ->
     measurement_id:string ->
-    ?set_up_tag:bool ->
+    ?set_up_tag:bool option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

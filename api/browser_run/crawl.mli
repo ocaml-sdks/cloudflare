@@ -145,15 +145,17 @@ end
 (** Type of the [response_format] member of {!Create_body_with_action_timeout_json_options.t}. *)
 module Create_body_with_action_timeout_json_options_response_format : sig
   type t = {
-    json_schema : Jsont.json option;
-        (** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/ *)
+    json_schema : Jsont.json option option;
+        (** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     type_ : string;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?json_schema:Jsont.json -> type_:string -> unit -> t
+  val make : ?json_schema:Jsont.json option -> type_:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

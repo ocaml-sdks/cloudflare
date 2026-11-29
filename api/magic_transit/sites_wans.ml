@@ -300,7 +300,7 @@ module Wan_static_addressing_update = struct
     address : string option;
     gateway_address : string option;
     secondary_address : string option;
-    secondary_gateway_address : string option;
+    secondary_gateway_address : string option option;
   }
 
   let jsont =
@@ -322,7 +322,8 @@ module Wan_static_addressing_update = struct
     |> Jsont.Object.mem "secondary_address" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secondary_address)
-    |> Jsont.Object.mem "secondary_gateway_address" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "secondary_gateway_address"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secondary_gateway_address)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -335,12 +336,12 @@ end
 module Wan_update_request = struct
   type t = {
     health_check_rate : Wan_update_request_health_check_rate.t option;
-    load_balance_inner_flows : bool option;
+    load_balance_inner_flows : bool option option;
     name : string option;
     physport : int option;
     priority : int option;
-    provisioned_download_kbps : int option;
-    provisioned_upload_kbps : int option;
+    provisioned_download_kbps : int option option;
+    provisioned_upload_kbps : int option option;
     static_addressing : Wan_static_addressing_update.t option;
     vlan_tag : int option;
   }
@@ -373,7 +374,8 @@ module Wan_update_request = struct
          (Jsont.option Wan_update_request_health_check_rate.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.health_check_rate)
-    |> Jsont.Object.mem "load_balance_inner_flows" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "load_balance_inner_flows"
+         (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.load_balance_inner_flows)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -385,10 +387,12 @@ module Wan_update_request = struct
     |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "provisioned_download_kbps" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "provisioned_download_kbps"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provisioned_download_kbps)
-    |> Jsont.Object.mem "provisioned_upload_kbps" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "provisioned_upload_kbps"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provisioned_upload_kbps)
     |> Jsont.Object.mem "static_addressing"

@@ -113,7 +113,7 @@ module Create_body = struct
   type t = {
     models : List_item_models_item.t list;
     name : string;
-    routing : List_item_routing.t option;
+    routing : List_item_routing.t option option;
   }
 
   let jsont =
@@ -126,7 +126,8 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.models)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "routing" (Jsont.option List_item_routing.jsont)
+    |> Jsont.Object.mem "routing"
+         (Cloudflare_runtime.nullable List_item_routing.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.routing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -78,16 +78,23 @@ end
 (** Request body of {!val-update}. *)
 module Update_document_fingerprint : sig
   type t = {
-    description : string option;
-    match_percent : int option;
-    name : string option;
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    match_percent : int option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string -> ?match_percent:int -> ?name:string -> unit -> t
+    ?description:string option ->
+    ?match_percent:int option ->
+    ?name:string option ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

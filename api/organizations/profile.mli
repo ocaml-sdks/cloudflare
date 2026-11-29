@@ -35,22 +35,27 @@ end
 (** Partial business profile update. Omitted, empty, or null fields remain unchanged. At least one of business name, address, phone, or email must be non-empty. *)
 module Modify_profile_request : sig
   type t = {
-    business_address : string option;
-    business_email : string option;
-    business_name : string option;
-    business_phone : string option;
-    external_metadata : string option;
+    business_address : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    business_email : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    business_name : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    business_phone : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    external_metadata : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?business_address:string ->
-    ?business_email:string ->
-    ?business_name:string ->
-    ?business_phone:string ->
-    ?external_metadata:string ->
+    ?business_address:string option ->
+    ?business_email:string option ->
+    ?business_name:string option ->
+    ?business_phone:string option ->
+    ?external_metadata:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

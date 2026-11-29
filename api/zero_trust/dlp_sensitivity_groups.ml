@@ -77,12 +77,12 @@ module Sensitivity_group = struct
 end
 
 module New_sensitivity_level = struct
-  type t = { description : string option; name : string }
+  type t = { description : string option option; name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"New_sensitivity_level" (fun description name ->
         { description; name })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -94,17 +94,17 @@ end
 
 module New_sensitivity_group = struct
   type t = {
-    description : string option;
+    description : string option option;
     levels : New_sensitivity_level.t list option;
     name : string;
-    template_id : string option;
+    template_id : string option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"New_sensitivity_group"
       (fun description levels name template_id ->
         { description; levels; name; template_id })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "levels"
@@ -113,7 +113,7 @@ module New_sensitivity_group = struct
          ~enc:(fun (r : t) -> r.levels)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "template_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "template_id" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.template_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -124,21 +124,21 @@ end
 
 module Sensitivity_group_level_update = struct
   type t = {
-    description : string option;
-    name : string option;
-    id : string option;
+    description : string option option;
+    name : string option option;
+    id : string option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Sensitivity_group_level_update"
       (fun description name id -> { description; name; id })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -148,22 +148,23 @@ end
 
 module Sensitivity_group_update = struct
   type t = {
-    description : string option;
-    levels : Sensitivity_group_level_update.t list option;
-    name : string option;
+    description : string option option;
+    levels : Sensitivity_group_level_update.t list option option;
+    name : string option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Sensitivity_group_update"
       (fun description levels name -> { description; levels; name })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "levels"
-         (Jsont.option (Jsont.list Sensitivity_group_level_update.jsont))
+         (Cloudflare_runtime.nullable
+            (Jsont.list Sensitivity_group_level_update.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.levels)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

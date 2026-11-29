@@ -318,7 +318,7 @@ end
 
 module User_classification_update = struct
   type t = {
-    classification : User_classification.t option;
+    classification : User_classification.t option option;
     rationale : string option;
   }
 
@@ -326,7 +326,7 @@ module User_classification_update = struct
     Jsont.Object.map ~kind:"User_classification_update"
       (fun classification rationale -> { classification; rationale })
     |> Jsont.Object.mem "classification"
-         (Jsont.option User_classification.jsont)
+         (Cloudflare_runtime.nullable User_classification.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.classification)
     |> Jsont.Object.mem "rationale" (Jsont.option Jsont.string)

@@ -71,7 +71,7 @@ end
 module Update_behavior = struct
   type t = {
     enabled : bool;
-    points : int option;
+    points : int option option;
     risk_level : Risk_level.t option;
   }
 
@@ -80,7 +80,7 @@ module Update_behavior = struct
         { enabled; points; risk_level })
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "points" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "points" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.points)
     |> Jsont.Object.mem "risk_level" (Jsont.option Risk_level.jsont)

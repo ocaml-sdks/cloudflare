@@ -312,27 +312,39 @@ module Create_domain : sig
         [@ocaml.doc
           "Dispositions to drop instead of delivering, e.g. [[\"MALICIOUS\", \
            \"SPAM\"]]."]
-    folder : Scannable_folder.t option;
-        (** The mailbox folder to scan, for API-scanning domains. *)
-    integration_id : string option;
-        (** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. *)
+    folder : Scannable_folder.t option option;
+        (** The mailbox folder to scan, for API-scanning domains.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    integration_id : string option option;
+        (** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ip_restrictions : string list;
         [@ocaml.doc
           "Source IP ranges mail is accepted from. Any other source is \
            rejected.\n\n\
            Example: [[\"192.0.2.0/24\",\"2001:db8::/32\"]]."]
-    lookback_hops : int option;
-        (** Number of hops to trace back through received headers when reconstructing the original message (1-20). *)
+    lookback_hops : int option option;
+        (** Number of hops to trace back through received headers when reconstructing the original message (1-20).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     regions : Region.t list;
         [@ocaml.doc
           "Regions that process messages for this domain, e.g. [[\"GLOBAL\"]] \
            or [[\"US\"]]."]
-    require_tls_inbound : bool option;
-        (** Require TLS on inbound connections. *)
-    require_tls_outbound : bool option;
-        (** Require TLS on outbound connections. *)
-    transport : string option;
-        (** The mail transport hostname for MX/Inline delivery — the MX record Cloudflare delivers email to (e.g. [mx.example.com]). *)
+    require_tls_inbound : bool option option;
+        (** Require TLS on inbound connections.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    require_tls_outbound : bool option option;
+        (** Require TLS on outbound connections.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    transport : string option option;
+        (** The mail transport hostname for MX/Inline delivery — the MX record Cloudflare delivers email to (e.g. [mx.example.com]).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -342,14 +354,14 @@ module Create_domain : sig
     allowed_delivery_modes:Delivery_mode.t list ->
     domain:string ->
     drop_dispositions:Disposition_label.t list ->
-    ?folder:Scannable_folder.t ->
-    ?integration_id:string ->
+    ?folder:Scannable_folder.t option ->
+    ?integration_id:string option ->
     ip_restrictions:string list ->
-    ?lookback_hops:int ->
+    ?lookback_hops:int option ->
     regions:Region.t list ->
-    ?require_tls_inbound:bool ->
-    ?require_tls_outbound:bool ->
-    ?transport:string ->
+    ?require_tls_inbound:bool option ->
+    ?require_tls_outbound:bool option ->
+    ?transport:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -396,10 +408,14 @@ module Bulk_apply_body_patches_item : sig
         [@ocaml.doc
           "Dispositions to drop instead of delivering, e.g. [[\"MALICIOUS\", \
            \"SPAM\"]]."]
-    folder : Scannable_folder.t option;
-        (** The mailbox folder to scan, for API-scanning domains. *)
-    integration_id : string option;
-        (** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. *)
+    folder : Scannable_folder.t option option;
+        (** The mailbox folder to scan, for API-scanning domains.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    integration_id : string option option;
+        (** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ip_restrictions : string list option;
         [@ocaml.doc
           "Source IP ranges mail is accepted from. Any other source is \
@@ -429,8 +445,8 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   val make :
     ?allowed_delivery_modes:Delivery_mode.t list ->
     ?drop_dispositions:Disposition_label.t list ->
-    ?folder:Scannable_folder.t ->
-    ?integration_id:string ->
+    ?folder:Scannable_folder.t option ->
+    ?integration_id:string option ->
     ?ip_restrictions:string list ->
     ?lookback_hops:int ->
     ?regions:Region.t list ->
@@ -452,27 +468,39 @@ module Bulk_apply_body_puts_item : sig
         [@ocaml.doc
           "Dispositions to drop instead of delivering, e.g. [[\"MALICIOUS\", \
            \"SPAM\"]]."]
-    folder : Scannable_folder.t option;
-        (** The mailbox folder to scan, for API-scanning domains. *)
-    integration_id : string option;
-        (** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. *)
+    folder : Scannable_folder.t option option;
+        (** The mailbox folder to scan, for API-scanning domains.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    integration_id : string option option;
+        (** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ip_restrictions : string list;
         [@ocaml.doc
           "Source IP ranges mail is accepted from. Any other source is \
            rejected.\n\n\
            Example: [[\"192.0.2.0/24\",\"2001:db8::/32\"]]."]
-    lookback_hops : int option;
-        (** Number of hops to trace back through received headers when reconstructing the original message (1-20). *)
+    lookback_hops : int option option;
+        (** Number of hops to trace back through received headers when reconstructing the original message (1-20).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     regions : Region.t list;
         [@ocaml.doc
           "Regions that process messages for this domain, e.g. [[\"GLOBAL\"]] \
            or [[\"US\"]]."]
-    require_tls_inbound : bool option;
-        (** Require TLS on inbound connections. *)
-    require_tls_outbound : bool option;
-        (** Require TLS on outbound connections. *)
-    transport : string option;
-        (** The mail transport hostname for MX/Inline delivery — the MX record Cloudflare delivers email to (e.g. [mx.example.com]). *)
+    require_tls_inbound : bool option option;
+        (** Require TLS on inbound connections.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    require_tls_outbound : bool option option;
+        (** Require TLS on outbound connections.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    transport : string option option;
+        (** The mail transport hostname for MX/Inline delivery — the MX record Cloudflare delivers email to (e.g. [mx.example.com]).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string;
         (** Domain identifier.
 
@@ -485,14 +513,14 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   val make :
     allowed_delivery_modes:Delivery_mode.t list ->
     drop_dispositions:Disposition_label.t list ->
-    ?folder:Scannable_folder.t ->
-    ?integration_id:string ->
+    ?folder:Scannable_folder.t option ->
+    ?integration_id:string option ->
     ip_restrictions:string list ->
-    ?lookback_hops:int ->
+    ?lookback_hops:int option ->
     regions:Region.t list ->
-    ?require_tls_inbound:bool ->
-    ?require_tls_outbound:bool ->
-    ?transport:string ->
+    ?require_tls_inbound:bool option ->
+    ?require_tls_outbound:bool option ->
+    ?transport:string option ->
     id:string ->
     unit ->
     t
@@ -555,27 +583,39 @@ module Replace_domain : sig
         [@ocaml.doc
           "Dispositions to drop instead of delivering, e.g. [[\"MALICIOUS\", \
            \"SPAM\"]]."]
-    folder : Scannable_folder.t option;
-        (** The mailbox folder to scan, for API-scanning domains. *)
-    integration_id : string option;
-        (** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. *)
+    folder : Scannable_folder.t option option;
+        (** The mailbox folder to scan, for API-scanning domains.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    integration_id : string option option;
+        (** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ip_restrictions : string list;
         [@ocaml.doc
           "Source IP ranges mail is accepted from. Any other source is \
            rejected.\n\n\
            Example: [[\"192.0.2.0/24\",\"2001:db8::/32\"]]."]
-    lookback_hops : int option;
-        (** Number of hops to trace back through received headers when reconstructing the original message (1-20). *)
+    lookback_hops : int option option;
+        (** Number of hops to trace back through received headers when reconstructing the original message (1-20).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     regions : Region.t list;
         [@ocaml.doc
           "Regions that process messages for this domain, e.g. [[\"GLOBAL\"]] \
            or [[\"US\"]]."]
-    require_tls_inbound : bool option;
-        (** Require TLS on inbound connections. *)
-    require_tls_outbound : bool option;
-        (** Require TLS on outbound connections. *)
-    transport : string option;
-        (** The mail transport hostname for MX/Inline delivery — the MX record Cloudflare delivers email to (e.g. [mx.example.com]). *)
+    require_tls_inbound : bool option option;
+        (** Require TLS on inbound connections.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    require_tls_outbound : bool option option;
+        (** Require TLS on outbound connections.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    transport : string option option;
+        (** The mail transport hostname for MX/Inline delivery — the MX record Cloudflare delivers email to (e.g. [mx.example.com]).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -584,14 +624,14 @@ module Replace_domain : sig
   val make :
     allowed_delivery_modes:Delivery_mode.t list ->
     drop_dispositions:Disposition_label.t list ->
-    ?folder:Scannable_folder.t ->
-    ?integration_id:string ->
+    ?folder:Scannable_folder.t option ->
+    ?integration_id:string option ->
     ip_restrictions:string list ->
-    ?lookback_hops:int ->
+    ?lookback_hops:int option ->
     regions:Region.t list ->
-    ?require_tls_inbound:bool ->
-    ?require_tls_outbound:bool ->
-    ?transport:string ->
+    ?require_tls_inbound:bool option ->
+    ?require_tls_outbound:bool option ->
+    ?transport:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -606,10 +646,14 @@ module Update_domain : sig
         [@ocaml.doc
           "Dispositions to drop instead of delivering, e.g. [[\"MALICIOUS\", \
            \"SPAM\"]]."]
-    folder : Scannable_folder.t option;
-        (** The mailbox folder to scan, for API-scanning domains. *)
-    integration_id : string option;
-        (** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync. *)
+    folder : Scannable_folder.t option option;
+        (** The mailbox folder to scan, for API-scanning domains.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    integration_id : string option option;
+        (** Identifier of the CASB integration that authorizes this domain. The integration also enables API scanning, post-delivery actions, and directory sync.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ip_restrictions : string list option;
         [@ocaml.doc
           "Source IP ranges mail is accepted from. Any other source is \
@@ -635,8 +679,8 @@ module Update_domain : sig
   val make :
     ?allowed_delivery_modes:Delivery_mode.t list ->
     ?drop_dispositions:Disposition_label.t list ->
-    ?folder:Scannable_folder.t ->
-    ?integration_id:string ->
+    ?folder:Scannable_folder.t option ->
+    ?integration_id:string option ->
     ?ip_restrictions:string list ->
     ?lookback_hops:int ->
     ?regions:Region.t list ->

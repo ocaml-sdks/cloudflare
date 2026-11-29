@@ -894,7 +894,7 @@ end
 module Move_body = struct
   type t = {
     destination : Mailbox_destination.t;
-    expected_disposition : Disposition_label.t option;
+    expected_disposition : Disposition_label.t option option;
     ids : string list;
     postfix_ids : string list option;
   }
@@ -906,7 +906,7 @@ module Move_body = struct
     |> Jsont.Object.mem "destination" Mailbox_destination.jsont
          ~enc:(fun (r : t) -> r.destination)
     |> Jsont.Object.mem "expected_disposition"
-         (Jsont.option Disposition_label.jsont)
+         (Cloudflare_runtime.nullable Disposition_label.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expected_disposition)
     |> Jsont.Object.mem "ids"

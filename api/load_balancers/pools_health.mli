@@ -152,8 +152,10 @@ Example: [GET]. *)
         (** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors.
 
 Example: [/health]. *)
-    port : int option;
-        (** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). *)
+    port : int option option;
+        (** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     probe_zone : string option;
         (** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors.
 
@@ -183,7 +185,7 @@ Example: [https]. *)
     ?interval:int ->
     ?method_:string ->
     ?path:string ->
-    ?port:int ->
+    ?port:int option ->
     ?probe_zone:string ->
     ?retries:int ->
     ?timeout:int ->

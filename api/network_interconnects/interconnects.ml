@@ -250,7 +250,7 @@ module Interconnect_create_physical_body = struct
     account : string;
     type_ : string;
     slot_id : string;
-    speed : string option;
+    speed : string option option;
   }
 
   let jsont =
@@ -262,7 +262,7 @@ module Interconnect_create_physical_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "slot_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slot_id)
-    |> Jsont.Object.mem "speed" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "speed" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.speed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

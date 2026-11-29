@@ -88,8 +88,10 @@ end
 (** A sending domain restriction that enforces TLS (Transport Layer Security) requirements for emails from specific domains. If TLS is required, the system drops mail without TLS from the specified domain. *)
 module Create_sending_domain_restriction : sig
   type t = {
-    comments : string option;
-        (** Example: [Enforce TLS for all mail from this domain]. *)
+    comments : string option option;
+        (** Example: [Enforce TLS for all mail from this domain].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     domain : string option;
         (** Domain that requires TLS enforcement.
@@ -116,7 +118,7 @@ Example: [2014-01-01T05:20:00.12345Z].
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
     ?domain:string ->
     ?exclude:string list ->
@@ -172,8 +174,10 @@ end
 (** A sending domain restriction that enforces TLS (Transport Layer Security) requirements for emails from specific domains. If TLS is required, the system drops mail without TLS from the specified domain. *)
 module Update_sending_domain_restriction : sig
   type t = {
-    comments : string option;
-        (** Example: [Enforce TLS for all mail from this domain]. *)
+    comments : string option option;
+        (** Example: [Enforce TLS for all mail from this domain].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     domain : string option;
         (** Domain that requires TLS enforcement.
@@ -200,7 +204,7 @@ Example: [2014-01-01T05:20:00.12345Z].
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
     ?domain:string ->
     ?exclude:string list ->

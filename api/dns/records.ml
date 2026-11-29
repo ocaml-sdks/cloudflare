@@ -1471,7 +1471,7 @@ module Dns_record_post = struct
     | Other of Jsont.json
 
   type t = {
-    comment : string option;
+    comment : string option option;
     name : string option;
     proxied : bool option;
     tags : string list option;
@@ -1601,7 +1601,7 @@ module Dns_record_post = struct
     Jsont.Object.map ~kind:"Dns_record_post"
       (fun comment name proxied tags ttl type_ ->
         { comment; name; proxied; tags; ttl; type_ })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -1717,7 +1717,7 @@ module Dns_record_batch_patch = struct
 
   type t = {
     id : string;
-    comment : string option;
+    comment : string option option;
     name : string option;
     proxied : bool option;
     tags : string list option;
@@ -1849,7 +1849,7 @@ module Dns_record_batch_patch = struct
         { id; comment; name; proxied; tags; ttl; type_ })
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -1951,7 +1951,7 @@ module Dns_record_batch_post = struct
     | Other of Jsont.json
 
   type t = {
-    comment : string option;
+    comment : string option option;
     name : string option;
     proxied : bool option;
     tags : string list option;
@@ -2081,7 +2081,7 @@ module Dns_record_batch_post = struct
     Jsont.Object.map ~kind:"Dns_record_batch_post"
       (fun comment name proxied tags ttl type_ ->
         { comment; name; proxied; tags; ttl; type_ })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -2184,7 +2184,7 @@ module Dns_record_batch_put = struct
 
   type t = {
     id : string;
-    comment : string option;
+    comment : string option option;
     name : string option;
     proxied : bool option;
     tags : string list option;
@@ -2316,7 +2316,7 @@ module Dns_record_batch_put = struct
         { id; comment; name; proxied; tags; ttl; type_ })
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -2503,7 +2503,7 @@ module Dns_record_scan_batch_accept = struct
     | Other of Jsont.json
 
   type t = {
-    comment : string option;
+    comment : string option option;
     name : string option;
     proxied : bool option;
     tags : string list option;
@@ -2633,7 +2633,7 @@ module Dns_record_scan_batch_accept = struct
     Jsont.Object.map ~kind:"Dns_record_scan_batch_accept"
       (fun comment name proxied tags ttl type_ ->
         { comment; name; proxied; tags; ttl; type_ })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -2792,7 +2792,7 @@ module Dns_record_patch = struct
     | Other of Jsont.json
 
   type t = {
-    comment : string option;
+    comment : string option option;
     name : string option;
     proxied : bool option;
     tags : string list option;
@@ -2922,7 +2922,7 @@ module Dns_record_patch = struct
     Jsont.Object.map ~kind:"Dns_record_patch"
       (fun comment name proxied tags ttl type_ ->
         { comment; name; proxied; tags; ttl; type_ })
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comment" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

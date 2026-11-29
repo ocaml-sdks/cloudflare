@@ -468,21 +468,28 @@ module Create_body : sig
         (** RFI description (optional). Defaults to an empty string when omitted.
 
 Example: [We need analysis of domain patterns observed in recent security events]. *)
-    event_id : string option;
+    event_id : string option option;
         (** Optional related event ID
 
-Example: [event-456]. *)
+Example: [event-456].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     metadata : Jsont.json option;
         (** Optional metadata fields specific to the RFI type *)
     priority : Create_body_priority.t option;
         (** RFI priority. Four-level projects use [low], [routine], [high], [urgent]; existing projects retain legacy [low]->routine compatibility. [medium], [critical], and [unknown] remain accepted legacy aliases. Defaults to [routine].
 
 Example: [routine]. *)
-    request_type : string option;  (** Optional request type for the request *)
-    subtype_id : string option;
+    request_type : string option option;
+        (** Optional request type for the request
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    subtype_id : string option option;
         (** Optional subtype ID
 
-Example: [subtype-123]. *)
+Example: [subtype-123].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     title : string option;
         (** RFI title (optional). When omitted, the server generates a summary from the request type and readable ID.
 
@@ -498,11 +505,11 @@ Example: [amber]. *)
 
   val make :
     ?description:string ->
-    ?event_id:string ->
+    ?event_id:string option ->
     ?metadata:Jsont.json ->
     ?priority:Create_body_priority.t ->
-    ?request_type:string ->
-    ?subtype_id:string ->
+    ?request_type:string option ->
+    ?subtype_id:string option ->
     ?title:string ->
     ?tlp:Create_body_tlp.t ->
     unit ->

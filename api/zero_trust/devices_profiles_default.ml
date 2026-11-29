@@ -524,14 +524,14 @@ module Default_device_settings_policy = struct
 end
 
 module Exclude_split_tunnel_with_address_request = struct
-  type t = { address : string; description : string option }
+  type t = { address : string; description : string option option }
 
   let jsont =
     Jsont.Object.map ~kind:"Exclude_split_tunnel_with_address_request"
       (fun address description -> { address; description })
     |> Jsont.Object.mem "address" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -540,12 +540,12 @@ module Exclude_split_tunnel_with_address_request = struct
 end
 
 module Exclude_split_tunnel_with_host_request = struct
-  type t = { description : string option; host : string }
+  type t = { description : string option option; host : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Exclude_split_tunnel_with_host_request"
       (fun description host -> { description; host })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -593,14 +593,14 @@ module Split_tunnel_request = struct
 end
 
 module Include_split_tunnel_with_address_request = struct
-  type t = { address : string; description : string option }
+  type t = { address : string; description : string option option }
 
   let jsont =
     Jsont.Object.map ~kind:"Include_split_tunnel_with_address_request"
       (fun address description -> { address; description })
     |> Jsont.Object.mem "address" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -609,12 +609,12 @@ module Include_split_tunnel_with_address_request = struct
 end
 
 module Include_split_tunnel_with_host_request = struct
-  type t = { description : string option; host : string }
+  type t = { description : string option option; host : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Include_split_tunnel_with_host_request"
       (fun description host -> { description; host })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -674,10 +674,10 @@ module Update_body = struct
     enable_netbt : bool option;
     exclude : Split_tunnel_request.t list option;
     exclude_office_ips : bool option;
-    global_acceleration : Global_acceleration.t option;
+    global_acceleration : Global_acceleration.t option option;
     include_ : Split_tunnel_include_request.t list option;
-    lan_allow_minutes : float option;
-    lan_allow_subnet_size : float option;
+    lan_allow_minutes : float option option;
+    lan_allow_subnet_size : float option option;
     register_interface_ip_with_dns : bool option;
     sccm_vpn_boundary_support : bool option;
     service_mode_v2 : Service_mode_v2.t option;
@@ -685,7 +685,7 @@ module Update_body = struct
     switch_locked : bool option;
     tunnel_protocol : string option;
     uninstall_protection : bool option;
-    virtual_networks : Virtual_networks.t option;
+    virtual_networks : Virtual_networks.t option option;
   }
 
   let jsont =
@@ -777,17 +777,19 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude_office_ips)
     |> Jsont.Object.mem "global_acceleration"
-         (Jsont.option Global_acceleration.jsont)
+         (Cloudflare_runtime.nullable Global_acceleration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.global_acceleration)
     |> Jsont.Object.mem "include"
          (Jsont.option (Jsont.list Split_tunnel_include_request.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_)
-    |> Jsont.Object.mem "lan_allow_minutes" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "lan_allow_minutes"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.lan_allow_minutes)
-    |> Jsont.Object.mem "lan_allow_subnet_size" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "lan_allow_subnet_size"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.lan_allow_subnet_size)
     |> Jsont.Object.mem "register_interface_ip_with_dns"
@@ -812,7 +814,8 @@ module Update_body = struct
     |> Jsont.Object.mem "uninstall_protection" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uninstall_protection)
-    |> Jsont.Object.mem "virtual_networks" (Jsont.option Virtual_networks.jsont)
+    |> Jsont.Object.mem "virtual_networks"
+         (Cloudflare_runtime.nullable Virtual_networks.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

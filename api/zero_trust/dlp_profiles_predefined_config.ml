@@ -585,9 +585,9 @@ end
 module Predefined_profile_config_update = struct
   type t = {
     ai_context_enabled : bool option;
-    allowed_match_count : int option;
-    confidence_threshold : string option;
-    enabled_entries : string list option;
+    allowed_match_count : int option option;
+    confidence_threshold : string option option;
+    enabled_entries : string list option option;
     entries : Predefined_profile_entry_update.t list option;
     ocr_enabled : bool option;
   }
@@ -613,14 +613,16 @@ module Predefined_profile_config_update = struct
     |> Jsont.Object.mem "ai_context_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_context_enabled)
-    |> Jsont.Object.mem "allowed_match_count" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "allowed_match_count"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_match_count)
-    |> Jsont.Object.mem "confidence_threshold" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "confidence_threshold"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.confidence_threshold)
     |> Jsont.Object.mem "enabled_entries"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled_entries)
     |> Jsont.Object.mem "entries"

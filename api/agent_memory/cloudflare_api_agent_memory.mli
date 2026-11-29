@@ -195,17 +195,22 @@ module Ingest_body : sig
   type t = {
     messages : Ingest_body_messages_item.t list;
         (** Conversation messages to extract memories from. *)
-    session_id : string option;
+    session_id : string option option;
         (** Session identifier.
 
-Example: [chat-session-42]. *)
+Example: [chat-session-42].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    messages:Ingest_body_messages_item.t list -> ?session_id:string -> unit -> t
+    messages:Ingest_body_messages_item.t list ->
+    ?session_id:string option ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -481,16 +486,18 @@ module Remember_body : sig
         (** Raw memory content to store.
 
 Example: [I prefer dark mode in the dashboard.]. *)
-    session_id : string option;
+    session_id : string option option;
         (** Session identifier.
 
-Example: [chat-session-42]. *)
+Example: [chat-session-42].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : content:string -> ?session_id:string -> unit -> t
+  val make : content:string -> ?session_id:string option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -500,16 +507,18 @@ module Remember_result = Get_memory_result
 (** Request body of {!val-summary}. *)
 module Summary_body : sig
   type t = {
-    session_id : string option;
+    session_id : string option option;
         (** Session identifier.
 
-Example: [chat-session-42]. *)
+Example: [chat-session-42].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?session_id:string -> unit -> t
+  val make : ?session_id:string option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

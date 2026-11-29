@@ -150,19 +150,20 @@ end
 
 module List_response_tags_item_aliases_item = struct
   type t = {
-    confidence : int option;
-    tlp : List_response_tags_item_aliases_item_tlp.t option;
+    confidence : int option option;
+    tlp : List_response_tags_item_aliases_item_tlp.t option option;
     value : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"List_response_tags_item_aliases_item"
       (fun confidence tlp value -> { confidence; tlp; value })
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "confidence" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.confidence)
     |> Jsont.Object.mem "tlp"
-         (Jsont.option List_response_tags_item_aliases_item_tlp.jsont)
+         (Cloudflare_runtime.nullable
+            List_response_tags_item_aliases_item_tlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -173,12 +174,12 @@ module List_response_tags_item_aliases_item = struct
 end
 
 module List_response_tags_item_external_references_item = struct
-  type t = { description : string option; url : string }
+  type t = { description : string option option; url : string }
 
   let jsont =
     Jsont.Object.map ~kind:"List_response_tags_item_external_references_item"
       (fun description url -> { description; url })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)

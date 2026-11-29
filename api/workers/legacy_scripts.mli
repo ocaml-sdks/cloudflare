@@ -241,10 +241,12 @@ module Observability_2_agents : sig
         (** Whether Agents observability is enabled for the Worker.
 
 Example: [true]. *)
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
         (** The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.
 
-Example: [0.1]. *)
+Example: [0.1].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     persist : bool option;
         (** Whether Agents observability data is persisted for the Worker.
 
@@ -255,7 +257,11 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?enabled:bool -> ?head_sampling_rate:float -> ?persist:bool -> unit -> t
+    ?enabled:bool ->
+    ?head_sampling_rate:float option ->
+    ?persist:bool ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -286,10 +292,12 @@ module Observability_2_logs : sig
         (** Whether logs are enabled for the Worker.
 
 Example: [true]. *)
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
         (** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
 
-Example: [0.1]. *)
+Example: [0.1].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     invocation_logs : bool;
         (** Whether {{:https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs} invocation logs} are enabled for the Worker.
 
@@ -306,7 +314,7 @@ Example: [true]. *)
   val make :
     ?destinations:string list ->
     enabled:bool ->
-    ?head_sampling_rate:float ->
+    ?head_sampling_rate:float option ->
     invocation_logs:bool ->
     ?persist:bool ->
     unit ->
@@ -348,22 +356,26 @@ module Observability_2_traces : sig
         (** Whether traces are enabled for the Worker.
 
 Example: [true]. *)
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
         (** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
 
-Example: [0.1]. *)
+Example: [0.1].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     persist : bool option;
         (** Whether trace persistence is enabled for the Worker.
 
 Example: [true]. *)
-    propagation_policy : Observability_2_traces_propagation_policy.t option;
+    propagation_policy :
+      Observability_2_traces_propagation_policy.t option option;
         [@ocaml.doc
           "Controls how inbound trace context (traceparent/tracestate) headers \
            on incoming requests are handled. \"authenticated\" honors inbound \
            trace context only when accompanied by a valid trace auth token. \
            \"accept\" unconditionally accepts inbound trace context. Requires \
            the trace propagation feature to be enabled. Returns null when the \
-           trace propagation feature is not enabled for the account."]
+           trace propagation feature is not enabled for the account.\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
   }
 
   val jsont : t Jsont.t
@@ -372,9 +384,9 @@ Example: [true]. *)
   val make :
     ?destinations:string list ->
     ?enabled:bool ->
-    ?head_sampling_rate:float ->
+    ?head_sampling_rate:float option ->
     ?persist:bool ->
-    ?propagation_policy:Observability_2_traces_propagation_policy.t ->
+    ?propagation_policy:Observability_2_traces_propagation_policy.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -383,38 +395,49 @@ end
 (** Observability settings for the Worker. *)
 module Observability_2 : sig
   type t = {
-    agents : Observability_2_agents.t option;
-        (** Agents observability settings for the Worker. *)
+    agents : Observability_2_agents.t option option;
+        (** Agents observability settings for the Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool;
         (** Whether observability is enabled for the Worker.
 
 Example: [true]. *)
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
         (** The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
 
-Example: [0.1]. *)
-    issues : Observability_2_issues.t option;
-        (** Real-time Issues settings for the Worker. *)
-    logs : Observability_2_logs.t option;  (** Log settings for the Worker. *)
+Example: [0.1].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    issues : Observability_2_issues.t option option;
+        (** Real-time Issues settings for the Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    logs : Observability_2_logs.t option option;
+        (** Log settings for the Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     redact_query_string : bool option;
         (** Whether query strings are removed from request URLs in logs and traces.
 
 Example: [false]. *)
-    traces : Observability_2_traces.t option;
-        (** Trace settings for the Worker. *)
+    traces : Observability_2_traces.t option option;
+        (** Trace settings for the Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?agents:Observability_2_agents.t ->
+    ?agents:Observability_2_agents.t option ->
     enabled:bool ->
-    ?head_sampling_rate:float ->
-    ?issues:Observability_2_issues.t ->
-    ?logs:Observability_2_logs.t ->
+    ?head_sampling_rate:float option ->
+    ?issues:Observability_2_issues.t option ->
+    ?logs:Observability_2_logs.t option ->
     ?redact_query_string:bool ->
-    ?traces:Observability_2_traces.t ->
+    ?traces:Observability_2_traces.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1031,10 +1054,12 @@ Example: [/dashboard/* X-Frame-Options: DENY  /static/* Access-Control-Allow-Ori
         (** The contents of a _redirects file (used to apply redirects or proxy paths ahead of asset serving).
 
 Example: [/foo /bar 301 /news/* /blog/:splat]. *)
-    base_path : string option;
+    base_path : string option option;
         (** The public URL path prefix under which assets are served. A null request value resets it to [/]; responses represent the root as [/]. All versions in a gradual deployment must use the same canonical value. To change it, first deploy the version containing the change at 100%.
 
-Example: [/docs/]. *)
+Example: [/docs/].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     html_handling : Assets_2_config_html_handling.t option;
         (** Determines the redirects and rewrites of requests for HTML content.
 
@@ -1058,7 +1083,7 @@ Example: [true].
   val make :
     ?headers:string ->
     ?redirects:string ->
-    ?base_path:string ->
+    ?base_path:string option ->
     ?html_handling:Assets_2_config_html_handling.t ->
     ?not_found_handling:Assets_2_config_not_found_handling.t ->
     ?run_worker_first:Assets_2_config_run_worker_first.t ->
@@ -2215,8 +2240,10 @@ end
 (** An alternative of {!Update_multipart_body_metadata_code_update_strategy.t}. *)
 module Update_multipart_body_metadata_code_update_strategy_with_max_delay : sig
   type t = {
-    max_delay : float option;
-        (** Set the maximum number of seconds to wait before forcing the update. When omitted, the default maximum delay applies. *)
+    max_delay : float option option;
+        (** Set the maximum number of seconds to wait before forcing the update. When omitted, the default maximum delay applies.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     mode : string;
         (** Allow active Durable Objects to hibernate before updating their code. *)
   }
@@ -2224,7 +2251,7 @@ module Update_multipart_body_metadata_code_update_strategy_with_max_delay : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?max_delay:float -> mode:string -> unit -> t
+  val make : ?max_delay:float option -> mode:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2699,8 +2726,10 @@ Example: [worker.js]. *)
         (** Configuration for {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. Specify mode='smart' for Smart Placement, or one of region/hostname/host. *)
     tags : string list option;
         (** List of strings to use as tags for this Worker. *)
-    tail_consumers : Tail_consumers_script.t list option;
-        (** List of Workers that will consume logs from the attached Worker. *)
+    tail_consumers : Tail_consumers_script.t list option option;
+        (** List of Workers that will consume logs from the attached Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     usage_model : Usage_model.t option;
         (** Usage model for the Worker invocations.
 
@@ -2733,7 +2762,7 @@ Example: [standard]. *)
       Update_multipart_body_metadata_package_dependencies_item.t list ->
     ?placement:Placement_info.t ->
     ?tags:string list ->
-    ?tail_consumers:Tail_consumers_script.t list ->
+    ?tail_consumers:Tail_consumers_script.t list option ->
     ?usage_model:Usage_model.t ->
     ?annotations:Update_multipart_body_metadata_annotations.t ->
     unit ->

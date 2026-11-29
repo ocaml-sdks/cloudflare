@@ -53,8 +53,12 @@ end
 module New_predefined_profile : sig
   type t = {
     ai_context_enabled : bool option;
-    allowed_match_count : int option;  (** Example: [5]. *)
-    confidence_threshold : string option;
+    allowed_match_count : int option option;
+        (** Example: [5].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    confidence_threshold : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     context_awareness : Context_awareness.t option;
         (** Scan the context of predefined entries to only return matches surrounded by keywords.
 
@@ -70,8 +74,8 @@ module New_predefined_profile : sig
 
   val make :
     ?ai_context_enabled:bool ->
-    ?allowed_match_count:int ->
-    ?confidence_threshold:string ->
+    ?allowed_match_count:int option ->
+    ?confidence_threshold:string option ->
     ?context_awareness:Context_awareness.t ->
     ?entries:Predefined_profile_entry_update.t list ->
     ?ocr_enabled:bool ->
@@ -550,8 +554,12 @@ end
 module Predefined_profile_update : sig
   type t = {
     ai_context_enabled : bool option;
-    allowed_match_count : int option;  (** Example: [5]. *)
-    confidence_threshold : string option;
+    allowed_match_count : int option option;
+        (** Example: [5].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    confidence_threshold : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     context_awareness : Context_awareness.t option;
         (** Scan the context of predefined entries to only return matches surrounded by keywords.
 
@@ -566,8 +574,8 @@ module Predefined_profile_update : sig
 
   val make :
     ?ai_context_enabled:bool ->
-    ?allowed_match_count:int ->
-    ?confidence_threshold:string ->
+    ?allowed_match_count:int option ->
+    ?confidence_threshold:string option ->
     ?context_awareness:Context_awareness.t ->
     ?entries:Predefined_profile_entry_update.t list ->
     ?ocr_enabled:bool ->

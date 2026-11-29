@@ -135,36 +135,56 @@ end
 (** The structured replacement for [logpull_options]. When including this field, the [logpull_option] field will be ignored. *)
 module Output_options : sig
   type t = {
-    cve_2021_44228 : bool option;
-        (** If set to true, will cause all occurrences of [${] in the generated files to be replaced with [x{]. *)
-    batch_prefix : string option;
-        (** String to be prepended before each batch. *)
-    batch_suffix : string option;
-        (** String to be appended after each batch. *)
-    field_delimiter : string option;
-        (** String to join fields. This field be ignored when [record_template] is set. *)
+    cve_2021_44228 : bool option option;
+        (** If set to true, will cause all occurrences of [${] in the generated files to be replaced with [x{].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    batch_prefix : string option option;
+        (** String to be prepended before each batch.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    batch_suffix : string option option;
+        (** String to be appended after each batch.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    field_delimiter : string option option;
+        (** String to join fields. This field be ignored when [record_template] is set.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     field_names : string list option;
         [@ocaml.doc
           "List of field names to be included in the Logpush output. For the \
            moment, there is no option to add all fields at once, so you must \
            specify all the fields names you are interested in.\n\n\
            Example: [[\"ClientIP\",\"EdgeStartTimestamp\",\"RayID\"]]."]
-    merge_subrequests : bool option;
-        (** If set to true, subrequests will be merged into the parent request. Only supported for the [http_requests] dataset. *)
+    merge_subrequests : bool option option;
+        (** If set to true, subrequests will be merged into the parent request. Only supported for the [http_requests] dataset.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     output_type : Output_options_output_type.t option;
         (** Specifies the output type, such as [ndjson] or [csv]. This sets default values for the rest of the settings, depending on the chosen output type. Some formatting rules, like string quoting, are different between output types.
 
 Example: [ndjson]. *)
-    record_delimiter : string option;
-        (** String to be inserted in-between the records as separator. *)
-    record_prefix : string option;
-        (** String to be prepended before each record. *)
-    record_suffix : string option;
-        (** String to be appended after each record. *)
-    record_template : string option;
-        (** String to use as template for each record instead of the default json key value mapping. All fields used in the template must be present in [field_names] as well, otherwise they will end up as null. Format as a Go [text/template] without any standard functions, like conditionals, loops, sub-templates, etc. *)
-    sample_rate : float option;
-        (** Specifies the sampling rate as a floating number greater than 0 and at most 1. Sampling is applied on top of filtering, and regardless of the current [sample_interval] of the data. *)
+    record_delimiter : string option option;
+        (** String to be inserted in-between the records as separator.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    record_prefix : string option option;
+        (** String to be prepended before each record.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    record_suffix : string option option;
+        (** String to be appended after each record.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    record_template : string option option;
+        (** String to use as template for each record instead of the default json key value mapping. All fields used in the template must be present in [field_names] as well, otherwise they will end up as null. Format as a Go [text/template] without any standard functions, like conditionals, loops, sub-templates, etc.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    sample_rate : float option option;
+        (** Specifies the sampling rate as a floating number greater than 0 and at most 1. Sampling is applied on top of filtering, and regardless of the current [sample_interval] of the data.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     timestamp_format : Output_options_timestamp_format.t option;
         (** String to specify the format for timestamps, such as [unixnano], [unix], [rfc3339], [rfc3339ms] or [rfc3339ns]. *)
   }
@@ -173,18 +193,18 @@ Example: [ndjson]. *)
   (** JSON codec. *)
 
   val make :
-    ?cve_2021_44228:bool ->
-    ?batch_prefix:string ->
-    ?batch_suffix:string ->
-    ?field_delimiter:string ->
+    ?cve_2021_44228:bool option ->
+    ?batch_prefix:string option ->
+    ?batch_suffix:string option ->
+    ?field_delimiter:string option ->
     ?field_names:string list ->
-    ?merge_subrequests:bool ->
+    ?merge_subrequests:bool option ->
     ?output_type:Output_options_output_type.t ->
-    ?record_delimiter:string ->
-    ?record_prefix:string ->
-    ?record_suffix:string ->
-    ?record_template:string ->
-    ?sample_rate:float ->
+    ?record_delimiter:string option ->
+    ?record_prefix:string option ->
+    ?record_suffix:string option ->
+    ?record_template:string option ->
+    ?sample_rate:float option ->
     ?timestamp_format:Output_options_timestamp_format.t ->
     unit ->
     t
@@ -301,10 +321,12 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    dataset : Dataset.t option;
+    dataset : Dataset.t option option;
         (** Name of the dataset. A list of supported datasets can be found on the {{:https://developers.cloudflare.com/logs/reference/log-fields/} Developer Docs}.
 
-Example: [http_requests]. *)
+Example: [http_requests].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     destination_conf : string;
         (** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
 
@@ -313,44 +335,60 @@ Example: [s3://mybucket/logs?region=us-west-2]. *)
         (** Flag that indicates if the job is enabled.
 
 Example: [false]. *)
-    filter : string option;
-        (** The filters to select the events to include and/or remove from your logs. For more information, refer to {{:https://developers.cloudflare.com/logs/reference/filters/} Filters}. *)
+    filter : string option option;
+        (** The filters to select the events to include and/or remove from your logs. For more information, refer to {{:https://developers.cloudflare.com/logs/reference/filters/} Filters}.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     filter_attack_traffic : bool option;
         (** When true, excludes DDoS attack traffic from logs. This option is supported for the [http_requests], [firewall_events], and [network_analytics_logs] datasets. *)
-    frequency : Frequency.t option;
+    frequency : Frequency.t option option;
         (** This field is deprecated. Please use [max_upload_*] parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files.
 
 Example: [high].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
 
 {b Deprecated.} *)
     kind : Kind.t option;
         (** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset).
 
 Example: []. *)
-    logpull_options : string option;
+    logpull_options : string option option;
         (** This field is deprecated. Use [output_options] instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately.
 
 Example: [fields=RayID,ClientIP,EdgeStartTimestamp&timestamps=rfc3339].
 
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+
 {b Deprecated.} *)
-    max_upload_bytes : int option;
+    max_upload_bytes : int option option;
         (** The maximum uncompressed file size of a batch of logs. This setting value must be between [5 MB] and [1 GB], or [0] to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size.
 
-Example: [5000000]. *)
-    max_upload_interval_seconds : int option;
+Example: [5000000].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    max_upload_interval_seconds : int option option;
         (** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or [0] to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this.
 
-Example: [30]. *)
-    max_upload_records : int option;
+Example: [30].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    max_upload_records : int option option;
         (** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or [0] to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this.
 
-Example: [1000]. *)
-    name : string option;
+Example: [1000].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string option option;
         (** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job.
 
-Example: [example.com]. *)
-    output_options : Output_options.t option;
-        (** The structured replacement for [logpull_options]. When including this field, the [logpull_option] field will be ignored. *)
+Example: [example.com].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    output_options : Output_options.t option option;
+        (** The structured replacement for [logpull_options]. When including this field, the [logpull_option] field will be ignored.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ownership_challenge : string option;
         (** Ownership challenge token to prove destination ownership.
 
@@ -361,19 +399,19 @@ Example: [00000000000000000000]. *)
   (** JSON codec. *)
 
   val make :
-    ?dataset:Dataset.t ->
+    ?dataset:Dataset.t option ->
     destination_conf:string ->
     ?enabled:bool ->
-    ?filter:string ->
+    ?filter:string option ->
     ?filter_attack_traffic:bool ->
-    ?frequency:Frequency.t ->
+    ?frequency:Frequency.t option ->
     ?kind:Kind.t ->
-    ?logpull_options:string ->
-    ?max_upload_bytes:int ->
-    ?max_upload_interval_seconds:int ->
-    ?max_upload_records:int ->
-    ?name:string ->
-    ?output_options:Output_options.t ->
+    ?logpull_options:string option ->
+    ?max_upload_bytes:int option ->
+    ?max_upload_interval_seconds:int option ->
+    ?max_upload_records:int option ->
+    ?name:string option ->
+    ?output_options:Output_options.t option ->
     ?ownership_challenge:string ->
     unit ->
     t
@@ -391,44 +429,60 @@ Example: [s3://mybucket/logs?region=us-west-2]. *)
         (** Flag that indicates if the job is enabled.
 
 Example: [false]. *)
-    filter : string option;
-        (** The filters to select the events to include and/or remove from your logs. For more information, refer to {{:https://developers.cloudflare.com/logs/reference/filters/} Filters}. *)
+    filter : string option option;
+        (** The filters to select the events to include and/or remove from your logs. For more information, refer to {{:https://developers.cloudflare.com/logs/reference/filters/} Filters}.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     filter_attack_traffic : bool option;
         (** When true, excludes DDoS attack traffic from logs. This option is supported for the [http_requests], [firewall_events], and [network_analytics_logs] datasets. *)
-    frequency : Frequency.t option;
+    frequency : Frequency.t option option;
         (** This field is deprecated. Please use [max_upload_*] parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files.
 
 Example: [high].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
 
 {b Deprecated.} *)
     kind : Kind.t option;
         (** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset).
 
 Example: []. *)
-    logpull_options : string option;
+    logpull_options : string option option;
         (** This field is deprecated. Use [output_options] instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately.
 
 Example: [fields=RayID,ClientIP,EdgeStartTimestamp&timestamps=rfc3339].
 
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+
 {b Deprecated.} *)
-    max_upload_bytes : int option;
+    max_upload_bytes : int option option;
         (** The maximum uncompressed file size of a batch of logs. This setting value must be between [5 MB] and [1 GB], or [0] to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size.
 
-Example: [5000000]. *)
-    max_upload_interval_seconds : int option;
+Example: [5000000].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    max_upload_interval_seconds : int option option;
         (** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or [0] to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this.
 
-Example: [30]. *)
-    max_upload_records : int option;
+Example: [30].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    max_upload_records : int option option;
         (** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or [0] to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this.
 
-Example: [1000]. *)
-    name : string option;
+Example: [1000].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string option option;
         (** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job.
 
-Example: [example.com]. *)
-    output_options : Output_options.t option;
-        (** The structured replacement for [logpull_options]. When including this field, the [logpull_option] field will be ignored. *)
+Example: [example.com].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    output_options : Output_options.t option option;
+        (** The structured replacement for [logpull_options]. When including this field, the [logpull_option] field will be ignored.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ownership_challenge : string option;
         (** Ownership challenge token to prove destination ownership.
 
@@ -441,16 +495,16 @@ Example: [00000000000000000000]. *)
   val make :
     ?destination_conf:string ->
     ?enabled:bool ->
-    ?filter:string ->
+    ?filter:string option ->
     ?filter_attack_traffic:bool ->
-    ?frequency:Frequency.t ->
+    ?frequency:Frequency.t option ->
     ?kind:Kind.t ->
-    ?logpull_options:string ->
-    ?max_upload_bytes:int ->
-    ?max_upload_interval_seconds:int ->
-    ?max_upload_records:int ->
-    ?name:string ->
-    ?output_options:Output_options.t ->
+    ?logpull_options:string option ->
+    ?max_upload_bytes:int option ->
+    ?max_upload_interval_seconds:int option ->
+    ?max_upload_records:int option ->
+    ?name:string option ->
+    ?output_options:Output_options.t option ->
     ?ownership_challenge:string ->
     unit ->
     t

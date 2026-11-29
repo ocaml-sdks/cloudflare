@@ -304,15 +304,21 @@ end
 module Hyperdrive_caching_create_disabled : sig
   type t = {
     disabled : bool;
-    max_age : int option;
-    stale_while_revalidate : int option;
+    max_age : int option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    stale_while_revalidate : int option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    disabled:bool -> ?max_age:int -> ?stale_while_revalidate:int -> unit -> t
+    disabled:bool ->
+    ?max_age:int option ->
+    ?stale_while_revalidate:int option ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -320,21 +326,29 @@ end
 module Hyperdrive_caching_create_enabled : sig
   type t = {
     disabled : bool option;
-    max_age : int option;
+    max_age : int option option;
         (** Specify the maximum duration (in seconds) items should persist in the cache. Defaults to 60 seconds if not specified.
 
-Example: [60]. *)
-    stale_while_revalidate : int option;
+Example: [60].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    stale_while_revalidate : int option option;
         (** Specify the number of seconds the cache may serve a stale response. Defaults to 15 seconds if not specified.
 
-Example: [15]. *)
+Example: [15].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?disabled:bool -> ?max_age:int -> ?stale_while_revalidate:int -> unit -> t
+    ?disabled:bool ->
+    ?max_age:int option ->
+    ?stale_while_revalidate:int option ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -367,7 +381,8 @@ Example: [example-hyperdrive]. *)
 Maximum allowed: 20 for free tier accounts, 100 for paid tier accounts. If not specified, defaults to 20 for free tier and 60 for paid tier. Certain Cloudflare-managed origins may be permitted a higher limit. Contact Cloudflare if you need a higher limit.
 
 Example: [60]. *)
-    integration : Jsont.json option;
+    integration : Jsont.json option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     origin : Hyperdrive_origin_full.t;
         (** Combines database connection fields with exactly one supported network location. *)
   }
@@ -380,7 +395,7 @@ Example: [60]. *)
     ?mtls:Hyperdrive_mtls.t ->
     name:string ->
     ?origin_connection_limit:int ->
-    ?integration:Jsont.json ->
+    ?integration:Jsont.json option ->
     origin:Hyperdrive_origin_full.t ->
     unit ->
     t
@@ -405,7 +420,8 @@ Maximum allowed: 20 for free tier accounts, 100 for paid tier accounts. If not s
 Example: [60]. *)
     integration : Hyperdrive_planet_scale_integration.t;
         (** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. *)
-    origin : Jsont.json option;
+    origin : Jsont.json option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -417,7 +433,7 @@ Example: [60]. *)
     name:string ->
     ?origin_connection_limit:int ->
     integration:Hyperdrive_planet_scale_integration.t ->
-    ?origin:Jsont.json ->
+    ?origin:Jsont.json option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

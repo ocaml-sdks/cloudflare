@@ -2278,17 +2278,17 @@ module Update_body = struct
     dataset_scope : Create_body_dataset_scope.t option;
     definition : Pir_definition.t option;
     digest_interval_hours : int option;
-    intent : Update_body_intent.t option;
+    intent : Update_body_intent.t option option;
     labels : string list option;
-    model : string option;
+    model : string option option;
     notification_mode : Update_body_notification_mode.t option;
     priority : int option;
-    query : Update_body_query.t option;
-    query_source : Update_body_query_source.t option;
+    query : Update_body_query.t option option;
+    query_source : Update_body_query_source.t option option;
     requirement : string option;
     revision : int option;
     status : Update_body_status.t option;
-    title : string option;
+    title : string option option;
     tlp : string option;
   }
 
@@ -2348,14 +2348,15 @@ module Update_body = struct
     |> Jsont.Object.mem "digest_interval_hours" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.digest_interval_hours)
-    |> Jsont.Object.mem "intent" (Jsont.option Update_body_intent.jsont)
+    |> Jsont.Object.mem "intent"
+         (Cloudflare_runtime.nullable Update_body_intent.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.intent)
     |> Jsont.Object.mem "labels"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "model" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.model)
     |> Jsont.Object.mem "notification_mode"
@@ -2365,11 +2366,12 @@ module Update_body = struct
     |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "query" (Jsont.option Update_body_query.jsont)
+    |> Jsont.Object.mem "query"
+         (Cloudflare_runtime.nullable Update_body_query.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.mem "query_source"
-         (Jsont.option Update_body_query_source.jsont)
+         (Cloudflare_runtime.nullable Update_body_query_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query_source)
     |> Jsont.Object.mem "requirement" (Jsont.option Jsont.string)
@@ -2381,7 +2383,7 @@ module Update_body = struct
     |> Jsont.Object.mem "status" (Jsont.option Update_body_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "title" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)

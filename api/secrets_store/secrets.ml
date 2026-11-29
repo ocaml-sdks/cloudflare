@@ -173,7 +173,7 @@ end
 module Patch_secret_object = struct
   type t = {
     comment : string option;
-    scopes : Inheritable_scopes_item.t list option;
+    scopes : Inheritable_scopes_item.t list option option;
     value : string option;
   }
 
@@ -184,7 +184,8 @@ module Patch_secret_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Inheritable_scopes_item.jsont))
+         (Cloudflare_runtime.nullable
+            (Jsont.list Inheritable_scopes_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)

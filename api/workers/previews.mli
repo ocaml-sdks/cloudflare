@@ -103,16 +103,20 @@ end
 (** Observability settings for the Preview. *)
 module Preview_observability : sig
   type t = {
-    agents : Preview_observability_agents.t option;
-        (** Agents observability settings for the Preview. *)
+    agents : Preview_observability_agents.t option option;
+        (** Agents observability settings for the Preview.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool option;
         (** Whether observability is enabled for the Preview. *)
     head_sampling_rate : float option;
         (** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
 
 Example: [1]. *)
-    issues : Preview_observability_issues.t option;
-        (** Real-time Issues settings for the Preview. *)
+    issues : Preview_observability_issues.t option option;
+        (** Real-time Issues settings for the Preview.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     logs : Preview_observability_logs.t option;
         (** Log settings for the Preview. *)
     redact_query_string : bool option;
@@ -125,10 +129,10 @@ Example: [1]. *)
   (** JSON codec. *)
 
   val make :
-    ?agents:Preview_observability_agents.t ->
+    ?agents:Preview_observability_agents.t option ->
     ?enabled:bool ->
     ?head_sampling_rate:float ->
-    ?issues:Preview_observability_issues.t ->
+    ?issues:Preview_observability_issues.t option ->
     ?logs:Preview_observability_logs.t ->
     ?redact_query_string:bool ->
     ?traces:Preview_observability_traces.t ->

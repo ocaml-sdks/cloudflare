@@ -961,7 +961,7 @@ module Create_body_source = struct
     resource_id : string;
     resource_type : string;
     system : string;
-    title : string option;
+    title : string option option;
   }
 
   let jsont =
@@ -976,7 +976,7 @@ module Create_body_source = struct
          ~enc:(fun (r : t) -> r.resource_type)
     |> Jsont.Object.mem "system" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.system)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "title" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -988,7 +988,7 @@ end
 module Create_body = struct
   type t = {
     account_id : float option;
-    attacker : string option;
+    attacker : string option option;
     attacker_country : string option;
     category : string;
     dataset_id : string option;
@@ -1049,7 +1049,7 @@ module Create_body = struct
     |> Jsont.Object.mem "accountId" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "attacker" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "attacker" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attackerCountry" (Jsont.option Jsont.string)
@@ -1344,7 +1344,7 @@ end
 module Bulk_create_body_data_item = struct
   type t = {
     account_id : float option;
-    attacker : string option;
+    attacker : string option option;
     attacker_country : string option;
     category : string;
     dataset_id : string option;
@@ -1402,7 +1402,7 @@ module Bulk_create_body_data_item = struct
     |> Jsont.Object.mem "accountId" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "attacker" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "attacker" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attackerCountry" (Jsont.option Jsont.string)
@@ -1755,7 +1755,7 @@ end
 
 module Bulk_update_body_updates_raw = struct
   type t = {
-    data : Jsont.json option;
+    data : Jsont.json option option;
     source : string option;
     tlp : string option;
   }
@@ -1763,7 +1763,7 @@ module Bulk_update_body_updates_raw = struct
   let jsont =
     Jsont.Object.map ~kind:"Bulk_update_body_updates_raw"
       (fun data source tlp -> { data; source; tlp })
-    |> Jsont.Object.mem "data" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "data" (Cloudflare_runtime.nullable Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
@@ -1779,7 +1779,7 @@ end
 
 module Bulk_update_body_updates = struct
   type t = {
-    attacker : string option;
+    attacker : string option option;
     attacker_country : string option;
     category : string option;
     created_at : string option;
@@ -1823,7 +1823,7 @@ module Bulk_update_body_updates = struct
           target_industry;
           tlp;
         })
-    |> Jsont.Object.mem "attacker" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "attacker" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attackerCountry" (Jsont.option Jsont.string)
@@ -1947,7 +1947,7 @@ end
 
 module Replace_body = struct
   type t = {
-    attacker : string option;
+    attacker : string option option;
     attacker_country : string option;
     category : string option;
     created_at : string option;
@@ -1997,7 +1997,7 @@ module Replace_body = struct
           target_industry;
           tlp;
         })
-    |> Jsont.Object.mem "attacker" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "attacker" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attackerCountry" (Jsont.option Jsont.string)

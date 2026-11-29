@@ -159,9 +159,12 @@ end
 
 module S3_source_schema : sig
   type t = {
-    endpoint : string option;
-        (** Custom S3-compatible endpoint that must use https://. *)
-    region : string option;
+    endpoint : string option option;
+        (** Custom S3-compatible endpoint that must use https://.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    region : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     secret : S3_like_creds_schema.t;
   }
 
@@ -169,8 +172,8 @@ module S3_source_schema : sig
   (** JSON codec. *)
 
   val make :
-    ?endpoint:string ->
-    ?region:string ->
+    ?endpoint:string option ->
+    ?region:string option ->
     secret:S3_like_creds_schema.t ->
     unit ->
     t
@@ -203,7 +206,8 @@ end
 
 module R2_source_schema : sig
   type t = {
-    jurisdiction : Jurisdiction.t option;
+    jurisdiction : Jurisdiction.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     secret : S3_like_creds_schema.t;
   }
 
@@ -211,7 +215,10 @@ module R2_source_schema : sig
   (** JSON codec. *)
 
   val make :
-    ?jurisdiction:Jurisdiction.t -> secret:S3_like_creds_schema.t -> unit -> t
+    ?jurisdiction:Jurisdiction.t option ->
+    secret:S3_like_creds_schema.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc "Members specific to [vendor = \"r2\"] in {!Source_job_schema.t}."]
@@ -228,8 +235,10 @@ module Source_job_schema : sig
 
   type t = {
     bucket : string;
-    keys : string list option;
-    path_prefix : string option;
+    keys : string list option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    path_prefix : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     vendor : case;  (** The member [vendor] selects the case. *)
   }
 
@@ -238,8 +247,8 @@ module Source_job_schema : sig
 
   val make :
     bucket:string ->
-    ?keys:string list ->
-    ?path_prefix:string ->
+    ?keys:string list option ->
+    ?path_prefix:string option ->
     vendor:case ->
     unit ->
     t
@@ -250,7 +259,8 @@ end
 module R2_target_schema : sig
   type t = {
     bucket : string;
-    jurisdiction : Jurisdiction.t option;
+    jurisdiction : Jurisdiction.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     secret : S3_like_creds_schema.t;
     vendor : string;
   }
@@ -260,7 +270,7 @@ module R2_target_schema : sig
 
   val make :
     bucket:string ->
-    ?jurisdiction:Jurisdiction.t ->
+    ?jurisdiction:Jurisdiction.t option ->
     secret:S3_like_creds_schema.t ->
     vendor:string ->
     unit ->

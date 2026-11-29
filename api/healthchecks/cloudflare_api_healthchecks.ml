@@ -74,9 +74,9 @@ module Http_config = struct
   type t = {
     allow_insecure : bool option;
     expected_body : string option;
-    expected_codes : string list option;
+    expected_codes : string list option option;
     follow_redirects : bool option;
-    header : string list Cloudflare_runtime.String_map.t option;
+    header : string list Cloudflare_runtime.String_map.t option option;
     method_ : Http_config_method.t option;
     path : string option;
     port : int option;
@@ -111,14 +111,15 @@ module Http_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expected_body)
     |> Jsont.Object.mem "expected_codes"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expected_codes)
     |> Jsont.Object.mem "follow_redirects" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.follow_redirects)
     |> Jsont.Object.mem "header"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+         (Cloudflare_runtime.nullable
+            (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.header)
     |> Jsont.Object.mem "method" (Jsont.option Http_config_method.jsont)
@@ -333,16 +334,16 @@ end
 module Query_healthcheck = struct
   type t = {
     address : string;
-    check_regions : Check_regions_item.t list option;
+    check_regions : Check_regions_item.t list option option;
     consecutive_fails : int option;
     consecutive_successes : int option;
     description : string option;
-    http_config : Http_config.t option;
+    http_config : Http_config.t option option;
     interval : int option;
     name : string;
     retries : int option;
     suspended : bool option;
-    tcp_config : Tcp_config.t option;
+    tcp_config : Tcp_config.t option option;
     timeout : int option;
     type_ : string option;
   }
@@ -382,7 +383,7 @@ module Query_healthcheck = struct
     |> Jsont.Object.mem "address" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.address)
     |> Jsont.Object.mem "check_regions"
-         (Jsont.option (Jsont.list Check_regions_item.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Check_regions_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.check_regions)
     |> Jsont.Object.mem "consecutive_fails" (Jsont.option Jsont.int)
@@ -394,7 +395,8 @@ module Query_healthcheck = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "http_config" (Jsont.option Http_config.jsont)
+    |> Jsont.Object.mem "http_config"
+         (Cloudflare_runtime.nullable Http_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.http_config)
     |> Jsont.Object.mem "interval" (Jsont.option Jsont.int)
@@ -408,7 +410,8 @@ module Query_healthcheck = struct
     |> Jsont.Object.mem "suspended" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suspended)
-    |> Jsont.Object.mem "tcp_config" (Jsont.option Tcp_config.jsont)
+    |> Jsont.Object.mem "tcp_config"
+         (Cloudflare_runtime.nullable Tcp_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tcp_config)
     |> Jsont.Object.mem "timeout" (Jsont.option Jsont.int)

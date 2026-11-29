@@ -82,11 +82,15 @@ end
 (** Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supply both, points must be in the range of risk_level. An omitted or null config keeps the stored configuration. *)
 module Update_high_dlp_behavior : sig
   type t = {
-    config : Dlp_behavior_config.t option;
-        (** DLP configuration of the behavior. A null value is the same as an omitted value. *)
+    config : Dlp_behavior_config.t option option;
+        (** DLP configuration of the behavior. A null value is the same as an omitted value.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool;  (** Whether the behavior counts toward the risk score. *)
-    points : int option;
-        (** Risk score points of the behavior. A null value is the same as an omitted value. *)
+    points : int option option;
+        (** Risk score points of the behavior. A null value is the same as an omitted value.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     risk_level : Risk_level.t option;
         (** Risk level of a behavior or an event. *)
   }
@@ -95,9 +99,9 @@ module Update_high_dlp_behavior : sig
   (** JSON codec. *)
 
   val make :
-    ?config:Dlp_behavior_config.t ->
+    ?config:Dlp_behavior_config.t option ->
     enabled:bool ->
-    ?points:int ->
+    ?points:int option ->
     ?risk_level:Risk_level.t ->
     unit ->
     t

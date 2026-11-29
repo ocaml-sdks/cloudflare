@@ -40,8 +40,10 @@ Example: [[82]]. *)
 Example: [[155]]. *)
     indicator_type : Miscategorization_indicator_type.t option;
         (** Example: [domain]. *)
-    ip : string option;
-        (** Provide only if indicator_type is [ipv4] or [ipv6]. *)
+    ip : string option option;
+        (** Provide only if indicator_type is [ipv4] or [ipv6].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     security_adds : int list option;
         (** Security category IDs to add.
 
@@ -61,7 +63,7 @@ Example: [[83]]. *)
     ?content_adds:int list ->
     ?content_removes:int list ->
     ?indicator_type:Miscategorization_indicator_type.t ->
-    ?ip:string ->
+    ?ip:string option ->
     ?security_adds:int list ->
     ?security_removes:int list ->
     ?url:string ->

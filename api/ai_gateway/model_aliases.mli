@@ -104,7 +104,8 @@ module Create_body : sig
   type t = {
     models : List_item_models_item.t list;
     name : string;
-    routing : List_item_routing.t option;
+    routing : List_item_routing.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -113,7 +114,7 @@ module Create_body : sig
   val make :
     models:List_item_models_item.t list ->
     name:string ->
-    ?routing:List_item_routing.t ->
+    ?routing:List_item_routing.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -112,7 +112,7 @@ A special value of of [none] will skip running schema validation entirely for th
 
 Example: [block]. *)
     validation_override_mitigation_action :
-      Old_validation_override_mitigation_action_write.t option;
+      Old_validation_override_mitigation_action_write.t option option;
         (** When set, this overrides both zone level and operation level mitigation actions.
 
 {ul
@@ -121,7 +121,9 @@ Example: [block]. *)
 
 To clear any override, use the special value [disable_override] or [null]
 
-Example: [none]. *)
+Example: [none].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -131,7 +133,7 @@ Example: [none]. *)
     validation_default_mitigation_action:
       Old_validation_default_mitigation_action.t ->
     ?validation_override_mitigation_action:
-      Old_validation_override_mitigation_action_write.t ->
+      Old_validation_override_mitigation_action_write.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -191,7 +193,7 @@ end
 module Old_zone_schema_validation_settings_patch : sig
   type t = {
     validation_default_mitigation_action :
-      Old_validation_default_mitigation_action_patch.t option;
+      Old_validation_default_mitigation_action_patch.t option option;
         (** The default mitigation action used when there is no mitigation action defined on the operation Mitigation actions are as follows:
 
 {ul
@@ -202,9 +204,11 @@ A special value of of [none] will skip running schema validation entirely for th
 
 [null] will have no effect.
 
-Example: [block]. *)
+Example: [block].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     validation_override_mitigation_action :
-      Old_validation_override_mitigation_action_patch.t option;
+      Old_validation_override_mitigation_action_patch.t option option;
         (** When set, this overrides both zone level and operation level mitigation actions.
 
 {ul
@@ -214,7 +218,9 @@ To clear any override, use the special value [disable_override]
 
 [null] will have no effect.
 
-Example: [none]. *)
+Example: [none].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -222,9 +228,9 @@ Example: [none]. *)
 
   val make :
     ?validation_default_mitigation_action:
-      Old_validation_default_mitigation_action_patch.t ->
+      Old_validation_default_mitigation_action_patch.t option ->
     ?validation_override_mitigation_action:
-      Old_validation_override_mitigation_action_patch.t ->
+      Old_validation_override_mitigation_action_patch.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

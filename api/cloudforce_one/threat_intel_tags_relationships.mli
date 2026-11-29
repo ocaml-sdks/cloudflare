@@ -219,8 +219,14 @@ end
 (** Request body of {!val-update}. *)
 module Update_body : sig
   type t = {
-    confidence : int option;  (** Updated confidence. null clears it. *)
-    metadata : Jsont.json option;  (** Updated metadata. null clears it. *)
+    confidence : int option option;
+        (** Updated confidence. null clears it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    metadata : Jsont.json option option;
+        (** Updated metadata. null clears it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     type_ : string option;  (** Updated relationship type. *)
   }
 
@@ -228,7 +234,11 @@ module Update_body : sig
   (** JSON codec. *)
 
   val make :
-    ?confidence:int -> ?metadata:Jsont.json -> ?type_:string -> unit -> t
+    ?confidence:int option ->
+    ?metadata:Jsont.json option ->
+    ?type_:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

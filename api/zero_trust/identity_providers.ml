@@ -129,7 +129,7 @@ module Saml_certificate_set = struct
   type t = {
     created_at : string;
     current_certificate : Saml_certificate.t option;
-    previous_certificate : Jsont.json option;
+    previous_certificate : Jsont.json option option;
     uid : string;
     updated_at : string;
   }
@@ -151,7 +151,8 @@ module Saml_certificate_set = struct
          (Jsont.option Saml_certificate.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.current_certificate)
-    |> Jsont.Object.mem "previous_certificate" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "previous_certificate"
+         (Cloudflare_runtime.nullable Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.previous_certificate)
     |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)

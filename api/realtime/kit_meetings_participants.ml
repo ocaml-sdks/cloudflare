@@ -22,8 +22,8 @@ end
 module Create_body = struct
   type t = {
     custom_participant_id : string;
-    name : string option;
-    picture : string option;
+    name : string option option;
+    picture : string option option;
     preset_name : string;
     token : Participant_token_validity.t option;
   }
@@ -35,10 +35,10 @@ module Create_body = struct
     |> Jsont.Object.mem "custom_participant_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.custom_participant_id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "picture" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "picture" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.picture)
     |> Jsont.Object.mem "preset_name"
@@ -56,8 +56,8 @@ end
 module Replace_body = struct
   type t = {
     custom_participant_id : string;
-    name : string option;
-    picture : string option;
+    name : string option option;
+    picture : string option option;
     preset_name : string;
   }
 
@@ -68,10 +68,10 @@ module Replace_body = struct
     |> Jsont.Object.mem "custom_participant_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.custom_participant_id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "picture" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "picture" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.picture)
     |> Jsont.Object.mem "preset_name"
@@ -85,21 +85,21 @@ end
 
 module Edit_body = struct
   type t = {
-    name : string option;
-    picture : string option;
-    preset_name : string option;
+    name : string option option;
+    picture : string option option;
+    preset_name : string option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Edit_body" (fun name picture preset_name ->
         { name; picture; preset_name })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "picture" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "picture" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.picture)
-    |> Jsont.Object.mem "preset_name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "preset_name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.preset_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

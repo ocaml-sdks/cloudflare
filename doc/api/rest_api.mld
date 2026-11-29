@@ -48,7 +48,7 @@ let create_a ~zone_id ~name ip =
     ()
 ]}
 
-Record literals work too (constructors and fields are found from the expected type). An operation whose body or response is the same schema as an earlier operation's has a module named after it, an alias ([Cloudflare_api_r2.Buckets.Cors.Update_body]).}
+Record literals work too (constructors and fields are found from the expected type). In types sent in requests, an optional member that may be [null] is an [option option], to tell [null] from absent: [Dns.Dns_record_patch.make ~comment:None ~type_:… ()] clears a record's comment (["comment": null]), while leaving [~comment] out leaves it as it is. An operation whose body or response is the same schema as an earlier operation's has a module named after it, an alias ([Cloudflare_api_r2.Buckets.Cors.Update_body]).}
 {- {b Failures} are Lwt failures with [Cloudflare_lwt.Error] ([Api] for API errors with their codes, [Unexpected], [Transport], [Runtime]).}
 {- {b Retries and timeouts:} as in Cloudflare's official SDKs, requests are retried on transport errors and on HTTP 408, 409, 429 and 5xx.
 

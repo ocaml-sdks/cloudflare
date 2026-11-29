@@ -48,8 +48,10 @@ end
 (** Request body of {!val-create}. *)
 module Ppu_agreement_request : sig
   type t = {
-    price_usd_microcents : int64 option;
-        (** Offered price per use in USD microcents. Omit it or send null when no price is agreed yet. *)
+    price_usd_microcents : int64 option option;
+        (** Offered price per use in USD microcents. Omit it or send null when no price is agreed yet.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     publisher_id : string;
         (** Identifier of the publisher the offer is made to. *)
   }
@@ -57,7 +59,8 @@ module Ppu_agreement_request : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?price_usd_microcents:int64 -> publisher_id:string -> unit -> t
+  val make :
+    ?price_usd_microcents:int64 option -> publisher_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

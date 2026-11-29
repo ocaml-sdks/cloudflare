@@ -270,13 +270,13 @@ module Create_body_with_action_timeout_json_options_custom_ai_item = struct
 end
 
 module Create_body_with_action_timeout_json_options_response_format = struct
-  type t = { json_schema : Jsont.json option; type_ : string }
+  type t = { json_schema : Jsont.json option option; type_ : string }
 
   let jsont =
     Jsont.Object.map
       ~kind:"Create_body_with_action_timeout_json_options_response_format"
       (fun json_schema type_ -> { json_schema; type_ })
-    |> Jsont.Object.mem "json_schema" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "json_schema" (Cloudflare_runtime.nullable Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.json_schema)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)

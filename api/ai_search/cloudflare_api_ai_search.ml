@@ -1366,7 +1366,7 @@ module Create_body_public_endpoint_params = struct
     authorized_hosts : string list option;
     chat_completions_endpoint :
       Create_body_public_endpoint_params_chat_completions_endpoint.t option;
-    custom_domains : string list option;
+    custom_domains : string list option option;
     default_domain_enabled : bool option;
     enabled : bool option;
     mcp : Create_body_public_endpoint_params_mcp.t option;
@@ -1407,7 +1407,7 @@ module Create_body_public_endpoint_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.chat_completions_endpoint)
     |> Jsont.Object.mem "custom_domains"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_domains)
     |> Jsont.Object.mem "default_domain_enabled" (Jsont.option Jsont.bool)
@@ -1889,8 +1889,8 @@ end
 
 module Create_body = struct
   type t = {
-    ai_gateway_id : string option;
-    ai_search_model : string option;
+    ai_gateway_id : string option option;
+    ai_search_model : string option option;
     cache : bool option;
     cache_threshold : Create_body_cache_threshold.t option;
     cache_ttl : float option;
@@ -1898,26 +1898,26 @@ module Create_body = struct
     chunk_overlap : int option;
     chunk_size : int option;
     custom_metadata : Create_body_custom_metadata_item.t list option;
-    embedding_model : string option;
+    embedding_model : string option option;
     fusion_method : Create_body_fusion_method.t option;
     hybrid_search_enabled : bool option;
     id : string;
     index_method : Create_body_index_method.t option;
-    indexing_options : Create_body_indexing_options.t option;
+    indexing_options : Create_body_indexing_options.t option option;
     max_num_results : int option;
     metadata : Create_body_metadata.t option;
     public_endpoint_params : Create_body_public_endpoint_params.t option;
     reranking : bool option;
-    reranking_model : string option;
-    retrieval_options : Create_body_retrieval_options.t option;
-    rewrite_model : string option;
+    reranking_model : string option option;
+    retrieval_options : Create_body_retrieval_options.t option option;
+    rewrite_model : string option option;
     rewrite_query : bool option;
     score_threshold : float option;
-    source : string option;
-    source_params : Create_body_source_params.t option;
+    source : string option option;
+    source_params : Create_body_source_params.t option option;
     sync_interval : float option;
     token_id : string option;
-    type_ : Create_body_type.t option;
+    type_ : Create_body_type.t option option;
   }
 
   let jsont =
@@ -1984,10 +1984,12 @@ module Create_body = struct
           token_id;
           type_;
         })
-    |> Jsont.Object.mem "ai_gateway_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "ai_gateway_id"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_gateway_id)
-    |> Jsont.Object.mem "ai_search_model" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "ai_search_model"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_search_model)
     |> Jsont.Object.mem "cache" (Jsont.option Jsont.bool)
@@ -2013,7 +2015,8 @@ module Create_body = struct
          (Jsont.option (Jsont.list Create_body_custom_metadata_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_metadata)
-    |> Jsont.Object.mem "embedding_model" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "embedding_model"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.embedding_model)
     |> Jsont.Object.mem "fusion_method"
@@ -2030,7 +2033,7 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.index_method)
     |> Jsont.Object.mem "indexing_options"
-         (Jsont.option Create_body_indexing_options.jsont)
+         (Cloudflare_runtime.nullable Create_body_indexing_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indexing_options)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.int)
@@ -2046,14 +2049,16 @@ module Create_body = struct
     |> Jsont.Object.mem "reranking" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reranking)
-    |> Jsont.Object.mem "reranking_model" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "reranking_model"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reranking_model)
     |> Jsont.Object.mem "retrieval_options"
-         (Jsont.option Create_body_retrieval_options.jsont)
+         (Cloudflare_runtime.nullable Create_body_retrieval_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval_options)
-    |> Jsont.Object.mem "rewrite_model" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "rewrite_model"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rewrite_model)
     |> Jsont.Object.mem "rewrite_query" (Jsont.option Jsont.bool)
@@ -2062,11 +2067,11 @@ module Create_body = struct
     |> Jsont.Object.mem "score_threshold" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.score_threshold)
-    |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "source" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "source_params"
-         (Jsont.option Create_body_source_params.jsont)
+         (Cloudflare_runtime.nullable Create_body_source_params.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_params)
     |> Jsont.Object.mem "sync_interval" (Jsont.option Jsont.number)
@@ -2075,7 +2080,8 @@ module Create_body = struct
     |> Jsont.Object.mem "token_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token_id)
-    |> Jsont.Object.mem "type" (Jsont.option Create_body_type.jsont)
+    |> Jsont.Object.mem "type"
+         (Cloudflare_runtime.nullable Create_body_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2521,8 +2527,8 @@ end
 
 module Update_body = struct
   type t = {
-    ai_gateway_id : string option;
-    ai_search_model : string option;
+    ai_gateway_id : string option option;
+    ai_search_model : string option option;
     cache : bool option;
     cache_threshold : Create_body_cache_threshold.t option;
     cache_ttl : float option;
@@ -2530,28 +2536,28 @@ module Update_body = struct
     chunk_overlap : int option;
     chunk_size : int option;
     custom_metadata : Create_body_custom_metadata_item.t list option;
-    embedding_model : string option;
+    embedding_model : string option option;
     fusion_method : Create_body_fusion_method.t option;
     index_method : Create_body_index_method.t option;
-    indexing_options : Create_body_indexing_options.t option;
+    indexing_options : Create_body_indexing_options.t option option;
     max_num_results : int option;
     metadata : Create_body_metadata.t option;
     paused : bool option;
     public_endpoint_params : Create_body_public_endpoint_params.t option;
     reranking : bool option;
-    reranking_model : string option;
-    retrieval_options : Create_body_retrieval_options.t option;
-    rewrite_model : string option;
+    reranking_model : string option option;
+    retrieval_options : Create_body_retrieval_options.t option option;
+    rewrite_model : string option option;
     rewrite_query : bool option;
     score_threshold : float option;
-    source : string option;
-    source_params : Update_body_source_params.t option;
+    source : string option option;
+    source_params : Update_body_source_params.t option option;
     summarization : bool option;
-    summarization_model : string option;
+    summarization_model : string option option;
     sync_interval : float option;
-    system_prompt_ai_search : string option;
-    system_prompt_index_summarization : string option;
-    system_prompt_rewrite_query : string option;
+    system_prompt_ai_search : string option option;
+    system_prompt_index_summarization : string option option;
+    system_prompt_rewrite_query : string option option;
     token_id : string option;
   }
 
@@ -2625,10 +2631,12 @@ module Update_body = struct
           system_prompt_rewrite_query;
           token_id;
         })
-    |> Jsont.Object.mem "ai_gateway_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "ai_gateway_id"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_gateway_id)
-    |> Jsont.Object.mem "ai_search_model" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "ai_search_model"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_search_model)
     |> Jsont.Object.mem "cache" (Jsont.option Jsont.bool)
@@ -2654,7 +2662,8 @@ module Update_body = struct
          (Jsont.option (Jsont.list Create_body_custom_metadata_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_metadata)
-    |> Jsont.Object.mem "embedding_model" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "embedding_model"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.embedding_model)
     |> Jsont.Object.mem "fusion_method"
@@ -2666,7 +2675,7 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.index_method)
     |> Jsont.Object.mem "indexing_options"
-         (Jsont.option Create_body_indexing_options.jsont)
+         (Cloudflare_runtime.nullable Create_body_indexing_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indexing_options)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.int)
@@ -2685,14 +2694,16 @@ module Update_body = struct
     |> Jsont.Object.mem "reranking" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reranking)
-    |> Jsont.Object.mem "reranking_model" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "reranking_model"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reranking_model)
     |> Jsont.Object.mem "retrieval_options"
-         (Jsont.option Create_body_retrieval_options.jsont)
+         (Cloudflare_runtime.nullable Create_body_retrieval_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval_options)
-    |> Jsont.Object.mem "rewrite_model" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "rewrite_model"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rewrite_model)
     |> Jsont.Object.mem "rewrite_query" (Jsont.option Jsont.bool)
@@ -2701,31 +2712,33 @@ module Update_body = struct
     |> Jsont.Object.mem "score_threshold" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.score_threshold)
-    |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "source" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "source_params"
-         (Jsont.option Update_body_source_params.jsont)
+         (Cloudflare_runtime.nullable Update_body_source_params.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_params)
     |> Jsont.Object.mem "summarization" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.summarization)
-    |> Jsont.Object.mem "summarization_model" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "summarization_model"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.summarization_model)
     |> Jsont.Object.mem "sync_interval" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sync_interval)
-    |> Jsont.Object.mem "system_prompt_ai_search" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "system_prompt_ai_search"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.system_prompt_ai_search)
     |> Jsont.Object.mem "system_prompt_index_summarization"
-         (Jsont.option Jsont.string)
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.system_prompt_index_summarization)
     |> Jsont.Object.mem "system_prompt_rewrite_query"
-         (Jsont.option Jsont.string)
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.system_prompt_rewrite_query)
     |> Jsont.Object.mem "token_id" (Jsont.option Jsont.string)

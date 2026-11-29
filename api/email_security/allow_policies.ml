@@ -183,9 +183,9 @@ end
 
 module Create_allow_policy = struct
   type t = {
-    comments : string option;
+    comments : string option option;
     created_at : string;
-    expires_at : string option;
+    expires_at : string option option;
     id : string;
     is_acceptable_sender : bool option;
     is_exempt_recipient : bool option;
@@ -239,13 +239,13 @@ module Create_allow_policy = struct
           pattern_type;
           verify_sender;
         })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -326,9 +326,9 @@ end
 
 module Bulk_apply_body_patches_item = struct
   type t = {
-    comments : string option;
+    comments : string option option;
     created_at : string;
-    expires_at : string option;
+    expires_at : string option option;
     id : string;
     is_acceptable_sender : bool option;
     is_exempt_recipient : bool option;
@@ -382,13 +382,13 @@ module Bulk_apply_body_patches_item = struct
           pattern_type;
           verify_sender;
         })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -457,9 +457,9 @@ end
 
 module Bulk_apply_body_puts_item = struct
   type t = {
-    comments : string option;
+    comments : string option option;
     created_at : string;
-    expires_at : string option;
+    expires_at : string option option;
     id : string;
     is_acceptable_sender : bool option;
     is_exempt_recipient : bool option;
@@ -513,13 +513,13 @@ module Bulk_apply_body_puts_item = struct
           pattern_type;
           verify_sender;
         })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -667,9 +667,9 @@ end
 
 module Update_allow_policy = struct
   type t = {
-    comments : string option;
+    comments : string option option;
     created_at : string;
-    expires_at : string option;
+    expires_at : string option option;
     id : string;
     is_acceptable_sender : bool option;
     is_exempt_recipient : bool option;
@@ -723,13 +723,13 @@ module Update_allow_policy = struct
           pattern_type;
           verify_sender;
         })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)

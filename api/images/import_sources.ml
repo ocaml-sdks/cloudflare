@@ -102,7 +102,7 @@ module Sourcingkit_connectivity_precheck_request = struct
   type t = {
     account : string option;
     bucket : string;
-    region : string option;
+    region : string option option;
     secret : Jsont.json;
     vendor : Sourcingkit_vendor.t;
   }
@@ -116,7 +116,7 @@ module Sourcingkit_connectivity_precheck_request = struct
          ~enc:(fun (r : t) -> r.account)
     |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "region" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.mem "secret" Jsont.json ~enc:(fun (r : t) -> r.secret)

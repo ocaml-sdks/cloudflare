@@ -376,9 +376,9 @@ end
 module Member_with_policies_user = struct
   type t = {
     email : string;
-    first_name : string option;
+    first_name : string option option;
     id : string option;
-    last_name : string option;
+    last_name : string option option;
     two_factor_authentication_enabled : bool option;
   }
 
@@ -388,13 +388,13 @@ module Member_with_policies_user = struct
         { email; first_name; id; last_name; two_factor_authentication_enabled })
     |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "first_name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "first_name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_name)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_name)
     |> Jsont.Object.mem "two_factor_authentication_enabled"

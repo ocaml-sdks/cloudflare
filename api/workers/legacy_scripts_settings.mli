@@ -15,10 +15,12 @@ module Script_settings_item_observability_agents : sig
         (** Whether Agents observability is enabled for the Worker.
 
 Example: [true]. *)
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
         (** The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.
 
-Example: [0.1]. *)
+Example: [0.1].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     persist : bool option;
         (** Whether Agents observability data is persisted for the Worker.
 
@@ -29,7 +31,11 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?enabled:bool -> ?head_sampling_rate:float -> ?persist:bool -> unit -> t
+    ?enabled:bool ->
+    ?head_sampling_rate:float option ->
+    ?persist:bool ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -60,10 +66,12 @@ module Script_settings_item_observability_logs : sig
         (** Whether logs are enabled for the Worker.
 
 Example: [true]. *)
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
         (** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
 
-Example: [0.1]. *)
+Example: [0.1].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     invocation_logs : bool;
         (** Whether {{:https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs} invocation logs} are enabled for the Worker.
 
@@ -80,7 +88,7 @@ Example: [true]. *)
   val make :
     ?destinations:string list ->
     enabled:bool ->
-    ?head_sampling_rate:float ->
+    ?head_sampling_rate:float option ->
     invocation_logs:bool ->
     ?persist:bool ->
     unit ->
@@ -122,23 +130,27 @@ module Script_settings_item_observability_traces : sig
         (** Whether traces are enabled for the Worker.
 
 Example: [true]. *)
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
         (** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
 
-Example: [0.1]. *)
+Example: [0.1].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     persist : bool option;
         (** Whether trace persistence is enabled for the Worker.
 
 Example: [true]. *)
     propagation_policy :
-      Script_settings_item_observability_traces_propagation_policy.t option;
+      Script_settings_item_observability_traces_propagation_policy.t option
+      option;
         [@ocaml.doc
           "Controls how inbound trace context (traceparent/tracestate) headers \
            on incoming requests are handled. \"authenticated\" honors inbound \
            trace context only when accompanied by a valid trace auth token. \
            \"accept\" unconditionally accepts inbound trace context. Requires \
            the trace propagation feature to be enabled. Returns null when the \
-           trace propagation feature is not enabled for the account."]
+           trace propagation feature is not enabled for the account.\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
   }
 
   val jsont : t Jsont.t
@@ -147,10 +159,10 @@ Example: [true]. *)
   val make :
     ?destinations:string list ->
     ?enabled:bool ->
-    ?head_sampling_rate:float ->
+    ?head_sampling_rate:float option ->
     ?persist:bool ->
     ?propagation_policy:
-      Script_settings_item_observability_traces_propagation_policy.t ->
+      Script_settings_item_observability_traces_propagation_policy.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -159,39 +171,49 @@ end
 (** Observability settings for the Worker. *)
 module Script_settings_item_observability : sig
   type t = {
-    agents : Script_settings_item_observability_agents.t option;
-        (** Agents observability settings for the Worker. *)
+    agents : Script_settings_item_observability_agents.t option option;
+        (** Agents observability settings for the Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool;
         (** Whether observability is enabled for the Worker.
 
 Example: [true]. *)
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
         (** The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
 
-Example: [0.1]. *)
-    issues : Script_settings_item_observability_issues.t option;
-        (** Real-time Issues settings for the Worker. *)
-    logs : Script_settings_item_observability_logs.t option;
-        (** Log settings for the Worker. *)
+Example: [0.1].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    issues : Script_settings_item_observability_issues.t option option;
+        (** Real-time Issues settings for the Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    logs : Script_settings_item_observability_logs.t option option;
+        (** Log settings for the Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     redact_query_string : bool option;
         (** Whether query strings are removed from request URLs in logs and traces.
 
 Example: [false]. *)
-    traces : Script_settings_item_observability_traces.t option;
-        (** Trace settings for the Worker. *)
+    traces : Script_settings_item_observability_traces.t option option;
+        (** Trace settings for the Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?agents:Script_settings_item_observability_agents.t ->
+    ?agents:Script_settings_item_observability_agents.t option ->
     enabled:bool ->
-    ?head_sampling_rate:float ->
-    ?issues:Script_settings_item_observability_issues.t ->
-    ?logs:Script_settings_item_observability_logs.t ->
+    ?head_sampling_rate:float option ->
+    ?issues:Script_settings_item_observability_issues.t option ->
+    ?logs:Script_settings_item_observability_logs.t option ->
     ?redact_query_string:bool ->
-    ?traces:Script_settings_item_observability_traces.t ->
+    ?traces:Script_settings_item_observability_traces.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -231,8 +253,10 @@ module Script_settings_item : sig
 Example: [false]. *)
     observability : Script_settings_item_observability.t option;
     tags : string list option;
-    tail_consumers : Tail_consumers_script.t list option;
-        (** List of Workers that will consume logs from the attached Worker. *)
+    tail_consumers : Tail_consumers_script.t list option option;
+        (** List of Workers that will consume logs from the attached Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -242,7 +266,7 @@ Example: [false]. *)
     ?logpush:bool ->
     ?observability:Script_settings_item_observability.t ->
     ?tags:string list ->
-    ?tail_consumers:Tail_consumers_script.t list ->
+    ?tail_consumers:Tail_consumers_script.t list option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

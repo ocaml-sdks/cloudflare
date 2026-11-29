@@ -15,10 +15,12 @@ module Hostname_certid_input : sig
         (** Certificate identifier tag.
 
 Example: [2458ce5a-0c35-4c7f-82c7-8e9487d3ff60]. *)
-    enabled : bool option;
+    enabled : bool option option;
         (** Indicates whether hostname-level authenticated origin pulls is enabled. A null value voids the association.
 
-Example: [true]. *)
+Example: [true].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     hostname : string option;
         (** The hostname on the origin for which the client certificate uploaded will be used.
 
@@ -28,7 +30,8 @@ Example: [app.example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?cert_id:string -> ?enabled:bool -> ?hostname:string -> unit -> t
+  val make :
+    ?cert_id:string -> ?enabled:bool option -> ?hostname:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

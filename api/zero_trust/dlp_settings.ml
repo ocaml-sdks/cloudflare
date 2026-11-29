@@ -78,7 +78,7 @@ end
 module Payload_log_setting_update = struct
   type t = {
     masking_level : Payload_log_masking_level.t option;
-    public_key : string option;
+    public_key : string option option;
   }
 
   let jsont =
@@ -88,7 +88,7 @@ module Payload_log_setting_update = struct
          (Jsont.option Payload_log_masking_level.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.masking_level)
-    |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "public_key" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -98,8 +98,8 @@ end
 
 module Dlp_settings_update = struct
   type t = {
-    ai_context_analysis : bool option;
-    ocr : bool option;
+    ai_context_analysis : bool option option;
+    ocr : bool option option;
     payload_logging : Payload_log_setting_update.t option;
   }
 
@@ -107,10 +107,11 @@ module Dlp_settings_update = struct
     Jsont.Object.map ~kind:"Dlp_settings_update"
       (fun ai_context_analysis ocr payload_logging ->
         { ai_context_analysis; ocr; payload_logging })
-    |> Jsont.Object.mem "ai_context_analysis" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "ai_context_analysis"
+         (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_context_analysis)
-    |> Jsont.Object.mem "ocr" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "ocr" (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ocr)
     |> Jsont.Object.mem "payload_logging"

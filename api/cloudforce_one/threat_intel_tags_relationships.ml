@@ -359,18 +359,18 @@ end
 
 module Update_body = struct
   type t = {
-    confidence : int option;
-    metadata : Jsont.json option;
+    confidence : int option option;
+    metadata : Jsont.json option option;
     type_ : string option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_body" (fun confidence metadata type_ ->
         { confidence; metadata; type_ })
-    |> Jsont.Object.mem "confidence" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "confidence" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "metadata" (Cloudflare_runtime.nullable Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "type" (Jsont.option Jsont.string)

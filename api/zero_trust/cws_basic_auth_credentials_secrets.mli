@@ -44,8 +44,10 @@ end
 (** Request body of {!val-create}. *)
 module Create_basic_auth_secret_body : sig
   type t = {
-    expires_at : string option;
-        (** Optional deactivation deadline (RFC 3339). Omit or null for no expiry. *)
+    expires_at : string option option;
+        (** Optional deactivation deadline (RFC 3339). Omit or null for no expiry.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     password : string;
         (** Password stored only as a one-way hash and never returned. Maximum 72 UTF-8 bytes. *)
   }
@@ -53,7 +55,7 @@ module Create_basic_auth_secret_body : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?expires_at:string -> password:string -> unit -> t
+  val make : ?expires_at:string option -> password:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

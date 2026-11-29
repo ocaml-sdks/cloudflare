@@ -3,7 +3,11 @@
 [@@@warning "-30"]
 
 module New_predefined_entry = struct
-  type t = { enabled : bool; entry_id : string; profile_id : string option }
+  type t = {
+    enabled : bool;
+    entry_id : string;
+    profile_id : string option option;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"New_predefined_entry"
@@ -12,7 +16,7 @@ module New_predefined_entry = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "entry_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.entry_id)
-    |> Jsont.Object.mem "profile_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "profile_id" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

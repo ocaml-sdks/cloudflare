@@ -126,16 +126,18 @@ module Webhook_header_input : sig
     key : string;  (** Header key name.
 
 Example: [Authorization]. *)
-    value : string option;
+    value : string option option;
         (** Header value. Required on Create and Evaluate. On Update, omit or set to null to keep existing value.
 
-Example: [Bearer token123]. *)
+Example: [Bearer token123].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : key:string -> ?value:string -> unit -> t
+  val make : key:string -> ?value:string option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 [@@ocaml.doc

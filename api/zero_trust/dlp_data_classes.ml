@@ -95,7 +95,7 @@ end
 module New_data_class = struct
   type t = {
     data_tags : string list;
-    description : string option;
+    description : string option option;
     expression : string;
     name : string;
     sensitivity_levels : Sensitivity_level_ref.t list;
@@ -109,7 +109,7 @@ module New_data_class = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data_tags)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "expression"
@@ -130,11 +130,11 @@ end
 
 module Data_class_update = struct
   type t = {
-    data_tags : string list option;
-    description : string option;
-    expression : string option;
-    name : string option;
-    sensitivity_levels : Sensitivity_level_ref.t list option;
+    data_tags : string list option option;
+    description : string option option;
+    expression : string option option;
+    name : string option option;
+    sensitivity_levels : Sensitivity_level_ref.t list option option;
   }
 
   let jsont =
@@ -142,20 +142,20 @@ module Data_class_update = struct
       (fun data_tags description expression name sensitivity_levels ->
         { data_tags; description; expression; name; sensitivity_levels })
     |> Jsont.Object.mem "data_tags"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data_tags)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expression" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expression" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "sensitivity_levels"
-         (Jsont.option (Jsont.list Sensitivity_level_ref.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Sensitivity_level_ref.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sensitivity_levels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

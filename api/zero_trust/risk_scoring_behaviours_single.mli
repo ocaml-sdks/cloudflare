@@ -102,10 +102,12 @@ module Update_behavior : sig
         (** Whether the behavior counts toward the risk score.
 
 Example: [true]. *)
-    points : int option;
+    points : int option option;
         (** Risk score points of the behavior. A null value is the same as an omitted value.
 
-Example: [50]. *)
+Example: [50].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     risk_level : Risk_level.t option;
         (** Risk level of a behavior or an event. *)
   }
@@ -114,7 +116,7 @@ Example: [50]. *)
   (** JSON codec. *)
 
   val make :
-    enabled:bool -> ?points:int -> ?risk_level:Risk_level.t -> unit -> t
+    enabled:bool -> ?points:int option -> ?risk_level:Risk_level.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

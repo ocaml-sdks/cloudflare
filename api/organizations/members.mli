@@ -195,14 +195,16 @@ end
 (** Request body of {!val-bulk_create}. *)
 module Batch_create_members_request : sig
   type t = {
-    members : Create_single_member.t list option;
-        (** Omitted or null members are treated as an empty batch. *)
+    members : Create_single_member.t list option option;
+        (** Omitted or null members are treated as an empty batch.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?members:Create_single_member.t list -> unit -> t
+  val make : ?members:Create_single_member.t list option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

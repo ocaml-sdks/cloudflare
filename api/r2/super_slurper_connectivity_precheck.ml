@@ -23,18 +23,18 @@ end
 
 module S3_source_schema = struct
   type t = {
-    endpoint : string option;
-    region : string option;
+    endpoint : string option option;
+    region : string option option;
     secret : S3_like_creds_schema.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"S3_source_schema" (fun endpoint region secret ->
         { endpoint; region; secret })
-    |> Jsont.Object.mem "endpoint" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.endpoint)
-    |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "region" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->
@@ -96,14 +96,15 @@ end
 
 module R2_source_schema = struct
   type t = {
-    jurisdiction : Jurisdiction.t option;
+    jurisdiction : Jurisdiction.t option option;
     secret : S3_like_creds_schema.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"R2_source_schema" (fun jurisdiction secret ->
         { jurisdiction; secret })
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
+    |> Jsont.Object.mem "jurisdiction"
+         (Cloudflare_runtime.nullable Jurisdiction.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->
@@ -122,8 +123,8 @@ module Source_job_schema = struct
 
   type t = {
     bucket : string;
-    keys : string list option;
-    path_prefix : string option;
+    keys : string list option option;
+    path_prefix : string option option;
     vendor : case;
   }
 
@@ -156,10 +157,10 @@ module Source_job_schema = struct
     |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
     |> Jsont.Object.mem "keys"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keys)
-    |> Jsont.Object.mem "pathPrefix" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "pathPrefix" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.path_prefix)
     |> Jsont.Object.case_mem "vendor"
@@ -219,7 +220,7 @@ end
 module R2_target_schema = struct
   type t = {
     bucket : string;
-    jurisdiction : Jurisdiction.t option;
+    jurisdiction : Jurisdiction.t option option;
     secret : S3_like_creds_schema.t;
     vendor : string;
   }
@@ -230,7 +231,8 @@ module R2_target_schema = struct
         { bucket; jurisdiction; secret; vendor })
     |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
+    |> Jsont.Object.mem "jurisdiction"
+         (Cloudflare_runtime.nullable Jurisdiction.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "secret" S3_like_creds_schema.jsont ~enc:(fun (r : t) ->

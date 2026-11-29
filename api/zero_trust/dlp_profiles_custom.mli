@@ -421,7 +421,8 @@ end
 (** An alternative of {!Entry_of_new_profile.t}. *)
 module New_custom_entry : sig
   type t = {
-    description : string option;
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool;
     name : string;
     pattern : Pattern.t;
@@ -431,7 +432,7 @@ module New_custom_entry : sig
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
+    ?description:string option ->
     enabled:bool ->
     name:string ->
     pattern:Pattern.t ->
@@ -481,7 +482,8 @@ module New_custom_profile : sig
         (** Related DLP policies will trigger when the match count exceeds the number set.
 
 Example: [5]. *)
-    confidence_threshold : string option;
+    confidence_threshold : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     context_awareness : Context_awareness.t option;
         (** Scan the context of predefined entries to only return matches surrounded by keywords.
 
@@ -490,7 +492,10 @@ Example: [5]. *)
         (** Data class IDs to associate with the profile. *)
     data_tags : string list option;
         (** Data tag IDs to associate with the profile. *)
-    description : string option;  (** The description of the profile. *)
+    description : string option option;
+        (** The description of the profile.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     entries : Entry_of_new_profile.t list option;
     name : string;
     ocr_enabled : bool option;
@@ -506,11 +511,11 @@ Example: [5]. *)
   val make :
     ?ai_context_enabled:bool ->
     ?allowed_match_count:int ->
-    ?confidence_threshold:string ->
+    ?confidence_threshold:string option ->
     ?context_awareness:Context_awareness.t ->
     ?data_classes:string list ->
     ?data_tags:string list ->
-    ?description:string ->
+    ?description:string option ->
     ?entries:Entry_of_new_profile.t list ->
     name:string ->
     ?ocr_enabled:bool ->
@@ -662,7 +667,8 @@ end
 (** An alternative of {!Profile_entry_update.t}. *)
 module New_custom_entry_with_id : sig
   type t = {
-    description : string option;
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool;
     name : string;
     pattern : Pattern.t;
@@ -673,7 +679,7 @@ module New_custom_entry_with_id : sig
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
+    ?description:string option ->
     enabled:bool ->
     name:string ->
     pattern:Pattern.t ->
@@ -709,25 +715,38 @@ end
 module Custom_profile_update : sig
   type t = {
     ai_context_enabled : bool option;
-    allowed_match_count : int option;
-    confidence_threshold : string option;
+    allowed_match_count : int option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    confidence_threshold : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     context_awareness : Context_awareness.t option;
         (** Scan the context of predefined entries to only return matches surrounded by keywords.
 
 {b Deprecated.} *)
-    data_classes : string list option;
-        (** Data class IDs to associate with the profile. If omitted, existing associations are unchanged. *)
-    data_tags : string list option;
-        (** Data tag IDs to associate with the profile. If omitted, existing associations are unchanged. *)
-    description : string option;  (** The description of the profile. *)
-    entries : Profile_entry_update.t list option;
+    data_classes : string list option option;
+        (** Data class IDs to associate with the profile. If omitted, existing associations are unchanged.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    data_tags : string list option option;
+        (** Data tag IDs to associate with the profile. If omitted, existing associations are unchanged.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    description : string option option;
+        (** The description of the profile.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    entries : Profile_entry_update.t list option option;
         (** Custom entries from this profile. If this field is omitted, entries owned by this profile will not be changed.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
 
 {b Deprecated.} *)
     name : string;
     ocr_enabled : bool option;
-    sensitivity_levels : Sensitivity_level_ref.t list option;
-        (** Sensitivity levels to associate with the profile. If omitted, existing associations are unchanged. *)
+    sensitivity_levels : Sensitivity_level_ref.t list option option;
+        (** Sensitivity levels to associate with the profile. If omitted, existing associations are unchanged.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     shared_entries : Shared_entry_update.t list option;
         (** Other entries, e.g. predefined or integration. *)
   }
@@ -737,16 +756,16 @@ module Custom_profile_update : sig
 
   val make :
     ?ai_context_enabled:bool ->
-    ?allowed_match_count:int ->
-    ?confidence_threshold:string ->
+    ?allowed_match_count:int option ->
+    ?confidence_threshold:string option ->
     ?context_awareness:Context_awareness.t ->
-    ?data_classes:string list ->
-    ?data_tags:string list ->
-    ?description:string ->
-    ?entries:Profile_entry_update.t list ->
+    ?data_classes:string list option ->
+    ?data_tags:string list option ->
+    ?description:string option ->
+    ?entries:Profile_entry_update.t list option ->
     name:string ->
     ?ocr_enabled:bool ->
-    ?sensitivity_levels:Sensitivity_level_ref.t list ->
+    ?sensitivity_levels:Sensitivity_level_ref.t list option ->
     ?shared_entries:Shared_entry_update.t list ->
     unit ->
     t

@@ -54,7 +54,7 @@ end
 module Payload_log_setting_update_legacy = struct
   type t = {
     masking_level : Payload_log_masking_level.t option;
-    public_key : string option;
+    public_key : string option option;
   }
 
   let jsont =
@@ -64,7 +64,7 @@ module Payload_log_setting_update_legacy = struct
          (Jsont.option Payload_log_masking_level.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.masking_level)
-    |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "public_key" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

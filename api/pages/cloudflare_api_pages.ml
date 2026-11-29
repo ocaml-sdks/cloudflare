@@ -1414,8 +1414,8 @@ module Create_body_build_config = struct
     build_command : string option;
     destination_dir : string option;
     root_dir : string option;
-    web_analytics_tag : string option;
-    web_analytics_token : string option;
+    web_analytics_tag : string option option;
+    web_analytics_token : string option option;
   }
 
   let jsont =
@@ -1448,10 +1448,12 @@ module Create_body_build_config = struct
     |> Jsont.Object.mem "root_dir" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.root_dir)
-    |> Jsont.Object.mem "web_analytics_tag" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "web_analytics_tag"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_analytics_tag)
-    |> Jsont.Object.mem "web_analytics_token" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "web_analytics_token"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_analytics_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1583,12 +1585,13 @@ module Deployment_config_values_request_queue_producers_value = struct
 end
 
 module Deployment_config_values_request_r2_buckets_value = struct
-  type t = { jurisdiction : string option; name : string }
+  type t = { jurisdiction : string option option; name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Deployment_config_values_request_r2_buckets_value"
       (fun jurisdiction name -> { jurisdiction; name })
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "jurisdiction"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -1600,7 +1603,7 @@ end
 
 module Deployment_config_values_request_services_value = struct
   type t = {
-    entrypoint : string option;
+    entrypoint : string option option;
     environment : string option;
     service : string;
   }
@@ -1609,7 +1612,7 @@ module Deployment_config_values_request_services_value = struct
     Jsont.Object.map ~kind:"Deployment_config_values_request_services_value"
       (fun entrypoint environment service ->
         { entrypoint; environment; service })
-    |> Jsont.Object.mem "entrypoint" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "entrypoint" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.entrypoint)
     |> Jsont.Object.mem "environment" (Jsont.option Jsont.string)

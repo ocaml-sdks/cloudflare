@@ -421,8 +421,8 @@ end
 module Hyperdrive_caching_create_disabled = struct
   type t = {
     disabled : bool;
-    max_age : int option;
-    stale_while_revalidate : int option;
+    max_age : int option option;
+    stale_while_revalidate : int option option;
   }
 
   let jsont =
@@ -431,10 +431,11 @@ module Hyperdrive_caching_create_disabled = struct
         { disabled; max_age; stale_while_revalidate })
     |> Jsont.Object.mem "disabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "max_age" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "max_age" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_age)
-    |> Jsont.Object.mem "stale_while_revalidate" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "stale_while_revalidate"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stale_while_revalidate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -446,8 +447,8 @@ end
 module Hyperdrive_caching_create_enabled = struct
   type t = {
     disabled : bool option;
-    max_age : int option;
-    stale_while_revalidate : int option;
+    max_age : int option option;
+    stale_while_revalidate : int option option;
   }
 
   let jsont =
@@ -457,10 +458,11 @@ module Hyperdrive_caching_create_enabled = struct
     |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "max_age" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "max_age" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_age)
-    |> Jsont.Object.mem "stale_while_revalidate" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "stale_while_revalidate"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stale_while_revalidate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -511,7 +513,7 @@ module Hyperdrive_config_create_with_origin = struct
     mtls : Hyperdrive_mtls.t option;
     name : string;
     origin_connection_limit : int option;
-    integration : Jsont.json option;
+    integration : Jsont.json option option;
     origin : Hyperdrive_origin_full.t;
   }
 
@@ -530,7 +532,7 @@ module Hyperdrive_config_create_with_origin = struct
     |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origin_connection_limit)
-    |> Jsont.Object.mem "integration" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "integration" (Cloudflare_runtime.nullable Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration)
     |> Jsont.Object.mem "origin" Hyperdrive_origin_full.jsont
@@ -549,7 +551,7 @@ module Hyperdrive_config_create_with_integration = struct
     name : string;
     origin_connection_limit : int option;
     integration : Hyperdrive_planet_scale_integration.t;
-    origin : Jsont.json option;
+    origin : Jsont.json option option;
   }
 
   let jsont =
@@ -569,7 +571,7 @@ module Hyperdrive_config_create_with_integration = struct
          ~enc:(fun (r : t) -> r.origin_connection_limit)
     |> Jsont.Object.mem "integration" Hyperdrive_planet_scale_integration.jsont
          ~enc:(fun (r : t) -> r.integration)
-    |> Jsont.Object.mem "origin" (Jsont.option Jsont.json)
+    |> Jsont.Object.mem "origin" (Cloudflare_runtime.nullable Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origin)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

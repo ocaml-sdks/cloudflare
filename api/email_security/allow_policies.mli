@@ -167,13 +167,17 @@ end
 (** An email allow policy. *)
 module Create_allow_policy : sig
   type t = {
-    comments : string option;
-        (** Example: [Trust all messages send from test@example.com]. *)
+    comments : string option option;
+        (** Example: [Trust all messages send from test@example.com].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string;
         (** Allow policy identifier.
 
@@ -240,9 +244,9 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     ?id:string ->
     ?is_acceptable_sender:bool ->
     ?is_exempt_recipient:bool ->
@@ -280,13 +284,17 @@ end
 (** An email allow policy. *)
 module Bulk_apply_body_patches_item : sig
   type t = {
-    comments : string option;
-        (** Example: [Trust all messages send from test@example.com]. *)
+    comments : string option option;
+        (** Example: [Trust all messages send from test@example.com].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string;
         (** Allow policy identifier.
 
@@ -353,9 +361,9 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     id:string ->
     ?is_acceptable_sender:bool ->
     ?is_exempt_recipient:bool ->
@@ -377,13 +385,17 @@ end
 (** An email allow policy. *)
 module Bulk_apply_body_puts_item : sig
   type t = {
-    comments : string option;
-        (** Example: [Trust all messages send from test@example.com]. *)
+    comments : string option option;
+        (** Example: [Trust all messages send from test@example.com].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string;
         (** Allow policy identifier.
 
@@ -450,9 +462,9 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     id:string ->
     ?is_acceptable_sender:bool ->
     ?is_exempt_recipient:bool ->
@@ -537,13 +549,17 @@ end
 (** An email allow policy. *)
 module Update_allow_policy : sig
   type t = {
-    comments : string option;
-        (** Example: [Trust all messages send from test@example.com]. *)
+    comments : string option option;
+        (** Example: [Trust all messages send from test@example.com].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string;
         (** Allow policy identifier.
 
@@ -610,9 +626,9 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     ?id:string ->
     ?is_acceptable_sender:bool ->
     ?is_exempt_recipient:bool ->

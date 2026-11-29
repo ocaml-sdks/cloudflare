@@ -236,7 +236,7 @@ module Create_body_public_endpoint_params = struct
     authorized_hosts : string list option;
     chat_completions_endpoint :
       List_item_public_endpoint_params_chat_completions_endpoint.t option;
-    custom_domains : string list option;
+    custom_domains : string list option option;
     default_domain_enabled : bool option;
     enabled : bool option;
     instances_allowed : string list option;
@@ -279,7 +279,7 @@ module Create_body_public_endpoint_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.chat_completions_endpoint)
     |> Jsont.Object.mem "custom_domains"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_domains)
     |> Jsont.Object.mem "default_domain_enabled" (Jsont.option Jsont.bool)
@@ -324,7 +324,7 @@ end
 
 module Create_body = struct
   type t = {
-    description : string option;
+    description : string option option;
     name : string;
     public_endpoint_params : Create_body_public_endpoint_params.t option;
   }
@@ -333,7 +333,7 @@ module Create_body = struct
     Jsont.Object.map ~kind:"Create_body"
       (fun description name public_endpoint_params ->
         { description; name; public_endpoint_params })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -402,7 +402,7 @@ module Update_body_public_endpoint_params = struct
     authorized_hosts : string list option;
     chat_completions_endpoint :
       List_item_public_endpoint_params_chat_completions_endpoint.t option;
-    custom_domains : string list option;
+    custom_domains : string list option option;
     default_domain_enabled : bool option;
     enabled : bool option;
     instances_allowed : string list option;
@@ -445,7 +445,7 @@ module Update_body_public_endpoint_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.chat_completions_endpoint)
     |> Jsont.Object.mem "custom_domains"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_domains)
     |> Jsont.Object.mem "default_domain_enabled" (Jsont.option Jsont.bool)
@@ -490,19 +490,19 @@ end
 
 module Update_body = struct
   type t = {
-    description : string option;
-    public_endpoint_params : Update_body_public_endpoint_params.t option;
+    description : string option option;
+    public_endpoint_params : Update_body_public_endpoint_params.t option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_body"
       (fun description public_endpoint_params ->
         { description; public_endpoint_params })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "public_endpoint_params"
-         (Jsont.option Update_body_public_endpoint_params.jsont)
+         (Cloudflare_runtime.nullable Update_body_public_endpoint_params.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_endpoint_params)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

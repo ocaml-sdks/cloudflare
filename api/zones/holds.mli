@@ -43,10 +43,12 @@ end
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
   type t = {
-    hold_after : string option;
+    hold_after : string option option;
         (** If [hold_after] is provided and future-dated, the hold will be temporarily disabled, then automatically re-enabled by the system at the time specified in this RFC3339-formatted timestamp. A past-dated [hold_after] value will have no effect on an existing, enabled hold. Providing an empty string will set its value to the current time. Providing [null] will disable the hold indefinitely.
 
-Example: [2023-01-31T15:56:36Z]. *)
+Example: [2023-01-31T15:56:36Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     include_subdomains : bool option;
         (** If [true], the zone hold will extend to block any subdomain of the given zone, as well as SSL4SaaS Custom Hostnames. For example, a zone hold on a zone with the hostname 'example.com' and include_subdomains=true will block 'example.com', 'staging.example.com', 'api.staging.example.com', etc.
 
@@ -56,7 +58,7 @@ Example: [true]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?hold_after:string -> ?include_subdomains:bool -> unit -> t
+  val make : ?hold_after:string option -> ?include_subdomains:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

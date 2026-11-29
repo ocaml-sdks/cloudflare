@@ -116,8 +116,10 @@ module Saml_certificate_set : sig
 Example: [2026-05-07T19:16:19.821162Z]. *)
     current_certificate : Saml_certificate.t option;
         (** The currently active certificate used for encrypting SAML assertions *)
-    previous_certificate : Jsont.json option;
-        (** The previous certificate, maintained during rotation to ensure continuity. Null if no rotation has occurred. Mirrors the structure of [saml_certificate]. *)
+    previous_certificate : Jsont.json option option;
+        (** The previous certificate, maintained during rotation to ensure continuity. Null if no rotation has occurred. Mirrors the structure of [saml_certificate].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     uid : string;
         (** Unique identifier for the certificate set
 
@@ -134,7 +136,7 @@ Example: [2026-05-07T19:16:19.821162Z]. *)
   val make :
     created_at:string ->
     ?current_certificate:Saml_certificate.t ->
-    ?previous_certificate:Jsont.json ->
+    ?previous_certificate:Jsont.json option ->
     uid:string ->
     updated_at:string ->
     unit ->

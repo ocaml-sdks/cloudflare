@@ -92,13 +92,15 @@ module Payload_log_setting_update : sig
 {- [partial]: Only partial payload content is masked.}
 {- [clear]: No masking is applied to the payload content.}
 {- [default]: DLP uses its default masking behavior.}} *)
-    public_key : string option;
+    public_key : string option option;
         (** Base64-encoded public key for encrypting payload logs.
 
 {ul
 {- Set to a non-empty base64 string to enable payload logging with the given key.}
 {- Set to an empty string to disable payload logging.}
-{- Omit or set to null to leave unchanged (PATCH) or reset to disabled (PUT).}} *)
+{- Omit or set to null to leave unchanged (PATCH) or reset to disabled (PUT).}}
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -106,7 +108,7 @@ module Payload_log_setting_update : sig
 
   val make :
     ?masking_level:Payload_log_masking_level.t ->
-    ?public_key:string ->
+    ?public_key:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -123,9 +125,14 @@ end
 {- PATCH: missing fields keep existing values.}} *)
 module Dlp_settings_update : sig
   type t = {
-    ai_context_analysis : bool option;
-        (** Whether AI context analysis is enabled at the account level. *)
-    ocr : bool option;  (** Whether OCR is enabled at the account level. *)
+    ai_context_analysis : bool option option;
+        (** Whether AI context analysis is enabled at the account level.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    ocr : bool option option;
+        (** Whether OCR is enabled at the account level.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     payload_logging : Payload_log_setting_update.t option;
         [@ocaml.doc
           "Request model for payload log settings within the DLP settings \
@@ -138,8 +145,8 @@ module Dlp_settings_update : sig
   (** JSON codec. *)
 
   val make :
-    ?ai_context_analysis:bool ->
-    ?ocr:bool ->
+    ?ai_context_analysis:bool option ->
+    ?ocr:bool option ->
     ?payload_logging:Payload_log_setting_update.t ->
     unit ->
     t

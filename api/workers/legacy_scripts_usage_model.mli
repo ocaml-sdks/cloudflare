@@ -29,16 +29,18 @@ end
 (** User-defined resource limits for Workers with standard usage model. *)
 module User_limits : sig
   type t = {
-    cpu_ms : int option;
+    cpu_ms : int option option;
         (** The amount of CPU time this Worker can use in milliseconds.
 
-Example: [50]. *)
+Example: [50].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?cpu_ms:int -> unit -> t
+  val make : ?cpu_ms:int option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -49,15 +51,17 @@ module Get_result : sig
         (** Usage model for the Worker invocations.
 
 Example: [standard]. *)
-    user_limits : User_limits.t option;
-        (** User-defined resource limits for Workers with standard usage model. *)
+    user_limits : User_limits.t option option;
+        (** User-defined resource limits for Workers with standard usage model.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?usage_model:Usage_model.t -> ?user_limits:User_limits.t -> unit -> t
+    ?usage_model:Usage_model.t -> ?user_limits:User_limits.t option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

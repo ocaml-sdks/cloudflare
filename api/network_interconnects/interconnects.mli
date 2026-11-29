@@ -131,7 +131,8 @@ module Interconnect_create_physical_body : sig
     account : string;
     type_ : string;
     slot_id : string;
-    speed : string option;
+    speed : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -141,7 +142,7 @@ module Interconnect_create_physical_body : sig
     account:string ->
     type_:string ->
     slot_id:string ->
-    ?speed:string ->
+    ?speed:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

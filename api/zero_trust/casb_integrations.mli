@@ -253,8 +253,10 @@ module Integration_v2_create_request : sig
 {- [SERVICENOW] - SERVICENOW}
 {- [SLACK] - SLACK}
 {- [ZOOM] - ZOOM}} *)
-    auth_method : string option;
-        (** Authentication method slug (uses default if omitted). *)
+    auth_method : string option option;
+        (** Authentication method slug (uses default if omitted).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     credentials : Jsont.json;  (** Credentials for the integration. *)
     dlp_profiles : string list option;
         (** List of DLP profile IDs to associate. *)
@@ -270,7 +272,7 @@ module Integration_v2_create_request : sig
 
   val make :
     application:Integration_v2_create_request_application.t ->
-    ?auth_method:string ->
+    ?auth_method:string option ->
     credentials:Jsont.json ->
     ?dlp_profiles:string list ->
     name:string ->

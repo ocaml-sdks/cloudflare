@@ -185,7 +185,7 @@ end
 module New_dataset = struct
   type t = {
     case_sensitive : bool option;
-    description : string option;
+    description : string option option;
     encoding_version : int option;
     name : string;
     secret : bool option;
@@ -198,7 +198,7 @@ module New_dataset = struct
     |> Jsont.Object.mem "case_sensitive" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.case_sensitive)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "encoding_version" (Jsont.option Jsont.int)
@@ -248,8 +248,8 @@ end
 module Dataset_update = struct
   type t = {
     case_sensitive : bool option;
-    description : string option;
-    name : string option;
+    description : string option option;
+    name : string option option;
   }
 
   let jsont =
@@ -259,10 +259,10 @@ module Dataset_update = struct
     |> Jsont.Object.mem "case_sensitive" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.case_sensitive)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

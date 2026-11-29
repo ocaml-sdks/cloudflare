@@ -241,12 +241,15 @@ end
 
 (** Request body of {!val-queue}. *)
 module Queue_maintenance_request : sig
-  type t = { request_id : string option }
+  type t = {
+    request_id : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?request_id:string -> unit -> t
+  val make : ?request_id:string option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

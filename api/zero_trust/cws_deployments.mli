@@ -164,8 +164,10 @@ module Create_deployment_input_body : sig
     default_mode : Create_deployment_input_body_default_mode.t;
         (** Default traffic mode: ALLOW or BLOCK *)
     description : string option;  (** Optional free-form description. *)
-    domain_acl_id : string option;
-        (** ID of the domain ACL to attach (omit or null for none) *)
+    domain_acl_id : string option option;
+        (** ID of the domain ACL to attach (omit or null for none)
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string;  (** Name of the deployment *)
     on_error_action : Create_deployment_input_body_on_error_action.t option;
         (** Action for runtime Rego errors. Omit to use BLOCK. *)
@@ -183,7 +185,7 @@ module Create_deployment_input_body : sig
     ?basic_auth_credential_ids:string list ->
     default_mode:Create_deployment_input_body_default_mode.t ->
     ?description:string ->
-    ?domain_acl_id:string ->
+    ?domain_acl_id:string option ->
     name:string ->
     ?on_error_action:Create_deployment_input_body_on_error_action.t ->
     ?policy_set_ids:string list ->
@@ -219,8 +221,10 @@ module Update_deployment_input_body : sig
     default_mode : Create_deployment_input_body_default_mode.t;
         (** Default traffic mode: ALLOW or BLOCK *)
     description : string option;  (** Optional free-form description. *)
-    domain_acl_id : string option;
-        (** ID of the domain ACL to attach (omit or null to clear) *)
+    domain_acl_id : string option option;
+        (** ID of the domain ACL to attach (omit or null to clear)
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string;  (** Name of the deployment *)
     on_error_action : Update_deployment_input_body_on_error_action.t option;
         (** Action for runtime Rego errors. Omit to reset to BLOCK. *)
@@ -239,7 +243,7 @@ module Update_deployment_input_body : sig
     ?basic_auth_credential_ids:string list ->
     default_mode:Create_deployment_input_body_default_mode.t ->
     ?description:string ->
-    ?domain_acl_id:string ->
+    ?domain_acl_id:string option ->
     name:string ->
     ?on_error_action:Update_deployment_input_body_on_error_action.t ->
     ?policy_set_ids:string list ->

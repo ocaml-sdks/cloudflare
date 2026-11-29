@@ -119,7 +119,7 @@ module Create_body = struct
   type t = {
     hostname : string;
     ip : Ip_info.t;
-    tags : string Cloudflare_runtime.String_map.t option;
+    tags : string Cloudflare_runtime.String_map.t option option;
   }
 
   let jsont =
@@ -129,7 +129,7 @@ module Create_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -141,7 +141,7 @@ module Bulk_create_body_item = struct
   type t = {
     hostname : string;
     ip : Ip_info.t;
-    tags : string Cloudflare_runtime.String_map.t option;
+    tags : string Cloudflare_runtime.String_map.t option option;
   }
 
   let jsont =
@@ -151,7 +151,7 @@ module Bulk_create_body_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

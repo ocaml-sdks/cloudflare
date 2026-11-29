@@ -1565,7 +1565,7 @@ module App_policy_request = struct
     mfa_config : Mfa_config.t option;
     purpose_justification_prompt : string option;
     purpose_justification_required : bool option;
-    session_duration : string option;
+    session_duration : string option option;
     decision : Decision.t;
     exclude : Rule.t list option;
     include_ : Rule.t list;
@@ -1637,7 +1637,8 @@ module App_policy_request = struct
          (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.purpose_justification_required)
-    |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "session_duration"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "decision" Decision.jsont ~enc:(fun (r : t) ->

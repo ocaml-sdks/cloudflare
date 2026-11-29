@@ -62,33 +62,39 @@ end
 
 (** Type of the [tags] member of {!New_data_tag_category.t}. *)
 module New_data_tag : sig
-  type t = { description : string option; name : string }
+  type t = {
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string -> name:string -> unit -> t
+  val make : ?description:string option -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
 module New_data_tag_category : sig
   type t = {
-    description : string option;
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string;
     tags : New_data_tag.t list option;
         (** Tags to create with the category. Mutually exclusive with [template_id]. *)
-    template_id : string option;
+    template_id : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
+    ?description:string option ->
     name:string ->
     ?tags:New_data_tag.t list ->
-    ?template_id:string ->
+    ?template_id:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -97,40 +103,53 @@ end
 (** Type of the [tags] member of {!Data_tag_category_update.t}. *)
 module Data_tag_category_tag_update : sig
   type t = {
-    description : string option;
-    name : string option;
-    id : string option;
-        (** If [None] (omitted), a new tag will be created. Otherwise, an existing tag will be updated. *)
-  }
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    id : string option option;
+        (** If [None] (omitted), a new tag will be created. Otherwise, an existing tag will be updated.
 
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?description:string -> ?name:string -> ?id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Request body of {!val-update}. *)
-module Data_tag_category_update : sig
-  type t = {
-    description : string option;
-    name : string option;
-    tags : Data_tag_category_tag_update.t list option;
-        (** The desired final state of tags.
-
-{ul
-{- [None] (omitted): no tag changes.}
-{- [Some([])]: delete all tags.}
-{- [Some([...])]: desired final set + order.}} *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
-    ?name:string ->
-    ?tags:Data_tag_category_tag_update.t list ->
+    ?description:string option ->
+    ?name:string option ->
+    ?id:string option ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-update}. *)
+module Data_tag_category_update : sig
+  type t = {
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    tags : Data_tag_category_tag_update.t list option option;
+        (** The desired final state of tags.
+
+{ul
+{- [None] (omitted): no tag changes.}
+{- [Some([])]: delete all tags.}
+{- [Some([...])]: desired final set + order.}}
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?description:string option ->
+    ?name:string option ->
+    ?tags:Data_tag_category_tag_update.t list option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

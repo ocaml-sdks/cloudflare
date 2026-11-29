@@ -120,10 +120,12 @@ module Create_content_policy : sig
         (** Whether the policy is active.
 
 Example: [true]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string option;
         (** Content policy identifier.
 
@@ -133,10 +135,12 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Human-readable name of the policy.
 
 Example: [Block phishing keywords]. *)
-    notes : string option;
+    notes : string option option;
         (** Optional note describing the purpose of the policy.
 
-Example: [Blocks common phishing subject lines]. *)
+Example: [Blocks common phishing subject lines].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     pattern : string option;
         (** Regular expression the policy matches against.
 
@@ -153,11 +157,11 @@ Example: [urgent.*verify.*account]. *)
   val make :
     ?created_at:string ->
     ?enabled:bool ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     ?id:string ->
     ?modified_at:string ->
     ?name:string ->
-    ?notes:string ->
+    ?notes:string option ->
     ?pattern:string ->
     ?targets:Content_policy_target.t list ->
     unit ->
@@ -189,10 +193,12 @@ module Bulk_apply_body_patches_item : sig
         (** Whether the policy is active.
 
 Example: [true]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string;
         (** Content policy identifier.
 
@@ -202,10 +208,12 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Human-readable name of the policy.
 
 Example: [Block phishing keywords]. *)
-    notes : string option;
+    notes : string option option;
         (** Optional note describing the purpose of the policy.
 
-Example: [Blocks common phishing subject lines]. *)
+Example: [Blocks common phishing subject lines].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     pattern : string option;
         (** Regular expression the policy matches against.
 
@@ -222,11 +230,11 @@ Example: [urgent.*verify.*account]. *)
   val make :
     ?created_at:string ->
     ?enabled:bool ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     id:string ->
     ?modified_at:string ->
     ?name:string ->
-    ?notes:string ->
+    ?notes:string option ->
     ?pattern:string ->
     ?targets:Content_policy_target.t list ->
     unit ->
@@ -242,10 +250,12 @@ module Bulk_apply_body_puts_item : sig
         (** Whether the policy is active.
 
 Example: [true]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string;
         (** Content policy identifier.
 
@@ -255,10 +265,12 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Human-readable name of the policy.
 
 Example: [Block phishing keywords]. *)
-    notes : string option;
+    notes : string option option;
         (** Optional note describing the purpose of the policy.
 
-Example: [Blocks common phishing subject lines]. *)
+Example: [Blocks common phishing subject lines].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     pattern : string option;
         (** Regular expression the policy matches against.
 
@@ -275,11 +287,11 @@ Example: [urgent.*verify.*account]. *)
   val make :
     ?created_at:string ->
     ?enabled:bool ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     id:string ->
     ?modified_at:string ->
     ?name:string ->
-    ?notes:string ->
+    ?notes:string option ->
     ?pattern:string ->
     ?targets:Content_policy_target.t list ->
     unit ->
@@ -358,10 +370,12 @@ module Update_content_policy : sig
         (** Whether the policy is active.
 
 Example: [true]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string option;
         (** Content policy identifier.
 
@@ -371,10 +385,12 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Human-readable name of the policy.
 
 Example: [Block phishing keywords]. *)
-    notes : string option;
+    notes : string option option;
         (** Optional note describing the purpose of the policy.
 
-Example: [Blocks common phishing subject lines]. *)
+Example: [Blocks common phishing subject lines].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     pattern : string option;
         (** Regular expression the policy matches against.
 
@@ -391,11 +407,11 @@ Example: [urgent.*verify.*account]. *)
   val make :
     ?created_at:string ->
     ?enabled:bool ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     ?id:string ->
     ?modified_at:string ->
     ?name:string ->
-    ?notes:string ->
+    ?notes:string option ->
     ?pattern:string ->
     ?targets:Content_policy_target.t list ->
     unit ->

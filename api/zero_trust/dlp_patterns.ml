@@ -3,12 +3,13 @@
 [@@@warning "-30"]
 
 module Regex_validation_query = struct
-  type t = { max_match_bytes : int option; regex : string }
+  type t = { max_match_bytes : int option option; regex : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Regex_validation_query"
       (fun max_match_bytes regex -> { max_match_bytes; regex })
-    |> Jsont.Object.mem "max_match_bytes" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "max_match_bytes"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_match_bytes)
     |> Jsont.Object.mem "regex" (Cloudflare_runtime.lenient "" Jsont.string)

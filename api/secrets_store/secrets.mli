@@ -196,13 +196,14 @@ module Patch_secret_object : sig
         (** Freeform text describing the secret.
 
 Example: [info about my secret]. *)
-    scopes : Inheritable_scopes_item.t list option;
+    scopes : Inheritable_scopes_item.t list option option;
         [@ocaml.doc
           "The list of services that can use this secret, or null when the \
            secret inherits its store's scopes. Set it to null in a patch to \
            inherit again. An empty list lets no service use the secret.\n\n\
            Example: \
-           [[\"workers\",\"ai_gateway\",\"dex\",\"access\",\"websearch\"]]."]
+           [[\"workers\",\"ai_gateway\",\"dex\",\"access\",\"websearch\"]].\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
     value : string option;
         (** The value of the secret. Maximum 64 KiB (65,536 bytes). Note that this is 'write only' - the API never returns this value; it exists only to create or modify secrets.
 
@@ -214,7 +215,7 @@ Example: [api-token-secret-123]. *)
 
   val make :
     ?comment:string ->
-    ?scopes:Inheritable_scopes_item.t list ->
+    ?scopes:Inheritable_scopes_item.t list option ->
     ?value:string ->
     unit ->
     t

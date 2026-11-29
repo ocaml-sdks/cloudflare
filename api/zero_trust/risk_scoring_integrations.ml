@@ -77,7 +77,7 @@ end
 module Create_integration_body = struct
   type t = {
     integration_type : string;
-    reference_id : string option;
+    reference_id : string option option;
     tenant_url : string;
   }
 
@@ -88,7 +88,8 @@ module Create_integration_body = struct
     |> Jsont.Object.mem "integration_type"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.integration_type)
-    |> Jsont.Object.mem "reference_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "reference_id"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reference_id)
     |> Jsont.Object.mem "tenant_url"
@@ -101,7 +102,11 @@ module Create_integration_body = struct
 end
 
 module Update_integration_body = struct
-  type t = { active : bool; reference_id : string option; tenant_url : string }
+  type t = {
+    active : bool;
+    reference_id : string option option;
+    tenant_url : string;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_integration_body"
@@ -109,7 +114,8 @@ module Update_integration_body = struct
         { active; reference_id; tenant_url })
     |> Jsont.Object.mem "active" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.active)
-    |> Jsont.Object.mem "reference_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "reference_id"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reference_id)
     |> Jsont.Object.mem "tenant_url"

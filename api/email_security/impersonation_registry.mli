@@ -125,18 +125,27 @@ end
 (** An impersonation registry entry. *)
 module Create_impersonation_registry : sig
   type t = {
-    comments : string option;  (** Optional note describing the entry. *)
+    comments : string option option;
+        (** Optional note describing the entry.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    directory_id : int option;
-        (** Identifier of the directory the entry was synced from, when directory-synced. *)
-    directory_node_id : int option;
-        (** Identifier of the directory node the entry was synced from, when directory-synced. *)
+    directory_id : int option option;
+        (** Identifier of the directory the entry was synced from, when directory-synced.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    directory_node_id : int option option;
+        (** Identifier of the directory node the entry was synced from, when directory-synced.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     email : string option;
         (** Email address (or pattern) of the protected identity.
 
 Example: [john.doe@example.com]. *)
-    external_directory_node_id : string option;
+    external_directory_node_id : string option option;
         (** Deprecated. External identifier of the directory node.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
 
 {b Deprecated.} *)
     id : string option;
@@ -158,25 +167,28 @@ Example: [2014-01-01T05:20:00.12345Z].
         (** Display name of the protected identity.
 
 Example: [John Doe]. *)
-    provenance : Provenance.t option;  (** Source the entry was created from. *)
+    provenance : Provenance.t option option;
+        (** Source the entry was created from.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
-    ?directory_id:int ->
-    ?directory_node_id:int ->
+    ?directory_id:int option ->
+    ?directory_node_id:int option ->
     ?email:string ->
-    ?external_directory_node_id:string ->
+    ?external_directory_node_id:string option ->
     ?id:string ->
     ?is_email_regex:bool ->
     ?last_modified:string ->
     ?modified_at:string ->
     ?name:string ->
-    ?provenance:Provenance.t ->
+    ?provenance:Provenance.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -185,18 +197,27 @@ end
 (** An impersonation registry entry. *)
 module Update_impersonation_registry : sig
   type t = {
-    comments : string option;  (** Optional note describing the entry. *)
+    comments : string option option;
+        (** Optional note describing the entry.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    directory_id : int option;
-        (** Identifier of the directory the entry was synced from, when directory-synced. *)
-    directory_node_id : int option;
-        (** Identifier of the directory node the entry was synced from, when directory-synced. *)
+    directory_id : int option option;
+        (** Identifier of the directory the entry was synced from, when directory-synced.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    directory_node_id : int option option;
+        (** Identifier of the directory node the entry was synced from, when directory-synced.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     email : string option;
         (** Email address (or pattern) of the protected identity.
 
 Example: [john.doe@example.com]. *)
-    external_directory_node_id : string option;
+    external_directory_node_id : string option option;
         (** Deprecated. External identifier of the directory node.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
 
 {b Deprecated.} *)
     id : string option;
@@ -218,25 +239,28 @@ Example: [2014-01-01T05:20:00.12345Z].
         (** Display name of the protected identity.
 
 Example: [John Doe]. *)
-    provenance : Provenance.t option;  (** Source the entry was created from. *)
+    provenance : Provenance.t option option;
+        (** Source the entry was created from.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
-    ?directory_id:int ->
-    ?directory_node_id:int ->
+    ?directory_id:int option ->
+    ?directory_node_id:int option ->
     ?email:string ->
-    ?external_directory_node_id:string ->
+    ?external_directory_node_id:string option ->
     ?id:string ->
     ?is_email_regex:bool ->
     ?last_modified:string ->
     ?modified_at:string ->
     ?name:string ->
-    ?provenance:Provenance.t ->
+    ?provenance:Provenance.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

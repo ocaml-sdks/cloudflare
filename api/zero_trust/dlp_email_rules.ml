@@ -4,7 +4,7 @@
 
 module Email_rule_action = struct
   type case = Block | Other of Jsont.json
-  type t = { message : string option; action : case }
+  type t = { message : string option option; action : case }
 
   let jsont =
     let tagged = Cloudflare_runtime.Tagged.create ~name:"action" in
@@ -25,7 +25,7 @@ module Email_rule_action = struct
     in
     Jsont.Object.map ~kind:"Email_rule_action" (fun message action ->
         { message; action })
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "message" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.case_mem "action"
@@ -214,7 +214,7 @@ module Create_email_rule = struct
   type t = {
     action : Email_rule_action.t;
     conditions : Email_rule_condition.t list;
-    description : string option;
+    description : string option option;
     enabled : bool;
     name : string;
   }
@@ -229,7 +229,7 @@ module Create_email_rule = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Email_rule_condition.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)

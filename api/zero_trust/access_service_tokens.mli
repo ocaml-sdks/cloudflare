@@ -172,11 +172,12 @@ Example: [CI/CD token]. *)
         (** The expiration of the previous [client_secret]. This can be modified at any point after a rotation. For example, you may extend it further into the future if you need more time to update services with the new secret; or move it into the past to immediately invalidate the previous token in case of compromise. Rotating a service token that was reported as leaked discards the previous secret entirely, so no grace period can be set.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
-    tags : string Cloudflare_runtime.String_map.t option;
+    tags : string Cloudflare_runtime.String_map.t option option;
         [@ocaml.doc
           "Tags associated with the service token, as key-value pairs. On \
            update, replaces all existing tags.\n\n\
-           Example: [{\"environment\":\"production\"}]."]
+           Example: [{\"environment\":\"production\"}].\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
   }
 
   val jsont : t Jsont.t
@@ -188,7 +189,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
     ?enabled:bool ->
     name:string ->
     ?previous_client_secret_expires_at:string ->
-    ?tags:string Cloudflare_runtime.String_map.t ->
+    ?tags:string Cloudflare_runtime.String_map.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -216,11 +217,12 @@ Example: [CI/CD token]. *)
         (** The expiration of the previous [client_secret]. This can be modified at any point after a rotation. For example, you may extend it further into the future if you need more time to update services with the new secret; or move it into the past to immediately invalidate the previous token in case of compromise. Rotating a service token that was reported as leaked discards the previous secret entirely, so no grace period can be set.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
-    tags : string Cloudflare_runtime.String_map.t option;
+    tags : string Cloudflare_runtime.String_map.t option option;
         [@ocaml.doc
           "Tags associated with the service token, as key-value pairs. On \
            update, replaces all existing tags.\n\n\
-           Example: [{\"environment\":\"production\"}]."]
+           Example: [{\"environment\":\"production\"}].\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
   }
 
   val jsont : t Jsont.t
@@ -232,7 +234,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
     ?enabled:bool ->
     ?name:string ->
     ?previous_client_secret_expires_at:string ->
-    ?tags:string Cloudflare_runtime.String_map.t ->
+    ?tags:string Cloudflare_runtime.String_map.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

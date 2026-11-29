@@ -129,13 +129,17 @@ end
 (** A blocked sender pattern. *)
 module Create_blocked_sender : sig
   type t = {
-    comments : string option;
-        (** Example: [Block sender with email test@example.com]. *)
+    comments : string option option;
+        (** Example: [Block sender with email test@example.com].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string option;
         (** Blocked sender pattern identifier.
 
@@ -171,9 +175,9 @@ Example: [EMAIL]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     ?id:string ->
     ?is_regex:bool ->
     ?last_modified:string ->
@@ -204,13 +208,17 @@ end
 (** A blocked sender pattern. *)
 module Bulk_apply_body_patches_item : sig
   type t = {
-    comments : string option;
-        (** Example: [Block sender with email test@example.com]. *)
+    comments : string option option;
+        (** Example: [Block sender with email test@example.com].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string;
         (** Blocked sender pattern identifier.
 
@@ -246,9 +254,9 @@ Example: [EMAIL]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     id:string ->
     ?is_regex:bool ->
     ?last_modified:string ->
@@ -263,13 +271,17 @@ end
 (** A blocked sender pattern. *)
 module Bulk_apply_body_puts_item : sig
   type t = {
-    comments : string option;
-        (** Example: [Block sender with email test@example.com]. *)
+    comments : string option option;
+        (** Example: [Block sender with email test@example.com].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string;
         (** Blocked sender pattern identifier.
 
@@ -305,9 +317,9 @@ Example: [EMAIL]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     id:string ->
     ?is_regex:bool ->
     ?last_modified:string ->
@@ -386,13 +398,17 @@ end
 (** A blocked sender pattern. *)
 module Update_blocked_sender : sig
   type t = {
-    comments : string option;
-        (** Example: [Block sender with email test@example.com]. *)
+    comments : string option option;
+        (** Example: [Block sender with email test@example.com].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string option;
         (** Blocked sender pattern identifier.
 
@@ -428,9 +444,9 @@ Example: [EMAIL]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string ->
+    ?comments:string option ->
     ?created_at:string ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     ?id:string ->
     ?is_regex:bool ->
     ?last_modified:string ->

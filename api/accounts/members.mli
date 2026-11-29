@@ -312,16 +312,22 @@ module Member_with_policies_user : sig
         (** The contact email address of the user.
 
 Example: [user@example.com]. *)
-    first_name : string option;  (** User's first name
+    first_name : string option option;
+        (** User's first name
 
-Example: [John]. *)
+Example: [John].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     id : string option;
         (** Identifier
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    last_name : string option;  (** User's last name
+    last_name : string option option;
+        (** User's last name
 
-Example: [Appleseed]. *)
+Example: [Appleseed].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     two_factor_authentication_enabled : bool option;
         (** Indicates whether two-factor authentication is enabled for the user account. Does not apply to API authentication. *)
   }
@@ -331,9 +337,9 @@ Example: [Appleseed]. *)
 
   val make :
     email:string ->
-    ?first_name:string ->
+    ?first_name:string option ->
     ?id:string ->
-    ?last_name:string ->
+    ?last_name:string option ->
     ?two_factor_authentication_enabled:bool ->
     unit ->
     t

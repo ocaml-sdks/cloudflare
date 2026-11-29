@@ -667,11 +667,11 @@ end
 module Create_body = struct
   type t = {
     description : string option;
-    event_id : string option;
+    event_id : string option option;
     metadata : Jsont.json option;
     priority : Create_body_priority.t option;
-    request_type : string option;
-    subtype_id : string option;
+    request_type : string option option;
+    subtype_id : string option option;
     title : string option;
     tlp : Create_body_tlp.t option;
   }
@@ -701,7 +701,7 @@ module Create_body = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "eventId" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "eventId" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.event_id)
     |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
@@ -710,10 +710,11 @@ module Create_body = struct
     |> Jsont.Object.mem "priority" (Jsont.option Create_body_priority.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "request_type" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "request_type"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.request_type)
-    |> Jsont.Object.mem "subtypeId" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "subtypeId" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subtype_id)
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)

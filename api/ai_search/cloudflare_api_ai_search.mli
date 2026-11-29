@@ -912,8 +912,10 @@ module Create_body_public_endpoint_params : sig
     authorized_hosts : string list option;
     chat_completions_endpoint :
       Create_body_public_endpoint_params_chat_completions_endpoint.t option;
-    custom_domains : string list option;
-        (** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). *)
+    custom_domains : string list option option;
+        (** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     default_domain_enabled : bool option;
         (** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off — omitting it resets to true. *)
     enabled : bool option;
@@ -930,7 +932,7 @@ module Create_body_public_endpoint_params : sig
     ?authorized_hosts:string list ->
     ?chat_completions_endpoint:
       Create_body_public_endpoint_params_chat_completions_endpoint.t ->
-    ?custom_domains:string list ->
+    ?custom_domains:string list option ->
     ?default_domain_enabled:bool ->
     ?enabled:bool ->
     ?mcp:Create_body_public_endpoint_params_mcp.t ->
@@ -1334,9 +1336,12 @@ end
 (** Request body of {!val-create_account}. *)
 module Create_body : sig
   type t = {
-    ai_gateway_id : string option;
-    ai_search_model : string option;
-        (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. *)
+    ai_gateway_id : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    ai_search_model : string option option;
+        (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     cache : bool option;
     cache_threshold : Create_body_cache_threshold.t option;
     cache_ttl : float option;
@@ -1345,7 +1350,8 @@ module Create_body : sig
     chunk_overlap : int option;
     chunk_size : int option;
     custom_metadata : Create_body_custom_metadata_item.t list option;
-    embedding_model : string option;
+    embedding_model : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     fusion_method : Create_body_fusion_method.t option;
     hybrid_search_enabled : bool option;
         (** Deprecated — use index_method instead. Defaults to true for new instances; set false to create a vector-only instance.
@@ -1357,34 +1363,44 @@ module Create_body : sig
 Example: [my-ai-search]. *)
     index_method : Create_body_index_method.t option;
         (** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. *)
-    indexing_options : Create_body_indexing_options.t option;
+    indexing_options : Create_body_indexing_options.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     max_num_results : int option;
     metadata : Create_body_metadata.t option;
     public_endpoint_params : Create_body_public_endpoint_params.t option;
     reranking : bool option;
-    reranking_model : string option;
-    retrieval_options : Create_body_retrieval_options.t option;
-    rewrite_model : string option;
-        (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. *)
+    reranking_model : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    retrieval_options : Create_body_retrieval_options.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    rewrite_model : string option option;
+        (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     rewrite_query : bool option;
     score_threshold : float option;
         (** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. *)
-    source : string option;
-        (** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. *)
-    source_params : Create_body_source_params.t option;
+    source : string option option;
+        (** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    source_params : Create_body_source_params.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     sync_interval : float option;
         (** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). *)
     token_id : string option;
-    type_ : Create_body_type.t option;
-        (** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query. *)
+    type_ : Create_body_type.t option option;
+        (** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?ai_gateway_id:string ->
-    ?ai_search_model:string ->
+    ?ai_gateway_id:string option ->
+    ?ai_search_model:string option ->
     ?cache:bool ->
     ?cache_threshold:Create_body_cache_threshold.t ->
     ?cache_ttl:float ->
@@ -1392,26 +1408,26 @@ Example: [my-ai-search]. *)
     ?chunk_overlap:int ->
     ?chunk_size:int ->
     ?custom_metadata:Create_body_custom_metadata_item.t list ->
-    ?embedding_model:string ->
+    ?embedding_model:string option ->
     ?fusion_method:Create_body_fusion_method.t ->
     ?hybrid_search_enabled:bool ->
     id:string ->
     ?index_method:Create_body_index_method.t ->
-    ?indexing_options:Create_body_indexing_options.t ->
+    ?indexing_options:Create_body_indexing_options.t option ->
     ?max_num_results:int ->
     ?metadata:Create_body_metadata.t ->
     ?public_endpoint_params:Create_body_public_endpoint_params.t ->
     ?reranking:bool ->
-    ?reranking_model:string ->
-    ?retrieval_options:Create_body_retrieval_options.t ->
-    ?rewrite_model:string ->
+    ?reranking_model:string option ->
+    ?retrieval_options:Create_body_retrieval_options.t option ->
+    ?rewrite_model:string option ->
     ?rewrite_query:bool ->
     ?score_threshold:float ->
-    ?source:string ->
-    ?source_params:Create_body_source_params.t ->
+    ?source:string option ->
+    ?source_params:Create_body_source_params.t option ->
     ?sync_interval:float ->
     ?token_id:string ->
-    ?type_:Create_body_type.t ->
+    ?type_:Create_body_type.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1610,9 +1626,12 @@ end
 (** Request body of {!val-update_account}. *)
 module Update_body : sig
   type t = {
-    ai_gateway_id : string option;
-    ai_search_model : string option;
-        (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. *)
+    ai_gateway_id : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    ai_search_model : string option option;
+        (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     cache : bool option;
     cache_threshold : Create_body_cache_threshold.t option;
     cache_ttl : float option;
@@ -1621,42 +1640,57 @@ module Update_body : sig
     chunk_overlap : int option;
     chunk_size : int option;
     custom_metadata : Create_body_custom_metadata_item.t list option;
-    embedding_model : string option;
+    embedding_model : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     fusion_method : Create_body_fusion_method.t option;
     index_method : Create_body_index_method.t option;
         (** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. *)
-    indexing_options : Create_body_indexing_options.t option;
+    indexing_options : Create_body_indexing_options.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     max_num_results : int option;
     metadata : Create_body_metadata.t option;
     paused : bool option;
     public_endpoint_params : Create_body_public_endpoint_params.t option;
     reranking : bool option;
-    reranking_model : string option;
-    retrieval_options : Create_body_retrieval_options.t option;
-    rewrite_model : string option;
-        (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. *)
+    reranking_model : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    retrieval_options : Create_body_retrieval_options.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    rewrite_model : string option option;
+        (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     rewrite_query : bool option;
     score_threshold : float option;
         (** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. *)
-    source : string option;
-        (** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. *)
-    source_params : Update_body_source_params.t option;
+    source : string option option;
+        (** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    source_params : Update_body_source_params.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     summarization : bool option;
         (** Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead.
 
 {b Deprecated.} *)
-    summarization_model : string option;
+    summarization_model : string option option;
         (** Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
 
 {b Deprecated.} *)
     sync_interval : float option;
         (** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). *)
-    system_prompt_ai_search : string option;
-    system_prompt_index_summarization : string option;
+    system_prompt_ai_search : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    system_prompt_index_summarization : string option option;
         (** Deprecated and has no effect. Use indexing_options.file_summary instead.
 
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+
 {b Deprecated.} *)
-    system_prompt_rewrite_query : string option;
+    system_prompt_rewrite_query : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     token_id : string option;
   }
 
@@ -1664,8 +1698,8 @@ module Update_body : sig
   (** JSON codec. *)
 
   val make :
-    ?ai_gateway_id:string ->
-    ?ai_search_model:string ->
+    ?ai_gateway_id:string option ->
+    ?ai_search_model:string option ->
     ?cache:bool ->
     ?cache_threshold:Create_body_cache_threshold.t ->
     ?cache_ttl:float ->
@@ -1673,28 +1707,28 @@ module Update_body : sig
     ?chunk_overlap:int ->
     ?chunk_size:int ->
     ?custom_metadata:Create_body_custom_metadata_item.t list ->
-    ?embedding_model:string ->
+    ?embedding_model:string option ->
     ?fusion_method:Create_body_fusion_method.t ->
     ?index_method:Create_body_index_method.t ->
-    ?indexing_options:Create_body_indexing_options.t ->
+    ?indexing_options:Create_body_indexing_options.t option ->
     ?max_num_results:int ->
     ?metadata:Create_body_metadata.t ->
     ?paused:bool ->
     ?public_endpoint_params:Create_body_public_endpoint_params.t ->
     ?reranking:bool ->
-    ?reranking_model:string ->
-    ?retrieval_options:Create_body_retrieval_options.t ->
-    ?rewrite_model:string ->
+    ?reranking_model:string option ->
+    ?retrieval_options:Create_body_retrieval_options.t option ->
+    ?rewrite_model:string option ->
     ?rewrite_query:bool ->
     ?score_threshold:float ->
-    ?source:string ->
-    ?source_params:Update_body_source_params.t ->
+    ?source:string option ->
+    ?source_params:Update_body_source_params.t option ->
     ?summarization:bool ->
-    ?summarization_model:string ->
+    ?summarization_model:string option ->
     ?sync_interval:float ->
-    ?system_prompt_ai_search:string ->
-    ?system_prompt_index_summarization:string ->
-    ?system_prompt_rewrite_query:string ->
+    ?system_prompt_ai_search:string option ->
+    ?system_prompt_index_summarization:string option ->
+    ?system_prompt_rewrite_query:string option ->
     ?token_id:string ->
     unit ->
     t

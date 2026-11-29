@@ -185,30 +185,30 @@ end
 
 module Edit_body = struct
   type t = {
-    country : string option;
-    first_name : string option;
-    last_name : string option;
-    telephone : string option;
-    zipcode : string option;
+    country : string option option;
+    first_name : string option option;
+    last_name : string option option;
+    telephone : string option option;
+    zipcode : string option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Edit_body"
       (fun country first_name last_name telephone zipcode ->
         { country; first_name; last_name; telephone; zipcode })
-    |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "country" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "first_name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "first_name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_name)
-    |> Jsont.Object.mem "last_name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_name)
-    |> Jsont.Object.mem "telephone" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "telephone" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.telephone)
-    |> Jsont.Object.mem "zipcode" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "zipcode" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zipcode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -61,14 +61,15 @@ end
 (** Type of the [resolver_network] member of {!Hostname_host.t}. *)
 module Resolver_network : sig
   type t = {
-    resolver_ips : string list option;
+    resolver_ips : string list option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     tunnel_id : string;  (** Example: [0191dce4-9ab4-7fce-b660-8e5dec5172da]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?resolver_ips:string list -> tunnel_id:string -> unit -> t
+  val make : ?resolver_ips:string list option -> tunnel_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -115,14 +116,18 @@ module Api_tls_settings : sig
            [disabled] cannot be combined with [certificate_authority]: a \
            custom CA is only used to verify the server certificate.\n\n\
            Example: [verify_full]."]
-    certificate_authority : string option;
+    certificate_authority : string option option;
         (** UUID of the custom CA certificate or chain.
 
-Example: [705db030-8247-489b-80dd-0d6256e5950d]. *)
-    client_certificate : string option;
+Example: [705db030-8247-489b-80dd-0d6256e5950d].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    client_certificate : string option option;
         (** UUID of the mTLS client certificate and private key.
 
-Example: [a493fbb4-34bc-4218-a63c-61a9323ac725]. *)
+Example: [a493fbb4-34bc-4218-a63c-61a9323ac725].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -130,8 +135,8 @@ Example: [a493fbb4-34bc-4218-a63c-61a9323ac725]. *)
 
   val make :
     cert_verification_mode:string ->
-    ?certificate_authority:string ->
-    ?client_certificate:string ->
+    ?certificate_authority:string option ->
+    ?client_certificate:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -162,12 +167,20 @@ module Http_service_config : sig
     name : string;  (** Example: [web-server]. *)
     service_id : string option;
         (** Example: [550e8400-e29b-41d4-a716-446655440000]. *)
-    tls_settings : Api_tls_settings.t option;
-        (** TLS settings for a connectivity service. *)
+    tls_settings : Api_tls_settings.t option option;
+        (** TLS settings for a connectivity service.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     type_ : Service_type.t;
     updated_at : string option;  (** Example: [2024-01-15T10:45:00Z]. *)
-    http_port : int option;  (** Example: [8080]. *)
-    https_port : int option;  (** Example: [8443]. *)
+    http_port : int option option;
+        (** Example: [8080].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    https_port : int option option;
+        (** Example: [8443].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -178,11 +191,11 @@ module Http_service_config : sig
     host:Service_host.t ->
     name:string ->
     ?service_id:string ->
-    ?tls_settings:Api_tls_settings.t ->
+    ?tls_settings:Api_tls_settings.t option ->
     type_:Service_type.t ->
     ?updated_at:string ->
-    ?http_port:int ->
-    ?https_port:int ->
+    ?http_port:int option ->
+    ?https_port:int option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -213,13 +226,20 @@ module Tcp_service_config : sig
     name : string;  (** Example: [web-server]. *)
     service_id : string option;
         (** Example: [550e8400-e29b-41d4-a716-446655440000]. *)
-    tls_settings : Api_tls_settings.t option;
-        (** TLS settings for a connectivity service. *)
+    tls_settings : Api_tls_settings.t option option;
+        (** TLS settings for a connectivity service.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     type_ : Service_type.t;
     updated_at : string option;  (** Example: [2024-01-15T10:45:00Z]. *)
-    app_protocol : Tcp_service_config_app_protocol.t option;
-        (** Example: [postgresql]. *)
-    tcp_port : int option;  (** Example: [5432]. *)
+    app_protocol : Tcp_service_config_app_protocol.t option option;
+        (** Example: [postgresql].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    tcp_port : int option option;
+        (** Example: [5432].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -230,11 +250,11 @@ module Tcp_service_config : sig
     host:Service_host.t ->
     name:string ->
     ?service_id:string ->
-    ?tls_settings:Api_tls_settings.t ->
+    ?tls_settings:Api_tls_settings.t option ->
     type_:Service_type.t ->
     ?updated_at:string ->
-    ?app_protocol:Tcp_service_config_app_protocol.t ->
-    ?tcp_port:int ->
+    ?app_protocol:Tcp_service_config_app_protocol.t option ->
+    ?tcp_port:int option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -1170,10 +1170,12 @@ module Dns_record_post : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    comment : string option;
+    comment : string option option;
         (** Comments or notes about the DNS record. This field has no effect on DNS responses.
 
-Example: [Domain verification record]. *)
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string option;
         (** Complete DNS record name, including the zone name, in Punycode.
 
@@ -1195,7 +1197,7 @@ Example: [3600]. *)
   (** JSON codec. *)
 
   val make :
-    ?comment:string ->
+    ?comment:string option ->
     ?name:string ->
     ?proxied:bool ->
     ?tags:string list ->
@@ -1255,10 +1257,12 @@ module Dns_record_batch_patch : sig
         (** Identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    comment : string option;
+    comment : string option option;
         (** Comments or notes about the DNS record. This field has no effect on DNS responses.
 
-Example: [Domain verification record]. *)
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string option;
         (** Complete DNS record name, including the zone name, in Punycode.
 
@@ -1281,7 +1285,7 @@ Example: [3600]. *)
 
   val make :
     id:string ->
-    ?comment:string ->
+    ?comment:string option ->
     ?name:string ->
     ?proxied:bool ->
     ?tags:string list ->
@@ -1321,10 +1325,12 @@ module Dns_record_batch_post : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    comment : string option;
+    comment : string option option;
         (** Comments or notes about the DNS record. This field has no effect on DNS responses.
 
-Example: [Domain verification record]. *)
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string option;
         (** Complete DNS record name, including the zone name, in Punycode.
 
@@ -1346,7 +1352,7 @@ Example: [3600]. *)
   (** JSON codec. *)
 
   val make :
-    ?comment:string ->
+    ?comment:string option ->
     ?name:string ->
     ?proxied:bool ->
     ?tags:string list ->
@@ -1390,10 +1396,12 @@ module Dns_record_batch_put : sig
         (** Identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    comment : string option;
+    comment : string option option;
         (** Comments or notes about the DNS record. This field has no effect on DNS responses.
 
-Example: [Domain verification record]. *)
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string option;
         (** Complete DNS record name, including the zone name, in Punycode.
 
@@ -1416,7 +1424,7 @@ Example: [3600]. *)
 
   val make :
     id:string ->
-    ?comment:string ->
+    ?comment:string option ->
     ?name:string ->
     ?proxied:bool ->
     ?tags:string list ->
@@ -1523,10 +1531,12 @@ module Dns_record_scan_batch_accept : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    comment : string option;
+    comment : string option option;
         (** Comments or notes about the DNS record. This field has no effect on DNS responses.
 
-Example: [Domain verification record]. *)
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string option;
         (** Complete DNS record name, including the zone name, in Punycode.
 
@@ -1548,7 +1558,7 @@ Example: [3600]. *)
   (** JSON codec. *)
 
   val make :
-    ?comment:string ->
+    ?comment:string option ->
     ?name:string ->
     ?proxied:bool ->
     ?tags:string list ->
@@ -1637,10 +1647,12 @@ module Dns_record_patch : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    comment : string option;
+    comment : string option option;
         (** Comments or notes about the DNS record. This field has no effect on DNS responses.
 
-Example: [Domain verification record]. *)
+Example: [Domain verification record].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string option;
         (** Complete DNS record name, including the zone name, in Punycode.
 
@@ -1662,7 +1674,7 @@ Example: [3600]. *)
   (** JSON codec. *)
 
   val make :
-    ?comment:string ->
+    ?comment:string option ->
     ?name:string ->
     ?proxied:bool ->
     ?tags:string list ->

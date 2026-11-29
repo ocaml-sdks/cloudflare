@@ -198,21 +198,21 @@ end
 
 module Query_event = struct
   type t = {
-    custom_page_html : string option;
+    custom_page_html : string option option;
     description : string option;
-    disable_session_renewal : bool option;
+    disable_session_renewal : bool option option;
     event_end_time : string;
     event_start_time : string;
     name : string;
-    new_users_per_minute : int64 option;
-    prequeue_start_time : string option;
-    queueing_method : string option;
-    session_duration : int option;
+    new_users_per_minute : int64 option option;
+    prequeue_start_time : string option option;
+    queueing_method : string option option;
+    session_duration : int option option;
     shuffle_at_event_start : bool option;
     suspended : bool option;
-    total_active_users : int64 option;
-    turnstile_action : Event_turnstile_action.t option;
-    turnstile_mode : Event_turnstile_mode.t option;
+    total_active_users : int64 option option;
+    turnstile_action : Event_turnstile_action.t option option;
+    turnstile_mode : Event_turnstile_mode.t option option;
   }
 
   let jsont =
@@ -251,13 +251,15 @@ module Query_event = struct
           turnstile_action;
           turnstile_mode;
         })
-    |> Jsont.Object.mem "custom_page_html" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "custom_page_html"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_page_html)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disable_session_renewal" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "disable_session_renewal"
+         (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disable_session_renewal)
     |> Jsont.Object.mem "event_end_time"
@@ -268,16 +270,20 @@ module Query_event = struct
          ~enc:(fun (r : t) -> r.event_start_time)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "new_users_per_minute" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "new_users_per_minute"
+         (Cloudflare_runtime.nullable Jsont.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.new_users_per_minute)
-    |> Jsont.Object.mem "prequeue_start_time" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "prequeue_start_time"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.prequeue_start_time)
-    |> Jsont.Object.mem "queueing_method" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "queueing_method"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.queueing_method)
-    |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "session_duration"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "shuffle_at_event_start" (Jsont.option Jsont.bool)
@@ -286,15 +292,16 @@ module Query_event = struct
     |> Jsont.Object.mem "suspended" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suspended)
-    |> Jsont.Object.mem "total_active_users" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "total_active_users"
+         (Cloudflare_runtime.nullable Jsont.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_active_users)
     |> Jsont.Object.mem "turnstile_action"
-         (Jsont.option Event_turnstile_action.jsont)
+         (Cloudflare_runtime.nullable Event_turnstile_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.turnstile_action)
     |> Jsont.Object.mem "turnstile_mode"
-         (Jsont.option Event_turnstile_mode.jsont)
+         (Cloudflare_runtime.nullable Event_turnstile_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.turnstile_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

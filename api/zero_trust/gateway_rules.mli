@@ -688,7 +688,7 @@ end
 (** Defines settings for this rule. Settings apply only to specific rule types and must use compatible selectors. If Terraform detects drift, confirm the setting supports your rule type and check whether the API modifies the value. Use API-returned values in your configuration to prevent drift. *)
 module Rule_settings : sig
   type t = {
-    add_headers : string list Cloudflare_runtime.String_map.t option;
+    add_headers : string list Cloudflare_runtime.String_map.t option option;
         [@ocaml.doc
           "Add custom headers to allowed requests as key-value pairs. Use \
            header names as keys that map to arrays of header values. Header \
@@ -699,44 +699,64 @@ module Rule_settings : sig
            value may not exceed 4 KB. Settable only for [http] rules with the \
            action set to [allow].\n\n\
            Example: \
-           [{\"My-Next-Header\":[\"foo\",\"bar\"],\"X-Custom-Header-Name\":[\"somecustomvalue\"]}]."]
-    allow_child_bypass : bool option;
+           [{\"My-Next-Header\":[\"foo\",\"bar\"],\"X-Custom-Header-Name\":[\"somecustomvalue\"]}].\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+    allow_child_bypass : bool option option;
         (** Set to enable MSP children to bypass this rule. Only parent MSP accounts can set this. this rule. Settable for all types of rules.
 
-Example: [false]. *)
+Example: [false].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     biso_admin_controls : Rule_settings_biso_admin_controls.t option;
         (** Configure browser isolation behavior. Settable only for [http] rules with the action set to [isolate]. *)
-    block_page : Rule_settings_block_page.t option;
-        (** Configure custom block page settings. If missing or null, use the account settings. Settable only for [http] rules with the action set to [block]. *)
+    block_page : Rule_settings_block_page.t option option;
+        (** Configure custom block page settings. If missing or null, use the account settings. Settable only for [http] rules with the action set to [block].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     block_page_enabled : bool option;
         (** Enable the custom block page. Settable only for [dns] rules with action [block].
 
 Example: [true]. *)
-    block_reason : string option;
+    block_reason : string option option;
         (** Explain why the rule blocks the request. The custom block page shows this text (if enabled). Settable only for [dns], [l4], and [http] rules when the action set to [block].
 
-Example: [This website is a security risk]. *)
-    bypass_parent_rule : bool option;
+Example: [This website is a security risk].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    bypass_parent_rule : bool option option;
         (** Set to enable MSP accounts to bypass their parent's rules. Only MSP child accounts can set this. Settable for all types of rules.
 
-Example: [false]. *)
-    check_session : Rule_settings_check_session.t option;
-        (** Configure session check behavior. Settable only for [l4] and [http] rules with the action set to [allow]. *)
-    delete_headers : string list option;
+Example: [false].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    check_session : Rule_settings_check_session.t option option;
+        (** Configure session check behavior. Settable only for [l4] and [http] rules with the action set to [allow].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    delete_headers : string list option option;
         [@ocaml.doc
           "Remove headers from allowed requests by name. A maximum of 20 \
            header operations (add + set + delete) is allowed per policy. Each \
            header name may not exceed 256 bytes. Settable only for [http] \
            rules with the action set to [allow].\n\n\
-           Example: [[\"X-Old-Header\",\"X-Remove-Me\"]]."]
-    dns_resolvers : Rule_settings_dns_resolvers.t option;
-        (** Configure custom resolvers to route queries that match the resolver policy. Unused with 'resolve_dns_through_cloudflare' or 'resolve_dns_internally' settings. DNS queries get routed to the address closest to their origin. Only valid when a rule's action set to 'resolve'. Settable only for [dns_resolver] rules. *)
-    egress : Rule_settings_egress.t option;
-        (** Configure how Gateway Proxy traffic egresses. You can enable this setting for rules with Egress actions and filters, or omit it to indicate local egress via WARP IPs. Settable only for [egress] rules. *)
-    forensic_copy : Rule_settings_forensic_copy.t option;
-        (** Configure whether a copy of the HTTP request will be sent to storage when the rule matches. *)
-    forward : Rule_settings_forward.t option;
-        (** Forward matching HTTP requests to a Worker. Required for [http] rules with the action set to [forward]. *)
+           Example: [[\"X-Old-Header\",\"X-Remove-Me\"]].\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+    dns_resolvers : Rule_settings_dns_resolvers.t option option;
+        (** Configure custom resolvers to route queries that match the resolver policy. Unused with 'resolve_dns_through_cloudflare' or 'resolve_dns_internally' settings. DNS queries get routed to the address closest to their origin. Only valid when a rule's action set to 'resolve'. Settable only for [dns_resolver] rules.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    egress : Rule_settings_egress.t option option;
+        (** Configure how Gateway Proxy traffic egresses. You can enable this setting for rules with Egress actions and filters, or omit it to indicate local egress via WARP IPs. Settable only for [egress] rules.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    forensic_copy : Rule_settings_forensic_copy.t option option;
+        (** Configure whether a copy of the HTTP request will be sent to storage when the rule matches.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    forward : Rule_settings_forward.t option option;
+        (** Forward matching HTTP requests to a Worker. Required for [http] rules with the action set to [forward].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ignore_cname_category_matches : bool option;
         (** Ignore category matches at CNAME domains in a response. When off, evaluate categories in this rule against all CNAME domain categories in the response. Settable only for [dns] and [dns_resolver] rules.
 
@@ -753,32 +773,48 @@ Example: [true]. *)
         (** Indicates whether to include IPs in DNS resolver indicator feed blocks. Default, indicator feeds block only domain names. Settable only for [dns] and [dns_resolver] rules.
 
 Example: [true]. *)
-    l4override : Rule_settings_l4override.t option;
-        (** Send matching traffic to the supplied destination IP address and port. Settable only for [l4] rules with the action set to [l4_override]. *)
-    notification_settings : Rule_settings_notification_settings.t option;
-        (** Configure a notification to display on the user's device when this rule matched. Settable for all types of rules with the action set to [block]. *)
+    l4override : Rule_settings_l4override.t option option;
+        (** Send matching traffic to the supplied destination IP address and port. Settable only for [l4] rules with the action set to [l4_override].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    notification_settings : Rule_settings_notification_settings.t option option;
+        (** Configure a notification to display on the user's device when this rule matched. Settable for all types of rules with the action set to [block].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     override_host : string option;
         (** Defines a hostname for override, for the matching DNS queries. Settable only for [dns] rules with the action set to [override].
 
 Example: [example.com]. *)
-    override_ips : string list option;
+    override_ips : string list option option;
         [@ocaml.doc
           "Defines a an IP or set of IPs for overriding matched DNS queries. \
            Settable only for [dns] rules with the action set to [override].\n\n\
-           Example: [[\"1.1.1.1\",\"2.2.2.2\"]]."]
-    payload_log : Rule_settings_payload_log.t option;
-        (** Configure DLP payload logging. Settable only for [http] rules. *)
-    quarantine : Rule_settings_quarantine.t option;
-        (** Configure settings that apply to quarantine rules. Settable only for [http] rules. *)
-    redirect : Rule_settings_redirect.t option;
-        (** Apply settings to redirect rules. Settable only for [http] rules with the action set to [redirect]. *)
-    resolve_dns_internally : Rule_settings_resolve_dns_internally.t option;
-        (** Configure to forward the query to the internal DNS service, passing the specified 'view_id' as input. Not used when 'dns_resolvers' is specified or 'resolve_dns_through_cloudflare' is set. Only valid when a rule's action set to 'resolve'. Settable only for [dns_resolver] rules. *)
-    resolve_dns_through_cloudflare : bool option;
+           Example: [[\"1.1.1.1\",\"2.2.2.2\"]].\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+    payload_log : Rule_settings_payload_log.t option option;
+        (** Configure DLP payload logging. Settable only for [http] rules.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    quarantine : Rule_settings_quarantine.t option option;
+        (** Configure settings that apply to quarantine rules. Settable only for [http] rules.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    redirect : Rule_settings_redirect.t option option;
+        (** Apply settings to redirect rules. Settable only for [http] rules with the action set to [redirect].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    resolve_dns_internally :
+      Rule_settings_resolve_dns_internally.t option option;
+        (** Configure to forward the query to the internal DNS service, passing the specified 'view_id' as input. Not used when 'dns_resolvers' is specified or 'resolve_dns_through_cloudflare' is set. Only valid when a rule's action set to 'resolve'. Settable only for [dns_resolver] rules.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    resolve_dns_through_cloudflare : bool option option;
         (** Enable to send queries that match the policy to Cloudflare's default 1.1.1.1 DNS resolver. Cannot set when 'dns_resolvers' specified or 'resolve_dns_internally' is set. Only valid when a rule's action set to 'resolve'. Settable only for [dns_resolver] rules.
 
-Example: [true]. *)
-    set_headers : string list Cloudflare_runtime.String_map.t option;
+Example: [true].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    set_headers : string list Cloudflare_runtime.String_map.t option option;
         [@ocaml.doc
           "Replace existing headers on allowed requests with the specified \
            key-value pairs. If a header does not exist, it is added. Header \
@@ -788,43 +824,46 @@ Example: [true]. *)
            policy. Each header name may not exceed 256 bytes and each header \
            value may not exceed 4 KB. Settable only for [http] rules with the \
            action set to [allow].\n\n\
-           Example: [{\"X-User-Identity\":[\"user=@{identity.name}\"]}]."]
-    untrusted_cert : Rule_settings_untrusted_cert.t option;
-        (** Configure behavior when an upstream certificate is invalid or an SSL error occurs. Settable only for [http] rules with the action set to [allow]. *)
+           Example: [{\"X-User-Identity\":[\"user=@{identity.name}\"]}].\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+    untrusted_cert : Rule_settings_untrusted_cert.t option option;
+        (** Configure behavior when an upstream certificate is invalid or an SSL error occurs. Settable only for [http] rules with the action set to [allow].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?add_headers:string list Cloudflare_runtime.String_map.t ->
-    ?allow_child_bypass:bool ->
+    ?add_headers:string list Cloudflare_runtime.String_map.t option ->
+    ?allow_child_bypass:bool option ->
     ?biso_admin_controls:Rule_settings_biso_admin_controls.t ->
-    ?block_page:Rule_settings_block_page.t ->
+    ?block_page:Rule_settings_block_page.t option ->
     ?block_page_enabled:bool ->
-    ?block_reason:string ->
-    ?bypass_parent_rule:bool ->
-    ?check_session:Rule_settings_check_session.t ->
-    ?delete_headers:string list ->
-    ?dns_resolvers:Rule_settings_dns_resolvers.t ->
-    ?egress:Rule_settings_egress.t ->
-    ?forensic_copy:Rule_settings_forensic_copy.t ->
-    ?forward:Rule_settings_forward.t ->
+    ?block_reason:string option ->
+    ?bypass_parent_rule:bool option ->
+    ?check_session:Rule_settings_check_session.t option ->
+    ?delete_headers:string list option ->
+    ?dns_resolvers:Rule_settings_dns_resolvers.t option ->
+    ?egress:Rule_settings_egress.t option ->
+    ?forensic_copy:Rule_settings_forensic_copy.t option ->
+    ?forward:Rule_settings_forward.t option ->
     ?ignore_cname_category_matches:bool ->
     ?insecure_disable_dnssec_validation:bool ->
     ?ip_categories:bool ->
     ?ip_indicator_feeds:bool ->
-    ?l4override:Rule_settings_l4override.t ->
-    ?notification_settings:Rule_settings_notification_settings.t ->
+    ?l4override:Rule_settings_l4override.t option ->
+    ?notification_settings:Rule_settings_notification_settings.t option ->
     ?override_host:string ->
-    ?override_ips:string list ->
-    ?payload_log:Rule_settings_payload_log.t ->
-    ?quarantine:Rule_settings_quarantine.t ->
-    ?redirect:Rule_settings_redirect.t ->
-    ?resolve_dns_internally:Rule_settings_resolve_dns_internally.t ->
-    ?resolve_dns_through_cloudflare:bool ->
-    ?set_headers:string list Cloudflare_runtime.String_map.t ->
-    ?untrusted_cert:Rule_settings_untrusted_cert.t ->
+    ?override_ips:string list option ->
+    ?payload_log:Rule_settings_payload_log.t option ->
+    ?quarantine:Rule_settings_quarantine.t option ->
+    ?redirect:Rule_settings_redirect.t option ->
+    ?resolve_dns_internally:Rule_settings_resolve_dns_internally.t option ->
+    ?resolve_dns_through_cloudflare:bool option ->
+    ?set_headers:string list Cloudflare_runtime.String_map.t option ->
+    ?untrusted_cert:Rule_settings_untrusted_cert.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1049,8 +1088,10 @@ Example: [Block bad websites based on their host name.]. *)
         (** Specify whether the rule is enabled.
 
 Example: [true]. *)
-    expiration : Expiration.t option;
-        (** Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's [schedule] configuration, if any. This does not apply to HTTP or network policies. Settable only for [dns] rules. *)
+    expiration : Expiration.t option option;
+        (** Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's [schedule] configuration, if any. This does not apply to HTTP or network policies. Settable only for [dns] rules.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     filters : Filters_item.t list option;
         [@ocaml.doc
           "Specify the protocol or layer to evaluate the traffic, identity, \
@@ -1071,8 +1112,10 @@ Example: [block bad websites]. *)
         (** Set the order of your rules. Lower values indicate higher precedence. At each processing phase, evaluate applicable rules in ascending order of this value. Refer to {{:http://developers.cloudflare.com/learning-paths/secure-internet-traffic/understand-policies/order-of-enforcement/#manage-precedence-with-terraform} Order of enforcement} to manage precedence via Terraform. *)
     rule_settings : Rule_settings.t option;
         (** Defines settings for this rule. Settings apply only to specific rule types and must use compatible selectors. If Terraform detects drift, confirm the setting supports your rule type and check whether the API modifies the value. Use API-returned values in your configuration to prevent drift. *)
-    schedule : Schedule.t option;
-        (** Defines the schedule for activating DNS policies. Settable only for [dns] and [dns_resolver] rules. *)
+    schedule : Schedule.t option option;
+        (** Defines the schedule for activating DNS policies. Settable only for [dns] and [dns_resolver] rules.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     traffic : string option;
         [@ocaml.doc
           "Specify the wirefilter expression used for traffic matching. The \
@@ -1091,13 +1134,13 @@ Example: [block bad websites]. *)
     ?description:string ->
     ?device_posture:string ->
     ?enabled:bool ->
-    ?expiration:Expiration.t ->
+    ?expiration:Expiration.t option ->
     ?filters:Filters_item.t list ->
     ?identity:string ->
     name:string ->
     ?precedence:int ->
     ?rule_settings:Rule_settings.t ->
-    ?schedule:Schedule.t ->
+    ?schedule:Schedule.t option ->
     ?traffic:string ->
     unit ->
     t

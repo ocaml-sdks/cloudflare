@@ -33,6 +33,12 @@ let () =
        ~body:{ comment = None; name = None; proxied = None; tags = None; ttl = Some 60.; type_ = A { settings = None; content = None; private_routing = None } }
        ())
 
+let () =
+  show "dns clear comment"
+    (Dns.edit ~zone_id:"z" ~dns_record_id:"r"
+       ~body:{ comment = Some None; name = None; proxied = None; tags = None; ttl = None; type_ = A { settings = None; content = None; private_routing = None } }
+       ())
+
 module Settings = Cloudflare_api_zones.Settings
 
 let () =
@@ -109,6 +115,9 @@ let () =
     (Dns.edit ~zone_id:"z" ~dns_record_id:"r"
        ~body:(Dns.Dns_record_patch.make ~ttl:60. ~type_:(A (Dns.A_record.make ())) ())
        ());
+  (* Clear its comment: null, not left out *)
+  show "dns clear comment"
+    (Dns.edit ~zone_id:"z" ~dns_record_id:"r" ~body:(Dns.Dns_record_patch.make ~comment:None ~type_:(A (Dns.A_record.make ())) ()) ());
   show "zone setting"
     (Settings.edit ~zone_id:"z" ~setting_id:"always_online"
        ~body:(With_value (Settings.Zone_settings_single_request_with_value.make ~value:(Always_online_value On) ()))
@@ -135,3 +144,17 @@ let () =
               [ Cors.Cors_rule.make ~allowed:(Cors.Cors_rule_allowed.make ~methods:[ GET; HEAD ] ~origins:[ "*" ] ()) ~max_age_seconds:3600. () ]
             ())
        ())
+
+(* A type both sent and received: an optional member that may be null is
+   absent (None), null (Some None) or a value, and is sent back as read. *)
+let () =
+  print_endline "-- null kept apart from absent";
+  let module O = Ws.Observability_2 in
+  List.iter
+    (fun s ->
+      match Jsont_bytesrw.decode_string O.jsont s with
+      | Error e -> print_endline ("decode error: " ^ e)
+      | Ok (o : O.t) ->
+          let rate = match o.head_sampling_rate with None -> "None" | Some None -> "Some None" | Some (Some r) -> Printf.sprintf "Some (Some %g)" r in
+          Printf.printf "%-45s head_sampling_rate = %-15s back: %s\n" s rate (Result.get_ok (Jsont_bytesrw.encode_string O.jsont o)))
+    [ {|{"enabled":true}|}; {|{"enabled":true,"head_sampling_rate":null}|}; {|{"enabled":true,"head_sampling_rate":0.5}|} ]

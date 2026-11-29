@@ -20,8 +20,8 @@ end
 
 module Query = struct
   type t = {
-    max_time : string option;
-    min_time : string option;
+    max_time : string option option;
+    min_time : string option option;
     scan : bool option;
     string_matches : Query_string_matches_item.t list option;
     tag : string option;
@@ -31,10 +31,10 @@ module Query = struct
     Jsont.Object.map ~kind:"Query"
       (fun max_time min_time scan string_matches tag ->
         { max_time; min_time; scan; string_matches; tag })
-    |> Jsont.Object.mem "max_time" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "max_time" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_time)
-    |> Jsont.Object.mem "min_time" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "min_time" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_time)
     |> Jsont.Object.mem "scan" (Jsont.option Jsont.bool)

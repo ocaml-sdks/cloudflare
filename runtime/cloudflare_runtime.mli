@@ -239,6 +239,12 @@ val lenient : 'a -> 'a Jsont.t -> 'a Jsont.t
     API nevertheless sometimes sends as [null] (as the official Go SDK does,
     which decodes them to the zero value). Encoding is unchanged. *)
 
+val nullable : 'a Jsont.t -> 'a option option Jsont.t
+(** [nullable t]: for an optional member that may be [null], in a type sent
+    in requests. [Some (Some v)] is a value, [Some None] is [null]; the
+    member is absent when the value is [None] (with [~dec_absent:None]
+    and [~enc_omit:Option.is_none]). *)
+
 (** {1 Errors} *)
 
 type message = {

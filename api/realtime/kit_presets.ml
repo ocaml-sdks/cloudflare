@@ -173,7 +173,7 @@ end
 
 module Preset_config = struct
   type t = {
-    livestream_viewer_qualities : int list option;
+    livestream_viewer_qualities : int list option option;
     max_screenshare_count : float;
     max_video_streams : Preset_config_max_video_streams.t;
     media : Preset_config_media.t;
@@ -197,7 +197,7 @@ module Preset_config = struct
           view_type;
         })
     |> Jsont.Object.mem "livestream_viewer_qualities"
-         (Jsont.option (Jsont.list Jsont.int))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.int))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.livestream_viewer_qualities)
     |> Jsont.Object.mem "max_screenshare_count"
@@ -1178,7 +1178,7 @@ end
 
 module Update_preset_config = struct
   type t = {
-    livestream_viewer_qualities : int list option;
+    livestream_viewer_qualities : int list option option;
     max_screenshare_count : float option;
     max_video_streams : Update_preset_config_max_video_streams.t option;
     media : Update_preset_config_media.t option;
@@ -1202,7 +1202,7 @@ module Update_preset_config = struct
           view_type;
         })
     |> Jsont.Object.mem "livestream_viewer_qualities"
-         (Jsont.option (Jsont.list Jsont.int))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.int))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.livestream_viewer_qualities)
     |> Jsont.Object.mem "max_screenshare_count" (Jsont.option Jsont.number)

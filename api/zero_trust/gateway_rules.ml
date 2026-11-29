@@ -755,34 +755,35 @@ end
 
 module Rule_settings = struct
   type t = {
-    add_headers : string list Cloudflare_runtime.String_map.t option;
-    allow_child_bypass : bool option;
+    add_headers : string list Cloudflare_runtime.String_map.t option option;
+    allow_child_bypass : bool option option;
     biso_admin_controls : Rule_settings_biso_admin_controls.t option;
-    block_page : Rule_settings_block_page.t option;
+    block_page : Rule_settings_block_page.t option option;
     block_page_enabled : bool option;
-    block_reason : string option;
-    bypass_parent_rule : bool option;
-    check_session : Rule_settings_check_session.t option;
-    delete_headers : string list option;
-    dns_resolvers : Rule_settings_dns_resolvers.t option;
-    egress : Rule_settings_egress.t option;
-    forensic_copy : Rule_settings_forensic_copy.t option;
-    forward : Rule_settings_forward.t option;
+    block_reason : string option option;
+    bypass_parent_rule : bool option option;
+    check_session : Rule_settings_check_session.t option option;
+    delete_headers : string list option option;
+    dns_resolvers : Rule_settings_dns_resolvers.t option option;
+    egress : Rule_settings_egress.t option option;
+    forensic_copy : Rule_settings_forensic_copy.t option option;
+    forward : Rule_settings_forward.t option option;
     ignore_cname_category_matches : bool option;
     insecure_disable_dnssec_validation : bool option;
     ip_categories : bool option;
     ip_indicator_feeds : bool option;
-    l4override : Rule_settings_l4override.t option;
-    notification_settings : Rule_settings_notification_settings.t option;
+    l4override : Rule_settings_l4override.t option option;
+    notification_settings : Rule_settings_notification_settings.t option option;
     override_host : string option;
-    override_ips : string list option;
-    payload_log : Rule_settings_payload_log.t option;
-    quarantine : Rule_settings_quarantine.t option;
-    redirect : Rule_settings_redirect.t option;
-    resolve_dns_internally : Rule_settings_resolve_dns_internally.t option;
-    resolve_dns_through_cloudflare : bool option;
-    set_headers : string list Cloudflare_runtime.String_map.t option;
-    untrusted_cert : Rule_settings_untrusted_cert.t option;
+    override_ips : string list option option;
+    payload_log : Rule_settings_payload_log.t option option;
+    quarantine : Rule_settings_quarantine.t option option;
+    redirect : Rule_settings_redirect.t option option;
+    resolve_dns_internally :
+      Rule_settings_resolve_dns_internally.t option option;
+    resolve_dns_through_cloudflare : bool option option;
+    set_headers : string list Cloudflare_runtime.String_map.t option option;
+    untrusted_cert : Rule_settings_untrusted_cert.t option option;
   }
 
   let jsont =
@@ -848,10 +849,12 @@ module Rule_settings = struct
           untrusted_cert;
         })
     |> Jsont.Object.mem "add_headers"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+         (Cloudflare_runtime.nullable
+            (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.add_headers)
-    |> Jsont.Object.mem "allow_child_bypass" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "allow_child_bypass"
+         (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_child_bypass)
     |> Jsont.Object.mem "biso_admin_controls"
@@ -859,38 +862,42 @@ module Rule_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.biso_admin_controls)
     |> Jsont.Object.mem "block_page"
-         (Jsont.option Rule_settings_block_page.jsont)
+         (Cloudflare_runtime.nullable Rule_settings_block_page.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.block_page)
     |> Jsont.Object.mem "block_page_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.block_page_enabled)
-    |> Jsont.Object.mem "block_reason" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "block_reason"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.block_reason)
-    |> Jsont.Object.mem "bypass_parent_rule" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "bypass_parent_rule"
+         (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bypass_parent_rule)
     |> Jsont.Object.mem "check_session"
-         (Jsont.option Rule_settings_check_session.jsont)
+         (Cloudflare_runtime.nullable Rule_settings_check_session.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.check_session)
     |> Jsont.Object.mem "delete_headers"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_headers)
     |> Jsont.Object.mem "dns_resolvers"
-         (Jsont.option Rule_settings_dns_resolvers.jsont)
+         (Cloudflare_runtime.nullable Rule_settings_dns_resolvers.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dns_resolvers)
-    |> Jsont.Object.mem "egress" (Jsont.option Rule_settings_egress.jsont)
+    |> Jsont.Object.mem "egress"
+         (Cloudflare_runtime.nullable Rule_settings_egress.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.egress)
     |> Jsont.Object.mem "forensic_copy"
-         (Jsont.option Rule_settings_forensic_copy.jsont)
+         (Cloudflare_runtime.nullable Rule_settings_forensic_copy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.forensic_copy)
-    |> Jsont.Object.mem "forward" (Jsont.option Rule_settings_forward.jsont)
+    |> Jsont.Object.mem "forward"
+         (Cloudflare_runtime.nullable Rule_settings_forward.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.forward)
     |> Jsont.Object.mem "ignore_cname_category_matches"
@@ -908,45 +915,47 @@ module Rule_settings = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ip_indicator_feeds)
     |> Jsont.Object.mem "l4override"
-         (Jsont.option Rule_settings_l4override.jsont)
+         (Cloudflare_runtime.nullable Rule_settings_l4override.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.l4override)
     |> Jsont.Object.mem "notification_settings"
-         (Jsont.option Rule_settings_notification_settings.jsont)
+         (Cloudflare_runtime.nullable Rule_settings_notification_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notification_settings)
     |> Jsont.Object.mem "override_host" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.override_host)
     |> Jsont.Object.mem "override_ips"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.override_ips)
     |> Jsont.Object.mem "payload_log"
-         (Jsont.option Rule_settings_payload_log.jsont)
+         (Cloudflare_runtime.nullable Rule_settings_payload_log.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payload_log)
     |> Jsont.Object.mem "quarantine"
-         (Jsont.option Rule_settings_quarantine.jsont)
+         (Cloudflare_runtime.nullable Rule_settings_quarantine.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.quarantine)
-    |> Jsont.Object.mem "redirect" (Jsont.option Rule_settings_redirect.jsont)
+    |> Jsont.Object.mem "redirect"
+         (Cloudflare_runtime.nullable Rule_settings_redirect.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.redirect)
     |> Jsont.Object.mem "resolve_dns_internally"
-         (Jsont.option Rule_settings_resolve_dns_internally.jsont)
+         (Cloudflare_runtime.nullable Rule_settings_resolve_dns_internally.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resolve_dns_internally)
     |> Jsont.Object.mem "resolve_dns_through_cloudflare"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.resolve_dns_through_cloudflare)
+         (Cloudflare_runtime.nullable Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resolve_dns_through_cloudflare)
     |> Jsont.Object.mem "set_headers"
-         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+         (Cloudflare_runtime.nullable
+            (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.set_headers)
     |> Jsont.Object.mem "untrusted_cert"
-         (Jsont.option Rule_settings_untrusted_cert.jsont)
+         (Cloudflare_runtime.nullable Rule_settings_untrusted_cert.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.untrusted_cert)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1236,13 +1245,13 @@ module Create_body = struct
     description : string option;
     device_posture : string option;
     enabled : bool option;
-    expiration : Expiration.t option;
+    expiration : Expiration.t option option;
     filters : Filters_item.t list option;
     identity : string option;
     name : string;
     precedence : int option;
     rule_settings : Rule_settings.t option;
-    schedule : Schedule.t option;
+    schedule : Schedule.t option option;
     traffic : string option;
   }
 
@@ -1286,7 +1295,8 @@ module Create_body = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expiration" (Jsont.option Expiration.jsont)
+    |> Jsont.Object.mem "expiration"
+         (Cloudflare_runtime.nullable Expiration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expiration)
     |> Jsont.Object.mem "filters"
@@ -1304,7 +1314,7 @@ module Create_body = struct
     |> Jsont.Object.mem "rule_settings" (Jsont.option Rule_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rule_settings)
-    |> Jsont.Object.mem "schedule" (Jsont.option Schedule.jsont)
+    |> Jsont.Object.mem "schedule" (Cloudflare_runtime.nullable Schedule.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schedule)
     |> Jsont.Object.mem "traffic" (Jsont.option Jsont.string)

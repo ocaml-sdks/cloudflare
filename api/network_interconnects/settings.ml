@@ -15,12 +15,12 @@ module Settings = struct
 end
 
 module Settings_request = struct
-  type t = { default_asn : int option }
+  type t = { default_asn : int option option }
 
   let jsont =
     Jsont.Object.map ~kind:"Settings_request" (fun default_asn ->
         { default_asn })
-    |> Jsont.Object.mem "default_asn" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "default_asn" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default_asn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

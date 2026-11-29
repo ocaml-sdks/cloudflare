@@ -6,7 +6,7 @@ module Bgp_control = struct
   type t = {
     customer_asn : int;
     extra_prefixes : string list;
-    md5_key : string option;
+    md5_key : string option option;
   }
 
   let jsont =
@@ -19,7 +19,7 @@ module Bgp_control = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.extra_prefixes)
-    |> Jsont.Object.mem "md5_key" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "md5_key" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.md5_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -68,8 +68,8 @@ end
 module Cni = struct
   type t = {
     account : string;
-    bgp : Bgp_control.t option;
-    bgp_mode : Bgp_mode.t option;
+    bgp : Bgp_control.t option option;
+    bgp_mode : Bgp_mode.t option option;
     cust_ip : string;
     id : string;
     interconnect : string;
@@ -83,10 +83,10 @@ module Cni = struct
         { account; bgp; bgp_mode; cust_ip; id; interconnect; magic; p2p_ip })
     |> Jsont.Object.mem "account" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "bgp" (Jsont.option Bgp_control.jsont)
+    |> Jsont.Object.mem "bgp" (Cloudflare_runtime.nullable Bgp_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bgp)
-    |> Jsont.Object.mem "bgp_mode" (Jsont.option Bgp_mode.jsont)
+    |> Jsont.Object.mem "bgp_mode" (Cloudflare_runtime.nullable Bgp_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bgp_mode)
     |> Jsont.Object.mem "cust_ip" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -127,7 +127,7 @@ end
 module Cni_create = struct
   type t = {
     account : string;
-    bgp : Bgp_control.t option;
+    bgp : Bgp_control.t option option;
     interconnect : string;
     magic : Magic_settings.t;
   }
@@ -137,7 +137,7 @@ module Cni_create = struct
         { account; bgp; interconnect; magic })
     |> Jsont.Object.mem "account" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "bgp" (Jsont.option Bgp_control.jsont)
+    |> Jsont.Object.mem "bgp" (Cloudflare_runtime.nullable Bgp_control.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bgp)
     |> Jsont.Object.mem "interconnect"

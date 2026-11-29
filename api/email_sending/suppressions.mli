@@ -181,10 +181,12 @@ module Create_body : sig
         (** The email address to suppress.
 
 Example: [user@example.com]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Expiration timestamp for the suppression. Omit or set to null for a permanent suppression that never expires.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     note : string option;
         (** Advisory note for this suppression. Not enforced or validated beyond length.
 
@@ -203,7 +205,7 @@ Example: [Imported from CRM]. *)
 
   val make :
     email:string ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     ?note:string ->
     ?scope:Create_body_scope.t ->
     unit ->
@@ -241,10 +243,12 @@ module Import_body_items_item : sig
         (** The email address to suppress.
 
 Example: [user@example.com]. *)
-    expires_at : string option;
+    expires_at : string option option;
         (** Expiration timestamp for the suppression. Omit or set to null for a permanent suppression that never expires.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     note : string option;
         (** Advisory note for this suppression. Not enforced or validated beyond length.
 
@@ -263,7 +267,7 @@ Example: [Imported from CRM]. *)
 
   val make :
     email:string ->
-    ?expires_at:string ->
+    ?expires_at:string option ->
     ?note:string ->
     ?scope:Create_body_scope.t ->
     unit ->
@@ -458,10 +462,12 @@ end
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
   type t = {
-    expires_at : string option;
+    expires_at : string option option;
         (** New expiry. Send [null] to make the suppression permanent; omit to leave it unchanged.
 
-Example: [2027-01-01T00:00:00Z]. *)
+Example: [2027-01-01T00:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     note : string option;
         (** Replacement advisory note. Send an empty string to clear it; omit to leave it unchanged.
 
@@ -478,7 +484,7 @@ Example: [Customer re-confirmed opt-in]. *)
   (** JSON codec. *)
 
   val make :
-    ?expires_at:string -> ?note:string -> ?scope:Jsont.json -> unit -> t
+    ?expires_at:string option -> ?note:string -> ?scope:Jsont.json -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -34,23 +34,32 @@ end
 
 (** Request body of {!val-create}. *)
 module New_sensitivity_level : sig
-  type t = { description : string option; name : string }
+  type t = {
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string -> name:string -> unit -> t
+  val make : ?description:string option -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
 module Sensitivity_level_update : sig
-  type t = { description : string option; name : string option }
+  type t = {
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string -> ?name:string -> unit -> t
+  val make : ?description:string option -> ?name:string option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

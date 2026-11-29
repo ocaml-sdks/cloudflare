@@ -242,7 +242,7 @@ module Soa_base = struct
   type t = {
     expire : float option;
     min_ttl : float option;
-    mname : string option;
+    mname : string option option;
     refresh : float option;
     retry : float option;
     rname : string option;
@@ -259,7 +259,7 @@ module Soa_base = struct
     |> Jsont.Object.mem "min_ttl" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_ttl)
-    |> Jsont.Object.mem "mname" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "mname" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mname)
     |> Jsont.Object.mem "refresh" (Jsont.option Jsont.number)

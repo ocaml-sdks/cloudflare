@@ -74,9 +74,9 @@ end
 
 module Update_high_dlp_behavior = struct
   type t = {
-    config : Dlp_behavior_config.t option;
+    config : Dlp_behavior_config.t option option;
     enabled : bool;
-    points : int option;
+    points : int option option;
     risk_level : Risk_level.t option;
   }
 
@@ -84,12 +84,13 @@ module Update_high_dlp_behavior = struct
     Jsont.Object.map ~kind:"Update_high_dlp_behavior"
       (fun config enabled points risk_level ->
         { config; enabled; points; risk_level })
-    |> Jsont.Object.mem "config" (Jsont.option Dlp_behavior_config.jsont)
+    |> Jsont.Object.mem "config"
+         (Cloudflare_runtime.nullable Dlp_behavior_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "points" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "points" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.points)
     |> Jsont.Object.mem "risk_level" (Jsont.option Risk_level.jsont)

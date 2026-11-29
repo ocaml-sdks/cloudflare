@@ -336,15 +336,15 @@ module Dmarc_report_response = struct
 end
 
 module Configure_dmarc_reports_request = struct
-  type t = { enabled : bool option; skip_wizard : bool option }
+  type t = { enabled : bool option option; skip_wizard : bool option option }
 
   let jsont =
     Jsont.Object.map ~kind:"Configure_dmarc_reports_request"
       (fun enabled skip_wizard -> { enabled; skip_wizard })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "skip_wizard" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "skip_wizard" (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.skip_wizard)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

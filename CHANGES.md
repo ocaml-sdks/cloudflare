@@ -27,6 +27,11 @@ First release.
   named after it (`Update_body`, an alias). Untagged union alternatives are
   named after their title (`Text_to_image`) or after a member only they
   have (`With_value`) rather than numbered.
+- Sending `null`: in types sent in requests, an optional member that may
+  be `null` (and that the server does not set) is `'a option option`:
+  `Some None` is `null` (e.g. clearing a DNS record's comment), `None`
+  leaves it out, and a value read is sent back as it was. `make` takes
+  `?x:'a option`. Response-only types are unchanged.
 - A DELETE whose result the spec declares as an object without members
   returns `unit` (about 75 operations): checked live, KV, D1, Queues and
   R2 return `null` or `{}`. Other methods keep a JSON value, since some

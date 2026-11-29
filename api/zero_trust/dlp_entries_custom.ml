@@ -20,7 +20,7 @@ end
 
 module Custom_entry_update = struct
   type t = {
-    description : string option;
+    description : string option option;
     name : string;
     pattern : Pattern.t;
     validator_ids : string list option;
@@ -31,7 +31,7 @@ module Custom_entry_update = struct
     Jsont.Object.map ~kind:"Custom_entry_update"
       (fun description name pattern validator_ids enabled ->
         { description; name; pattern; validator_ids; enabled })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

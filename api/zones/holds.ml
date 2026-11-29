@@ -55,12 +55,15 @@ module Create_result = struct
 end
 
 module Edit_body = struct
-  type t = { hold_after : string option; include_subdomains : bool option }
+  type t = {
+    hold_after : string option option;
+    include_subdomains : bool option;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Edit_body" (fun hold_after include_subdomains ->
         { hold_after; include_subdomains })
-    |> Jsont.Object.mem "hold_after" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "hold_after" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hold_after)
     |> Jsont.Object.mem "include_subdomains" (Jsont.option Jsont.bool)

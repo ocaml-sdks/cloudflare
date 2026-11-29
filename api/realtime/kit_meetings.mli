@@ -483,7 +483,8 @@ module Recording_config : sig
     max_seconds : float option;
         (** Specifies the maximum duration for recording in seconds, ranging from a minimum of 60 seconds to a maximum of 24 hours. *)
     realtimekit_bucket_config : Realtimekit_bucket_config.t option;
-    storage_config : Storage_config.t option;
+    storage_config : Storage_config.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     video_config : Video_config.t option;
   }
 
@@ -496,7 +497,7 @@ module Recording_config : sig
     ?live_streaming_config:Livestreaming_config.t ->
     ?max_seconds:float ->
     ?realtimekit_bucket_config:Realtimekit_bucket_config.t ->
-    ?storage_config:Storage_config.t ->
+    ?storage_config:Storage_config.t option ->
     ?video_config:Video_config.t ->
     unit ->
     t
@@ -510,19 +511,26 @@ module Create_body : sig
         (** The AI Config allows you to customize the behavior of meeting transcriptions and summaries *)
     enable_sip : bool option;
         (** Lets phones and SIP systems dial in to the meeting. The response includes the SIP URI and credentials in [sip]. Ignored when replacing a meeting with [PUT]. *)
-    live_stream_on_start : bool option;
-        (** Specifies if the meeting should start getting livestreamed on start. *)
+    live_stream_on_start : bool option option;
+        (** Specifies if the meeting should start getting livestreamed on start.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     persist_chat : bool option;
         (** If a meeting is set to persist_chat, meeting chat would remain for a week within the meeting space. *)
-    record_on_start : bool option;
-        (** Specifies if the meeting should start getting recorded as soon as someone joins the meeting. *)
+    record_on_start : bool option option;
+        (** Specifies if the meeting should start getting recorded as soon as someone joins the meeting.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     recording_config : Recording_config.t option;
         (** Recording Configurations to be used for this meeting. This level of configs takes higher preference over App level configs on the RealtimeKit developer portal. *)
     session_keep_alive_time_in_secs : float option;
         (** Time in seconds, for which a session remains active, after the last participant has left the meeting. *)
     summarize_on_end : bool option;
         (** Automatically generate summary of meetings using transcripts. Requires Transcriptions to be enabled, and can be retrieved via Webhooks or summary API. *)
-    title : string option;  (** Title of the meeting *)
+    title : string option option;
+        (** Title of the meeting
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     transcribe_on_end : bool option;
         (** Automatically generate transcripts when the meeting ends. *)
   }
@@ -533,13 +541,13 @@ module Create_body : sig
   val make :
     ?ai_config:Ai_config.t ->
     ?enable_sip:bool ->
-    ?live_stream_on_start:bool ->
+    ?live_stream_on_start:bool option ->
     ?persist_chat:bool ->
-    ?record_on_start:bool ->
+    ?record_on_start:bool option ->
     ?recording_config:Recording_config.t ->
     ?session_keep_alive_time_in_secs:float ->
     ?summarize_on_end:bool ->
-    ?title:string ->
+    ?title:string option ->
     ?transcribe_on_end:bool ->
     unit ->
     t

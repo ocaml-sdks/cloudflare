@@ -108,14 +108,16 @@ module Worker_observability_traces : sig
 Example: [1]. *)
     persist : bool option;
         (** Whether trace persistence is enabled for the Worker. *)
-    propagation_policy : Worker_observability_traces_propagation_policy.t option;
+    propagation_policy :
+      Worker_observability_traces_propagation_policy.t option option;
         [@ocaml.doc
           "Controls how inbound trace context (traceparent/tracestate) headers \
            on incoming requests are handled. \"authenticated\" honors inbound \
            trace context only when accompanied by a valid trace auth token. \
            \"accept\" unconditionally accepts inbound trace context. Requires \
            the trace propagation feature to be enabled. Returns null when the \
-           trace propagation feature is not enabled for the account."]
+           trace propagation feature is not enabled for the account.\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
   }
 
   val jsont : t Jsont.t
@@ -126,7 +128,7 @@ Example: [1]. *)
     ?enabled:bool ->
     ?head_sampling_rate:float ->
     ?persist:bool ->
-    ?propagation_policy:Worker_observability_traces_propagation_policy.t ->
+    ?propagation_policy:Worker_observability_traces_propagation_policy.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -135,16 +137,20 @@ end
 (** Observability settings for the Worker. *)
 module Worker_observability : sig
   type t = {
-    agents : Worker_observability_agents.t option;
-        (** Agents observability settings for the Worker. *)
+    agents : Worker_observability_agents.t option option;
+        (** Agents observability settings for the Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool option;
         (** Whether observability is enabled for the Worker. *)
     head_sampling_rate : float option;
         (** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
 
 Example: [1]. *)
-    issues : Worker_observability_issues.t option;
-        (** Real-time Issues settings for the Worker. *)
+    issues : Worker_observability_issues.t option option;
+        (** Real-time Issues settings for the Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     logs : Worker_observability_logs.t option;
         (** Log settings for the Worker. *)
     redact_query_string : bool option;
@@ -157,10 +163,10 @@ Example: [1]. *)
   (** JSON codec. *)
 
   val make :
-    ?agents:Worker_observability_agents.t ->
+    ?agents:Worker_observability_agents.t option ->
     ?enabled:bool ->
     ?head_sampling_rate:float ->
-    ?issues:Worker_observability_issues.t ->
+    ?issues:Worker_observability_issues.t option ->
     ?logs:Worker_observability_logs.t ->
     ?redact_query_string:bool ->
     ?traces:Worker_observability_traces.t ->
@@ -228,16 +234,20 @@ end
 (** Observability settings for the Worker. *)
 module Observability : sig
   type t = {
-    agents : Worker_observability_agents.t option;
-        (** Agents observability settings for the Worker. *)
+    agents : Worker_observability_agents.t option option;
+        (** Agents observability settings for the Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool option;
         (** Whether observability is enabled for the Worker. *)
     head_sampling_rate : float option;
         (** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
 
 Example: [1]. *)
-    issues : Worker_observability_issues.t option;
-        (** Real-time Issues settings for the Worker. *)
+    issues : Worker_observability_issues.t option option;
+        (** Real-time Issues settings for the Worker.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     logs : Worker_observability_logs.t option;
         (** Log settings for the Worker. *)
     redact_query_string : bool option;
@@ -250,10 +260,10 @@ Example: [1]. *)
   (** JSON codec. *)
 
   val make :
-    ?agents:Worker_observability_agents.t ->
+    ?agents:Worker_observability_agents.t option ->
     ?enabled:bool ->
     ?head_sampling_rate:float ->
-    ?issues:Worker_observability_issues.t ->
+    ?issues:Worker_observability_issues.t option ->
     ?logs:Worker_observability_logs.t ->
     ?redact_query_string:bool ->
     ?traces:Worker_observability_traces.t ->

@@ -52,14 +52,14 @@ end
 
 module Start_body = struct
   type t = {
-    name : string option;
+    name : string option option;
     video_config : Start_body_video_config.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Start_body" (fun name video_config ->
         { name; video_config })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "video_config"

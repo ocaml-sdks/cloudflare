@@ -162,18 +162,18 @@ end
 
 module Create_impersonation_registry = struct
   type t = {
-    comments : string option;
+    comments : string option option;
     created_at : string option;
-    directory_id : int option;
-    directory_node_id : int option;
+    directory_id : int option option;
+    directory_node_id : int option option;
     email : string option;
-    external_directory_node_id : string option;
+    external_directory_node_id : string option option;
     id : string option;
     is_email_regex : bool option;
     last_modified : string option;
     modified_at : string option;
     name : string option;
-    provenance : Provenance.t option;
+    provenance : Provenance.t option option;
   }
 
   let jsont =
@@ -206,22 +206,24 @@ module Create_impersonation_registry = struct
           name;
           provenance;
         })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "directory_id" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "directory_id" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.directory_id)
-    |> Jsont.Object.mem "directory_node_id" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "directory_node_id"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.directory_node_id)
     |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "external_directory_node_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "external_directory_node_id"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.external_directory_node_id)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -239,7 +241,8 @@ module Create_impersonation_registry = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "provenance" (Jsont.option Provenance.jsont)
+    |> Jsont.Object.mem "provenance"
+         (Cloudflare_runtime.nullable Provenance.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provenance)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -265,18 +268,18 @@ end
 
 module Update_impersonation_registry = struct
   type t = {
-    comments : string option;
+    comments : string option option;
     created_at : string option;
-    directory_id : int option;
-    directory_node_id : int option;
+    directory_id : int option option;
+    directory_node_id : int option option;
     email : string option;
-    external_directory_node_id : string option;
+    external_directory_node_id : string option option;
     id : string option;
     is_email_regex : bool option;
     last_modified : string option;
     modified_at : string option;
     name : string option;
-    provenance : Provenance.t option;
+    provenance : Provenance.t option option;
   }
 
   let jsont =
@@ -309,22 +312,24 @@ module Update_impersonation_registry = struct
           name;
           provenance;
         })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "directory_id" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "directory_id" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.directory_id)
-    |> Jsont.Object.mem "directory_node_id" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "directory_node_id"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.directory_node_id)
     |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "external_directory_node_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "external_directory_node_id"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.external_directory_node_id)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -342,7 +347,8 @@ module Update_impersonation_registry = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "provenance" (Jsont.option Provenance.jsont)
+    |> Jsont.Object.mem "provenance"
+         (Cloudflare_runtime.nullable Provenance.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provenance)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

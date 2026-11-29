@@ -62,33 +62,39 @@ end
 
 (** Type of the [levels] member of {!New_sensitivity_group.t}. *)
 module New_sensitivity_level : sig
-  type t = { description : string option; name : string }
+  type t = {
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string -> name:string -> unit -> t
+  val make : ?description:string option -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
 module New_sensitivity_group : sig
   type t = {
-    description : string option;
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     levels : New_sensitivity_level.t list option;
         (** Levels to create with the group. Mutually exclusive with [template_id]. *)
     name : string;
-    template_id : string option;
+    template_id : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
+    ?description:string option ->
     ?levels:New_sensitivity_level.t list ->
     name:string ->
-    ?template_id:string ->
+    ?template_id:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -97,40 +103,53 @@ end
 (** Type of the [levels] member of {!Sensitivity_group_update.t}. *)
 module Sensitivity_group_level_update : sig
   type t = {
-    description : string option;
-    name : string option;
-    id : string option;
-        (** If [None] (omitted), a new level will be created. Otherwise, an existing level will be updated. *)
-  }
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    id : string option option;
+        (** If [None] (omitted), a new level will be created. Otherwise, an existing level will be updated.
 
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?description:string -> ?name:string -> ?id:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Request body of {!val-update}. *)
-module Sensitivity_group_update : sig
-  type t = {
-    description : string option;
-    levels : Sensitivity_group_level_update.t list option;
-        (** The desired final state of levels.
-
-{ul
-{- [None] (omitted): no level changes.}
-{- [Some([])]: delete all levels.}
-{- [Some([...])]: desired final set + order.}} *)
-    name : string option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
-    ?levels:Sensitivity_group_level_update.t list ->
-    ?name:string ->
+    ?description:string option ->
+    ?name:string option ->
+    ?id:string option ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-update}. *)
+module Sensitivity_group_update : sig
+  type t = {
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    levels : Sensitivity_group_level_update.t list option option;
+        (** The desired final state of levels.
+
+{ul
+{- [None] (omitted): no level changes.}
+{- [Some([])]: delete all levels.}
+{- [Some([...])]: desired final set + order.}}
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?description:string option ->
+    ?levels:Sensitivity_group_level_update.t list option ->
+    ?name:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

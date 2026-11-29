@@ -66,14 +66,15 @@ end
 
 module Bulk_edit_body_value = struct
   type t = {
-    mitigation_action : Bulk_edit_body_value_mitigation_action.t option;
+    mitigation_action : Bulk_edit_body_value_mitigation_action.t option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Bulk_edit_body_value" (fun mitigation_action ->
         { mitigation_action })
     |> Jsont.Object.mem "mitigation_action"
-         (Jsont.option Bulk_edit_body_value_mitigation_action.jsont)
+         (Cloudflare_runtime.nullable
+            Bulk_edit_body_value_mitigation_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

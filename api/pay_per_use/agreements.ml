@@ -57,13 +57,14 @@ module Ppu_agreements = struct
 end
 
 module Ppu_agreement_request = struct
-  type t = { price_usd_microcents : int64 option; publisher_id : string }
+  type t = { price_usd_microcents : int64 option option; publisher_id : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Ppu_agreement_request"
       (fun price_usd_microcents publisher_id ->
         { price_usd_microcents; publisher_id })
-    |> Jsont.Object.mem "price_usd_microcents" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "price_usd_microcents"
+         (Cloudflare_runtime.nullable Jsont.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.mem "publisher_id"

@@ -224,6 +224,9 @@ let lenient zero t =
     ~dec:(function Some v -> v | None -> zero)
     ~enc:Option.some (Jsont.option t)
 
+let nullable t =
+  Jsont.map ~kind:"nullable" ~dec:Option.some ~enc:(function Some v -> v | None -> None) (Jsont.option t)
+
 (* Envelopes *)
 
 let result_jsont ?zero t =

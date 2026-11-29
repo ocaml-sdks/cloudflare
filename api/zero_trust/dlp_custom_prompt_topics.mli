@@ -41,7 +41,8 @@ end
 (** Request body of {!val-create}. *)
 module New_custom_prompt_topic : sig
   type t = {
-    description : string option;
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool;
     name : string;
     profile_id : string option;
@@ -52,7 +53,7 @@ module New_custom_prompt_topic : sig
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
+    ?description:string option ->
     enabled:bool ->
     name:string ->
     ?profile_id:string ->
@@ -65,7 +66,8 @@ end
 (** Request body of {!val-update}. *)
 module Custom_prompt_topic_update : sig
   type t = {
-    description : string option;
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool;
     name : string;
     topic : string;
@@ -75,7 +77,7 @@ module Custom_prompt_topic_update : sig
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
+    ?description:string option ->
     enabled:bool ->
     name:string ->
     topic:string ->

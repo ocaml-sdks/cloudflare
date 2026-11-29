@@ -51,8 +51,10 @@ end
 module Create_integration_body : sig
   type t = {
     integration_type : string;
-    reference_id : string option;
-        (** A reference id that can be supplied by the client. Currently this should be set to the Access-Okta IDP ID (a UUIDv4). https://developers.cloudflare.com/api/operations/access-identity-providers-get-an-access-identity-provider *)
+    reference_id : string option option;
+        (** A reference id that can be supplied by the client. Currently this should be set to the Access-Okta IDP ID (a UUIDv4). https://developers.cloudflare.com/api/operations/access-identity-providers-get-an-access-identity-provider
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     tenant_url : string;
         [@ocaml.doc
           "The base url of the tenant, e.g. \"https://tenant.okta.com\"."]
@@ -63,7 +65,7 @@ module Create_integration_body : sig
 
   val make :
     integration_type:string ->
-    ?reference_id:string ->
+    ?reference_id:string option ->
     tenant_url:string ->
     unit ->
     t
@@ -75,8 +77,10 @@ module Update_integration_body : sig
   type t = {
     active : bool;
         (** Whether this integration is enabled. If disabled, no risk changes will be exported to the third-party. *)
-    reference_id : string option;
-        (** A reference id that can be supplied by the client. Currently this should be set to the Access-Okta IDP ID (a UUIDv4). https://developers.cloudflare.com/api/operations/access-identity-providers-get-an-access-identity-provider *)
+    reference_id : string option option;
+        (** A reference id that can be supplied by the client. Currently this should be set to the Access-Okta IDP ID (a UUIDv4). https://developers.cloudflare.com/api/operations/access-identity-providers-get-an-access-identity-provider
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     tenant_url : string;
         [@ocaml.doc
           "The base url of the tenant, e.g. \"https://tenant.okta.com\"."]
@@ -86,7 +90,7 @@ module Update_integration_body : sig
   (** JSON codec. *)
 
   val make :
-    active:bool -> ?reference_id:string -> tenant_url:string -> unit -> t
+    active:bool -> ?reference_id:string option -> tenant_url:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

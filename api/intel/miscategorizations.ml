@@ -29,7 +29,7 @@ module Miscategorization = struct
     content_adds : int list option;
     content_removes : int list option;
     indicator_type : Miscategorization_indicator_type.t option;
-    ip : string option;
+    ip : string option option;
     security_adds : int list option;
     security_removes : int list option;
     url : string option;
@@ -67,7 +67,7 @@ module Miscategorization = struct
          (Jsont.option Miscategorization_indicator_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indicator_type)
-    |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "ip" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.mem "security_adds"

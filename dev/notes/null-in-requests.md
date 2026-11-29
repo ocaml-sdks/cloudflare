@@ -1,4 +1,4 @@
-# Sending `null` in a request body (open, 2026-11-29)
+# Sending `null` in a request body (2026-11-29)
 
 A request member is either set or left out: an optional member that is
 `None` is omitted. So a PATCH cannot send `null`, e.g. to clear a DNS
@@ -39,5 +39,20 @@ the other way: `null` and an absent member both decode to `None`.
    `|> set_body_member "comment" Jsont.Json.null`. No type changes, and it
    also covers members missing from the spec.
 
-Leaning towards 3 first, and 1 later if clearing members turns out to be
-common. Not done yet.
+## Decision
+
+Option 2, restricted: in any type reachable from a request body, a member
+that is optional, nullable and not set by the server (`readOnly`) is
+`'a option option` (`Cloudflare_runtime.nullable`); `make` takes
+`?x:'a option` (`~x:(Some v)` sets it, `~x:None` sends `null`, leaving it
+out omits it). Response-only types keep `'a option`.
+
+Measured on the generator's types (with overrides): 491 such members in
+request-only types, 191 in types also received (81 types, about 57
+names): Worker settings (observability), Zero Trust gateway settings and
+rules, load-balancer pool filters, logpush output options, health checks,
+pipeline schemas. Those are configurations read then written back, where
+keeping `null` apart from absent makes the round trip exact. DNS records
+are not shared: `comment` is `option option` in the create and update
+bodies only. Server-set members are excluded (otherwise 64 zone settings
+would get it for `modified_on` alone).

@@ -644,26 +644,27 @@ end
 
 module Video_update_public_details = struct
   type t = {
-    channel_link : string option;
-    logo : string option;
-    share_link : string option;
-    title : string option;
+    channel_link : string option option;
+    logo : string option option;
+    share_link : string option option;
+    title : string option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Video_update_public_details"
       (fun channel_link logo share_link title ->
         { channel_link; logo; share_link; title })
-    |> Jsont.Object.mem "channel_link" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "channel_link"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.channel_link)
-    |> Jsont.Object.mem "logo" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "logo" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logo)
-    |> Jsont.Object.mem "share_link" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "share_link" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.share_link)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "title" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

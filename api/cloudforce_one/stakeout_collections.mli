@@ -60,8 +60,10 @@ end
 (** Type of the [columns] member of {!Create_body_1.t}. *)
 module Create_body_1_columns_item : sig
   type t = {
-    default : Jsont.json option;
-        (** Default value for the column (type depends on column type) *)
+    default : Jsont.json option option;
+        (** Default value for the column (type depends on column type)
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string;
     required : bool option;
     type_ : Create_body_1_columns_item_type.t;
@@ -71,7 +73,7 @@ module Create_body_1_columns_item : sig
   (** JSON codec. *)
 
   val make :
-    ?default:Jsont.json ->
+    ?default:Jsont.json option ->
     name:string ->
     ?required:bool ->
     type_:Create_body_1_columns_item_type.t ->

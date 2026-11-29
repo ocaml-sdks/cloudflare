@@ -35,7 +35,7 @@ end
 (** Operation ID to mitigation action mappings *)
 module Old_operation_schema_validation_settings_multiple_request_entry : sig
   type t = {
-    mitigation_action : Old_operation_mitigation_action.t option;
+    mitigation_action : Old_operation_mitigation_action.t option option;
         (** When set, this applies a mitigation action to this operation
 
 {ul
@@ -44,13 +44,16 @@ module Old_operation_schema_validation_settings_multiple_request_entry : sig
 {- [none] will skip mitigation for this operation}
 {- [null] indicates that no operation level mitigation is in place, see Zone Level Schema Validation Settings for mitigation action that will be applied}}
 
-Example: [block]. *)
+Example: [block].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?mitigation_action:Old_operation_mitigation_action.t -> unit -> t
+  val make :
+    ?mitigation_action:Old_operation_mitigation_action.t option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -84,7 +87,7 @@ end
 (** Request body of {!val-update}. *)
 module Old_operation_schema_validation_settings_modify_request : sig
   type t = {
-    mitigation_action : Old_operation_mitigation_action.t option;
+    mitigation_action : Old_operation_mitigation_action.t option option;
         (** When set, this applies a mitigation action to this operation
 
 {ul
@@ -93,13 +96,16 @@ module Old_operation_schema_validation_settings_modify_request : sig
 {- [none] will skip mitigation for this operation}
 {- [null] indicates that no operation level mitigation is in place, see Zone Level Schema Validation Settings for mitigation action that will be applied}}
 
-Example: [block]. *)
+Example: [block].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?mitigation_action:Old_operation_mitigation_action.t -> unit -> t
+  val make :
+    ?mitigation_action:Old_operation_mitigation_action.t option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

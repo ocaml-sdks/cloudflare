@@ -334,19 +334,23 @@ end
 (** Request body of {!val-update}. *)
 module Update_body : sig
   type t = {
-    feedback : float option;
+    feedback : float option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     metadata :
-      Update_body_metadata_value.t Cloudflare_runtime.String_map.t option;
-    score : float option;
+      Update_body_metadata_value.t Cloudflare_runtime.String_map.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    score : float option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?feedback:float ->
-    ?metadata:Update_body_metadata_value.t Cloudflare_runtime.String_map.t ->
-    ?score:float ->
+    ?feedback:float option ->
+    ?metadata:
+      Update_body_metadata_value.t Cloudflare_runtime.String_map.t option ->
+    ?score:float option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

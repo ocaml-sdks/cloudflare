@@ -45,8 +45,10 @@ end
 (** An alternative of {!Deployment_code_update_strategy.t}. *)
 module Deployment_code_update_strategy_with_max_delay : sig
   type t = {
-    max_delay : float option;
-        (** Set the maximum number of seconds to wait before forcing the update. When omitted, the default maximum delay applies. *)
+    max_delay : float option option;
+        (** Set the maximum number of seconds to wait before forcing the update. When omitted, the default maximum delay applies.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     mode : string;
         (** Allow active Durable Objects to hibernate before updating their code. *)
   }
@@ -54,7 +56,7 @@ module Deployment_code_update_strategy_with_max_delay : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?max_delay:float -> mode:string -> unit -> t
+  val make : ?max_delay:float option -> mode:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -1257,20 +1257,25 @@ module Update_body : sig
         (** Replaces a structured PIR's definition, or converts a free-form PIR to a structured one in place. Requires [revision] and [based_on]. *)
     digest_interval_hours : int option;
         (** Hours between digests: 6, 12, or 24. Used only when [notification_mode] is [digest]. *)
-    intent : Update_body_intent.t option;
+    intent : Update_body_intent.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     labels : string list option;
-    model : string option;
+    model : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     notification_mode : Update_body_notification_mode.t option;
         (** [none] or [digest]. Notifications are opt-in. [immediate] is reserved and currently rejected. *)
     priority : int option;
-    query : Update_body_query.t option;
-    query_source : Update_body_query_source.t option;
+    query : Update_body_query.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    query_source : Update_body_query_source.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     requirement : string option;
     revision : int option;
         (** The [revision] the change is based on. Required for structured PIRs and when sending a [definition]; a different stored revision returns 409. *)
     status : Update_body_status.t option;
         (** [draft]: not monitored. [active]: monitored, unless [pause_reason] is set. Setting [active] on a PIR with a [pause_reason] resumes it. Moving a PIR back to [draft] and activating it again starts matching afresh with a 30-day backfill. *)
-    title : string option;
+    title : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     tlp : string option;
   }
 
@@ -1283,17 +1288,17 @@ module Update_body : sig
     ?dataset_scope:Create_body_dataset_scope.t ->
     ?definition:Pir_definition.t ->
     ?digest_interval_hours:int ->
-    ?intent:Update_body_intent.t ->
+    ?intent:Update_body_intent.t option ->
     ?labels:string list ->
-    ?model:string ->
+    ?model:string option ->
     ?notification_mode:Update_body_notification_mode.t ->
     ?priority:int ->
-    ?query:Update_body_query.t ->
-    ?query_source:Update_body_query_source.t ->
+    ?query:Update_body_query.t option ->
+    ?query_source:Update_body_query_source.t option ->
     ?requirement:string ->
     ?revision:int ->
     ?status:Update_body_status.t ->
-    ?title:string ->
+    ?title:string option ->
     ?tlp:string ->
     unit ->
     t

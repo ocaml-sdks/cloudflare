@@ -471,7 +471,7 @@ module Start_body = struct
     meeting_id : string;
     realtimekit_bucket_config : Realtimekit_bucket_config.t option;
     rtmp_out_config : Livestreaming_config.t option;
-    storage_config : Storage_config.t option;
+    storage_config : Storage_config.t option option;
     url : string option;
     video_config : Video_config.t option;
   }
@@ -531,7 +531,8 @@ module Start_body = struct
          (Jsont.option Livestreaming_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rtmp_out_config)
-    |> Jsont.Object.mem "storage_config" (Jsont.option Storage_config.jsont)
+    |> Jsont.Object.mem "storage_config"
+         (Cloudflare_runtime.nullable Storage_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.storage_config)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)

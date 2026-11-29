@@ -17,7 +17,7 @@ end
 module Doh_endpoint = struct
   type t = {
     enabled : bool option;
-    networks : Ip_network.t list option;
+    networks : Ip_network.t list option option;
     require_token : bool option;
   }
 
@@ -28,7 +28,7 @@ module Doh_endpoint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "networks"
-         (Jsont.option (Jsont.list Ip_network.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Ip_network.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.networks)
     |> Jsont.Object.mem "require_token" (Jsont.option Jsont.bool)
@@ -41,7 +41,7 @@ module Doh_endpoint = struct
 end
 
 module Dot_endpoint = struct
-  type t = { enabled : bool option; networks : Ip_network.t list option }
+  type t = { enabled : bool option; networks : Ip_network.t list option option }
 
   let jsont =
     Jsont.Object.map ~kind:"Dot_endpoint" (fun enabled networks ->
@@ -50,7 +50,7 @@ module Dot_endpoint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "networks"
-         (Jsont.option (Jsont.list Ip_network.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Ip_network.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -84,7 +84,10 @@ module Ipv6_network = struct
 end
 
 module Ipv6_endpoint = struct
-  type t = { enabled : bool option; networks : Ipv6_network.t list option }
+  type t = {
+    enabled : bool option;
+    networks : Ipv6_network.t list option option;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Ipv6_endpoint" (fun enabled networks ->
@@ -93,7 +96,7 @@ module Ipv6_endpoint = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "networks"
-         (Jsont.option (Jsont.list Ipv6_network.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Ipv6_network.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -141,12 +144,12 @@ module Max_ttl_mode = struct
 end
 
 module Max_ttl = struct
-  type t = { mode : Max_ttl_mode.t; ttl_secs : int option }
+  type t = { mode : Max_ttl_mode.t; ttl_secs : int option option }
 
   let jsont =
     Jsont.Object.map ~kind:"Max_ttl" (fun mode ttl_secs -> { mode; ttl_secs })
     |> Jsont.Object.mem "mode" Max_ttl_mode.jsont ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "ttl_secs" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "ttl_secs" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttl_secs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -335,10 +338,10 @@ module Create_body = struct
     dns64_enabled : bool option;
     dns_destination_ips_id : string option;
     ecs_support : bool option;
-    endpoints : Endpoints.t option;
-    max_ttl : Max_ttl.t option;
+    endpoints : Endpoints.t option option;
+    max_ttl : Max_ttl.t option option;
     name : string;
-    networks : Ipv4_network.t list option;
+    networks : Ipv4_network.t list option option;
   }
 
   let jsont =
@@ -375,16 +378,17 @@ module Create_body = struct
     |> Jsont.Object.mem "ecs_support" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ecs_support)
-    |> Jsont.Object.mem "endpoints" (Jsont.option Endpoints.jsont)
+    |> Jsont.Object.mem "endpoints"
+         (Cloudflare_runtime.nullable Endpoints.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.endpoints)
-    |> Jsont.Object.mem "max_ttl" (Jsont.option Max_ttl.jsont)
+    |> Jsont.Object.mem "max_ttl" (Cloudflare_runtime.nullable Max_ttl.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_ttl)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "networks"
-         (Jsont.option (Jsont.list Ipv4_network.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Ipv4_network.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

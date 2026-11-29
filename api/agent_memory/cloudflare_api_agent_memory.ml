@@ -154,7 +154,7 @@ end
 module Ingest_body = struct
   type t = {
     messages : Ingest_body_messages_item.t list;
-    session_id : string option;
+    session_id : string option option;
   }
 
   let jsont =
@@ -165,7 +165,7 @@ module Ingest_body = struct
             (Jsont.list Ingest_body_messages_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.messages)
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "sessionId" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -408,14 +408,14 @@ module Recall_result = struct
 end
 
 module Remember_body = struct
-  type t = { content : string; session_id : string option }
+  type t = { content : string; session_id : string option option }
 
   let jsont =
     Jsont.Object.map ~kind:"Remember_body" (fun content session_id ->
         { content; session_id })
     |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "sessionId" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -426,11 +426,11 @@ end
 module Remember_result = Get_memory_result
 
 module Summary_body = struct
-  type t = { session_id : string option }
+  type t = { session_id : string option option }
 
   let jsont =
     Jsont.Object.map ~kind:"Summary_body" (fun session_id -> { session_id })
-    |> Jsont.Object.mem "sessionId" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "sessionId" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

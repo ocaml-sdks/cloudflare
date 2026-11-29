@@ -165,7 +165,8 @@ module Update_body : sig
   type t = {
     body : string option;
     category : string option;
-    description : string option;
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string option;
   }
 
@@ -175,7 +176,7 @@ module Update_body : sig
   val make :
     ?body:string ->
     ?category:string ->
-    ?description:string ->
+    ?description:string option ->
     ?name:string ->
     unit ->
     t

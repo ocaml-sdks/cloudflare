@@ -233,10 +233,12 @@ Example: [604800]. *)
         (** The time to live (TTL) for negative caching of records within the zone.
 
 Example: [1800]. *)
-    mname : string option;
+    mname : string option option;
         (** The primary nameserver, which may be used for outbound zone transfers. If null, a Cloudflare-assigned value will be used.
 
-Example: [kristina.ns.cloudflare.com]. *)
+Example: [kristina.ns.cloudflare.com].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     refresh : float option;
         (** Time in seconds after which secondary servers should re-check the SOA record to see if the zone has been updated.
 
@@ -261,7 +263,7 @@ Example: [3600]. *)
   val make :
     ?expire:float ->
     ?min_ttl:float ->
-    ?mname:string ->
+    ?mname:string option ->
     ?refresh:float ->
     ?retry:float ->
     ?rname:string ->

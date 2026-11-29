@@ -159,39 +159,68 @@ module Bulk_search_params : sig
         (** Deprecated, use [GET /investigate/{investigate_id}/action_log] instead. End of life: November 1, 2026.
 
 {b Deprecated.} *)
-    alert_id : string option;  (** Alert ID of the detection to filter by. *)
-    delivery_status : Message_delivery_status.t option;
-        (** Delivery status to filter by. *)
+    alert_id : string option option;
+        (** Alert ID of the detection to filter by.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    delivery_status : Message_delivery_status.t option option;
+        (** Delivery status to filter by.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     detections_only : bool option;
         (** Whether to include only detections in search results. *)
-    domain : string option;
-        (** Match messages that mention this domain — sender domain, recipient domain, or a domain in a link. *)
+    domain : string option option;
+        (** Match messages that mention this domain — sender domain, recipient domain, or a domain in a link.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     end_ : string option;
         (** End of search date range.
 
 Example: [2022-07-25T14:30:00Z]. *)
-    exact_subject : string option;
-        (** Match messages whose subject line equals this value exactly. *)
-    final_disposition : Disposition_label.t option;
-        (** Dispositions to filter by. *)
-    message_action : Bulk_search_params_message_action.t option;
-        (** Message actions to filter by. *)
-    message_id : string option;  (** Message-ID header value to filter by. *)
-    metric : string option;  (** Metric name to filter the search by. *)
-    query : string option;
-        (** Space-delimited search term. Case-insensitive. *)
-    recipient : string option;
-        (** Match messages whose recipient is this email address or domain. *)
-    sender : string option;
-        (** Match messages whose sender is this email address or domain. *)
-    smtp_helo_ip : string option;
-        (** Matches messages whose SMTP HELO server IP address equals this value. *)
+    exact_subject : string option option;
+        (** Match messages whose subject line equals this value exactly.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    final_disposition : Disposition_label.t option option;
+        (** Dispositions to filter by.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    message_action : Bulk_search_params_message_action.t option option;
+        (** Message actions to filter by.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    message_id : string option option;
+        (** Message-ID header value to filter by.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    metric : string option option;
+        (** Metric name to filter the search by.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    query : string option option;
+        (** Space-delimited search term. Case-insensitive.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    recipient : string option option;
+        (** Match messages whose recipient is this email address or domain.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    sender : string option option;
+        (** Match messages whose sender is this email address or domain.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    smtp_helo_ip : string option option;
+        (** Matches messages whose SMTP HELO server IP address equals this value.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     start : string option;
         (** Beginning of search date range.
 
 Example: [2022-06-25T14:30:00Z]. *)
-    subject : string option;
-        (** Match messages whose subject contains these keywords, in any order. *)
+    subject : string option option;
+        (** Match messages whose subject contains these keywords, in any order.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     submissions : bool option;
         (** Whether to search reclassification submissions instead of original messages. *)
   }
@@ -201,22 +230,22 @@ Example: [2022-06-25T14:30:00Z]. *)
 
   val make :
     ?action_log:bool ->
-    ?alert_id:string ->
-    ?delivery_status:Message_delivery_status.t ->
+    ?alert_id:string option ->
+    ?delivery_status:Message_delivery_status.t option ->
     ?detections_only:bool ->
-    ?domain:string ->
+    ?domain:string option ->
     ?end_:string ->
-    ?exact_subject:string ->
-    ?final_disposition:Disposition_label.t ->
-    ?message_action:Bulk_search_params_message_action.t ->
-    ?message_id:string ->
-    ?metric:string ->
-    ?query:string ->
-    ?recipient:string ->
-    ?sender:string ->
-    ?smtp_helo_ip:string ->
+    ?exact_subject:string option ->
+    ?final_disposition:Disposition_label.t option ->
+    ?message_action:Bulk_search_params_message_action.t option ->
+    ?message_id:string option ->
+    ?metric:string option ->
+    ?query:string option ->
+    ?recipient:string option ->
+    ?sender:string option ->
+    ?smtp_helo_ip:string option ->
     ?start:string ->
-    ?subject:string ->
+    ?subject:string option ->
     ?submissions:bool ->
     unit ->
     t
@@ -314,11 +343,16 @@ module Bulk_action_request : sig
   type t = {
     action : Bulk_action_request_action.t;
         (** The action the job performs on every message matching the search parameters. *)
-    comment : string option;  (** Optional note describing the job. *)
+    comment : string option option;
+        (** Optional note describing the job.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     destination : Mailbox_destination.t option;
         (** Required when action is 'MOVE'. *)
-    expected_disposition : Disposition_label.t option;
+    expected_disposition : Disposition_label.t option option;
         (** Nonfunctional field. End of life: December 1, 2026.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
 
 {b Deprecated.} *)
     search_params : Bulk_search_params.t;
@@ -329,9 +363,9 @@ module Bulk_action_request : sig
 
   val make :
     action:Bulk_action_request_action.t ->
-    ?comment:string ->
+    ?comment:string option ->
     ?destination:Mailbox_destination.t ->
-    ?expected_disposition:Disposition_label.t ->
+    ?expected_disposition:Disposition_label.t option ->
     search_params:Bulk_search_params.t ->
     unit ->
     t

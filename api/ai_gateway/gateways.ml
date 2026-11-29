@@ -939,24 +939,26 @@ module Create_body = struct
     cache_ttl : int option;
     collect_logs : bool;
     dlp : List_result_item_dlp.t option;
-    guardrails : List_result_item_guardrails.t option;
+    guardrails : List_result_item_guardrails.t option option;
     id : string;
     log_classification : bool option;
-    log_management : int option;
-    log_management_strategy : List_result_item_log_management_strategy.t option;
+    log_management : int option option;
+    log_management_strategy :
+      List_result_item_log_management_strategy.t option option;
     logpush : bool option;
-    logpush_public_key : string option;
+    logpush_public_key : string option option;
     multiprovider_enabled : bool option;
-    otel : List_result_item_otel_item.t list option;
+    otel : List_result_item_otel_item.t list option option;
     rate_limiting_interval : int option;
     rate_limiting_limit : int option;
-    rate_limiting_technique : List_result_item_rate_limiting_technique.t option;
-    retry_backoff : List_result_item_retry_backoff.t option;
-    retry_delay : int option;
-    retry_max_attempts : int option;
-    spend_limits : List_result_item_spend_limits.t option;
-    store_id : string option;
-    stripe : List_result_item_stripe.t option;
+    rate_limiting_technique :
+      List_result_item_rate_limiting_technique.t option option;
+    retry_backoff : List_result_item_retry_backoff.t option option;
+    retry_delay : int option option;
+    retry_max_attempts : int option option;
+    spend_limits : List_result_item_spend_limits.t option option;
+    store_id : string option option;
+    stripe : List_result_item_stripe.t option option;
     workers_ai_billing_mode : List_result_item_workers_ai_billing_mode.t option;
     zdr : bool option;
   }
@@ -1037,7 +1039,7 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dlp)
     |> Jsont.Object.mem "guardrails"
-         (Jsont.option List_result_item_guardrails.jsont)
+         (Cloudflare_runtime.nullable List_result_item_guardrails.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.guardrails)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -1045,24 +1047,27 @@ module Create_body = struct
     |> Jsont.Object.mem "log_classification" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_classification)
-    |> Jsont.Object.mem "log_management" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "log_management" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_management)
     |> Jsont.Object.mem "log_management_strategy"
-         (Jsont.option List_result_item_log_management_strategy.jsont)
+         (Cloudflare_runtime.nullable
+            List_result_item_log_management_strategy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_management_strategy)
     |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logpush)
-    |> Jsont.Object.mem "logpush_public_key" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "logpush_public_key"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logpush_public_key)
     |> Jsont.Object.mem "multiprovider_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.multiprovider_enabled)
     |> Jsont.Object.mem "otel"
-         (Jsont.option (Jsont.list List_result_item_otel_item.jsont))
+         (Cloudflare_runtime.nullable
+            (Jsont.list List_result_item_otel_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.otel)
     |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
@@ -1072,27 +1077,30 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.rate_limiting_limit)
     |> Jsont.Object.mem "rate_limiting_technique"
-         (Jsont.option List_result_item_rate_limiting_technique.jsont)
+         (Cloudflare_runtime.nullable
+            List_result_item_rate_limiting_technique.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rate_limiting_technique)
     |> Jsont.Object.mem "retry_backoff"
-         (Jsont.option List_result_item_retry_backoff.jsont)
+         (Cloudflare_runtime.nullable List_result_item_retry_backoff.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_backoff)
-    |> Jsont.Object.mem "retry_delay" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "retry_delay" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_delay)
-    |> Jsont.Object.mem "retry_max_attempts" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "retry_max_attempts"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_max_attempts)
     |> Jsont.Object.mem "spend_limits"
-         (Jsont.option List_result_item_spend_limits.jsont)
+         (Cloudflare_runtime.nullable List_result_item_spend_limits.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spend_limits)
-    |> Jsont.Object.mem "store_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "store_id" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.store_id)
-    |> Jsont.Object.mem "stripe" (Jsont.option List_result_item_stripe.jsont)
+    |> Jsont.Object.mem "stripe"
+         (Cloudflare_runtime.nullable List_result_item_stripe.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stripe)
     |> Jsont.Object.mem "workers_ai_billing_mode"
@@ -1422,23 +1430,25 @@ module Update_body = struct
     cache_ttl : int option;
     collect_logs : bool;
     dlp : List_result_item_dlp.t option;
-    guardrails : List_result_item_guardrails.t option;
+    guardrails : List_result_item_guardrails.t option option;
     log_classification : bool option;
-    log_management : int option;
-    log_management_strategy : List_result_item_log_management_strategy.t option;
+    log_management : int option option;
+    log_management_strategy :
+      List_result_item_log_management_strategy.t option option;
     logpush : bool option;
-    logpush_public_key : string option;
+    logpush_public_key : string option option;
     multiprovider_enabled : bool option;
-    otel : List_result_item_otel_item.t list option;
+    otel : List_result_item_otel_item.t list option option;
     rate_limiting_interval : int option;
     rate_limiting_limit : int option;
-    rate_limiting_technique : List_result_item_rate_limiting_technique.t option;
-    retry_backoff : List_result_item_retry_backoff.t option;
-    retry_delay : int option;
-    retry_max_attempts : int option;
-    spend_limits : List_result_item_spend_limits.t option;
-    store_id : string option;
-    stripe : List_result_item_stripe.t option;
+    rate_limiting_technique :
+      List_result_item_rate_limiting_technique.t option option;
+    retry_backoff : List_result_item_retry_backoff.t option option;
+    retry_delay : int option option;
+    retry_max_attempts : int option option;
+    spend_limits : List_result_item_spend_limits.t option option;
+    store_id : string option option;
+    stripe : List_result_item_stripe.t option option;
     workers_ai_billing_mode : Update_body_workers_ai_billing_mode.t option;
     zdr : bool option;
   }
@@ -1517,30 +1527,33 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dlp)
     |> Jsont.Object.mem "guardrails"
-         (Jsont.option List_result_item_guardrails.jsont)
+         (Cloudflare_runtime.nullable List_result_item_guardrails.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.guardrails)
     |> Jsont.Object.mem "log_classification" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_classification)
-    |> Jsont.Object.mem "log_management" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "log_management" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_management)
     |> Jsont.Object.mem "log_management_strategy"
-         (Jsont.option List_result_item_log_management_strategy.jsont)
+         (Cloudflare_runtime.nullable
+            List_result_item_log_management_strategy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_management_strategy)
     |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logpush)
-    |> Jsont.Object.mem "logpush_public_key" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "logpush_public_key"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logpush_public_key)
     |> Jsont.Object.mem "multiprovider_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.multiprovider_enabled)
     |> Jsont.Object.mem "otel"
-         (Jsont.option (Jsont.list List_result_item_otel_item.jsont))
+         (Cloudflare_runtime.nullable
+            (Jsont.list List_result_item_otel_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.otel)
     |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
@@ -1550,27 +1563,30 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.rate_limiting_limit)
     |> Jsont.Object.mem "rate_limiting_technique"
-         (Jsont.option List_result_item_rate_limiting_technique.jsont)
+         (Cloudflare_runtime.nullable
+            List_result_item_rate_limiting_technique.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rate_limiting_technique)
     |> Jsont.Object.mem "retry_backoff"
-         (Jsont.option List_result_item_retry_backoff.jsont)
+         (Cloudflare_runtime.nullable List_result_item_retry_backoff.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_backoff)
-    |> Jsont.Object.mem "retry_delay" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "retry_delay" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_delay)
-    |> Jsont.Object.mem "retry_max_attempts" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "retry_max_attempts"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_max_attempts)
     |> Jsont.Object.mem "spend_limits"
-         (Jsont.option List_result_item_spend_limits.jsont)
+         (Cloudflare_runtime.nullable List_result_item_spend_limits.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spend_limits)
-    |> Jsont.Object.mem "store_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "store_id" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.store_id)
-    |> Jsont.Object.mem "stripe" (Jsont.option List_result_item_stripe.jsont)
+    |> Jsont.Object.mem "stripe"
+         (Cloudflare_runtime.nullable List_result_item_stripe.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stripe)
     |> Jsont.Object.mem "workers_ai_billing_mode"

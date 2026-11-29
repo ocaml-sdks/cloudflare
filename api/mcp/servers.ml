@@ -643,7 +643,7 @@ module Create_body = struct
     auth_credentials : string option;
     auth_type : List_result_item_auth_type.t;
     client_secret : string option;
-    description : string option;
+    description : string option option;
     hostname : string;
     id : string;
     is_shared_oauth_callback_enabled : bool option;
@@ -689,7 +689,7 @@ module Create_body = struct
     |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -926,12 +926,13 @@ module Update_body = struct
   type t = {
     auth_credentials : string option;
     client_secret : string option;
-    description : string option;
+    description : string option option;
     is_shared_oauth_callback_enabled : bool option;
     name : string option;
     secure_web_gateway : bool option;
-    updated_prompts : List_result_item_updated_prompts_item.t list option;
-    updated_tools : List_result_item_updated_prompts_item.t list option;
+    updated_prompts :
+      List_result_item_updated_prompts_item.t list option option;
+    updated_tools : List_result_item_updated_prompts_item.t list option option;
   }
 
   let jsont =
@@ -962,7 +963,7 @@ module Update_body = struct
     |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "is_shared_oauth_callback_enabled"
@@ -976,11 +977,13 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secure_web_gateway)
     |> Jsont.Object.mem "updated_prompts"
-         (Jsont.option (Jsont.list List_result_item_updated_prompts_item.jsont))
+         (Cloudflare_runtime.nullable
+            (Jsont.list List_result_item_updated_prompts_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_prompts)
     |> Jsont.Object.mem "updated_tools"
-         (Jsont.option (Jsont.list List_result_item_updated_prompts_item.jsont))
+         (Cloudflare_runtime.nullable
+            (Jsont.list List_result_item_updated_prompts_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

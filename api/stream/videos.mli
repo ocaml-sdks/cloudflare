@@ -466,20 +466,24 @@ end
 (** Public details for the video including title, share link, channel link, and logo. *)
 module Video_update_public_details : sig
   type t = {
-    channel_link : string option;
-    logo : string option;
-    share_link : string option;
-    title : string option;
+    channel_link : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    logo : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    share_link : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    title : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?channel_link:string ->
-    ?logo:string ->
-    ?share_link:string ->
-    ?title:string ->
+    ?channel_link:string option ->
+    ?logo:string option ->
+    ?share_link:string option ->
+    ?title:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

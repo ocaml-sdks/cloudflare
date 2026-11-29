@@ -612,7 +612,7 @@ module Recording_config = struct
     live_streaming_config : Livestreaming_config.t option;
     max_seconds : float option;
     realtimekit_bucket_config : Realtimekit_bucket_config.t option;
-    storage_config : Storage_config.t option;
+    storage_config : Storage_config.t option option;
     video_config : Video_config.t option;
   }
 
@@ -653,7 +653,8 @@ module Recording_config = struct
          (Jsont.option Realtimekit_bucket_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.realtimekit_bucket_config)
-    |> Jsont.Object.mem "storage_config" (Jsont.option Storage_config.jsont)
+    |> Jsont.Object.mem "storage_config"
+         (Cloudflare_runtime.nullable Storage_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.storage_config)
     |> Jsont.Object.mem "video_config" (Jsont.option Video_config.jsont)
@@ -678,13 +679,13 @@ module Create_body = struct
   type t = {
     ai_config : Ai_config.t option;
     enable_sip : bool option;
-    live_stream_on_start : bool option;
+    live_stream_on_start : bool option option;
     persist_chat : bool option;
-    record_on_start : bool option;
+    record_on_start : bool option option;
     recording_config : Recording_config.t option;
     session_keep_alive_time_in_secs : float option;
     summarize_on_end : bool option;
-    title : string option;
+    title : string option option;
     transcribe_on_end : bool option;
   }
 
@@ -720,13 +721,15 @@ module Create_body = struct
     |> Jsont.Object.mem "enable_sip" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enable_sip)
-    |> Jsont.Object.mem "live_stream_on_start" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "live_stream_on_start"
+         (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.live_stream_on_start)
     |> Jsont.Object.mem "persist_chat" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.persist_chat)
-    |> Jsont.Object.mem "record_on_start" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "record_on_start"
+         (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.record_on_start)
     |> Jsont.Object.mem "recording_config" (Jsont.option Recording_config.jsont)
@@ -739,7 +742,7 @@ module Create_body = struct
     |> Jsont.Object.mem "summarize_on_end" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.summarize_on_end)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "title" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "transcribe_on_end" (Jsont.option Jsont.bool)

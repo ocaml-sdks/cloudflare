@@ -93,7 +93,7 @@ end
 module Format_Parquet = struct
   type t = {
     compression : Parquet_compression.t option;
-    row_group_bytes : int64 option;
+    row_group_bytes : int64 option option;
   }
 
   let jsont =
@@ -102,7 +102,8 @@ module Format_Parquet = struct
     |> Jsont.Object.mem "compression" (Jsont.option Parquet_compression.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.compression)
-    |> Jsont.Object.mem "row_group_bytes" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "row_group_bytes"
+         (Cloudflare_runtime.nullable Jsont.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.row_group_bytes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -275,7 +276,7 @@ and Source_field_rec : sig
     | Other of Jsont.json
 
   type t = {
-    metadata_key : string option;
+    metadata_key : string option option;
     name : string;
     required : bool option;
     sql_name : string option;
@@ -299,7 +300,7 @@ end = struct
     | Other of Jsont.json
 
   type t = {
-    metadata_key : string option;
+    metadata_key : string option option;
     name : string;
     required : bool option;
     sql_name : string option;
@@ -395,7 +396,8 @@ end = struct
        Jsont.Object.map ~kind:"Source_field"
          (fun metadata_key name required sql_name type_ ->
            { metadata_key; name; required; sql_name; type_ })
-       |> Jsont.Object.mem "metadata_key" (Jsont.option Jsont.string)
+       |> Jsont.Object.mem "metadata_key"
+            (Cloudflare_runtime.nullable Jsont.string)
             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
             ~enc:(fun (r : t) -> r.metadata_key)
        |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -467,7 +469,10 @@ module Source_field = struct
 end
 
 module Connection_schema = struct
-  type t = { fields : Source_field.t list option; inferred : bool option }
+  type t = {
+    fields : Source_field.t list option;
+    inferred : bool option option;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Connection_schema" (fun fields inferred ->
@@ -476,7 +481,7 @@ module Connection_schema = struct
          (Jsont.option (Jsont.list Source_field.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "inferred" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "inferred" (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.inferred)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

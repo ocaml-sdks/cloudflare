@@ -57,13 +57,13 @@ module Dual_stack_host = struct
 end
 
 module Resolver_network = struct
-  type t = { resolver_ips : string list option; tunnel_id : string }
+  type t = { resolver_ips : string list option option; tunnel_id : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Resolver_network" (fun resolver_ips tunnel_id ->
         { resolver_ips; tunnel_id })
     |> Jsont.Object.mem "resolver_ips"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resolver_ips)
     |> Jsont.Object.mem "tunnel_id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -139,8 +139,8 @@ end
 module Api_tls_settings = struct
   type t = {
     cert_verification_mode : string;
-    certificate_authority : string option;
-    client_certificate : string option;
+    certificate_authority : string option option;
+    client_certificate : string option option;
   }
 
   let jsont =
@@ -150,10 +150,12 @@ module Api_tls_settings = struct
     |> Jsont.Object.mem "cert_verification_mode"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.cert_verification_mode)
-    |> Jsont.Object.mem "certificate_authority" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "certificate_authority"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.certificate_authority)
-    |> Jsont.Object.mem "client_certificate" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "client_certificate"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_certificate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -179,11 +181,11 @@ module Http_service_config = struct
     host : Service_host.t;
     name : string;
     service_id : string option;
-    tls_settings : Api_tls_settings.t option;
+    tls_settings : Api_tls_settings.t option option;
     type_ : Service_type.t;
     updated_at : string option;
-    http_port : int option;
-    https_port : int option;
+    http_port : int option option;
+    https_port : int option option;
   }
 
   let jsont =
@@ -219,17 +221,18 @@ module Http_service_config = struct
     |> Jsont.Object.mem "service_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.service_id)
-    |> Jsont.Object.mem "tls_settings" (Jsont.option Api_tls_settings.jsont)
+    |> Jsont.Object.mem "tls_settings"
+         (Cloudflare_runtime.nullable Api_tls_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tls_settings)
     |> Jsont.Object.mem "type" Service_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "http_port" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "http_port" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.http_port)
-    |> Jsont.Object.mem "https_port" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "https_port" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.https_port)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -273,11 +276,11 @@ module Tcp_service_config = struct
     host : Service_host.t;
     name : string;
     service_id : string option;
-    tls_settings : Api_tls_settings.t option;
+    tls_settings : Api_tls_settings.t option option;
     type_ : Service_type.t;
     updated_at : string option;
-    app_protocol : Tcp_service_config_app_protocol.t option;
-    tcp_port : int option;
+    app_protocol : Tcp_service_config_app_protocol.t option option;
+    tcp_port : int option option;
   }
 
   let jsont =
@@ -313,7 +316,8 @@ module Tcp_service_config = struct
     |> Jsont.Object.mem "service_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.service_id)
-    |> Jsont.Object.mem "tls_settings" (Jsont.option Api_tls_settings.jsont)
+    |> Jsont.Object.mem "tls_settings"
+         (Cloudflare_runtime.nullable Api_tls_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tls_settings)
     |> Jsont.Object.mem "type" Service_type.jsont ~enc:(fun (r : t) -> r.type_)
@@ -321,10 +325,10 @@ module Tcp_service_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "app_protocol"
-         (Jsont.option Tcp_service_config_app_protocol.jsont)
+         (Cloudflare_runtime.nullable Tcp_service_config_app_protocol.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_protocol)
-    |> Jsont.Object.mem "tcp_port" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "tcp_port" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tcp_port)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

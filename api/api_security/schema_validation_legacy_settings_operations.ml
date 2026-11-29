@@ -23,14 +23,16 @@ module Old_operation_mitigation_action = struct
 end
 
 module Old_operation_schema_validation_settings_multiple_request_entry = struct
-  type t = { mitigation_action : Old_operation_mitigation_action.t option }
+  type t = {
+    mitigation_action : Old_operation_mitigation_action.t option option;
+  }
 
   let jsont =
     Jsont.Object.map
       ~kind:"Old_operation_schema_validation_settings_multiple_request_entry"
       (fun mitigation_action -> { mitigation_action })
     |> Jsont.Object.mem "mitigation_action"
-         (Jsont.option Old_operation_mitigation_action.jsont)
+         (Cloudflare_runtime.nullable Old_operation_mitigation_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -62,14 +64,16 @@ module Old_operation_schema_validation_settings = struct
 end
 
 module Old_operation_schema_validation_settings_modify_request = struct
-  type t = { mitigation_action : Old_operation_mitigation_action.t option }
+  type t = {
+    mitigation_action : Old_operation_mitigation_action.t option option;
+  }
 
   let jsont =
     Jsont.Object.map
       ~kind:"Old_operation_schema_validation_settings_modify_request"
       (fun mitigation_action -> { mitigation_action })
     |> Jsont.Object.mem "mitigation_action"
-         (Jsont.option Old_operation_mitigation_action.jsont)
+         (Cloudflare_runtime.nullable Old_operation_mitigation_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

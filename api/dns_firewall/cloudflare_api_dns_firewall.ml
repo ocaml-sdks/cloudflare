@@ -132,14 +132,14 @@ end
 
 module Dns_firewall_cluster_post = struct
   type t = {
-    attack_mitigation : Attack_mitigation.t option;
+    attack_mitigation : Attack_mitigation.t option option;
     deprecate_any_requests : bool option;
     ecs_fallback : bool option;
     maximum_cache_ttl : float option;
     minimum_cache_ttl : float option;
     name : string;
-    negative_cache_ttl : float option;
-    ratelimit : float option;
+    negative_cache_ttl : float option option;
+    ratelimit : float option option;
     retries : float option;
     upstream_ips : string list;
     dns_firewall_ip_count : int option;
@@ -174,7 +174,7 @@ module Dns_firewall_cluster_post = struct
           dns_firewall_ip_count;
         })
     |> Jsont.Object.mem "attack_mitigation"
-         (Jsont.option Attack_mitigation.jsont)
+         (Cloudflare_runtime.nullable Attack_mitigation.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attack_mitigation)
     |> Jsont.Object.mem "deprecate_any_requests" (Jsont.option Jsont.bool)
@@ -191,10 +191,11 @@ module Dns_firewall_cluster_post = struct
          ~enc:(fun (r : t) -> r.minimum_cache_ttl)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "negative_cache_ttl" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "negative_cache_ttl"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.negative_cache_ttl)
-    |> Jsont.Object.mem "ratelimit" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "ratelimit" (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ratelimit)
     |> Jsont.Object.mem "retries" (Jsont.option Jsont.number)
@@ -229,14 +230,14 @@ end
 
 module Dns_firewall_cluster_patch = struct
   type t = {
-    attack_mitigation : Attack_mitigation.t option;
+    attack_mitigation : Attack_mitigation.t option option;
     deprecate_any_requests : bool option;
     ecs_fallback : bool option;
     maximum_cache_ttl : float option;
     minimum_cache_ttl : float option;
     name : string option;
-    negative_cache_ttl : float option;
-    ratelimit : float option;
+    negative_cache_ttl : float option option;
+    ratelimit : float option option;
     retries : float option;
     upstream_ips : string list option;
   }
@@ -268,7 +269,7 @@ module Dns_firewall_cluster_patch = struct
           upstream_ips;
         })
     |> Jsont.Object.mem "attack_mitigation"
-         (Jsont.option Attack_mitigation.jsont)
+         (Cloudflare_runtime.nullable Attack_mitigation.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attack_mitigation)
     |> Jsont.Object.mem "deprecate_any_requests" (Jsont.option Jsont.bool)
@@ -286,10 +287,11 @@ module Dns_firewall_cluster_patch = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "negative_cache_ttl" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "negative_cache_ttl"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.negative_cache_ttl)
-    |> Jsont.Object.mem "ratelimit" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "ratelimit" (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ratelimit)
     |> Jsont.Object.mem "retries" (Jsont.option Jsont.number)

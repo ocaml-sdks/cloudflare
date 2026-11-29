@@ -11,7 +11,7 @@ module Create_body = struct
     emerging_min_current_count : int option;
     established_min_absolute_delta : int option;
     established_min_prior_count : int option;
-    established_min_relative_delta : float option;
+    established_min_relative_delta : float option option;
     window_days : int option;
   }
 
@@ -63,7 +63,7 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.established_min_prior_count)
     |> Jsont.Object.mem "established_min_relative_delta"
-         (Jsont.option Jsont.number)
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.established_min_relative_delta)
     |> Jsont.Object.mem "window_days" (Jsont.option Jsont.int)

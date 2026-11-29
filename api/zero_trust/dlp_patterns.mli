@@ -11,19 +11,21 @@
 (** Request body of {!val-validate}. *)
 module Regex_validation_query : sig
   type t = {
-    max_match_bytes : int option;
+    max_match_bytes : int option option;
         (** Maximum number of bytes that the regular expression can match.
 
 If this is [null] then there is no limit on the length. Patterns can use [*] and [+]. Otherwise repeats should use a range [{m,n}] to restrict patterns to the length. If this field is missing, then a default length limit is used.
 
-Note that the length is specified in bytes. Since regular expressions use UTF-8 the pattern [.] can match up to 4 bytes. Hence [.{1,256}] has a maximum length of 1024 bytes. *)
+Note that the length is specified in bytes. Since regular expressions use UTF-8 the pattern [.] can match up to 4 bytes. Hence [.{1,256}] has a maximum length of 1024 bytes.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     regex : string;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?max_match_bytes:int -> regex:string -> unit -> t
+  val make : ?max_match_bytes:int option -> regex:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

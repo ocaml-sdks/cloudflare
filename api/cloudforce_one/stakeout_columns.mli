@@ -30,7 +30,8 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    default : Jsont.json option;
+    default : Jsont.json option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string;
     required : bool option;
     type_ : Create_body_type.t;
@@ -40,7 +41,7 @@ module Create_body : sig
   (** JSON codec. *)
 
   val make :
-    ?default:Jsont.json ->
+    ?default:Jsont.json option ->
     name:string ->
     ?required:bool ->
     type_:Create_body_type.t ->

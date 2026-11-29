@@ -43,19 +43,19 @@ end
 
 module Selector = struct
   type t = {
-    exclude : Selector_exclude.t list option;
-    include_ : Selector_include.t list option;
+    exclude : Selector_exclude.t list option option;
+    include_ : Selector_include.t list option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Selector" (fun exclude include_ ->
         { exclude; include_ })
     |> Jsont.Object.mem "exclude"
-         (Jsont.option (Jsont.list Selector_exclude.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Selector_exclude.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exclude)
     |> Jsont.Object.mem "include"
-         (Jsont.option (Jsont.list Selector_include.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Selector_include.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

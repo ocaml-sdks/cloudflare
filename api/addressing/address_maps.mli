@@ -95,14 +95,18 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    description : string option;
+    description : string option option;
         (** An optional description field which may be used to describe the types of IPs or zones on the map.
 
-Example: [My Ecommerce zones]. *)
-    enabled : bool option;
+Example: [My Ecommerce zones].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    enabled : bool option option;
         (** Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled.
 
-Example: [true]. *)
+Example: [true].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ips : string list option; [@ocaml.doc "Example: [[\"192.0.2.1\"]]."]
     memberships : Address_maps_membership_request.t list option;
         [@ocaml.doc
@@ -116,8 +120,8 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
-    ?enabled:bool ->
+    ?description:string option ->
+    ?enabled:bool option ->
     ?ips:string list ->
     ?memberships:Address_maps_membership_request.t list ->
     unit ->
@@ -231,25 +235,35 @@ module Get_result = Create_result
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
   type t = {
-    default_sni : string option;
+    default_sni : string option option;
         (** If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Cloudflare receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account.
 
-Example: [*.example.com]. *)
-    description : string option;
+Example: [*.example.com].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    description : string option option;
         (** An optional description field which may be used to describe the types of IPs or zones on the map.
 
-Example: [My Ecommerce zones]. *)
-    enabled : bool option;
+Example: [My Ecommerce zones].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    enabled : bool option option;
         (** Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled.
 
-Example: [true]. *)
+Example: [true].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?default_sni:string -> ?description:string -> ?enabled:bool -> unit -> t
+    ?default_sni:string option ->
+    ?description:string option ->
+    ?enabled:bool option ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

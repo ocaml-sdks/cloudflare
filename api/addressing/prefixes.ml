@@ -214,7 +214,7 @@ module Create_body = struct
     cidr : string;
     delegate_loa_creation : bool option;
     description : string option;
-    loa_document_id : string option;
+    loa_document_id : string option option;
   }
 
   let jsont =
@@ -231,7 +231,8 @@ module Create_body = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "loa_document_id" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "loa_document_id"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.loa_document_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

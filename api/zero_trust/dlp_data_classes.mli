@@ -53,7 +53,8 @@ end
 module New_data_class : sig
   type t = {
     data_tags : string list;
-    description : string option;
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     expression : string;
     name : string;
     sensitivity_levels : Sensitivity_level_ref.t list;
@@ -64,7 +65,7 @@ module New_data_class : sig
 
   val make :
     data_tags:string list ->
-    ?description:string ->
+    ?description:string option ->
     expression:string ->
     name:string ->
     sensitivity_levels:Sensitivity_level_ref.t list ->
@@ -76,22 +77,27 @@ end
 (** Request body of {!val-update}. *)
 module Data_class_update : sig
   type t = {
-    data_tags : string list option;
-    description : string option;
-    expression : string option;
-    name : string option;
-    sensitivity_levels : Sensitivity_level_ref.t list option;
+    data_tags : string list option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    description : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    expression : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    sensitivity_levels : Sensitivity_level_ref.t list option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?data_tags:string list ->
-    ?description:string ->
-    ?expression:string ->
-    ?name:string ->
-    ?sensitivity_levels:Sensitivity_level_ref.t list ->
+    ?data_tags:string list option ->
+    ?description:string option ->
+    ?expression:string option ->
+    ?name:string option ->
+    ?sensitivity_levels:Sensitivity_level_ref.t list option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

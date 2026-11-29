@@ -131,35 +131,47 @@ end
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
   type t = {
-    country : string option;
+    country : string option option;
         (** The country in which the user lives.
 
-Example: [US]. *)
-    first_name : string option;  (** User's first name
+Example: [US].
 
-Example: [John]. *)
-    last_name : string option;  (** User's last name
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    first_name : string option option;
+        (** User's first name
 
-Example: [Appleseed]. *)
-    telephone : string option;
+Example: [John].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    last_name : string option option;
+        (** User's last name
+
+Example: [Appleseed].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    telephone : string option option;
         (** User's telephone number
 
-Example: [+1 123-123-1234]. *)
-    zipcode : string option;
+Example: [+1 123-123-1234].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    zipcode : string option option;
         (** The zipcode or postal code where the user lives.
 
-Example: [12345]. *)
+Example: [12345].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?country:string ->
-    ?first_name:string ->
-    ?last_name:string ->
-    ?telephone:string ->
-    ?zipcode:string ->
+    ?country:string option ->
+    ?first_name:string option ->
+    ?last_name:string option ->
+    ?telephone:string option ->
+    ?zipcode:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

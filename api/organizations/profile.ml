@@ -57,11 +57,11 @@ end
 
 module Modify_profile_request = struct
   type t = {
-    business_address : string option;
-    business_email : string option;
-    business_name : string option;
-    business_phone : string option;
-    external_metadata : string option;
+    business_address : string option option;
+    business_email : string option option;
+    business_name : string option option;
+    business_phone : string option option;
+    external_metadata : string option option;
   }
 
   let jsont =
@@ -80,19 +80,24 @@ module Modify_profile_request = struct
           business_phone;
           external_metadata;
         })
-    |> Jsont.Object.mem "business_address" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "business_address"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.business_address)
-    |> Jsont.Object.mem "business_email" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "business_email"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.business_email)
-    |> Jsont.Object.mem "business_name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "business_name"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.business_name)
-    |> Jsont.Object.mem "business_phone" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "business_phone"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.business_phone)
-    |> Jsont.Object.mem "external_metadata" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "external_metadata"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.external_metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

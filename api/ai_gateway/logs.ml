@@ -653,24 +653,24 @@ end
 
 module Update_body = struct
   type t = {
-    feedback : float option;
+    feedback : float option option;
     metadata :
-      Update_body_metadata_value.t Cloudflare_runtime.String_map.t option;
-    score : float option;
+      Update_body_metadata_value.t Cloudflare_runtime.String_map.t option option;
+    score : float option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_body" (fun feedback metadata score ->
         { feedback; metadata; score })
-    |> Jsont.Object.mem "feedback" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "feedback" (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.feedback)
     |> Jsont.Object.mem "metadata"
-         (Jsont.option
+         (Cloudflare_runtime.nullable
             (Jsont.Object.as_string_map Update_body_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "score" (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

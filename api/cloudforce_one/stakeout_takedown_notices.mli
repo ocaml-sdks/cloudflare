@@ -259,9 +259,12 @@ module Get_response = Create_response
 module Update_body : sig
   type t = {
     domain : string option;
-    match_id : int option;
-    match_type : List_response_notices_item_match_type.t option;
-    query_id : int option;
+    match_id : int option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    match_type : List_response_notices_item_match_type.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    query_id : int option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     status : List_response_notices_item_status.t option;
   }
 
@@ -270,9 +273,9 @@ module Update_body : sig
 
   val make :
     ?domain:string ->
-    ?match_id:int ->
-    ?match_type:List_response_notices_item_match_type.t ->
-    ?query_id:int ->
+    ?match_id:int option ->
+    ?match_type:List_response_notices_item_match_type.t option ->
+    ?query_id:int option ->
     ?status:List_response_notices_item_status.t ->
     unit ->
     t

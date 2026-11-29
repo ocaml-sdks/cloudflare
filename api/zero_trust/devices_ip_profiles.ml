@@ -78,7 +78,7 @@ end
 
 module Ip_profile_create_request = struct
   type t = {
-    description : string option;
+    description : string option option;
     enabled : bool option;
     match_ : string;
     name : string;
@@ -90,7 +90,7 @@ module Ip_profile_create_request = struct
     Jsont.Object.map ~kind:"Ip_profile_create_request"
       (fun description enabled match_ name precedence subnet_id ->
         { description; enabled; match_; name; precedence; subnet_id })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)

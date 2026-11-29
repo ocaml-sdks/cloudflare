@@ -124,14 +124,18 @@ end
 (** Request body of {!val-create}. *)
 module Query_event : sig
   type t = {
-    custom_page_html : string option;
-        (** If set, the event will override the waiting room's [custom_page_html] property while it is active. If null, the event will inherit it. *)
+    custom_page_html : string option option;
+        (** If set, the event will override the waiting room's [custom_page_html] property while it is active. If null, the event will inherit it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     description : string option;
         (** A note that you can use to add more details about the event.
 
 Example: [Production event - DO NOT MODIFY]. *)
-    disable_session_renewal : bool option;
-        (** If set, the event will override the waiting room's [disable_session_renewal] property while it is active. If null, the event will inherit it. *)
+    disable_session_renewal : bool option option;
+        (** If set, the event will override the waiting room's [disable_session_renewal] property while it is active. If null, the event will inherit it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     event_end_time : string;
         (** An ISO 8601 timestamp that marks the end of the event.
 
@@ -144,49 +148,63 @@ Example: [2021-09-28T15:30:00Z]. *)
         (** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed.
 
 Example: [production_webinar_event]. *)
-    new_users_per_minute : int64 option;
-        (** If set, the event will override the waiting room's [new_users_per_minute] property while it is active. If null, the event will inherit it. This can only be set if the event's [total_active_users] property is also set. *)
-    prequeue_start_time : string option;
+    new_users_per_minute : int64 option option;
+        (** If set, the event will override the waiting room's [new_users_per_minute] property while it is active. If null, the event will inherit it. This can only be set if the event's [total_active_users] property is also set.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    prequeue_start_time : string option option;
         (** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before [event_start_time].
 
-Example: [2021-09-28T15:00:00Z]. *)
-    queueing_method : string option;
+Example: [2021-09-28T15:00:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    queueing_method : string option option;
         (** If set, the event will override the waiting room's [queueing_method] property while it is active. If null, the event will inherit it.
 
-Example: [random]. *)
-    session_duration : int option;
-        (** If set, the event will override the waiting room's [session_duration] property while it is active. If null, the event will inherit it. *)
+Example: [random].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    session_duration : int option option;
+        (** If set, the event will override the waiting room's [session_duration] property while it is active. If null, the event will inherit it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     shuffle_at_event_start : bool option;
         (** If enabled, users in the prequeue will be shuffled randomly at the [event_start_time]. Requires that [prequeue_start_time] is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the [queueing_method] during the event respects ordering such as {b fifo}, or else the shuffling may be unnecessary. *)
     suspended : bool option;
         (** Suspends or allows an event. If set to [true], the event is ignored and traffic will be handled based on the waiting room configuration. *)
-    total_active_users : int64 option;
-        (** If set, the event will override the waiting room's [total_active_users] property while it is active. If null, the event will inherit it. This can only be set if the event's [new_users_per_minute] property is also set. *)
-    turnstile_action : Event_turnstile_action.t option;
-        (** If set, the event will override the waiting room's [turnstile_action] property while it is active. If null, the event will inherit it. *)
-    turnstile_mode : Event_turnstile_mode.t option;
-        (** If set, the event will override the waiting room's [turnstile_mode] property while it is active. If null, the event will inherit it. *)
+    total_active_users : int64 option option;
+        (** If set, the event will override the waiting room's [total_active_users] property while it is active. If null, the event will inherit it. This can only be set if the event's [new_users_per_minute] property is also set.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    turnstile_action : Event_turnstile_action.t option option;
+        (** If set, the event will override the waiting room's [turnstile_action] property while it is active. If null, the event will inherit it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    turnstile_mode : Event_turnstile_mode.t option option;
+        (** If set, the event will override the waiting room's [turnstile_mode] property while it is active. If null, the event will inherit it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?custom_page_html:string ->
+    ?custom_page_html:string option ->
     ?description:string ->
-    ?disable_session_renewal:bool ->
+    ?disable_session_renewal:bool option ->
     event_end_time:string ->
     event_start_time:string ->
     name:string ->
-    ?new_users_per_minute:int64 ->
-    ?prequeue_start_time:string ->
-    ?queueing_method:string ->
-    ?session_duration:int ->
+    ?new_users_per_minute:int64 option ->
+    ?prequeue_start_time:string option ->
+    ?queueing_method:string option ->
+    ?session_duration:int option ->
     ?shuffle_at_event_start:bool ->
     ?suspended:bool ->
-    ?total_active_users:int64 ->
-    ?turnstile_action:Event_turnstile_action.t ->
-    ?turnstile_mode:Event_turnstile_mode.t ->
+    ?total_active_users:int64 option ->
+    ?turnstile_action:Event_turnstile_action.t option ->
+    ?turnstile_mode:Event_turnstile_mode.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

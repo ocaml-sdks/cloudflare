@@ -534,7 +534,7 @@ end
 
 module New_entry = struct
   type t = {
-    description : string option;
+    description : string option option;
     enabled : bool;
     name : string;
     pattern : Pattern.t;
@@ -546,7 +546,7 @@ module New_entry = struct
     Jsont.Object.map ~kind:"New_entry"
       (fun description enabled name pattern profile_id validator_ids ->
         { description; enabled; name; pattern; profile_id; validator_ids })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
@@ -1035,7 +1035,7 @@ end
 
 module Entry_update_Custom = struct
   type t = {
-    description : string option;
+    description : string option option;
     name : string;
     pattern : Pattern.t;
     validator_ids : string list option;
@@ -1045,7 +1045,7 @@ module Entry_update_Custom = struct
     Jsont.Object.map ~kind:"Entry_update_Custom"
       (fun description name pattern validator_ids ->
         { description; name; pattern; validator_ids })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

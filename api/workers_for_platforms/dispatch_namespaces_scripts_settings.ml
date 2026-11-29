@@ -2138,7 +2138,7 @@ end
 module Observability_2_agents = struct
   type t = {
     enabled : bool option;
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
     persist : bool option;
   }
 
@@ -2149,7 +2149,8 @@ module Observability_2_agents = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "head_sampling_rate"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
@@ -2178,7 +2179,7 @@ module Observability_2_logs = struct
   type t = {
     destinations : string list option;
     enabled : bool;
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
     invocation_logs : bool;
     persist : bool option;
   }
@@ -2193,7 +2194,8 @@ module Observability_2_logs = struct
          ~enc:(fun (r : t) -> r.destinations)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "head_sampling_rate"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "invocation_logs"
@@ -2231,9 +2233,10 @@ module Observability_2_traces = struct
   type t = {
     destinations : string list option;
     enabled : bool option;
-    head_sampling_rate : float option;
+    head_sampling_rate : float option option;
     persist : bool option;
-    propagation_policy : Observability_2_traces_propagation_policy.t option;
+    propagation_policy :
+      Observability_2_traces_propagation_policy.t option option;
   }
 
   let jsont =
@@ -2253,14 +2256,16 @@ module Observability_2_traces = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "head_sampling_rate"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.persist)
     |> Jsont.Object.mem "propagation_policy"
-         (Jsont.option Observability_2_traces_propagation_policy.jsont)
+         (Cloudflare_runtime.nullable
+            Observability_2_traces_propagation_policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.propagation_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2272,13 +2277,13 @@ end
 
 module Observability_2 = struct
   type t = {
-    agents : Observability_2_agents.t option;
+    agents : Observability_2_agents.t option option;
     enabled : bool;
-    head_sampling_rate : float option;
-    issues : Observability_2_issues.t option;
-    logs : Observability_2_logs.t option;
+    head_sampling_rate : float option option;
+    issues : Observability_2_issues.t option option;
+    logs : Observability_2_logs.t option option;
     redact_query_string : bool option;
-    traces : Observability_2_traces.t option;
+    traces : Observability_2_traces.t option option;
   }
 
   let jsont =
@@ -2301,24 +2306,29 @@ module Observability_2 = struct
           redact_query_string;
           traces;
         })
-    |> Jsont.Object.mem "agents" (Jsont.option Observability_2_agents.jsont)
+    |> Jsont.Object.mem "agents"
+         (Cloudflare_runtime.nullable Observability_2_agents.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "head_sampling_rate"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
-    |> Jsont.Object.mem "issues" (Jsont.option Observability_2_issues.jsont)
+    |> Jsont.Object.mem "issues"
+         (Cloudflare_runtime.nullable Observability_2_issues.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issues)
-    |> Jsont.Object.mem "logs" (Jsont.option Observability_2_logs.jsont)
+    |> Jsont.Object.mem "logs"
+         (Cloudflare_runtime.nullable Observability_2_logs.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logs)
     |> Jsont.Object.mem "redact_query_string" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.redact_query_string)
-    |> Jsont.Object.mem "traces" (Jsont.option Observability_2_traces.jsont)
+    |> Jsont.Object.mem "traces"
+         (Cloudflare_runtime.nullable Observability_2_traces.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

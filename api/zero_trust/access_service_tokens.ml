@@ -237,7 +237,7 @@ module Create_body = struct
     enabled : bool option;
     name : string;
     previous_client_secret_expires_at : string option;
-    tags : string Cloudflare_runtime.String_map.t option;
+    tags : string Cloudflare_runtime.String_map.t option option;
   }
 
   let jsont =
@@ -274,7 +274,7 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.previous_client_secret_expires_at)
     |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -300,7 +300,7 @@ module Update_body = struct
     enabled : bool option;
     name : string option;
     previous_client_secret_expires_at : string option;
-    tags : string Cloudflare_runtime.String_map.t option;
+    tags : string Cloudflare_runtime.String_map.t option option;
   }
 
   let jsont =
@@ -338,7 +338,7 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.previous_client_secret_expires_at)
     |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
+         (Cloudflare_runtime.nullable (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

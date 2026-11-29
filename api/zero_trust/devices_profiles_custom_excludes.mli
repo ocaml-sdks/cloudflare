@@ -66,26 +66,30 @@ module Exclude_split_tunnel_with_address_request : sig
         (** The address in CIDR format to exclude from the tunnel. If [address] is present, [host] must not be present.
 
 Example: [192.0.2.0/24]. *)
-    description : string option;
+    description : string option option;
         (** A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
 
-Example: [Exclude testing domains from the tunnel]. *)
+Example: [Exclude testing domains from the tunnel].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : address:string -> ?description:string -> unit -> t
+  val make : address:string -> ?description:string option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_request.t}. *)
 module Exclude_split_tunnel_with_host_request : sig
   type t = {
-    description : string option;
+    description : string option option;
         (** A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
 
-Example: [Exclude testing domains from the tunnel]. *)
+Example: [Exclude testing domains from the tunnel].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     host : string;
         (** The domain name to exclude from the tunnel. If [host] is present, [address] must not be present.
 
@@ -95,7 +99,7 @@ Example: [*.example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string -> host:string -> unit -> t
+  val make : ?description:string option -> host:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

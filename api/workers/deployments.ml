@@ -38,12 +38,12 @@ module Deployment_code_update_strategy_1 = struct
 end
 
 module Deployment_code_update_strategy_with_max_delay = struct
-  type t = { max_delay : float option; mode : string }
+  type t = { max_delay : float option option; mode : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Deployment_code_update_strategy_with_max_delay"
       (fun max_delay mode -> { max_delay; mode })
-    |> Jsont.Object.mem "max_delay" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "max_delay" (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_delay)
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)

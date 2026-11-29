@@ -73,10 +73,12 @@ end
 (** Request body of {!val-create}. *)
 module Ip_profile_create_request : sig
   type t = {
-    description : string option;
+    description : string option option;
         (** An optional description of the Device IP profile.
 
-Example: [example comment]. *)
+Example: [example comment].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     enabled : bool option;
         (** Whether the Device IP profile will be applied to matching devices.
 
@@ -106,7 +108,7 @@ Example: [b70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
+    ?description:string option ->
     ?enabled:bool ->
     match_:string ->
     name:string ->

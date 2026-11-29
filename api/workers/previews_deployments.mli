@@ -123,10 +123,12 @@ end
 (** Configuration for assets within a Worker. *)
 module Assets_config : sig
   type t = {
-    base_path : string option;
+    base_path : string option option;
         (** The public URL path prefix under which assets are served. A null request value resets it to [/]; responses represent the root as [/]. All versions in a gradual deployment must use the same canonical value. To change it, first deploy the version containing the change at 100%.
 
-Example: [/docs/]. *)
+Example: [/docs/].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     html_handling : Assets_config_html_handling.t option;
         (** Determines the redirects and rewrites of requests for HTML content.
 
@@ -142,7 +144,7 @@ Example: [404-page]. *)
   (** JSON codec. *)
 
   val make :
-    ?base_path:string ->
+    ?base_path:string option ->
     ?html_handling:Assets_config_html_handling.t ->
     ?not_found_handling:Assets_config_not_found_handling.t ->
     ?run_worker_first:Assets_config_run_worker_first.t ->

@@ -35,12 +35,12 @@ module Data_tag = struct
 end
 
 module New_data_tag = struct
-  type t = { description : string option; name : string }
+  type t = { description : string option option; name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"New_data_tag" (fun description name ->
         { description; name })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -51,15 +51,15 @@ module New_data_tag = struct
 end
 
 module Data_tag_update = struct
-  type t = { description : string option; name : string option }
+  type t = { description : string option option; name : string option option }
 
   let jsont =
     Jsont.Object.map ~kind:"Data_tag_update" (fun description name ->
         { description; name })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

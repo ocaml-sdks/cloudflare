@@ -72,7 +72,7 @@ module Payload_log_setting_update_legacy : sig
 {- [partial]: Only partial payload content is masked.}
 {- [clear]: No masking is applied to the payload content.}
 {- [default]: DLP uses its default masking behavior.}} *)
-    public_key : string option;
+    public_key : string option option;
         (** Base64-encoded public key for encrypting payload logs.
 
 {ul
@@ -87,7 +87,9 @@ For customers with configurable payload masking feature rolled out:
 For all other customers:
 
 {ul
-{- If the field is missing, the existing setting will be cleared.}} *)
+{- If the field is missing, the existing setting will be cleared.}}
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -95,7 +97,7 @@ For all other customers:
 
   val make :
     ?masking_level:Payload_log_masking_level.t ->
-    ?public_key:string ->
+    ?public_key:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

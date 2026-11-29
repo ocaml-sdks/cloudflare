@@ -63,19 +63,21 @@ module Http_config : sig
         (** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy.
 
 Example: [success]. *)
-    expected_codes : string list option;
+    expected_codes : string list option option;
         [@ocaml.doc
           "The expected HTTP response codes (e.g. \"200\") or code ranges \
            (e.g. \"2xx\" for all codes starting with 2) of the health check.\n\n\
-           Example: [[\"2xx\",\"302\"]]."]
+           Example: [[\"2xx\",\"302\"]].\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
     follow_redirects : bool option;
         (** Follow redirects if the origin returns a 3xx status code. *)
-    header : string list Cloudflare_runtime.String_map.t option;
+    header : string list Cloudflare_runtime.String_map.t option option;
         [@ocaml.doc
           "The HTTP request headers to send in the health check. It is \
            recommended you set a Host header by default. The User-Agent header \
            cannot be overridden.\n\n\
-           Example: [{\"Host\":[\"example.com\"],\"X-App-ID\":[\"abc123\"]}]."]
+           Example: [{\"Host\":[\"example.com\"],\"X-App-ID\":[\"abc123\"]}].\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
     method_ : Http_config_method.t option;
         (** The HTTP method to use for the health check. *)
     path : string option;
@@ -92,9 +94,9 @@ Example: [/health]. *)
   val make :
     ?allow_insecure:bool ->
     ?expected_body:string ->
-    ?expected_codes:string list ->
+    ?expected_codes:string list option ->
     ?follow_redirects:bool ->
-    ?header:string list Cloudflare_runtime.String_map.t ->
+    ?header:string list Cloudflare_runtime.String_map.t option ->
     ?method_:Http_config_method.t ->
     ?path:string ->
     ?port:int ->
@@ -228,11 +230,12 @@ module Query_healthcheck : sig
         (** The hostname or IP address of the origin server to run health checks on.
 
 Example: [www.example.com]. *)
-    check_regions : Check_regions_item.t list option;
+    check_regions : Check_regions_item.t list option option;
         [@ocaml.doc
           "A list of regions from which to run health checks. Null means \
            Cloudflare will pick a default region.\n\n\
-           Example: [[\"WEU\",\"ENAM\"]]."]
+           Example: [[\"WEU\",\"ENAM\"]].\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
     consecutive_fails : int option;
         (** The number of consecutive fails required from a health check before changing the health to unhealthy. *)
     consecutive_successes : int option;
@@ -241,8 +244,10 @@ Example: [www.example.com]. *)
         (** A human-readable description of the health check.
 
 Example: [Health check for www.example.com]. *)
-    http_config : Http_config.t option;
-        (** Parameters specific to an HTTP or HTTPS health check. *)
+    http_config : Http_config.t option option;
+        (** Parameters specific to an HTTP or HTTPS health check.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     interval : int option;
         (** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. *)
     name : string;
@@ -253,8 +258,10 @@ Example: [server-1]. *)
         (** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. *)
     suspended : bool option;
         (** If suspended, no health checks are sent to the origin. *)
-    tcp_config : Tcp_config.t option;
-        (** Parameters specific to TCP health check. *)
+    tcp_config : Tcp_config.t option option;
+        (** Parameters specific to TCP health check.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     timeout : int option;
         (** The timeout (in seconds) before marking the health check as failed. *)
     type_ : string option;
@@ -268,16 +275,16 @@ Example: [HTTPS]. *)
 
   val make :
     address:string ->
-    ?check_regions:Check_regions_item.t list ->
+    ?check_regions:Check_regions_item.t list option ->
     ?consecutive_fails:int ->
     ?consecutive_successes:int ->
     ?description:string ->
-    ?http_config:Http_config.t ->
+    ?http_config:Http_config.t option ->
     ?interval:int ->
     name:string ->
     ?retries:int ->
     ?suspended:bool ->
-    ?tcp_config:Tcp_config.t ->
+    ?tcp_config:Tcp_config.t option ->
     ?timeout:int ->
     ?type_:string ->
     unit ->

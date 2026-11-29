@@ -57,7 +57,7 @@ let () =
   print_endline "== encode a request body (create)";
   let body : Dns_record_post.t =
     {
-      comment = Some "Mail"; name = Some "example.com"; proxied = None; tags = None; ttl = Some 3600.;
+      comment = Some (Some "Mail"); name = Some "example.com"; proxied = None; tags = None; ttl = Some 3600.;
       type_ = MX { settings = None; content = Some "mx.example.com"; priority = Some 10. };
     }
   in

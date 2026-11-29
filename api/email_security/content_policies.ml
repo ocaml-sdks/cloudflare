@@ -133,11 +133,11 @@ module Create_content_policy = struct
   type t = {
     created_at : string option;
     enabled : bool option;
-    expires_at : string option;
+    expires_at : string option option;
     id : string option;
     modified_at : string option;
     name : string option;
-    notes : string option;
+    notes : string option option;
     pattern : string option;
     targets : Content_policy_target.t list option;
   }
@@ -172,7 +172,7 @@ module Create_content_policy = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -184,7 +184,7 @@ module Create_content_policy = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "notes" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "notes" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notes)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
@@ -227,11 +227,11 @@ module Bulk_apply_body_patches_item = struct
   type t = {
     created_at : string option;
     enabled : bool option;
-    expires_at : string option;
+    expires_at : string option option;
     id : string;
     modified_at : string option;
     name : string option;
-    notes : string option;
+    notes : string option option;
     pattern : string option;
     targets : Content_policy_target.t list option;
   }
@@ -266,7 +266,7 @@ module Bulk_apply_body_patches_item = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -277,7 +277,7 @@ module Bulk_apply_body_patches_item = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "notes" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "notes" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notes)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
@@ -308,11 +308,11 @@ module Bulk_apply_body_puts_item = struct
   type t = {
     created_at : string option;
     enabled : bool option;
-    expires_at : string option;
+    expires_at : string option option;
     id : string;
     modified_at : string option;
     name : string option;
-    notes : string option;
+    notes : string option option;
     pattern : string option;
     targets : Content_policy_target.t list option;
   }
@@ -347,7 +347,7 @@ module Bulk_apply_body_puts_item = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -358,7 +358,7 @@ module Bulk_apply_body_puts_item = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "notes" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "notes" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notes)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
@@ -469,11 +469,11 @@ module Update_content_policy = struct
   type t = {
     created_at : string option;
     enabled : bool option;
-    expires_at : string option;
+    expires_at : string option option;
     id : string option;
     modified_at : string option;
     name : string option;
-    notes : string option;
+    notes : string option option;
     pattern : string option;
     targets : Content_policy_target.t list option;
   }
@@ -508,7 +508,7 @@ module Update_content_policy = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -520,7 +520,7 @@ module Update_content_policy = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "notes" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "notes" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notes)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)

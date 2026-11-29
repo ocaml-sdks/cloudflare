@@ -111,10 +111,10 @@ end
 
 module Preview_observability = struct
   type t = {
-    agents : Preview_observability_agents.t option;
+    agents : Preview_observability_agents.t option option;
     enabled : bool option;
     head_sampling_rate : float option;
-    issues : Preview_observability_issues.t option;
+    issues : Preview_observability_issues.t option option;
     logs : Preview_observability_logs.t option;
     redact_query_string : bool option;
     traces : Preview_observability_traces.t option;
@@ -141,7 +141,7 @@ module Preview_observability = struct
           traces;
         })
     |> Jsont.Object.mem "agents"
-         (Jsont.option Preview_observability_agents.jsont)
+         (Cloudflare_runtime.nullable Preview_observability_agents.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -151,7 +151,7 @@ module Preview_observability = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "issues"
-         (Jsont.option Preview_observability_issues.jsont)
+         (Cloudflare_runtime.nullable Preview_observability_issues.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issues)
     |> Jsont.Object.mem "logs" (Jsont.option Preview_observability_logs.jsont)

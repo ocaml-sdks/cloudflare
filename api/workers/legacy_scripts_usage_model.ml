@@ -22,11 +22,11 @@ module Usage_model = struct
 end
 
 module User_limits = struct
-  type t = { cpu_ms : int option }
+  type t = { cpu_ms : int option option }
 
   let jsont =
     Jsont.Object.map ~kind:"User_limits" (fun cpu_ms -> { cpu_ms })
-    |> Jsont.Object.mem "cpu_ms" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "cpu_ms" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cpu_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -37,7 +37,7 @@ end
 module Get_result = struct
   type t = {
     usage_model : Usage_model.t option;
-    user_limits : User_limits.t option;
+    user_limits : User_limits.t option option;
   }
 
   let jsont =
@@ -46,7 +46,8 @@ module Get_result = struct
     |> Jsont.Object.mem "usage_model" (Jsont.option Usage_model.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.usage_model)
-    |> Jsont.Object.mem "user_limits" (Jsont.option User_limits.jsont)
+    |> Jsont.Object.mem "user_limits"
+         (Cloudflare_runtime.nullable User_limits.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_limits)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

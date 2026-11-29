@@ -391,7 +391,8 @@ module Start_body : sig
     meeting_id : string;  (** ID of the meeting to record. *)
     realtimekit_bucket_config : Realtimekit_bucket_config.t option;
     rtmp_out_config : Livestreaming_config.t option;
-    storage_config : Storage_config.t option;
+    storage_config : Storage_config.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     url : string option;  (** Pass a custom url to record arbitary screen *)
     video_config : Video_config.t option;
   }
@@ -408,7 +409,7 @@ module Start_body : sig
     meeting_id:string ->
     ?realtimekit_bucket_config:Realtimekit_bucket_config.t ->
     ?rtmp_out_config:Livestreaming_config.t ->
-    ?storage_config:Storage_config.t ->
+    ?storage_config:Storage_config.t option ->
     ?url:string ->
     ?video_config:Video_config.t ->
     unit ->

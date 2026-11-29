@@ -193,7 +193,7 @@ end
 
 module Mesh_configuration_request_body = struct
   type t = {
-    config : Mesh_configuration_request_body_config.t option;
+    config : Mesh_configuration_request_body_config.t option option;
     ha_mode : Mesh_ha_mode.t;
   }
 
@@ -201,7 +201,8 @@ module Mesh_configuration_request_body = struct
     Jsont.Object.map ~kind:"Mesh_configuration_request_body"
       (fun config ha_mode -> { config; ha_mode })
     |> Jsont.Object.mem "config"
-         (Jsont.option Mesh_configuration_request_body_config.jsont)
+         (Cloudflare_runtime.nullable
+            Mesh_configuration_request_body_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "ha_mode" Mesh_ha_mode.jsont ~enc:(fun (r : t) ->

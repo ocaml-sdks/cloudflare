@@ -23,7 +23,8 @@ end
 module Environment : sig
   type t = {
     expression : string;
-    http_application_id : string option;
+    http_application_id : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     locked_on_deployment : bool option;
     name : string;
     position : Environment_position.t;
@@ -36,7 +37,7 @@ module Environment : sig
 
   val make :
     expression:string ->
-    ?http_application_id:string ->
+    ?http_application_id:string option ->
     ?locked_on_deployment:bool ->
     name:string ->
     position:Environment_position.t ->

@@ -22,8 +22,10 @@ end
 (** Request body of {!val-create_account}. *)
 module Query : sig
   type t = {
-    max_time : string option;
-    min_time : string option;
+    max_time : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    min_time : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     scan : bool option;
     string_matches : Query_string_matches_item.t list option;
     tag : string option;
@@ -33,8 +35,8 @@ module Query : sig
   (** JSON codec. *)
 
   val make :
-    ?max_time:string ->
-    ?min_time:string ->
+    ?max_time:string option ->
+    ?min_time:string option ->
     ?scan:bool ->
     ?string_matches:Query_string_matches_item.t list ->
     ?tag:string ->

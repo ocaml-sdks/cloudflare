@@ -120,7 +120,10 @@ module Sourcingkit_connectivity_precheck_request : sig
     account : string option;
         (** Account identifier for the bucket (required for R2 vendor). *)
     bucket : string;  (** The name of the storage bucket. *)
-    region : string option;  (** The region hint for the bucket (S3 only). *)
+    region : string option option;
+        (** The region hint for the bucket (S3 only).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     secret : Jsont.json;  (** Storage credentials for accessing the bucket. *)
     vendor : Sourcingkit_vendor.t;
         (** The cloud storage vendor of the source bucket.
@@ -134,7 +137,7 @@ Example: [s3]. *)
   val make :
     ?account:string ->
     bucket:string ->
-    ?region:string ->
+    ?region:string option ->
     secret:Jsont.json ->
     vendor:Sourcingkit_vendor.t ->
     unit ->

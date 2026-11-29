@@ -87,20 +87,24 @@ end
 (** Operation ID to mitigation action mappings *)
 module Bulk_edit_body_value : sig
   type t = {
-    mitigation_action : Bulk_edit_body_value_mitigation_action.t option;
+    mitigation_action : Bulk_edit_body_value_mitigation_action.t option option;
         (** Mitigation actions are as follows:
 
 {ul
 {- [log] - log request when request does not conform to schema * [block] - deny access to the site when request does not conform to schema * [none] - skip running schema validation * null - clears any existing per-operation setting}}
 
-Example: [block]. *)
+Example: [block].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?mitigation_action:Bulk_edit_body_value_mitigation_action.t -> unit -> t
+    ?mitigation_action:Bulk_edit_body_value_mitigation_action.t option ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -63,18 +63,22 @@ end
 For details on selectors, see the {{:https://developers.cloudflare.com/api-shield/security/jwt-validation/} Cloudflare Docs}. *)
 module Selector : sig
   type t = {
-    exclude : Selector_exclude.t list option;
-        (** Ignore operations that were otherwise included by [include]. *)
-    include_ : Selector_include.t list option;
-        (** Select all matching operations. *)
+    exclude : Selector_exclude.t list option option;
+        (** Ignore operations that were otherwise included by [include].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    include_ : Selector_include.t list option option;
+        (** Select all matching operations.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?exclude:Selector_exclude.t list ->
-    ?include_:Selector_include.t list ->
+    ?exclude:Selector_exclude.t list option ->
+    ?include_:Selector_include.t list option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

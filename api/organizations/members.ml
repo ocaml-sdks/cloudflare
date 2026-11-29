@@ -221,13 +221,13 @@ module Delete_organization_member_result = struct
 end
 
 module Batch_create_members_request = struct
-  type t = { members : Create_single_member.t list option }
+  type t = { members : Create_single_member.t list option option }
 
   let jsont =
     Jsont.Object.map ~kind:"Batch_create_members_request" (fun members ->
         { members })
     |> Jsont.Object.mem "members"
-         (Jsont.option (Jsont.list Create_single_member.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Create_single_member.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.members)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

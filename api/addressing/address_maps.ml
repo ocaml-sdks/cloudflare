@@ -111,8 +111,8 @@ end
 
 module Create_body = struct
   type t = {
-    description : string option;
-    enabled : bool option;
+    description : string option option;
+    enabled : bool option option;
     ips : string list option;
     memberships : Address_maps_membership_request.t list option;
   }
@@ -121,10 +121,10 @@ module Create_body = struct
     Jsont.Object.map ~kind:"Create_body"
       (fun description enabled ips memberships ->
         { description; enabled; ips; memberships })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "ips"
@@ -282,21 +282,21 @@ module Get_result = Create_result
 
 module Edit_body = struct
   type t = {
-    default_sni : string option;
-    description : string option;
-    enabled : bool option;
+    default_sni : string option option;
+    description : string option option;
+    enabled : bool option option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Edit_body" (fun default_sni description enabled ->
         { default_sni; description; enabled })
-    |> Jsont.Object.mem "default_sni" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "default_sni" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default_sni)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -40,12 +40,12 @@ module Url_ignore_pattern = struct
 end
 
 module Create_url_ignore_pattern = struct
-  type t = { comments : string option; pattern : string }
+  type t = { comments : string option option; pattern : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_url_ignore_pattern" (fun comments pattern ->
         { comments; pattern })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -68,12 +68,16 @@ module Bulk_apply_body_deletes_item = struct
 end
 
 module Bulk_apply_body_patches_item = struct
-  type t = { comments : string option; pattern : string option; id : string }
+  type t = {
+    comments : string option option;
+    pattern : string option;
+    id : string;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Bulk_apply_body_patches_item"
       (fun comments pattern id -> { comments; pattern; id })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
@@ -87,12 +91,12 @@ module Bulk_apply_body_patches_item = struct
 end
 
 module Bulk_apply_body_puts_item = struct
-  type t = { comments : string option; pattern : string; id : string }
+  type t = { comments : string option option; pattern : string; id : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Bulk_apply_body_puts_item"
       (fun comments pattern id -> { comments; pattern; id })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -186,12 +190,12 @@ module Bulk_apply_result = struct
 end
 
 module Update_url_ignore_pattern = struct
-  type t = { comments : string option; pattern : string option }
+  type t = { comments : string option option; pattern : string option }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_url_ignore_pattern" (fun comments pattern ->
         { comments; pattern })
-    |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)

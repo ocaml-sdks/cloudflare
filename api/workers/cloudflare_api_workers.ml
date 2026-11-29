@@ -102,7 +102,8 @@ module Worker_observability_traces = struct
     enabled : bool option;
     head_sampling_rate : float option;
     persist : bool option;
-    propagation_policy : Worker_observability_traces_propagation_policy.t option;
+    propagation_policy :
+      Worker_observability_traces_propagation_policy.t option option;
   }
 
   let jsont =
@@ -129,7 +130,8 @@ module Worker_observability_traces = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.persist)
     |> Jsont.Object.mem "propagation_policy"
-         (Jsont.option Worker_observability_traces_propagation_policy.jsont)
+         (Cloudflare_runtime.nullable
+            Worker_observability_traces_propagation_policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.propagation_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -141,10 +143,10 @@ end
 
 module Worker_observability = struct
   type t = {
-    agents : Worker_observability_agents.t option;
+    agents : Worker_observability_agents.t option option;
     enabled : bool option;
     head_sampling_rate : float option;
-    issues : Worker_observability_issues.t option;
+    issues : Worker_observability_issues.t option option;
     logs : Worker_observability_logs.t option;
     redact_query_string : bool option;
     traces : Worker_observability_traces.t option;
@@ -171,7 +173,7 @@ module Worker_observability = struct
           traces;
         })
     |> Jsont.Object.mem "agents"
-         (Jsont.option Worker_observability_agents.jsont)
+         (Cloudflare_runtime.nullable Worker_observability_agents.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -181,7 +183,7 @@ module Worker_observability = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "issues"
-         (Jsont.option Worker_observability_issues.jsont)
+         (Cloudflare_runtime.nullable Worker_observability_issues.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issues)
     |> Jsont.Object.mem "logs" (Jsont.option Worker_observability_logs.jsont)
@@ -256,10 +258,10 @@ end
 
 module Observability = struct
   type t = {
-    agents : Worker_observability_agents.t option;
+    agents : Worker_observability_agents.t option option;
     enabled : bool option;
     head_sampling_rate : float option;
-    issues : Worker_observability_issues.t option;
+    issues : Worker_observability_issues.t option option;
     logs : Worker_observability_logs.t option;
     redact_query_string : bool option;
     traces : Worker_observability_traces.t option;
@@ -286,7 +288,7 @@ module Observability = struct
           traces;
         })
     |> Jsont.Object.mem "agents"
-         (Jsont.option Worker_observability_agents.jsont)
+         (Cloudflare_runtime.nullable Worker_observability_agents.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -296,7 +298,7 @@ module Observability = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "issues"
-         (Jsont.option Worker_observability_issues.jsont)
+         (Cloudflare_runtime.nullable Worker_observability_issues.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issues)
     |> Jsont.Object.mem "logs" (Jsont.option Worker_observability_logs.jsont)

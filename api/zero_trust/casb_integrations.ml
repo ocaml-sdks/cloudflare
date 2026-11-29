@@ -298,7 +298,7 @@ end
 module Integration_v2_create_request = struct
   type t = {
     application : Integration_v2_create_request_application.t;
-    auth_method : string option;
+    auth_method : string option option;
     credentials : Jsont.json;
     dlp_profiles : string list option;
     name : string;
@@ -329,7 +329,7 @@ module Integration_v2_create_request = struct
     |> Jsont.Object.mem "application"
          Integration_v2_create_request_application.jsont ~enc:(fun (r : t) ->
            r.application)
-    |> Jsont.Object.mem "auth_method" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "auth_method" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auth_method)
     |> Jsont.Object.mem "credentials" Jsont.json ~enc:(fun (r : t) ->

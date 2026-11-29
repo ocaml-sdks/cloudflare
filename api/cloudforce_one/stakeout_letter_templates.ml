@@ -206,7 +206,7 @@ module Update_body = struct
   type t = {
     body : string option;
     category : string option;
-    description : string option;
+    description : string option option;
     name : string option;
   }
 
@@ -219,7 +219,7 @@ module Update_body = struct
     |> Jsont.Object.mem "category" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

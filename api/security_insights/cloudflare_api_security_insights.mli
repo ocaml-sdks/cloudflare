@@ -242,10 +242,12 @@ end
 (** Request body of {!val-classify}. *)
 module User_classification_update : sig
   type t = {
-    classification : User_classification.t option;
+    classification : User_classification.t option option;
         (** User-defined classification for the insight. Can be 'false_positive', 'accept_risk', 'other', or null.
 
-Example: [false_positive]. *)
+Example: [false_positive].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     rationale : string option;
         (** Rationale for the classification change. Required when classification is 'accept_risk' or 'other'. *)
   }
@@ -254,7 +256,10 @@ Example: [false_positive]. *)
   (** JSON codec. *)
 
   val make :
-    ?classification:User_classification.t -> ?rationale:string -> unit -> t
+    ?classification:User_classification.t option ->
+    ?rationale:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -61,7 +61,8 @@ end
 (** Request body of {!val-start}. *)
 module Start_body : sig
   type t = {
-    name : string option;
+    name : string option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     video_config : Start_body_video_config.t option;
   }
 
@@ -69,7 +70,7 @@ module Start_body : sig
   (** JSON codec. *)
 
   val make :
-    ?name:string -> ?video_config:Start_body_video_config.t -> unit -> t
+    ?name:string option -> ?video_config:Start_body_video_config.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

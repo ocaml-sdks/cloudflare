@@ -117,7 +117,10 @@ module New_dataset : sig
   type t = {
     case_sensitive : bool option;
         (** Only applies to custom word lists. Determines if the words should be matched in a case-sensitive manner Cannot be set to false if [secret] is true or undefined *)
-    description : string option;  (** The description of the dataset. *)
+    description : string option option;
+        (** The description of the dataset.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     encoding_version : int option;
         (** Dataset encoding version
 
@@ -134,7 +137,7 @@ If true, the response will include a secret to use with the EDM encoder. If fals
 
   val make :
     ?case_sensitive:bool ->
-    ?description:string ->
+    ?description:string option ->
     ?encoding_version:int ->
     name:string ->
     ?secret:bool ->
@@ -177,15 +180,25 @@ module Dataset_update : sig
         (** Determines if the words should be matched in a case-sensitive manner.
 
 Only required for custom word lists. *)
-    description : string option;  (** The description of the dataset. *)
-    name : string option;  (** The name of the dataset, must be unique. *)
+    description : string option option;
+        (** The description of the dataset.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    name : string option option;
+        (** The name of the dataset, must be unique.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?case_sensitive:bool -> ?description:string -> ?name:string -> unit -> t
+    ?case_sensitive:bool ->
+    ?description:string option ->
+    ?name:string option ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

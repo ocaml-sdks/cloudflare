@@ -272,20 +272,24 @@ end
 (** Request body for PATCH /dmarc-reports *)
 module Configure_dmarc_reports_request : sig
   type t = {
-    enabled : bool option;
+    enabled : bool option option;
         (** Enable or disable DMARC reports for this zone
 
-Example: [true]. *)
-    skip_wizard : bool option;
+Example: [true].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    skip_wizard : bool option option;
         (** Skip the DMARC setup wizard
 
-Example: [false]. *)
+Example: [false].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool -> ?skip_wizard:bool -> unit -> t
+  val make : ?enabled:bool option -> ?skip_wizard:bool option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

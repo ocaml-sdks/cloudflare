@@ -180,10 +180,12 @@ Example: [true]. *)
         (** Description of the prefix.
 
 Example: [Internal test prefix]. *)
-    loa_document_id : string option;
+    loa_document_id : string option option;
         (** Identifier for the uploaded LOA document.
 
-Example: [d933b1530bc56c9953cf8ce166da8004]. *)
+Example: [d933b1530bc56c9953cf8ce166da8004].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -194,7 +196,7 @@ Example: [d933b1530bc56c9953cf8ce166da8004]. *)
     cidr:string ->
     ?delegate_loa_creation:bool ->
     ?description:string ->
-    ?loa_document_id:string ->
+    ?loa_document_id:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

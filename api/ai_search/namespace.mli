@@ -163,8 +163,10 @@ module Create_body_public_endpoint_params : sig
     authorized_hosts : string list option;
     chat_completions_endpoint :
       List_item_public_endpoint_params_chat_completions_endpoint.t option;
-    custom_domains : string list option;
-        (** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). *)
+    custom_domains : string list option option;
+        (** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     default_domain_enabled : bool option;
         (** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off — omitting it resets to true. *)
     enabled : bool option;
@@ -187,7 +189,7 @@ module Create_body_public_endpoint_params : sig
     ?authorized_hosts:string list ->
     ?chat_completions_endpoint:
       List_item_public_endpoint_params_chat_completions_endpoint.t ->
-    ?custom_domains:string list ->
+    ?custom_domains:string list option ->
     ?default_domain_enabled:bool ->
     ?enabled:bool ->
     ?instances_allowed:string list ->
@@ -202,10 +204,12 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    description : string option;
+    description : string option option;
         (** Optional description for the namespace. Max 256 characters.
 
-Example: [Production environment]. *)
+Example: [Production environment].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     name : string;
     public_endpoint_params : Create_body_public_endpoint_params.t option;
   }
@@ -214,7 +218,7 @@ Example: [Production environment]. *)
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
+    ?description:string option ->
     name:string ->
     ?public_endpoint_params:Create_body_public_endpoint_params.t ->
     unit ->
@@ -258,8 +262,10 @@ module Update_body_public_endpoint_params : sig
     authorized_hosts : string list option;
     chat_completions_endpoint :
       List_item_public_endpoint_params_chat_completions_endpoint.t option;
-    custom_domains : string list option;
-        (** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged). *)
+    custom_domains : string list option option;
+        (** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     default_domain_enabled : bool option;
         (** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off — omitting it resets to true. *)
     enabled : bool option;
@@ -282,7 +288,7 @@ module Update_body_public_endpoint_params : sig
     ?authorized_hosts:string list ->
     ?chat_completions_endpoint:
       List_item_public_endpoint_params_chat_completions_endpoint.t ->
-    ?custom_domains:string list ->
+    ?custom_domains:string list option ->
     ?default_domain_enabled:bool ->
     ?enabled:bool ->
     ?instances_allowed:string list ->
@@ -297,19 +303,22 @@ end
 (** Request body of {!val-update}. *)
 module Update_body : sig
   type t = {
-    description : string option;
+    description : string option option;
         (** Optional description for the namespace. Max 256 characters.
 
-Example: [Production environment]. *)
-    public_endpoint_params : Update_body_public_endpoint_params.t option;
+Example: [Production environment].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    public_endpoint_params : Update_body_public_endpoint_params.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string ->
-    ?public_endpoint_params:Update_body_public_endpoint_params.t ->
+    ?description:string option ->
+    ?public_endpoint_params:Update_body_public_endpoint_params.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

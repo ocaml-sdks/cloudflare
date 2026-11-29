@@ -58,8 +58,10 @@ module Create_body : sig
   type t = {
     destination : Mailbox_destination.t;
         (** The mailbox folder to move messages to. *)
-    expected_disposition : Disposition_label.t option;
+    expected_disposition : Disposition_label.t option option;
         (** Nonfunctional field. End of life: December 1, 2026.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
 
 {b Deprecated.} *)
   }
@@ -69,7 +71,7 @@ module Create_body : sig
 
   val make :
     destination:Mailbox_destination.t ->
-    ?expected_disposition:Disposition_label.t ->
+    ?expected_disposition:Disposition_label.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

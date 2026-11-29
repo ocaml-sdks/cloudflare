@@ -132,22 +132,28 @@ Example: [my_rule_1]. *)
         (** The number of packets per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum.
 
 Example: [10000]. *)
-    prefix_match : Mnm_rule_prefix_match.t option;
+    prefix_match : Mnm_rule_prefix_match.t option option;
         (** Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule.
 
-Example: [exact]. *)
+Example: [exact].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     prefixes : string list;
     type_ : Mnm_rule_type.t;  (** MNM rule type.
 
 Example: [zscore]. *)
-    zscore_sensitivity : Mnm_rule_zscore_sensitivity.t option;
+    zscore_sensitivity : Mnm_rule_zscore_sensitivity.t option option;
         (** Level of sensitivity set for zscore rules.
 
-Example: [high]. *)
-    zscore_target : Mnm_rule_zscore_target.t option;
+Example: [high].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    zscore_target : Mnm_rule_zscore_target.t option option;
         (** Target of the zscore rule analysis.
 
-Example: [bits]. *)
+Example: [bits].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -159,11 +165,11 @@ Example: [bits]. *)
     ?duration:Mnm_rule_duration.t ->
     name:string ->
     ?packet_threshold:float ->
-    ?prefix_match:Mnm_rule_prefix_match.t ->
+    ?prefix_match:Mnm_rule_prefix_match.t option ->
     prefixes:string list ->
     type_:Mnm_rule_type.t ->
-    ?zscore_sensitivity:Mnm_rule_zscore_sensitivity.t ->
-    ?zscore_target:Mnm_rule_zscore_target.t ->
+    ?zscore_sensitivity:Mnm_rule_zscore_sensitivity.t option ->
+    ?zscore_target:Mnm_rule_zscore_target.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

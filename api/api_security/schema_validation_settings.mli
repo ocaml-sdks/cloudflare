@@ -108,14 +108,15 @@ module Update_body : sig
            conform to schema}\n\
            {- [\"none\"] - skip running schema validation}}\n\n\
            Example: [block]."]
-    validation_override_mitigation_action : string option;
+    validation_override_mitigation_action : string option option;
         [@ocaml.doc
           "When set, this overrides both zone level and operation level \
            mitigation actions.\n\n\
            {ul\n\
            {- [\"none\"] - skip running schema validation entirely for the \
            request}\n\
-           {- [null] - clears any existing override}}"]
+           {- [null] - clears any existing override}}\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
   }
 
   val jsont : t Jsont.t
@@ -124,7 +125,7 @@ module Update_body : sig
   val make :
     validation_default_mitigation_action:
       Update_body_validation_default_mitigation_action.t ->
-    ?validation_override_mitigation_action:string ->
+    ?validation_override_mitigation_action:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -144,14 +145,15 @@ module Global_setting_change_base : sig
            conform to schema}\n\
            {- [\"none\"] - skip running schema validation}}\n\n\
            Example: [block]."]
-    validation_override_mitigation_action : string option;
+    validation_override_mitigation_action : string option option;
         [@ocaml.doc
           "When set, this overrides both zone level and operation level \
            mitigation actions.\n\n\
            {ul\n\
            {- [\"none\"] - skip running schema validation entirely for the \
            request}\n\
-           {- [null] - clears any existing override}}"]
+           {- [null] - clears any existing override}}\n\n\
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
   }
 
   val jsont : t Jsont.t
@@ -160,7 +162,7 @@ module Global_setting_change_base : sig
   val make :
     ?validation_default_mitigation_action:
       Update_body_validation_default_mitigation_action.t ->
-    ?validation_override_mitigation_action:string ->
+    ?validation_override_mitigation_action:string option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

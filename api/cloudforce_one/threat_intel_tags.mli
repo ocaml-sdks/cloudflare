@@ -115,9 +115,14 @@ end
 (** Type of the [aliases] member of {!List_response_tags_item.t}. *)
 module List_response_tags_item_aliases_item : sig
   type t = {
-    confidence : int option;  (** Example: [8]. *)
-    tlp : List_response_tags_item_aliases_item_tlp.t option;
-        (** Example: [amber]. *)
+    confidence : int option option;
+        (** Example: [8].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    tlp : List_response_tags_item_aliases_item_tlp.t option option;
+        (** Example: [amber].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     value : string;  (** Example: [Fancy Bear]. *)
   }
 
@@ -125,8 +130,8 @@ module List_response_tags_item_aliases_item : sig
   (** JSON codec. *)
 
   val make :
-    ?confidence:int ->
-    ?tlp:List_response_tags_item_aliases_item_tlp.t ->
+    ?confidence:int option ->
+    ?tlp:List_response_tags_item_aliases_item_tlp.t option ->
     value:string ->
     unit ->
     t
@@ -136,14 +141,17 @@ end
 (** Type of the [externalReferences] member of {!List_response_tags_item.t}. *)
 module List_response_tags_item_external_references_item : sig
   type t = {
-    description : string option;  (** Example: [Vendor threat report]. *)
+    description : string option option;
+        (** Example: [Vendor threat report].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     url : string;  (** Example: [https://example.com/report]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string -> url:string -> unit -> t
+  val make : ?description:string option -> url:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

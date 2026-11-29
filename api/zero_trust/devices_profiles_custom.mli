@@ -482,26 +482,30 @@ module Exclude_split_tunnel_with_address_request : sig
         (** The address in CIDR format to exclude from the tunnel. If [address] is present, [host] must not be present.
 
 Example: [192.0.2.0/24]. *)
-    description : string option;
+    description : string option option;
         (** A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
 
-Example: [Exclude testing domains from the tunnel]. *)
+Example: [Exclude testing domains from the tunnel].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : address:string -> ?description:string -> unit -> t
+  val make : address:string -> ?description:string option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_request.t}. *)
 module Exclude_split_tunnel_with_host_request : sig
   type t = {
-    description : string option;
+    description : string option option;
         (** A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
 
-Example: [Exclude testing domains from the tunnel]. *)
+Example: [Exclude testing domains from the tunnel].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     host : string;
         (** The domain name to exclude from the tunnel. If [host] is present, [address] must not be present.
 
@@ -511,7 +515,7 @@ Example: [*.example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string -> host:string -> unit -> t
+  val make : ?description:string option -> host:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -535,26 +539,30 @@ module Include_split_tunnel_with_address_request : sig
         (** The address in CIDR format to include in the tunnel. If [address] is present, [host] must not be present.
 
 Example: [192.0.2.0/24]. *)
-    description : string option;
+    description : string option option;
         (** A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
 
-Example: [Include testing domains in the tunnel]. *)
+Example: [Include testing domains in the tunnel].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : address:string -> ?description:string -> unit -> t
+  val make : address:string -> ?description:string option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Split_tunnel_include_request.t}. *)
 module Include_split_tunnel_with_host_request : sig
   type t = {
-    description : string option;
+    description : string option option;
         (** A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
 
-Example: [Include testing domains in the tunnel]. *)
+Example: [Include testing domains in the tunnel].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     host : string;
         (** The domain name to include in the tunnel. If [host] is present, [address] must not be present.
 
@@ -564,7 +572,7 @@ Example: [*.example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string -> host:string -> unit -> t
+  val make : ?description:string option -> host:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -600,8 +608,10 @@ Example: [true]. *)
         (** The amount of time in seconds to reconnect after having been disabled.
 
 Example: [0]. *)
-    browser_extension_config : Browser_extension_config.t option;
-        (** Browser extension proxy settings. Required when profile_type is browser_extension and invalid for WARP profiles. *)
+    browser_extension_config : Browser_extension_config.t option option;
+        (** Browser extension proxy settings. Required when profile_type is browser_extension and invalid for WARP profiles.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     captive_portal : float option;
         (** Turn on the captive portal after the specified amount of time.
 
@@ -639,18 +649,24 @@ Example: [true]. *)
 
 Example: [true]. *)
     fallback_domains : Fallback_domain.t list option;
-    global_acceleration : Global_acceleration.t option;
-        (** Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/. *)
+    global_acceleration : Global_acceleration.t option option;
+        (** Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     include_ : Split_tunnel_include_request.t list option;
         (** List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. *)
-    lan_allow_minutes : float option;
+    lan_allow_minutes : float option option;
         (** The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
 
-Example: [30]. *)
-    lan_allow_subnet_size : float option;
+Example: [30].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    lan_allow_subnet_size : float option option;
         (** The size of the subnet for the local access network. Set to null to unset.
 
-Example: [24]. *)
+Example: [24].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     match_ : string option;
         [@ocaml.doc
           "The wirefilter expression to match devices. Available values: \
@@ -696,8 +712,10 @@ Example: [wireguard]. *)
         (** Determines whether uninstalling the WARP client requires an override code. (Windows only).
 
 Example: [false]. *)
-    virtual_networks : Virtual_networks.t option;
-        (** Virtual network access settings for the device. *)
+    virtual_networks : Virtual_networks.t option option;
+        (** Virtual network access settings for the device.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -708,7 +726,7 @@ Example: [false]. *)
     ?allow_updates:bool ->
     ?allowed_to_leave:bool ->
     ?auto_connect:float ->
-    ?browser_extension_config:Browser_extension_config.t ->
+    ?browser_extension_config:Browser_extension_config.t option ->
     ?captive_portal:float ->
     ?default:bool ->
     ?description:string ->
@@ -720,10 +738,10 @@ Example: [false]. *)
     ?exclude:Split_tunnel_request.t list ->
     ?exclude_office_ips:bool ->
     ?fallback_domains:Fallback_domain.t list ->
-    ?global_acceleration:Global_acceleration.t ->
+    ?global_acceleration:Global_acceleration.t option ->
     ?include_:Split_tunnel_include_request.t list ->
-    ?lan_allow_minutes:float ->
-    ?lan_allow_subnet_size:float ->
+    ?lan_allow_minutes:float option ->
+    ?lan_allow_subnet_size:float option ->
     ?match_:string ->
     name:string ->
     ?precedence:float ->
@@ -735,7 +753,7 @@ Example: [false]. *)
     ?switch_locked:bool ->
     ?tunnel_protocol:string ->
     ?uninstall_protection:bool ->
-    ?virtual_networks:Virtual_networks.t ->
+    ?virtual_networks:Virtual_networks.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -760,8 +778,10 @@ Example: [true]. *)
         (** The amount of time in seconds to reconnect after having been disabled.
 
 Example: [0]. *)
-    browser_extension_config : Browser_extension_config.t option;
-        (** Browser extension proxy settings. Required when profile_type is browser_extension and invalid for WARP profiles. *)
+    browser_extension_config : Browser_extension_config.t option option;
+        (** Browser extension proxy settings. Required when profile_type is browser_extension and invalid for WARP profiles.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     captive_portal : float option;
         (** Turn on the captive portal after the specified amount of time.
 
@@ -798,18 +818,24 @@ Example: [true]. *)
         (** Whether to add Microsoft IPs to Split Tunnel exclusions.
 
 Example: [true]. *)
-    global_acceleration : Global_acceleration.t option;
-        (** Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/. *)
+    global_acceleration : Global_acceleration.t option option;
+        (** Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     include_ : Split_tunnel_include_request.t list option;
         (** List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. *)
-    lan_allow_minutes : float option;
+    lan_allow_minutes : float option option;
         (** The amount of time in minutes a user is allowed access to their LAN. A value of 0 will allow LAN access until the next WARP reconnection, such as a reboot or a laptop waking from sleep. Set to null to unset.
 
-Example: [30]. *)
-    lan_allow_subnet_size : float option;
+Example: [30].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    lan_allow_subnet_size : float option option;
         (** The size of the subnet for the local access network. Set to null to unset.
 
-Example: [24]. *)
+Example: [24].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     match_ : string option;
         [@ocaml.doc
           "The wirefilter expression to match devices. Available values: \
@@ -851,8 +877,10 @@ Example: [wireguard]. *)
         (** Determines whether uninstalling the WARP client requires an override code. (Windows only).
 
 Example: [false]. *)
-    virtual_networks : Virtual_networks.t option;
-        (** Virtual network access settings for the device. *)
+    virtual_networks : Virtual_networks.t option option;
+        (** Virtual network access settings for the device.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -863,7 +891,7 @@ Example: [false]. *)
     ?allow_updates:bool ->
     ?allowed_to_leave:bool ->
     ?auto_connect:float ->
-    ?browser_extension_config:Browser_extension_config.t ->
+    ?browser_extension_config:Browser_extension_config.t option ->
     ?captive_portal:float ->
     ?default:bool ->
     ?description:string ->
@@ -874,10 +902,10 @@ Example: [false]. *)
     ?enabled:bool ->
     ?exclude:Split_tunnel_request.t list ->
     ?exclude_office_ips:bool ->
-    ?global_acceleration:Global_acceleration.t ->
+    ?global_acceleration:Global_acceleration.t option ->
     ?include_:Split_tunnel_include_request.t list ->
-    ?lan_allow_minutes:float ->
-    ?lan_allow_subnet_size:float ->
+    ?lan_allow_minutes:float option ->
+    ?lan_allow_subnet_size:float option ->
     ?match_:string ->
     ?name:string ->
     ?precedence:float ->
@@ -888,7 +916,7 @@ Example: [false]. *)
     ?switch_locked:bool ->
     ?tunnel_protocol:string ->
     ?uninstall_protection:bool ->
-    ?virtual_networks:Virtual_networks.t ->
+    ?virtual_networks:Virtual_networks.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -454,10 +454,12 @@ module Create_body : sig
 Example: [unauthenticated]. *)
     client_secret : string option;
         (** Provides 'client_secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth_credentials.auth_mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client_secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests. *)
-    description : string option;
+    description : string option option;
         (** Optional description of the MCP server.
 
-Example: [This is one remote MCP server]. *)
+Example: [This is one remote MCP server].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     hostname : string;
         (** URL of the upstream MCP endpoint.
 
@@ -489,7 +491,7 @@ Example: [false]. *)
     ?auth_credentials:string ->
     auth_type:List_result_item_auth_type.t ->
     ?client_secret:string ->
-    ?description:string ->
+    ?description:string option ->
     hostname:string ->
     id:string ->
     ?is_shared_oauth_callback_enabled:bool ->
@@ -619,10 +621,12 @@ module Update_body : sig
            Example: [sk-my-bearer-token]."]
     client_secret : string option;
         (** Provides 'client_secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth_credentials.auth_mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client_secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests. *)
-    description : string option;
+    description : string option option;
         (** Optional description of the MCP server.
 
-Example: [This is one remote MCP server]. *)
+Example: [This is one remote MCP server].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     is_shared_oauth_callback_enabled : bool option;
         (** When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server. *)
     name : string option;
@@ -633,10 +637,15 @@ Example: [My MCP Server]. *)
         (** Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
 
 Example: [false]. *)
-    updated_prompts : List_result_item_updated_prompts_item.t list option;
-        (** Prompt overrides. Omit to preserve, send \[\] to clear, or null to reset the field to absence. *)
-    updated_tools : List_result_item_updated_prompts_item.t list option;
-        (** Tool overrides. Omit to preserve, send \[\] to clear, or null to reset the field to absence. *)
+    updated_prompts :
+      List_result_item_updated_prompts_item.t list option option;
+        (** Prompt overrides. Omit to preserve, send \[\] to clear, or null to reset the field to absence.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    updated_tools : List_result_item_updated_prompts_item.t list option option;
+        (** Tool overrides. Omit to preserve, send \[\] to clear, or null to reset the field to absence.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -645,12 +654,12 @@ Example: [false]. *)
   val make :
     ?auth_credentials:string ->
     ?client_secret:string ->
-    ?description:string ->
+    ?description:string option ->
     ?is_shared_oauth_callback_enabled:bool ->
     ?name:string ->
     ?secure_web_gateway:bool ->
-    ?updated_prompts:List_result_item_updated_prompts_item.t list ->
-    ?updated_tools:List_result_item_updated_prompts_item.t list ->
+    ?updated_prompts:List_result_item_updated_prompts_item.t list option ->
+    ?updated_tools:List_result_item_updated_prompts_item.t list option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

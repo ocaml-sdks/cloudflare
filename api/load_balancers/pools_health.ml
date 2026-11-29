@@ -120,7 +120,7 @@ module Monitor_editable = struct
     interval : int option;
     method_ : string option;
     path : string option;
-    port : int option;
+    port : int option option;
     probe_zone : string option;
     retries : int option;
     timeout : int option;
@@ -199,7 +199,7 @@ module Monitor_editable = struct
     |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "port" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "port" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.port)
     |> Jsont.Object.mem "probe_zone" (Jsont.option Jsont.string)

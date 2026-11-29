@@ -187,18 +187,18 @@ end
 
 module Output_options = struct
   type t = {
-    cve_2021_44228 : bool option;
-    batch_prefix : string option;
-    batch_suffix : string option;
-    field_delimiter : string option;
+    cve_2021_44228 : bool option option;
+    batch_prefix : string option option;
+    batch_suffix : string option option;
+    field_delimiter : string option option;
     field_names : string list option;
-    merge_subrequests : bool option;
+    merge_subrequests : bool option option;
     output_type : Output_options_output_type.t option;
-    record_delimiter : string option;
-    record_prefix : string option;
-    record_suffix : string option;
-    record_template : string option;
-    sample_rate : float option;
+    record_delimiter : string option option;
+    record_prefix : string option option;
+    record_suffix : string option option;
+    record_template : string option option;
+    sample_rate : float option option;
     timestamp_format : Output_options_timestamp_format.t option;
   }
 
@@ -234,42 +234,51 @@ module Output_options = struct
           sample_rate;
           timestamp_format;
         })
-    |> Jsont.Object.mem "CVE-2021-44228" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "CVE-2021-44228"
+         (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cve_2021_44228)
-    |> Jsont.Object.mem "batch_prefix" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "batch_prefix"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.batch_prefix)
-    |> Jsont.Object.mem "batch_suffix" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "batch_suffix"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.batch_suffix)
-    |> Jsont.Object.mem "field_delimiter" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "field_delimiter"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.field_delimiter)
     |> Jsont.Object.mem "field_names"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.field_names)
-    |> Jsont.Object.mem "merge_subrequests" (Jsont.option Jsont.bool)
+    |> Jsont.Object.mem "merge_subrequests"
+         (Cloudflare_runtime.nullable Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.merge_subrequests)
     |> Jsont.Object.mem "output_type"
          (Jsont.option Output_options_output_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.output_type)
-    |> Jsont.Object.mem "record_delimiter" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "record_delimiter"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.record_delimiter)
-    |> Jsont.Object.mem "record_prefix" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "record_prefix"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.record_prefix)
-    |> Jsont.Object.mem "record_suffix" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "record_suffix"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.record_suffix)
-    |> Jsont.Object.mem "record_template" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "record_template"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.record_template)
-    |> Jsont.Object.mem "sample_rate" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "sample_rate" (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sample_rate)
     |> Jsont.Object.mem "timestamp_format"
@@ -458,19 +467,19 @@ end
 
 module Create_body = struct
   type t = {
-    dataset : Dataset.t option;
+    dataset : Dataset.t option option;
     destination_conf : string;
     enabled : bool option;
-    filter : string option;
+    filter : string option option;
     filter_attack_traffic : bool option;
-    frequency : Frequency.t option;
+    frequency : Frequency.t option option;
     kind : Kind.t option;
-    logpull_options : string option;
-    max_upload_bytes : int option;
-    max_upload_interval_seconds : int option;
-    max_upload_records : int option;
-    name : string option;
-    output_options : Output_options.t option;
+    logpull_options : string option option;
+    max_upload_bytes : int option option;
+    max_upload_interval_seconds : int option option;
+    max_upload_records : int option option;
+    name : string option option;
+    output_options : Output_options.t option option;
     ownership_challenge : string option;
   }
 
@@ -508,7 +517,7 @@ module Create_body = struct
           output_options;
           ownership_challenge;
         })
-    |> Jsont.Object.mem "dataset" (Jsont.option Dataset.jsont)
+    |> Jsont.Object.mem "dataset" (Cloudflare_runtime.nullable Dataset.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dataset)
     |> Jsont.Object.mem "destination_conf"
@@ -517,34 +526,40 @@ module Create_body = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "filter" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.mem "filter_attack_traffic" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter_attack_traffic)
-    |> Jsont.Object.mem "frequency" (Jsont.option Frequency.jsont)
+    |> Jsont.Object.mem "frequency"
+         (Cloudflare_runtime.nullable Frequency.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.frequency)
     |> Jsont.Object.mem "kind" (Jsont.option Kind.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "logpull_options" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "logpull_options"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logpull_options)
-    |> Jsont.Object.mem "max_upload_bytes" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "max_upload_bytes"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_upload_bytes)
-    |> Jsont.Object.mem "max_upload_interval_seconds" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "max_upload_interval_seconds"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_upload_interval_seconds)
-    |> Jsont.Object.mem "max_upload_records" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "max_upload_records"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_upload_records)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "output_options" (Jsont.option Output_options.jsont)
+    |> Jsont.Object.mem "output_options"
+         (Cloudflare_runtime.nullable Output_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.output_options)
     |> Jsont.Object.mem "ownership_challenge" (Jsont.option Jsont.string)
@@ -578,16 +593,16 @@ module Update_body = struct
   type t = {
     destination_conf : string option;
     enabled : bool option;
-    filter : string option;
+    filter : string option option;
     filter_attack_traffic : bool option;
-    frequency : Frequency.t option;
+    frequency : Frequency.t option option;
     kind : Kind.t option;
-    logpull_options : string option;
-    max_upload_bytes : int option;
-    max_upload_interval_seconds : int option;
-    max_upload_records : int option;
-    name : string option;
-    output_options : Output_options.t option;
+    logpull_options : string option option;
+    max_upload_bytes : int option option;
+    max_upload_interval_seconds : int option option;
+    max_upload_records : int option option;
+    name : string option option;
+    output_options : Output_options.t option option;
     ownership_challenge : string option;
   }
 
@@ -629,34 +644,40 @@ module Update_body = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "filter" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.mem "filter_attack_traffic" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter_attack_traffic)
-    |> Jsont.Object.mem "frequency" (Jsont.option Frequency.jsont)
+    |> Jsont.Object.mem "frequency"
+         (Cloudflare_runtime.nullable Frequency.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.frequency)
     |> Jsont.Object.mem "kind" (Jsont.option Kind.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "logpull_options" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "logpull_options"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logpull_options)
-    |> Jsont.Object.mem "max_upload_bytes" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "max_upload_bytes"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_upload_bytes)
-    |> Jsont.Object.mem "max_upload_interval_seconds" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "max_upload_interval_seconds"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_upload_interval_seconds)
-    |> Jsont.Object.mem "max_upload_records" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "max_upload_records"
+         (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_upload_records)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "output_options" (Jsont.option Output_options.jsont)
+    |> Jsont.Object.mem "output_options"
+         (Cloudflare_runtime.nullable Output_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.output_options)
     |> Jsont.Object.mem "ownership_challenge" (Jsont.option Jsont.string)
