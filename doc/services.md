@@ -15,7 +15,10 @@ them; code that uses Lwt directly constrains it
 support.
 
 - **KV** (`Cloudflare_kv.S`): `get`, `get_with_metadata`, `put`, `delete`
-  and `list`, plus `get_json`, `put_json` and `fold_keys` from `Make`.
+  and `list`. The instances also have `get_json`, `put_json` (values as
+  JSON, with a codec) and `fold_keys` (all keys, following cursors):
+  `Cloudflare_kv.Ext`, which `Cloudflare_kv.Make` derives from any
+  implementation of `S`.
   - `list` limits must be between 10 and 1000, because the REST API rejects
     smaller ones.
   - KV is eventually consistent. A read just after a delete can still see
@@ -56,7 +59,10 @@ support.
 
 - **Queues** (`Cloudflare_queues.Producer`): `send` and `send_batch` of
   text or JSON payloads, over the binding (`Cloudflare_worker.Queues`, plus
-  `send_bytes`) or REST (`Cloudflare_services_lwt.Queues`).
+  `send_bytes`) or REST (`Cloudflare_services_lwt.Queues`). The instances
+  also have `send_json` and `send_batch_json`, with a codec
+  (`Cloudflare_queues.Producer_ext`, `Make_producer`), and
+  `Cloudflare_queues.json codec message` decodes a received message.
   - Consumers are a Worker `queue` handler (`Cloudflare_worker.run ~queue`,
     with `Queue_batch` for per-message `ack`/`retry`), or an HTTP pull
     consumer (`Cloudflare_services_lwt.Queues.pull`/`ack`).

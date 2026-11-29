@@ -51,17 +51,26 @@ module type S = sig
       implementations do (with [Invalid_argument]). *)
 end
 
-(** Operations defined in terms of {!module-type:S}. *)
-module Make (K : S) : sig
-  include S with module Io = K.Io and type t = K.t
+(** {!module-type:S} and operations defined in terms of it, which the
+    instances ([Cloudflare_worker.Kv], [Cloudflare_services_lwt.Kv], ...)
+    have. *)
+module type Ext = sig
+  include S
 
   val get_json : t -> 'a Jsont.t -> string -> 'a option Io.t
+  (** A value stored as JSON. Fails with [Cloudflare_runtime.Error
+      (Runtime _)] if it does not decode. *)
+
   val put_json :
     ?expiration:float -> ?expiration_ttl:int -> ?metadata:Jsont.json -> t -> 'a Jsont.t -> string -> 'a -> unit Io.t
 
   val fold_keys : ?prefix:string -> t -> ('acc -> key -> 'acc Io.t) -> 'acc -> 'acc Io.t
   (** Over all the keys, following cursors. *)
 end
+
+(** The operations of {!module-type:Ext}, for another implementation of
+    {!module-type:S}. *)
+module Make (K : S) : Ext with module Io = K.Io and type t = K.t
 
 (**/**)
 

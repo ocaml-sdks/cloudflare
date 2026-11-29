@@ -200,7 +200,6 @@ module Mock_runner : R.RUNNER with module Io = Mock_io and type client = R.http_
 end
 
 module Kv = Cloudflare_services_rest.Kv.Make (Mock_runner)
-module Kv_ext = Cloudflare_kv.Make (Kv)
 module R2 = Cloudflare_services_rest.R2.Make (Mock_runner)
 module D1 = Cloudflare_services_rest.D1.Make (Mock_runner)
 module Queues = Cloudflare_services_rest.Queues.Make (Mock_runner)
@@ -220,7 +219,7 @@ let test_kv_service () =
   check_raises (fun () -> Kv.get missing_ns "k")
     (function R.Error (R.Api { errors = [ { code = 10013; _ } ]; _ }) -> true | _ -> false)
     "KV 404 code 10013 propagates Api error";
-  (* Kv.put floors expiration; Kv_ext.put_json supports ?metadata and get_json fails with Runtime on bad JSON. *)
+  (* Kv.put floors expiration; Kv.put_json supports ?metadata and get_json fails with Runtime on bad JSON. *)
   let last_url = ref "" in
   let kv =
     Kv.v ~account_id:"acc" ~namespace_id:"ns" (fun req ->
@@ -230,10 +229,10 @@ let test_kv_service () =
   in
   Kv.put ~expiration:1700000000.9 kv "k" "v";
   check (String.ends_with ~suffix:"expiration=1700000000" !last_url) "KV expiration floored";
-  Kv_ext.put_json ~metadata:(Jsont.Json.bool true) kv Jsont.int "k" 42;
-  check_raises (fun () -> Kv_ext.get_json kv Jsont.int "k")
+  Kv.put_json ~metadata:(Jsont.Json.bool true) kv Jsont.int "k" 42;
+  check_raises (fun () -> Kv.get_json kv Jsont.int "k")
     (function R.Error (R.Runtime _) -> true | _ -> false)
-    "Kv_ext.get_json invalid JSON raises Runtime error"
+    "Kv.get_json invalid JSON raises Runtime error"
 
 let test_r2_service () =
   check (Cloudflare_r2.unquote {|W/"abc"|} = "abc") "R2 unquote weak etag";
@@ -333,6 +332,30 @@ let test_queues_and_ai_services () =
   check_raises (fun () -> Queues.ack q_warn [ lease ])
     (function R.Error (R.Runtime _) -> true | _ -> false)
     "Queues.ack warnings raise Runtime";
+  (* send_json / send_batch_json encode with the codec; Cloudflare_queues.json decodes bodies *)
+  let sent = ref [] in
+  let q_json =
+    Queues.v ~account_id:"acc" ~queue_id:"q" (fun req ->
+        sent := Option.value ~default:"" req.body :: !sent;
+        (200, [], {|{"success":true,"errors":[],"messages":[],"result":{}}|}))
+  in
+  Queues.send_json q_json Jsont.(list int) [ 1; 2 ];
+  Queues.send_batch_json q_json Jsont.int [ 3; 4 ];
+  check
+    (List.rev !sent
+    = [ {|{"content_type":"json","body":[1,2]}|};
+        {|{"messages":[{"content_type":"json","body":3},{"content_type":"json","body":4}]}|} ])
+    "Queues.send_json / send_batch_json bodies";
+  let msg body = { Cloudflare_queues.id = "m"; timestamp_ms = 0.; attempts = 1; body } in
+  check (Cloudflare_queues.json Jsont.(list int) (msg (`Json (Jsont.Json.list [ Jsont.Json.int 1; Jsont.Json.int 2 ]))) = [ 1; 2 ])
+    "Cloudflare_queues.json decodes a JSON body";
+  check (Cloudflare_queues.json Jsont.string (msg (`Text "s")) = "s") "Cloudflare_queues.json: a text body is a JSON string";
+  check_raises (fun () -> Cloudflare_queues.json Jsont.int (msg (`Text "s")))
+    (function R.Error (R.Runtime _) -> true | _ -> false)
+    "Cloudflare_queues.json: wrong type raises Runtime";
+  check_raises (fun () -> Cloudflare_queues.json Jsont.int (msg (`Bytes "b")))
+    (function R.Error (R.Runtime _) -> true | _ -> false)
+    "Cloudflare_queues.json: bytes raise Runtime";
   (* Ai rejects path traversal segments *)
   let ai = Ai.v ~account_id:"acc" (fun _ -> failwith "should not be called") in
   List.iter

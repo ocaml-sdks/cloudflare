@@ -1,6 +1,6 @@
 (** Queues through a queue producer binding, inside a Worker. *)
 
-include Cloudflare_queues.Producer with module Io = Cloudflare_lwt.Io
+include Cloudflare_queues.Producer_ext with module Io = Cloudflare_lwt.Io
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 

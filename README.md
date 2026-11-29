@@ -130,6 +130,8 @@ the REST API's, converted from the OpenAPI specification. The guides:
     records of a zone, through the REST API);
   - `kv_counter`: a Worker with a typed environment, counting visits in
     Workers KV through its binding;
+  - `notes`: a JSON API on D1, with a KV read cache, R2 attachments and a
+    queue of events (runs locally with `wrangler dev`, no account needed);
   - `do_counter`: exact counters with a Durable Object written in OCaml;
   - `zone_report`: the DNS records of each zone counted by type, read
     concurrently with Eio (native);

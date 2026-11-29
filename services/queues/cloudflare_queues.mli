@@ -41,3 +41,25 @@ module type Producer = sig
   val send_batch : ?delay_seconds:int -> t -> payload list -> unit Io.t
   (** At most 100 messages. *)
 end
+
+(** {!module-type:Producer} and operations defined in terms of it, which
+    the instances ([Cloudflare_worker.Queues],
+    [Cloudflare_services_lwt.Queues], ...) have. *)
+module type Producer_ext = sig
+  include Producer
+
+  val send_json : ?delay_seconds:int -> t -> 'a Jsont.t -> 'a -> unit Io.t
+  (** A value, as JSON. *)
+
+  val send_batch_json : ?delay_seconds:int -> t -> 'a Jsont.t -> 'a list -> unit Io.t
+end
+
+(** The operations of {!module-type:Producer_ext}, for another
+    implementation of {!module-type:Producer}. *)
+module Make_producer (P : Producer) : Producer_ext with module Io = P.Io and type t = P.t
+
+val json : 'a Jsont.t -> message -> 'a
+(** The body of a received message, decoded with a codec (a [`Text s] body
+    is the JSON string [s], see above). Raises
+    [Cloudflare_runtime.Error (Runtime _)] if it does not decode, or if
+    the body is bytes. *)

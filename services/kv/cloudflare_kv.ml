@@ -27,6 +27,15 @@ let json_to_string j =
   | Ok s -> s
   | Error e -> raise (Cloudflare_runtime.Error (Cloudflare_runtime.Runtime e))
 
+module type Ext = sig
+  include S
+
+  val get_json : t -> 'a Jsont.t -> string -> 'a option Io.t
+  val put_json :
+    ?expiration:float -> ?expiration_ttl:int -> ?metadata:Jsont.json -> t -> 'a Jsont.t -> string -> 'a -> unit Io.t
+  val fold_keys : ?prefix:string -> t -> ('acc -> key -> 'acc Io.t) -> 'acc -> 'acc Io.t
+end
+
 module Make (K : S) = struct
   include K
 

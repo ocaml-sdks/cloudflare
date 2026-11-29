@@ -106,4 +106,16 @@ module Make (R : Rt.RUNNER) = struct
         in
         Io.fail (Rt.Error (Rt.Runtime ("Queues.ack warnings: " ^ details)))
     | _ -> Io.return ()
+
+  module Ext = Cloudflare_queues.Make_producer (struct
+    module Io = Io
+
+    type nonrec t = t
+
+    let send = send
+    let send_batch = send_batch
+  end)
+
+  let send_json = Ext.send_json
+  let send_batch_json = Ext.send_batch_json
 end

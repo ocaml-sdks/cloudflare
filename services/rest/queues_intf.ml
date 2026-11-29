@@ -2,7 +2,7 @@
     [Cloudflare_services_eio.Queues], ...). *)
 
 module type S = sig
-  include Cloudflare_queues.Producer
+  include Cloudflare_queues.Producer_ext
 
   type client
   (** The runner's client ([Cloudflare_lwt.Client.t], ...). *)

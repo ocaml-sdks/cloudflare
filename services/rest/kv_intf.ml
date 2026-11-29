@@ -1,7 +1,7 @@
 (** The signature of the KV instances ([Cloudflare_services_lwt.Kv], [Cloudflare_services_eio.Kv], ...). *)
 
 module type S = sig
-  include Cloudflare_kv.S
+  include Cloudflare_kv.Ext
 
   type client
   (** The runner's client ([Cloudflare_lwt.Client.t], ...). *)

@@ -27,6 +27,11 @@ First release.
   named after it (`Update_body`, an alias). Untagged union alternatives are
   named after their title (`Text_to_image`) or after a member only they
   have (`With_value`) rather than numbered.
+- The KV and Queues instances (binding and REST) have JSON helpers
+  directly: `get_json`, `put_json`, `fold_keys`, `send_json`,
+  `send_batch_json` (`Cloudflare_kv.Ext`, `Cloudflare_queues.Producer_ext`),
+  and `Cloudflare_queues.json` decodes a received message. Example
+  `notes`: a JSON API on D1, KV, R2 and a queue.
 - Sending `null`: in types sent in requests, an optional member that may
   be `null` (and that the server does not set) is `'a option option`:
   `Some None` is `null` (e.g. clearing a DNS record's comment), `None`

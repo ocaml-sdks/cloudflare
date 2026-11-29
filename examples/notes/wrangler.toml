@@ -1,0 +1,29 @@
+# A JSON API for notes: D1 (the notes), KV (a read cache), R2 (attachments)
+# and a queue (notifications). Run with: npx wrangler dev -c
+# examples/notes/wrangler.toml (after dune build ./examples/notes/dist);
+# local storage needs no account. env.ml and env.mli come from this file:
+# cloudflare-gen-env --wrangler wrangler.toml . (worker/gen-env.sh here).
+name = "notes"
+main = "../../_build/default/examples/notes/dist/index.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "notes"
+database_id = "local-notes"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "local-notes-cache"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "notes-files"
+
+[[queues.producers]]
+binding = "EVENTS"
+queue = "notes-events"
+
+[[queues.consumers]]
+queue = "notes-events"
+max_batch_timeout = 1

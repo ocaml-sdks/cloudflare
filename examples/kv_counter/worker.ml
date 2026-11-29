@@ -23,8 +23,6 @@ let count kv path =
   in
   Lwt.return n
 
-module Kv_ext = Cloudflare_kv.Make (Kv)
-
 let counts kv =
   let line (k : Cloudflare_kv.key) =
     let path =
@@ -36,7 +34,7 @@ let counts kv =
     | _ -> Printf.sprintf "     ?  %s\n" path
   in
   let* lines =
-    Kv_ext.fold_keys ~prefix kv
+    Kv.fold_keys ~prefix kv
       (fun acc k -> Lwt.return (line k :: acc))
       []
   in

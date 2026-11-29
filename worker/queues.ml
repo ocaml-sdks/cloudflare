@@ -43,6 +43,17 @@ let send_batch ?delay_seconds q = function
                ps))
         (fun msgs -> call q "sendBatch" [| Js.Unsafe.inject (Js.array (Array.of_list msgs)); options ?delay_seconds None |])
 
+module Ext = Cloudflare_queues.Make_producer (struct
+  module Io = Io
+
+  type nonrec t = t
+
+  let send = send
+  let send_batch = send_batch
+end)
+
+let send_json = Ext.send_json
+let send_batch_json = Ext.send_batch_json
 let json_of_js = Cloudflare_js.to_json
 
 let is_array_buffer_view v =

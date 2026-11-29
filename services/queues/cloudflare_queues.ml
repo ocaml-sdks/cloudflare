@@ -10,3 +10,38 @@ module type Producer = sig
   val send : ?delay_seconds:int -> t -> payload -> unit Io.t
   val send_batch : ?delay_seconds:int -> t -> payload list -> unit Io.t
 end
+
+module type Producer_ext = sig
+  include Producer
+
+  val send_json : ?delay_seconds:int -> t -> 'a Jsont.t -> 'a -> unit Io.t
+  val send_batch_json : ?delay_seconds:int -> t -> 'a Jsont.t -> 'a list -> unit Io.t
+end
+
+let runtime_error e = Cloudflare_runtime.Error (Cloudflare_runtime.Runtime e)
+let encode codec v = Cloudflare_runtime.Tagged.protect (fun () -> Jsont.Json.encode codec v)
+
+module Make_producer (P : Producer) = struct
+  include P
+
+  let send_json ?delay_seconds q codec v =
+    match encode codec v with Ok j -> P.send ?delay_seconds q (`Json j) | Error e -> P.Io.fail (runtime_error e)
+
+  let send_batch_json ?delay_seconds q codec vs =
+    let rec encode_all acc = function
+      | [] -> Ok (List.rev acc)
+      | v :: vs -> ( match encode codec v with Ok j -> encode_all (`Json j :: acc) vs | Error e -> Error e)
+    in
+    match encode_all [] vs with Ok ps -> P.send_batch ?delay_seconds q ps | Error e -> P.Io.fail (runtime_error e)
+end
+
+let json codec (m : message) =
+  let j =
+    match m.body with
+    | `Json j -> Ok j
+    | `Text s -> Ok (Jsont.Json.string s)
+    | `Bytes _ -> Error "Cloudflare_queues.json: the message body is bytes, not JSON"
+  in
+  match Result.bind j (fun j -> Cloudflare_runtime.Tagged.protect (fun () -> Jsont.Json.decode codec j)) with
+  | Ok v -> v
+  | Error e -> raise (runtime_error e)

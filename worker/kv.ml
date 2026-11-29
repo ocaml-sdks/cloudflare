@@ -64,3 +64,19 @@ let list ?prefix ?limit ?cursor kv =
           (if Js.to_bool (Js.Unsafe.get r "list_complete") then None
            else opt (fun c -> Js.to_string (Js.Unsafe.coerce c)) (Js.Unsafe.get r "cursor"));
       })
+
+module Ext = Cloudflare_kv.Make (struct
+  module Io = Io
+
+  type nonrec t = t
+
+  let get = get
+  let get_with_metadata = get_with_metadata
+  let put = put
+  let delete = delete
+  let list = list
+end)
+
+let get_json = Ext.get_json
+let put_json = Ext.put_json
+let fold_keys = Ext.fold_keys
