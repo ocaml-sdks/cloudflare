@@ -16,7 +16,9 @@ First release.
 - Runners: `cloudflare-api-lwt`, with curl or cohttp backends natively and
   a `fetch` one in Workers; `cloudflare-api-eio`; `cloudflare-api-async`.
   Retries with backoff, timeouts, pagination, and streamed request and
-  response bodies.
+  response bodies, with idle timeouts: a body may take any time while it
+  moves, and one that stalls or is left unread is aborted (its connection
+  and thread released), never cut short silently.
 - Clients (`Client` in each runner) holding credentials, base URL,
   timeout, retry policy, logger and User-Agent; credentials from
   `CLOUDFLARE_API_TOKEN` (or `CLOUDFLARE_API_KEY` and `CLOUDFLARE_EMAIL`,

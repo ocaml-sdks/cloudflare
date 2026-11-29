@@ -66,6 +66,73 @@ let main () =
   let* s = Cloudflare_services_async.R2.get_stream (Cloudflare_services_async.R2.v ~account_id:"acc" ~bucket:id c) "key" in
   let* () = match s with Some (_, d) -> Pipe.drain d.body | None -> Deferred.unit in
   print_endline (services_summary ~base_url (List.rev !events));
+  (* Streamed bodies (as in check.ml). A body is whole only if [transfer]
+     says so. *)
+  let sleep s = Clock_ns.after (Core.Time_ns.Span.of_sec s) in
+  let scase name f =
+    let t0 = Unix.gettimeofday () in
+    let* r = Monitor.try_with ~extract_exn:true f in
+    let outcome =
+      match r with Ok s -> s | Error (R.Error e) -> Format.asprintf "error: %a" R.pp_error e | Error e -> raise e
+    in
+    Printf.printf "%-34s %-45s %.1fs\n%!" name outcome (Unix.gettimeofday () -. t0);
+    Deferred.unit
+  in
+  let raw path = R.make ~meth:`GET ~path:(path ^ "/" ^ id) ~response:R.Text () in
+  let read_all (d : Cloudflare_async.download) =
+    let* l = Pipe.to_list d.body in
+    let* t = d.transfer in
+    match t with Ok () -> return (Printf.sprintf "ok, %d bytes" (String.length (String.concat "" l))) | Error e -> raise (R.Error e)
+  in
+  let* () =
+    scase "stalled 2xx body, timeout 1s" (fun () ->
+        let* d = Cloudflare_async.download ~base_url ~timeout:1. ~auth (raw "/stall") in
+        read_all d)
+  in
+  let* () =
+    scase "stalled error body, timeout 1s" (fun () ->
+        let* d = Cloudflare_async.download ~base_url ~timeout:1. ~retry:Cloudflare_async.no_retry ~auth (raw "/stallerr") in
+        read_all d)
+  in
+  let* () =
+    scase "download unread past its timeout" (fun () ->
+        let* d = Cloudflare_async.download ~base_url ~timeout:1. ~auth (raw "/big") in
+        let* () = sleep 2.5 in
+        read_all d)
+  in
+  let upload_op = R.make ~meth:`PUT ~path:("/upload/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) () in
+  let chunks ~every ~n =
+    Pipe.create_reader ~close_on_exception:true (fun w ->
+        let rec loop i =
+          if i > n then Deferred.unit
+          else
+            let* () = sleep every in
+            let* () = Pipe.write w (String.make 1000 'u') in
+            loop (i + 1)
+        in
+        loop 1)
+  in
+  let* () =
+    scase "upload of 2.5s, progressing, timeout 1s" (fun () ->
+        Deferred.map ~f:(Printf.sprintf "ok, server saw %d bytes")
+          (Cloudflare_async.upload ~base_url ~timeout:1. ~auth (chunks ~every:0.5 ~n:5) upload_op))
+  in
+  let* () =
+    scase "upload stalling, timeout 1s" (fun () ->
+        Deferred.map ~f:(Printf.sprintf "ok, server saw %d bytes")
+          (Cloudflare_async.upload ~base_url ~timeout:1. ~auth (chunks ~every:3. ~n:2) upload_op))
+  in
+  let* () =
+    scase "6 unread downloads, then a request" (fun () ->
+        let* _ds =
+          Deferred.List.map ~how:`Parallel [ 1; 2; 3; 4; 5; 6 ] ~f:(fun _ ->
+              Cloudflare_async.download ~base_url ~timeout:5. ~auth (raw "/big"))
+        in
+        let* () = sleep 0.5 in
+        Deferred.map ~f:(Printf.sprintf "ok, server saw %d request(s)")
+          (Cloudflare_async.run ~base_url ~timeout:5. ~retry:Cloudflare_async.no_retry ~auth
+             (R.make ~meth:`GET ~path:("/x/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) ())))
+  in
   Deferred.unit
 
 let () = Async_unix.Thread_safe.block_on_async_exn main

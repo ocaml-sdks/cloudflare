@@ -22,7 +22,7 @@ let services_summary ~base_url events =
     (String.concat ", " (List.map kind events))
     (events <> [] && List.for_all (fun e -> String.starts_with ~prefix:base_url (url e)) events)
 
-let run ~now ~base_url =
+let run ~now ~sleep ~base_url =
   Random.self_init ();
   let id = Printf.sprintf "%08x" (Random.bits ()) in
   let buf = Buffer.create 512 in
@@ -67,5 +67,59 @@ let run ~now ~base_url =
     let* () = match s with Some (_, body) -> Lwt_stream.junk_while (fun _ -> true) body | None -> Lwt.return () in
     line "%s" (services_summary ~base_url (List.rev !events));
     Lwt.return ()
+  in
+  (* Streamed bodies: abandoned, stalled or slow transfers must neither hang
+     nor starve later requests. *)
+  let scase name f =
+    let t0 = now () in
+    let* outcome =
+      Lwt.catch f (function Cloudflare_lwt.Error e -> Lwt.return (Format.asprintf "error: %a" R.pp_error e) | e -> Lwt.fail e)
+    in
+    line "%-34s %-45s %.1fs" name outcome (now () -. t0);
+    Lwt.return ()
+  in
+  let raw path = R.make ~meth:`GET ~path:(path ^ "/" ^ id) ~response:R.Text () in
+  let read_all (d : Cloudflare_lwt.download) = Lwt.map (fun l -> String.length (String.concat "" l)) (Lwt_stream.to_list d.body) in
+  let* () =
+    scase "stalled 2xx body, timeout 1s" (fun () ->
+        let* d = Cloudflare_lwt.download ~base_url ~timeout:1. ~auth (raw "/stall") in
+        Lwt.map (Printf.sprintf "ok, %d bytes") (read_all d))
+  in
+  let* () =
+    scase "stalled error body, timeout 1s" (fun () ->
+        let* d = Cloudflare_lwt.download ~base_url ~timeout:1. ~retry:Cloudflare_lwt.no_retry ~auth (raw "/stallerr") in
+        Lwt.map (Printf.sprintf "ok, %d bytes") (read_all d))
+  in
+  let* () =
+    scase "download unread past its timeout" (fun () ->
+        let* d = Cloudflare_lwt.download ~base_url ~timeout:1. ~auth (raw "/big") in
+        let* () = sleep 2.5 in
+        Lwt.map (Printf.sprintf "ok, %d bytes") (read_all d))
+  in
+  let upload_op = R.make ~meth:`PUT ~path:("/upload/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) () in
+  let chunks ~every ~n =
+    let i = ref 0 in
+    Lwt_stream.from (fun () ->
+        incr i;
+        if !i > n then Lwt.return None else Lwt.map (fun () -> Some (String.make 1000 'u')) (sleep every))
+  in
+  let* () =
+    scase "upload of 2.5s, progressing, timeout 1s" (fun () ->
+        Lwt.map (Printf.sprintf "ok, server saw %d bytes")
+          (Cloudflare_lwt.upload ~base_url ~timeout:1. ~auth (chunks ~every:0.5 ~n:5) upload_op))
+  in
+  let* () =
+    scase "upload stalling, timeout 1s" (fun () ->
+        Lwt.map (Printf.sprintf "ok, server saw %d bytes")
+          (Cloudflare_lwt.upload ~base_url ~timeout:1. ~auth (chunks ~every:3. ~n:2) upload_op))
+  in
+  (* Downloads left unread (more than any thread pool), then a request. *)
+  let* () =
+    scase "6 unread downloads, then a request" (fun () ->
+        let* _ds = Lwt_list.map_p (fun _ -> Cloudflare_lwt.download ~base_url ~timeout:5. ~auth (raw "/big")) [ 1; 2; 3; 4; 5; 6 ] in
+        let* () = sleep 0.5 in
+        Lwt.map (Printf.sprintf "ok, server saw %d request(s)")
+          (Cloudflare_lwt.run ~base_url ~timeout:5. ~retry:Cloudflare_lwt.no_retry ~auth
+             (R.make ~meth:`GET ~path:("/x/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) ())))
   in
   Lwt.return (Buffer.contents buf)

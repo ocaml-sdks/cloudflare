@@ -50,7 +50,8 @@ let print_records ~zone_name =
     from 0.5 s up to 8 s.
   - The delay the server asks for is honoured: `retry-after-ms`, or
     `Retry-After` in seconds or as an HTTP date.
-  - Each attempt times out after 60 s by default.
+  - Each attempt times out after 60 s by default. For streamed bodies
+    (below), the timeout is an idle timeout.
   - `run`, `fold_pages` and `all` take `?timeout`, `?retry` (e.g.
     `Cloudflare_lwt.no_retry`) and `?on_retry`.
   - `Cloudflare_runtime.Retry.make` builds a policy: number of retries,
@@ -62,9 +63,19 @@ let print_records ~zone_name =
   response body as a `string Lwt_stream.t`, and `Cloudflare_lwt.upload`
   streams a request body from one (with or without a length). Neither holds
   the body in memory.
-  - Each backend streams: the curl one drives libcurl directly, with a
-    bounded stream for backpressure; cohttp uses its body streams; `fetch`
-    uses JS streams.
+  - Each backend streams: the curl one drives libcurl directly, in a
+    thread of its own per transfer, with a bounded stream for
+    backpressure; cohttp uses its body streams; `fetch` uses JS streams.
+  - **Timeouts:** `timeout` (60 s by default) bounds the wait for the
+    response headers. For the bodies, it is an idle timeout: a transfer may
+    last any time as long as it moves, but is aborted, with a timeout
+    error, once nothing has happened for `timeout` seconds. For a
+    download, that means no data arriving while a read waits, or no read
+    being made: a body left unread is aborted. For an upload, it means the
+    stream giving no chunk, or the response not coming.
+  - A body that fails is never cut short silently: reading it raises
+    `Cloudflare_runtime.Error`. `download`'s `close` gives up on a body at
+    once, releasing the connection.
   - `Cloudflare_services_lwt.R2.get_stream` and `put_stream` build on them.
   - In a Worker, `Cloudflare_stream.of_lwt_stream` / `to_lwt_stream`
     connect REST streams to requests and responses.
@@ -150,19 +161,21 @@ let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
   - Each request has its own connection, on a switch that is finished
     when the request is over.
   - `download ~auth client op f` calls `f` with the response; its body (an
-    `Eio.Flow.source`) can only be read within `f`. `upload` reads its
-    body from any `Eio.Flow.source`.
+    `Eio.Flow.source`) can only be read within `f`. If nothing is read for
+    `timeout` seconds, `f` is cancelled with a timeout error. `upload`
+    reads its body from any `Eio.Flow.source`.
   - Uploads write the request themselves (through cohttp's IO functors
     and `Cohttp_eio.Private.IO`): cohttp-eio's client only sends a
     `Content-Length` with string bodies.
-- **Async** (`cloudflare-api-async`): libcurl in Async's thread pool, as
+- **Async** (`cloudflare-api-async`): libcurl, one thread per transfer, as
   in `cloudflare-api-lwt-curl`. cohttp-async is not used: its only TLS
   path is async_ssl, which does not build against OpenSSL 4.
   - Catch errors with `Monitor.try_with ~extract_exn:true`.
   - A timed-out transfer is aborted (curl's progress callback), instead of
     running on in its thread.
   - Bodies are `string Pipe.Reader.t`s, with pushback. A download's
-    `transfer` tells whether the body was complete.
+    `transfer` tells whether the body was complete (the pipe ends either
+    way). Closing the pipe aborts the transfer at once.
 - **Services:** `Cloudflare_services_eio` and `Cloudflare_services_async`
   (packages `cloudflare-services-eio`, `cloudflare-services-async`) give
   KV, R2, D1, Queues and Workers AI over the REST API:

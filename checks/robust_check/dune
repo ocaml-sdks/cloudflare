@@ -23,7 +23,7 @@
  (name worker)
  (modules worker)
  (modes js wasm)
- (libraries robust_check cloudflare_worker cloudflare_lwt_js js_of_ocaml)
+ (libraries robust_check cloudflare_worker cloudflare_lwt_js js_of_ocaml js_of_ocaml-lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))
 
@@ -43,7 +43,7 @@
  (modules native_eio)
  (libraries cloudflare_runtime jsont
   (select native_eio.ml from
-   (cloudflare_eio cloudflare_services_eio eio eio_main -> native_eio.real.ml)
+   (cloudflare_eio cloudflare_services_eio eio eio_main cstruct -> native_eio.real.ml)
    (-> native_eio.missing.ml))))
 
 (executable
@@ -51,5 +51,5 @@
  (modules native_async)
  (libraries cloudflare_runtime jsont unix
   (select native_async.ml from
-   (cloudflare_async cloudflare_services_async async_kernel async_unix -> native_async.real.ml)
+   (cloudflare_async cloudflare_services_async async async_kernel async_unix core -> native_async.real.ml)
    (-> native_async.missing.ml))))
