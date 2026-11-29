@@ -8,6 +8,11 @@
 open Lwt.Syntax
 module W = Cloudflare_worker
 
+(* Addresses: local defaults, or (deployed) the variables FORWARD_TO and
+   SEND_TO, verified destination addresses of the account, and SEND_FROM,
+   an address of the zone. *)
+let address env name default = Option.value (W.var env name) ~default
+
 let () =
   Cloudflare_email.handle (fun msg env _ctx ->
       let subject = Option.value (Cloudflare_email.header msg "subject") ~default:"" in
@@ -18,7 +23,10 @@ let () =
             Cloudflare_worker_bindings.Incoming_email.set_reject msg "rejected by OCaml";
             Lwt.return "rejected"
         | "forward me" ->
-            let+ r = Cloudflare_email.forward ~headers:[ ("X-Forwarded-By", "OCaml") ] msg "archive@example.com" in
+            let+ r =
+              Cloudflare_email.forward ~headers:[ ("X-Forwarded-By", "OCaml") ] msg
+                (address env "FORWARD_TO" "archive@example.com")
+            in
             "forwarded (message id " ^ (if r.message_id = "" then "empty" else "present") ^ ")"
         | "reply me" ->
             let+ r =
@@ -36,17 +44,19 @@ let () =
            (Cloudflare_worker_bindings.Incoming_email.raw_size msg) (String.length raw) (Cloudflare_worker_bindings.Incoming_email.can_be_forwarded msg) action))
 
 let fetch req env _ctx =
+  let from = address env "SEND_FROM" "sender@example.com" and to_ = address env "SEND_TO" "someone@example.com" in
   match W.Request.path req with
   | "/last" -> Lwt.map (fun v -> W.Response.text (Option.value v ~default:"nothing yet" ^ "\n")) (Cloudflare_worker.Kv.get (Env.kv env) "last")
   | "/send" ->
       let raw =
         String.concat "\r\n"
-          [ "From: sender@example.com"; "To: someone@example.com"; "Subject: built in OCaml";
-            "Message-ID: <cfgen-email-check@example.com>"; "Content-Type: text/plain"; ""; "Hello from Cloudflare_email_message.make." ]
+          [ "From: " ^ from; "To: " ^ to_; "Subject: built in OCaml";
+            Printf.sprintf "Message-ID: <cfgen-email-check-%08x@vouillon.org>" (Random.State.bits (Random.State.make_self_init ()));
+            "Content-Type: text/plain"; ""; "Hello from Cloudflare_email_message.make." ]
       in
       let+ r =
         Cloudflare_worker_bindings.Send_email.send_message (Env.send env)
-          (Cloudflare_email_message.make ~from:"sender@example.com" ~to_:"someone@example.com" raw)
+          (Cloudflare_email_message.make ~from ~to_ raw)
       in
       W.Response.text (Printf.sprintf "send_message: message id %s\n" (if r.message_id = "" then "empty" else "present"))
   | _ -> Lwt.return (W.Response.text ~status:404 "not found\n")
