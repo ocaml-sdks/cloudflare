@@ -156,10 +156,10 @@ val next_page : 'a page op -> 'a page -> 'a page op option
     what [p] says and what [op] accepts ([op.paging]), in this order: the
     next cursor; the next page number, while the totals say there are more
     pages (or, without totals, while pages are full); the next offset.
-    @raise Invalid_argument
-      if [p] says there are more pages but [op] cannot select them by its
-      query (e.g. a search paginated in its request body), rather than stop
-      or repeat the page: [Cloudflare_lwt.all] and the like then fail. *)
+    Raises [Invalid_argument] if [p] says there are more pages but [op]
+    cannot select them by its query (e.g. a search paginated in its request
+    body), rather than stop or repeat the page: [Cloudflare_lwt.all] and
+    the like then fail. *)
 
 (** {1 Untagged unions}
 
