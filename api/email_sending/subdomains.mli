@@ -192,10 +192,8 @@ end
 
 (** At least one of [preview_enabled] or [drop_suppressed_recipients] must be provided. A field omitted from the request body is left unchanged. *)
 module Update_sending_subdomain_properties : sig
-  type t =
-    | Json of Jsont.json
-    | Json_2 of Jsont.json
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [object]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

@@ -4905,26 +4905,9 @@ module App_response_infrastructure_application_type = struct
 end
 
 module Target_criteria_infra_app = struct
-  type t = Json of Jsont.json | Json_2 of Jsont.json | Other of Jsont.json
+  type t = Jsont.json
 
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
-              Json_2 x);
-        ]
-    in
-    let enc = function
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Json_2 x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Target_criteria_infra_app" ~dec ~enc Jsont.json
+  let jsont = Jsont.json
 end
 
 module Connection_rules_ssh = struct
@@ -5115,26 +5098,9 @@ module App_response_infrastructure_application = struct
 end
 
 module Target_criteria_self_hosted_app = struct
-  type t = Json of Jsont.json | Json_2 of Jsont.json | Other of Jsont.json
+  type t = Jsont.json
 
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
-              Json_2 x);
-        ]
-    in
-    let enc = function
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Json_2 x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Target_criteria_self_hosted_app" ~dec ~enc Jsont.json
+  let jsont = Jsont.json
 end
 
 module App_response_browser_rdp_application_type = struct

@@ -2910,10 +2910,8 @@ end
 
 (** Defines targets covered by the application. Use either the legacy top-level target_attributes format or the rule format, but not both. The rule format requires include; require and exclude are optional. *)
 module Target_criteria_infra_app : sig
-  type t =
-    | Json of Jsont.json
-    | Json_2 of Jsont.json
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [object]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -3015,10 +3013,8 @@ end
 
 (** Defines targets covered by the application. Use either the legacy top-level target_attributes format or the rule format, but not both. The rule format requires include; require and exclude are optional. *)
 module Target_criteria_self_hosted_app : sig
-  type t =
-    | Json of Jsont.json
-    | Json_2 of Jsont.json
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [object]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

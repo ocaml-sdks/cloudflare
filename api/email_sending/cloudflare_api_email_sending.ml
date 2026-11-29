@@ -3,34 +3,9 @@
 [@@@warning "-30"]
 
 module Email_builder = struct
-  type t =
-    | Json of Jsont.json
-    | Json_2 of Jsont.json
-    | Json_3 of Jsont.json
-    | Other of Jsont.json
+  type t = Jsont.json
 
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
-              Json_2 x);
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x ->
-              Json_3 x);
-        ]
-    in
-    let enc = function
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Json_2 x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Json_3 x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Email_builder" ~dec ~enc Jsont.json
+  let jsont = Jsont.json
 end
 
 module Email_send_response = struct

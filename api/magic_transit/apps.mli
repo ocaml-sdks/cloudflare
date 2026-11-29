@@ -72,11 +72,8 @@ end
 
 (** Request body of {!val-create}. *)
 module App_add_single_request : sig
-  type t =
-    | Json of Jsont.json  (** Hostnames *)
-    | Json_2 of Jsont.json  (** Subnets *)
-    | Json_3 of Jsont.json  (** Source Subnets *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [object]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -84,13 +81,8 @@ end
 
 (** Request body of {!val-update}. *)
 module App_update_request : sig
-  type t =
-    | Json of Jsont.json  (** Update App Name *)
-    | Json_2 of Jsont.json  (** Update App Type *)
-    | Json_3 of Jsont.json  (** Update App Hostnames *)
-    | Json_4 of Jsont.json  (** Update App Subnets *)
-    | Json_5 of Jsont.json  (** Update App Source Subnets *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [object]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)

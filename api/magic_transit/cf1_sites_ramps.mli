@@ -10,13 +10,8 @@
 
 (** Response of {!val-list}. *)
 module Cf1_site_ramp : sig
-  type t =
-    | Json of Jsont.json
-    | Json_2 of Jsont.json
-    | Json_3 of Jsont.json
-    | Json_4 of Jsont.json
-    | Json_5 of Jsont.json
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [object]. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
