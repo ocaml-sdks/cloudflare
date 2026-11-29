@@ -375,6 +375,15 @@ module Rest : sig
 
   module R2 : sig
     include Cloudflare_services_rest.R2.S with module Io = Io and type client := Cloudflare_lwt.Client.t
+
+    val get_stream : t -> string -> (Cloudflare_r2.info * Stream.t) option
+    (** The object's body as it arrives, as a JS stream (as [R2.get_stream];
+        e.g. to send as a response); [None] if there is no such object. *)
+
+    val put_stream : ?content_type:string -> ?length:int -> t -> string -> Stream.t -> unit
+    (** Store an object from a JS stream (e.g. a request's body), without
+        holding it in memory. Pass [length] if known (sent as
+        [Content-Length]). *)
   end
 
   module D1 : sig

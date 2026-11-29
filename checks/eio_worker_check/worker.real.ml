@@ -153,6 +153,27 @@ let fetch req env _ctx =
       in
       W.R2.delete r2 key;
       Response.text ("R2 stream, 1 MiB: " ^ result ^ "\n")
+  | "/r2-rest-stream" ->
+      (* R2's REST streams in direct style, against a local server (?base=):
+         an upload from a JS stream, then a download as one. *)
+      let client = Cloudflare_lwt.Client.make ~base_url:(q "base") (Cloudflare_runtime.Token "unused") in
+      let r2 = W.Rest.R2.v ~account_id:"acc" ~bucket:"b" client in
+      let chunks = ref [ "abc"; "defg" ] in
+      let body =
+        W.Stream.of_chunks (fun () ->
+            match !chunks with
+            | c :: rest ->
+                chunks := rest;
+                Some c
+            | [] -> None)
+      in
+      W.Rest.R2.put_stream ~length:7 r2 "key" body;
+      let got =
+        match W.Rest.R2.get_stream r2 "key" with
+        | Some (_, s) -> Printf.sprintf "%d bytes" (String.length (W.Stream.to_string s))
+        | None -> "none"
+      in
+      Response.text (Printf.sprintf "put_stream: ok; get_stream: %s\n" got)
   | "/cache" ->
       let c = W.Cache.open_ "cfgen-eio" in
       let key = Request.make "https://cache.example/eio" in

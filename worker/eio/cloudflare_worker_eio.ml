@@ -331,7 +331,28 @@ let run_op client op = match Runner.run client op with Ok v -> v | Error e -> ra
 
 module Rest = struct
   module Kv = Cloudflare_services_rest.Kv.Make (Runner)
-  module R2 = Cloudflare_services_rest.R2.Make (Runner)
+  module R2 = struct
+    include Cloudflare_services_rest.R2.Make (Runner)
+
+    (* Over Cloudflare_lwt's streaming, as JS streams (as the binding's). *)
+    let get_stream t key =
+      await_lwt
+        (Lwt.catch
+           (fun () ->
+             Lwt.map
+               (fun (d : Cloudflare_lwt.download) ->
+                 Some (info_of_headers key d.headers, Cloudflare_stream.of_lwt_stream d.body))
+               (Cloudflare_lwt.Client.download (client t) (get_op t key)))
+           (function
+             | Cloudflare_runtime.Error (Cloudflare_runtime.Api { status = 404; _ }) -> Lwt.return None
+             | e -> Lwt.fail e))
+
+    let put_stream ?content_type ?length t key s =
+      ignore
+        (await_lwt
+           (Cloudflare_lwt.Client.upload ?content_type ?length (client t) (Cloudflare_stream.to_lwt_stream s) (put_op t key)))
+  end
+
   module D1 = Cloudflare_services_rest.D1.Make (Runner)
   module Queues = Cloudflare_services_rest.Queues.Make (Runner)
   module Ai = struct
