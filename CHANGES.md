@@ -49,9 +49,10 @@ First release.
 - List items and map values that may be `null` are `option`s (86 places
   in the Cloudflare API, e.g. `string option list`).
 - Pages: backward paging (`paging.backward`), integer cursors, and lists
-  paginated by the `Link` header (`Link_page`). Code building `paging`
-  records field by field needs `backward`; code matching every kind of
-  response needs `Link_page`.
+  paginated by the `Link` header (`Link_page`), whether the body is the
+  list or an object holding it. Code building `paging` records field by
+  field needs `backward`; code matching every kind of response needs
+  `Link_page`.
 - Errors decode more bodies (`{"success": false, "error": "..."}`,
   FastAPI's `{"detail": ...}`). Credential headers (`Headers`) replace the
   default ones instead of being sent twice.

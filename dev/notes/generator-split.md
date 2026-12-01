@@ -165,10 +165,14 @@ committed, 14 MB) generates with the default profile:
 - names match Octokit's (`repos.list_for_org`, `pulls.list`);
 - 139 lists use `Link` pagination (126 by page number, 13 by cursor).
   Listing `ocaml/ocaml`'s issues anonymously, two per page, followed
-  `page=2` and `page=3` live.
-
-Not handled yet: the 74 operations with a `Link` header whose list is
-inside an object (`{total_count, workflow_runs: [...]}`).
+  `page=2` and `page=3` live;
+- 53 more are lists inside an object (`{total_count, workflow_runs:
+  [...]}`): an object with a single array member, from an operation
+  taking the `Link` cursor. Their pages carry `total_count`. Listing
+  `ocaml/dune`'s workflows, three per page, followed two pages live (total
+  24). Of the other 16 objects declaring a `Link` header, 14 are single
+  objects (no paging parameter) and 2 are `anyOf`s of lists (stargazers,
+  with or without dates), left as plain responses.
 
 The review of steps 1–3 (2026-12-01) found the following, all fixed with
 tests (`gen/test/spec31.json`, `test/test_client.ml`):

@@ -41,4 +41,4 @@
  (name gen31_test)
  (modules gen31_test)
  (package cloudflare-gen)
- (libraries gen_test_m31 openapi_runtime jsont jsont.bytesrw))
+ (libraries gen_test_m31 openapi_runtime cloudflare_runtime jsont jsont.bytesrw))

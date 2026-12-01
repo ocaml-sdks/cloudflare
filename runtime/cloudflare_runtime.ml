@@ -269,10 +269,23 @@ let of_http : type a. ?headers:(string * string) list -> a op -> status:int -> s
     | Text -> Ok body
     | Empty -> Ok ()
     | Raw -> Ok { status; headers = List.map (fun (k, v) -> (String.lowercase_ascii k, v)) headers; body }
-    | Link_page t -> (
-        match decode_json (Jsont.list t) body with
+    | Link_page (t, member) -> (
+        let decoded =
+          match member with
+          | None -> Result.map (fun items -> (items, None)) (decode_json (Jsont.list t) body)
+          | Some name ->
+              (* The list inside an object, with maybe its total count. *)
+              let wrapped =
+                Jsont.Object.map (fun items total -> (items, total))
+                |> Jsont.Object.mem name (Jsont.list t) ~enc:fst
+                |> Jsont.Object.opt_mem "total_count" Jsont.int ~enc:snd
+                |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+              in
+              decode_json wrapped body
+        in
+        match decoded with
         | Error reason -> Error (unexpected ~status ~reason body)
-        | Ok items ->
+        | Ok (items, total_count) ->
             let link = List.find_map (fun (k, v) -> if String.lowercase_ascii k = "link" then Some v else None) headers in
             let cursor =
               match (link, op.paging.cursor_param) with
@@ -285,7 +298,7 @@ let of_http : type a. ?headers:(string * string) list -> a op -> status:int -> s
                 items;
                 info =
                   Some
-                    { page = None; per_page = None; count = Some (List.length items); total_count = None; total_pages = None; cursor; raw };
+                    { page = None; per_page = None; count = Some (List.length items); total_count; total_pages = None; cursor; raw };
               })
   else
     match decode_json failure_jsont body with
