@@ -1,0 +1,114 @@
+# Splitting the generator from the Cloudflare bindings (plan, 2026-12-01)
+
+Goal: an OpenAPI-to-OCaml generator, and the runtime it targets, usable
+for other APIs; the Cloudflare bindings become one user of it. Agreed to
+happen after the 0.1.0 release. Nothing has moved yet.
+
+## What is Cloudflare-specific today
+
+Most of the generator is already general OpenAPI work. The
+Cloudflare-specific parts are few and in known places.
+
+### Generator (`gen/src`, 4,099 lines)
+
+| File | Lines | Cloudflare-specific parts |
+|---|---|---|
+| `normalise.ml` | 1,196 | `response_of`: the envelope (`success`/`errors`/`messages`, `result`, `result_info` for pages). Extensions: `x-fern-sdk-group-name`/`-method-name` (grouping, names), `x-api-token-group` and `x-cfPlanAvailability` (docs), `x-cloudflare-gen-part-name` (ours). The `_account`/`_zone` suffixes for duplicate names. DELETE with an empty-object result returning `unit` (checked on Cloudflare). |
+| `emit.ml` | 786 | The runtime module name (`rt = "Cloudflare_runtime"`). Envelope codecs in operations (`result_jsont`, `page_jsont`, `unit_result_jsont`, `cursor_param`). Doc lines: token permissions, plans, the file header. |
+| `main.ml` | 323 | The layout: areas from group names, `Cloudflare_api_<area>` libraries, `groups.json`, and the grouping of the 273 operations without a group (account/zone copies of `{account_or_zone}` operations). |
+| `markdown_odoc.ml` | 266 | None (Markdown to odoc). |
+| `overrides.ml` | 60 | None (JSON Merge Patches at JSON pointers). |
+| `ts_schema.ml`, `workers_emit.ml`, `workers_gen.ml` | 1,268 | Workers bindings from the runtime's TypeScript declarations: stay with the Cloudflare project. |
+
+General parts of `normalise.ml` and `emit.ml`, the bulk of them:
+- `allOf` flattening;
+- tagged unions (tag inference, hoisting) and untagged unions (ranking, naming);
+- enums with `Other`;
+- type inference for untyped schemas;
+- recursion (`Self`, strongly connected components as `module rec`);
+- `make`, role aliases, `option option` for types sent in requests;
+- multipart and urlencoded bodies;
+- parameters and their order, pagination parameters;
+- lenient decoding;
+- docs.
+
+### Runtime (`runtime/cloudflare_runtime.ml`, 793 lines, and the runners)
+
+Generated code uses, from `Cloudflare_runtime` (counts over `api/`):
+- **General:**
+  - `lenient` (13,423 uses), `path_segment`, `make`, `Json`, `Json_body`, `Query.*`;
+  - `Untagged.*`, `Tagged.*`, `nullable`, `String_map`, `Multipart.*`;
+  - `Empty`, `Text`, `Raw_body`.
+- **Cloudflare's envelope:** `result_jsont` (2,640), `page_jsont` (388), `unit_result_jsont` (242), `cursor_param`.
+
+The rest of the runtime is either general or Cloudflare's:
+- **General:**
+  - the `op` record and `make`, `to_http`/`of_http`;
+  - retries (with `Retry-After` and `retry-after-ms`), timeouts, logging;
+  - the `IO` and `RUNNER` signatures, streaming;
+  - the HTTP transports of the runners (curl, cohttp, fetch, Eio, Async).
+- **Cloudflare's:**
+  - `base_url`;
+  - `auth` (API token, global key, service key headers);
+  - the `error` type's `Api` case and `failure_jsont` (the envelope's `errors`);
+  - pagination shapes (`page_info`, `next_page`);
+  - `CLOUDFLARE_*` environment variables (`Auth.from_env`, `Config`);
+  - the User-Agent.
+
+## Proposed structure
+
+1. **A generator library with an API profile.** A record or module given
+   to `normalise`/`emit` says how to:
+   - **unwrap a response:** recognise an envelope, the paths of the result
+     and of the page information, and which runtime codecs to emit;
+   - **group operations and name them:** from extensions (`x-fern-*`),
+     tags, or paths, with a fallback like `groups.json`;
+   - **add documentation** from extensions (token permissions, plans);
+   - **name things:** the runtime module, the library and module layout,
+     and the file header.
+
+   The Cloudflare profile is what the code does now. A default profile
+   for plain OpenAPI would have no envelope, group by tag (or one module),
+   and use `operationId` for names.
+2. **A general runtime core** (`Openapi_runtime`, say). It holds:
+   - the op record, query and path encoding, multipart;
+   - the union and leniency codecs;
+   - retries, logging, `IO` and `RUNNER`, and the transports.
+
+   `Cloudflare_runtime` includes it and adds:
+   - the envelope codecs, pagination shapes and errors;
+   - authentication, the environment variables and the base URL.
+
+   Generated code keeps calling `Cloudflare_runtime`, so nothing changes
+   for users.
+3. **The runners** (Lwt with curl, cohttp or fetch; Eio; Async) are HTTP
+   transports: they move to the general side. The Cloudflare `Client`s,
+   with credentials and settings, configure them.
+
+## Steps
+
+Each step keeps `api/` byte-for-byte identical; CI's regeneration check
+enforces it.
+
+1. **Profile inside this repository:** move the Cloudflare-specific parts
+   of `normalise`, `emit` and `main` behind the profile interface. The
+   output is unchanged.
+2. **Try a second spec** with a default profile: no envelope, grouping by
+   tags. A small, well-known API is best, to find hidden assumptions; for
+   example a public spec without an envelope, and with `oneOf`
+   discriminators. Write `gen/test`-style tests for what it finds.
+3. **Split the runtime** into the general core and `Cloudflare_runtime`
+   (which includes it). Generated code and users are unchanged.
+4. **After 0.1.0:** move the generator, the general runtime and the
+   runners to their own repository and opam packages. This project then
+   depends on them.
+
+## Open questions
+
+- Names of the new packages (e.g. `openapi-gen` or `ocaml-openapi`, and a
+  runtime package).
+- Which second API to try in step 2. It should be one we would actually
+  use, so that the general mode is exercised by something real.
+- Whether the runners move in step 4 or stay here until a second API needs
+  them. They are the biggest part to move: Lwt with three backends, Eio,
+  Async, and the streaming and early-answer work.
