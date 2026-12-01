@@ -36,7 +36,7 @@ jobs:
           opam exec -- dune build
           -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cloudflare-gen
           @install
-      - run: opam exec -- dune test test
+      - run: opam exec -- dune test test gen/test
       # Native examples and README snippet must compile.
       - run: >
           opam exec -- dune build

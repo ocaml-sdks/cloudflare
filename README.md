@@ -178,6 +178,9 @@ the REST API's, converted from the OpenAPI specification. The guides:
     changes;
     `gen-workers.sh` regenerates `worker/generated/` from
     `workers/bindings.json` and `workers/types/runtime.d.ts`.
+  - `test/`: the generator on a small synthetic spec (recursive types,
+    unions sharing a case, members of types sent in requests), checked by
+    decoding and encoding with the generated module.
   - `src/`: the code. `markdown_odoc.ml` (Markdown to odoc),
     `normalise.ml` (OpenAPI to an intermediate representation), `emit.ml`
     (`.mli`/`.ml` output), `overrides.ml`, `main.ml` (`cloudflare-gen`);

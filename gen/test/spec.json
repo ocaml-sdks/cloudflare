@@ -1,0 +1,263 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "generator test",
+  "version": "1"
+ },
+ "paths": {
+  "/things": {
+   "post": {
+    "x-fern-sdk-group-name": "t",
+    "x-fern-sdk-method-name": "create",
+    "operationId": "create",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/t_thing"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "type": "boolean"
+          },
+          "errors": {
+           "type": "array",
+           "items": {}
+          },
+          "messages": {
+           "type": "array",
+           "items": {}
+          },
+          "result": {
+           "$ref": "#/components/schemas/t_u1"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "x-fern-sdk-group-name": "t",
+    "x-fern-sdk-method-name": "get",
+    "operationId": "get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "type": "boolean"
+          },
+          "errors": {
+           "type": "array",
+           "items": {}
+          },
+          "messages": {
+           "type": "array",
+           "items": {}
+          },
+          "result": {
+           "$ref": "#/components/schemas/t_tree"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/pairs": {
+   "get": {
+    "x-fern-sdk-group-name": "t",
+    "x-fern-sdk-method-name": "pairs",
+    "operationId": "pairs",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "type": "boolean"
+          },
+          "errors": {
+           "type": "array",
+           "items": {}
+          },
+          "messages": {
+           "type": "array",
+           "items": {}
+          },
+          "result": {
+           "$ref": "#/components/schemas/t_ping"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "t_u1": {
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/t_shared"
+     },
+     {
+      "$ref": "#/components/schemas/t_only1"
+     }
+    ]
+   },
+   "t_u2": {
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/t_shared"
+     },
+     {
+      "$ref": "#/components/schemas/t_only2"
+     }
+    ]
+   },
+   "t_shared": {
+    "type": "object",
+    "required": [
+     "type"
+    ],
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "shared"
+      ]
+     },
+     "x": {
+      "type": "string"
+     },
+     "back": {
+      "$ref": "#/components/schemas/t_u2"
+     }
+    }
+   },
+   "t_only1": {
+    "type": "object",
+    "required": [
+     "type"
+    ],
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "one"
+      ]
+     },
+     "y": {
+      "type": "string"
+     }
+    }
+   },
+   "t_only2": {
+    "type": "object",
+    "required": [
+     "type"
+    ],
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "two"
+      ]
+     },
+     "z": {
+      "type": "integer"
+     }
+    }
+   },
+   "t_tree": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/t_tree"
+      }
+     },
+     "named": {
+      "type": "object",
+      "additionalProperties": {
+       "$ref": "#/components/schemas/t_tree"
+      }
+     }
+    }
+   },
+   "t_ping": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "integer"
+     },
+     "pong": {
+      "$ref": "#/components/schemas/t_pong"
+     }
+    }
+   },
+   "t_pong": {
+    "type": "object",
+    "properties": {
+     "m": {
+      "type": "integer"
+     },
+     "ping": {
+      "$ref": "#/components/schemas/t_ping"
+     }
+    }
+   },
+   "t_thing": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "maybe"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "readOnly": true
+     },
+     "name": {
+      "type": "string"
+     },
+     "maybe": {
+      "type": "string",
+      "nullable": true
+     },
+     "note": {
+      "type": "string",
+      "nullable": true
+     }
+    }
+   }
+  }
+ }
+}

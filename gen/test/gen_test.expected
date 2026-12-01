@@ -1,0 +1,7 @@
+shared case: {"type":"shared","x":"1","back":{"type":"shared","x":"2","back":{"type":"two","z":3}}}
+other case: {"type":"one","y":"a"}
+tree: {"label":"root","children":[{"label":"a"}],"named":{"b":{"children":[]}}}
+ping-pong: {"n":1,"pong":{"m":2,"ping":{"n":3}}}
+thing: {"name":"a","maybe":null}
+thing, null note: {"name":"a","maybe":"m","note":null}
+thing, note: {"name":"a","maybe":null,"note":"n"}

@@ -1,0 +1,22 @@
+; The generator on a small synthetic spec (spec.json): recursive and
+; mutually recursive types, tagged unions sharing a case that refers back
+; to one of them, and the members of a type sent in requests. The generated
+; module is compiled, and gen_test decodes and encodes values with it.
+(rule
+ (targets m.ml m.mli)
+ (deps spec.json)
+ (action
+  (with-stdout-to gen.log
+   (run %{exe:../src/main.exe} spec.json t t_ m . "Generator test"))))
+
+(library
+ (name gen_test_m)
+ (modules m)
+ (flags (:standard -w -a))
+ (libraries cloudflare_runtime jsont))
+
+(test
+ (name gen_test)
+ (modules gen_test)
+ (package cloudflare-gen)
+ (libraries gen_test_m cloudflare_runtime jsont jsont.bytesrw))
