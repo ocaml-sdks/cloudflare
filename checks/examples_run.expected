@@ -1,0 +1,98 @@
+=== wasm
+--- kv_counter
+/a: 1 visit
+
+/a: 2 visits
+
+/b: 1 visit
+
+     2  /a
+     1  /b
+
+--- do_counter
+/x: 1
+
+/x: 2
+
+/y: 1
+
+--- notes
+{"id":1,"title":"first","body":"hello"}
+{"id":2,"title":"second","body":"world"}
+[{"id":1,"title":"first","body":"hello"},{"id":2,"title":"second","body":"world"}]
+x-cache: miss
+x-cache: hit
+{"error":"no such note"}
+{"error":"Request.json: Expected string but found number (at .title)"}
+204
+attached
+Content-Type: text/plain
+event: note 1 created: first
+event: note 2 created: second
+--- notes_eio
+{"id":1,"title":"first","body":"hello"}
+{"id":2,"title":"second","body":"world"}
+[{"id":1,"title":"first","body":"hello"},{"id":2,"title":"second","body":"world"}]
+x-cache: miss
+x-cache: hit
+{"error":"no such note"}
+{"error":"Request.json: Expected string but found number (at .title)"}
+204
+attached
+Content-Type: text/plain
+event: note 1 created: first
+event: note 2 created: second
+--- chat_room
+alice received [ 'alice: hello from alice', 'bob: hi alice' ]
+bob received [ 'alice: hello from alice', 'bob: hi alice' ]
+history [ 'alice: hello from alice', 'bob: hi alice' ] timestamps ok: true
+other room history []
+=== js
+--- kv_counter
+/a: 1 visit
+
+/a: 2 visits
+
+/b: 1 visit
+
+     2  /a
+     1  /b
+
+--- do_counter
+/x: 1
+
+/x: 2
+
+/y: 1
+
+--- notes
+{"id":1,"title":"first","body":"hello"}
+{"id":2,"title":"second","body":"world"}
+[{"id":1,"title":"first","body":"hello"},{"id":2,"title":"second","body":"world"}]
+x-cache: miss
+x-cache: hit
+{"error":"no such note"}
+{"error":"Request.json: Expected string but found number (at .title)"}
+204
+attached
+Content-Type: text/plain
+event: note 1 created: first
+event: note 2 created: second
+--- notes_eio
+{"id":1,"title":"first","body":"hello"}
+{"id":2,"title":"second","body":"world"}
+[{"id":1,"title":"first","body":"hello"},{"id":2,"title":"second","body":"world"}]
+x-cache: miss
+x-cache: hit
+{"error":"no such note"}
+{"error":"Request.json: Expected string but found number (at .title)"}
+204
+attached
+Content-Type: text/plain
+event: note 1 created: first
+event: note 2 created: second
+--- chat_room
+alice received [ 'alice: hello from alice', 'bob: hi alice' ]
+bob received [ 'alice: hello from alice', 'bob: hi alice' ]
+history [ 'alice: hello from alice', 'bob: hi alice' ] timestamps ok: true
+other room history []

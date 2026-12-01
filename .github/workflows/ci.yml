@@ -148,6 +148,8 @@ jobs:
           ./examples/kv_counter/dist ./examples/kv_counter/dist-js
           ./examples/do_counter/dist ./examples/do_counter/dist-js
           ./examples/dns_records/dist ./examples/dns_records/dist-js
+          ./examples/notes/dist ./examples/notes/dist-js
+          ./examples/chat_room/dist ./examples/chat_room/dist-js
       - run: opam exec -- dune build ./test/readme/quick_worker.bc
       # The Eio Worker code (worker/eio, checks/*eio*), which needs eio_js
       # (js_of_ocaml-eio): not released yet, so pinned from its branch. Drop
@@ -177,3 +179,20 @@ jobs:
       # Eio flows link cstruct, whose primitives wasm_of_ocaml lacks: a
       # release build (one module) only.
       - run: opam exec -- dune build --profile release ./checks/eio_flow_check/dist
+      # Run the example Workers under wrangler dev (local storage, no
+      # account): kv_counter, do_counter, notes, notes_eio and chat_room,
+      # with both compilers, and compare what they answer.
+      - run: >
+          opam exec -- dune build --profile release
+          ./examples/notes_eio/dist ./examples/notes_eio/dist-js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: LOGS=wrangler-logs checks/examples_run.sh > examples_run.out 2>&1 || { cat examples_run.out; exit 1; }
+      - run: diff -u checks/examples_run.expected examples_run.out
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wrangler-logs
+          path: wrangler-logs

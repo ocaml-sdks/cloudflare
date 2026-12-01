@@ -10,8 +10,12 @@ const open = (user) => new Promise((resolve, reject) => {
 });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const alice = await open('alice'), bob = await open('bob');
-alice.send('hello from alice'); await sleep(300);
-bob.send('hi alice'); await sleep(500);
+// Wait (up to 10 s) until every client has received n messages.
+const received = async (n) => {
+  for (let i = 0; i < 100 && [alice, bob].some((ws) => ws.received.length < n); i++) await sleep(100);
+};
+alice.send('hello from alice'); await received(1);
+bob.send('hi alice'); await received(2);
 for (const ws of [alice, bob]) console.log(ws.url.split('user=')[1], 'received', ws.received.map((m) => `${m.user}: ${m.text}`));
 const h = await (await fetch(`${base}/rooms/lobby/history`)).json();
 console.log('history', h.map((m) => `${m.user}: ${m.text}`), 'timestamps ok:', h.every((m) => m.at > 1.7e12));

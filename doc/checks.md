@@ -3,10 +3,17 @@
 What has been checked, and how.
 
 
+**In CI**, besides `dune test`: `checks/examples_run.sh` runs the example
+Workers under `wrangler dev` (local storage, no account), with both
+compilers, and compares what they answer with
+`checks/examples_run.expected`: `kv_counter`, `do_counter`, `notes` (D1,
+KV, R2, a queue), `notes_eio` and `chat_room` (a Durable Object with
+WebSockets).
+
 All of these were run on 2026-11-27, with read-only or test resources
 (zone `vouillon.org`, KV namespace `ocaml-cloudflare-kv-check`, R2 bucket
 `ocaml-cloudflare-r2-check`, D1 database `ocaml-cloudflare-d1-check`, queue
-`ocaml-cloudflare-queue-check`):
+`ocaml-cloudflare-queue-check`; their names then started with `cfgen-`):
 
 - **REST, natively:**
   - DNS records with offset and cursor pagination;
@@ -53,6 +60,10 @@ All of these were run on 2026-11-27, with read-only or test resources
     - email needs Email Routing on a zone.
 - **`dune test`:** fixture tests of decoding, encoding and request
   building.
+- **The examples on the edge** (2026-12-01, release wasm builds, temporary
+  resources deleted after): `notes`, `notes_eio` (all routes, the KV cache,
+  the queue consumer) and `chat_room` (two users; messages still delivered
+  after 30 s idle, long enough for the object to hibernate).
 - **Zone settings, live** (`dev/tools/zone_settings`, `dev/tools/decode_items`):
   all 56 settings of a real zone decode, a union of 67 tagged cases. One
   needed an override (`proxy_read_timeout` comes as a string). 8 are not
