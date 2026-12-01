@@ -85,4 +85,4 @@
  (name cloudflare-gen)
  (synopsis "Generator of the Cloudflare API bindings (development tool)")
  (description "Generates cloudflare-api from Cloudflare's OpenAPI specification (gen/gen-api.sh), Worker bindings from the Workers runtime's TypeScript declarations (cloudflare-gen-workers), and typed Worker environments from wrangler configurations (cloudflare-gen-env).")
- (depends (ocaml (>= 5.1)) dune (cmarkit (>= 0.3.0)) (yojson (>= 2.0.0))))
+ (depends (ocaml (>= 5.1)) dune (cmarkit (>= 0.3.0)) (yojson (>= 2.0.0)) (cloudflare-api (and (= :version) :with-test)) (jsont (and (>= 0.4.0) :with-test))))

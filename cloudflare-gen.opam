@@ -13,6 +13,8 @@ depends: [
   "dune" {>= "3.18"}
   "cmarkit" {>= "0.3.0"}
   "yojson" {>= "2.0.0"}
+  "cloudflare-api" {= version & with-test}
+  "jsont" {>= "0.4.0" & with-test}
   "odoc" {with-doc}
 ]
 build: [
