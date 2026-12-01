@@ -141,7 +141,10 @@ enforces it.
    - `next_page`'s error message names `Openapi_runtime.next_page`;
    - `auth` has a new case, so matches listing every case need it.
 
-   `checks/anthropic_check` lists models live; it needs a key.
+   `checks/anthropic_check` lists models live. Checked on 2026-12-01:
+   - 14 models, decoded, in 7 pages of 2 (`after_id`);
+   - a missing model gives
+     `HTTP 404, not_found_error: model: no-such-model` (`Status`).
 4. **After 0.1.0:** move the generator, the general runtime and the
    runners to their own repository and opam packages. This project then
    depends on them.
