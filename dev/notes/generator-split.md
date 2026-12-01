@@ -100,6 +100,23 @@ enforces it.
 2. **Try a second spec** (Anthropic's, see below) with a default profile:
    no envelope, grouping from paths and `operationId`s. Write
    `gen/test`-style tests for what it finds.
+   Done so far (2026-12-01):
+   - OpenAPI 3.1 rewriting (`gen/src/openapi31.ml`);
+   - fixed query parameters from paths (`?beta=true`);
+   - grouping from paths;
+   - the driver's `--plain` and `--plain-group` modes.
+
+   All 409 operations of Anthropic's spec generate (22 groups) and
+   compile. `gen/test/anthropic` builds a Messages request with `make` and
+   decodes a response with every kind of content block.
+
+   Not done yet:
+   - names: `operationId`s give `messages_post`, `models_list`, where the
+     SDKs say `create` and `list`;
+   - pagination for plain specs (`has_more`, `first_id`, `last_id`);
+   - the `anthropic-version` header as a client setting;
+   - streaming;
+   - a live call.
 3. **Split the runtime** into the general core and `Cloudflare_runtime`
    (which includes it). Generated code and users are unchanged.
 4. **After 0.1.0:** move the generator, the general runtime and the
