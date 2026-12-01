@@ -27,7 +27,8 @@ end
 
 module End_user_public_destination : sig
   type t = {
-    uri : string;  (** The public hostname and optional path to secure. *)
+    uri : string;
+        (** The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded. *)
   }
 
   val jsont : t Jsont.t
@@ -333,7 +334,7 @@ module Destinations_item_Public : sig
     overrides : Destination_overrides_item.t list option;
         (** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. *)
     uri : string option;
-        (** The URI of the destination. Public destinations' URIs can include a domain and path with {{:https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/} wildcards}. *)
+        (** The URI of the destination. Public destinations' URIs can include a domain and path with {{:https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/} wildcards}. Non-ASCII whitespace in the path must be percent-encoded. *)
   }
 
   val jsont : t Jsont.t

@@ -2,7 +2,8 @@
    interfaces: areas and groups (files) added or removed, and, per file,
    operations ([val]) and types (top-level modules) removed or added. A
    module removed and another added in the same file is usually a rename.
-   With -v, the names themselves. *)
+   Files whose interface changed otherwise (members, docs) are counted, and
+   listed with -v, which also gives the names. *)
 
 let read_lines f = In_channel.with_open_bin f In_channel.input_all |> String.split_on_char '\n'
 
@@ -50,12 +51,15 @@ let () =
   if verbose then List.iter (Printf.printf "  - %s\n") removed_files;
   count "files added" added_files;
   if verbose then List.iter (Printf.printf "  + %s\n") added_files;
-  let totals = Array.make 4 0 and changed = ref 0 in
+  let totals = Array.make 4 0 and changed = ref 0 and other = ref [] in
   List.iter
     (fun f ->
       if List.mem f new_files then (
         let om, ov = items (Filename.concat old_dir f) and nm, nv = items (Filename.concat new_dir f) in
         let l = [ diff ov nv; diff nv ov; diff om nm; diff nm om ] in
+        if (not (List.exists (( <> ) []) l))
+           && read_lines (Filename.concat old_dir f) <> read_lines (Filename.concat new_dir f)
+        then other := f :: !other;
         if List.exists (( <> ) []) l then (
           incr changed;
           Printf.printf "%s:%s\n" f
@@ -69,7 +73,11 @@ let () =
               (fun sign x -> List.iter (Printf.printf "    %s %s\n" sign) (List.rev x))
               [ "-val"; "+val"; "-module"; "+module" ] l)))
     old_files;
+  if verbose && !other <> [] then (
+    print_endline "members or docs changed:";
+    List.iter (Printf.printf "  %s\n") (List.rev !other));
   Printf.printf
-    "files: %d removed, %d added, %d changed (of %d); operations: %d removed, %d added; types: %d removed, %d added\n"
-    (List.length removed_files) (List.length added_files) !changed (List.length old_files) totals.(0) totals.(1)
-    totals.(2) totals.(3)
+    "files: %d removed, %d added, %d with operations or types changed, %d with members or docs changed (of %d); \
+     operations: %d removed, %d added; types: %d removed, %d added\n"
+    (List.length removed_files) (List.length added_files) !changed (List.length !other) (List.length old_files)
+    totals.(0) totals.(1) totals.(2) totals.(3)

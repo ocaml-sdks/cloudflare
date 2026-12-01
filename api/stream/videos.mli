@@ -251,6 +251,10 @@ Example: [2014-01-02T02:20:00Z]. *)
         (** A user-defined identifier for the media creator.
 
 Example: [creator-id_abcde12345]. *)
+    customer_code : string option;
+        (** The account's unique customer code.
+
+Example: [3rq1kvg6vb54mjjs]. *)
     duration : float option;
         (** The duration of the video in seconds. A value of [-1] means the duration is unknown. The duration becomes available after the upload and before the video is ready. *)
     encoding_mode : Encoding_mode.t option;
@@ -335,6 +339,7 @@ Example: [2014-01-02T02:20:00Z]. *)
     ?clipped_from:string ->
     ?created:string ->
     ?creator:string ->
+    ?customer_code:string ->
     ?duration:float ->
     ?encoding_mode:Encoding_mode.t ->
     ?input:Input.t ->

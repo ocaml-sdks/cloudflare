@@ -103,4 +103,6 @@ Fetches a single page of user results from an Access policy test.
 
 @param page Page number of results.
 
+@param per_page Number of results per page.
+
 @param status Filter users by their policy evaluation status. *)

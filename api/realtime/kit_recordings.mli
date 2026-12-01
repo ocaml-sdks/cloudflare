@@ -540,9 +540,7 @@ val control :
   unit Cloudflare_runtime.op
 (** Pause/Resume/Stop recording.
 
-Pause/Resume/Stop a given recording ID.
-
-{b Note:} A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes.
+Pause/Resume/Stop a given recording ID. A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes.
 
 {b Request:} [PUT /accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}]
 

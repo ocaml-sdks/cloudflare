@@ -298,6 +298,7 @@ module Videos = struct
     clipped_from : string option;
     created : string option;
     creator : string option;
+    customer_code : string option;
     duration : float option;
     encoding_mode : Encoding_mode.t option;
     input : Input.t option;
@@ -331,6 +332,7 @@ module Videos = struct
         clipped_from
         created
         creator
+        customer_code
         duration
         encoding_mode
         input
@@ -361,6 +363,7 @@ module Videos = struct
           clipped_from;
           created;
           creator;
+          customer_code;
           duration;
           encoding_mode;
           input;
@@ -399,6 +402,9 @@ module Videos = struct
     |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.creator)
+    |> Jsont.Object.mem "customerCode" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.customer_code)
     |> Jsont.Object.mem "duration" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.duration)
@@ -474,10 +480,10 @@ module Videos = struct
          ~enc:(fun (r : t) -> r.watermark)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_origins ?clipped_from ?created ?creator ?duration
-      ?encoding_mode ?input ?live_input ?max_duration_seconds ?max_size_bytes
-      ?meta ?modified ?playback ?preview ?preview_status ?public_details
-      ?ready_to_stream ?ready_to_stream_at ?require_signed_ur_ls
+  let make ?allowed_origins ?clipped_from ?created ?creator ?customer_code
+      ?duration ?encoding_mode ?input ?live_input ?max_duration_seconds
+      ?max_size_bytes ?meta ?modified ?playback ?preview ?preview_status
+      ?public_details ?ready_to_stream ?ready_to_stream_at ?require_signed_ur_ls
       ?scheduled_deletion ?size ?status ?thumbnail ?thumbnail_timestamp_pct ?uid
       ?upload_expiry ?uploaded ?watermark () =
     {
@@ -485,6 +491,7 @@ module Videos = struct
       clipped_from;
       created;
       creator;
+      customer_code;
       duration;
       encoding_mode;
       input;
