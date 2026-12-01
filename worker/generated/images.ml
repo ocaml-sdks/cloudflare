@@ -1136,11 +1136,12 @@ module Info_response_with_file_size = struct
     { format; file_size; width; height }
 end
 
-module Info_response_2 = struct
+module Info_response_with_format = struct
   type t = { format : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Info_response_2" (fun format -> { format })
+    Jsont.Object.map ~kind:"Info_response_with_format" (fun format ->
+        { format })
     |> Jsont.Object.mem "format" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1151,7 +1152,7 @@ end
 module Info_response = struct
   type t =
     | With_file_size of Info_response_with_file_size.t
-    | Info_response_2 of Info_response_2.t
+    | With_format of Info_response_with_format.t
     | Other of Jsont.json
 
   let jsont =
@@ -1167,16 +1168,16 @@ module Info_response = struct
             (fun x -> With_file_size x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "format" ], [ "format" ]))
-            Info_response_2.jsont
-            (fun x -> Info_response_2 x);
+            Info_response_with_format.jsont
+            (fun x -> With_format x);
         ]
     in
     let enc = function
       | With_file_size x ->
           Cloudflare_runtime.Untagged.encode Info_response_with_file_size.jsont
             x
-      | Info_response_2 x ->
-          Cloudflare_runtime.Untagged.encode Info_response_2.jsont x
+      | With_format x ->
+          Cloudflare_runtime.Untagged.encode Info_response_with_format.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Info_response" ~dec ~enc Jsont.json

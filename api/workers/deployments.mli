@@ -30,7 +30,7 @@ Example: [deployment]. *)
 end
 
 (** An alternative of {!Deployment_code_update_strategy.t}. *)
-module Deployment_code_update_strategy_1 : sig
+module Deployment_code_update_strategy_with_mode : sig
   type t = {
     mode : string;  (** Apply Durable Object code updates immediately. *)
   }
@@ -63,7 +63,7 @@ end
 (** Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies. *)
 module Deployment_code_update_strategy : sig
   type t =
-    | Deployment_code_update_strategy_1 of Deployment_code_update_strategy_1.t
+    | With_mode of Deployment_code_update_strategy_with_mode.t
     | With_max_delay of Deployment_code_update_strategy_with_max_delay.t
     | Json of Jsont.json
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)

@@ -25,8 +25,9 @@ First release.
   their zero value). Path parameters come first, in the order of the path.
   An operation reusing another's body or response schema gets a module
   named after it (`Update_body`, an alias). Untagged union alternatives are
-  named after their title (`Text_to_image`) or after a member only they
-  have (`With_value`) rather than numbered.
+  named after their title (`Text_to_image`), after a member only they
+  have (`With_value`), or after their members if no other alternative has
+  the same ones (`With_mode_and_region`), rather than numbered.
 - The Eio Worker library has the same helpers (`Kv.get_json`,
   `Queues.send_json`, `Websocket.send_json`, ...). JSON decoding errors
   carry no ANSI escapes (jsont styles them when it believes it writes to

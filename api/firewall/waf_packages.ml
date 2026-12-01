@@ -302,12 +302,12 @@ module Package = struct
     Jsont.map ~kind:"Package" ~dec ~enc Jsont.json
 end
 
-module Package_response_collection_2 = struct
+module Package_response_collection_with_result = struct
   type t = { result : Package.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Package_response_collection_2" (fun result ->
-        { result })
+    Jsont.Object.map ~kind:"Package_response_collection_with_result"
+      (fun result -> { result })
     |> Jsont.Object.mem "result"
          (Jsont.option (Jsont.list Package.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -320,7 +320,7 @@ end
 module Package_response_collection = struct
   type t =
     | Api_response_collection of Api_response_collection.t
-    | Package_response_collection_2 of Package_response_collection_2.t
+    | With_result of Package_response_collection_with_result.t
     | Other of Jsont.json
 
   let jsont =
@@ -336,16 +336,16 @@ module Package_response_collection = struct
             (fun x -> Api_response_collection x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "result" ], []))
-            Package_response_collection_2.jsont
-            (fun x -> Package_response_collection_2 x);
+            Package_response_collection_with_result.jsont
+            (fun x -> With_result x);
         ]
     in
     let enc = function
       | Api_response_collection x ->
           Cloudflare_runtime.Untagged.encode Api_response_collection.jsont x
-      | Package_response_collection_2 x ->
-          Cloudflare_runtime.Untagged.encode Package_response_collection_2.jsont
-            x
+      | With_result x ->
+          Cloudflare_runtime.Untagged.encode
+            Package_response_collection_with_result.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Package_response_collection" ~dec ~enc Jsont.json

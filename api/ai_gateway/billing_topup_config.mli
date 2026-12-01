@@ -46,7 +46,7 @@ Example: [500]. *)
 end
 
 (** An alternative of {!Create_body.t}. *)
-module Create_body_1 : sig
+module Create_body_with_amount_and_threshold : sig
   type t = {
     amount : int;
         (** Auto top-up amount in cents (min 1000).
@@ -117,7 +117,7 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t =
-    | Create_body_1 of Create_body_1.t
+    | With_amount_and_threshold of Create_body_with_amount_and_threshold.t
     | With_consent_version of Create_body_with_consent_version.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -126,7 +126,7 @@ module Create_body : sig
 end
 
 (** An alternative of {!Set_topup_config_result.t}. *)
-module Set_topup_config_result_1 : sig
+module Set_topup_config_result_with_amount_and_threshold : sig
   type t = {
     amount : float;
         (** Auto top-up amount in cents from the request.
@@ -146,7 +146,7 @@ Example: [500]. *)
 end
 
 (** An alternative of {!Set_topup_config_result.t}. *)
-module Set_topup_config_result_2 : sig
+module Set_topup_config_result_with_amount_and_status_and_threshold : sig
   type t = {
     amount : float;
         (** Auto top-up amount in cents from the request.
@@ -204,8 +204,10 @@ end
 (** Response of {!val-create}. *)
 module Set_topup_config_result : sig
   type t =
-    | Set_topup_config_result_1 of Set_topup_config_result_1.t
-    | Set_topup_config_result_2 of Set_topup_config_result_2.t
+    | With_amount_and_threshold of
+        Set_topup_config_result_with_amount_and_threshold.t
+    | With_amount_and_status_and_threshold of
+        Set_topup_config_result_with_amount_and_status_and_threshold.t
     | With_client_secret of Set_topup_config_result_with_client_secret.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 

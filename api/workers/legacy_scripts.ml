@@ -484,11 +484,11 @@ module Observability_2 = struct
     }
 end
 
-module Placement_info_1 = struct
+module Placement_info_with_mode = struct
   type t = { mode : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Placement_info_1" (fun mode -> { mode })
+    Jsont.Object.map ~kind:"Placement_info_with_mode" (fun mode -> { mode })
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -496,11 +496,12 @@ module Placement_info_1 = struct
   let make ~mode () = { mode }
 end
 
-module Placement_info_2 = struct
+module Placement_info_with_region = struct
   type t = { region : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Placement_info_2" (fun region -> { region })
+    Jsont.Object.map ~kind:"Placement_info_with_region" (fun region ->
+        { region })
     |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -508,11 +509,12 @@ module Placement_info_2 = struct
   let make ~region () = { region }
 end
 
-module Placement_info_3 = struct
+module Placement_info_with_hostname = struct
   type t = { hostname : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Placement_info_3" (fun hostname -> { hostname })
+    Jsont.Object.map ~kind:"Placement_info_with_hostname" (fun hostname ->
+        { hostname })
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -520,11 +522,11 @@ module Placement_info_3 = struct
   let make ~hostname () = { hostname }
 end
 
-module Placement_info_4 = struct
+module Placement_info_with_host = struct
   type t = { host : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Placement_info_4" (fun host -> { host })
+    Jsont.Object.map ~kind:"Placement_info_with_host" (fun host -> { host })
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -532,12 +534,12 @@ module Placement_info_4 = struct
   let make ~host () = { host }
 end
 
-module Placement_info_5 = struct
+module Placement_info_with_mode_and_region = struct
   type t = { mode : string; region : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Placement_info_5" (fun mode region ->
-        { mode; region })
+    Jsont.Object.map ~kind:"Placement_info_with_mode_and_region"
+      (fun mode region -> { mode; region })
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -547,12 +549,12 @@ module Placement_info_5 = struct
   let make ~mode ~region () = { mode; region }
 end
 
-module Placement_info_6 = struct
+module Placement_info_with_hostname_and_mode = struct
   type t = { hostname : string; mode : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Placement_info_6" (fun hostname mode ->
-        { hostname; mode })
+    Jsont.Object.map ~kind:"Placement_info_with_hostname_and_mode"
+      (fun hostname mode -> { hostname; mode })
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -562,11 +564,12 @@ module Placement_info_6 = struct
   let make ~hostname ~mode () = { hostname; mode }
 end
 
-module Placement_info_7 = struct
+module Placement_info_with_host_and_mode = struct
   type t = { host : string; mode : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Placement_info_7" (fun host mode -> { host; mode })
+    Jsont.Object.map ~kind:"Placement_info_with_host_and_mode" (fun host mode ->
+        { host; mode })
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -673,13 +676,13 @@ end
 
 module Placement_info = struct
   type t =
-    | Placement_info_1 of Placement_info_1.t
-    | Placement_info_2 of Placement_info_2.t
-    | Placement_info_3 of Placement_info_3.t
-    | Placement_info_4 of Placement_info_4.t
-    | Placement_info_5 of Placement_info_5.t
-    | Placement_info_6 of Placement_info_6.t
-    | Placement_info_7 of Placement_info_7.t
+    | With_mode of Placement_info_with_mode.t
+    | With_region of Placement_info_with_region.t
+    | With_hostname of Placement_info_with_hostname.t
+    | With_host of Placement_info_with_host.t
+    | With_mode_and_region of Placement_info_with_mode_and_region.t
+    | With_hostname_and_mode of Placement_info_with_hostname_and_mode.t
+    | With_host_and_mode of Placement_info_with_host_and_mode.t
     | With_target of Placement_info_with_target.t
     | Other of Jsont.json
 
@@ -690,35 +693,35 @@ module Placement_info = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "mode" ], [ "mode" ]))
-            Placement_info_1.jsont
-            (fun x -> Placement_info_1 x);
+            Placement_info_with_mode.jsont
+            (fun x -> With_mode x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "region" ], [ "region" ]))
-            Placement_info_2.jsont
-            (fun x -> Placement_info_2 x);
+            Placement_info_with_region.jsont
+            (fun x -> With_region x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "hostname" ], [ "hostname" ]))
-            Placement_info_3.jsont
-            (fun x -> Placement_info_3 x);
+            Placement_info_with_hostname.jsont
+            (fun x -> With_hostname x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "host" ], [ "host" ]))
-            Placement_info_4.jsont
-            (fun x -> Placement_info_4 x);
+            Placement_info_with_host.jsont
+            (fun x -> With_host x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "mode"; "region" ], [ "mode"; "region" ]))
-            Placement_info_5.jsont
-            (fun x -> Placement_info_5 x);
+            Placement_info_with_mode_and_region.jsont
+            (fun x -> With_mode_and_region x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "hostname"; "mode" ], [ "mode"; "hostname" ]))
-            Placement_info_6.jsont
-            (fun x -> Placement_info_6 x);
+            Placement_info_with_hostname_and_mode.jsont
+            (fun x -> With_hostname_and_mode x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "host"; "mode" ], [ "mode"; "host" ]))
-            Placement_info_7.jsont
-            (fun x -> Placement_info_7 x);
+            Placement_info_with_host_and_mode.jsont
+            (fun x -> With_host_and_mode x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "mode"; "target" ], [ "mode"; "target" ]))
@@ -727,20 +730,24 @@ module Placement_info = struct
         ]
     in
     let enc = function
-      | Placement_info_1 x ->
-          Cloudflare_runtime.Untagged.encode Placement_info_1.jsont x
-      | Placement_info_2 x ->
-          Cloudflare_runtime.Untagged.encode Placement_info_2.jsont x
-      | Placement_info_3 x ->
-          Cloudflare_runtime.Untagged.encode Placement_info_3.jsont x
-      | Placement_info_4 x ->
-          Cloudflare_runtime.Untagged.encode Placement_info_4.jsont x
-      | Placement_info_5 x ->
-          Cloudflare_runtime.Untagged.encode Placement_info_5.jsont x
-      | Placement_info_6 x ->
-          Cloudflare_runtime.Untagged.encode Placement_info_6.jsont x
-      | Placement_info_7 x ->
-          Cloudflare_runtime.Untagged.encode Placement_info_7.jsont x
+      | With_mode x ->
+          Cloudflare_runtime.Untagged.encode Placement_info_with_mode.jsont x
+      | With_region x ->
+          Cloudflare_runtime.Untagged.encode Placement_info_with_region.jsont x
+      | With_hostname x ->
+          Cloudflare_runtime.Untagged.encode Placement_info_with_hostname.jsont
+            x
+      | With_host x ->
+          Cloudflare_runtime.Untagged.encode Placement_info_with_host.jsont x
+      | With_mode_and_region x ->
+          Cloudflare_runtime.Untagged.encode
+            Placement_info_with_mode_and_region.jsont x
+      | With_hostname_and_mode x ->
+          Cloudflare_runtime.Untagged.encode
+            Placement_info_with_hostname_and_mode.jsont x
+      | With_host_and_mode x ->
+          Cloudflare_runtime.Untagged.encode
+            Placement_info_with_host_and_mode.jsont x
       | With_target x ->
           Cloudflare_runtime.Untagged.encode Placement_info_with_target.jsont x
       | Other j -> j
@@ -2687,13 +2694,13 @@ module Binding_item = struct
   let make ~type_ () = { type_ }
 end
 
-module Update_multipart_body_metadata_code_update_strategy_1 = struct
+module Update_multipart_body_metadata_code_update_strategy_with_mode = struct
   type t = { mode : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Update_multipart_body_metadata_code_update_strategy_1" (fun mode ->
-        { mode })
+      ~kind:"Update_multipart_body_metadata_code_update_strategy_with_mode"
+      (fun mode -> { mode })
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2721,8 +2728,8 @@ end
 
 module Update_multipart_body_metadata_code_update_strategy = struct
   type t =
-    | Update_multipart_body_metadata_code_update_strategy_1 of
-        Update_multipart_body_metadata_code_update_strategy_1.t
+    | With_mode of
+        Update_multipart_body_metadata_code_update_strategy_with_mode.t
     | With_max_delay of
         Update_multipart_body_metadata_code_update_strategy_with_max_delay.t
     | Json of Jsont.json
@@ -2735,8 +2742,8 @@ module Update_multipart_body_metadata_code_update_strategy = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "mode" ], [ "mode" ]))
-            Update_multipart_body_metadata_code_update_strategy_1.jsont
-            (fun x -> Update_multipart_body_metadata_code_update_strategy_1 x);
+            Update_multipart_body_metadata_code_update_strategy_with_mode.jsont
+            (fun x -> With_mode x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "max_delay"; "mode" ], [ "mode" ]))
@@ -2748,9 +2755,10 @@ module Update_multipart_body_metadata_code_update_strategy = struct
         ]
     in
     let enc = function
-      | Update_multipart_body_metadata_code_update_strategy_1 x ->
+      | With_mode x ->
           Cloudflare_runtime.Untagged.encode
-            Update_multipart_body_metadata_code_update_strategy_1.jsont x
+            Update_multipart_body_metadata_code_update_strategy_with_mode.jsont
+            x
       | With_max_delay x ->
           Cloudflare_runtime.Untagged.encode
             Update_multipart_body_metadata_code_update_strategy_with_max_delay

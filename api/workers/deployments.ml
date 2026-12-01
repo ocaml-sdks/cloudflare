@@ -24,12 +24,12 @@ module Deployment_annotations = struct
     { workers_message; workers_triggered_by }
 end
 
-module Deployment_code_update_strategy_1 = struct
+module Deployment_code_update_strategy_with_mode = struct
   type t = { mode : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Deployment_code_update_strategy_1" (fun mode ->
-        { mode })
+    Jsont.Object.map ~kind:"Deployment_code_update_strategy_with_mode"
+      (fun mode -> { mode })
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -55,7 +55,7 @@ end
 
 module Deployment_code_update_strategy = struct
   type t =
-    | Deployment_code_update_strategy_1 of Deployment_code_update_strategy_1.t
+    | With_mode of Deployment_code_update_strategy_with_mode.t
     | With_max_delay of Deployment_code_update_strategy_with_max_delay.t
     | Json of Jsont.json
     | Other of Jsont.json
@@ -67,8 +67,8 @@ module Deployment_code_update_strategy = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "mode" ], [ "mode" ]))
-            Deployment_code_update_strategy_1.jsont
-            (fun x -> Deployment_code_update_strategy_1 x);
+            Deployment_code_update_strategy_with_mode.jsont
+            (fun x -> With_mode x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "max_delay"; "mode" ], [ "mode" ]))
@@ -79,9 +79,9 @@ module Deployment_code_update_strategy = struct
         ]
     in
     let enc = function
-      | Deployment_code_update_strategy_1 x ->
+      | With_mode x ->
           Cloudflare_runtime.Untagged.encode
-            Deployment_code_update_strategy_1.jsont x
+            Deployment_code_update_strategy_with_mode.jsont x
       | With_max_delay x ->
           Cloudflare_runtime.Untagged.encode
             Deployment_code_update_strategy_with_max_delay.jsont x

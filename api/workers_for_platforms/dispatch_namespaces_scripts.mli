@@ -444,7 +444,7 @@ Example: [false]. *)
 end
 
 (** An alternative of {!Placement_info.t}. *)
-module Placement_info_1 : sig
+module Placement_info_with_mode : sig
   type t = {
     mode : string;
         (** Enables {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. *)
@@ -458,7 +458,7 @@ module Placement_info_1 : sig
 end
 
 (** An alternative of {!Placement_info.t}. *)
-module Placement_info_2 : sig
+module Placement_info_with_region : sig
   type t = {
     region : string;
         (** Cloud region for targeted placement in format 'provider:region'.
@@ -474,7 +474,7 @@ Example: [aws:us-east-1]. *)
 end
 
 (** An alternative of {!Placement_info.t}. *)
-module Placement_info_3 : sig
+module Placement_info_with_hostname : sig
   type t = {
     hostname : string;
         (** HTTP hostname for targeted placement.
@@ -490,7 +490,7 @@ Example: [api.example.com]. *)
 end
 
 (** An alternative of {!Placement_info.t}. *)
-module Placement_info_4 : sig
+module Placement_info_with_host : sig
   type t = {
     host : string;
         (** TCP host and port for targeted placement.
@@ -506,7 +506,7 @@ Example: [db.example.com:5432]. *)
 end
 
 (** An alternative of {!Placement_info.t}. *)
-module Placement_info_5 : sig
+module Placement_info_with_mode_and_region : sig
   type t = {
     mode : string;  (** Targeted placement mode. *)
     region : string;
@@ -523,7 +523,7 @@ Example: [aws:us-east-1]. *)
 end
 
 (** An alternative of {!Placement_info.t}. *)
-module Placement_info_6 : sig
+module Placement_info_with_hostname_and_mode : sig
   type t = {
     hostname : string;
         (** HTTP hostname for targeted placement.
@@ -540,7 +540,7 @@ Example: [api.example.com]. *)
 end
 
 (** An alternative of {!Placement_info.t}. *)
-module Placement_info_7 : sig
+module Placement_info_with_host_and_mode : sig
   type t = {
     host : string;
         (** TCP host and port for targeted placement.
@@ -634,13 +634,13 @@ end
 (** Configuration for {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. Specify mode='smart' for Smart Placement, or one of region/hostname/host. *)
 module Placement_info : sig
   type t =
-    | Placement_info_1 of Placement_info_1.t
-    | Placement_info_2 of Placement_info_2.t
-    | Placement_info_3 of Placement_info_3.t
-    | Placement_info_4 of Placement_info_4.t
-    | Placement_info_5 of Placement_info_5.t
-    | Placement_info_6 of Placement_info_6.t
-    | Placement_info_7 of Placement_info_7.t
+    | With_mode of Placement_info_with_mode.t
+    | With_region of Placement_info_with_region.t
+    | With_hostname of Placement_info_with_hostname.t
+    | With_host of Placement_info_with_host.t
+    | With_mode_and_region of Placement_info_with_mode_and_region.t
+    | With_hostname_and_mode of Placement_info_with_hostname_and_mode.t
+    | With_host_and_mode of Placement_info_with_host_and_mode.t
     | With_target of Placement_info_with_target.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -2266,7 +2266,7 @@ module Binding_item : sig
 end
 
 (** An alternative of {!Update_multipart_body_metadata_code_update_strategy.t}. *)
-module Update_multipart_body_metadata_code_update_strategy_1 : sig
+module Update_multipart_body_metadata_code_update_strategy_with_mode : sig
   type t = {
     mode : string;  (** Apply Durable Object code updates immediately. *)
   }
@@ -2299,8 +2299,8 @@ end
 (** Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies. *)
 module Update_multipart_body_metadata_code_update_strategy : sig
   type t =
-    | Update_multipart_body_metadata_code_update_strategy_1 of
-        Update_multipart_body_metadata_code_update_strategy_1.t
+    | With_mode of
+        Update_multipart_body_metadata_code_update_strategy_with_mode.t
     | With_max_delay of
         Update_multipart_body_metadata_code_update_strategy_with_max_delay.t
     | Json of Jsont.json

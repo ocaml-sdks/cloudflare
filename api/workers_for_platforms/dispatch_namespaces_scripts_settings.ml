@@ -2346,12 +2346,12 @@ module Observability_2 = struct
     }
 end
 
-module Namespace_script_and_version_settings_item_placement_1 = struct
+module Namespace_script_and_version_settings_item_placement_with_mode = struct
   type t = { mode : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Namespace_script_and_version_settings_item_placement_1"
+      ~kind:"Namespace_script_and_version_settings_item_placement_with_mode"
       (fun mode -> { mode })
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
@@ -2360,12 +2360,12 @@ module Namespace_script_and_version_settings_item_placement_1 = struct
   let make ~mode () = { mode }
 end
 
-module Namespace_script_and_version_settings_item_placement_2 = struct
+module Namespace_script_and_version_settings_item_placement_with_region = struct
   type t = { region : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Namespace_script_and_version_settings_item_placement_2"
+      ~kind:"Namespace_script_and_version_settings_item_placement_with_region"
       (fun region -> { region })
     |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
@@ -2374,12 +2374,13 @@ module Namespace_script_and_version_settings_item_placement_2 = struct
   let make ~region () = { region }
 end
 
-module Namespace_script_and_version_settings_item_placement_3 = struct
+module Namespace_script_and_version_settings_item_placement_with_hostname =
+struct
   type t = { hostname : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Namespace_script_and_version_settings_item_placement_3"
+      ~kind:"Namespace_script_and_version_settings_item_placement_with_hostname"
       (fun hostname -> { hostname })
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
@@ -2388,12 +2389,12 @@ module Namespace_script_and_version_settings_item_placement_3 = struct
   let make ~hostname () = { hostname }
 end
 
-module Namespace_script_and_version_settings_item_placement_4 = struct
+module Namespace_script_and_version_settings_item_placement_with_host = struct
   type t = { host : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Namespace_script_and_version_settings_item_placement_4"
+      ~kind:"Namespace_script_and_version_settings_item_placement_with_host"
       (fun host -> { host })
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
@@ -2402,12 +2403,14 @@ module Namespace_script_and_version_settings_item_placement_4 = struct
   let make ~host () = { host }
 end
 
-module Namespace_script_and_version_settings_item_placement_5 = struct
+module Namespace_script_and_version_settings_item_placement_with_mode_and_region =
+struct
   type t = { mode : string; region : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Namespace_script_and_version_settings_item_placement_5"
+      ~kind:
+        "Namespace_script_and_version_settings_item_placement_with_mode_and_region"
       (fun mode region -> { mode; region })
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
@@ -2418,12 +2421,15 @@ module Namespace_script_and_version_settings_item_placement_5 = struct
   let make ~mode ~region () = { mode; region }
 end
 
-module Namespace_script_and_version_settings_item_placement_6 = struct
+module
+  Namespace_script_and_version_settings_item_placement_with_hostname_and_mode =
+struct
   type t = { hostname : string; mode : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Namespace_script_and_version_settings_item_placement_6"
+      ~kind:
+        "Namespace_script_and_version_settings_item_placement_with_hostname_and_mode"
       (fun hostname mode -> { hostname; mode })
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
@@ -2434,12 +2440,14 @@ module Namespace_script_and_version_settings_item_placement_6 = struct
   let make ~hostname ~mode () = { hostname; mode }
 end
 
-module Namespace_script_and_version_settings_item_placement_7 = struct
+module Namespace_script_and_version_settings_item_placement_with_host_and_mode =
+struct
   type t = { host : string; mode : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Namespace_script_and_version_settings_item_placement_7"
+      ~kind:
+        "Namespace_script_and_version_settings_item_placement_with_host_and_mode"
       (fun host mode -> { host; mode })
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
@@ -2548,20 +2556,23 @@ end
 
 module Namespace_script_and_version_settings_item_placement = struct
   type t =
-    | Namespace_script_and_version_settings_item_placement_1 of
-        Namespace_script_and_version_settings_item_placement_1.t
-    | Namespace_script_and_version_settings_item_placement_2 of
-        Namespace_script_and_version_settings_item_placement_2.t
-    | Namespace_script_and_version_settings_item_placement_3 of
-        Namespace_script_and_version_settings_item_placement_3.t
-    | Namespace_script_and_version_settings_item_placement_4 of
-        Namespace_script_and_version_settings_item_placement_4.t
-    | Namespace_script_and_version_settings_item_placement_5 of
-        Namespace_script_and_version_settings_item_placement_5.t
-    | Namespace_script_and_version_settings_item_placement_6 of
-        Namespace_script_and_version_settings_item_placement_6.t
-    | Namespace_script_and_version_settings_item_placement_7 of
-        Namespace_script_and_version_settings_item_placement_7.t
+    | With_mode of
+        Namespace_script_and_version_settings_item_placement_with_mode.t
+    | With_region of
+        Namespace_script_and_version_settings_item_placement_with_region.t
+    | With_hostname of
+        Namespace_script_and_version_settings_item_placement_with_hostname.t
+    | With_host of
+        Namespace_script_and_version_settings_item_placement_with_host.t
+    | With_mode_and_region of
+        Namespace_script_and_version_settings_item_placement_with_mode_and_region
+        .t
+    | With_hostname_and_mode of
+        Namespace_script_and_version_settings_item_placement_with_hostname_and_mode
+        .t
+    | With_host_and_mode of
+        Namespace_script_and_version_settings_item_placement_with_host_and_mode
+        .t
     | With_target of
         Namespace_script_and_version_settings_item_placement_with_target.t
     | Other of Jsont.json
@@ -2573,35 +2584,40 @@ module Namespace_script_and_version_settings_item_placement = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "mode" ], [ "mode" ]))
-            Namespace_script_and_version_settings_item_placement_1.jsont
-            (fun x -> Namespace_script_and_version_settings_item_placement_1 x);
+            Namespace_script_and_version_settings_item_placement_with_mode.jsont
+            (fun x -> With_mode x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "region" ], [ "region" ]))
-            Namespace_script_and_version_settings_item_placement_2.jsont
-            (fun x -> Namespace_script_and_version_settings_item_placement_2 x);
+            Namespace_script_and_version_settings_item_placement_with_region
+            .jsont
+            (fun x -> With_region x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "hostname" ], [ "hostname" ]))
-            Namespace_script_and_version_settings_item_placement_3.jsont
-            (fun x -> Namespace_script_and_version_settings_item_placement_3 x);
+            Namespace_script_and_version_settings_item_placement_with_hostname
+            .jsont
+            (fun x -> With_hostname x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "host" ], [ "host" ]))
-            Namespace_script_and_version_settings_item_placement_4.jsont
-            (fun x -> Namespace_script_and_version_settings_item_placement_4 x);
+            Namespace_script_and_version_settings_item_placement_with_host.jsont
+            (fun x -> With_host x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "mode"; "region" ], [ "mode"; "region" ]))
-            Namespace_script_and_version_settings_item_placement_5.jsont
-            (fun x -> Namespace_script_and_version_settings_item_placement_5 x);
+            Namespace_script_and_version_settings_item_placement_with_mode_and_region
+            .jsont
+            (fun x -> With_mode_and_region x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "hostname"; "mode" ], [ "mode"; "hostname" ]))
-            Namespace_script_and_version_settings_item_placement_6.jsont
-            (fun x -> Namespace_script_and_version_settings_item_placement_6 x);
+            Namespace_script_and_version_settings_item_placement_with_hostname_and_mode
+            .jsont
+            (fun x -> With_hostname_and_mode x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "host"; "mode" ], [ "mode"; "host" ]))
-            Namespace_script_and_version_settings_item_placement_7.jsont
-            (fun x -> Namespace_script_and_version_settings_item_placement_7 x);
+            Namespace_script_and_version_settings_item_placement_with_host_and_mode
+            .jsont
+            (fun x -> With_host_and_mode x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "mode"; "target" ], [ "mode"; "target" ]))
@@ -2611,27 +2627,34 @@ module Namespace_script_and_version_settings_item_placement = struct
         ]
     in
     let enc = function
-      | Namespace_script_and_version_settings_item_placement_1 x ->
+      | With_mode x ->
           Cloudflare_runtime.Untagged.encode
-            Namespace_script_and_version_settings_item_placement_1.jsont x
-      | Namespace_script_and_version_settings_item_placement_2 x ->
+            Namespace_script_and_version_settings_item_placement_with_mode.jsont
+            x
+      | With_region x ->
           Cloudflare_runtime.Untagged.encode
-            Namespace_script_and_version_settings_item_placement_2.jsont x
-      | Namespace_script_and_version_settings_item_placement_3 x ->
+            Namespace_script_and_version_settings_item_placement_with_region
+            .jsont x
+      | With_hostname x ->
           Cloudflare_runtime.Untagged.encode
-            Namespace_script_and_version_settings_item_placement_3.jsont x
-      | Namespace_script_and_version_settings_item_placement_4 x ->
+            Namespace_script_and_version_settings_item_placement_with_hostname
+            .jsont x
+      | With_host x ->
           Cloudflare_runtime.Untagged.encode
-            Namespace_script_and_version_settings_item_placement_4.jsont x
-      | Namespace_script_and_version_settings_item_placement_5 x ->
+            Namespace_script_and_version_settings_item_placement_with_host.jsont
+            x
+      | With_mode_and_region x ->
           Cloudflare_runtime.Untagged.encode
-            Namespace_script_and_version_settings_item_placement_5.jsont x
-      | Namespace_script_and_version_settings_item_placement_6 x ->
+            Namespace_script_and_version_settings_item_placement_with_mode_and_region
+            .jsont x
+      | With_hostname_and_mode x ->
           Cloudflare_runtime.Untagged.encode
-            Namespace_script_and_version_settings_item_placement_6.jsont x
-      | Namespace_script_and_version_settings_item_placement_7 x ->
+            Namespace_script_and_version_settings_item_placement_with_hostname_and_mode
+            .jsont x
+      | With_host_and_mode x ->
           Cloudflare_runtime.Untagged.encode
-            Namespace_script_and_version_settings_item_placement_7.jsont x
+            Namespace_script_and_version_settings_item_placement_with_host_and_mode
+            .jsont x
       | With_target x ->
           Cloudflare_runtime.Untagged.encode
             Namespace_script_and_version_settings_item_placement_with_target

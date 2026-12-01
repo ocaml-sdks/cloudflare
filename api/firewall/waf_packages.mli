@@ -222,7 +222,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [result] member of {!Package_response_collection_2.t}. *)
+(** Type of the [result] member of {!Package_response_collection_with_result.t}. *)
 module Package : sig
   type t =
     | Package_definition of Package_definition.t  (** Traditional WAF package *)
@@ -235,7 +235,7 @@ module Package : sig
 end
 
 (** An alternative of {!Package_response_collection.t}. *)
-module Package_response_collection_2 : sig
+module Package_response_collection_with_result : sig
   type t = { result : Package.t list option }
 
   val jsont : t Jsont.t
@@ -249,7 +249,7 @@ end
 module Package_response_collection : sig
   type t =
     | Api_response_collection of Api_response_collection.t
-    | Package_response_collection_2 of Package_response_collection_2.t
+    | With_result of Package_response_collection_with_result.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

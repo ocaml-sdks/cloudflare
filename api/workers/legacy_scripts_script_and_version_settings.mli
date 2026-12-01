@@ -1916,7 +1916,7 @@ Example: [false]. *)
 end
 
 (** An alternative of {!Script_and_version_settings_item_placement.t}. *)
-module Script_and_version_settings_item_placement_1 : sig
+module Script_and_version_settings_item_placement_with_mode : sig
   type t = {
     mode : string;
         (** Enables {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. *)
@@ -1930,7 +1930,7 @@ module Script_and_version_settings_item_placement_1 : sig
 end
 
 (** An alternative of {!Script_and_version_settings_item_placement.t}. *)
-module Script_and_version_settings_item_placement_2 : sig
+module Script_and_version_settings_item_placement_with_region : sig
   type t = {
     region : string;
         (** Cloud region for targeted placement in format 'provider:region'.
@@ -1946,7 +1946,7 @@ Example: [aws:us-east-1]. *)
 end
 
 (** An alternative of {!Script_and_version_settings_item_placement.t}. *)
-module Script_and_version_settings_item_placement_3 : sig
+module Script_and_version_settings_item_placement_with_hostname : sig
   type t = {
     hostname : string;
         (** HTTP hostname for targeted placement.
@@ -1962,7 +1962,7 @@ Example: [api.example.com]. *)
 end
 
 (** An alternative of {!Script_and_version_settings_item_placement.t}. *)
-module Script_and_version_settings_item_placement_4 : sig
+module Script_and_version_settings_item_placement_with_host : sig
   type t = {
     host : string;
         (** TCP host and port for targeted placement.
@@ -1978,7 +1978,7 @@ Example: [db.example.com:5432]. *)
 end
 
 (** An alternative of {!Script_and_version_settings_item_placement.t}. *)
-module Script_and_version_settings_item_placement_5 : sig
+module Script_and_version_settings_item_placement_with_mode_and_region : sig
   type t = {
     mode : string;  (** Targeted placement mode. *)
     region : string;
@@ -1995,7 +1995,7 @@ Example: [aws:us-east-1]. *)
 end
 
 (** An alternative of {!Script_and_version_settings_item_placement.t}. *)
-module Script_and_version_settings_item_placement_6 : sig
+module Script_and_version_settings_item_placement_with_hostname_and_mode : sig
   type t = {
     hostname : string;
         (** HTTP hostname for targeted placement.
@@ -2012,7 +2012,7 @@ Example: [api.example.com]. *)
 end
 
 (** An alternative of {!Script_and_version_settings_item_placement.t}. *)
-module Script_and_version_settings_item_placement_7 : sig
+module Script_and_version_settings_item_placement_with_host_and_mode : sig
   type t = {
     host : string;
         (** TCP host and port for targeted placement.
@@ -2106,20 +2106,17 @@ end
 (** Configuration for {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. Specify mode='smart' for Smart Placement, or one of region/hostname/host. *)
 module Script_and_version_settings_item_placement : sig
   type t =
-    | Script_and_version_settings_item_placement_1 of
-        Script_and_version_settings_item_placement_1.t
-    | Script_and_version_settings_item_placement_2 of
-        Script_and_version_settings_item_placement_2.t
-    | Script_and_version_settings_item_placement_3 of
-        Script_and_version_settings_item_placement_3.t
-    | Script_and_version_settings_item_placement_4 of
-        Script_and_version_settings_item_placement_4.t
-    | Script_and_version_settings_item_placement_5 of
-        Script_and_version_settings_item_placement_5.t
-    | Script_and_version_settings_item_placement_6 of
-        Script_and_version_settings_item_placement_6.t
-    | Script_and_version_settings_item_placement_7 of
-        Script_and_version_settings_item_placement_7.t
+    | With_mode of Script_and_version_settings_item_placement_with_mode.t
+    | With_region of Script_and_version_settings_item_placement_with_region.t
+    | With_hostname of
+        Script_and_version_settings_item_placement_with_hostname.t
+    | With_host of Script_and_version_settings_item_placement_with_host.t
+    | With_mode_and_region of
+        Script_and_version_settings_item_placement_with_mode_and_region.t
+    | With_hostname_and_mode of
+        Script_and_version_settings_item_placement_with_hostname_and_mode.t
+    | With_host_and_mode of
+        Script_and_version_settings_item_placement_with_host_and_mode.t
     | With_target of Script_and_version_settings_item_placement_with_target.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 

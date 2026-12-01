@@ -1676,7 +1676,7 @@ module Preview_deployment_migrations : sig
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
-module Placement_info_no_status_1 : sig
+module Placement_info_no_status_with_mode : sig
   type t = {
     mode : string;
         (** Enables {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. *)
@@ -1690,7 +1690,7 @@ module Placement_info_no_status_1 : sig
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
-module Placement_info_no_status_2 : sig
+module Placement_info_no_status_with_region : sig
   type t = {
     region : string;
         (** Cloud region for targeted placement in format 'provider:region'.
@@ -1706,7 +1706,7 @@ Example: [aws:us-east-1]. *)
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
-module Placement_info_no_status_3 : sig
+module Placement_info_no_status_with_hostname : sig
   type t = {
     hostname : string;
         (** HTTP hostname for targeted placement.
@@ -1722,7 +1722,7 @@ Example: [api.example.com]. *)
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
-module Placement_info_no_status_4 : sig
+module Placement_info_no_status_with_host : sig
   type t = {
     host : string;
         (** TCP host and port for targeted placement.
@@ -1738,7 +1738,7 @@ Example: [db.example.com:5432]. *)
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
-module Placement_info_no_status_5 : sig
+module Placement_info_no_status_with_mode_and_region : sig
   type t = {
     mode : string;  (** Targeted placement mode. *)
     region : string;
@@ -1755,7 +1755,7 @@ Example: [aws:us-east-1]. *)
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
-module Placement_info_no_status_6 : sig
+module Placement_info_no_status_with_hostname_and_mode : sig
   type t = {
     hostname : string;
         (** HTTP hostname for targeted placement.
@@ -1772,7 +1772,7 @@ Example: [api.example.com]. *)
 end
 
 (** An alternative of {!Placement_info_no_status.t}. *)
-module Placement_info_no_status_7 : sig
+module Placement_info_no_status_with_host_and_mode : sig
   type t = {
     host : string;
         (** TCP host and port for targeted placement.
@@ -1866,13 +1866,14 @@ end
 (** Configuration for {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. Specify mode='smart' for Smart Placement, or one of region/hostname/host. *)
 module Placement_info_no_status : sig
   type t =
-    | Placement_info_no_status_1 of Placement_info_no_status_1.t
-    | Placement_info_no_status_2 of Placement_info_no_status_2.t
-    | Placement_info_no_status_3 of Placement_info_no_status_3.t
-    | Placement_info_no_status_4 of Placement_info_no_status_4.t
-    | Placement_info_no_status_5 of Placement_info_no_status_5.t
-    | Placement_info_no_status_6 of Placement_info_no_status_6.t
-    | Placement_info_no_status_7 of Placement_info_no_status_7.t
+    | With_mode of Placement_info_no_status_with_mode.t
+    | With_region of Placement_info_no_status_with_region.t
+    | With_hostname of Placement_info_no_status_with_hostname.t
+    | With_host of Placement_info_no_status_with_host.t
+    | With_mode_and_region of Placement_info_no_status_with_mode_and_region.t
+    | With_hostname_and_mode of
+        Placement_info_no_status_with_hostname_and_mode.t
+    | With_host_and_mode of Placement_info_no_status_with_host_and_mode.t
     | With_target of Placement_info_no_status_with_target.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 

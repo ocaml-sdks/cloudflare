@@ -638,7 +638,7 @@ module Info_response_with_file_size : sig
   (** A {!type-t}, from its fields. *)
 end
 
-module Info_response_2 : sig
+module Info_response_with_format : sig
   type t = { format : string }
 
   val jsont : t Jsont.t
@@ -651,7 +651,7 @@ end
 module Info_response : sig
   type t =
     | With_file_size of Info_response_with_file_size.t
-    | Info_response_2 of Info_response_2.t
+    | With_format of Info_response_with_format.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
