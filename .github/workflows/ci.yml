@@ -4,6 +4,9 @@ name: CI
 on:
   push:
   pull_request:
+  # Started by the spec-update workflow on its branch (pushes with the
+  # workflow token start no workflow).
+  workflow_dispatch:
 
 jobs:
   native:
