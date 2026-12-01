@@ -149,9 +149,37 @@ enforces it.
      5.5, 14 output tokens) went through the runner's `download`, `Sse` and
      the generated stream events: every event decoded, and `ping` fell into
      `Other`.
-4. **After 0.1.0:** move the generator, the general runtime and the
-   runners to their own repository and opam packages. This project then
-   depends on them.
+4. **Move the generator, the general runtime and the runners** to their
+   own repository and opam packages, before 0.1.0 (decided 2026-12-01).
+   This project then depends on them. Done in `openapi/` first (a dune
+   project of its own, which builds and tests with `--root openapi`):
+   - `openapi-runtime`: `Openapi_runtime` gains what the runners share
+     (errors, credentials `Token`/`Headers`, `to_http`/`of_http`, retries,
+     logs, settings, `IO`/`RUNNER`), and `API`: what a runner needs to know
+     of an API (default base URL, `User-Agent`, logger, settings from the
+     environment); `Env_api` makes one from `NAME_TOKEN`, `NAME_BASE_URL`
+     and `NAME_LOG`;
+   - the runners (`openapi-lwt` with its curl, cohttp and js backends,
+     `openapi-eio`, `openapi-async`) are functors over an API, `Make`, and
+     include the instance for `Default_api`; `Cloudflare_lwt` and the
+     others are `Make (Cloudflare_runtime.Api)`, with the same
+     interfaces;
+   - `openapi-gen`: the generator as a library (the profile is a required
+     argument; `Overrides.apply ~file`) and the `openapi-gen` command;
+     `cloudflare-gen` keeps Cloudflare's profile, library layout and the
+     Workers bindings, on that library;
+   - the tests of plain specifications, the runtime's tests and the live
+     Anthropic checks move with them.
+
+   `api/` and `worker/generated` regenerate unchanged; checked live:
+   Cloudflare (curl, cohttp, Eio), GitHub and Anthropic with `openapi-*`
+   alone, and the example Workers (wasm and js) answer as in CI.
+   User-visible: `Key` and `Service_key` are now functions
+   (`Cloudflare_runtime.key`, `service_key`), and the
+   `cloudflare-api-lwt-{curl,cohttp,js}` packages are
+   `openapi-lwt-{curl,cohttp,js}`. Left: the robustness checks
+   (`checks/robust_check`) still run the runners through Cloudflare's
+   instances, with Cloudflare's services.
 
 ## Third API: GitHub (2026-12-01)
 

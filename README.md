@@ -17,11 +17,14 @@
 
 ## Getting started
 
-The packages are not released yet: pin them from this repository. Workers
-built with wasm_of_ocaml need js_of_ocaml and wasm_of_ocaml from master
-for now (the `--effects=double-translation` mode, see below).
+The packages are not released yet: pin them from this repository and from
+[openapi-gen](https://github.com/vouillon/openapi-gen) (the generator, the
+runtime and the runners, for any OpenAPI specification). Workers built
+with wasm_of_ocaml need js_of_ocaml and wasm_of_ocaml from master for now
+(the `--effects=double-translation` mode, see below).
 
 ```sh
+opam pin add -n git+https://github.com/vouillon/openapi-gen.git
 opam pin add -n git+https://github.com/vouillon/cloudflare.git
 opam install openapi-lwt-curl          # the REST API, natively
 # Workers:
@@ -110,18 +113,18 @@ More in [Writing Workers](doc/workers.md) and the [examples](examples/).
 | Package | Contents |
 |---|---|
 | `cloudflare-api` | `Cloudflare_runtime`, plus one library per area of the API: `cloudflare-api.dns` (`Cloudflare_api_dns`), `cloudflare-api.zones`, … (144 areas, 3,686 operations) |
-| `cloudflare-api-lwt` | `Cloudflare_lwt`: `run`, `fold_pages`, `all`. A dune virtual library: link one of the three backends below |
-| `openapi-lwt-curl` | Native backend: libcurl (ocurl) in Lwt's thread pool |
-| `openapi-lwt-cohttp` | Native backend: cohttp-lwt-unix. With OpenSSL 4, needs ssl ≥ 0.8.1 |
-| `openapi-lwt-js` | `fetch` backend, for js_of_ocaml and wasm_of_ocaml |
-| `cloudflare-api-eio` | `Cloudflare_eio`: the same with Eio, natively (cohttp-eio, TLS from tls-eio) |
-| `cloudflare-api-async` | `Cloudflare_async`: the same with Async (libcurl in Async's thread pool) |
+| `cloudflare-api-lwt` | `Cloudflare_lwt`: `run`, `fold_pages`, `all`, … (`openapi-lwt` for Cloudflare's API). Link one of the three backends below |
+| `openapi-lwt-curl` | Native backend: libcurl (ocurl) in Lwt's thread pool (from openapi-gen) |
+| `openapi-lwt-cohttp` | Native backend: cohttp-lwt-unix. With OpenSSL 4, needs ssl ≥ 0.8.1 (from openapi-gen) |
+| `openapi-lwt-js` | `fetch` backend, for js_of_ocaml and wasm_of_ocaml (from openapi-gen) |
+| `cloudflare-api-eio` | `Cloudflare_eio`: the same with Eio, natively (`openapi-eio`: cohttp-eio, TLS from tls-eio) |
+| `cloudflare-api-async` | `Cloudflare_async`: the same with Async (`openapi-async`: libcurl in Async's thread pool) |
 | `cloudflare-services-lwt` | `Cloudflare_services_lwt`: KV, R2, D1, Queues and Workers AI over the REST API, with Lwt (natively and in Workers) |
 | `cloudflare-services-eio` | `Cloudflare_services_eio`: KV, R2, D1, Queues and Workers AI over the REST API, with Eio |
 | `cloudflare-services-async` | `Cloudflare_services_async`: the same with Async |
 | `cloudflare-services` | The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`, `Cloudflare_d1.S`, `Cloudflare_queues`, `Cloudflare_ai.S`), and their REST implementations as functors over a runner (`Cloudflare_services_rest`) |
 | `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API, WebSockets, and the `Kv`, `R2`, `D1`, `Queues`, `Ai`, `Service`, `Rate_limit` and `Analytics_engine` bindings), `Cloudflare_stream` (`.stream`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_workflow` (`.workflow`), `Cloudflare_html_rewriter` (`.html-rewriter`), `Cloudflare_rpc` (`.rpc`), `Cloudflare_email` (`.email`), `Cloudflare_email_message` (`.email-message`), `Cloudflare_tail` (`.tail`), `Cloudflare_socket` (`.socket`), the 19 generated runtime bindings (`.generated`), optional direct-style Eio support (`.eio`, `.eio.durable-object`, `.eio.flow`, `.eio.bindings`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
-| `cloudflare-gen` | The generators (`gen/gen-api.sh`; `gen/gen-workers.sh`, i.e. `cloudflare-gen-workers`) and `cloudflare-gen-env` (typed Worker environments) |
+| `cloudflare-gen` | The generators (`gen/gen-api.sh`, on the `openapi-gen` library; `gen/gen-workers.sh`, i.e. `cloudflare-gen-workers`) and `cloudflare-gen-env` (typed Worker environments) |
 
 `openapi-lwt-js` and `cloudflare-worker` need js_of_ocaml >= 6.4.0,
 the first release with `Js_of_ocaml.Fetch`, `Js_of_ocaml.Promise` and
@@ -152,10 +155,11 @@ the REST API's, converted from the OpenAPI specification. The guides:
 ## Layout
 
 - `api/`: the generated REST API, one directory and library per area.
-- `runtime/`: `Cloudflare_runtime` (operations, retries, clients, logging);
-  `runtime/lwt/`: `Cloudflare_lwt` and its backends (curl, cohttp,
-  `fetch`); `runtime/eio/`: `Cloudflare_eio`; `runtime/async/`:
-  `Cloudflare_async`.
+- `runtime/`: `Cloudflare_runtime` (`Openapi_runtime` with Cloudflare's
+  base URL, envelope, credentials, settings and logs); `runtime/lwt/`,
+  `runtime/eio/`, `runtime/async/`: `Cloudflare_lwt`, `Cloudflare_eio`
+  and `Cloudflare_async`, the instances of openapi-gen's runners for
+  Cloudflare's API.
 - `services/`: KV, R2, D1, Queues and Workers AI.
   - `{kv,r2,d1,queues,ai}/`: the interfaces (`Cloudflare_kv.S`, ...).
   - `rest/`: their REST implementations, as functors over a runner.
@@ -181,11 +185,11 @@ the REST API's, converted from the OpenAPI specification. The guides:
   - `test/`: the generator on a small synthetic spec (recursive types,
     unions sharing a case, members of types sent in requests), checked by
     decoding and encoding with the generated module.
-  - `src/`: the code. `markdown_odoc.ml` (Markdown to odoc),
-    `normalise.ml` (OpenAPI to an intermediate representation), `emit.ml`
-    (`.mli`/`.ml` output), `overrides.ml`, `main.ml` (`cloudflare-gen`);
-    `ts_schema.ml`, `workers_emit.ml`, `workers_gen.ml` (`cloudflare-gen-workers`,
-    also used by `cloudflare-gen-env`).
+  - `src/`: the code, on the `openapi-gen` library.
+    `cloudflare_profile.ml` (Cloudflare's profile), `main.ml`
+    (`cloudflare-gen`: one library per area); `ts_schema.ml`,
+    `workers_emit.ml`, `workers_gen.ml` (`cloudflare-gen-workers`, also
+    used by `cloudflare-gen-env`).
   - `workers/extract/`: the TypeScript-to-JSON extractor.
 - `examples/`: small programs to start from. Their dune files use the
   packages' public names and `%{bin:worker-bundle}`, so they build outside

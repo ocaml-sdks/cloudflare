@@ -36,16 +36,22 @@ First release.
   `Request.json` errors (and `Cloudflare_runtime.decode_json`'s) are one
   line, with the path of the bad value (`Expected string but found number
   (at .notes[1].title)`), fit for a 400 response. Example `chat_room`.
-- The runtime is split: `Openapi_runtime` (library
-  `cloudflare-api.openapi-runtime`) holds what generated code needs for
-  any API, and `Cloudflare_runtime` includes it. Other APIs run with the
-  same runners: `auth` has a `Headers` case, and errors a `Status` case
-  for error bodies of the form `{"error": {"type", "message"}}`.
+- The generator, the runtime and the runners are
+  [openapi-gen](https://github.com/vouillon/openapi-gen), for any OpenAPI
+  specification (3.0 and 3.1; tried on Anthropic's and GitHub's):
+  packages `openapi-gen`, `openapi-runtime`, `openapi-lwt` (with
+  `openapi-lwt-curl`, `openapi-lwt-cohttp`, `openapi-lwt-js`, which replace
+  `cloudflare-api-lwt-curl`, ...), `openapi-eio` and `openapi-async`.
+  `Cloudflare_runtime` is `Openapi_runtime` with Cloudflare's base URL,
+  envelope, credentials, settings and logs; `Cloudflare_lwt`,
+  `Cloudflare_eio` and `Cloudflare_async` are the runners' instances for
+  Cloudflare's API (`Openapi_lwt.Make (Cloudflare_runtime.Api)`), with the
+  same interfaces. Credentials are `Token`, `Headers`, or
+  `Cloudflare_runtime.key ~email ~key` and `service_key` (the legacy global
+  key and user service keys, as headers). Errors have a `Status` case for
+  error bodies of the form `{"error": {"type", "message"}}`.
   `Openapi_runtime.Sse` parses server-sent events (Workers AI's streams
   use it). Decoding errors of responses are one line.
-- The generator handles plain OpenAPI specifications (3.0 and 3.1) through
-  profiles; tried on Anthropic's (`gen/test/anthropic`) and GitHub's (all
-  1,287 operations generate and compile; `Link` pagination checked live).
 - List items and map values that may be `null` are `option`s (86 places
   in the Cloudflare API, e.g. `string option list`).
 - Pages: backward paging (`paging.backward`), integer cursors, and lists
