@@ -1,4 +1,4 @@
-name = "cfgen-container-check"
+name = "ocaml-cloudflare-container-check"
 main = "../../_build/default/checks/container_check/dist/index.js"
 compatibility_date = "2026-11-01"
 

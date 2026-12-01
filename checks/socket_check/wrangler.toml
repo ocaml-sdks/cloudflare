@@ -1,4 +1,4 @@
-name = "cfgen-socket-check"
+name = "ocaml-cloudflare-socket-check"
 main = "../../_build/default/checks/socket_check/dist/index.js"
 compatibility_date = "2026-11-01"
 

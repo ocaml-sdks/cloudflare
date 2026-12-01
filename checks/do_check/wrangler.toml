@@ -1,4 +1,4 @@
-name = "cfgen-do-check"
+name = "ocaml-cloudflare-do-check"
 main = "../../_build/default/checks/do_check/dist/index.js"
 compatibility_date = "2026-11-01"
 

@@ -55,7 +55,7 @@ let main () =
   let n = mb * 1024 * 1024 in
   let* () =
     Deferred.List.iter ~how:`Sequential [ true; false ] ~f:(fun with_length ->
-        let key = Printf.sprintf "cfgen-test/stream-async/%08x" (Random.bits ()) in
+        let key = Printf.sprintf "ocaml-cloudflare-test/stream-async/%08x" (Random.bits ()) in
         let gen = generator n in
         let source =
           Pipe.create_reader ~close_on_exception:true (fun w ->
@@ -86,7 +86,7 @@ let main () =
   in
   (* A 2 s idle timeout: the body is sent (it keeps moving), but R2 then
      takes longer than that to answer, so the upload times out. *)
-  let key = Printf.sprintf "cfgen-test/stream-async/%08x" (Random.bits ()) in
+  let key = Printf.sprintf "ocaml-cloudflare-test/stream-async/%08x" (Random.bits ()) in
   let gen = generator n in
   let source =
     Pipe.create_reader ~close_on_exception:true (fun w ->

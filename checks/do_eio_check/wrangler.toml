@@ -1,4 +1,4 @@
-name = "cfgen-do-eio-check"
+name = "ocaml-cloudflare-do-eio-check"
 main = "../../_build/default/checks/do_eio_check/dist/index.js"
 compatibility_date = "2026-11-01"
 

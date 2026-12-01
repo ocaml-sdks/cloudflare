@@ -1,4 +1,4 @@
-name = "cfgen-email-check"
+name = "ocaml-cloudflare-email-check"
 main = "../../_build/default/checks/email_check/dist/index.js"
 compatibility_date = "2026-11-01"
 

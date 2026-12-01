@@ -140,7 +140,7 @@ let fetch req env _ctx =
           let n, (a, b) = W.Stream.fold (fun (n, sum) c -> (n + String.length c, adler sum c)) (0, (1, 0)) s in
           Response.text (Printf.sprintf "received %d bytes, adler %04x%04x\n" n b a))
   | "/r2-stream" ->
-      let r2 = W.R2.of_env env "BUCKET" and key = Printf.sprintf "cfgen-test/eio-stream/%d" (int_of_float (now ())) in
+      let r2 = W.R2.of_env env "BUCKET" and key = Printf.sprintf "ocaml-cloudflare-test/eio-stream/%d" (int_of_float (now ())) in
       let n = 1 lsl 20 in
       W.R2.put_stream ~length:(float n) r2 key (W.Stream.of_chunks (pattern_chunks n));
       let result =
@@ -175,7 +175,7 @@ let fetch req env _ctx =
       in
       Response.text (Printf.sprintf "put_stream: ok; get_stream: %s\n" got)
   | "/cache" ->
-      let c = W.Cache.open_ "cfgen-eio" in
+      let c = W.Cache.open_ "ocaml-cloudflare-eio" in
       let key = Request.make "https://cache.example/eio" in
       ignore (W.Cache.delete c key);
       W.Cache.put c key (Response.text ~headers:[ ("Cache-Control", "max-age=60") ] "cached body");
@@ -234,7 +234,7 @@ let fetch req env _ctx =
         (Printf.sprintf "socket to %s: read %S, then after close_write %S\n"
            (Option.value ~default:"?" info.remote_address) (Option.value ~default:"" first) rest)
   | "/r2-object" ->
-      let r2 = W.R2.of_env env "BUCKET" and key = Printf.sprintf "cfgen-test/eio-object/%d" (int_of_float (now ())) in
+      let r2 = W.R2.of_env env "BUCKET" and key = Printf.sprintf "ocaml-cloudflare-test/eio-object/%d" (int_of_float (now ())) in
       let meta = W.R2.http_metadata ~content_type:"text/plain" ~cache_control:"max-age=60" () in
       let o = Option.get (W.R2.put_object ~http_metadata:meta ~checksum:(Md5 "5d41402abc4b2a76b9719d911017c592") r2 key "hello") in
       let bad_sum =
@@ -261,7 +261,7 @@ let fetch req env _ctx =
            (if create_only = None then "not stored" else "stored?")
            h.size)
   | "/r2-multipart" ->
-      let r2 = W.R2.of_env env "BUCKET" and key = Printf.sprintf "cfgen-test/eio-multipart/%d" (int_of_float (now ())) in
+      let r2 = W.R2.of_env env "BUCKET" and key = Printf.sprintf "ocaml-cloudflare-test/eio-multipart/%d" (int_of_float (now ())) in
       let u = W.R2.Multipart.create r2 key in
       let part1 = String.make (5 * 1024 * 1024) 'a' in
       let p1 = W.R2.Multipart.upload_part u 1 part1 in

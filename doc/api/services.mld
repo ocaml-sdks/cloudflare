@@ -32,7 +32,7 @@ Each signature has an implementation over Worker bindings ([Cloudflare_worker.Kv
 {ul
 {- Consumers are a Worker [queue] handler ([Cloudflare_worker.run ~queue], with [Queue_batch] for per-message [ack]/[retry]), or an HTTP pull consumer ([Cloudflare_services_lwt.Queues.pull]/[ack]).}
 {- Both give the same message type, whose [attempts] starts at 1. The REST API counts previous attempts from 0; [Cloudflare_services_lwt.Queues] adds 1.}
-{- [checks/queue_check] checks the Worker producer and consumer locally (text, JSON, bytes, a batch, a retry), and REST push and pull live (queue [cfgen-queue-check]).}}}
+{- [checks/queue_check] checks the Worker producer and consumer locally (text, JSON, bytes, a batch, a retry), and REST push and pull live (queue [ocaml-cloudflare-queue-check]).}}}
 {- {b Workers AI} ([Cloudflare_ai.S]): [run] with a [Model.t] (a name and jsont codecs for its input and output), [run_json] for any model, and [run_bytes] for binary outputs (images, audio).
 
 {ul

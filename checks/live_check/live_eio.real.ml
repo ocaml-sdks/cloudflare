@@ -68,7 +68,7 @@ let () =
   let n = mb * 1024 * 1024 in
   List.iter
     (fun with_length ->
-      let key = Printf.sprintf "cfgen-test/stream-eio/%08x" (Random.bits ()) in
+      let key = Printf.sprintf "ocaml-cloudflare-test/stream-eio/%08x" (Random.bits ()) in
       let gen = generator n in
       let source = gen_source gen in
       let t0 = Unix.gettimeofday () in
@@ -96,7 +96,7 @@ let () =
     [ true; false ];
   (* A 2 s idle timeout: the body is sent (it keeps moving), but R2 then
      takes longer than that to answer, so the upload times out. *)
-  let key = Printf.sprintf "cfgen-test/stream-eio/%08x" (Random.bits ()) in
+  let key = Printf.sprintf "ocaml-cloudflare-test/stream-eio/%08x" (Random.bits ()) in
   let t0 = Unix.gettimeofday () in
   let r =
     try

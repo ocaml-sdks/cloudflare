@@ -32,7 +32,7 @@ let error_message f =
 let cache_check buf =
   let c = W.Cache.default () in
   let run = Printf.sprintf "%08x" (Random.State.bits (Random.State.make_self_init ())) in
-  let req () = W.Request.make ("https://cfgen-svc-check.example/cached/" ^ run) in
+  let req () = W.Request.make ("https://ocaml-cloudflare-svc-check.example/cached/" ^ run) in
   let* m0 = W.Cache.match_ c (req ()) in
   let* () =
     W.Cache.put c (req ())
@@ -51,7 +51,7 @@ let cache_check buf =
   let* m2 = W.Cache.match_ c (req ()) in
   line buf "cache: before put %s; after put %s; delete %b then %b; after delete %s"
     (if m0 = None then "miss" else "hit") hit d1 d2 (if m2 = None then "miss" else "hit");
-  let* named = W.Cache.open_ "cfgen" in
+  let* named = W.Cache.open_ "ocaml-cloudflare" in
   let* () = W.Cache.put named (req ()) (W.Response.text ~headers:[ ("Cache-Control", "max-age=60") ] "named") in
   let* in_named = W.Cache.match_ named (req ()) in
   let* in_default = W.Cache.match_ c (req ()) in

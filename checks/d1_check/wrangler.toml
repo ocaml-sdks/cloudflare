@@ -1,8 +1,8 @@
-name = "cfgen-d1-check"
+name = "ocaml-cloudflare-d1-check"
 main = "../../_build/default/checks/d1_check/dist/index.js"
 compatibility_date = "2026-11-01"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "cfgen-d1-check"
+database_name = "ocaml-cloudflare-d1-check"
 database_id = "00000000-0000-0000-0000-000000000000"

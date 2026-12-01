@@ -1,3 +1,3 @@
-name = "cfgen-exn-check"
+name = "ocaml-cloudflare-exn-check"
 main = "../../_build/default/checks/exn_check/dist/index.js"
 compatibility_date = "2026-11-01"

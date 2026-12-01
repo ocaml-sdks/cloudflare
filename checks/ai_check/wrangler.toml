@@ -1,4 +1,4 @@
-name = "cfgen-ai-check"
+name = "ocaml-cloudflare-ai-check"
 main = "../../_build/default/checks/ai_check/dist/index.js"
 compatibility_date = "2026-11-01"
 
@@ -9,7 +9,7 @@ binding = "AI"
 # Analytics Engine and rate limiting (local simulations in wrangler dev).
 [[analytics_engine_datasets]]
 binding = "EVENTS"
-dataset = "cfgen_check"
+dataset = "ocaml_cloudflare_check"
 
 [[ratelimits]]
 name = "LIMITER"

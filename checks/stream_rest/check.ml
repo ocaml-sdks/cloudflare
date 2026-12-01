@@ -26,7 +26,7 @@ let adler_hex (a, b) = Printf.sprintf "%08lx" (Int32.logor (Int32.shift_left (In
 let run ~mb ~with_length bucket =
   Random.self_init ();
   let n = mb * 1024 * 1024 in
-  let key = Printf.sprintf "cfgen-test/stream-rest/%08x" (Random.bits ()) in
+  let key = Printf.sprintf "ocaml-cloudflare-test/stream-rest/%08x" (Random.bits ()) in
   let expected = ref (1, 0) in
   let source = Lwt_stream.map (fun c -> expected := adler !expected c; c) (generated n) in
   let report = Buffer.create 256 in

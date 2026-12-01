@@ -24,7 +24,7 @@ module Make (D : Cloudflare_d1.S) = struct
 
   let run db =
     Random.self_init ();
-    let table = Printf.sprintf "cfgen_test_%08x" (Random.bits ()) in
+    let table = Printf.sprintf "ocaml_cloudflare_test_%08x" (Random.bits ()) in
     let buf = Buffer.create 512 in
     let line fmt = Printf.ksprintf (fun s -> Buffer.add_string buf (s ^ "\n")) fmt in
     let show r =

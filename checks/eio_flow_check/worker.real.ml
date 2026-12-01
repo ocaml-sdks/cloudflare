@@ -49,7 +49,7 @@ let fetch req env _ctx =
           Response.text (Printf.sprintf "received %d bytes as an Eio flow, adler %04x%04x\n" n b a))
   | "/r2" ->
       let n = int_of_string (q "n") in
-      let r2 = W.R2.of_env env "BUCKET" and key = "cfgen-test/eio-flow" in
+      let r2 = W.R2.of_env env "BUCKET" and key = "ocaml-cloudflare-test/eio-flow" in
       W.R2.put_stream ~length:(float n) r2 key (F.to_stream (pattern n));
       let result =
         match W.R2.get_stream r2 key with

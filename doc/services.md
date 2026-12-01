@@ -70,7 +70,7 @@ support.
     API counts previous attempts from 0; `Cloudflare_services_lwt.Queues` adds 1.
   - `checks/queue_check` checks the Worker producer and consumer locally
     (text, JSON, bytes, a batch, a retry), and REST push and pull live
-    (queue `cfgen-queue-check`).
+    (queue `ocaml-cloudflare-queue-check`).
 
 - **Workers AI** (`Cloudflare_ai.S`): `run` with a `Model.t` (a name and
   jsont codecs for its input and output), `run_json` for any model, and

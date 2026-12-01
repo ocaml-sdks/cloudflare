@@ -8,7 +8,7 @@ let () =
   let account_id = Sys.argv.(1) and bucket = Sys.argv.(2) and mb = int_of_string Sys.argv.(3) in
   let auth = R.Token (token "CLOUDFLARE_R2_TOKEN_FILE" "r2-token") in
   let n = mb * 1024 * 1024 in
-  let key = Printf.sprintf "cfgen-test/stream-lwt/%08x" (Random.bits ()) in
+  let key = Printf.sprintf "ocaml-cloudflare-test/stream-lwt/%08x" (Random.bits ()) in
   let gen = generator n in
   let t0 = Unix.gettimeofday () in
   let r =

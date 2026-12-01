@@ -55,7 +55,7 @@ let fetch req env _ctx =
       let raw =
         String.concat "\r\n"
           [ "From: " ^ from; "To: " ^ to_; "Subject: built in OCaml";
-            Printf.sprintf "Message-ID: <cfgen-email-check-%08x@vouillon.org>" (Random.State.bits (Random.State.make_self_init ()));
+            Printf.sprintf "Message-ID: <ocaml-cloudflare-email-check-%08x@vouillon.org>" (Random.State.bits (Random.State.make_self_init ()));
             "Content-Type: text/plain"; ""; "Hello from Cloudflare_email_message.make." ]
       in
       let+ r =

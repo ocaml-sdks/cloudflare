@@ -122,7 +122,7 @@ let fetch req env _ctx =
       let raw =
         String.concat "\r\n"
           [ "From: sender@example.com"; "To: someone@example.com"; "Subject: built in OCaml";
-            "Message-ID: <cfgen-eio-bindings-check@example.com>"; "Content-Type: text/plain"; ""; "Hello from Eio." ]
+            "Message-ID: <ocaml-cloudflare-eio-bindings-check@example.com>"; "Content-Type: text/plain"; ""; "Hello from Eio." ]
       in
       let r =
         Cloudflare_worker_eio_bindings.Send_email.send_message (Cloudflare_worker_bindings.Send_email.of_env env "SEND")

@@ -1,8 +1,8 @@
-name = "cfgen-r2-extra-check"
+name = "ocaml-cloudflare-r2-extra-check"
 main = "../../_build/default/checks/r2_extra_check/dist/index.js"
 compatibility_date = "2026-11-01"
 
 # Local only (wrangler dev): the bucket is simulated.
 [[r2_buckets]]
 binding = "BUCKET"
-bucket_name = "cfgen-r2-extra-check"
+bucket_name = "ocaml-cloudflare-r2-extra-check"

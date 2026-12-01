@@ -1,4 +1,4 @@
-name = "cfgen-eio-worker-check"
+name = "ocaml-cloudflare-eio-worker-check"
 main = "../../_build/default/checks/eio_worker_check/dist/index.js"
 compatibility_date = "2026-11-01"
 
@@ -8,17 +8,17 @@ id = "local-kv-check"
 
 [[r2_buckets]]
 binding = "BUCKET"
-bucket_name = "cfgen-r2-check"
+bucket_name = "ocaml-cloudflare-r2-check"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "cfgen-d1-check"
+database_name = "ocaml-cloudflare-d1-check"
 database_id = "00000000-0000-0000-0000-000000000000"
 
 # The Worker is bound to itself, for RPC.
 [[services]]
 binding = "SELF"
-service = "cfgen-eio-worker-check"
+service = "ocaml-cloudflare-eio-worker-check"
 
 # Workers AI (remote, also from wrangler dev: billed).
 [ai]

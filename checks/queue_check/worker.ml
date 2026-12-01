@@ -6,7 +6,7 @@
 open Cloudflare_worker
 
 let ( let* ) = Lwt.bind
-let prefix = "cfgen-test/q/"
+let prefix = "ocaml-cloudflare-test/q/"
 let json s = Result.get_ok (Jsont_bytesrw.decode_string Jsont.json s)
 
 let describe : Cloudflare_queues.body -> string = function

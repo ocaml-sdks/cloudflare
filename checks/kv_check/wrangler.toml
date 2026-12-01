@@ -1,4 +1,4 @@
-name = "cfgen-kv-check"
+name = "ocaml-cloudflare-kv-check"
 main = "../../_build/default/checks/kv_check/dist/index.js"
 compatibility_date = "2026-11-01"
 

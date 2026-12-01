@@ -20,7 +20,7 @@ let () =
   in
   Lwt_main.run
   @@
-  let client = C.from_env ~log ~user_agent:"cfgen-client-check/1" () in
+  let client = C.from_env ~log ~user_agent:"ocaml-cloudflare-client-check/1" () in
   let* accounts = C.all client (Cloudflare_api_accounts.list ()) in
   Printf.printf "accounts: %d\n" (List.length accounts);
   let* zones = C.all client (Cloudflare_api_zones.list ()) in
@@ -62,7 +62,7 @@ let () =
           | v -> Sys.getenv_opt v
         in
         let kv_client =
-          C.from_env ~getenv ~log ~user_agent:"cfgen-client-check/1" ()
+          C.from_env ~getenv ~log ~user_agent:"ocaml-cloudflare-client-check/1" ()
         in
         Lwt.catch
           (fun () ->

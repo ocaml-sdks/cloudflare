@@ -1,6 +1,6 @@
 # Named like checks/tail_check, so that its producer (in
 # ../tail_check/producer) feeds this tail Worker.
-name = "cfgen-tail-check"
+name = "ocaml-cloudflare-tail-check"
 main = "../../_build/default/checks/eio_tail_check/dist/index.js"
 compatibility_date = "2026-11-01"
 

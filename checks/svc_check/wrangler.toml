@@ -1,11 +1,11 @@
-name = "cfgen-svc-check"
+name = "ocaml-cloudflare-svc-check"
 main = "../../_build/default/checks/svc_check/dist/index.js"
 compatibility_date = "2026-11-01"
 
 # The Worker is bound to itself.
 [[services]]
 binding = "SELF"
-service = "cfgen-svc-check"
+service = "ocaml-cloudflare-svc-check"
 
 [vars]
 GREETING = "Hello"

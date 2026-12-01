@@ -1,8 +1,8 @@
-name = "cfgen-wf-check"
+name = "ocaml-cloudflare-wf-check"
 main = "../../_build/default/checks/wf_check/dist/index.js"
 compatibility_date = "2026-11-01"
 
 [[workflows]]
-name = "cfgen-order"
+name = "ocaml-cloudflare-order"
 binding = "ORDER"
 class_name = "Order"

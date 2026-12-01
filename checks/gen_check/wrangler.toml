@@ -1,4 +1,4 @@
-name = "cfgen-gen-check"
+name = "ocaml-cloudflare-gen-check"
 main = "../../_build/default/checks/gen_check/dist/index.js"
 compatibility_date = "2026-11-01"
 
@@ -28,12 +28,12 @@ name = "EMAIL"
 binding = "IMAGES"
 
 [[pipelines]]
-stream = "cfgen-pipeline"
+stream = "ocaml-cloudflare-pipeline"
 binding = "PIPELINE"
 
 [[artifacts]]
 binding = "ARTIFACTS"
-namespace = "cfgen"
+namespace = "ocaml-cloudflare"
 
 [stream]
 binding = "STREAM"

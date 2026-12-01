@@ -1,4 +1,4 @@
-name = "cfgen-ws-check"
+name = "ocaml-cloudflare-ws-check"
 main = "../../_build/default/checks/ws_check/dist/index.js"
 compatibility_date = "2026-11-01"
 

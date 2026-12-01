@@ -26,7 +26,7 @@ module Make (K : Cloudflare_kv.S) = struct
       | Some p -> p
       | None ->
           Random.self_init ();
-          Printf.sprintf "cfgen-test/%08x/" (Random.bits ())
+          Printf.sprintf "ocaml-cloudflare-test/%08x/" (Random.bits ())
     in
     let b = Buffer.create 512 in
     let line fmt = Printf.ksprintf (fun s -> Buffer.add_string b (s ^ "\n")) fmt in

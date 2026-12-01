@@ -1,8 +1,8 @@
-name = "cfgen-tail-producer"
+name = "ocaml-cloudflare-tail-producer"
 main = "index.js"
 compatibility_date = "2026-11-01"
-tail_consumers = [{ service = "cfgen-tail-check" }]
+tail_consumers = [{ service = "ocaml-cloudflare-tail-check" }]
 
 [[services]]
 binding = "CONSUMER"
-service = "cfgen-tail-check"
+service = "ocaml-cloudflare-tail-check"

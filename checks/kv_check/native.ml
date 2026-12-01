@@ -1,6 +1,6 @@
 (* native ACCOUNT_ID NAMESPACE_ID: the KV scenario through the REST API.
    Token from $CLOUDFLARE_API_TOKEN_FILE or ~/.config/cloudflare/api-token
-   (needs "Workers KV Storage: Edit"). Only touches keys under cfgen-test/. *)
+   (needs "Workers KV Storage: Edit"). Only touches keys under ocaml-cloudflare-test/. *)
 
 module Rest_check = Check.Make (Cloudflare_services_lwt.Kv)
 

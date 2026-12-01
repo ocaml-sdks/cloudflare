@@ -1,3 +1,3 @@
-name = "cfgen-rpc-target"
+name = "ocaml-cloudflare-rpc-target"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"

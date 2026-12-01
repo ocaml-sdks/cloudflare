@@ -1,4 +1,4 @@
-name = "cfgen-tail-check"
+name = "ocaml-cloudflare-tail-check"
 main = "../../_build/default/checks/tail_check/dist/index.js"
 compatibility_date = "2026-11-01"
 

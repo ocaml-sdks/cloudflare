@@ -1,7 +1,7 @@
-name = "cfgen-eio-flow-check"
+name = "ocaml-cloudflare-eio-flow-check"
 main = "../../_build/default/checks/eio_flow_check/dist/index.js"
 compatibility_date = "2026-11-01"
 
 [[r2_buckets]]
 binding = "BUCKET"
-bucket_name = "cfgen-r2-check"
+bucket_name = "ocaml-cloudflare-r2-check"

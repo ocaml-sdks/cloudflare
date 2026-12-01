@@ -4,9 +4,9 @@ What has been checked, and how.
 
 
 All of these were run on 2026-11-27, with read-only or test resources
-(zone `vouillon.org`, KV namespace `cfgen-kv-check`, R2 bucket
-`cfgen-r2-check`, D1 database `cfgen-d1-check`, queue
-`cfgen-queue-check`):
+(zone `vouillon.org`, KV namespace `ocaml-cloudflare-kv-check`, R2 bucket
+`ocaml-cloudflare-r2-check`, D1 database `ocaml-cloudflare-d1-check`, queue
+`ocaml-cloudflare-queue-check`):
 
 - **REST, natively:**
   - DNS records with offset and cursor pagination;

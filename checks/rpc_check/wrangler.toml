@@ -1,4 +1,4 @@
-name = "cfgen-rpc-check"
+name = "ocaml-cloudflare-rpc-check"
 main = "../../_build/default/checks/rpc_check/dist/index.js"
 compatibility_date = "2026-11-01"
 
@@ -7,4 +7,4 @@ compatibility_date = "2026-11-01"
 # generates typed RPC methods for this binding: Env.Calc.
 [[services]]
 binding = "CALC"
-service = "cfgen-rpc-target"
+service = "ocaml-cloudflare-rpc-target"

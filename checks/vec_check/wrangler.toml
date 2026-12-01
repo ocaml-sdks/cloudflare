@@ -1,11 +1,11 @@
-name = "cfgen-vec-check"
+name = "ocaml-cloudflare-vec-check"
 main = "../../_build/default/checks/vec_check/dist/index.js"
 compatibility_date = "2026-11-01"
 
 # A real index (Vectorize has no local simulation):
-#   wrangler vectorize create cfgen-vectorize-check --dimensions=32 --metric=cosine
-#   wrangler vectorize create-metadata-index cfgen-vectorize-check --propertyName=lang --type=string
+#   wrangler vectorize create ocaml-cloudflare-vectorize-check --dimensions=32 --metric=cosine
+#   wrangler vectorize create-metadata-index ocaml-cloudflare-vectorize-check --propertyName=lang --type=string
 [[vectorize]]
 binding = "VEC"
-index_name = "cfgen-vectorize-check"
+index_name = "ocaml-cloudflare-vectorize-check"
 remote = true

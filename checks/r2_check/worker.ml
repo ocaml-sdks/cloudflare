@@ -18,9 +18,9 @@ let fetch req env _ctx =
       let b = Env.bucket env in
       let ( let* ) = Lwt.bind in
       let* report = Binding_check.run b in
-      let* () = Cloudflare_worker.R2.put_with_metadata ~custom_metadata:[ ("owner", "ocaml") ] b "cfgen-test/meta" "x" in
-      let* m = Cloudflare_worker.R2.custom_metadata b "cfgen-test/meta" in
-      let* () = Cloudflare_worker.R2.delete b "cfgen-test/meta" in
+      let* () = Cloudflare_worker.R2.put_with_metadata ~custom_metadata:[ ("owner", "ocaml") ] b "ocaml-cloudflare-test/meta" "x" in
+      let* m = Cloudflare_worker.R2.custom_metadata b "ocaml-cloudflare-test/meta" in
+      let* () = Cloudflare_worker.R2.delete b "ocaml-cloudflare-test/meta" in
       Lwt.return
         (Response.text
            (report ^ Printf.sprintf "binding only, custom metadata: %s\n"

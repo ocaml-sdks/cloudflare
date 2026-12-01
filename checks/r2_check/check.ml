@@ -13,7 +13,7 @@ module Make (B : Cloudflare_r2.S) = struct
     let prefix =
       match prefix with
       | Some p -> p
-      | None -> Random.self_init (); Printf.sprintf "cfgen-test/%08x/" (Random.bits ())
+      | None -> Random.self_init (); Printf.sprintf "ocaml-cloudflare-test/%08x/" (Random.bits ())
     in
     let buf = Buffer.create 512 in
     let line fmt = Printf.ksprintf (fun s -> Buffer.add_string buf (s ^ "\n")) fmt in

@@ -1,9 +1,9 @@
-name = "cfgen-eio-bindings-check"
+name = "ocaml-cloudflare-eio-bindings-check"
 main = "../../_build/default/checks/eio_bindings_check/dist/index.js"
 compatibility_date = "2026-11-01"
 
 [[workflows]]
-name = "cfgen-eio-order"
+name = "ocaml-cloudflare-eio-order"
 binding = "ORDER"
 class_name = "Order"
 
