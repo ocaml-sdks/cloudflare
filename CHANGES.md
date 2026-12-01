@@ -27,6 +27,10 @@ First release.
   named after it (`Update_body`, an alias). Untagged union alternatives are
   named after their title (`Text_to_image`) or after a member only they
   have (`With_value`) rather than numbered.
+- The Eio Worker library has the same helpers (`Kv.get_json`,
+  `Queues.send_json`, `Websocket.send_json`, ...). JSON decoding errors
+  carry no ANSI escapes (jsont styles them when it believes it writes to
+  a terminal, as under js_of_ocaml). Example `notes_eio`.
 - `Cloudflare_worker.Websocket.send_json` and `Websocket.json`;
   `Request.json` errors (and `Cloudflare_runtime.decode_json`'s) are one
   line, with the path of the bad value (`Expected string but found number

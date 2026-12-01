@@ -120,6 +120,8 @@ module Websocket : sig
   val pair : unit -> t * t
   val accept : t -> unit
   val send : t -> message -> unit
+  val send_json : t -> 'a Jsont.t -> 'a -> unit
+  val json : 'a Jsont.t -> message -> 'a
   val close : ?code:int -> ?reason:string -> t -> unit
   val ready_state : t -> ready_state
   val on_message : t -> (message -> unit) -> unit
@@ -201,7 +203,7 @@ end
 (** {1 Bindings} *)
 
 module Kv : sig
-  include Cloudflare_kv.S with module Io = Io and type t = Cloudflare_worker.Kv.t
+  include Cloudflare_kv.Ext with module Io = Io and type t = Cloudflare_worker.Kv.t
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 end
@@ -340,7 +342,7 @@ module D1 : sig
 end
 
 module Queues : sig
-  include Cloudflare_queues.Producer with module Io = Io and type t = Cloudflare_worker.Queues.t
+  include Cloudflare_queues.Producer_ext with module Io = Io and type t = Cloudflare_worker.Queues.t
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
   val send_bytes : ?delay_seconds:int -> t -> string -> unit

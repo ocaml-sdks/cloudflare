@@ -244,6 +244,9 @@ val decode_json : 'a Jsont.t -> string -> ('a, string) result
     (e.g. a 400 response): ["Expected string but found number (at
     .notes[2].title)"]. *)
 
+val json_error : Jsont.Error.t -> string
+(** The message of {!decode_json}, for a jsont error. *)
+
 val nullable : 'a Jsont.t -> 'a option option Jsont.t
 (** [nullable t]: for an optional member that may be [null], in a type sent
     in requests. [Some (Some v)] is a value, [Some None] is [null]; the

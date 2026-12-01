@@ -224,19 +224,38 @@ let lenient zero t =
     ~dec:(function Some v -> v | None -> zero)
     ~enc:Option.some (Jsont.option t)
 
+(* Without ANSI escapes: jsont styles its messages when it believes it
+   writes to a terminal (as under js_of_ocaml in workerd). *)
+let plain s =
+  let b = Buffer.create (String.length s) in
+  let n = String.length s in
+  let rec go i =
+    if i < n then
+      if s.[i] = '\027' && i + 1 < n && s.[i + 1] = '[' then
+        let j = ref (i + 2) in
+        while !j < n && not (s.[!j] >= '@' && s.[!j] <= '~') do incr j done;
+        go (!j + 1)
+      else (
+        Buffer.add_char b s.[i];
+        go (i + 1))
+  in
+  go 0;
+  Buffer.contents b
+
+let json_error ((context, _, kind) : Jsont.Error.t) =
+  let path =
+    String.concat ""
+      (List.map
+         (fun (_, (i : Jsont.Path.index)) -> match i with Mem (n, _) -> "." ^ n | Nth (k, _) -> Printf.sprintf "[%d]" k)
+         context)
+  in
+  let msg = String.map (function '\n' -> ' ' | c -> c) (plain (Jsont.Error.kind_to_string kind)) in
+  if path = "" then msg else Printf.sprintf "%s (at %s)" msg path
+
 let decode_json codec s =
   match Tagged.protect (fun () -> Jsont_bytesrw.decode_string' ~locs:false codec s) with
   | Ok v -> Ok v
-  | Error (context, _, kind) ->
-      let path =
-        String.concat ""
-          (List.map
-             (fun (_, (i : Jsont.Path.index)) ->
-               match i with Mem (n, _) -> "." ^ n | Nth (k, _) -> Printf.sprintf "[%d]" k)
-             context)
-      in
-      let msg = String.map (function '\n' -> ' ' | c -> c) (Jsont.Error.kind_to_string kind) in
-      Error (if path = "" then msg else Printf.sprintf "%s (at %s)" msg path)
+  | Error e -> Error (json_error e)
 
 let nullable t =
   Jsont.map ~kind:"nullable" ~dec:Option.some ~enc:(function Some v -> v | None -> None) (Jsont.option t)
@@ -525,22 +544,6 @@ let max_error_body = 65536
 
 let error_body body =
   if String.length body <= max_error_body then body else String.sub body 0 max_error_body
-
-let plain s =
-  let b = Buffer.create (String.length s) in
-  let n = String.length s in
-  let rec go i =
-    if i < n then
-      if s.[i] = '\027' && i + 1 < n && s.[i + 1] = '[' then
-        let j = ref (i + 2) in
-        while !j < n && not (s.[!j] >= '@' && s.[!j] <= '~') do incr j done;
-        go (!j + 1)
-      else (
-        Buffer.add_char b s.[i];
-        go (i + 1))
-  in
-  go 0;
-  Buffer.contents b
 
 let unexpected ~status ~reason body = Unexpected { status; reason = plain reason; body = error_body body }
 

@@ -1,0 +1,24 @@
+; The notes API of ../notes in direct style with Eio. Needs js_of_ocaml-eio
+; (eio_js): without it, worker.ml is a stub and dist/ is not built.
+(executable
+ (name worker)
+ (modules worker env)
+ (modes js wasm)
+ (libraries cloudflare-worker cloudflare-services.queues jsont
+  (select worker.ml from
+   (cloudflare-worker.eio js_of_ocaml-eio eio -> worker.real.ml)
+   (-> worker.missing.ml)))
+ (js_of_ocaml (flags (:standard --effects=cps)))
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+
+(rule
+ (targets (dir dist))
+ (enabled_if %{lib-available:js_of_ocaml-eio})
+ (deps worker.bc.wasm.js worker.bc.wasm.assets)
+ (action (run %{bin:worker-bundle} worker.bc.wasm.js dist)))
+
+(rule
+ (targets (dir dist-js))
+ (enabled_if %{lib-available:js_of_ocaml-eio})
+ (deps worker.bc.js)
+ (action (run %{bin:worker-bundle} worker.bc.js dist-js)))

@@ -102,6 +102,8 @@ module Websocket = struct
   let pair = S.pair
   let accept = S.accept
   let send = S.send
+  let send_json = S.send_json
+  let json = S.json
   let close = S.close
   let ready_state = S.ready_state
   let on_message t f = S.on_message t (fun m -> to_lwt (fun () -> f m))
@@ -185,6 +187,22 @@ module Kv = struct
   let put ?expiration ?expiration_ttl ?metadata t k v = await_lwt (B.put ?expiration ?expiration_ttl ?metadata t k v)
   let delete t k = await_lwt (B.delete t k)
   let list ?prefix ?limit ?cursor t = await_lwt (B.list ?prefix ?limit ?cursor t)
+
+  module Ext = Cloudflare_kv.Make (struct
+    module Io = Io
+
+    type nonrec t = t
+
+    let get = get
+    let get_with_metadata = get_with_metadata
+    let put = put
+    let delete = delete
+    let list = list
+  end)
+
+  let get_json = Ext.get_json
+  let put_json = Ext.put_json
+  let fold_keys = Ext.fold_keys
 end
 
 module R2 = struct
@@ -304,6 +322,18 @@ module Queues = struct
   let send ?delay_seconds t p = await_lwt (B.send ?delay_seconds t p)
   let send_batch ?delay_seconds t ps = await_lwt (B.send_batch ?delay_seconds t ps)
   let send_bytes ?delay_seconds t b = await_lwt (B.send_bytes ?delay_seconds t b)
+
+  module Ext = Cloudflare_queues.Make_producer (struct
+    module Io = Io
+
+    type nonrec t = t
+
+    let send = send
+    let send_batch = send_batch
+  end)
+
+  let send_json = Ext.send_json
+  let send_batch_json = Ext.send_batch_json
 end
 
 module Ai = struct

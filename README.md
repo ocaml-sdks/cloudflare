@@ -132,6 +132,8 @@ the REST API's, converted from the OpenAPI specification. The guides:
     Workers KV through its binding;
   - `notes`: a JSON API on D1, with a KV read cache, R2 attachments and a
     queue of events (runs locally with `wrangler dev`, no account needed);
+    `notes_eio`, the same in direct style with Eio (needs eio_js), asking
+    the cache and the database concurrently;
   - `do_counter`: exact counters with a Durable Object written in OCaml;
   - `chat_room`: chat rooms, one Durable Object each, with hibernatable
     WebSockets, SQLite history, an alarm and an RPC method (`client.mjs`

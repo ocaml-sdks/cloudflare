@@ -42,6 +42,7 @@ let json codec (m : message) =
     | `Text s -> Ok (Jsont.Json.string s)
     | `Bytes _ -> Error "Cloudflare_queues.json: the message body is bytes, not JSON"
   in
-  match Result.bind j (fun j -> Cloudflare_runtime.Tagged.protect (fun () -> Jsont.Json.decode codec j)) with
+  let decode j = Result.map_error Cloudflare_runtime.json_error (Cloudflare_runtime.Tagged.protect (fun () -> Jsont.Json.decode' codec j)) in
+  match Result.bind j decode with
   | Ok v -> v
   | Error e -> raise (runtime_error e)

@@ -43,7 +43,7 @@ module Make (K : S) = struct
     K.Io.bind (K.get kv key) (function
       | None -> K.Io.return None
       | Some s -> (
-          match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.decode_string codec s) with
+          match Cloudflare_runtime.decode_json codec s with
           | Ok v -> K.Io.return (Some v)
           | Error e -> K.Io.fail (Cloudflare_runtime.Error (Cloudflare_runtime.Runtime e))))
 
