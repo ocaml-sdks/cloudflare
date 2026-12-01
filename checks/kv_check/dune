@@ -9,7 +9,7 @@
 (executable
  (name native)
  (modules native)
- (libraries kv_check cloudflare_services_lwt cloudflare_lwt_unix lwt.unix))
+ (libraries kv_check cloudflare_services_lwt openapi-lwt-curl lwt.unix))
 
 ; The same through Cloudflare_services_eio and Cloudflare_services_async.
 (executable
@@ -32,7 +32,7 @@
  (name worker)
  (modules worker env)
  (modes js wasm)
- (libraries kv_check cloudflare_services_lwt cloudflare_worker cloudflare_lwt_js js_of_ocaml js_of_ocaml-lwt)
+ (libraries kv_check cloudflare_services_lwt cloudflare_worker openapi-lwt-js js_of_ocaml js_of_ocaml-lwt)
  (preprocess (pps js_of_ocaml-ppx))
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))

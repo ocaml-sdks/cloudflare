@@ -20,7 +20,7 @@
 (executable
  (name native)
  (modules native)
- (libraries queue_check cloudflare_services_lwt cloudflare_lwt_unix cloudflare_runtime lwt.unix))
+ (libraries queue_check cloudflare_services_lwt openapi-lwt-curl cloudflare_runtime lwt.unix))
 
 (library
  (name queue_check)

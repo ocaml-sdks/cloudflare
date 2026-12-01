@@ -10,20 +10,20 @@
 (executable
  (name native)
  (modules native)
- (libraries robust_check cloudflare_lwt_unix lwt.unix unix))
+ (libraries robust_check openapi-lwt-curl lwt.unix unix))
 
 (rule (copy native.ml native_cohttp.ml))
 
 (executable
  (name native_cohttp)
  (modules native_cohttp)
- (libraries robust_check cloudflare_lwt_cohttp lwt.unix unix))
+ (libraries robust_check openapi-lwt-cohttp lwt.unix unix))
 
 (executable
  (name worker)
  (modules worker)
  (modes js wasm)
- (libraries robust_check cloudflare_worker cloudflare_lwt_js js_of_ocaml js_of_ocaml-lwt)
+ (libraries robust_check cloudflare_worker openapi-lwt-js js_of_ocaml js_of_ocaml-lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))
 

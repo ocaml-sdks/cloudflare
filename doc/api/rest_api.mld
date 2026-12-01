@@ -89,7 +89,7 @@ let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
 ]}
 
 {ul
-{- {b Credentials} ([Cloudflare_runtime.auth]): an API token ([Token]), the legacy global API key with its email ([Key]), or a user service key ([Service_key], sent as [X-Auth-User-Service-Key], for the Origin CA certificate operations). [Headers] sends credentials as given headers, for other APIs run with the same runners ([checks/anthropic_check]).}
+{- {b Credentials} ([Cloudflare_runtime.auth]): an API token ([Token]), the legacy global API key with its email ([Cloudflare_runtime.key ~email ~key]), or a user service key ([Cloudflare_runtime.service_key], sent as [X-Auth-User-Service-Key], for the Origin CA certificate operations). [Headers] sends credentials as given headers (other APIs: [checks/anthropic_check]).}
 {- {b From the environment}, as in Cloudflare's official SDKs: [CLOUDFLARE_API_TOKEN]; or [CLOUDFLARE_API_KEY] and [CLOUDFLARE_EMAIL]; or [CLOUDFLARE_API_USER_SERVICE_KEY]. [CLOUDFLARE_BASE_URL] changes the base URL (e.g. for a mock server). [Client.from_env] raises [Failure] without credentials; [Cloudflare_runtime.Auth.from_env] returns an option.
 
 {ul
@@ -131,7 +131,7 @@ let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
 {- Each request has its own connection, on a switch that is finished when the request is over.}
 {- [download ~auth client op f] calls [f] with the response; its body (an [Eio.Flow.source]) can only be read within [f]. If nothing is read for [timeout] seconds, [f] is cancelled with a timeout error. [upload] reads its body from any [Eio.Flow.source].}
 {- Uploads write the request themselves (through cohttp's IO functors and [Cohttp_eio.Private.IO]): cohttp-eio's client only sends a [Content-Length] with string bodies.}}}
-{- {b Async} ([cloudflare-api-async]): libcurl, one thread per transfer, as in [cloudflare-api-lwt-curl]. cohttp-async is not used: its only TLS path is async_ssl, which does not build against OpenSSL 4.
+{- {b Async} ([cloudflare-api-async]): libcurl, one thread per transfer, as in [openapi-lwt-curl]. cohttp-async is not used: its only TLS path is async_ssl, which does not build against OpenSSL 4.
 
 {ul
 {- Catch errors with [Monitor.try_with ~extract_exn:true].}

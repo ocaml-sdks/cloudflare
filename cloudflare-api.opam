@@ -12,6 +12,7 @@ bug-reports: "https://github.com/vouillon/cloudflare/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
+  "openapi-runtime"
   "jsont" {>= "0.4.0"}
   "bytesrw" {>= "0.1.0"}
   "odoc" {with-doc}

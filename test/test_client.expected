@@ -31,9 +31,9 @@ service key: X-Auth-User-Service-Key=v1.0-sk
 == Auth.from_env
 none
 Token tok
-Key a@example.com k
+Headers X-Auth-Email=a@example.com, X-Auth-Key=k
 none
-Service_key sk
+Headers X-Auth-User-Service-Key=sk
 Token tok
 none
 == Retry-After

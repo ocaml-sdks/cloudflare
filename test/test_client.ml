@@ -50,8 +50,8 @@ let auth_headers () =
         (String.concat ", " (List.map (fun (k, v) -> k ^ "=" ^ v) hs)))
     [
       ("token", R.Token "tok");
-      ("key", R.Key { email = "a@example.com"; key = "k" });
-      ("service key", R.Service_key "v1.0-sk");
+      ("key", R.key ~email:"a@example.com" ~key:"k");
+      ("service key", R.service_key "v1.0-sk");
     ]
 
 let getenv vars name = List.assoc_opt name vars
@@ -59,9 +59,7 @@ let getenv vars name = List.assoc_opt name vars
 let pp_auth = function
   | None -> "none"
   | Some (R.Token t) -> "Token " ^ t
-  | Some (R.Key { email; key }) -> Printf.sprintf "Key %s %s" email key
-  | Some (R.Service_key k) -> "Service_key " ^ k
-  | Some (R.Headers h) -> "Headers " ^ String.concat ", " (List.map fst h)
+  | Some (R.Headers h) -> "Headers " ^ String.concat ", " (List.map (fun (k, v) -> k ^ "=" ^ v) h)
 
 let auth_from_env () =
   print_endline "== Auth.from_env";

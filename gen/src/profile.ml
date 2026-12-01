@@ -248,7 +248,7 @@ let path_scope ~name path =
 let default =
   {
     runtime = "Openapi_runtime";
-    runtime_library = "cloudflare-api.openapi-runtime";
+    runtime_library = "openapi-runtime";
     generator = "openapi-gen";
     api = "the API";
     spec = "its OpenAPI specification";

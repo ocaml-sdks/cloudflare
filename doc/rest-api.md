@@ -154,10 +154,11 @@ let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
 ```
 
 - **Credentials** (`Cloudflare_runtime.auth`): an API token (`Token`), the
-  legacy global API key with its email (`Key`), or a user service key
-  (`Service_key`, sent as `X-Auth-User-Service-Key`, for the Origin CA
-  certificate operations). `Headers` sends credentials as given headers,
-  for other APIs run with the same runners (`checks/anthropic_check`).
+  legacy global API key with its email (`Cloudflare_runtime.key ~email
+  ~key`), or a user service key (`Cloudflare_runtime.service_key`, sent as
+  `X-Auth-User-Service-Key`, for the Origin CA certificate operations).
+  `Headers` sends credentials as given headers (other APIs:
+  `checks/anthropic_check`).
 - **From the environment**, as in Cloudflare's official SDKs:
   `CLOUDFLARE_API_TOKEN`; or `CLOUDFLARE_API_KEY` and `CLOUDFLARE_EMAIL`; or
   `CLOUDFLARE_API_USER_SERVICE_KEY`. `CLOUDFLARE_BASE_URL` changes the base
@@ -225,7 +226,7 @@ let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
     and `Cohttp_eio.Private.IO`): cohttp-eio's client only sends a
     `Content-Length` with string bodies.
 - **Async** (`cloudflare-api-async`): libcurl, one thread per transfer, as
-  in `cloudflare-api-lwt-curl`. cohttp-async is not used: its only TLS
+  in `openapi-lwt-curl`. cohttp-async is not used: its only TLS
   path is async_ssl, which does not build against OpenSSL 4.
   - Catch errors with `Monitor.try_with ~extract_exn:true`.
   - A timed-out transfer is aborted (curl's progress callback), instead of

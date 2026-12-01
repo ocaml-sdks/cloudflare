@@ -4,5 +4,5 @@
  (name cloudflare_worker)
  (public_name cloudflare-worker)
  (libraries cloudflare_js cloudflare_rpc cloudflare_stream cloudflare_kv cloudflare_r2 cloudflare_d1 cloudflare_queues cloudflare_ai
-  cloudflare_runtime cloudflare_lwt cloudflare_lwt_js js_of_ocaml js_of_ocaml-lwt lwt jsont jsont.bytesrw)
+  cloudflare_runtime cloudflare_lwt openapi-lwt-js js_of_ocaml js_of_ocaml-lwt lwt jsont jsont.bytesrw)
  (preprocess (pps js_of_ocaml-ppx)))

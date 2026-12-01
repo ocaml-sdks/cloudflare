@@ -10,7 +10,7 @@
  (name test_ai_rest)
  (package cloudflare-services-lwt)
  (modules test_ai_rest)
- (libraries cloudflare_services_lwt cloudflare_ai cloudflare_runtime cloudflare_lwt_unix jsont jsont.bytesrw))
+ (libraries cloudflare_services_lwt cloudflare_ai cloudflare_runtime openapi-lwt-curl jsont jsont.bytesrw))
 
 ; Multipart and urlencoded request bodies. Run with a directory argument to
 ; write each request as a MIME message, e.g. to parse it with Python.
@@ -34,7 +34,7 @@
  (name test_service_ops)
  (package cloudflare-services-lwt)
  (modules test_service_ops)
- (libraries cloudflare_services_lwt cloudflare_runtime cloudflare_lwt_unix jsont))
+ (libraries cloudflare_services_lwt cloudflare_runtime openapi-lwt-curl jsont))
 
 ; Unit tests for runtime edge cases, SSE streaming, and REST services via a mock runner.
 (test

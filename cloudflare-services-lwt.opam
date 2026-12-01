@@ -18,7 +18,7 @@ depends: [
   "lwt" {>= "5.7.0"}
   "jsont" {>= "0.4.0"}
   "bytesrw" {>= "0.1.0"}
-  "cloudflare-api-lwt-curl" {= version & with-test}
+  "openapi-lwt-curl" {with-test}
   "odoc" {with-doc}
 ]
 build: [

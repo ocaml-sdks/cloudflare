@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Run Cloudflare API operations with Eio (natively)"
 description:
-  "cohttp-eio, with TLS from tls-eio and the system's CA certificates."
+  "openapi-eio (cohttp-eio, with TLS from tls-eio and the system's CA certificates) with Cloudflare's base URL, credentials and settings."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
@@ -12,18 +12,8 @@ depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
   "cloudflare-api" {= version}
-  "eio" {>= "1.0"}
-  "cohttp" {>= "6.0.0"}
-  "cohttp-eio" {>= "6.0.0"}
-  "tls" {>= "2.0.0"}
-  "tls-eio" {>= "2.0.0"}
-  "ca-certs" {>= "1.0.0"}
-  "mirage-crypto-rng" {>= "2.0.0"}
-  "cstruct"
-  "x509"
-  "domain-name"
-  "uri"
-  "http"
+  "openapi-runtime"
+  "openapi-eio"
   "odoc" {with-doc}
 ]
 build: [

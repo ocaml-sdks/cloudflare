@@ -23,12 +23,12 @@ for now (the `--effects=double-translation` mode, see below).
 
 ```sh
 opam pin add -n git+https://github.com/vouillon/cloudflare.git
-opam install cloudflare-api-lwt-curl          # the REST API, natively
+opam install openapi-lwt-curl          # the REST API, natively
 # Workers:
 for p in js_of_ocaml-compiler js_of_ocaml js_of_ocaml-ppx js_of_ocaml-lwt wasm_of_ocaml-compiler; do
   opam pin add -n "$p" "git+https://github.com/ocsigen/js_of_ocaml.git#master"
 done
-opam install cloudflare-worker cloudflare-api-lwt-js cloudflare-gen wasm_of_ocaml-compiler
+opam install cloudflare-worker openapi-lwt-js cloudflare-gen wasm_of_ocaml-compiler
 ```
 
 **Calling the REST API** (natively, with the curl backend). `dune`:
@@ -36,7 +36,7 @@ opam install cloudflare-worker cloudflare-api-lwt-js cloudflare-gen wasm_of_ocam
 ```dune
 (executable
  (name main)
- (libraries cloudflare-api-lwt cloudflare-api-lwt-curl cloudflare-api.zones lwt.unix))
+ (libraries cloudflare-api-lwt openapi-lwt-curl cloudflare-api.zones lwt.unix))
 ```
 
 `main.ml`, listing your zones (`CLOUDFLARE_API_TOKEN=... dune exec ./main.exe`):
@@ -84,7 +84,7 @@ directory; for js_of_ocaml, see `examples/kv_counter/dune`):
 (executable
  (name worker)
  (modes wasm)
- (libraries cloudflare-worker cloudflare-api-lwt-js lwt)
+ (libraries cloudflare-worker openapi-lwt-js lwt)
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))
 
 (rule
@@ -111,9 +111,9 @@ More in [Writing Workers](doc/workers.md) and the [examples](examples/).
 |---|---|
 | `cloudflare-api` | `Cloudflare_runtime`, plus one library per area of the API: `cloudflare-api.dns` (`Cloudflare_api_dns`), `cloudflare-api.zones`, … (144 areas, 3,686 operations) |
 | `cloudflare-api-lwt` | `Cloudflare_lwt`: `run`, `fold_pages`, `all`. A dune virtual library: link one of the three backends below |
-| `cloudflare-api-lwt-curl` | Native backend: libcurl (ocurl) in Lwt's thread pool |
-| `cloudflare-api-lwt-cohttp` | Native backend: cohttp-lwt-unix. With OpenSSL 4, needs ssl ≥ 0.8.1 |
-| `cloudflare-api-lwt-js` | `fetch` backend, for js_of_ocaml and wasm_of_ocaml |
+| `openapi-lwt-curl` | Native backend: libcurl (ocurl) in Lwt's thread pool |
+| `openapi-lwt-cohttp` | Native backend: cohttp-lwt-unix. With OpenSSL 4, needs ssl ≥ 0.8.1 |
+| `openapi-lwt-js` | `fetch` backend, for js_of_ocaml and wasm_of_ocaml |
 | `cloudflare-api-eio` | `Cloudflare_eio`: the same with Eio, natively (cohttp-eio, TLS from tls-eio) |
 | `cloudflare-api-async` | `Cloudflare_async`: the same with Async (libcurl in Async's thread pool) |
 | `cloudflare-services-lwt` | `Cloudflare_services_lwt`: KV, R2, D1, Queues and Workers AI over the REST API, with Lwt (natively and in Workers) |
@@ -123,7 +123,7 @@ More in [Writing Workers](doc/workers.md) and the [examples](examples/).
 | `cloudflare-worker` | `Cloudflare_worker` (handlers, requests, responses, `fetch`, Cache API, WebSockets, and the `Kv`, `R2`, `D1`, `Queues`, `Ai`, `Service`, `Rate_limit` and `Analytics_engine` bindings), `Cloudflare_stream` (`.stream`), `Cloudflare_durable_object` (`.durable-object`), `Cloudflare_workflow` (`.workflow`), `Cloudflare_html_rewriter` (`.html-rewriter`), `Cloudflare_rpc` (`.rpc`), `Cloudflare_email` (`.email`), `Cloudflare_email_message` (`.email-message`), `Cloudflare_tail` (`.tail`), `Cloudflare_socket` (`.socket`), the 19 generated runtime bindings (`.generated`), optional direct-style Eio support (`.eio`, `.eio.durable-object`, `.eio.flow`, `.eio.bindings`), `Cloudflare_js` (`.js`, helpers for writing bindings), and `worker-bundle` |
 | `cloudflare-gen` | The generators (`gen/gen-api.sh`; `gen/gen-workers.sh`, i.e. `cloudflare-gen-workers`) and `cloudflare-gen-env` (typed Worker environments) |
 
-`cloudflare-api-lwt-js` and `cloudflare-worker` need js_of_ocaml >= 6.4.0,
+`openapi-lwt-js` and `cloudflare-worker` need js_of_ocaml >= 6.4.0,
 the first release with `Js_of_ocaml.Fetch`, `Js_of_ocaml.Promise` and
 `Js_of_ocaml_lwt.Promise`. Building wasm Workers as the checks do
 (`--effects=double-translation`) needs wasm_of_ocaml from master for now:

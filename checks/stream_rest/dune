@@ -9,14 +9,14 @@
 (executable
  (name native)
  (modules native)
- (libraries stream_rest_check cloudflare_services_lwt cloudflare_lwt_unix lwt.unix))
+ (libraries stream_rest_check cloudflare_services_lwt openapi-lwt-curl lwt.unix))
 
 (rule (copy native.ml native_cohttp.ml))
 
 (executable
  (name native_cohttp)
  (modules native_cohttp)
- (libraries stream_rest_check cloudflare_services_lwt cloudflare_lwt_cohttp lwt.unix))
+ (libraries stream_rest_check cloudflare_services_lwt openapi-lwt-cohttp lwt.unix))
 
 (executable
  (name worker)

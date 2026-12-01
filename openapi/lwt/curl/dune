@@ -1,0 +1,5 @@
+(library
+ (name openapi_lwt_curl)
+ (public_name openapi-lwt-curl)
+ (implements openapi_lwt)
+ (libraries curl lwt lwt.unix threads.posix unix))

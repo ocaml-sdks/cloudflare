@@ -10,7 +10,7 @@
 (executable
  (name zone_settings)
  (modules zone_settings)
- (libraries cloudflare_api_zones cloudflare_lwt cloudflare_lwt_unix cloudflare_runtime jsont.bytesrw lwt.unix))
+ (libraries cloudflare_api_zones cloudflare_lwt openapi-lwt-curl cloudflare_runtime jsont.bytesrw lwt.unix))
 
 ; decode_items FILE: decode each zone setting of a saved response separately.
 (executable

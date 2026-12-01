@@ -25,4 +25,4 @@
 (executable
  (name upload_timeout_lwt)
  (modules upload_timeout_lwt)
- (libraries unix live_common cloudflare_lwt cloudflare_lwt_unix cloudflare_runtime cloudflare_api_r2 lwt lwt.unix))
+ (libraries unix live_common cloudflare_lwt openapi-lwt-curl cloudflare_runtime cloudflare_api_r2 lwt lwt.unix))

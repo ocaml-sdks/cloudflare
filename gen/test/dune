@@ -35,10 +35,10 @@
  (name gen_test_m31)
  (modules m31)
  (flags (:standard -w -a))
- (libraries openapi_runtime jsont))
+ (libraries openapi-runtime jsont))
 
 (test
  (name gen31_test)
  (modules gen31_test)
  (package cloudflare-gen)
- (libraries gen_test_m31 openapi_runtime cloudflare_runtime jsont jsont.bytesrw))
+ (libraries gen_test_m31 openapi-runtime cloudflare_runtime jsont jsont.bytesrw))

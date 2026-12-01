@@ -8,7 +8,7 @@
 (executable
  (name native)
  (modules native)
- (libraries dns_records cloudflare-api-lwt-curl cloudflare-api.zones lwt.unix))
+ (libraries dns_records openapi-lwt-curl cloudflare-api.zones lwt.unix))
 
 ; The same program with the cohttp-lwt-unix backend.
 (rule (copy native.ml native_cohttp.ml))
@@ -16,13 +16,13 @@
 (executable
  (name native_cohttp)
  (modules native_cohttp)
- (libraries dns_records cloudflare-api-lwt-cohttp cloudflare-api.zones lwt.unix))
+ (libraries dns_records openapi-lwt-cohttp cloudflare-api.zones lwt.unix))
 
 (executable
  (name worker)
  (modules worker)
  (modes js wasm)
- (libraries dns_records cloudflare-worker cloudflare-api-lwt-js)
+ (libraries dns_records cloudflare-worker openapi-lwt-js)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=double-translation))))
 
