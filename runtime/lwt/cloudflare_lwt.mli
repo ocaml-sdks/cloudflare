@@ -3,7 +3,7 @@
     [CLOUDFLARE_API_KEY] and [CLOUDFLARE_EMAIL], or
     [CLOUDFLARE_API_USER_SERVICE_KEY]) and [CLOUDFLARE_BASE_URL]
     ({!Client.from_env}), logs from [CLOUDFLARE_LOG], and its
-    [User-Agent] ({!module-Cloudflare_runtime.Api}).
+    [User-Agent] ({!Cloudflare_runtime.module-Api}).
 
     The same API works natively (link with [openapi-lwt-curl] or
     [openapi-lwt-cohttp]) and in a Worker or browser compiled with
