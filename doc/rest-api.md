@@ -73,8 +73,11 @@ let print_records ~zone_name =
   it is. An operation whose body or response is the same schema
   as an earlier operation's has a module named after it, an alias
   (`Cloudflare_api_r2.Buckets.Cors.Update_body`).
-- **Failures** are Lwt failures with `Cloudflare_lwt.Error` (`Api` for API
-  errors with their codes, `Unexpected`, `Transport`, `Runtime`).
+- **Failures** are Lwt failures with `Cloudflare_lwt.Error`:
+  - `Api` for Cloudflare's errors, with their codes;
+  - `Status` for other APIs' error bodies (`{"error": {"type",
+    "message"}}`, as Anthropic's);
+  - `Unexpected`, `Transport` and `Runtime`.
 - **Retries and timeouts:** as in Cloudflare's official SDKs, requests are
   retried on transport errors and on HTTP 408, 409, 429 and 5xx.
   - By default there are 2 retries, with exponential backoff and jitter,
@@ -153,7 +156,8 @@ let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
 - **Credentials** (`Cloudflare_runtime.auth`): an API token (`Token`), the
   legacy global API key with its email (`Key`), or a user service key
   (`Service_key`, sent as `X-Auth-User-Service-Key`, for the Origin CA
-  certificate operations).
+  certificate operations). `Headers` sends credentials as given headers,
+  for other APIs run with the same runners (`checks/anthropic_check`).
 - **From the environment**, as in Cloudflare's official SDKs:
   `CLOUDFLARE_API_TOKEN`; or `CLOUDFLARE_API_KEY` and `CLOUDFLARE_EMAIL`; or
   `CLOUDFLARE_API_USER_SERVICE_KEY`. `CLOUDFLARE_BASE_URL` changes the base

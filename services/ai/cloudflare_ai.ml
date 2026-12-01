@@ -102,14 +102,10 @@ module Text_stream = struct
     | Ok j -> j
     | Error e -> invalid_arg e
 
-  type parser = {
-    line : Buffer.t;
-    mutable data : string list;
-    mutable pending_cr : bool;
-    mutable done_ : bool;
-  }
+  (* Events from the runtime's parser; the text of each, until [DONE]. *)
+  type parser = { sse : Cloudflare_runtime.Sse.parser; mutable done_ : bool }
 
-  let parser () = { line = Buffer.create 256; data = []; pending_cr = false; done_ = false }
+  let parser () = { sse = Cloudflare_runtime.Sse.parser (); done_ = false }
 
   let mem k = function
     | Jsont.Object (mems, _) -> List.find_map (fun ((n, _), v) -> if n = k then Some v else None) mems
@@ -129,76 +125,19 @@ module Text_stream = struct
             | Some (Jsont.Array (c :: _, _)) -> string (Option.bind (mem "delta" c) (mem "content"))
             | _ -> None))
 
-  let flush_event p out =
-    match p.data with
-    | [] -> out
-    | lines ->
-        p.data <- [];
-        let payload = String.concat "\n" (List.rev lines) in
-        if payload = "[DONE]" then (
-          p.done_ <- true;
-          out)
-        else match text payload with Some s -> s :: out | None -> out
+  let texts p events =
+    List.rev
+      (List.fold_left
+         (fun out (e : Cloudflare_runtime.Sse.event) ->
+           if p.done_ then out
+           else if e.data = "[DONE]" then (
+             p.done_ <- true;
+             out)
+           else match text e.data with Some s -> s :: out | None -> out)
+         [] events)
 
-  let handle_line p line out =
-    if p.done_ then out
-    else if line = "" then flush_event p out
-    else (
-      if String.length line >= 5 && String.sub line 0 5 = "data:" then (
-        let start = if String.length line > 5 && line.[5] = ' ' then 6 else 5 in
-        p.data <- String.sub line start (String.length line - start) :: p.data);
-      out)
-
-  (* Incremental O(N) SSE line/event scanner handling LF, CRLF and CR. *)
-  let feed p bytes =
-    if p.done_ then []
-    else
-      let len = String.length bytes in
-      let rec scan i seg_start out =
-        if p.done_ then out
-        else if i >= len then (
-          if i > seg_start then Buffer.add_substring p.line bytes seg_start (i - seg_start);
-          out)
-        else
-          match bytes.[i] with
-          | '\n' ->
-              if i > seg_start then Buffer.add_substring p.line bytes seg_start (i - seg_start);
-              let line = Buffer.contents p.line in
-              Buffer.clear p.line;
-              let out = handle_line p line out in
-              scan (i + 1) (i + 1) out
-          | '\r' ->
-              if i > seg_start then Buffer.add_substring p.line bytes seg_start (i - seg_start);
-              let line = Buffer.contents p.line in
-              Buffer.clear p.line;
-              let out = handle_line p line out in
-              if i + 1 < len then
-                let next = if bytes.[i + 1] = '\n' then i + 2 else i + 1 in
-                scan next next out
-              else (
-                p.pending_cr <- true;
-                out)
-          | _ -> scan (i + 1) seg_start out
-      in
-      let start =
-        if p.pending_cr then (
-          p.pending_cr <- false;
-          if len > 0 && bytes.[0] = '\n' then 1 else 0)
-        else 0
-      in
-      List.rev (scan start start [])
-
-  let finish p =
-    if p.done_ then []
-    else
-      let out =
-        if Buffer.length p.line > 0 then (
-          let line = Buffer.contents p.line in
-          Buffer.clear p.line;
-          handle_line p line [])
-        else []
-      in
-      List.rev (flush_event p out)
+  let feed p bytes = if p.done_ then [] else texts p (Cloudflare_runtime.Sse.feed p.sse bytes)
+  let finish p = if p.done_ then [] else texts p (Cloudflare_runtime.Sse.finish p.sse)
 end
 
 module type S = sig

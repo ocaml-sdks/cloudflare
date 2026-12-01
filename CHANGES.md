@@ -36,6 +36,15 @@ First release.
   `Request.json` errors (and `Cloudflare_runtime.decode_json`'s) are one
   line, with the path of the bad value (`Expected string but found number
   (at .notes[1].title)`), fit for a 400 response. Example `chat_room`.
+- The runtime is split: `Openapi_runtime` (library
+  `cloudflare-api.openapi-runtime`) holds what generated code needs for
+  any API, and `Cloudflare_runtime` includes it. Other APIs run with the
+  same runners: `auth` has a `Headers` case, and errors a `Status` case
+  for error bodies of the form `{"error": {"type", "message"}}`.
+  `Openapi_runtime.Sse` parses server-sent events (Workers AI's streams
+  use it). Decoding errors of responses are one line.
+- The generator handles plain OpenAPI specifications (3.0 and 3.1) through
+  profiles; tried on Anthropic's (`gen/test/anthropic`).
 - The KV and Queues instances (binding and REST) have JSON helpers
   directly: `get_json`, `put_json`, `fold_keys`, `send_json`,
   `send_batch_json` (`Cloudflare_kv.Ext`, `Cloudflare_queues.Producer_ext`),

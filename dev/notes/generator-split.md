@@ -126,6 +126,22 @@ enforces it.
    - a live call.
 3. **Split the runtime** into the general core and `Cloudflare_runtime`
    (which includes it). Generated code and users are unchanged.
+   Done (2026-12-01):
+   - `Openapi_runtime` (`runtime/core/`, library
+     `cloudflare-api.openapi-runtime`): operations, codecs, pages, `Sse`;
+   - `Cloudflare_runtime` includes it;
+   - the runners are unchanged; they stay here, which answers the open
+     question in its smallest form;
+   - other APIs use them with `Headers` credentials, and their errors
+     decode as `Status`;
+   - the stream events are generated through `extra_schemas`, and Workers
+     AI's stream parser is now `Openapi_runtime.Sse`.
+
+   Two user-visible changes:
+   - `next_page`'s error message names `Openapi_runtime.next_page`;
+   - `auth` has a new case, so matches listing every case need it.
+
+   `checks/anthropic_check` lists models live; it needs a key.
 4. **After 0.1.0:** move the generator, the general runtime and the
    runners to their own repository and opam packages. This project then
    depends on them.

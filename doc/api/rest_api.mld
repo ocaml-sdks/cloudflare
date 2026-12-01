@@ -49,7 +49,12 @@ let create_a ~zone_id ~name ip =
 ]}
 
 Record literals work too (constructors and fields are found from the expected type). In types sent in requests, an optional member that may be [null] is an [option option], to tell [null] from absent: [Dns.Dns_record_patch.make ~comment:None ~type_:… ()] clears a record's comment (["comment": null]), while leaving [~comment] out leaves it as it is. An operation whose body or response is the same schema as an earlier operation's has a module named after it, an alias ([Cloudflare_api_r2.Buckets.Cors.Update_body]).}
-{- {b Failures} are Lwt failures with [Cloudflare_lwt.Error] ([Api] for API errors with their codes, [Unexpected], [Transport], [Runtime]).}
+{- {b Failures} are Lwt failures with [Cloudflare_lwt.Error]:
+
+{ul
+{- [Api] for Cloudflare's errors, with their codes;}
+{- [Status] for other APIs' error bodies ([{"error": {"type", "message"}}], as Anthropic's);}
+{- [Unexpected], [Transport] and [Runtime].}}}
 {- {b Retries and timeouts:} as in Cloudflare's official SDKs, requests are retried on transport errors and on HTTP 408, 409, 429 and 5xx.
 
 {ul
@@ -84,7 +89,7 @@ let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
 ]}
 
 {ul
-{- {b Credentials} ([Cloudflare_runtime.auth]): an API token ([Token]), the legacy global API key with its email ([Key]), or a user service key ([Service_key], sent as [X-Auth-User-Service-Key], for the Origin CA certificate operations).}
+{- {b Credentials} ([Cloudflare_runtime.auth]): an API token ([Token]), the legacy global API key with its email ([Key]), or a user service key ([Service_key], sent as [X-Auth-User-Service-Key], for the Origin CA certificate operations). [Headers] sends credentials as given headers, for other APIs run with the same runners ([checks/anthropic_check]).}
 {- {b From the environment}, as in Cloudflare's official SDKs: [CLOUDFLARE_API_TOKEN]; or [CLOUDFLARE_API_KEY] and [CLOUDFLARE_EMAIL]; or [CLOUDFLARE_API_USER_SERVICE_KEY]. [CLOUDFLARE_BASE_URL] changes the base URL (e.g. for a mock server). [Client.from_env] raises [Failure] without credentials; [Cloudflare_runtime.Auth.from_env] returns an option.
 
 {ul

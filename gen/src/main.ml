@@ -309,19 +309,17 @@ let assign_groups (spec : Yojson.Safe.t) : Yojson.Safe.t =
     | `Assoc l -> `Assoc (List.map (fun (k, v) -> if k = "paths" then (k, `Assoc paths) else (k, v)) l)
     | j -> j
 
-(* A profile by name (default, anthropic), calling Cloudflare_runtime until
-   the runtime is split. *)
+(* A profile by name (default, anthropic). *)
 let plain_profile name =
   match Cloudflare_gen.Profile.of_name name with
-  | Some p -> { p with runtime = "Cloudflare_runtime" }
+  | Some p -> p
   | None ->
       prerr_endline ("unknown profile: " ^ name);
       exit 2
 
 (* --plain PROFILE SPEC OUTDIR LIBRARY: a plain OpenAPI specification (no envelope,
    groups from tags or paths, names from operationIds), one module per
-   group in one library. Until the runtime is split, the generated code
-   calls Cloudflare_runtime (only its general parts). *)
+   group in one library, calling Openapi_runtime. *)
 let plain ~(profile : Cloudflare_gen.Profile.t) spec outdir lib =
   let open Cloudflare_gen.Normalise in
   let groups = Hashtbl.create 64 in
@@ -352,7 +350,7 @@ let plain ~(profile : Cloudflare_gen.Profile.t) spec outdir lib =
       groups
   in
   write outdir "dune"
-    (Printf.sprintf "(library\n (name %s)\n (modules %s)\n (libraries cloudflare_runtime jsont)\n (flags (:standard -w -a)))\n" lib
+    (Printf.sprintf "(library\n (name %s)\n (modules %s)\n (libraries openapi_runtime jsont)\n (flags (:standard -w -a)))\n" lib
        (String.concat " " modules));
   Printf.printf "%d groups, %d operations (%d skipped)\n" (List.length groups) !total_ops !total_skipped
 

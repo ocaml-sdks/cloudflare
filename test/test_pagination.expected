@@ -15,5 +15,5 @@ page, short, no totals: last page
 offset 0 of 5: next page with offset=2
 offset 4 of 5: last page
 no paging, one page: last page
-no paging, more pages: Invalid_argument "Cloudflare_runtime.next_page: GET /items has more pages, which its query parameters cannot select (set the page in the request instead)"
+no paging, more pages: Invalid_argument "Openapi_runtime.next_page: GET /items has more pages, which its query parameters cannot select (set the page in the request instead)"
 no result_info members: last page

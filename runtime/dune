@@ -1,4 +1,4 @@
 (library
  (name cloudflare_runtime)
  (public_name cloudflare-api.runtime)
- (libraries jsont jsont.bytesrw))
+ (libraries openapi_runtime jsont jsont.bytesrw))
