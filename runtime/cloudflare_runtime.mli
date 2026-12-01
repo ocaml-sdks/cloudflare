@@ -6,7 +6,7 @@
     {!of_http} decodes the HTTP response. [Cloudflare_lwt] (native and
     Workers), [Cloudflare_eio] and [Cloudflare_async] are such runners.
 
-    This module is {!Openapi_runtime} with Cloudflare's base URL, response
+    This module is [Openapi_runtime] with Cloudflare's base URL, response
     envelopes, credentials, settings and logs. *)
 
 include module type of struct
