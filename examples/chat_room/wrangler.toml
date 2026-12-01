@@ -1,0 +1,15 @@
+# Chat rooms, one Durable Object per room. Run with: npx wrangler dev -c
+# examples/chat_room/wrangler.toml (after dune build ./examples/chat_room/dist).
+# env.ml and env.mli come from this file: cloudflare-gen-env --wrangler
+# wrangler.toml . (worker/gen-env.sh in this repository)
+name = "chat-room"
+main = "../../_build/default/examples/chat_room/dist/index.js"
+compatibility_date = "2026-11-01"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

@@ -224,6 +224,20 @@ let lenient zero t =
     ~dec:(function Some v -> v | None -> zero)
     ~enc:Option.some (Jsont.option t)
 
+let decode_json codec s =
+  match Tagged.protect (fun () -> Jsont_bytesrw.decode_string' ~locs:false codec s) with
+  | Ok v -> Ok v
+  | Error (context, _, kind) ->
+      let path =
+        String.concat ""
+          (List.map
+             (fun (_, (i : Jsont.Path.index)) ->
+               match i with Mem (n, _) -> "." ^ n | Nth (k, _) -> Printf.sprintf "[%d]" k)
+             context)
+      in
+      let msg = String.map (function '\n' -> ' ' | c -> c) (Jsont.Error.kind_to_string kind) in
+      Error (if path = "" then msg else Printf.sprintf "%s (at %s)" msg path)
+
 let nullable t =
   Jsont.map ~kind:"nullable" ~dec:Option.some ~enc:(function Some v -> v | None -> None) (Jsont.option t)
 

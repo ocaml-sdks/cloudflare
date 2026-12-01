@@ -27,6 +27,10 @@ First release.
   named after it (`Update_body`, an alias). Untagged union alternatives are
   named after their title (`Text_to_image`) or after a member only they
   have (`With_value`) rather than numbered.
+- `Cloudflare_worker.Websocket.send_json` and `Websocket.json`;
+  `Request.json` errors (and `Cloudflare_runtime.decode_json`'s) are one
+  line, with the path of the bad value (`Expected string but found number
+  (at .notes[1].title)`), fit for a 400 response. Example `chat_room`.
 - The KV and Queues instances (binding and REST) have JSON helpers
   directly: `get_json`, `put_json`, `fold_keys`, `send_json`,
   `send_batch_json` (`Cloudflare_kv.Ext`, `Cloudflare_queues.Producer_ext`),

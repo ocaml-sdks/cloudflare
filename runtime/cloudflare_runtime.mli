@@ -239,6 +239,11 @@ val lenient : 'a -> 'a Jsont.t -> 'a Jsont.t
     API nevertheless sometimes sends as [null] (as the official Go SDK does,
     which decodes them to the zero value). Encoding is unchanged. *)
 
+val decode_json : 'a Jsont.t -> string -> ('a, string) result
+(** Decode a JSON text, with an error message on one line, for people
+    (e.g. a 400 response): ["Expected string but found number (at
+    .notes[2].title)"]. *)
+
 val nullable : 'a Jsont.t -> 'a option option Jsont.t
 (** [nullable t]: for an optional member that may be [null], in a type sent
     in requests. [Some (Some v)] is a value, [Some None] is [null]; the

@@ -45,7 +45,9 @@ module Request : sig
   val header : request -> string -> string option
   val body : request -> string Lwt.t  (** The body, as bytes. *)
   val body_stream : request -> Cloudflare_stream.t option  (** The body, as a stream ([None] if no body). *)
-  val json : 'a Jsont.t -> request -> 'a Lwt.t  (** Fails with [Cloudflare_runtime.Error (Runtime _)] if undecodable. *)
+  val json : 'a Jsont.t -> request -> 'a Lwt.t
+  (** Fails with [Cloudflare_runtime.Error (Runtime msg)] if undecodable;
+      [msg] is one line, which can be sent back in a 400 response. *)
 end
 
 (** WebSockets.
@@ -69,6 +71,13 @@ module Websocket : sig
 
   val send : t -> message -> unit
   (** Raises [Cloudflare_lwt.Error] if the socket is not open. *)
+
+  val send_json : t -> 'a Jsont.t -> 'a -> unit
+  (** A value, as a JSON text message. *)
+
+  val json : 'a Jsont.t -> message -> 'a
+  (** A message, decoded as JSON. Raises [Cloudflare_runtime.Error
+      (Runtime _)] if it does not decode. *)
 
   val close : ?code:int -> ?reason:string -> t -> unit
 

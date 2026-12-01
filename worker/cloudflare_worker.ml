@@ -59,7 +59,7 @@ module Request = struct
 
   let json codec r =
     Lwt.bind (body r) (fun s ->
-        match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.decode_string codec s) with
+        match Cloudflare_runtime.decode_json codec s with
         | Ok v -> Lwt.return v
         | Error e -> Lwt.fail (Cloudflare_js.error ("Request.json: " ^ e)))
 end
@@ -85,6 +85,17 @@ module Websocket_base = struct
   let send ws m =
     let data = match m with Text s -> J.js_str s | Binary b -> J.bytes b in
     J.sync ~what:"WebSocket send" (fun () -> ignore (J.meth_call ws "send" [| data |]))
+
+  let send_json ws codec v =
+    match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.encode_string codec v) with
+    | Ok s -> send ws (Text s)
+    | Error e -> raise (Cloudflare_runtime.Error (Cloudflare_runtime.Runtime ("Websocket.send_json: " ^ e)))
+
+  let json codec = function
+    | Text s | Binary s -> (
+        match Cloudflare_runtime.decode_json codec s with
+        | Ok v -> v
+        | Error e -> raise (Cloudflare_runtime.Error (Cloudflare_runtime.Runtime ("Websocket.json: " ^ e))))
 
   let close ?code ?reason ws =
     let args =

@@ -133,6 +133,9 @@ the REST API's, converted from the OpenAPI specification. The guides:
   - `notes`: a JSON API on D1, with a KV read cache, R2 attachments and a
     queue of events (runs locally with `wrangler dev`, no account needed);
   - `do_counter`: exact counters with a Durable Object written in OCaml;
+  - `chat_room`: chat rooms, one Durable Object each, with hibernatable
+    WebSockets, SQLite history, an alarm and an RPC method (`client.mjs`
+    connects two users);
   - `zone_report`: the DNS records of each zone counted by type, read
     concurrently with Eio (native);
   - `r2_copy`: copying files to and from R2, streamed, with Lwt (native).
