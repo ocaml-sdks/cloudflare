@@ -53,7 +53,9 @@ First release.
   `Cloudflare_lwt.Error`). Errors have a `Status` case for
   error bodies of the form `{"error": {"type", "message"}}`.
   `Openapi_runtime.Sse` parses server-sent events (Workers AI's streams
-  use it). Decoding errors of responses are one line.
+  use it). Decoding errors of responses are one line. Spectrum's app
+  list is a page of `App_config` or `Paygo_app_config` items (it was one
+  list or the other, decoded as the first).
 - List items and map values that may be `null` are `option`s (86 places
   in the Cloudflare API, e.g. `string option list`).
 - Pages: backward paging (`paging.backward`), integer cursors, and lists
