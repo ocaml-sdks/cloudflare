@@ -4,7 +4,7 @@
 let write outdir f s = Out_channel.with_open_bin (Filename.concat outdir f) (fun oc -> output_string oc s)
 
 let one spec group prefix modname outdir title =
-  let ((entries, ops, skipped) as ir) = Cloudflare_gen.Normalise.run ~spec ~group ~prefix in
+  let ((entries, ops, skipped) as ir) = Cloudflare_gen.Normalise.run ~spec ~group ~prefix () in
   let mli, ml = Cloudflare_gen.Emit.generate ~title ~group ir in
   write outdir (modname ^ ".mli") mli;
   write outdir (modname ^ ".ml") ml;
@@ -21,7 +21,7 @@ let all spec outdir =
             (fun m ->
               match member m item with
               | Some o -> (
-                  match str "x-fern-sdk-group-name" o with
+                  match Cloudflare_gen.Profile.cloudflare.group o with
                   | Some g -> Hashtbl.replace groups g ()
                   | None -> incr ungrouped)
               | None -> ())
@@ -82,7 +82,7 @@ let tree spec outdir =
         (fun (_, item) ->
           List.iter
             (fun m ->
-              match Option.bind (member m item) (str "x-fern-sdk-group-name") with
+              match Option.bind (member m item) Cloudflare_gen.Profile.cloudflare.group with
               | Some g -> Hashtbl.replace groups g ()
               | None -> ())
             methods)
@@ -190,7 +190,7 @@ let tree spec outdir =
   Printf.printf "%d areas, %d groups, %d operations (%d skipped)\n" (List.length areas) (List.length groups) !total_ops !total_skipped
 
 (* Groups for the operations of the spec that have none (their first tag,
-   mapped by groups.json, or $CFGEN_GROUPS), and method names derived from
+   mapped by groups.json, or $CLOUDFLARE_GEN_GROUPS), and method names derived from
    the HTTP method and the path below the group's common base, in the
    style of Cloudflare's SDKs: GET /rulesets -> list, GET /rulesets/{id} ->
    get, POST /access/apps/{id}/revoke_tokens -> revoke_tokens. A name that
@@ -198,7 +198,7 @@ let tree spec outdir =
    _zone): existing functions keep their names. *)
 let assign_groups (spec : Yojson.Safe.t) : Yojson.Safe.t =
   let open Cloudflare_gen.Normalise in
-  let env_file = Sys.getenv_opt "CFGEN_GROUPS" in
+  let env_file = Sys.getenv_opt "CLOUDFLARE_GEN_GROUPS" in
   let file = Option.value ~default:"gen/groups.json" env_file in
   if not (Sys.file_exists file) then
     if Option.is_some env_file then failwith ("groups file not found: " ^ file) else spec

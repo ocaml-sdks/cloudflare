@@ -610,7 +610,7 @@ let generate ~decls ~externals b =
             sk ) ))
       per_class
   in
-  let st = N.make_state ~spec:(T.spec ctx) ~prefix in
+  let st = N.make_state ~spec:(T.spec ctx) ~prefix () in
   let mli = Buffer.create 16384 and ml = Buffer.create 16384 in
   let body_mli = Buffer.create 16384
   and body_ml = Buffer.create 16384 in

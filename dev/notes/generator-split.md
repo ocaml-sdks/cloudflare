@@ -92,7 +92,11 @@ enforces it.
 
 1. **Profile inside this repository:** move the Cloudflare-specific parts
    of `normalise`, `emit` and `main` behind the profile interface. The
-   output is unchanged.
+   output is unchanged. Done (2026-12-01): `gen/src/profile.ml`,
+   `Profile.cloudflare` and `Profile.default`. `api/`, `worker/generated/`
+   and the typed environments regenerate identically. Left for step 2: the
+   driver's library layout (`Cloudflare_api_<area>` libraries,
+   `groups.json`), which a second API will need to vary.
 2. **Try a second spec** (Anthropic's, see below) with a default profile:
    no envelope, grouping from paths and `operationId`s. Write
    `gen/test`-style tests for what it finds.

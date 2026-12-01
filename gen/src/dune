@@ -1,6 +1,6 @@
 (library
  (name cloudflare_gen)
- (modules markdown_odoc normalise emit overrides ts_schema workers_emit)
+ (modules markdown_odoc profile normalise emit overrides ts_schema workers_emit)
  (libraries cmarkit yojson str))
 
 (executable
