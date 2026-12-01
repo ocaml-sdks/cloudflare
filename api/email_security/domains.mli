@@ -200,7 +200,7 @@ module Domain_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Domain : sig
   type t = {
     allowed_delivery_modes : Delivery_mode.t list option;
@@ -383,7 +383,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-bulk_delete}. *)
+(** An item of the response of {!val-bulk_delete}. *)
 module Deleted_domain : sig
   type t = {
     id : string;

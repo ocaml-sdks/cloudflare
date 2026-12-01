@@ -42,7 +42,7 @@ module Deployment_on_error_action : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Deployment : sig
   type t = {
     basic_auth_credential_ids : string list option;

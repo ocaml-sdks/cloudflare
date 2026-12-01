@@ -58,7 +58,7 @@ module List_item_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
     checksum : string;
@@ -384,7 +384,7 @@ module Chunks_item_source_media_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-chunks}. *)
+(** An item of the response of {!val-chunks}. *)
 module Chunks_item : sig
   type t = {
     end_byte : float option;
@@ -417,7 +417,7 @@ module Chunks_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-logs}. *)
+(** An item of the response of {!val-logs}. *)
 module Logs_item : sig
   type t = {
     action : string;

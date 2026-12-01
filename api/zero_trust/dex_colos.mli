@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Colos_response_item : sig
   type t = {
     airport_code : string;  (** Airport code

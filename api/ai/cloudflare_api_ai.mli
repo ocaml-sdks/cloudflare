@@ -1216,7 +1216,7 @@ module Run_model_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-to_markdown}. *)
+(** An item of the response of {!val-to_markdown}. *)
 module To_markdown_result_item : sig
   type t = {
     data : string;
@@ -1240,7 +1240,7 @@ module To_markdown_result_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list_markdown_supported_formats}. *)
+(** An item of the response of {!val-list_markdown_supported_formats}. *)
 module List_markdown_supported_formats_result_item : sig
   type t = { extension : string; mime_type : string }
 

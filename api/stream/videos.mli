@@ -230,7 +230,7 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Videos : sig
   type t = {
     allowed_origins : string list option;

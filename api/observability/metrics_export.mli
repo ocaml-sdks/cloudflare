@@ -27,7 +27,7 @@ module List_result_item_resource_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
     created_at : string;

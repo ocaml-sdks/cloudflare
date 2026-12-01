@@ -26,7 +26,7 @@ module Caption_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Captions : sig
   type t = {
     generated : bool option;

@@ -29,7 +29,7 @@ module Dataset_upload_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-define_columns}. *)
+(** An item of the response of {!val-define_columns}. *)
 module Dataset_column : sig
   type t = {
     entry_id : string;
@@ -71,7 +71,7 @@ module Dataset_upload : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Dataset : sig
   type t = {
     case_sensitive : bool option;

@@ -42,7 +42,7 @@ module List_response_item_subject_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_response_item : sig
   type t = {
     created_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)

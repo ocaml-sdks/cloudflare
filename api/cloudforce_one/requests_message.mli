@@ -63,7 +63,7 @@ Example: [created]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Request_message_item : sig
   type t = {
     author : string;  (** Author of message.

@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Get_response_item : sig
   type t = {
     description : string option;  (** Target description. *)

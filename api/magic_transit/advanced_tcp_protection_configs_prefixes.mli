@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Prefix : sig
   type t = {
     comment : string;  (** A comment describing the prefix. *)

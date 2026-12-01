@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Expression_filter : sig
   type t = {
     created_on : string;

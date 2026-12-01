@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Account_region : sig
   type t = {
     region_key : string;

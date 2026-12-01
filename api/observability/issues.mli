@@ -154,7 +154,7 @@ module List_item_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
     activity : List_item_activity_item.t list;
@@ -730,7 +730,7 @@ module Issue_occurrence_worker : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-occurrences}. *)
+(** An item of the response of {!val-occurrences}. *)
 module Issue_occurrence : sig
   type t = {
     context : Issue_occurrence_context.t option;

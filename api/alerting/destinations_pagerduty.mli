@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Pagerduty : sig
   type t = {
     id : string option;

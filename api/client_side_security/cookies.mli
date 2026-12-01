@@ -43,7 +43,7 @@ module Cookie_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Cookie : sig
   type t = {
     domain_attribute : string option;  (** Example: [cloudflare.com]. *)

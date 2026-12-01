@@ -28,7 +28,7 @@ Example: [2026.6.234.0]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Deployment_group : sig
   type t = {
     created_at : string;

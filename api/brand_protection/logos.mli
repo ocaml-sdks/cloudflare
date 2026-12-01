@@ -19,7 +19,7 @@ module Logo : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get_account_2}. *)
+(** An item of the response of {!val-get_account_2}. *)
 module Get_response_item : sig
   type t = {
     content_type : string option;

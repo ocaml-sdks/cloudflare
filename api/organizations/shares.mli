@@ -147,7 +147,7 @@ module Share_target_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Share_object : sig
   type t = {
     account_id : string;

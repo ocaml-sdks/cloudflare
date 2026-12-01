@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Scan_config : sig
   type t = {
     account_id : string;  (** Example: [abcd1234abcd1234abcd1234abcd1234]. *)

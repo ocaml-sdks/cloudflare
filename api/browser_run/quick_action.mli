@@ -311,7 +311,7 @@ module Scrape_result_item_results : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-scrape}. *)
+(** An item of the response of {!val-scrape}. *)
 module Scrape_result_item : sig
   type t = {
     results : Scrape_result_item_results.t;

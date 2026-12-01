@@ -29,7 +29,7 @@ module Payment_method_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Payment_method : sig
   type t = {
     address : string option;  (** Billing address line 1. *)

@@ -54,7 +54,7 @@ module Type_2 : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Lists : sig
   type t = {
     count : float option;

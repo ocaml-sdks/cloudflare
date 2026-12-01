@@ -190,7 +190,7 @@ module Token_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Token_base : sig
   type t = {
     condition : Condition.t option;

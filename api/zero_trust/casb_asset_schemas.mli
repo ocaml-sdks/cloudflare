@@ -65,7 +65,7 @@ Example: [3]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Asset_schema_vendor_group : sig
   type t = {
     asset_classes : Asset_schema_summary.t list;

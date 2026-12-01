@@ -246,7 +246,7 @@ module Policy_activity_event_details : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Policy_activity_event : sig
   type t = {
     action : Policy_activity_event_action.t;

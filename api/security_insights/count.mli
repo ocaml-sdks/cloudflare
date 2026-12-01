@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-by_class}. *)
+(** An item of the response of {!val-by_class}. *)
 module By_class_result_item : sig
   type t = { count : int option;  (** Example: [1]. *) value : string option }
 

@@ -33,7 +33,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-edit}. *)
+(** An item of the response of {!val-edit}. *)
 module Seats : sig
   type t = {
     access_seat : bool option;

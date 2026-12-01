@@ -28,7 +28,7 @@ module List_result_item_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
     created_at : int;  (** epoch milliseconds

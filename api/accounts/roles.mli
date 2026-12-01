@@ -72,7 +72,7 @@ module Role_permissions : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Role : sig
   type t = {
     description : string;

@@ -97,7 +97,7 @@ module Email_rule_condition : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Email_rule : sig
   type t = {
     action : Email_rule_action.t;

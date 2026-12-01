@@ -257,7 +257,7 @@ end
    exactly. When set to \"worker\", traffic is sent to the Worker specified by \
    [origin_worker_id]."]
 
-(** An alternative of {!List_result.t}. *)
+(** An alternative of {!List_item.t}. *)
 module App_config : sig
   type t = {
     created_on : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -376,7 +376,7 @@ Example: [aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!List_result.t}. *)
+(** An alternative of {!List_item.t}. *)
 module Paygo_app_config : sig
   type t = {
     created_on : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -438,11 +438,11 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
-module List_result : sig
+(** An item of the response of {!val-list}. *)
+module List_item : sig
   type t =
-    | List of App_config.t list
-    | List_2 of Paygo_app_config.t list
+    | App_config of App_config.t
+    | Paygo_app_config of Paygo_app_config.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -497,21 +497,13 @@ module Update_app_config : sig
   (** JSON codec. *)
 end
 
+module Create_result = List_item
 (** Response of {!val-create}. *)
-module Create_result : sig
-  type t =
-    | App_config of App_config.t
-    | Paygo_app_config of Paygo_app_config.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-module Get_result = Create_result
+module Get_result = List_item
 (** Response of {!val-get}. *)
 
-module Update_result = Create_result
+module Update_result = List_item
 (** Response of {!val-update}. *)
 
 (** Response of {!val-delete}. *)
@@ -541,7 +533,7 @@ val list :
   ?direction:List_direction.t ->
   ?order:List_order.t ->
   unit ->
-  List_result.t Cloudflare_runtime.op
+  List_item.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List Spectrum applications.
 
 Retrieves a list of currently existing Spectrum applications inside a zone.

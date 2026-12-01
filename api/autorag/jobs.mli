@@ -25,7 +25,7 @@ module List_item_source : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
     end_reason : string option;
@@ -77,7 +77,7 @@ module Get_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-logs}. *)
+(** An item of the response of {!val-logs}. *)
 module Logs_item : sig
   type t = {
     created_at : float;

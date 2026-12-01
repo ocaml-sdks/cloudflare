@@ -60,7 +60,7 @@ Example: [192.0.2.1]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Wan : sig
   type t = {
     health_check_rate : Wan_health_check_rate.t option;

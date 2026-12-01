@@ -273,7 +273,7 @@ module Bulk_job_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Bulk_job_detail : sig
   type t = {
     action_params : Bulk_job_action_params.t;

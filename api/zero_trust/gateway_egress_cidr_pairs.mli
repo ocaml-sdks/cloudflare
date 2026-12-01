@@ -22,7 +22,7 @@ module Gateway_account_egress_cidr_geolocation : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Gateway_account_egress_cidr : sig
   type t = {
     geolocation : Gateway_account_egress_cidr_geolocation.t;

@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Cf1_site_ramp : sig
   type t = Jsont.json
   (** Not typed by these bindings: one of [object]. *)

@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Fallback_domain : sig
   type t = {
     description : string option;

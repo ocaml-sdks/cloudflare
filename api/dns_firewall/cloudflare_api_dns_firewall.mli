@@ -28,7 +28,7 @@ Example: [false]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Dns_firewall_cluster_response : sig
   type t = {
     attack_mitigation : Attack_mitigation.t option;

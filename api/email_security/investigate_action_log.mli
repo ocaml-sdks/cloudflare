@@ -53,7 +53,7 @@ module Action_entry_properties : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Action_entry : sig
   type t = {
     completed_at : string option;  (** Timestamp when the action completed. *)

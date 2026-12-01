@@ -25,7 +25,7 @@ module Mode : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Schemas_group : sig
   type t = {
     description : string option;

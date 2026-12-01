@@ -32,7 +32,7 @@ Example: [Cape Canaveral]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Cf1_site : sig
   type t = {
     created_on : string option;

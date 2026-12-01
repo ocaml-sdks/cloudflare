@@ -48,7 +48,7 @@ module Resource_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Share_resource_object : sig
   type t = {
     created : string;

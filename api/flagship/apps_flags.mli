@@ -366,7 +366,7 @@ module Flag_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Flag : sig
   type t = {
     default_variation : string;

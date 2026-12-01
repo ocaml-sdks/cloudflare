@@ -72,7 +72,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Device_dex_test_schemas_http : sig
   type t = {
     created : string option;

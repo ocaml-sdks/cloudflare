@@ -118,7 +118,7 @@ module Job_response_target : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Job_response : sig
   type t = {
     created_at : string option;

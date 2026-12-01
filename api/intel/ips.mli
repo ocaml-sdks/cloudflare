@@ -69,7 +69,7 @@ module Schemas_ip_risk_types_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Schemas_ip : sig
   type t = {
     belongs_to_ref : Schemas_ip_belongs_to_ref.t option;

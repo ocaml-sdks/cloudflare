@@ -252,7 +252,7 @@ Example: [example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Audit_logs_v2 : sig
   type t = {
     account : Audit_logs_v2_account.t option;

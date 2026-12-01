@@ -328,7 +328,7 @@ module Message_details_validation : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Message_details : sig
   type t = {
     action_log : Action_log_entry.t list;
@@ -522,7 +522,7 @@ module Move_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-move}. *)
+(** An item of the response of {!val-move}. *)
 module Move_response_item : sig
   type t = {
     completed_at : string option;
@@ -574,7 +574,7 @@ module Release_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-release}. *)
+(** An item of the response of {!val-release}. *)
 module Release_response : sig
   type t = {
     delivered : string list option;

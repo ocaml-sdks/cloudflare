@@ -238,7 +238,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Tagged_resource_object : sig
   type case =
     | Access_application

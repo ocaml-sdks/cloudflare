@@ -22,7 +22,7 @@ module Proxy_endpoint_ip : sig
 end
 [@@ocaml.doc "Members specific to [kind = \"ip\"] in {!Proxy_endpoints.t}."]
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Proxy_endpoints : sig
   type case =
     | Ip of Proxy_endpoint_ip.t

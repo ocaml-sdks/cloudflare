@@ -28,7 +28,7 @@ module Get_item_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Get_item : sig
   type t = {
     hash : string;

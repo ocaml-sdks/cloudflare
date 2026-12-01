@@ -17,7 +17,7 @@ module Json_value : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Category_version_summary : sig
   type t = {
     bundle_format : string;

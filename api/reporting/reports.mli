@@ -64,7 +64,7 @@ module List_result_item_report_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
     generated_on : string option;

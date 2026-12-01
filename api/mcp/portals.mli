@@ -468,7 +468,7 @@ Example: [ready]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
     allow_code_mode : bool option;

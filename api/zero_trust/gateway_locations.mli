@@ -203,7 +203,7 @@ Example: [192.0.2.1/32]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Locations : sig
   type t = {
     client_default : bool option;

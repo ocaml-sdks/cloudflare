@@ -58,7 +58,7 @@ module Domain_acl_entry : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Domain_acl : sig
   type t = {
     created_at : string;

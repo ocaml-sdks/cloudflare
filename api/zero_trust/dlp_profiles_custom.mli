@@ -365,7 +365,7 @@ module Sensitivity_level_ref : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Custom_profile : sig
   type t = {
     ai_context_enabled : bool option;

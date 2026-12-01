@@ -157,7 +157,7 @@ Example: [my-tail-consumer]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Preview : sig
   type t = {
     created_on : string;  (** When the Preview was created. *)

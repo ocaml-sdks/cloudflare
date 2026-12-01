@@ -73,7 +73,7 @@ Example: [@cf/baai/bge-small-en-v1.5]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Create_index_response : sig
   type t = {
     config : Create_index_response_config.t option;

@@ -45,7 +45,7 @@ module Aspa_validation_state : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Ipam_prefixes : sig
   type t = {
     account_id : string option;

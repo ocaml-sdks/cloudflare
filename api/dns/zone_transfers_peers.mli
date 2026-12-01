@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Peer : sig
   type t = {
     id : string;  (** Example: [23ff594956f20c2a721606e94745a8aa]. *)

@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Settings : sig
   type t = {
     china_network : bool;

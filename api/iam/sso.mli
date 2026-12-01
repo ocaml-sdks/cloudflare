@@ -51,7 +51,7 @@ Example: [pending]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Sso_connector : sig
   type t = {
     created_on : string option;

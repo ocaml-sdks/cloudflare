@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-databases}. *)
+(** An item of the response of {!val-databases}. *)
 module Insights_database_usage : sig
   type t = {
     database_id : string option;
@@ -65,7 +65,7 @@ module Databases_order_by : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-queries}. *)
+(** An item of the response of {!val-queries}. *)
 module Insights_query_usage : sig
   type t = {
     avg_duration_ms : float option;

@@ -24,7 +24,7 @@ Example: [10]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-create}. *)
+(** An item of the response of {!val-create}. *)
 module Request_asset_item : sig
   type t = {
     created : string option;

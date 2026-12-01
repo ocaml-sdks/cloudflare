@@ -19,7 +19,7 @@ module Get_item_author : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Get_item : sig
   type t = {
     author : Get_item_author.t;

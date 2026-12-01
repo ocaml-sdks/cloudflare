@@ -26,7 +26,7 @@ module Mechanism_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module History : sig
   type t = {
     alert_body : string option;

@@ -1143,7 +1143,7 @@ module Type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Device_posture_rules : sig
   type t = {
     description : string option;

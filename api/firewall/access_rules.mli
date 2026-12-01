@@ -170,7 +170,7 @@ Example: [user]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Schemas_rule : sig
   type t = {
     allowed_modes : Schemas_mode.t list;

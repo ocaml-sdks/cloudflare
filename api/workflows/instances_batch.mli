@@ -146,7 +146,7 @@ module Create_item_trigger_source : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-create}. *)
+(** An item of the response of {!val-create}. *)
 module Create_item : sig
   type t = {
     id : string;

@@ -55,7 +55,7 @@ module List_item_scopes_item : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
     category : List_item_category.t option;

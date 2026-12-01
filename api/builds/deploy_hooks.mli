@@ -19,7 +19,7 @@ module Detailed_deploy_hook_response_latest_build : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Detailed_deploy_hook_response : sig
   type t = {
     branch : string option;  (** Git branch name.

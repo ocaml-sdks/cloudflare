@@ -26,7 +26,7 @@ module Policy_action : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Policy_with_id : sig
   type t = {
     action : Policy_action.t;

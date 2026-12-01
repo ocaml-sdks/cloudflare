@@ -484,7 +484,7 @@ module Profile_Integration : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Profile : sig
   type case =
     | Custom of Profile_Custom.t

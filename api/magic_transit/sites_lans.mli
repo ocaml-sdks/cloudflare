@@ -201,7 +201,7 @@ Example: [192.0.2.0/24]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Lan : sig
   type t = {
     bond_id : int option;  (** Example: [2]. *)

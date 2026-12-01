@@ -128,7 +128,7 @@ module Configuration : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Rule : sig
   type t = {
     allowed_modes : Schemas_mode.t list;

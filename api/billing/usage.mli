@@ -651,7 +651,7 @@ module V2_product_family : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get_account_billable_metrics}. *)
+(** An item of the response of {!val-get_account_billable_metrics}. *)
 module V2_account_billable_metric : sig
   type t = {
     dimension_keys : string list;

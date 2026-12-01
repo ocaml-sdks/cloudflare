@@ -27,7 +27,7 @@ module User_invite_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module User_invite : sig
   type t = {
     expires_on : string option;

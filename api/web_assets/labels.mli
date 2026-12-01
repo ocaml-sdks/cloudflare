@@ -27,7 +27,7 @@ module Label_source : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Full_label : sig
   type t = {
     created_at : string;

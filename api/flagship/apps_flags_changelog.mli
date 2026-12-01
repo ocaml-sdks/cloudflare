@@ -369,7 +369,7 @@ end
 [@@ocaml.doc
   "Members specific to [event = \"update\"] in {!Changelog_entry.t}."]
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Changelog_entry : sig
   type case =
     | Create

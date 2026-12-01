@@ -321,10 +321,10 @@ let overrides spec =
 
 let () =
   match Array.to_list Sys.argv with
-  | [ _; "--tree"; spec; outdir ] -> tree (assign_groups (overrides (Yojson.Safe.from_file spec))) outdir
-  | [ _; "--all"; spec; outdir ] -> all (overrides (Yojson.Safe.from_file spec)) outdir
+  | [ _; "--tree"; spec; outdir ] -> tree (assign_groups (Openapi_gen.Alternatives.lists (overrides (Yojson.Safe.from_file spec)))) outdir
+  | [ _; "--all"; spec; outdir ] -> all (Openapi_gen.Alternatives.lists (overrides (Yojson.Safe.from_file spec))) outdir
   | [ _; spec; group; prefix; modname; outdir; title ] ->
-      let spec = overrides (Yojson.Safe.from_file spec) in
+      let spec = Openapi_gen.Alternatives.lists (overrides (Yojson.Safe.from_file spec)) in
       let entries, ops, skipped = one spec group prefix modname outdir title in
       Printf.printf "%s: %d types, %d operations, %d skipped\n" modname (List.length entries)
         (List.length ops) (List.length skipped)

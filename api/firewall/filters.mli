@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Filter : sig
   type t = {
     description : string option;
@@ -94,7 +94,7 @@ Example: [FIL-100]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-bulk_delete}. *)
+(** An item of the response of {!val-bulk_delete}. *)
 module Bulk_delete_item : sig
   type t = {
     id : string option;

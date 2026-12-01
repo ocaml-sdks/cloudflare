@@ -64,7 +64,7 @@ module Submission_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Submission : sig
   type t = {
     customer_status : Customer_status.t option;

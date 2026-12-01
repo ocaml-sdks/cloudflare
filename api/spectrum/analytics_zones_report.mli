@@ -34,7 +34,7 @@ module Zone_report_totals : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Zone_report : sig
   type t = {
     totals : Zone_report_totals.t;

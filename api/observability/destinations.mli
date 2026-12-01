@@ -52,7 +52,7 @@ module List_result_item_configuration : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
     configuration : List_result_item_configuration.t;

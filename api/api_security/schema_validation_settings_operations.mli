@@ -34,7 +34,7 @@ end
    schema for this operation}\n\
    {- [\"none\"] - will skip mitigation for this operation}}"]
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Per_operation_setting : sig
   type t = {
     mitigation_action : Per_operation_setting_mitigation_action.t;

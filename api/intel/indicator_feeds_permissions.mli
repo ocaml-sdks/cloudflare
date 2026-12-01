@@ -39,7 +39,7 @@ module Permissions_update : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Permission_list_item : sig
   type t = {
     description : string option;  (** The description of the example test *)

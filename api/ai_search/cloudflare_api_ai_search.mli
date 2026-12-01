@@ -584,7 +584,7 @@ module List_item_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list_account}. *)
+(** An item of the response of {!val-list_account}. *)
 module List_item : sig
   type t = {
     ai_gateway_id : string option;

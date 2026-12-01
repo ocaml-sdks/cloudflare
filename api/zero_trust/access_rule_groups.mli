@@ -861,7 +861,7 @@ module Rule : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Groups_2 : sig
   type t = {
     created_at : string option;

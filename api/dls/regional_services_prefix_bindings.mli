@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Prefix_binding : sig
   type t = {
     cidr : string;  (** The CIDR that is bound. *)

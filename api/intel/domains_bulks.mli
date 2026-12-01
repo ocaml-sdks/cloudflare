@@ -68,7 +68,7 @@ module Category_with_super_category_id : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Get_item : sig
   type t = {
     additional_information : Additional_information.t option;

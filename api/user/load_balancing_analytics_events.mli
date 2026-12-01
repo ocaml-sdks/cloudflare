@@ -57,7 +57,7 @@ Example: [app-server-1]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Analytics : sig
   type t = {
     id : int option;

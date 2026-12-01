@@ -363,7 +363,7 @@ module Operation_features : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Operation : sig
   type t = {
     endpoint : string;

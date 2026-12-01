@@ -46,7 +46,7 @@ module Subnet_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Subnet : sig
   type t = {
     capacity : Subnet_capacity.t option;

@@ -2586,7 +2586,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type case =
     | M0rtt of M0rtt.t

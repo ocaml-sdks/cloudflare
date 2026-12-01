@@ -68,7 +68,7 @@ module Status_9 : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-update}. *)
+(** An item of the response of {!val-update}. *)
 module Hostname_authenticated_origin_pull : sig
   type t = {
     cert_id : string option;

@@ -26,7 +26,7 @@ Example: [192.0.2.0/24]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-create}. *)
+(** An item of the response of {!val-create}. *)
 module Prefix : sig
   type t = {
     comment : string;  (** A comment describing the prefix. *)

@@ -101,7 +101,7 @@ module Event_source : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Event_subscription : sig
   type t = {
     created_at : string;  (** When the subscription was created *)

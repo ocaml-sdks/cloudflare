@@ -26,7 +26,7 @@ module Pcaps_ownership_response_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Pcaps_ownership_response : sig
   type t = {
     destination_conf : string;

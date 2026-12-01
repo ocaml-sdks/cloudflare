@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Instant_logs_job : sig
   type t = {
     destination_conf : string option;

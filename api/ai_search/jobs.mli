@@ -25,7 +25,7 @@ module List_item_source : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list_account}. *)
+(** An item of the response of {!val-list_account}. *)
 module List_item : sig
   type t = {
     description : string option;
@@ -109,7 +109,7 @@ end
 module Cancel_result = Create_result
 (** Response of {!val-cancel_account}. *)
 
-(** Response of {!val-logs_account}. *)
+(** An item of the response of {!val-logs_account}. *)
 module Logs_item : sig
   type t = {
     created_at : float;

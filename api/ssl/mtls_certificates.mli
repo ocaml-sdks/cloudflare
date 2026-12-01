@@ -26,7 +26,7 @@ module Type_3 : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Certificate_object_3 : sig
   type t = {
     ca : bool option;

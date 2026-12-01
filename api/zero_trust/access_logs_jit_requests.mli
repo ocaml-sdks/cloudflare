@@ -28,7 +28,7 @@ module Jit_request_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Jit_request_log : sig
   type t = {
     app_aud : string option;  (** Audience of the Access application. *)

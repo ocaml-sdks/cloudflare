@@ -211,7 +211,7 @@ Example: [ndjson]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Logpush_job : sig
   type t = {
     dataset : Dataset.t option;

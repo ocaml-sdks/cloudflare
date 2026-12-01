@@ -481,7 +481,7 @@ module List_result_item_workers_ai_billing_mode : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
     authentication : bool option;

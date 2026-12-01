@@ -26,7 +26,7 @@ module Dns_destination_ip_pair_pair_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Dns_destination_ip_pair : sig
   type t = {
     backup_ip : string;  (** Example: [172.64.36.2]. *)

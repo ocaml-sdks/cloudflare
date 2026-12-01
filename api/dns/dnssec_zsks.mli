@@ -119,7 +119,7 @@ module Dnssec_key_state : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Dnssec_zsk : sig
   type t = {
     dnskey : Dnskey_record.t option;

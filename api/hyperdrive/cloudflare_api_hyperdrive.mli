@@ -243,7 +243,7 @@ module Hyperdrive_origin_full : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Hyperdrive_config_response : sig
   type t = {
     caching : Hyperdrive_caching_response.t;

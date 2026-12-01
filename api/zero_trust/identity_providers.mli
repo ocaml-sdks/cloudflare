@@ -1536,7 +1536,7 @@ Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_item : sig
   type t =
     | Azure_ad of Azure_ad.t  (** Azure AD *)

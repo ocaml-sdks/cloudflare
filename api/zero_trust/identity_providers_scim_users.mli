@@ -52,7 +52,7 @@ Example: [2025-01-02T00:00:00Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Users : sig
   type t = {
     active : bool option;

@@ -417,7 +417,7 @@ module Mechanisms : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Policies : sig
   type t = {
     alert_interval : string option;

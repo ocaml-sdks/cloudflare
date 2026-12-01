@@ -49,7 +49,7 @@ module Label_source : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-bulk_create}. *)
+(** An item of the response of {!val-bulk_create}. *)
 module Label : sig
   type t = {
     created_at : string;

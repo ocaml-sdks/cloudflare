@@ -175,7 +175,7 @@ Example: [bits].
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-create}. *)
+(** An item of the response of {!val-create}. *)
 module Mnm_rule : sig
   type t = {
     automatic_advertisement : bool option;

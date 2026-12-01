@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Risk_score_integration : sig
   type t = {
     account_tag : string;  (** The Cloudflare account tag. *)

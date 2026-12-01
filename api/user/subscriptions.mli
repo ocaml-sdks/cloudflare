@@ -198,7 +198,7 @@ Example: [example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Subscription : sig
   type t = {
     app : Subscription_app.t option;

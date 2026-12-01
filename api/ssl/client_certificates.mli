@@ -41,7 +41,7 @@ module Status_11 : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Client_certificate : sig
   type t = {
     certificate : string option;

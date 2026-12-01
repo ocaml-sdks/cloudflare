@@ -784,7 +784,7 @@ Example: [route the path /testing to testing datacenter.]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Load_balancer : sig
   type t = {
     adaptive_routing : Adaptive_routing.t option;

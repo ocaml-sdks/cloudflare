@@ -48,7 +48,7 @@ Example: [*.example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Split_tunnel : sig
   type t =
     | Exclude_split_tunnel_with_address of Exclude_split_tunnel_with_address.t

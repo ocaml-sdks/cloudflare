@@ -30,7 +30,7 @@ module Status_8 : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Zone_authenticated_origin_pull : sig
   type t = {
     certificate : string option;  (** The zone's leaf certificate. *)

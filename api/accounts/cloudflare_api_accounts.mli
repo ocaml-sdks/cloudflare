@@ -116,7 +116,7 @@ module Account_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Account : sig
   type t = {
     created_on : string option;

@@ -552,7 +552,7 @@ Example: [Production Deploy]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list_builds}. *)
+(** An item of the response of {!val-list_builds}. *)
 module Build_response : sig
   type t = {
     build_outcome : Build_outcome.t option;  (** Example: [success]. *)

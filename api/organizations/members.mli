@@ -97,7 +97,7 @@ module Member_subject_user : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Member : sig
   type t = {
     create_time : string;

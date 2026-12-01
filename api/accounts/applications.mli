@@ -349,7 +349,7 @@ module Update_application_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-references}. *)
+(** An item of the response of {!val-references}. *)
 module Application_reference : sig
   type t = {
     id : string;

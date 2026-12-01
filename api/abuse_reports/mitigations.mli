@@ -48,7 +48,7 @@ module Mitigation_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-review}. *)
+(** An item of the response of {!val-review}. *)
 module Mitigation_list_item : sig
   type t = {
     effective_date : string;

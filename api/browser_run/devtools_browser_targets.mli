@@ -30,7 +30,7 @@ module Close_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_response_item : sig
   type t = {
     description : string option;  (** Target description. *)

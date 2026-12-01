@@ -223,7 +223,7 @@ module Schedule_frequency : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Page_test : sig
   type t = {
     date : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)

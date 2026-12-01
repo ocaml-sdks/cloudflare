@@ -204,7 +204,7 @@ module Turnstile_mode : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Waitingroom : sig
   type t = {
     additional_routes : Additional_routes_item.t list option;

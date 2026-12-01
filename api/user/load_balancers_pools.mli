@@ -275,7 +275,7 @@ Example: [a5624d4e-044a-4ff0-b3e1-e2465353d4b4]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Pool : sig
   type t = {
     check_regions : Check_regions_item.t list option;

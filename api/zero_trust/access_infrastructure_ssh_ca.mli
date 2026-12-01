@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Certificates_2 : sig
   type t = {
     id : string option;  (** The key ID of this certificate. *)

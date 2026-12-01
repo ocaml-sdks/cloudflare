@@ -47,7 +47,7 @@ module Legacy_account_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Legacy_account : sig
   type t = {
     account_pubname : string option;

@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
     created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)

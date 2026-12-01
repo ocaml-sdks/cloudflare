@@ -145,7 +145,7 @@ module Domain_verification_data : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Domain : sig
   type t = {
     certificate_authority : Domain_certificate_authority.t;

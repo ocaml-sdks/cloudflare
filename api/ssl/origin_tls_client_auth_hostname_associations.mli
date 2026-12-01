@@ -30,7 +30,7 @@ module Status_9 : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Hostname_assoc_object : sig
   type t = {
     cert_id : string option;

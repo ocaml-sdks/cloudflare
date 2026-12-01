@@ -126,7 +126,7 @@ module Filter_rule_response_filter : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Filter_rule_response : sig
   type t = {
     action : Schemas_action.t option;

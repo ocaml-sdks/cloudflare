@@ -45,7 +45,7 @@ Example: [7365377a-85a4-4390-9480-531ef7dc7a3c]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Keyless_certificate : sig
   type t = {
     created_on : string;

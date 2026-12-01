@@ -139,7 +139,7 @@ module Tlp : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list_account}. *)
+(** An item of the response of {!val-list_account}. *)
 module Request_list_item : sig
   type t = {
     completed : string option;
@@ -354,7 +354,7 @@ Example: [64]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list_account_2}. *)
+(** An item of the response of {!val-list_account_2}. *)
 module List_result_item : sig
   type t = {
     account_id : string;  (** Account ID *)

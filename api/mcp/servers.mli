@@ -336,7 +336,7 @@ Example: [my-custom-alias]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
     auth_config_summary : List_result_item_auth_config_summary.t option;

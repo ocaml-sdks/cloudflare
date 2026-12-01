@@ -923,7 +923,7 @@ Example: [08:00-12:30,13:30-17:00]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Rules : sig
   type t = {
     action : Action.t;

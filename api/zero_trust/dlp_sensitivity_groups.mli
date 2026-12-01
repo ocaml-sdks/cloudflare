@@ -32,7 +32,7 @@ module Sensitivity_level : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Sensitivity_group : sig
   type t = {
     created_at : string;

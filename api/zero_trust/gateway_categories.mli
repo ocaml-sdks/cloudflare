@@ -62,7 +62,7 @@ Example: [Education]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Categories : sig
   type t = {
     beta : bool option;

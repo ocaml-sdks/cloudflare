@@ -260,7 +260,7 @@ module Tcp_service_config : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Service_config : sig
   type t =
     | Http_service_config of Http_service_config.t

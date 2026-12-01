@@ -27,7 +27,7 @@ module Schemas_frequency : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Available_rate_plan : sig
   type t = {
     can_subscribe : bool option;

@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_response_item : sig
   type t = {
     account_id : string;  (** Example: [123]. *)

@@ -25,7 +25,7 @@ module Tenant_structure_application : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Tenant_structure : sig
   type t = {
     application : Tenant_structure_application.t;

@@ -122,7 +122,7 @@ module Extension_events_search_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-search}. *)
+(** An item of the response of {!val-search}. *)
 module Extension_event_log_row : sig
   type t = {
     action : string option;

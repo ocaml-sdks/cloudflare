@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Tag_key_summary : sig
   type t = {
     key : string;  (** A tag key.

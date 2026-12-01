@@ -78,7 +78,7 @@ module Submit_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-url_info}. *)
+(** An item of the response of {!val-url_info}. *)
 module Url_info_response_item : sig
   type t = {
     total_queries : int;

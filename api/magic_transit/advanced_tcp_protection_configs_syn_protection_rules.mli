@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Syn_protection_rule : sig
   type t = {
     burst_sensitivity : string;

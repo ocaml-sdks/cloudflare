@@ -310,7 +310,7 @@ module Keys_result_item_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-keys}. *)
+(** An item of the response of {!val-keys}. *)
 module Keys_result_item : sig
   type t = {
     key : string;
@@ -2262,7 +2262,7 @@ module Values_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-values}. *)
+(** An item of the response of {!val-values}. *)
 module Values_result_item : sig
   type t = {
     dataset : string;

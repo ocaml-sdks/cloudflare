@@ -19,7 +19,7 @@ module Schemas_zone : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Billing_history : sig
   type t = {
     action : string;  (** The billing item action.

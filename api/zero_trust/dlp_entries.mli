@@ -299,7 +299,7 @@ module Entry_with_upload_status_Word_list : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Entry_with_upload_status : sig
   type case =
     | Custom of Entry_with_upload_status_Custom.t

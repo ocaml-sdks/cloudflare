@@ -140,7 +140,7 @@ module Tcp_config : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Healthchecks : sig
   type t = {
     address : string option;

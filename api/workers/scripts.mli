@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-search}. *)
+(** An item of the response of {!val-search}. *)
 module Search_item : sig
   type t = {
     created_on : string;

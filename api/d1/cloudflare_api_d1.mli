@@ -26,7 +26,7 @@ module Jurisdiction_nullable : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Database_response : sig
   type t = {
     created_at : string option;
@@ -720,7 +720,7 @@ module Batch_query : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-query}. *)
+(** An item of the response of {!val-query}. *)
 module Query_result_response : sig
   type t = {
     meta : Query_meta.t option;
@@ -766,7 +766,7 @@ module Raw_result_response_results : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-raw}. *)
+(** An item of the response of {!val-raw}. *)
 module Raw_result_response : sig
   type t = {
     meta : Query_meta.t option;

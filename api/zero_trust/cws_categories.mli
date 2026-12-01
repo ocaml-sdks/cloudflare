@@ -30,7 +30,7 @@ module Category_name_variant : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list_apis}. *)
+(** An item of the response of {!val-list_apis}. *)
 module Category_name : sig
   type t = {
     ancestors : Category_name_ancestor.t list;
@@ -52,7 +52,7 @@ module Category_name : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list_applications}. *)
+(** An item of the response of {!val-list_applications}. *)
 module Category_application : sig
   type t = {
     key : string;  (** Stable application key used by version routes *)

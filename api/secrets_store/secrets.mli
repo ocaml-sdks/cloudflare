@@ -47,7 +47,7 @@ module Secret_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Secret_object : sig
   type t = {
     comment : string option;

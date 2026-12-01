@@ -77,7 +77,7 @@ module Create_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-create}. *)
+(** An item of the response of {!val-create}. *)
 module Move_response_item : sig
   type t = {
     completed_at : string option;

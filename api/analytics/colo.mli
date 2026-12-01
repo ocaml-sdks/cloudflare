@@ -200,7 +200,7 @@ Example: [2015-01-02T12:23:00Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Datacenters_item : sig
   type t = {
     colo_id : string option;

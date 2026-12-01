@@ -44,7 +44,7 @@ module Template_violation : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Custom_page_without_html : sig
   type t = {
     app_count : int option;

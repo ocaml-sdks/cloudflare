@@ -36,7 +36,7 @@ module K2_subscription_start_at : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module K2_subscription : sig
   type t = {
     created_at : string;

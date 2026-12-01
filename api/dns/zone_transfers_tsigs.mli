@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Tsig : sig
   type t = {
     algo : string;  (** TSIG algorithm.

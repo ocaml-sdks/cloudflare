@@ -233,7 +233,7 @@ module Type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Zone : sig
   type t = {
     account : Zone_account.t;  (** The account the zone belongs to. *)

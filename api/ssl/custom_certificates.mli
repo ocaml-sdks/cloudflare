@@ -173,7 +173,7 @@ module Status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Custom_certificate : sig
   type t = {
     bundle_method : Bundle_method.t option;

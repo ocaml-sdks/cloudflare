@@ -25,7 +25,7 @@ module Json_document : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Rego_metadata : sig
   type t = {
     created_at : string;

@@ -62,7 +62,7 @@ Example: [false]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Ipam_bgp_prefixes : sig
   type t = {
     asn : int option;

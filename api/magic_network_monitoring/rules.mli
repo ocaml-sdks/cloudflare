@@ -106,7 +106,7 @@ module Mnm_rule_zscore_target : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Mnm_rule : sig
   type t = {
     automatic_advertisement : bool option;

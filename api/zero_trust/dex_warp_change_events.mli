@@ -149,7 +149,7 @@ Example: [2023-10-11T00:00:00Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_item : sig
   type t =
     | Warp_toggle_change_event of Warp_toggle_change_event.t

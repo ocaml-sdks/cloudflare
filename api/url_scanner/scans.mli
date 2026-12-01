@@ -104,7 +104,7 @@ module Bulk_create_response_item_visibility : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-bulk_create}. *)
+(** An item of the response of {!val-bulk_create}. *)
 module Bulk_create_response_item : sig
   type t = {
     api : string;  (** URL to api report. *)

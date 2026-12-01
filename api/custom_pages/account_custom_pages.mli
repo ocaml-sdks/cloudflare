@@ -25,7 +25,7 @@ module State : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Custom_page : sig
   type t = {
     created_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)

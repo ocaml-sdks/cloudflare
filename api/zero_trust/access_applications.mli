@@ -4281,7 +4281,7 @@ Example: [24h]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module App_response : sig
   type t =
     | End_user_application of App_response_end_user_application.t

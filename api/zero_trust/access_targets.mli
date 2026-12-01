@@ -62,7 +62,7 @@ module Ip_info : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Target : sig
   type t = {
     created_at : string;

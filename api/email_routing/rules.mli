@@ -513,7 +513,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list_account}. *)
+(** An item of the response of {!val-list_account}. *)
 module Account_rule : sig
   type t = {
     actions : Rule_action.t list option;  (** List actions patterns. *)

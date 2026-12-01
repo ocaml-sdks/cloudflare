@@ -1156,7 +1156,7 @@ module Target : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Page_rule : sig
   type t = {
     actions : Actions_item.t list;

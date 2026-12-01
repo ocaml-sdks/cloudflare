@@ -155,7 +155,7 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Nameserver_set_response : sig
   type t =
     | Nameserver_set_standard_response of Nameserver_set_standard_response.t

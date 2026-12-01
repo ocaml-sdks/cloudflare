@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-query}. *)
+(** An item of the response of {!val-query}. *)
 module Query_result_item : sig
   type t = {
     created_at : string;

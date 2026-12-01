@@ -25,7 +25,7 @@ module Audit_log_field_changed : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Audit_log : sig
   type t = {
     changed_at : string option;  (** The timestamp when the change occurred. *)

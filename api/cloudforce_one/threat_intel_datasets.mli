@@ -26,7 +26,7 @@ module List_response_item_indicator_write_mode : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_response_item : sig
   type t = {
     deleted_at : string option;

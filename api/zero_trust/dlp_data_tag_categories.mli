@@ -32,7 +32,7 @@ module Data_tag : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Data_tag_category : sig
   type t = {
     created_at : string;

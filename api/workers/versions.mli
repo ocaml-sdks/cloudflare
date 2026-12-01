@@ -2117,7 +2117,7 @@ module Version_usage_model : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Version : sig
   type t = {
     annotations : Version_annotations.t option;

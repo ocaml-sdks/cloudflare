@@ -150,7 +150,7 @@ Example: [login]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-bulk_create}. *)
+(** An item of the response of {!val-bulk_create}. *)
 module Operation_with_labels_only : sig
   type t = {
     endpoint : string;

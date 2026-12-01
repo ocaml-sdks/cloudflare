@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list_namespaces}. *)
+(** An item of the response of {!val-list_namespaces}. *)
 module List_namespaces_item : sig
   type t = {
     created_at : string;
@@ -124,7 +124,7 @@ end
 module Get_namespace_result = Create_namespace_result
 (** Response of {!val-get_namespace}. *)
 
-(** Response of {!val-list_profiles}. *)
+(** An item of the response of {!val-list_profiles}. *)
 module List_profiles_item : sig
   type t = {
     created_at : string;
@@ -233,7 +233,7 @@ module List_memories_item_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list_memories}. *)
+(** An item of the response of {!val-list_memories}. *)
 module List_memories_item : sig
   type t = {
     created_at : string;

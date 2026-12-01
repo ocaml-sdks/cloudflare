@@ -989,7 +989,7 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Project : sig
   type t = {
     build_config : Build_config.t option;

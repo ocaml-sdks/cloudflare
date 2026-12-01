@@ -259,7 +259,7 @@ Example: [example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
     region : Labeled_region.t option;  (** A test region with a label. *)

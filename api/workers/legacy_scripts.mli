@@ -750,7 +750,7 @@ Example: [my-workers-script]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
     cache_options : Cache_options.t option;

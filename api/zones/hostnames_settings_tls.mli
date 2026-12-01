@@ -69,7 +69,7 @@ end
    {- [http2]: a string indicating whether HTTP/2 is enabled \226\128\148 \
    [\"on\"] or [\"off\"] (e.g., [\"on\"]).}}"]
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Get_item : sig
   type t = {
     created_at : string option;

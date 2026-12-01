@@ -204,7 +204,7 @@ Example: []. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-create}. *)
+(** An item of the response of {!val-create}. *)
 module Target_result : sig
   type t = {
     colos : Colo_result.t list option;

@@ -229,7 +229,7 @@ Example: [organizations]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Audit_logs_v2_org : sig
   type t = {
     action : Audit_log_action.t option;

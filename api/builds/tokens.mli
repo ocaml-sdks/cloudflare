@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_tokens_response : sig
   type t = {
     build_token_name : string option;  (** Example: [My Build Token]. *)

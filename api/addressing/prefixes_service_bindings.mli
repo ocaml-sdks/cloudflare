@@ -42,7 +42,7 @@ Example: [provisioning]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Service_binding : sig
   type t = {
     cidr : string option;

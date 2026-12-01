@@ -1233,7 +1233,7 @@ Example: [Allow devs]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-make_reusable}. *)
+(** An item of the response of {!val-make_reusable}. *)
 module App_policy_result : sig
   type t =
     | App_policy_response of App_policy_response.t

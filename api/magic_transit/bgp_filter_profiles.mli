@@ -25,7 +25,7 @@ module Bgp_filter_match_action : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Bgp_filter_profile : sig
   type t = {
     created_on : string option;

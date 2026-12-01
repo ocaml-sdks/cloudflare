@@ -222,7 +222,7 @@ module Ai_search_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-files}. *)
+(** An item of the response of {!val-files}. *)
 module Files_item : sig
   type t = { error : string; key : string }
 

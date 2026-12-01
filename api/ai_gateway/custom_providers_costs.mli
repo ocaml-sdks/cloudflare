@@ -26,7 +26,7 @@ module List_result_item_model_rule : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
     account_provider_id : string;

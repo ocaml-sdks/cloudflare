@@ -23,7 +23,7 @@ module List_response_item_result_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module List_response_item : sig
   type t = {
     result : List_response_item_result_item.t list;

@@ -67,7 +67,7 @@ module Day_of_week : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Customer_connector : sig
   type t = {
     activated : bool;

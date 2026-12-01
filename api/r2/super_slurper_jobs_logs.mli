@@ -38,7 +38,7 @@ module Job_log_response_log_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Job_log_response : sig
   type t = {
     created_at : string option;

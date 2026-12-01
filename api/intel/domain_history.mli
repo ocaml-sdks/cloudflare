@@ -44,7 +44,7 @@ module Domain_history_categorizations_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Domain_history : sig
   type t = {
     categorizations : Domain_history_categorizations_item.t list option;

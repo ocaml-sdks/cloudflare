@@ -222,7 +222,7 @@ module Severity_query_param_item : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-class_}. *)
+(** An item of the response of {!val-class_}. *)
 module Class_result_item : sig
   type t = { count : int option;  (** Example: [1]. *) value : string option }
 

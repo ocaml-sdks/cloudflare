@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Connection : sig
   type t = {
     added_at : string;  (** Example: [2021-08-18T10:51:10.09615Z]. *)

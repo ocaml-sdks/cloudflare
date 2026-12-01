@@ -28,7 +28,7 @@ end
   "Signature type desired on certificate (\"origin-rsa\" (rsa), \"origin-ecc\" \
    (ecdsa), or \"keyless-certificate\" (for Keyless SSL servers)."]
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Certificates : sig
   type t = {
     certificate : string option;

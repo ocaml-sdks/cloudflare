@@ -74,7 +74,7 @@ module Schemas_frequency : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Schemas_rate_plan : sig
   type t = {
     components : Plan_component_value.t list option;

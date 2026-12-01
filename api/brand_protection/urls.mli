@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-get}. *)
+(** An item of the response of {!val-get}. *)
 module Get_result_item : sig
   type t = {
     country : string option;
@@ -49,7 +49,7 @@ module Submit_result_item_skipped_urls_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-submit}. *)
+(** An item of the response of {!val-submit}. *)
 module Submit_result_item : sig
   type t = {
     skipped_urls : Submit_result_item_skipped_urls_item.t list;

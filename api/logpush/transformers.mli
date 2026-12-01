@@ -58,7 +58,7 @@ Example: [zone]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Transformer : sig
   type t = {
     associated_jobs : Transformer_job_ref.t list option;

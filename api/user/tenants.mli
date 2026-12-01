@@ -183,7 +183,7 @@ module Legacy_tenant_ui_flags : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Legacy_tenant : sig
   type t = {
     cdate : string;

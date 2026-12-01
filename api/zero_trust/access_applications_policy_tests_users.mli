@@ -26,7 +26,7 @@ module User_result : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Policy_users : sig
   type t = {
     email : string option;

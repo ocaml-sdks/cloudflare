@@ -44,7 +44,7 @@ module Type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Certificates : sig
   type t = {
     binding_status : Binding_status.t option;

@@ -466,7 +466,7 @@ module Status_3 : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Custom_hostname : sig
   type t = {
     hostname : string;

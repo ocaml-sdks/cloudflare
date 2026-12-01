@@ -1013,7 +1013,7 @@ module Rule : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Reusable_policy_resp : sig
   type t = {
     approval_groups : Approval_group.t list option;

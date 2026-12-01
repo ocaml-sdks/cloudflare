@@ -29,7 +29,7 @@ module Type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Monitor : sig
   type t = {
     allow_insecure : bool option;

@@ -66,7 +66,7 @@ module Schemas_type : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Device_posture_integrations : sig
   type t = {
     config : Config_response.t option;

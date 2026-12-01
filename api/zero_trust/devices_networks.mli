@@ -40,7 +40,7 @@ module Schemas_config_response : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Device_managed_networks : sig
   type t = {
     config : Schemas_config_response.t option;

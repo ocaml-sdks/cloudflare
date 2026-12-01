@@ -346,7 +346,7 @@ Example: [Appleseed].
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Member_with_policies : sig
   type t = {
     email : string option;

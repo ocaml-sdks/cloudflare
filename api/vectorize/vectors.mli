@@ -60,7 +60,7 @@ module Index_get_vectors_by_id_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-bulk_get}. *)
+(** An item of the response of {!val-bulk_get}. *)
 module Index_get_vectors_by_id_response_item : sig
   type t = {
     id : string option;

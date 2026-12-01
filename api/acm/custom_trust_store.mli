@@ -29,7 +29,7 @@ module Status_7 : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Custom_trust_store : sig
   type t = {
     certificate : string;

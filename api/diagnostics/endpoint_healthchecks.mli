@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Endpoint_health_check_response : sig
   type t = {
     check_type : string;  (** type of check to perform

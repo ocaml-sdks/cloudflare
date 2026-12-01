@@ -515,10 +515,10 @@ module Paygo_app_config = struct
     }
 end
 
-module List_result = struct
+module List_item = struct
   type t =
-    | List of App_config.t list
-    | List_2 of Paygo_app_config.t list
+    | App_config of App_config.t
+    | Paygo_app_config of Paygo_app_config.t
     | Other of Jsont.json
 
   let jsont =
@@ -526,22 +526,65 @@ module List_result = struct
       Cloudflare_runtime.Untagged.decode
         ~other:(fun j -> Other j)
         [
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list App_config.jsont) (fun x -> List x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Paygo_app_config.jsont) (fun x -> List_2 x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "created_on";
+                   "id";
+                   "modified_on";
+                   "argo_smart_routing";
+                   "dns";
+                   "edge_alpn_protocols";
+                   "edge_ips";
+                   "ip_firewall";
+                   "origin_direct";
+                   "origin_dns";
+                   "origin_port";
+                   "origin_worker_id";
+                   "origin_worker_name";
+                   "origin_worker_status";
+                   "protocol";
+                   "proxy_protocol";
+                   "tls";
+                   "traffic_type";
+                   "virtual_network_id";
+                 ],
+                 [
+                   "id";
+                   "created_on";
+                   "modified_on";
+                   "protocol";
+                   "dns";
+                   "traffic_type";
+                 ] ))
+            App_config.jsont
+            (fun x -> App_config x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "created_on";
+                   "id";
+                   "modified_on";
+                   "dns";
+                   "origin_direct";
+                   "origin_worker_id";
+                   "origin_worker_name";
+                   "origin_worker_status";
+                   "protocol";
+                   "traffic_type";
+                 ],
+                 [ "id"; "created_on"; "modified_on"; "protocol"; "dns" ] ))
+            Paygo_app_config.jsont
+            (fun x -> Paygo_app_config x);
         ]
     in
     let enc = function
-      | List x ->
-          Cloudflare_runtime.Untagged.encode (Jsont.list App_config.jsont) x
-      | List_2 x ->
-          Cloudflare_runtime.Untagged.encode
-            (Jsont.list Paygo_app_config.jsont)
-            x
+      | App_config x -> Cloudflare_runtime.Untagged.encode App_config.jsont x
+      | Paygo_app_config x ->
+          Cloudflare_runtime.Untagged.encode Paygo_app_config.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"List_result" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"List_item" ~dec ~enc Jsont.json
 end
 
 module List_direction = struct
@@ -655,80 +698,9 @@ module Update_app_config = struct
     Jsont.map ~kind:"Update_app_config" ~dec ~enc Jsont.json
 end
 
-module Create_result = struct
-  type t =
-    | App_config of App_config.t
-    | Paygo_app_config of Paygo_app_config.t
-    | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "created_on";
-                   "id";
-                   "modified_on";
-                   "argo_smart_routing";
-                   "dns";
-                   "edge_alpn_protocols";
-                   "edge_ips";
-                   "ip_firewall";
-                   "origin_direct";
-                   "origin_dns";
-                   "origin_port";
-                   "origin_worker_id";
-                   "origin_worker_name";
-                   "origin_worker_status";
-                   "protocol";
-                   "proxy_protocol";
-                   "tls";
-                   "traffic_type";
-                   "virtual_network_id";
-                 ],
-                 [
-                   "id";
-                   "created_on";
-                   "modified_on";
-                   "protocol";
-                   "dns";
-                   "traffic_type";
-                 ] ))
-            App_config.jsont
-            (fun x -> App_config x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "created_on";
-                   "id";
-                   "modified_on";
-                   "dns";
-                   "origin_direct";
-                   "origin_worker_id";
-                   "origin_worker_name";
-                   "origin_worker_status";
-                   "protocol";
-                   "traffic_type";
-                 ],
-                 [ "id"; "created_on"; "modified_on"; "protocol"; "dns" ] ))
-            Paygo_app_config.jsont
-            (fun x -> Paygo_app_config x);
-        ]
-    in
-    let enc = function
-      | App_config x -> Cloudflare_runtime.Untagged.encode App_config.jsont x
-      | Paygo_app_config x ->
-          Cloudflare_runtime.Untagged.encode Paygo_app_config.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_result" ~dec ~enc Jsont.json
-end
-
-module Get_result = Create_result
-module Update_result = Create_result
+module Create_result = List_item
+module Get_result = List_item
+module Update_result = List_item
 
 module Delete_result = struct
   type t = { id : string }
@@ -762,9 +734,15 @@ let list ~zone_id ?page ?per_page ?direction ?order () =
              direction;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
          ])
+    ~paging:
+      {
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
     ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont List_result.jsont))
+      (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
 
 let create ~zone_id ~body () =

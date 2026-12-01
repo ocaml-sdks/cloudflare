@@ -534,7 +534,7 @@ module Bulk_action_message_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Bulk_action_message_detail : sig
   type t = {
     action_params : Bulk_message_action_params.t;

@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Agent_trace_summary : sig
   type t = {
     error_count : int;  (** Agent spans that recorded an error. *)

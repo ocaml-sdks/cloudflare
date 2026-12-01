@@ -71,7 +71,7 @@ module Phish_guard_report_tag : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
+(** An item of the response of {!val-list}. *)
 module Phish_guard_report : sig
   type t = {
     content : string;
