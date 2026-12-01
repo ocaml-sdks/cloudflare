@@ -93,10 +93,9 @@ enforces it.
 1. **Profile inside this repository:** move the Cloudflare-specific parts
    of `normalise`, `emit` and `main` behind the profile interface. The
    output is unchanged.
-2. **Try a second spec** with a default profile: no envelope, grouping by
-   tags. A small, well-known API is best, to find hidden assumptions; for
-   example a public spec without an envelope, and with `oneOf`
-   discriminators. Write `gen/test`-style tests for what it finds.
+2. **Try a second spec** (Anthropic's, see below) with a default profile:
+   no envelope, grouping from paths and `operationId`s. Write
+   `gen/test`-style tests for what it finds.
 3. **Split the runtime** into the general core and `Cloudflare_runtime`
    (which includes it). Generated code and users are unchanged.
 4. **After 0.1.0:** move the generator, the general runtime and the
@@ -108,8 +107,26 @@ enforces it.
 - Names: decided (2026-12-01), `openapi-gen` (free in opam-repository;
   `openapi` is another package). The runtime and backends would follow:
   e.g. `openapi-gen-runtime`, or libraries of the package.
-- Which second API to try in step 2. It should be one we would actually
-  use, so that the general mode is exercised by something real.
+- Second API: decided (2026-12-01), Anthropic's. Its spec is not published
+  on its own, but the official SDKs ship it for their mock-server tests
+  (`scripts/mock-spec.json.gz` in anthropic-sdk-python, -typescript and
+  -go), kept current (last updated 2026-11-30). OpenAPI 3.1.0, 409
+  operations (251 of them the organization admin API), 2,462 schemas,
+  documented. What it adds to Cloudflare's:
+  - 3.1 nullability, `anyOf: [X, {type: "null"}]` (3,037 times): the
+    generator only knows 3.0's `nullable: true`;
+  - explicit `discriminator`s with mappings (160 schemas), where the
+    generator infers tags today;
+  - no tags and no `x-fern-*`: grouping and names from paths and
+    `operationId`s, as a default profile must do;
+  - header parameters that belong to client settings (`anthropic-version`,
+    `anthropic-beta`, `anthropic-workspace-id`);
+  - `after_id`/`before_id`/`limit` and `page` pagination;
+  - JSONL, zip and raw byte responses.
+  Not in the spec: streaming (Server-Sent Events, to write by hand, as the
+  SDKs do) and authentication (no security schemes; the profile supplies
+  the `x-api-key` header). GitHub's REST API (official OpenAPI 3.0/3.1,
+  `Link`-header pagination) would come next.
 - Whether the runners move in step 4 or stay here until a second API needs
   them. They are the biggest part to move: Lwt with three backends, Eio,
   Async, and the streaming and early-answer work.
