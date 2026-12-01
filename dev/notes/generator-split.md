@@ -144,7 +144,11 @@ enforces it.
    `checks/anthropic_check` lists models live. Checked on 2026-12-01:
    - 14 models, decoded, in 7 pages of 2 (`after_id`);
    - a missing model gives
-     `HTTP 404, not_found_error: model: no-such-model` (`Status`).
+     `HTTP 404, not_found_error: model: no-such-model` (`Status`);
+   - a streamed message (`checks/anthropic_check/stream.ml`, Claude Haiku
+     5.5, 14 output tokens) went through the runner's `download`, `Sse` and
+     the generated stream events: every event decoded, and `ping` fell into
+     `Other`.
 4. **After 0.1.0:** move the generator, the general runtime and the
    runners to their own repository and opam packages. This project then
    depends on them.
