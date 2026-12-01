@@ -18,23 +18,26 @@ jobs:
         with:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      # openapi-gen (the generator library, the runtime and the runners):
+      # not released yet.
+      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git
       - run: >
           opam install --deps-only --with-test ./cloudflare-api.opam
-          ./cloudflare-api-lwt.opam ./cloudflare-api-lwt-curl.opam
-          ./cloudflare-api-lwt-cohttp.opam ./cloudflare-api-eio.opam
+          ./cloudflare-api-lwt.opam ./cloudflare-api-eio.opam
           ./cloudflare-api-async.opam ./cloudflare-services.opam
           ./cloudflare-services-lwt.opam ./cloudflare-services-eio.opam
           ./cloudflare-services-async.opam ./cloudflare-gen.opam
       # Not dependencies of any package (--deps-only above would only
       # install their dependencies): gen/gen-api.sh and gen/gen-workers.sh
-      # format their output; eio_main runs the Eio checks.
-      - run: opam install ocamlformat.0.30.0 eio_main
+      # format their output; eio_main runs the Eio checks; the examples and
+      # checks link the curl and cohttp backends.
+      - run: opam install ocamlformat.0.30.0 eio_main openapi-lwt-curl openapi-lwt-cohttp
       # The opam files (generated from dune-project) as opam-repository
       # checks them.
       - run: opam lint *.opam
       - run: >
           opam exec -- dune build
-          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cloudflare-gen
+          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cloudflare-gen
           @install
       - run: opam exec -- dune test test gen/test
       # Native examples and README snippet must compile.
@@ -86,9 +89,11 @@ jobs:
         with:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      # openapi-gen (the generator library, the runtime and the runners):
+      # not released yet.
+      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git
       - run: >
           opam install ./cloudflare-api.opam ./cloudflare-api-lwt.opam
-          ./cloudflare-api-lwt-curl.opam ./cloudflare-api-lwt-cohttp.opam
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
           ./cloudflare-services.opam ./cloudflare-services-lwt.opam
           ./cloudflare-services-eio.opam ./cloudflare-services-async.opam
@@ -108,9 +113,11 @@ jobs:
         with:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      # openapi-gen (the generator library, the runtime and the runners):
+      # not released yet.
+      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git
       - run: >
           opam install --deps-only ./cloudflare-api.opam ./cloudflare-api-lwt.opam
-          ./cloudflare-api-lwt-curl.opam ./cloudflare-api-lwt-cohttp.opam
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
           ./cloudflare-services.opam ./cloudflare-services-lwt.opam
           ./cloudflare-services-eio.opam ./cloudflare-services-async.opam
@@ -118,11 +125,11 @@ jobs:
       - run: opam list --installed --columns=name,version
       - run: >
           opam exec -- dune build
-          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-lwt-curl,cloudflare-api-lwt-cohttp,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cloudflare-gen
+          -p cloudflare-api,cloudflare-api-lwt,cloudflare-api-eio,cloudflare-api-async,cloudflare-services,cloudflare-services-lwt,cloudflare-services-eio,cloudflare-services-async,cloudflare-gen
           @install
 
   js:
-    # cloudflare-api-lwt-js and cloudflare-worker, with js_of_ocaml and
+    # cloudflare-worker (and openapi-lwt-js), with js_of_ocaml and
     # wasm_of_ocaml from master: the Worker checks build wasm with
     # --effects=double-translation, which no wasm_of_ocaml release accepts
     # yet (6.5.0 rejects it; it came in 4fd1fbb61b). Drop the pins once a
@@ -134,6 +141,9 @@ jobs:
         with:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      # openapi-gen (the generator library, the runtime and the runners):
+      # not released yet.
+      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git
       - run: |
           for p in js_of_ocaml-compiler js_of_ocaml js_of_ocaml-ppx js_of_ocaml-lwt wasm_of_ocaml-compiler; do
             opam pin add -n "$p" "git+https://github.com/ocsigen/js_of_ocaml.git#master"
@@ -164,11 +174,11 @@ jobs:
           opam install js_of_ocaml-eio
       # No doc warnings (run after js_of_ocaml-eio is installed so worker/eio
       # docs are built too), apart from a known one: cloudflare-worker depends
-      # on cloudflare_lwt_js, the js implementation of cloudflare-api-lwt,
-      # whose Cloudflare_http has no interface of its own.
+      # on openapi-lwt-js, the js implementation of openapi-lwt, whose
+      # Openapi_http has no interface of its own.
       - run: opam install odoc
       - run: |
-          opam exec -- dune build @doc 2>&1 | grep -v 'cloudflare_lwt__Cloudflare_http.cmt' | tee doc-warnings.log
+          opam exec -- dune build @doc 2>&1 | grep -v 'openapi_lwt__Openapi_http.cmt' | tee doc-warnings.log
           test ! -s doc-warnings.log
       # The wrappers' rules match the interfaces; the Eio Workers build (the
       # libraries with them), with both compilers.

@@ -181,6 +181,12 @@ enforces it.
    (`checks/robust_check`) still run the runners through Cloudflare's
    instances, with Cloudflare's services.
 
+   Then extracted with its history (`git filter-repo`: the files' earlier
+   paths up to the split, `openapi/` after it; 49 commits, nothing else in
+   them) to the openapi-gen repository, and removed from here: CI pins
+   openapi-gen from GitHub; for development, a checkout of it in
+   `openapi-gen/` (ignored by git) is built with the rest.
+
 ## Third API: GitHub (2026-12-01)
 
 GitHub's specification (github/rest-api-description, OpenAPI 3.1,

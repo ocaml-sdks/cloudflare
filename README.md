@@ -231,6 +231,19 @@ the REST API's, converted from the OpenAPI specification. The guides:
 - `test/`: unit tests. `dev/`: development tools (`tools/`, `doccheck/`)
   and `notes/` (decoding benchmark, wasm integers).
 
+## Development
+
+The generator, the runtime and the runners are in
+[openapi-gen](https://github.com/vouillon/openapi-gen): pin it (as in
+Getting started), or, to work on both, put a checkout of it in this
+directory (it is ignored by git), e.g. a symbolic link to a sibling
+checkout, which dune then builds with the rest:
+
+```sh
+git clone https://github.com/vouillon/openapi-gen.git ../openapi-gen
+ln -s ../openapi-gen openapi-gen
+```
+
 ## Not done yet
 
 - **Live checks of some generated bindings:** Browser Rendering, AI

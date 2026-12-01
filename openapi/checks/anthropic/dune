@@ -1,6 +1,0 @@
-; Anthropic's API, live (needs ANTHROPIC_API_KEY), with the bindings generated
-; from its specification and the curl backend: models (not billed) and stream
-; (a streamed message, billed but tiny).
-(executables
- (names models stream)
- (libraries anthropic_test_api openapi-runtime openapi-lwt openapi-lwt-curl lwt lwt.unix))

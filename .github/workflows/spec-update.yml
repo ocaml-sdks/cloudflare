@@ -24,8 +24,10 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      # What the generator needs, and the formatter CI checks with.
-      - run: opam install dune cmarkit yojson ocamlformat.0.30.0
+      # What the generator needs (openapi-gen, not released yet), and the
+      # formatter CI checks with.
+      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git
+      - run: opam install dune openapi-gen cmarkit yojson ocamlformat.0.30.0
       - id: update
         run: |
           opam exec -- ./gen/update-spec.sh > summary.txt 2>&1 || { cat summary.txt; exit 1; }
