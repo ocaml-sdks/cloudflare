@@ -48,7 +48,9 @@ First release.
   Cloudflare's API (`Openapi_lwt.Make (Cloudflare_runtime.Api)`), with the
   same interfaces. Credentials are `Token`, `Headers`, or
   `Cloudflare_runtime.key ~email ~key` and `service_key` (the legacy global
-  key and user service keys, as headers). Errors have a `Status` case for
+  key and user service keys, as headers). An uncaught error prints as
+  `API error: ...` (it is `Openapi_runtime.Error`, the same exception as
+  `Cloudflare_lwt.Error`). Errors have a `Status` case for
   error bodies of the form `{"error": {"type", "message"}}`.
   `Openapi_runtime.Sse` parses server-sent events (Workers AI's streams
   use it). Decoding errors of responses are one line.
