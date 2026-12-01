@@ -1,14 +1,17 @@
+; Cloudflare's front end of the generator (openapi-gen): its profile, the
+; library layout of cloudflare-api, and the Workers bindings.
 (library
  (name cloudflare_gen)
- (modules markdown_odoc profile openapi31 normalise emit overrides ts_schema workers_emit)
- (libraries cmarkit yojson str))
+ (modules cloudflare_profile ts_schema workers_emit)
+ (flags (:standard -open Openapi_gen))
+ (libraries openapi-gen cmarkit yojson str))
 
 (executable
  (name main)
  (public_name cloudflare-gen)
  (package cloudflare-gen)
  (modules main)
- (libraries cloudflare_gen yojson))
+ (libraries openapi-gen cloudflare_gen yojson))
 
 ; cloudflare-gen-workers RUNTIME.json BINDINGS.json OUTDIR: bindings to Workers
 ; runtime APIs, from their TypeScript declarations.

@@ -2,4 +2,4 @@
 ; through odoc without warnings.
 (executable
  (name doccheck)
- (libraries cloudflare_gen yojson))
+ (libraries openapi-gen yojson))

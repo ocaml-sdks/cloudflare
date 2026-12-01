@@ -162,7 +162,7 @@ let generate argv =
         (fun m ->
           match (str "member" m, str "name" m, member "type" m) with
           | Some "property", Some name, Some ty ->
-              let fn = fresh used_fns (Cloudflare_gen.Normalise.value_name name) in
+              let fn = fresh used_fns (Openapi_gen.Normalise.value_name name) in
               let ty_name =
                 match ty with
                 | `Assoc _ -> (

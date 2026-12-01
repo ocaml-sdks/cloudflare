@@ -22,7 +22,7 @@ let () =
             (List.assoc_opt base pages)
         else None
       in
-      print_string (Cloudflare_gen.Markdown_odoc.page ~link (In_channel.with_open_bin file In_channel.input_all))
+      print_string (Openapi_gen.Markdown_odoc.page ~link (In_channel.with_open_bin file In_channel.input_all))
   | _ ->
       prerr_endline "usage: md2mld PACKAGE FILE.md";
       exit 2

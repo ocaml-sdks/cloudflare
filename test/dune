@@ -27,7 +27,7 @@
  (name test_client)
  (package cloudflare-api)
  (modules test_client)
- (libraries cloudflare_runtime))
+ (libraries cloudflare_runtime jsont))
 
 ; The requests of the services' exposed operations ([*_op]).
 (test

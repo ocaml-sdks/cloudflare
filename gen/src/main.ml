@@ -4,14 +4,15 @@
 let write outdir f s = Out_channel.with_open_bin (Filename.concat outdir f) (fun oc -> output_string oc s)
 
 let one spec group prefix modname outdir title =
-  let ((entries, ops, skipped) as ir) = Cloudflare_gen.Normalise.run ~spec ~group ~prefix () in
-  let mli, ml = Cloudflare_gen.Emit.generate ~title ~group ir in
+  let profile = Cloudflare_gen.Cloudflare_profile.t in
+  let ((entries, ops, skipped) as ir) = Openapi_gen.Normalise.run ~profile ~spec ~group ~prefix () in
+  let mli, ml = Openapi_gen.Emit.generate ~profile ~title ~group ir in
   write outdir (modname ^ ".mli") mli;
   write outdir (modname ^ ".ml") ml;
   (entries, ops, skipped)
 
 let all spec outdir =
-  let open Cloudflare_gen.Normalise in
+  let open Openapi_gen.Normalise in
   let groups = Hashtbl.create 1024 and ungrouped = ref 0 in
   (match member "paths" spec with
   | Some (`Assoc paths) ->
@@ -21,7 +22,7 @@ let all spec outdir =
             (fun m ->
               match member m item with
               | Some o -> (
-                  match Cloudflare_gen.Profile.cloudflare.group ~path o with
+                  match Cloudflare_gen.Cloudflare_profile.t.group ~path o with
                   | Some g -> Hashtbl.replace groups g ()
                   | None -> incr ungrouped)
               | None -> ())
@@ -74,7 +75,7 @@ let all spec outdir =
    main module nesting the groups: dns.analytics.reports ->
    Cloudflare_api_dns.Analytics.Reports. *)
 let tree spec outdir =
-  let open Cloudflare_gen.Normalise in
+  let open Openapi_gen.Normalise in
   let groups = Hashtbl.create 1024 in
   (match member "paths" spec with
   | Some (`Assoc paths) ->
@@ -82,7 +83,7 @@ let tree spec outdir =
         (fun (path, item) ->
           List.iter
             (fun m ->
-              match Option.bind (member m item) (Cloudflare_gen.Profile.cloudflare.group ~path) with
+              match Option.bind (member m item) (Cloudflare_gen.Cloudflare_profile.t.group ~path) with
               | Some g -> Hashtbl.replace groups g ()
               | None -> ())
             methods)
@@ -197,7 +198,7 @@ let tree spec outdir =
    is already taken in the group gets the scope as a suffix (_account,
    _zone): existing functions keep their names. *)
 let assign_groups (spec : Yojson.Safe.t) : Yojson.Safe.t =
-  let open Cloudflare_gen.Normalise in
+  let open Openapi_gen.Normalise in
   let env_file = Sys.getenv_opt "CLOUDFLARE_GEN_GROUPS" in
   let file = Option.value ~default:"gen/groups.json" env_file in
   if not (Sys.file_exists file) then
@@ -283,7 +284,7 @@ let assign_groups (spec : Yojson.Safe.t) : Yojson.Safe.t =
           in
           let base = if base = "" then m else base in
           let name = if taken g base then base ^ "_" ^ scope path else base in
-          let name = Cloudflare_gen.Normalise.uniq (Hashtbl.find_all existing g @ Hashtbl.find_all assigned g) name in
+          let name = Openapi_gen.Normalise.uniq (Hashtbl.find_all existing g @ Hashtbl.find_all assigned g) name in
           Hashtbl.add assigned g name;
           ((path, m), (g, name)))
         fresh
@@ -309,76 +310,21 @@ let assign_groups (spec : Yojson.Safe.t) : Yojson.Safe.t =
     | `Assoc l -> `Assoc (List.map (fun (k, v) -> if k = "paths" then (k, `Assoc paths) else (k, v)) l)
     | j -> j
 
-(* A profile by name (default, anthropic). *)
-let plain_profile name =
-  match Cloudflare_gen.Profile.of_name name with
-  | Some p -> p
+(* Corrections to the specification: gen/overrides.json, or the file
+   $CLOUDFLARE_GEN_OVERRIDES names. *)
+let overrides spec =
+  match Sys.getenv_opt "CLOUDFLARE_GEN_OVERRIDES" with
+  | Some file -> Openapi_gen.Overrides.apply ~file spec
   | None ->
-      prerr_endline ("unknown profile: " ^ name);
-      exit 2
-
-(* --plain PROFILE SPEC OUTDIR LIBRARY: a plain OpenAPI specification (no envelope,
-   groups from tags or paths, names from operationIds), one module per
-   group in one library, calling Openapi_runtime. *)
-let plain ~(profile : Cloudflare_gen.Profile.t) spec outdir lib =
-  let open Cloudflare_gen.Normalise in
-  let groups = Hashtbl.create 64 in
-  (match member "paths" spec with
-  | Some (`Assoc paths) ->
-      List.iter
-        (fun (path, item) ->
-          List.iter
-            (fun m -> match Option.bind (member m item) (profile.group ~path) with Some g -> Hashtbl.replace groups g () | None -> ())
-            methods)
-        paths
-  | _ -> ());
-  let groups = List.sort compare (Hashtbl.fold (fun g () acc -> g :: acc) groups []) in
-  let used = ref [] and total_ops = ref 0 and total_skipped = ref 0 in
-  let modules =
-    List.map
-      (fun group ->
-        (* A module named like the library would be its interface, hiding
-           the others. *)
-        let modname = String.lowercase_ascii (uniq (String.capitalize_ascii lib :: !used) (module_name group)) in
-        used := String.capitalize_ascii modname :: !used;
-        let ((_, ops, skipped) as ir) = run ~profile ~spec ~group ~prefix:"" () in
-        let mli, ml = Cloudflare_gen.Emit.generate ~profile ~title:group ~group ir in
-        write outdir (modname ^ ".mli") mli;
-        write outdir (modname ^ ".ml") ml;
-        total_ops := !total_ops + List.length ops;
-        total_skipped := !total_skipped + List.length skipped;
-        List.iter (fun s -> Printf.printf "  skipped %s.%s (%s %s): %s\n" modname s.sk_fn s.sk_meth s.sk_path s.reason) skipped;
-        modname)
-      groups
-  in
-  write outdir "dune"
-    (Printf.sprintf "(library\n (name %s)\n (modules %s)\n (libraries %s jsont)\n (flags (:standard -w -a)))\n" lib
-       (String.concat " " modules) profile.runtime_library);
-  Printf.printf "%d groups, %d operations (%d skipped)\n" (List.length groups) !total_ops !total_skipped
+      let file = "gen/overrides.json" in
+      if Sys.file_exists file then Openapi_gen.Overrides.apply ~file spec else spec
 
 let () =
   match Array.to_list Sys.argv with
-  | [ _; "--plain-group"; profile; spec; group; modname; outdir ] ->
-      (* One group of a plain specification (see --plain). *)
-      let profile = plain_profile profile in
-      let spec = Yojson.Safe.from_file spec in
-      let spec = if Cloudflare_gen.Overrides.file_from_env = None then spec else Cloudflare_gen.Overrides.apply spec in
-      let spec = Cloudflare_gen.Openapi31.apply spec in
-      let ir = Cloudflare_gen.Normalise.run ~profile ~spec ~group ~prefix:"" () in
-      let mli, ml = Cloudflare_gen.Emit.generate ~profile ~title:group ~group ir in
-      write outdir (modname ^ ".mli") mli;
-      write outdir (modname ^ ".ml") ml
-  | [ _; "--plain"; profile; spec; outdir; lib ] ->
-      let profile = plain_profile profile in
-      (* Overrides only when given ($CLOUDFLARE_GEN_OVERRIDES): the default
-         file is Cloudflare's. *)
-      let spec = Yojson.Safe.from_file spec in
-      let spec = if Cloudflare_gen.Overrides.file_from_env = None then spec else Cloudflare_gen.Overrides.apply spec in
-      plain ~profile (Cloudflare_gen.Openapi31.apply spec) outdir lib
-  | [ _; "--tree"; spec; outdir ] -> tree (assign_groups (Cloudflare_gen.Overrides.apply (Yojson.Safe.from_file spec))) outdir
-  | [ _; "--all"; spec; outdir ] -> all (Cloudflare_gen.Overrides.apply (Yojson.Safe.from_file spec)) outdir
+  | [ _; "--tree"; spec; outdir ] -> tree (assign_groups (overrides (Yojson.Safe.from_file spec))) outdir
+  | [ _; "--all"; spec; outdir ] -> all (overrides (Yojson.Safe.from_file spec)) outdir
   | [ _; spec; group; prefix; modname; outdir; title ] ->
-      let spec = Cloudflare_gen.Overrides.apply (Yojson.Safe.from_file spec) in
+      let spec = overrides (Yojson.Safe.from_file spec) in
       let entries, ops, skipped = one spec group prefix modname outdir title in
       Printf.printf "%s: %d types, %d operations, %d skipped\n" modname (List.length entries)
         (List.length ops) (List.length skipped)

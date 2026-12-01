@@ -11,6 +11,7 @@ bug-reports: "https://github.com/vouillon/cloudflare/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
+  "openapi-gen"
   "cmarkit" {>= "0.3.0"}
   "yojson" {>= "2.0.0"}
   "cloudflare-api" {= version & with-test}

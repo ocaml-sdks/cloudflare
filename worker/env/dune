@@ -7,7 +7,7 @@
  (name cloudflare_gen_env)
  (public_name cloudflare-gen-env)
  (package cloudflare-gen)
- (libraries cloudflare_gen yojson str))
+ (libraries openapi-gen cloudflare_gen yojson str))
 
 (rule
  (target embedded.ml)

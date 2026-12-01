@@ -8,11 +8,11 @@ let () =
           (fun (k, v) ->
             match (k, v) with
             | ("description" | "summary"), `String s -> (
-                match Cloudflare_gen.Markdown_odoc.convert s with
+                match Openapi_gen.Markdown_odoc.convert s with
                 | None -> ()
                 | Some d ->
                     incr n;
-                    if Cloudflare_gen.Markdown_odoc.comment_safe d then
+                    if Openapi_gen.Markdown_odoc.comment_safe d then
                       Printf.fprintf out "val d%d : unit\n(** %s *)\n\n" !n d
                     else (
                       incr attrs;

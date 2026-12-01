@@ -30,21 +30,21 @@
       }
     ]
   },
-  "_workers_files": "Worker script uploads reference modules by filename, and wrangler names each module's part by its filename (create-worker-upload-form, wrangler 4.168): x-cloudflare-gen-part-name makes the generator do the same, instead of naming every part \"files\". (Preview deployments are not listed: wrangler names those parts \"files\".)",
+  "_workers_files": "Worker script uploads reference modules by filename, and wrangler names each module's part by its filename (create-worker-upload-form, wrangler 4.168): x-openapi-gen-part-name makes the generator do the same, instead of naming every part \"files\". (Preview deployments are not listed: wrangler names those parts \"files\".)",
   "/components/schemas/workers_multipart-script/properties/files": {
-    "x-cloudflare-gen-part-name": "filename"
+    "x-openapi-gen-part-name": "filename"
   },
   "/components/requestBodies/workers_version-post/content/multipart~1form-data/schema/properties/files": {
-    "x-cloudflare-gen-part-name": "filename"
+    "x-openapi-gen-part-name": "filename"
   },
   "/paths/~1accounts~1{account_id}~1workers~1scripts~1{script_name}~1content/put/requestBody/content/multipart~1form-data/schema/properties/files": {
-    "x-cloudflare-gen-part-name": "filename"
+    "x-openapi-gen-part-name": "filename"
   },
   "/paths/~1accounts~1{account_id}~1workers~1dispatch~1namespaces~1{dispatch_namespace}~1scripts~1{script_name}~1content/put/requestBody/content/multipart~1form-data/schema/properties/files": {
-    "x-cloudflare-gen-part-name": "filename"
+    "x-openapi-gen-part-name": "filename"
   },
   "/paths/~1accounts~1{account_id}~1workers~1services~1{service_name}~1environments~1{environment_name}~1content/put/requestBody/content/multipart~1form-data/schema/properties/files": {
-    "x-cloudflare-gen-part-name": "filename"
+    "x-openapi-gen-part-name": "filename"
   },
   "_brand-protection-logos-create": "Two operations of brand-protection.logos are named create: this older one (POST brand-protection/logos, an urlencoded image) gets its own name, so that the newer one (cloudforce-one/v2 logo queries) keeps create.",
   "/paths/~1accounts~1{account_id}~1brand-protection~1logos/post": {

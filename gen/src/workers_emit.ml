@@ -564,6 +564,8 @@ let config j =
 (* One binding: its module name, interface, implementation, and a report
    line. *)
 let generate ~decls ~externals b =
+  (* The generated code calls Cloudflare_runtime (codecs, unions). *)
+  Emit.rt := Cloudflare_profile.t.runtime;
   let modname = Option.get (str "module" b)
   and main = Option.get (str "class" b) in
   let prefix = Option.value (str "prefix" b) ~default:main in
@@ -610,7 +612,7 @@ let generate ~decls ~externals b =
             sk ) ))
       per_class
   in
-  let st = N.make_state ~spec:(T.spec ctx) ~prefix () in
+  let st = N.make_state ~profile:Cloudflare_profile.t ~spec:(T.spec ctx) ~prefix () in
   let mli = Buffer.create 16384 and ml = Buffer.create 16384 in
   let body_mli = Buffer.create 16384
   and body_ml = Buffer.create 16384 in
