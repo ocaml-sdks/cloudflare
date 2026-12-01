@@ -42,7 +42,11 @@ start () {
   for _ in $(seq 1 120); do grep -q "Ready on" "$LOG" && break; sleep 0.5; done
   grep -q "Ready on" "$LOG" || { echo "wrangler dev did not start:"; cat "$LOG"; exit 1; }
 }
-finish () { stop "$WR"; WR=""; sleep 1; }
+# Stop wrangler, and wait until the port is free for the next one.
+finish () {
+  stop "$WR"; WR=""
+  for _ in $(seq 1 40); do curl -s -o /dev/null --max-time 1 "$U/" || break; sleep 0.25; done
+}
 get () { curl -s --max-time 20 "$@"; echo; }
 
 notes_scenario () {

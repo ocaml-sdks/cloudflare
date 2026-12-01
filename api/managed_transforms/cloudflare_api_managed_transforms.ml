@@ -21,7 +21,9 @@ module Managed_transforms_managed_request_headers_item = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "has_conflict"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.has_conflict)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -50,7 +52,9 @@ module Managed_transforms_managed_response_headers_item = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "has_conflict"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false
+         ~enc_omit:(fun v -> v = false)
          ~enc:(fun (r : t) -> r.has_conflict)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)

@@ -346,8 +346,11 @@ module Bulk_delete_body = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Bulk_delete_body" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?(id = "") () = { id }
@@ -361,8 +364,11 @@ module Update_body = struct
         { action; filter; id })
     |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.mem "filter" Filter.jsont ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~action ~filter ?(id = "") () = { action; filter; id }
@@ -373,8 +379,11 @@ module Edit_body = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Edit_body" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?(id = "") () = { id }

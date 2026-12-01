@@ -36,13 +36,16 @@ module Make_producer (P : Producer) = struct
 end
 
 let json codec (m : message) =
-  let j =
+  let decode j = Result.map_error Cloudflare_runtime.json_error (Cloudflare_runtime.Tagged.protect (fun () -> Jsont.Json.decode' codec j)) in
+  let result =
     match m.body with
-    | `Json j -> Ok j
-    | `Text s -> Ok (Jsont.Json.string s)
+    | `Json j -> decode j
+    | `Text s -> (
+        (* A JSON string delivered as text, or JSON pulled without its
+           content type. *)
+        match decode (Jsont.Json.string s) with
+        | Ok v -> Ok v
+        | Error e -> ( match Cloudflare_runtime.decode_json codec s with Ok v -> Ok v | Error _ -> Error e))
     | `Bytes _ -> Error "Cloudflare_queues.json: the message body is bytes, not JSON"
   in
-  let decode j = Result.map_error Cloudflare_runtime.json_error (Cloudflare_runtime.Tagged.protect (fun () -> Jsont.Json.decode' codec j)) in
-  match Result.bind j decode with
-  | Ok v -> v
-  | Error e -> raise (runtime_error e)
+  match result with Ok v -> v | Error e -> raise (runtime_error e)

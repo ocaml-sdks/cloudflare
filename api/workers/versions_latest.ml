@@ -2996,7 +2996,9 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.containers)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "env"
          (Jsont.option (Jsont.Object.as_string_map Env_binding_item.jsont))
@@ -3010,8 +3012,11 @@ module Edit_body = struct
          (Jsont.option Exports_reconciliation_result.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exports_reconciliation)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "limits" (Jsont.option Version_limits.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.limits)
@@ -3028,8 +3033,11 @@ module Edit_body = struct
          (Jsont.option (Jsont.list Version_modules_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modules)
-    |> Jsont.Object.mem "number" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+    |> Jsont.Object.mem "number"
+         (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0
+         ~enc_omit:(fun v -> v = 0)
+         ~enc:(fun (r : t) -> r.number)
     |> Jsont.Object.mem "package_dependencies"
          (Jsont.option (Jsont.list Version_package_dependencies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -3047,6 +3055,7 @@ module Edit_body = struct
     |> Jsont.Object.mem "urls"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.mem "usage_model" (Jsont.option Version_usage_model.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none

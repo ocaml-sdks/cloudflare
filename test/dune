@@ -69,5 +69,5 @@
  (name test_usage)
  (package cloudflare-api)
  (modules test_usage)
- (libraries cloudflare_api_dns cloudflare_api_zones cloudflare_api_workers cloudflare_api_r2 cloudflare_runtime
+ (libraries cloudflare_api_dns cloudflare_api_zones cloudflare_api_workers cloudflare_api_r2 cloudflare_api_snippets cloudflare_runtime
   jsont jsont.bytesrw str))

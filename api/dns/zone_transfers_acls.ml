@@ -8,8 +8,11 @@ module Acl = struct
   let jsont =
     Jsont.Object.map ~kind:"Acl" (fun id ip_range name ->
         { id; ip_range; name })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "ip_range" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ip_range)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

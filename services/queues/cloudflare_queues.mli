@@ -59,7 +59,8 @@ end
 module Make_producer (P : Producer) : Producer_ext with module Io = P.Io and type t = P.t
 
 val json : 'a Jsont.t -> message -> 'a
-(** The body of a received message, decoded with a codec (a [`Text s] body
-    is the JSON string [s], see above). Raises
+(** The body of a received message, decoded with a codec. A [`Text s] body
+    is the JSON string [s] (see above) or, failing that, the JSON text [s]
+    (a JSON message pulled without its content type). Raises
     [Cloudflare_runtime.Error (Runtime _)] if it does not decode, or if
     the body is bytes. *)

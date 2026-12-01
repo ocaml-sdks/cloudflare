@@ -3670,7 +3670,9 @@ module Request_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -3681,8 +3683,11 @@ module Request_rule = struct
     |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.mem "version"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.case_mem "action"
          (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
@@ -3785,12 +3790,17 @@ module Create_body = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.mem "version"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.mem "kind" Ruleset_kind.jsont ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.mem "phase" Ruleset_phase.jsont ~enc:(fun (r : t) ->
         r.phase)
@@ -4213,13 +4223,18 @@ module Update_body = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.mem "version"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.mem "kind" (Jsont.option Ruleset_kind.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.kind)

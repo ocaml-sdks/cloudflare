@@ -46,8 +46,10 @@ module Request : sig
   val body : request -> string Lwt.t  (** The body, as bytes. *)
   val body_stream : request -> Cloudflare_stream.t option  (** The body, as a stream ([None] if no body). *)
   val json : 'a Jsont.t -> request -> 'a Lwt.t
-  (** Fails with [Cloudflare_runtime.Error (Runtime msg)] if undecodable;
-      [msg] is one line, which can be sent back in a 400 response. *)
+  (** Fails with [Cloudflare_runtime.Error (Runtime msg)] if undecodable
+      ([msg] is one line). Failing bindings raise [Runtime] errors too: to
+      answer a body that does not decode with a 400, and nothing else,
+      decode {!body} with [Cloudflare_runtime.decode_json]. *)
 end
 
 (** WebSockets.

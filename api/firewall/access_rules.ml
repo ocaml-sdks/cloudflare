@@ -245,14 +245,18 @@ module Schemas_rule = struct
     |> Jsont.Object.mem "allowed_modes"
          (Cloudflare_runtime.lenient [] (Jsont.list Schemas_mode.jsont))
          ~dec_absent:[]
+         ~enc_omit:(fun v -> v = [])
          ~enc:(fun (r : t) -> r.allowed_modes)
     |> Jsont.Object.mem "configuration" Configuration.jsont ~enc:(fun (r : t) ->
         r.configuration)
     |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "mode" Schemas_mode.jsont ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none

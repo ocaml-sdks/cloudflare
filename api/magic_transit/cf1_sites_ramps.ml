@@ -45,7 +45,9 @@ module Cf1_site_ramp_body = struct
     Jsont.Object.map ~kind:"Cf1_site_ramp_body" (fun source_ramp_id type_ ->
         { source_ramp_id; type_ })
     |> Jsont.Object.mem "source_ramp_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.source_ramp_id)
     |> Jsont.Object.mem "type" Cf1_site_ramp_type.jsont ~enc:(fun (r : t) ->
         r.type_)

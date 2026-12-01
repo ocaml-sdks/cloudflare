@@ -190,8 +190,11 @@ module Policy_with_permission_groups_and_resources = struct
       (fun effect_ id permission_groups resources ->
         { effect_; id; permission_groups; resources })
     |> Jsont.Object.mem "effect" Effect.jsont ~enc:(fun (r : t) -> r.effect_)
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "permission_groups"
          (Cloudflare_runtime.lenient [] (Jsont.list Permission_group.jsont))
          ~dec_absent:[]

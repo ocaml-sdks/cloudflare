@@ -108,8 +108,11 @@ module Update_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Update_body" (fun id rewrite_action rules urls ->
         { id; rewrite_action; rules; urls })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "rewrite_action" Rewrite_action.jsont
          ~enc:(fun (r : t) -> r.rewrite_action)
     |> Jsont.Object.mem "rules"

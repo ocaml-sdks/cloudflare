@@ -39,3 +39,6 @@ r2 cors: PUT https://api.cloudflare.com/client/v4/accounts/a/r2/buckets/b/cors
 {"enabled":true}                              head_sampling_rate = None            back: {"enabled":true}
 {"enabled":true,"head_sampling_rate":null}    head_sampling_rate = Some None       back: {"enabled":true,"head_sampling_rate":null}
 {"enabled":true,"head_sampling_rate":0.5}     head_sampling_rate = Some (Some 0.5) back: {"enabled":true,"head_sampling_rate":0.5}
+-- server-set members left out
+snippet rules: PUT https://api.cloudflare.com/client/v4/zones/z/snippets/snippet_rules
+  {"rules":[{"expression":"true","snippet_name":"s"}]}

@@ -158,3 +158,17 @@ let () =
           let rate = match o.head_sampling_rate with None -> "None" | Some None -> "Some None" | Some (Some r) -> Printf.sprintf "Some (Some %g)" r in
           Printf.printf "%-45s head_sampling_rate = %-15s back: %s\n" s rate (Result.get_ok (Jsont_bytesrw.encode_string O.jsont o)))
     [ {|{"enabled":true}|}; {|{"enabled":true,"head_sampling_rate":null}|}; {|{"enabled":true,"head_sampling_rate":0.5}|} ]
+
+(* Members the server sets ([id], [last_updated] of a snippet rule) are
+   optional in [make] and not sent while they hold the default. *)
+module Snippets = Cloudflare_api_snippets.Rules
+
+let () =
+  print_endline "-- server-set members left out";
+  show "snippet rules"
+    (Snippets.update ~zone_id:"z"
+       ~body:
+         (Snippets.Update_body.make
+            ~rules:[ Snippets.Snippet_rules_item.make ~expression:"true" ~snippet_name:"s" () ]
+            ())
+       ())

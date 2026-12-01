@@ -592,8 +592,11 @@ module Ipsec_tunnel_psk_entry = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Ipsec_tunnel_psk_entry" (fun id psk -> { id; psk })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "psk" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.psk)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

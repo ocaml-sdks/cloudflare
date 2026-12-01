@@ -8,8 +8,11 @@ module Route = struct
   let jsont =
     Jsont.Object.map ~kind:"Route" (fun id pattern script ->
         { id; pattern; script })
-    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "id"
+         (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:""
+         ~enc_omit:(fun v -> v = "")
+         ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "pattern" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.mem "script" (Jsont.option Jsont.string)

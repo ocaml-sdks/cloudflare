@@ -34,7 +34,12 @@ let error status msg = Response.json ~status Jsont.(Object.map Fun.id |> Object.
 let schema db = D1.run db "CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL)"
 
 let create env req =
-  let* draft = Request.json draft_jsont req in
+  let* body = Request.body req in
+  (* A body that does not decode is the client's error (400); a failure of
+     a binding is not, and makes a 500. *)
+  match Cloudflare_runtime.decode_json draft_jsont body with
+  | Error msg -> Lwt.return (error 400 msg)
+  | Ok draft ->
   let db = Env.db env in
   let* meta = D1.run ~params:[ Text draft.title; Text draft.body ] db "INSERT INTO notes (title, body) VALUES (?, ?)" in
   let note = { id = meta.last_row_id; title = draft.title; body = draft.body } in
@@ -72,18 +77,13 @@ let get_attachment env id =
 
 let fetch req env _ctx =
   let* () = Lwt.map ignore (schema (Env.db env)) in
-  Lwt.catch
-    (fun () ->
-      match (Request.meth req, String.split_on_char '/' (Request.path req)) with
-      | "POST", [ ""; "notes" ] -> create env req
-      | "GET", [ ""; "notes" ] -> list env
-      | "GET", [ ""; "notes"; id ] -> get env id
-      | "PUT", [ ""; "notes"; id; "attachment" ] -> put_attachment env req id
-      | "GET", [ ""; "notes"; id; "attachment" ] -> get_attachment env id
-      | _ -> Lwt.return (error 404 "not found"))
-    (function
-      | Cloudflare_runtime.Error (Runtime msg) -> Lwt.return (error 400 msg)
-      | e -> Lwt.fail e)
+  match (Request.meth req, String.split_on_char '/' (Request.path req)) with
+  | "POST", [ ""; "notes" ] -> create env req
+  | "GET", [ ""; "notes" ] -> list env
+  | "GET", [ ""; "notes"; id ] -> get env id
+  | "PUT", [ ""; "notes"; id; "attachment" ] -> put_attachment env req id
+  | "GET", [ ""; "notes"; id; "attachment" ] -> get_attachment env id
+  | _ -> Lwt.return (error 404 "not found")
 
 let queue batch _env _ctx =
   List.iter

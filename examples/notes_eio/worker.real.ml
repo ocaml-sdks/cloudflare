@@ -32,7 +32,11 @@ let error_jsont = Jsont.Object.map Fun.id |> Jsont.Object.mem "error" Jsont.stri
 let error status msg = W.Response.json ~status error_jsont msg
 
 let create env req =
-  let draft = W.Request.json draft_jsont req in
+  (* A body that does not decode is the client's error (400); a failure of
+     a binding is not, and makes a 500. *)
+  match Cloudflare_runtime.decode_json draft_jsont (W.Request.body req) with
+  | Error msg -> error 400 msg
+  | Ok draft ->
   let meta = D1.run ~params:[ Text draft.title; Text draft.body ] (Env.db env) "INSERT INTO notes (title, body) VALUES (?, ?)" in
   let note = { id = meta.last_row_id; title = draft.title; body = draft.body } in
   Queues.send_json (Env.events env) note_jsont note;
@@ -40,22 +44,21 @@ let create env req =
 
 let list env = W.Response.json (Jsont.list note_jsont) (D1.all (Env.db env) note_jsont "SELECT id, title, body FROM notes ORDER BY id")
 
-(* The cache and the database at the same time: the first answer wins, the
-   other fiber is cancelled (a cached note is current enough here). *)
+(* The cache and the database at the same time (the request takes as long
+   as the slower of the two, not both), the cache's answer first. *)
 let get env id =
   let key = "note:" ^ id in
-  let from_cache () = match Kv.get_json (Env.cache env) note_jsont key with Some n -> `Cached n | None -> Eio.Fiber.await_cancel () in
-  let from_db () =
-    match D1.first ~params:[ Text id ] (Env.db env) note_jsont "SELECT id, title, body FROM notes WHERE id = ?" with
-    | Some n -> `Stored n
-    | None -> `Missing
+  let cached, stored =
+    Eio.Fiber.pair
+      (fun () -> Kv.get_json (Env.cache env) note_jsont key)
+      (fun () -> D1.first ~params:[ Text id ] (Env.db env) note_jsont "SELECT id, title, body FROM notes WHERE id = ?")
   in
-  match Eio.Fiber.first from_cache from_db with
-  | `Cached n -> W.Response.json ~headers:[ ("x-cache", "hit") ] note_jsont n
-  | `Stored n ->
+  match (cached, stored) with
+  | Some n, _ -> W.Response.json ~headers:[ ("x-cache", "hit") ] note_jsont n
+  | None, Some n ->
       Kv.put_json ~expiration_ttl:60 (Env.cache env) note_jsont key n;
       W.Response.json ~headers:[ ("x-cache", "miss") ] note_jsont n
-  | `Missing -> error 404 "no such note"
+  | None, None -> error 404 "no such note"
 
 let put_attachment env req id =
   R2.put ?content_type:(W.Request.header req "content-type") (Env.files env) ("attachments/" ^ id) (W.Request.body req);
@@ -69,15 +72,13 @@ let get_attachment env id =
 
 let fetch req env _ctx =
   ignore (D1.run (Env.db env) "CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL)");
-  try
-    match (W.Request.meth req, String.split_on_char '/' (W.Request.path req)) with
-    | "POST", [ ""; "notes" ] -> create env req
-    | "GET", [ ""; "notes" ] -> list env
-    | "GET", [ ""; "notes"; id ] -> get env id
-    | "PUT", [ ""; "notes"; id; "attachment" ] -> put_attachment env req id
-    | "GET", [ ""; "notes"; id; "attachment" ] -> get_attachment env id
-    | _ -> error 404 "not found"
-  with Cloudflare_runtime.Error (Runtime msg) -> error 400 msg
+  match (W.Request.meth req, String.split_on_char '/' (W.Request.path req)) with
+  | "POST", [ ""; "notes" ] -> create env req
+  | "GET", [ ""; "notes" ] -> list env
+  | "GET", [ ""; "notes"; id ] -> get env id
+  | "PUT", [ ""; "notes"; id; "attachment" ] -> put_attachment env req id
+  | "GET", [ ""; "notes"; id; "attachment" ] -> get_attachment env id
+  | _ -> error 404 "not found"
 
 let queue batch _env _ctx =
   List.iter

@@ -350,6 +350,8 @@ let test_queues_and_ai_services () =
   check (Cloudflare_queues.json Jsont.(list int) (msg (`Json (Jsont.Json.list [ Jsont.Json.int 1; Jsont.Json.int 2 ]))) = [ 1; 2 ])
     "Cloudflare_queues.json decodes a JSON body";
   check (Cloudflare_queues.json Jsont.string (msg (`Text "s")) = "s") "Cloudflare_queues.json: a text body is a JSON string";
+  check (Cloudflare_queues.json Jsont.(list int) (msg (`Text "[1,2]")) = [ 1; 2 ])
+    "Cloudflare_queues.json: a text body that is JSON (pulled without its content type)";
   check_raises (fun () -> Cloudflare_queues.json Jsont.int (msg (`Text "s")))
     (function R.Error (R.Runtime _) -> true | _ -> false)
     "Cloudflare_queues.json: wrong type raises Runtime";

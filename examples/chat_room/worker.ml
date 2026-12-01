@@ -27,6 +27,10 @@ let history = D.Method.v "history" Jsont.int (Jsont.list message_jsont)
 
 let hour = 3600_000.
 
+(* A row with a nullable number: MIN(at) of no messages is null. *)
+let oldest_jsont =
+  Jsont.Object.map Fun.id |> Jsont.Object.mem "oldest" (Jsont.option Jsont.number) ~enc:Fun.id |> Jsont.Object.finish
+
 let () =
   D.define "Room" (fun state _env ->
       let storage = D.State.storage state in
@@ -60,10 +64,14 @@ let () =
             if alarm = None then D.Storage.set_alarm storage (m.at +. hour) else Lwt.return_unit
         | Ws.Binary _ -> Lwt.return_unit
       in
+      (* Delete the messages older than an hour, and come back when the
+         oldest of the others will be. *)
       let alarm _ =
         let now = Unix.gettimeofday () *. 1000. in
         D.Storage.Sql.run ~params:[ Float (now -. hour) ] storage "DELETE FROM messages WHERE at < ?" |> ignore;
-        Lwt.return_unit
+        match D.Storage.Sql.exec storage oldest_jsont "SELECT MIN(at) AS oldest FROM messages" with
+        | [ Some oldest ] -> D.Storage.set_alarm storage (oldest +. hour)
+        | _ -> Lwt.return_unit
       in
       D.instance ~fetch ~alarm
         ~websocket:(D.websocket_handlers message)

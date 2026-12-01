@@ -23,7 +23,7 @@
 x-cache: miss
 x-cache: hit
 {"error":"no such note"}
-{"error":"Request.json: Expected string but found number (at .title)"}
+{"error":"Expected string but found number (at .title)"}
 204
 attached
 Content-Type: text/plain
@@ -36,7 +36,7 @@ event: note 2 created: second
 x-cache: miss
 x-cache: hit
 {"error":"no such note"}
-{"error":"Request.json: Expected string but found number (at .title)"}
+{"error":"Expected string but found number (at .title)"}
 204
 attached
 Content-Type: text/plain
@@ -72,7 +72,7 @@ other room history []
 x-cache: miss
 x-cache: hit
 {"error":"no such note"}
-{"error":"Request.json: Expected string but found number (at .title)"}
+{"error":"Expected string but found number (at .title)"}
 204
 attached
 Content-Type: text/plain
@@ -85,7 +85,7 @@ event: note 2 created: second
 x-cache: miss
 x-cache: hit
 {"error":"no such note"}
-{"error":"Request.json: Expected string but found number (at .title)"}
+{"error":"Expected string but found number (at .title)"}
 204
 attached
 Content-Type: text/plain
