@@ -221,17 +221,32 @@ let generate argv =
       exit 2
 
 (* cloudflare-gen-env WRANGLER_CONFIG OUTDIR [TARGET_CONFIG...], in a Worker's
-   project directory: what gen-env.sh does in this repository, with the
+   project directory (or below the directory with its node_modules): what gen-env.sh does in this repository, with the
    extractor and bindings.json embedded. [wrangler types] gives the
    Worker's environment as TypeScript, which the extractor (run with the
    project's TypeScript: the scripts are written under its node_modules)
    turns into JSON. *)
 let from_wrangler config outdir others =
   let fail fmt = Printf.ksprintf (fun m -> prerr_endline ("cloudflare-gen-env: " ^ m); exit 1) fmt in
-  if not (Sys.file_exists "node_modules/typescript") then
-    fail "run in the Worker's project directory, with wrangler and typescript installed by npm (npm install --save-dev wrangler typescript)";
+  (* The project's node_modules: here or in a parent directory, as Node
+     resolves packages (a Worker in a subdirectory of an npm project). *)
+  let rec find d =
+    let nm = Filename.concat d "node_modules" in
+    if Sys.file_exists (Filename.concat nm "typescript") then Some nm
+    else
+      let p = Filename.dirname d in
+      if p = d then None else find p
+  in
+  let node_modules =
+    match find (Sys.getcwd ()) with
+    | Some nm -> nm
+    | None ->
+        fail
+          "run in the Worker's project (a directory with node_modules, or below one), with wrangler and \
+           typescript installed by npm (npm install --save-dev wrangler typescript)"
+  in
   let mkdir d = if not (Sys.file_exists d) then Sys.mkdir d 0o755 in
-  let dir = Filename.concat "node_modules" ".cloudflare-gen-env" in
+  let dir = Filename.concat node_modules ".cloudflare-gen-env" in
   mkdir dir;
   let write path s = Out_channel.with_open_bin path (fun oc -> output_string oc s) in
   write (Filename.concat dir "extract.mjs") Embedded.extract_mjs;

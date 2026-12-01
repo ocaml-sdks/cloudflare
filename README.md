@@ -15,9 +15,31 @@
 - **KV, R2, D1, Queues and Workers AI** with one interface each,
   implemented both over Worker bindings and over the REST API.
 
-## Quick start
+## Getting started
 
-Calling the REST API (natively, with the curl backend):
+The packages are not released yet: pin them from this repository. Workers
+built with wasm_of_ocaml need js_of_ocaml and wasm_of_ocaml from master
+for now (the `--effects=double-translation` mode, see below).
+
+```sh
+opam pin add -n git+https://github.com/vouillon/cloudflare.git
+opam install cloudflare-api-lwt-curl          # the REST API, natively
+# Workers:
+for p in js_of_ocaml-compiler js_of_ocaml js_of_ocaml-ppx js_of_ocaml-lwt wasm_of_ocaml-compiler; do
+  opam pin add -n "$p" "git+https://github.com/ocsigen/js_of_ocaml.git#master"
+done
+opam install cloudflare-worker cloudflare-api-lwt-js cloudflare-gen wasm_of_ocaml-compiler
+```
+
+**Calling the REST API** (natively, with the curl backend). `dune`:
+
+```dune
+(executable
+ (name main)
+ (libraries cloudflare-api-lwt cloudflare-api-lwt-curl cloudflare-api.zones lwt.unix))
+```
+
+`main.ml`, listing your zones (`CLOUDFLARE_API_TOKEN=... dune exec ./main.exe`):
 
 ```ocaml
 let () =
@@ -28,8 +50,22 @@ let () =
      List.iter (fun (z : Cloudflare_api_zones.Zone.t) -> print_endline z.name) zones)
 ```
 
-A Worker (built with wasm_of_ocaml or js_of_ocaml, then bundled with
-`worker-bundle`; see `examples/kv_counter/dune` or `examples/do_counter/dune`):
+Each area of the API is a library (`cloudflare-api.dns`,
+`cloudflare-api.workers`, …: see [the REST API guide](doc/rest-api.md)).
+
+**A Worker**, here serving the values of a KV namespace. `wrangler.toml`:
+
+```toml
+name = "my-worker"
+main = "_build/default/dist/index.js"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "local-kv"   # the namespace's id, to deploy
+```
+
+`worker.ml` (`Env` is generated, see below):
 
 ```ocaml
 let () =
@@ -40,6 +76,34 @@ let () =
       Cloudflare_worker.Response.text (Option.value v ~default:"not found"))
     ()
 ```
+
+`dune` (`worker-bundle` turns wasm_of_ocaml's output into a Worker
+directory; for js_of_ocaml, see `examples/kv_counter/dune`):
+
+```dune
+(executable
+ (name worker)
+ (modes wasm)
+ (libraries cloudflare-worker cloudflare-api-lwt-js lwt)
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+
+(rule
+ (targets (dir dist))
+ (deps worker.bc.wasm.js worker.bc.wasm.assets)
+ (action (run %{bin:worker-bundle} worker.bc.wasm.js dist)))
+```
+
+`dune-project` needs `(using directory-targets 0.1)`, for the `dist`
+directory. Then:
+
+```sh
+npm install --save-dev wrangler typescript
+cloudflare-gen-env --wrangler wrangler.toml .   # env.ml, env.mli: typed bindings
+dune build ./dist
+npx wrangler dev                                # or: npx wrangler deploy
+```
+
+More in [Writing Workers](doc/workers.md) and the [examples](examples/).
 
 ## Packages
 

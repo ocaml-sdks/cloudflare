@@ -16,8 +16,11 @@ let () =
 
 - **Building:** build the program with js_of_ocaml or wasm_of_ocaml. A dune
   rule turns the output into a Worker directory with `worker-bundle` (see
-  `examples/kv_counter/dune` or `examples/do_counter/dune`: `dist/` is the
-  wasm build, `dist-js/` the js build). The bundle includes the entry point
+  the [README](../README.md#getting-started), or
+  `examples/kv_counter/dune` and `examples/do_counter/dune`: `dist/` is the
+  wasm build, `dist-js/` the js build). The rule's target is a directory:
+  `dune-project` needs `(using directory-targets 0.1)` (without it, dune
+  says "Unexpected list"). The bundle includes the entry point
   and the wasm_of_ocaml loader shim (`worker/shim/`).
   - The entry point waits for OCaml initialisation with a top-level
     `await`. If initialisation fails, or never calls
