@@ -26,6 +26,10 @@ let t : Profile.t =
     link_pages = [];
     extra_schemas = (fun _ -> []);
     client_headers = [];
+    (* cloudflare-gen generates no Api: Cloudflare_runtime.Api is written
+       by hand. *)
+    env = None;
+    credentials = None;
     docs =
       (fun o ->
         let token_groups = strings "x-api-token-group" o in

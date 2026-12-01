@@ -110,6 +110,7 @@ end
 module Api = struct
   let base_url = Some base_url
   let user_agent = default_user_agent
+  let headers = []
   let log = Log.resolve
   let config_from_env = Config.from_env
 end
