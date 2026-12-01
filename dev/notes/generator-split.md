@@ -110,12 +110,19 @@ enforces it.
    compile. `gen/test/anthropic` builds a Messages request with `make` and
    decodes a response with every kind of content block.
 
-   Not done yet:
-   - names: `operationId`s give `messages_post`, `models_list`, where the
-     SDKs say `create` and `list`;
-   - pagination for plain specs (`has_more`, `first_id`, `last_id`);
-   - the `anthropic-version` header as a client setting;
-   - streaming;
+   Then:
+   - names from `operationId`s, close to the SDKs' (`create`,
+     `batches_list`, `count_tokens`, `files.upload`, `beta_agents.list`);
+   - paginated lists without envelope (all 113 of Anthropic's: 98 with
+     page tokens, 15 with ids; `Cloudflare_runtime.list_page_jsont`);
+   - client headers left out of operations (`Profile.anthropic`:
+     `anthropic-version`);
+   - one-line decoding errors for responses.
+
+   Left for step 3, with the runtime split (an Anthropic client):
+   - authentication (`x-api-key`);
+   - sending the client headers;
+   - streaming (Server-Sent Events, not in the spec);
    - a live call.
 3. **Split the runtime** into the general core and `Cloudflare_runtime`
    (which includes it). Generated code and users are unchanged.

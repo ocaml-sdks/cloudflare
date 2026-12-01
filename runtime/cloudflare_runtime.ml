@@ -321,6 +321,35 @@ let set_query k v q = List.filter (fun (k', _) -> k' <> k) q @ [ (k, v) ]
 
 (* The next page, by what the response says and what the operation
    accepts: a cursor, a page number, or an offset. *)
+let list_page_jsont ~items ~next ?more item =
+  let dec (j : Jsont.json) =
+    let mem k =
+      match j with Jsont.Object (ms, _) -> List.find_map (fun ((n, _), v) -> if n = k then Some v else None) ms | _ -> None
+    in
+    let list =
+      match mem items with
+      | None | Some (Jsont.Null _) -> []
+      | Some l -> ( match Jsont.Json.decode' (Jsont.list item) l with Ok v -> v | Error e -> raise (Jsont.Error e))
+    in
+    let more = match Option.bind more mem with Some (Jsont.Bool (false, _)) -> false | _ -> true in
+    let cursor = match mem next with Some (Jsont.String (s, _)) when more && s <> "" -> Some s | _ -> None in
+    {
+      items = list;
+      info =
+        Some
+          { page = None; per_page = None; count = Some (List.length list); total_count = None; total_pages = None; cursor; raw = j };
+    }
+  in
+  let enc p =
+    match p.info with
+    | Some { raw; _ } -> raw
+    | None -> (
+        match Jsont.Json.encode (Jsont.list item) p.items with
+        | Ok l -> Jsont.Json.object' [ Jsont.Json.mem (Jsont.Json.name items) l ]
+        | Error e -> Jsont.Error.msg Jsont.Meta.none e)
+  in
+  Jsont.map ~kind:"list page" ~dec ~enc Jsont.json
+
 let next_page op p =
   match p.info with
   | None -> None
@@ -552,7 +581,7 @@ let of_http : type a. ?headers:(string * string) list -> a op -> status:int -> s
   if status >= 200 && status < 300 then
     match op.response with
     | Json t -> (
-        match Tagged.protect (fun () -> Jsont_bytesrw.decode_string t body) with
+        match decode_json t body with
         | Ok v -> Ok v
         | Error reason -> Error (unexpected ~status ~reason body))
     | Text -> Ok body

@@ -150,6 +150,13 @@ type 'a page = { items : 'a list; info : page_info option }
 
 val page_jsont : 'a Jsont.t -> 'a page Jsont.t
 
+val list_page_jsont : items:string -> next:string -> ?more:string -> 'a Jsont.t -> 'a page Jsont.t
+(** A paginated list without envelope: its items in member [items], the
+    cursor of the next page in member [next] (if [more] is given, only
+    while it is true): [{data, next_page}], or [{data, has_more, first_id,
+    last_id}]. The operation's [paging.cursor_param] takes the cursor.
+    [info.raw] is the whole response. *)
+
 val next_page : 'a page op -> 'a page -> 'a page op option
 (** [next_page op p] is the request for the page after [p], [op] being the
     request that returned [p], or [None] if [p] is the last page. It uses
