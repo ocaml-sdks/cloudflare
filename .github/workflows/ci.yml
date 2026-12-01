@@ -46,7 +46,9 @@ jobs:
           ./examples/dns_records/native.exe ./examples/dns_records/native_cohttp.exe
           ./examples/zone_report/zone_report.exe ./examples/r2_copy/r2_copy.exe
           ./test/readme/quick_rest.exe
-      # Retries, Retry-After and timeouts against a fault-injection server.
+      # Cloudflare's instances of the runners against a fault-injection
+      # server (envelope, CLOUDFLARE_* settings, services through a client;
+      # retries and timeouts are checked in openapi-gen).
       - run: |
           opam exec -- dune build ./checks/robust_check/native.exe ./checks/robust_check/native_cohttp.exe ./checks/robust_check/native_eio.exe ./checks/robust_check/native_async.exe
           python3 checks/robust_check/fault_server.py 8787 &
@@ -56,12 +58,11 @@ jobs:
           for v in native native_cohttp native_eio native_async; do
             echo "== $v"
             ./_build/default/checks/robust_check/$v.exe http://127.0.0.1:8787 | tee $v.txt
-            grep -q "timed out after 1s" $v.txt
             grep -q "all at base_url: true" $v.txt
             # Each case's outcome (ok or error), without timings.
             grep -v '^ ' $v.txt | sed -E 's/^(.{34}) (ok|error)[^ ]*.*/\1 \2/' > $v.outcomes
           done
-          test "$(grep -c 'ok, server saw' native.txt)" -ge 6
+          test "$(grep -c 'ok, server saw' native.txt)" -ge 2
           # All four native runners behave identically, case by case.
           diff native.outcomes native_cohttp.outcomes
           diff native.outcomes native_eio.outcomes

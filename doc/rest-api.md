@@ -100,8 +100,11 @@ let print_records ~zone_name =
   - `Cloudflare_runtime.Retry.make` builds a policy: number of retries,
     delays, and which statuses are retried
     (`~retryable:(fun s -> s = 429)`; transport errors always are).
-  - `checks/robust_check` checks all this against a fault-injection
-    server, natively (curl, cohttp) and in Workers (fetch, js and wasm).
+  - openapi-gen's `checks/robust` checks all this against a
+    fault-injection server, with every runner (curl, cohttp, fetch in
+    node, Eio, Async); `checks/robust_check` here checks Cloudflare's
+    instances (envelope, `CLOUDFLARE_*` settings, services through a
+    client), natively and in Workers.
 - **Streaming large bodies:** `Cloudflare_lwt.download` streams a raw
   response body as a `string Lwt_stream.t`, and `Cloudflare_lwt.upload`
   streams a request body from one (with or without a length). Neither holds
@@ -253,8 +256,8 @@ let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
     (`Cloudflare_runtime.RUNNER`), in `cloudflare-services.rest`, which
     does not depend on any I/O library. `Cloudflare_services_lwt.Kv` and the others are its
     Lwt instances, with the same interfaces as before.
-- **Checks** (2026-11-28): `checks/robust_check` (`native_eio`,
-  `native_async`, against `fault_server.py`); `checks/live_check`
+- **Checks** (2026-11-28): the fault-injection checks (`native_eio`,
+  `native_async`, now in openapi-gen); `checks/live_check`
   (DNS pagination, TLS rejections on badssl.com, 64 MiB through R2's
   REST API and back with and without a length, peak memory 23 MiB with
   Eio and about 70 MiB with Async, mostly Async itself); the KV, R2, D1

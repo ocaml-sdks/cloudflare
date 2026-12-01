@@ -214,8 +214,10 @@ the REST API's, converted from the OpenAPI specification. The guides:
   - `r2_copy`: copying files to and from R2, streamed, with Lwt (native).
 - `checks/`: what the [checks](doc/checks.md) run, locally, live and on
   the edge:
-  - `robust_check`: retries, timeouts and clients against
-    `fault_server.py`, with every runner;
+  - `robust_check`: Cloudflare's instances of the runners (envelope,
+    settings from the environment, services through a client) against
+    `fault_server.py` (retries and timeouts: openapi-gen's
+    `checks/robust`);
   - `live_check`, `client_check`: the live API (Eio and Async; clients,
     read-only);
   - `{kv,r2,d1,queue,ai}_check`: the service scenarios, through bindings

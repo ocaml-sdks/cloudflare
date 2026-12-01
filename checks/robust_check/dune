@@ -1,6 +1,8 @@
-; Retries, Retry-After and timeouts of Cloudflare_lwt against a local
-; fault-injection server: natively (curl, cohttp) and in a Worker (fetch).
-; Also clients: User-Agent, and services (KV, R2 streams) through a client.
+; Cloudflare's instances of the runners against a local fault-injection
+; server: natively (curl, cohttp, Eio, Async) and in a Worker (fetch): its
+; envelope, Client.from_env (CLOUDFLARE_*) and User-Agent, and the services
+; (KV, R2 streams) through a client. Retries, timeouts and streamed bodies
+; are checked in openapi-gen (checks/robust).
 (library
  (name robust_check)
  (modules check)
