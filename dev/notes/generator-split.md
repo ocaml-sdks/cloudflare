@@ -105,8 +105,9 @@ enforces it.
 
 ## Open questions
 
-- Names of the new packages (e.g. `openapi-gen` or `ocaml-openapi`, and a
-  runtime package).
+- Names: decided (2026-12-01), `openapi-gen` (free in opam-repository;
+  `openapi` is another package). The runtime and backends would follow:
+  e.g. `openapi-gen-runtime`, or libraries of the package.
 - Which second API to try in step 2. It should be one we would actually
   use, so that the general mode is exercised by something real.
 - Whether the runners move in step 4 or stay here until a second API needs
