@@ -263,7 +263,8 @@ let list ~organization_id ?status ?user_email ?user_email_contains
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "page_token";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page_token";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

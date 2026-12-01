@@ -76,7 +76,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  zone_id:string -> unit -> Instant_logs_job.t list Cloudflare_runtime.op
+  zone_id:string -> unit -> Instant_logs_job.t option list Cloudflare_runtime.op
 (** List Instant Logs jobs.
 
 Lists Instant Logs jobs for a zone.

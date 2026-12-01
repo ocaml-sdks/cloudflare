@@ -30,7 +30,7 @@ end
 
 module List_result_item_configuration = struct
   type t = {
-    headers : string Cloudflare_runtime.String_map.t;
+    headers : string option Cloudflare_runtime.String_map.t;
     job_status : List_result_item_configuration_job_status.t;
     logpush_dataset : string;
     type_ : string;
@@ -43,7 +43,7 @@ module List_result_item_configuration = struct
         { headers; job_status; logpush_dataset; type_; url })
     |> Jsont.Object.mem "headers"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
+            (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.mem "jobStatus"
@@ -212,7 +212,7 @@ module Get_result = Create_result
 
 module Update_body_configuration = struct
   type t = {
-    headers : string Cloudflare_runtime.String_map.t;
+    headers : string option Cloudflare_runtime.String_map.t;
     replace_headers : bool option;
     type_ : string;
     url : string;
@@ -224,7 +224,7 @@ module Update_body_configuration = struct
         { headers; replace_headers; type_; url })
     |> Jsont.Object.mem "headers"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
+            (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.mem "replaceHeaders" (Jsont.option Jsont.bool)

@@ -739,7 +739,7 @@ val cache_hit :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t list ->
+  ?query_type:Cache_hit_query_type_item.t option list ->
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
@@ -796,7 +796,7 @@ val dnssec :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t list ->
+  ?query_type:Cache_hit_query_type_item.t option list ->
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
@@ -853,7 +853,7 @@ val dnssec_aware :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t list ->
+  ?query_type:Cache_hit_query_type_item.t option list ->
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
@@ -910,7 +910,7 @@ val dnssec_e2e :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t list ->
+  ?query_type:Cache_hit_query_type_item.t option list ->
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
@@ -967,7 +967,7 @@ val ip_version :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t list ->
+  ?query_type:Cache_hit_query_type_item.t option list ->
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
@@ -1024,7 +1024,7 @@ val matching_answer :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t list ->
+  ?query_type:Cache_hit_query_type_item.t option list ->
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
@@ -1081,7 +1081,7 @@ val protocol :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t list ->
+  ?query_type:Cache_hit_query_type_item.t option list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
   ?format:Cache_hit_format.t ->
@@ -1219,7 +1219,7 @@ val response_code :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t list ->
+  ?query_type:Cache_hit_query_type_item.t option list ->
   ?protocol:Cache_hit_protocol_item.t list ->
   ?nodata:bool list ->
   ?limit_per_group:int ->
@@ -1303,7 +1303,7 @@ val response_ttl :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t list ->
+  ?query_type:Cache_hit_query_type_item.t option list ->
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->

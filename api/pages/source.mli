@@ -443,7 +443,7 @@ module Project_canonical_deployment : sig
 Example: [2021-03-09T00:55:03.923456Z]. *)
     deployment_trigger : Project_canonical_deployment_deployment_trigger.t;
         (** Info about what caused the deployment. *)
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
     environment : Project_canonical_deployment_environment.t;
         (** Type of deploy.
@@ -495,7 +495,7 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     build_config:Build_config.t ->
     ?created_on:string ->
     deployment_trigger:Project_canonical_deployment_deployment_trigger.t ->
-    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
     environment:Project_canonical_deployment_environment.t ->
     ?id:string ->
     ?is_skipped:bool ->
@@ -740,7 +740,7 @@ Example: [false]. *)
           "Analytics Engine bindings used for Pages Functions.\n\n\
            Example: \
            [{\"ANALYTICS_ENGINE_BINDING\":{\"dataset\":\"api_analytics\"}}]."]
-    browsers : Jsont.json Cloudflare_runtime.String_map.t option;
+    browsers : Jsont.json option Cloudflare_runtime.String_map.t option;
         [@ocaml.doc
           "Browser bindings used for Pages Functions.\n\n\
            Example: [{\"BROWSER\":{}}]."]
@@ -772,7 +772,7 @@ Example: [2025-01-01T00:00:00Z]. *)
           "Durable Object namespaces used for Pages Functions.\n\n\
            Example: \
            [{\"DO_BINDING\":{\"namespace_id\":\"5eb63bbbe01eeed093cb22bb8f5acdc3\"}}]."]
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
     fail_open : bool;
         (** Whether to fail open when the deployment config cannot be applied.
@@ -860,7 +860,7 @@ Example: [abc123def456]. *)
     ?analytics_engine_datasets:
       Deployment_config_values_analytics_engine_datasets_value.t
       Cloudflare_runtime.String_map.t ->
-    ?browsers:Jsont.json Cloudflare_runtime.String_map.t ->
+    ?browsers:Jsont.json option Cloudflare_runtime.String_map.t ->
     build_image_major_version:int ->
     compatibility_date:string ->
     compatibility_flags:string list ->
@@ -870,7 +870,7 @@ Example: [abc123def456]. *)
     ?durable_object_namespaces:
       Deployment_config_values_durable_object_namespaces_value.t
       Cloudflare_runtime.String_map.t ->
-    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
     fail_open:bool ->
     ?hyperdrive_bindings:
       Deployment_config_values_hyperdrive_bindings_value.t
@@ -935,7 +935,7 @@ module Project_latest_deployment : sig
 Example: [2021-03-09T00:55:03.923456Z]. *)
     deployment_trigger : Project_canonical_deployment_deployment_trigger.t;
         (** Info about what caused the deployment. *)
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
     environment : Project_canonical_deployment_environment.t;
         (** Type of deploy.
@@ -987,7 +987,7 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     build_config:Build_config.t ->
     ?created_on:string ->
     deployment_trigger:Project_canonical_deployment_deployment_trigger.t ->
-    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
     environment:Project_canonical_deployment_environment.t ->
     ?id:string ->
     ?is_skipped:bool ->

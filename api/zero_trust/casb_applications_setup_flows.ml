@@ -530,7 +530,8 @@ let list ~account_id ~application_id ?auth_method ?environment ?page ?page_size
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }

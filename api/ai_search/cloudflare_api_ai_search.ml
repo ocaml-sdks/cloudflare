@@ -4543,7 +4543,8 @@ let list_account ~account_id ?page ?per_page ?search ?hostname ?namespace
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }
@@ -4684,7 +4685,8 @@ let list_account_2 ~account_id ~namespace ?page ?per_page ?search ?hostname
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }

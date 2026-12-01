@@ -931,7 +931,9 @@ let ases ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "protocol"
              Ases_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Ases_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Ases_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Ases_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "responseTtl"
@@ -982,7 +984,9 @@ let locations ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "protocol"
              Ases_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Ases_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Ases_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Ases_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "responseTtl"

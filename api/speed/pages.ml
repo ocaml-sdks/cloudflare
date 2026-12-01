@@ -395,14 +395,14 @@ end
 
 module Trend = struct
   type t = {
-    cls : float list option;
-    fcp : float list option;
-    lcp : float list option;
-    performance_score : float list option;
-    si : float list option;
-    tbt : float list option;
-    ttfb : float list option;
-    tti : float list option;
+    cls : float option list option;
+    fcp : float option list option;
+    lcp : float option list option;
+    performance_score : float option list option;
+    si : float option list option;
+    tbt : float option list option;
+    ttfb : float option list option;
+    tti : float option list option;
   }
 
   let jsont =
@@ -410,35 +410,35 @@ module Trend = struct
       (fun cls fcp lcp performance_score si tbt ttfb tti ->
         { cls; fcp; lcp; performance_score; si; tbt; ttfb; tti })
     |> Jsont.Object.mem "cls"
-         (Jsont.option (Jsont.list Jsont.number))
+         (Jsont.option (Jsont.list (Jsont.option Jsont.number)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cls)
     |> Jsont.Object.mem "fcp"
-         (Jsont.option (Jsont.list Jsont.number))
+         (Jsont.option (Jsont.list (Jsont.option Jsont.number)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fcp)
     |> Jsont.Object.mem "lcp"
-         (Jsont.option (Jsont.list Jsont.number))
+         (Jsont.option (Jsont.list (Jsont.option Jsont.number)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.lcp)
     |> Jsont.Object.mem "performanceScore"
-         (Jsont.option (Jsont.list Jsont.number))
+         (Jsont.option (Jsont.list (Jsont.option Jsont.number)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performance_score)
     |> Jsont.Object.mem "si"
-         (Jsont.option (Jsont.list Jsont.number))
+         (Jsont.option (Jsont.list (Jsont.option Jsont.number)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.si)
     |> Jsont.Object.mem "tbt"
-         (Jsont.option (Jsont.list Jsont.number))
+         (Jsont.option (Jsont.list (Jsont.option Jsont.number)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tbt)
     |> Jsont.Object.mem "ttfb"
-         (Jsont.option (Jsont.list Jsont.number))
+         (Jsont.option (Jsont.list (Jsont.option Jsont.number)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ttfb)
     |> Jsont.Object.mem "tti"
-         (Jsont.option (Jsont.list Jsont.number))
+         (Jsont.option (Jsont.list (Jsont.option Jsont.number)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tti)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

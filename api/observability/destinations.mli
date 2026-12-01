@@ -31,7 +31,7 @@ end
 (** Type of the [configuration] member of {!List_result_item.t}. *)
 module List_result_item_configuration : sig
   type t = {
-    headers : string Cloudflare_runtime.String_map.t;
+    headers : string option Cloudflare_runtime.String_map.t;
     job_status : List_result_item_configuration_job_status.t;
     logpush_dataset : string;
     type_ : string;
@@ -42,7 +42,7 @@ module List_result_item_configuration : sig
   (** JSON codec. *)
 
   val make :
-    headers:string Cloudflare_runtime.String_map.t ->
+    headers:string option Cloudflare_runtime.String_map.t ->
     job_status:List_result_item_configuration_job_status.t ->
     logpush_dataset:string ->
     type_:string ->
@@ -184,7 +184,7 @@ module Get_result = Create_result
 (** Type of the [configuration] member of {!Update_body.t}. *)
 module Update_body_configuration : sig
   type t = {
-    headers : string Cloudflare_runtime.String_map.t;
+    headers : string option Cloudflare_runtime.String_map.t;
     replace_headers : bool option;
     type_ : string;
     url : string;
@@ -194,7 +194,7 @@ module Update_body_configuration : sig
   (** JSON codec. *)
 
   val make :
-    headers:string Cloudflare_runtime.String_map.t ->
+    headers:string option Cloudflare_runtime.String_map.t ->
     ?replace_headers:bool ->
     type_:string ->
     url:string ->

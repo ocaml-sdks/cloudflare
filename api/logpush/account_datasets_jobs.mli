@@ -307,7 +307,7 @@ val get :
   account_or_zone_id:string ->
   dataset_id:Dataset.t ->
   unit ->
-  Logpush_job.t list Cloudflare_runtime.op
+  Logpush_job.t option list Cloudflare_runtime.op
 (** List Logpush jobs for a dataset.
 
 Lists Logpush jobs for an account or zone for a dataset.

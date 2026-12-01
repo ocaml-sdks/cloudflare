@@ -561,7 +561,7 @@ val ases :
   ?cache_hit:bool list ->
   ?nodata:bool list ->
   ?protocol:Ases_protocol_item.t list ->
-  ?query_type:Ases_query_type_item.t list ->
+  ?query_type:Ases_query_type_item.t option list ->
   ?response_code:Ases_response_code_item.t list ->
   ?response_ttl:Ases_response_ttl_item.t list ->
   ?dnssec:Ases_dnssec_item.t list ->
@@ -640,7 +640,7 @@ val locations :
   ?cache_hit:bool list ->
   ?nodata:bool list ->
   ?protocol:Ases_protocol_item.t list ->
-  ?query_type:Ases_query_type_item.t list ->
+  ?query_type:Ases_query_type_item.t option list ->
   ?response_code:Ases_response_code_item.t list ->
   ?response_ttl:Ases_response_ttl_item.t list ->
   ?dnssec:Ases_dnssec_item.t list ->

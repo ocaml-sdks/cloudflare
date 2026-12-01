@@ -3122,7 +3122,8 @@ let list ~zone_id ?name ?name_exact ?name_contains ?name_startswith
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }
@@ -3288,7 +3289,8 @@ let scan_list ~zone_id () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

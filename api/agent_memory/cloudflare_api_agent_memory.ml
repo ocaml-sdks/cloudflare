@@ -471,7 +471,8 @@ let list_namespaces ~account_id ?per_page ?order ?direction ?cursor () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -541,7 +542,8 @@ let list_profiles ~account_id ~namespace_name ?per_page ?cursor () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -609,7 +611,8 @@ let list_memories ~account_id ~namespace_name ~profile_name ?per_page ?cursor
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

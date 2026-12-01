@@ -85,14 +85,14 @@ end
 (** Type of the [domains] member of {!Protocol_response.t}. *)
 module Protocol_response_domains_item : sig
   type t = {
-    commands : Jsont.json Cloudflare_runtime.String_map.t list option;
+    commands : Jsont.json option Cloudflare_runtime.String_map.t list option;
         (** Available commands. *)
     dependencies : string list option;  (** Domain dependencies. *)
     domain : string;  (** Domain name. *)
-    events : Jsont.json Cloudflare_runtime.String_map.t list option;
+    events : Jsont.json option Cloudflare_runtime.String_map.t list option;
         (** Available events. *)
     experimental : bool option;  (** Whether this domain is experimental. *)
-    types : Jsont.json Cloudflare_runtime.String_map.t list option;
+    types : Jsont.json option Cloudflare_runtime.String_map.t list option;
         (** Type definitions. *)
   }
 
@@ -100,12 +100,12 @@ module Protocol_response_domains_item : sig
   (** JSON codec. *)
 
   val make :
-    ?commands:Jsont.json Cloudflare_runtime.String_map.t list ->
+    ?commands:Jsont.json option Cloudflare_runtime.String_map.t list ->
     ?dependencies:string list ->
     domain:string ->
-    ?events:Jsont.json Cloudflare_runtime.String_map.t list ->
+    ?events:Jsont.json option Cloudflare_runtime.String_map.t list ->
     ?experimental:bool ->
-    ?types:Jsont.json Cloudflare_runtime.String_map.t list ->
+    ?types:Jsont.json option Cloudflare_runtime.String_map.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

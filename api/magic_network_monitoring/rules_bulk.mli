@@ -249,7 +249,7 @@ end
 
 val create :
   account_id:string ->
-  body:Mnm_rule_create.t list ->
+  body:Mnm_rule_create.t option list ->
   unit ->
   Mnm_rule.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Create rules in bulk.
@@ -262,7 +262,7 @@ Create multiple network monitoring rules for account in a single request. Suppor
 
 val update :
   account_id:string ->
-  body:Mnm_rule_create.t list ->
+  body:Mnm_rule_create.t option list ->
   unit ->
   Mnm_rule.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Update rules in bulk.

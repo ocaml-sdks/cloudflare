@@ -285,7 +285,8 @@ let list ~account_id ?created_before ?created_after ?per_page ?asc () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

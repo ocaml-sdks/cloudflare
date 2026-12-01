@@ -830,9 +830,32 @@ module Snapshot_body = struct
 end
 
 module Snapshot_result_json = struct
-  type t = Jsont.json
+  type t =
+    | Json of Jsont.json
+    | List of Jsont.json option list
+    | Other of Jsont.json
 
-  let jsont = Jsont.json
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
+            (Jsont.list (Jsont.option Jsont.json))
+            (fun x -> List x);
+        ]
+    in
+    let enc = function
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | List x ->
+          Cloudflare_runtime.Untagged.encode
+            (Jsont.list (Jsont.option Jsont.json))
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Snapshot_result_json" ~dec ~enc Jsont.json
 end
 
 module Snapshot_result_scrape_item_results_item_attributes_item = struct
@@ -1049,7 +1072,7 @@ let json ~account_id ?cache_ttl ?browser ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont
             ~zero:Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.json)))
+            (Jsont.Object.as_string_map (Jsont.option Jsont.json))))
     ()
 
 let links ~account_id ?cache_ttl ?browser ~body () =

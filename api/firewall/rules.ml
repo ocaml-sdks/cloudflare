@@ -426,7 +426,8 @@ let list ~zone_id ?description ?action ?page ?per_page ?id ?paused () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }
@@ -447,7 +448,8 @@ let create ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -468,7 +470,8 @@ let bulk_update ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Bulk_update_body.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -489,7 +492,8 @@ let bulk_edit ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Bulk_edit_body.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -510,7 +514,8 @@ let bulk_delete ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Bulk_delete_body.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -566,7 +571,8 @@ let edit ~zone_id ~rule_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

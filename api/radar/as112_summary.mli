@@ -549,7 +549,7 @@ val dnssec :
   ?date_end:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Dnssec_query_type_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
   ?protocol:Dnssec_protocol_item.t list ->
   ?response_code:Dnssec_response_code_item.t list ->
   ?format:Dnssec_format.t ->
@@ -594,7 +594,7 @@ val edns :
   ?date_end:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Dnssec_query_type_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
   ?protocol:Dnssec_protocol_item.t list ->
   ?response_code:Dnssec_response_code_item.t list ->
   ?format:Dnssec_format.t ->
@@ -639,7 +639,7 @@ val ip_version :
   ?date_end:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Dnssec_query_type_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
   ?protocol:Dnssec_protocol_item.t list ->
   ?response_code:Dnssec_response_code_item.t list ->
   ?format:Dnssec_format.t ->
@@ -684,7 +684,7 @@ val protocol :
   ?date_end:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Dnssec_query_type_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
   ?response_code:Dnssec_response_code_item.t list ->
   ?format:Dnssec_format.t ->
   unit ->
@@ -789,7 +789,7 @@ val response_codes :
   ?date_end:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Dnssec_query_type_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
   ?protocol:Dnssec_protocol_item.t list ->
   ?limit_per_group:int ->
   ?format:Dnssec_format.t ->

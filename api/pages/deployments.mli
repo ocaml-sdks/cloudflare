@@ -406,7 +406,7 @@ module Deployment : sig
 Example: [2021-03-09T00:55:03.923456Z]. *)
     deployment_trigger : Deployment_deployment_trigger.t;
         (** Info about what caused the deployment. *)
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
     environment : Deployment_environment.t;
         (** Type of deploy.
@@ -458,7 +458,7 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     build_config:Build_config.t ->
     ?created_on:string ->
     deployment_trigger:Deployment_deployment_trigger.t ->
-    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
     environment:Deployment_environment.t ->
     ?id:string ->
     ?is_skipped:bool ->

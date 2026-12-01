@@ -1052,7 +1052,8 @@ let list ~account_id ?service ?agent ?from ?to_ ?per_page ?cursor () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -1103,7 +1104,8 @@ let events ~account_id ~trace_id ?from ?to_ ?per_page ?cursor () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

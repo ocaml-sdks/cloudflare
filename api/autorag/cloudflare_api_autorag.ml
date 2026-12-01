@@ -526,7 +526,8 @@ let files ~account_id ~id ?page ?per_page ?search ?status () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }

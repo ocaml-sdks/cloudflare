@@ -289,28 +289,29 @@ end
 (** Response of {!val-trend}. *)
 module Trend : sig
   type t = {
-    cls : float list option;  (** Cumulative Layout Shift trend. *)
-    fcp : float list option;  (** First Contentful Paint trend. *)
-    lcp : float list option;  (** Largest Contentful Paint trend. *)
-    performance_score : float list option;  (** The Lighthouse score trend. *)
-    si : float list option;  (** Speed Index trend. *)
-    tbt : float list option;  (** Total Blocking Time trend. *)
-    ttfb : float list option;  (** Time To First Byte trend. *)
-    tti : float list option;  (** Time To Interactive trend. *)
+    cls : float option list option;  (** Cumulative Layout Shift trend. *)
+    fcp : float option list option;  (** First Contentful Paint trend. *)
+    lcp : float option list option;  (** Largest Contentful Paint trend. *)
+    performance_score : float option list option;
+        (** The Lighthouse score trend. *)
+    si : float option list option;  (** Speed Index trend. *)
+    tbt : float option list option;  (** Total Blocking Time trend. *)
+    ttfb : float option list option;  (** Time To First Byte trend. *)
+    tti : float option list option;  (** Time To Interactive trend. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cls:float list ->
-    ?fcp:float list ->
-    ?lcp:float list ->
-    ?performance_score:float list ->
-    ?si:float list ->
-    ?tbt:float list ->
-    ?ttfb:float list ->
-    ?tti:float list ->
+    ?cls:float option list ->
+    ?fcp:float option list ->
+    ?lcp:float option list ->
+    ?performance_score:float option list ->
+    ?si:float option list ->
+    ?tbt:float option list ->
+    ?ttfb:float option list ->
+    ?tti:float option list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

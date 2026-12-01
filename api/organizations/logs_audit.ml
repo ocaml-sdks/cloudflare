@@ -455,7 +455,8 @@ let get ~organization_id ?action_result ?action_type ?actor_context ?actor_email
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -490,7 +491,8 @@ let history ~organization_id ~id ~action_time ~since ~before ?direction ?limit
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

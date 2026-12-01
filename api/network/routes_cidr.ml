@@ -309,7 +309,8 @@ let list ~account_id ?comment ?is_deleted ?network_subset ?network_superset
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }

@@ -19,5 +19,7 @@ let get ~account_id ~session_id ?format ~target () =
            Cloudflare_runtime.Query.opt "format" Stdlib.Fun.id format;
            [ ("target", Stdlib.Fun.id target) ];
          ])
-    ~response:(Cloudflare_runtime.Json (Jsont.Object.as_string_map Jsont.json))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Jsont.Object.as_string_map (Jsont.option Jsont.json)))
     ()

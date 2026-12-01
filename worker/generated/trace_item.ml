@@ -399,7 +399,7 @@ module Trace_log = struct
     timestamp : float;
     level : string;
     message : Jsont.json;
-    error_info : Trace_log_error_info.t list option;
+    error_info : Trace_log_error_info.t option list option;
   }
 
   let jsont =
@@ -412,7 +412,7 @@ module Trace_log = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.level)
     |> Jsont.Object.mem "message" Jsont.json ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "errorInfo"
-         (Jsont.option (Jsont.list Trace_log_error_info.jsont))
+         (Jsont.option (Jsont.list (Jsont.option Trace_log_error_info.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_info)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

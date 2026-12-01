@@ -1073,7 +1073,9 @@ let cache_hit ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Cache_hit_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Cache_hit_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
@@ -1106,7 +1108,9 @@ let dnssec ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Cache_hit_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Cache_hit_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
@@ -1139,7 +1143,9 @@ let dnssec_aware ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Cache_hit_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Cache_hit_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
@@ -1172,7 +1178,9 @@ let dnssec_e2e ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Cache_hit_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Cache_hit_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
@@ -1205,7 +1213,9 @@ let ip_version ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Cache_hit_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Cache_hit_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
@@ -1238,7 +1248,9 @@ let matching_answer ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Cache_hit_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Cache_hit_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
@@ -1271,7 +1283,9 @@ let protocol ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Cache_hit_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Cache_hit_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Cache_hit_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
@@ -1335,7 +1349,9 @@ let response_code ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Cache_hit_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Cache_hit_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
@@ -1368,7 +1384,9 @@ let response_ttl ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Cache_hit_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Cache_hit_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Cache_hit_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"

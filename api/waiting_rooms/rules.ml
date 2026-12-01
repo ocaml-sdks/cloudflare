@@ -198,7 +198,8 @@ let list ~zone_id ~waiting_room_id () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -220,7 +221,8 @@ let create ~zone_id ~waiting_room_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Create_rule.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -242,7 +244,8 @@ let update ~zone_id ~waiting_room_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Jsont.list Create_rule.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -265,7 +268,8 @@ let edit ~zone_id ~waiting_room_id ~rule_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Patch_rule.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -287,7 +291,8 @@ let delete ~zone_id ~waiting_room_id ~rule_id () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

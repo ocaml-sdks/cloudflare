@@ -72,7 +72,7 @@ let get ~zone_id () =
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:[]
-            (Jsont.list Instant_logs_job.jsont)))
+            (Jsont.list (Jsont.option Instant_logs_job.jsont))))
     ()
 
 let create ~zone_id ~body () =

@@ -179,7 +179,7 @@ end
 module Bulk_get_result_with_metadata = struct
   type t = {
     values :
-      Bulk_get_result_with_metadata_values_value.t
+      Bulk_get_result_with_metadata_values_value.t option
       Cloudflare_runtime.String_map.t
       option;
   }
@@ -190,7 +190,7 @@ module Bulk_get_result_with_metadata = struct
     |> Jsont.Object.mem "values"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Bulk_get_result_with_metadata_values_value.jsont))
+               (Jsont.option Bulk_get_result_with_metadata_values_value.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -351,7 +351,8 @@ let list ~account_id ~namespace_id ?limit ?prefix ?cursor () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

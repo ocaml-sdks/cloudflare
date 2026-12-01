@@ -401,7 +401,8 @@ let create ~account_id ~workflow_name ~body () =
       (Cloudflare_runtime.Json_body (Jsont.list Create_body_item.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

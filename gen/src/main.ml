@@ -337,7 +337,9 @@ let plain ~(profile : Cloudflare_gen.Profile.t) spec outdir lib =
   let modules =
     List.map
       (fun group ->
-        let modname = String.lowercase_ascii (uniq !used (module_name group)) in
+        (* A module named like the library would be its interface, hiding
+           the others. *)
+        let modname = String.lowercase_ascii (uniq (String.capitalize_ascii lib :: !used) (module_name group)) in
         used := String.capitalize_ascii modname :: !used;
         let ((_, ops, skipped) as ir) = run ~profile ~spec ~group ~prefix:"" () in
         let mli, ml = Cloudflare_gen.Emit.generate ~profile ~title:group ~group ir in
@@ -350,8 +352,8 @@ let plain ~(profile : Cloudflare_gen.Profile.t) spec outdir lib =
       groups
   in
   write outdir "dune"
-    (Printf.sprintf "(library\n (name %s)\n (modules %s)\n (libraries openapi_runtime jsont)\n (flags (:standard -w -a)))\n" lib
-       (String.concat " " modules));
+    (Printf.sprintf "(library\n (name %s)\n (modules %s)\n (libraries %s jsont)\n (flags (:standard -w -a)))\n" lib
+       (String.concat " " modules) profile.runtime_library);
   Printf.printf "%d groups, %d operations (%d skipped)\n" (List.length groups) !total_ops !total_skipped
 
 let () =
@@ -359,7 +361,9 @@ let () =
   | [ _; "--plain-group"; profile; spec; group; modname; outdir ] ->
       (* One group of a plain specification (see --plain). *)
       let profile = plain_profile profile in
-      let spec = Cloudflare_gen.Openapi31.apply (Yojson.Safe.from_file spec) in
+      let spec = Yojson.Safe.from_file spec in
+      let spec = if Cloudflare_gen.Overrides.file_from_env = None then spec else Cloudflare_gen.Overrides.apply spec in
+      let spec = Cloudflare_gen.Openapi31.apply spec in
       let ir = Cloudflare_gen.Normalise.run ~profile ~spec ~group ~prefix:"" () in
       let mli, ml = Cloudflare_gen.Emit.generate ~profile ~title:group ~group ir in
       write outdir (modname ^ ".mli") mli;

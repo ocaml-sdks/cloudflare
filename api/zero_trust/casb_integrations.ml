@@ -76,7 +76,7 @@ end
 
 module Integration_v2_list_item = struct
   type t = {
-    application : string Cloudflare_runtime.String_map.t;
+    application : string option Cloudflare_runtime.String_map.t;
     auth_method : Integration_v2_list_item_auth_method.t option;
     config : Integration_config.t;
     created : string;
@@ -116,7 +116,7 @@ module Integration_v2_list_item = struct
         })
     |> Jsont.Object.mem "application"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
+            (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.application)
     |> Jsont.Object.mem "auth_method"
@@ -381,7 +381,7 @@ end
 
 module Integration_v2_detail = struct
   type t = {
-    application : string Cloudflare_runtime.String_map.t;
+    application : string option Cloudflare_runtime.String_map.t;
     auth_method : string Cloudflare_runtime.String_map.t option;
     authorization_link : Integration_v2_detail_authorization_link.t option;
     config : Integration_config.t;
@@ -436,7 +436,7 @@ module Integration_v2_detail = struct
         })
     |> Jsont.Object.mem "application"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.string))
+            (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.application)
     |> Jsont.Object.mem "auth_method"
@@ -611,7 +611,8 @@ let list ~account_id ?application ?direction ?dlp_enabled ?order ?page
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }

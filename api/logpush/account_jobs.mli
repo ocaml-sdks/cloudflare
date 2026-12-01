@@ -530,7 +530,7 @@ val list :
   account_or_zone:List_account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
-  Logpush_job.t list Cloudflare_runtime.op
+  Logpush_job.t option list Cloudflare_runtime.op
 (** List Logpush jobs.
 
 Lists Logpush jobs for an account or zone.

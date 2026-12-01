@@ -157,7 +157,7 @@ end
 
 module Secret_patch_request = struct
   type t = {
-    secrets : Secret.t Cloudflare_runtime.String_map.t option;
+    secrets : Secret.t option Cloudflare_runtime.String_map.t option;
     version_tags : Jsont.json option;
   }
 
@@ -165,7 +165,7 @@ module Secret_patch_request = struct
     Jsont.Object.map ~kind:"Secret_patch_request" (fun secrets version_tags ->
         { secrets; version_tags })
     |> Jsont.Object.mem "secrets"
-         (Jsont.option (Jsont.Object.as_string_map Secret.jsont))
+         (Jsont.option (Jsont.Object.as_string_map (Jsont.option Secret.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secrets)
     |> Jsont.Object.mem "version_tags" (Jsont.option Jsont.json)

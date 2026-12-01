@@ -23,8 +23,8 @@ let paging_of name (op : _ R.op) =
     (o op.paging.offset_param)
 
 let manual paging = R.make ~meth:`GET ~path:"/items" ~paging ~response:(R.Json (R.page_jsont Jsont.int)) ()
-let none = { R.cursor_param = None; page_param = None; offset_param = None }
-let default_page = { R.cursor_param = None; page_param = Some "page"; offset_param = None }
+let none = { R.cursor_param = None; page_param = None; offset_param = None; backward = None }
+let default_page = { R.cursor_param = None; page_param = Some "page"; offset_param = None; backward = None }
 
 let () =
   (* Generated operations: what they accept. *)

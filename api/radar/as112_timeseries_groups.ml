@@ -990,7 +990,9 @@ let dnssec ?agg_interval ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Dnssec_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Dnssec_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
@@ -1020,7 +1022,9 @@ let edns ?agg_interval ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Dnssec_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Dnssec_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
@@ -1051,7 +1055,9 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Dnssec_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Dnssec_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
@@ -1082,7 +1088,9 @@ let protocol ?agg_interval ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Dnssec_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Dnssec_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Dnssec_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
@@ -1143,7 +1151,9 @@ let response_codes ?agg_interval ?name ?date_range ?date_start ?date_end
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Dnssec_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Dnssec_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int

@@ -946,7 +946,9 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Summary_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Summary_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Summary_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
@@ -978,7 +980,9 @@ let timeseries ?agg_interval ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Summary_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Summary_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Summary_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
@@ -1015,7 +1019,9 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
-             Summary_query_type_item.to_string query_type;
+             (Cloudflare_runtime.Query.json
+                (Jsont.option Summary_query_type_item.jsont))
+             query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
              Summary_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"

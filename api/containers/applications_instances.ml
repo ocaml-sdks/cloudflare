@@ -241,7 +241,8 @@ let list ~account_id ~application_id ?per_page ?page_token ?state ?name_prefix
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "page_token";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page_token";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

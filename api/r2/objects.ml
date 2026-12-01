@@ -210,7 +210,7 @@ module Bulk_delete_response_all_keys_deleted = struct
   type t = {
     errors : Errors_item.t list;
     messages : string list;
-    result : R2_delete_object_result.t list;
+    result : R2_delete_object_result.t option list;
     success : bool;
   }
 
@@ -228,7 +228,7 @@ module Bulk_delete_response_all_keys_deleted = struct
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "result"
          (Cloudflare_runtime.lenient []
-            (Jsont.list R2_delete_object_result.jsont))
+            (Jsont.list (Jsont.option R2_delete_object_result.jsont)))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.result)
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
@@ -502,7 +502,8 @@ let list ~account_id ~bucket_name ?per_page ?prefix ?delimiter ?cursor
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

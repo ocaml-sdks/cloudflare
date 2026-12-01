@@ -670,7 +670,7 @@ module Update_worker_build_settings_input = struct
     build_token_uuid : string option;
     deploy_command : string option;
     environment_variables :
-      Update_worker_build_settings_input_environment_variables_value.t
+      Update_worker_build_settings_input_environment_variables_value.t option
       Cloudflare_runtime.String_map.t
       option;
     path_excludes : string list option;
@@ -715,8 +715,9 @@ module Update_worker_build_settings_input = struct
     |> Jsont.Object.mem "environment_variables"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Update_worker_build_settings_input_environment_variables_value
-               .jsont))
+               (Jsont.option
+                  Update_worker_build_settings_input_environment_variables_value
+                  .jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.environment_variables)
     |> Jsont.Object.mem "path_excludes"

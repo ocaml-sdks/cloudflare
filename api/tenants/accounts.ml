@@ -167,7 +167,8 @@ let list ~tenant_id ?account_pubname ?account_pubname_starts_with
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "page_token";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page_token";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

@@ -171,7 +171,7 @@ module Bulk_delete_response_all_keys_deleted : sig
   type t = {
     errors : Errors_item.t list;
     messages : string list;
-    result : R2_delete_object_result.t list;  (** The deleted objects. *)
+    result : R2_delete_object_result.t option list;  (** The deleted objects. *)
     success : bool;  (** Whether the API call was successful. *)
   }
 
@@ -181,7 +181,7 @@ module Bulk_delete_response_all_keys_deleted : sig
   val make :
     errors:Errors_item.t list ->
     messages:string list ->
-    result:R2_delete_object_result.t list ->
+    result:R2_delete_object_result.t option list ->
     success:bool ->
     unit ->
     t

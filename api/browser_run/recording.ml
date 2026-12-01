@@ -6,7 +6,7 @@ module Get_result = struct
   type t = {
     duration : float;
     events :
-      Jsont.json Cloudflare_runtime.String_map.t list
+      Jsont.json option Cloudflare_runtime.String_map.t list
       Cloudflare_runtime.String_map.t;
     session_id : string;
   }
@@ -19,7 +19,8 @@ module Get_result = struct
     |> Jsont.Object.mem "events"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map
-               (Jsont.list (Jsont.Object.as_string_map Jsont.json))))
+               (Jsont.list
+                  (Jsont.Object.as_string_map (Jsont.option Jsont.json)))))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.events)
     |> Jsont.Object.mem "sessionId" (Cloudflare_runtime.lenient "" Jsont.string)

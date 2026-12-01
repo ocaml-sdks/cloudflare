@@ -7,6 +7,7 @@ let decode : type a. a Cloudflare_runtime.op -> string -> (a, string) result =
   | Cloudflare_runtime.Text -> Ok s
   | Cloudflare_runtime.Empty -> Ok ()
   | Cloudflare_runtime.Raw -> Ok { Cloudflare_runtime.status = 200; headers = []; body = s }
+  | Cloudflare_runtime.Link_page _ -> Error "a Link page needs the headers"
 
 let describe (r : Dns_record_response.t) =
   let detail =

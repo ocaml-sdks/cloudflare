@@ -13,7 +13,7 @@ module Get_result : sig
   type t = {
     duration : float;  (** Recording duration in milliseconds. *)
     events :
-      Jsont.json Cloudflare_runtime.String_map.t list
+      Jsont.json option Cloudflare_runtime.String_map.t list
       Cloudflare_runtime.String_map.t;
         (** Recording events by target ID. *)
     session_id : string;  (** Session ID. *)
@@ -25,7 +25,7 @@ module Get_result : sig
   val make :
     duration:float ->
     events:
-      Jsont.json Cloudflare_runtime.String_map.t list
+      Jsont.json option Cloudflare_runtime.String_map.t list
       Cloudflare_runtime.String_map.t ->
     session_id:string ->
     unit ->

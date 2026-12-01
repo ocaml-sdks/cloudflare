@@ -422,7 +422,7 @@ end
 (** Parsed natural-language interpretation of the query, when available. *)
 module Rules_search_response_interpreted : sig
   type t = {
-    filters : Jsont.json Cloudflare_runtime.String_map.t option;
+    filters : Jsont.json option Cloudflare_runtime.String_map.t option;
         (** Filters applied during retrieval (account ACL plus user-supplied facets). *)
     retrieval_type : string;
   }
@@ -431,7 +431,7 @@ module Rules_search_response_interpreted : sig
   (** JSON codec. *)
 
   val make :
-    ?filters:Jsont.json Cloudflare_runtime.String_map.t ->
+    ?filters:Jsont.json option Cloudflare_runtime.String_map.t ->
     retrieval_type:string ->
     unit ->
     t

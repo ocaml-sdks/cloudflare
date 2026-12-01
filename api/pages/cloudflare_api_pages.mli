@@ -426,7 +426,7 @@ module Project_canonical_deployment : sig
 Example: [2021-03-09T00:55:03.923456Z]. *)
     deployment_trigger : Project_canonical_deployment_deployment_trigger.t;
         (** Info about what caused the deployment. *)
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
     environment : Project_canonical_deployment_environment.t;
         (** Type of deploy.
@@ -478,7 +478,7 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     build_config:Build_config.t ->
     ?created_on:string ->
     deployment_trigger:Project_canonical_deployment_deployment_trigger.t ->
-    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
     environment:Project_canonical_deployment_environment.t ->
     ?id:string ->
     ?is_skipped:bool ->
@@ -723,7 +723,7 @@ Example: [false]. *)
           "Analytics Engine bindings used for Pages Functions.\n\n\
            Example: \
            [{\"ANALYTICS_ENGINE_BINDING\":{\"dataset\":\"api_analytics\"}}]."]
-    browsers : Jsont.json Cloudflare_runtime.String_map.t option;
+    browsers : Jsont.json option Cloudflare_runtime.String_map.t option;
         [@ocaml.doc
           "Browser bindings used for Pages Functions.\n\n\
            Example: [{\"BROWSER\":{}}]."]
@@ -755,7 +755,7 @@ Example: [2025-01-01T00:00:00Z]. *)
           "Durable Object namespaces used for Pages Functions.\n\n\
            Example: \
            [{\"DO_BINDING\":{\"namespace_id\":\"5eb63bbbe01eeed093cb22bb8f5acdc3\"}}]."]
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
     fail_open : bool;
         (** Whether to fail open when the deployment config cannot be applied.
@@ -843,7 +843,7 @@ Example: [abc123def456]. *)
     ?analytics_engine_datasets:
       Deployment_config_values_analytics_engine_datasets_value.t
       Cloudflare_runtime.String_map.t ->
-    ?browsers:Jsont.json Cloudflare_runtime.String_map.t ->
+    ?browsers:Jsont.json option Cloudflare_runtime.String_map.t ->
     build_image_major_version:int ->
     compatibility_date:string ->
     compatibility_flags:string list ->
@@ -853,7 +853,7 @@ Example: [abc123def456]. *)
     ?durable_object_namespaces:
       Deployment_config_values_durable_object_namespaces_value.t
       Cloudflare_runtime.String_map.t ->
-    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
     fail_open:bool ->
     ?hyperdrive_bindings:
       Deployment_config_values_hyperdrive_bindings_value.t
@@ -918,7 +918,7 @@ module Project_latest_deployment : sig
 Example: [2021-03-09T00:55:03.923456Z]. *)
     deployment_trigger : Project_canonical_deployment_deployment_trigger.t;
         (** Info about what caused the deployment. *)
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
     environment : Project_canonical_deployment_environment.t;
         (** Type of deploy.
@@ -970,7 +970,7 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     build_config:Build_config.t ->
     ?created_on:string ->
     deployment_trigger:Project_canonical_deployment_deployment_trigger.t ->
-    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
     environment:Project_canonical_deployment_environment.t ->
     ?id:string ->
     ?is_skipped:bool ->
@@ -1302,7 +1302,7 @@ end
 module Deployment_config_values_request : sig
   type t = {
     ai_bindings :
-      Deployment_config_values_request_ai_bindings_value.t
+      Deployment_config_values_request_ai_bindings_value.t option
       Cloudflare_runtime.String_map.t
       option;
         [@ocaml.doc
@@ -1313,14 +1313,14 @@ module Deployment_config_values_request : sig
 
 Example: [false]. *)
     analytics_engine_datasets :
-      Deployment_config_values_request_analytics_engine_datasets_value.t
+      Deployment_config_values_request_analytics_engine_datasets_value.t option
       Cloudflare_runtime.String_map.t
       option;
         [@ocaml.doc
           "Analytics Engine bindings used for Pages Functions.\n\n\
            Example: \
            [{\"ANALYTICS_ENGINE_BINDING\":{\"dataset\":\"api_analytics\"}}]."]
-    browsers : Jsont.json Cloudflare_runtime.String_map.t option;
+    browsers : Jsont.json option Cloudflare_runtime.String_map.t option;
         [@ocaml.doc
           "Browser bindings used for Pages Functions.\n\n\
            Example: [{\"BROWSER\":{}}]."]
@@ -1337,7 +1337,7 @@ Example: [2025-01-01T00:00:00Z]. *)
           "Compatibility flags used for Pages Functions.\n\n\
            Example: [[\"url_standard\"]]."]
     d1_databases :
-      Deployment_config_values_request_d1_databases_value.t
+      Deployment_config_values_request_d1_databases_value.t option
       Cloudflare_runtime.String_map.t
       option;
         [@ocaml.doc
@@ -1345,21 +1345,21 @@ Example: [2025-01-01T00:00:00Z]. *)
            Example: \
            [{\"D1_BINDING\":{\"id\":\"445e2955-951a-43f8-a35b-a4d0c8138f63\"}}]."]
     durable_object_namespaces :
-      Deployment_config_values_request_durable_object_namespaces_value.t
+      Deployment_config_values_request_durable_object_namespaces_value.t option
       Cloudflare_runtime.String_map.t
       option;
         [@ocaml.doc
           "Durable Object namespaces used for Pages Functions.\n\n\
            Example: \
            [{\"DO_BINDING\":{\"namespace_id\":\"5eb63bbbe01eeed093cb22bb8f5acdc3\"}}]."]
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
     fail_open : bool option;
         (** Whether to fail open when the deployment config cannot be applied.
 
 Example: [true]. *)
     hyperdrive_bindings :
-      Deployment_config_values_request_hyperdrive_bindings_value.t
+      Deployment_config_values_request_hyperdrive_bindings_value.t option
       Cloudflare_runtime.String_map.t
       option;
         [@ocaml.doc
@@ -1367,7 +1367,7 @@ Example: [true]. *)
            Example: \
            [{\"HYPERDRIVE\":{\"id\":\"a76a99bc342644deb02c38d66082262a\"}}]."]
     kv_namespaces :
-      Deployment_config_values_request_kv_namespaces_value.t
+      Deployment_config_values_request_kv_namespaces_value.t option
       Cloudflare_runtime.String_map.t
       option;
         [@ocaml.doc
@@ -1378,7 +1378,7 @@ Example: [true]. *)
         [@ocaml.doc
           "Limits for Pages Functions.\n\nExample: [{\"cpu_ms\":100}]."]
     mtls_certificates :
-      Deployment_config_values_request_mtls_certificates_value.t
+      Deployment_config_values_request_mtls_certificates_value.t option
       Cloudflare_runtime.String_map.t
       option;
         [@ocaml.doc
@@ -1390,21 +1390,21 @@ Example: [true]. *)
           "Placement setting used for Pages Functions.\n\n\
            Example: [{\"mode\":\"smart\"}]."]
     queue_producers :
-      Deployment_config_values_request_queue_producers_value.t
+      Deployment_config_values_request_queue_producers_value.t option
       Cloudflare_runtime.String_map.t
       option;
         [@ocaml.doc
           "Queue Producer bindings used for Pages Functions.\n\n\
            Example: [{\"QUEUE_PRODUCER_BINDING\":{\"name\":\"some-queue\"}}]."]
     r2_buckets :
-      Deployment_config_values_request_r2_buckets_value.t
+      Deployment_config_values_request_r2_buckets_value.t option
       Cloudflare_runtime.String_map.t
       option;
         [@ocaml.doc
           "R2 buckets used for Pages Functions.\n\n\
            Example: [{\"R2_BINDING\":{\"name\":\"some-bucket\"}}]."]
     services :
-      Deployment_config_values_request_services_value.t
+      Deployment_config_values_request_services_value.t option
       Cloudflare_runtime.String_map.t
       option;
         [@ocaml.doc
@@ -1418,7 +1418,7 @@ Example: [standard].
 
 {b Deprecated.} *)
     vectorize_bindings :
-      Deployment_config_values_request_vectorize_bindings_value.t
+      Deployment_config_values_request_vectorize_bindings_value.t option
       Cloudflare_runtime.String_map.t
       option;
         [@ocaml.doc
@@ -1435,47 +1435,47 @@ Example: [abc123def456]. *)
 
   val make :
     ?ai_bindings:
-      Deployment_config_values_request_ai_bindings_value.t
+      Deployment_config_values_request_ai_bindings_value.t option
       Cloudflare_runtime.String_map.t ->
     ?always_use_latest_compatibility_date:bool ->
     ?analytics_engine_datasets:
-      Deployment_config_values_request_analytics_engine_datasets_value.t
+      Deployment_config_values_request_analytics_engine_datasets_value.t option
       Cloudflare_runtime.String_map.t ->
-    ?browsers:Jsont.json Cloudflare_runtime.String_map.t ->
+    ?browsers:Jsont.json option Cloudflare_runtime.String_map.t ->
     ?build_image_major_version:int ->
     ?compatibility_date:string ->
     ?compatibility_flags:string list ->
     ?d1_databases:
-      Deployment_config_values_request_d1_databases_value.t
+      Deployment_config_values_request_d1_databases_value.t option
       Cloudflare_runtime.String_map.t ->
     ?durable_object_namespaces:
-      Deployment_config_values_request_durable_object_namespaces_value.t
+      Deployment_config_values_request_durable_object_namespaces_value.t option
       Cloudflare_runtime.String_map.t ->
-    ?env_vars:Env_vars_value.t Cloudflare_runtime.String_map.t ->
+    ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
     ?fail_open:bool ->
     ?hyperdrive_bindings:
-      Deployment_config_values_request_hyperdrive_bindings_value.t
+      Deployment_config_values_request_hyperdrive_bindings_value.t option
       Cloudflare_runtime.String_map.t ->
     ?kv_namespaces:
-      Deployment_config_values_request_kv_namespaces_value.t
+      Deployment_config_values_request_kv_namespaces_value.t option
       Cloudflare_runtime.String_map.t ->
     ?limits:Deployment_config_values_limits.t ->
     ?mtls_certificates:
-      Deployment_config_values_request_mtls_certificates_value.t
+      Deployment_config_values_request_mtls_certificates_value.t option
       Cloudflare_runtime.String_map.t ->
     ?placement:Deployment_config_values_placement.t ->
     ?queue_producers:
-      Deployment_config_values_request_queue_producers_value.t
+      Deployment_config_values_request_queue_producers_value.t option
       Cloudflare_runtime.String_map.t ->
     ?r2_buckets:
-      Deployment_config_values_request_r2_buckets_value.t
+      Deployment_config_values_request_r2_buckets_value.t option
       Cloudflare_runtime.String_map.t ->
     ?services:
-      Deployment_config_values_request_services_value.t
+      Deployment_config_values_request_services_value.t option
       Cloudflare_runtime.String_map.t ->
     ?usage_model:Deployment_config_values_request_usage_model.t ->
     ?vectorize_bindings:
-      Deployment_config_values_request_vectorize_bindings_value.t
+      Deployment_config_values_request_vectorize_bindings_value.t option
       Cloudflare_runtime.String_map.t ->
     ?wrangler_config_hash:string ->
     unit ->

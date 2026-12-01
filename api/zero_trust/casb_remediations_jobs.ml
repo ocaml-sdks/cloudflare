@@ -716,7 +716,8 @@ let list ~account_id ?cursor ?page ?per_page ?search ?min_updated_at
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }

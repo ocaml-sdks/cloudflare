@@ -153,6 +153,35 @@ enforces it.
    runners to their own repository and opam packages. This project then
    depends on them.
 
+## Third API: GitHub (2026-12-01)
+
+GitHub's specification (github/rest-api-description, OpenAPI 3.1,
+`descriptions-next/api.github.com/api.github.com.2026-03-10.json`, MIT; not
+committed, 14 MB) generates with the default profile:
+- 1,287 of 1,288 operations, in 46 groups (tags); the one skipped is a GET
+  declaring a request body without a schema;
+- it compiles from a separate project, against the installed library
+  names;
+- names match Octokit's (`repos.list_for_org`, `pulls.list`);
+- 139 lists use `Link` pagination (126 by page number, 13 by cursor).
+  Listing `ocaml/ocaml`'s issues anonymously, two per page, followed
+  `page=2` and `page=3` live.
+
+Not handled yet: the 74 operations with a `Link` header whose list is
+inside an object (`{total_count, workflow_runs: [...]}`).
+
+The review of steps 1–3 (2026-12-01) found the following, all fixed with
+tests (`gen/test/spec31.json`, `test/test_client.ml`):
+- name collisions told apart by position;
+- `null` lost in list items and map values;
+- backward paging;
+- integer cursors;
+- the 3.1 rewriting touching data and missing some null forms;
+- the driver's library names;
+- event-stream edge cases;
+- more error body forms;
+- duplicated credential headers.
+
 ## Open questions
 
 - Names: decided (2026-12-01), `openapi-gen` (free in opam-repository;

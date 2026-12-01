@@ -498,7 +498,7 @@ module Deployment = struct
     build_config : Build_config.t;
     created_on : string;
     deployment_trigger : Deployment_deployment_trigger.t;
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
     environment : Deployment_environment.t;
     id : string;
     is_skipped : bool;
@@ -568,7 +568,8 @@ module Deployment = struct
     |> Jsont.Object.mem "deployment_trigger" Deployment_deployment_trigger.jsont
          ~enc:(fun (r : t) -> r.deployment_trigger)
     |> Jsont.Object.mem "env_vars"
-         (Jsont.option (Jsont.Object.as_string_map Env_vars_value.jsont))
+         (Jsont.option
+            (Jsont.Object.as_string_map (Jsont.option Env_vars_value.jsont)))
          ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.env_vars)
     |> Jsont.Object.mem "environment" Deployment_environment.jsont
@@ -764,7 +765,8 @@ let list ~account_id ~project_name ?env ?page ?per_page () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }

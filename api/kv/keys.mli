@@ -178,7 +178,7 @@ end
 module Bulk_get_result_with_metadata : sig
   type t = {
     values :
-      Bulk_get_result_with_metadata_values_value.t
+      Bulk_get_result_with_metadata_values_value.t option
       Cloudflare_runtime.String_map.t
       option;
         (** Requested keys are paired with their values and metadata in an object. *)
@@ -189,7 +189,7 @@ module Bulk_get_result_with_metadata : sig
 
   val make :
     ?values:
-      Bulk_get_result_with_metadata_values_value.t
+      Bulk_get_result_with_metadata_values_value.t option
       Cloudflare_runtime.String_map.t ->
     unit ->
     t

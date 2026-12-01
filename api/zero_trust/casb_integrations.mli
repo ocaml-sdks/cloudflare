@@ -72,7 +72,7 @@ end
 (** Serializer for v2 integration list responses. *)
 module Integration_v2_list_item : sig
   type t = {
-    application : string Cloudflare_runtime.String_map.t;
+    application : string option Cloudflare_runtime.String_map.t;
     auth_method : Integration_v2_list_item_auth_method.t option;
         (** The integration's authentication method. *)
     config : Integration_config.t;
@@ -90,7 +90,7 @@ module Integration_v2_list_item : sig
   (** JSON codec. *)
 
   val make :
-    ?application:string Cloudflare_runtime.String_map.t ->
+    ?application:string option Cloudflare_runtime.String_map.t ->
     ?auth_method:Integration_v2_list_item_auth_method.t ->
     config:Integration_config.t ->
     ?created:string ->
@@ -297,7 +297,7 @@ end
 (** Serializer for v2 integration detail response with use cases. *)
 module Integration_v2_detail : sig
   type t = {
-    application : string Cloudflare_runtime.String_map.t;
+    application : string option Cloudflare_runtime.String_map.t;
     auth_method : string Cloudflare_runtime.String_map.t option;
         (** The integration's authentication method. *)
     authorization_link : Integration_v2_detail_authorization_link.t option;
@@ -323,7 +323,7 @@ module Integration_v2_detail : sig
   (** JSON codec. *)
 
   val make :
-    ?application:string Cloudflare_runtime.String_map.t ->
+    ?application:string option Cloudflare_runtime.String_map.t ->
     ?auth_method:string Cloudflare_runtime.String_map.t ->
     ?authorization_link:Integration_v2_detail_authorization_link.t ->
     config:Integration_config.t ->

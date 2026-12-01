@@ -675,7 +675,7 @@ end
 
 module Rules_search_response_interpreted = struct
   type t = {
-    filters : Jsont.json Cloudflare_runtime.String_map.t option;
+    filters : Jsont.json option Cloudflare_runtime.String_map.t option;
     retrieval_type : string;
   }
 
@@ -683,7 +683,7 @@ module Rules_search_response_interpreted = struct
     Jsont.Object.map ~kind:"Rules_search_response_interpreted"
       (fun filters retrieval_type -> { filters; retrieval_type })
     |> Jsont.Object.mem "filters"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+         (Jsont.option (Jsont.Object.as_string_map (Jsont.option Jsont.json)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "retrieval_type"

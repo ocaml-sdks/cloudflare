@@ -538,7 +538,8 @@ let list ~zone_id ?per_page ?page ?token_configuration ?action ?enabled ?id
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }
@@ -575,7 +576,8 @@ let bulk_create ~zone_id ~body () =
          (Jsont.list Create_single_rule_request.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -596,7 +598,8 @@ let bulk_edit ~zone_id ~body () =
       (Cloudflare_runtime.Json_body (Jsont.list Bulk_edit_body_item.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

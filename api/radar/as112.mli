@@ -543,7 +543,7 @@ val summary :
   ?date_end:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Summary_query_type_item.t list ->
+  ?query_type:Summary_query_type_item.t option list ->
   ?protocol:Summary_protocol_item.t list ->
   ?response_code:Summary_response_code_item.t list ->
   ?limit_per_group:int ->
@@ -609,7 +609,7 @@ val timeseries :
   ?date_end:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Summary_query_type_item.t list ->
+  ?query_type:Summary_query_type_item.t option list ->
   ?protocol:Summary_protocol_item.t list ->
   ?response_code:Summary_response_code_item.t list ->
   ?format:Summary_format.t ->
@@ -656,7 +656,7 @@ val timeseries_groups :
   ?date_end:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Summary_query_type_item.t list ->
+  ?query_type:Summary_query_type_item.t option list ->
   ?protocol:Summary_protocol_item.t list ->
   ?response_code:Summary_response_code_item.t list ->
   ?limit_per_group:int ->

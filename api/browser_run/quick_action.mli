@@ -350,8 +350,10 @@ end
 
 (** Data extracted from the page HTML by the requested prompt. *)
 module Snapshot_result_json : sig
-  type t = Jsont.json
-  (** Not typed by these bindings: one of [array], [object]. *)
+  type t =
+    | Json of Jsont.json
+    | List of Jsont.json option list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -505,7 +507,7 @@ val json :
   ?browser:string ->
   body:Json_body.t ->
   unit ->
-  Jsont.json Cloudflare_runtime.String_map.t Cloudflare_runtime.op
+  Jsont.json option Cloudflare_runtime.String_map.t Cloudflare_runtime.op
 (** Get json.
 
 Gets json from a webpage from a provided URL or HTML. Pass [prompt] or [schema] in the body. Control page loading with [gotoOptions] and [waitFor*] options.

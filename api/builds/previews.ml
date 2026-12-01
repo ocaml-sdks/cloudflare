@@ -199,7 +199,7 @@ module Update_worker_build_settings_input = struct
     build_token_uuid : string option;
     deploy_command : string option;
     environment_variables :
-      Update_worker_build_settings_input_environment_variables_value.t
+      Update_worker_build_settings_input_environment_variables_value.t option
       Cloudflare_runtime.String_map.t
       option;
     path_excludes : string list option;
@@ -244,8 +244,9 @@ module Update_worker_build_settings_input = struct
     |> Jsont.Object.mem "environment_variables"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Update_worker_build_settings_input_environment_variables_value
-               .jsont))
+               (Jsont.option
+                  Update_worker_build_settings_input_environment_variables_value
+                  .jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.environment_variables)
     |> Jsont.Object.mem "path_excludes"
@@ -1007,7 +1008,8 @@ let list ~account_id ~script_tag ?page ?per_page () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }
@@ -1072,7 +1074,8 @@ let list_builds ~account_id ~script_tag ~preview_id ?page ?per_page () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }

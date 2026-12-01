@@ -44,7 +44,17 @@ First release.
   `Openapi_runtime.Sse` parses server-sent events (Workers AI's streams
   use it). Decoding errors of responses are one line.
 - The generator handles plain OpenAPI specifications (3.0 and 3.1) through
-  profiles; tried on Anthropic's (`gen/test/anthropic`).
+  profiles; tried on Anthropic's (`gen/test/anthropic`) and GitHub's (all
+  1,287 operations generate and compile; `Link` pagination checked live).
+- List items and map values that may be `null` are `option`s (86 places
+  in the Cloudflare API, e.g. `string option list`).
+- Pages: backward paging (`paging.backward`), integer cursors, and lists
+  paginated by the `Link` header (`Link_page`). Code building `paging`
+  records field by field needs `backward`; code matching every kind of
+  response needs `Link_page`.
+- Errors decode more bodies (`{"success": false, "error": "..."}`,
+  FastAPI's `{"detail": ...}`). Credential headers (`Headers`) replace the
+  default ones instead of being sent twice.
 - The KV and Queues instances (binding and REST) have JSON helpers
   directly: `get_json`, `put_json`, `fold_keys`, `send_json`,
   `send_batch_json` (`Cloudflare_kv.Ext`, `Cloudflare_queues.Producer_ext`),

@@ -669,7 +669,8 @@ let list ~zone_id ~schema_id ?feature ?host ?method_ ?endpoint ?page ?per_page
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }

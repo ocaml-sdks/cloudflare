@@ -509,7 +509,8 @@ let list ~account_id ?filter ?limit ?offset ?cursor ?order_by ?search ?lookup
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.Some "offset";
       }
@@ -554,7 +555,8 @@ let lookup ~account_id ?filter ?limit ?fields ~body () =
       (Cloudflare_runtime.Json_body (Lookup_applications_request.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

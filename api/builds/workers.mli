@@ -476,7 +476,7 @@ Example: [npm run build]. *)
 
 Example: [npx wrangler deploy]. *)
     environment_variables :
-      Update_worker_build_settings_input_environment_variables_value.t
+      Update_worker_build_settings_input_environment_variables_value.t option
       Cloudflare_runtime.String_map.t
       option;
         (** Environment variable updates. Set the variable entry to null to delete it. *)
@@ -501,7 +501,7 @@ Example: [/]. *)
     ?build_token_uuid:string ->
     ?deploy_command:string ->
     ?environment_variables:
-      Update_worker_build_settings_input_environment_variables_value.t
+      Update_worker_build_settings_input_environment_variables_value.t option
       Cloudflare_runtime.String_map.t ->
     ?path_excludes:string list ->
     ?path_includes:string list ->

@@ -668,7 +668,7 @@ val summary :
   ?cache_hit:bool list ->
   ?nodata:bool list ->
   ?protocol:Summary_protocol_item.t list ->
-  ?query_type:Summary_query_type_item.t list ->
+  ?query_type:Summary_query_type_item.t option list ->
   ?response_code:Summary_response_code_item.t list ->
   ?response_ttl:Summary_response_ttl_item.t list ->
   ?dnssec:Summary_dnssec_item.t list ->
@@ -775,7 +775,7 @@ val timeseries :
   ?cache_hit:bool list ->
   ?nodata:bool list ->
   ?protocol:Summary_protocol_item.t list ->
-  ?query_type:Summary_query_type_item.t list ->
+  ?query_type:Summary_query_type_item.t option list ->
   ?response_code:Summary_response_code_item.t list ->
   ?response_ttl:Summary_response_ttl_item.t list ->
   ?dnssec:Summary_dnssec_item.t list ->
@@ -855,7 +855,7 @@ val timeseries_groups :
   ?cache_hit:bool list ->
   ?nodata:bool list ->
   ?protocol:Summary_protocol_item.t list ->
-  ?query_type:Summary_query_type_item.t list ->
+  ?query_type:Summary_query_type_item.t option list ->
   ?response_code:Summary_response_code_item.t list ->
   ?response_ttl:Summary_response_ttl_item.t list ->
   ?dnssec:Summary_dnssec_item.t list ->

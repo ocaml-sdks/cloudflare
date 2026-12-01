@@ -18,7 +18,7 @@ val get :
   ?format:string ->
   target:string ->
   unit ->
-  Jsont.json Cloudflare_runtime.String_map.t Cloudflare_runtime.op
+  Jsont.json option Cloudflare_runtime.String_map.t Cloudflare_runtime.op
 (** Get network recording data.
 
 Returns network recording events for the requested target ID. Use ?format=har for a HAR JSON document.

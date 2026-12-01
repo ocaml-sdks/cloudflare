@@ -132,7 +132,7 @@ end
 (** JSON Merge Patch (RFC 7396) request body for bulk secret changes. *)
 module Secret_patch_request : sig
   type t = {
-    secrets : Secret.t Cloudflare_runtime.String_map.t option;
+    secrets : Secret.t option Cloudflare_runtime.String_map.t option;
         (** Map of secret names to secret values:
 
 {ul
@@ -147,7 +147,7 @@ module Secret_patch_request : sig
   (** JSON codec. *)
 
   val make :
-    ?secrets:Secret.t Cloudflare_runtime.String_map.t ->
+    ?secrets:Secret.t option Cloudflare_runtime.String_map.t ->
     ?version_tags:Jsont.json ->
     unit ->
     t

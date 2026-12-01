@@ -1014,7 +1014,8 @@ let list ~account_id ~workflow_name ?page ?per_page ?cursor ?direction ?status
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.Some "cursor";
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "cursor";
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }

@@ -517,7 +517,7 @@ module Project_canonical_deployment = struct
     build_config : Build_config.t;
     created_on : string;
     deployment_trigger : Project_canonical_deployment_deployment_trigger.t;
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
     environment : Project_canonical_deployment_environment.t;
     id : string;
     is_skipped : bool;
@@ -588,7 +588,8 @@ module Project_canonical_deployment = struct
          Project_canonical_deployment_deployment_trigger.jsont
          ~enc:(fun (r : t) -> r.deployment_trigger)
     |> Jsont.Object.mem "env_vars"
-         (Jsont.option (Jsont.Object.as_string_map Env_vars_value.jsont))
+         (Jsont.option
+            (Jsont.Object.as_string_map (Jsont.option Env_vars_value.jsont)))
          ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.env_vars)
     |> Jsont.Object.mem "environment"
@@ -876,7 +877,7 @@ module Deployment_config_values = struct
       Deployment_config_values_analytics_engine_datasets_value.t
       Cloudflare_runtime.String_map.t
       option;
-    browsers : Jsont.json Cloudflare_runtime.String_map.t option;
+    browsers : Jsont.json option Cloudflare_runtime.String_map.t option;
     build_image_major_version : int;
     compatibility_date : string;
     compatibility_flags : string list;
@@ -888,7 +889,7 @@ module Deployment_config_values = struct
       Deployment_config_values_durable_object_namespaces_value.t
       Cloudflare_runtime.String_map.t
       option;
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
     fail_open : bool;
     hyperdrive_bindings :
       Deployment_config_values_hyperdrive_bindings_value.t
@@ -989,7 +990,7 @@ module Deployment_config_values = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.analytics_engine_datasets)
     |> Jsont.Object.mem "browsers"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+         (Jsont.option (Jsont.Object.as_string_map (Jsont.option Jsont.json)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.browsers)
     |> Jsont.Object.mem "build_image_major_version"
@@ -1015,7 +1016,8 @@ module Deployment_config_values = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.durable_object_namespaces)
     |> Jsont.Object.mem "env_vars"
-         (Jsont.option (Jsont.Object.as_string_map Env_vars_value.jsont))
+         (Jsont.option
+            (Jsont.Object.as_string_map (Jsont.option Env_vars_value.jsont)))
          ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.env_vars)
     |> Jsont.Object.mem "fail_open"
@@ -1135,7 +1137,7 @@ module Project_latest_deployment = struct
     build_config : Build_config.t;
     created_on : string;
     deployment_trigger : Project_canonical_deployment_deployment_trigger.t;
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
     environment : Project_canonical_deployment_environment.t;
     id : string;
     is_skipped : bool;
@@ -1206,7 +1208,8 @@ module Project_latest_deployment = struct
          Project_canonical_deployment_deployment_trigger.jsont
          ~enc:(fun (r : t) -> r.deployment_trigger)
     |> Jsont.Object.mem "env_vars"
-         (Jsont.option (Jsont.Object.as_string_map Env_vars_value.jsont))
+         (Jsont.option
+            (Jsont.Object.as_string_map (Jsont.option Env_vars_value.jsont)))
          ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.env_vars)
     |> Jsont.Object.mem "environment"
@@ -1664,57 +1667,57 @@ end
 module Deployment_config_values_request = struct
   type t = {
     ai_bindings :
-      Deployment_config_values_request_ai_bindings_value.t
+      Deployment_config_values_request_ai_bindings_value.t option
       Cloudflare_runtime.String_map.t
       option;
     always_use_latest_compatibility_date : bool option;
     analytics_engine_datasets :
-      Deployment_config_values_request_analytics_engine_datasets_value.t
+      Deployment_config_values_request_analytics_engine_datasets_value.t option
       Cloudflare_runtime.String_map.t
       option;
-    browsers : Jsont.json Cloudflare_runtime.String_map.t option;
+    browsers : Jsont.json option Cloudflare_runtime.String_map.t option;
     build_image_major_version : int option;
     compatibility_date : string option;
     compatibility_flags : string list option;
     d1_databases :
-      Deployment_config_values_request_d1_databases_value.t
+      Deployment_config_values_request_d1_databases_value.t option
       Cloudflare_runtime.String_map.t
       option;
     durable_object_namespaces :
-      Deployment_config_values_request_durable_object_namespaces_value.t
+      Deployment_config_values_request_durable_object_namespaces_value.t option
       Cloudflare_runtime.String_map.t
       option;
-    env_vars : Env_vars_value.t Cloudflare_runtime.String_map.t option;
+    env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
     fail_open : bool option;
     hyperdrive_bindings :
-      Deployment_config_values_request_hyperdrive_bindings_value.t
+      Deployment_config_values_request_hyperdrive_bindings_value.t option
       Cloudflare_runtime.String_map.t
       option;
     kv_namespaces :
-      Deployment_config_values_request_kv_namespaces_value.t
+      Deployment_config_values_request_kv_namespaces_value.t option
       Cloudflare_runtime.String_map.t
       option;
     limits : Deployment_config_values_limits.t option;
     mtls_certificates :
-      Deployment_config_values_request_mtls_certificates_value.t
+      Deployment_config_values_request_mtls_certificates_value.t option
       Cloudflare_runtime.String_map.t
       option;
     placement : Deployment_config_values_placement.t option;
     queue_producers :
-      Deployment_config_values_request_queue_producers_value.t
+      Deployment_config_values_request_queue_producers_value.t option
       Cloudflare_runtime.String_map.t
       option;
     r2_buckets :
-      Deployment_config_values_request_r2_buckets_value.t
+      Deployment_config_values_request_r2_buckets_value.t option
       Cloudflare_runtime.String_map.t
       option;
     services :
-      Deployment_config_values_request_services_value.t
+      Deployment_config_values_request_services_value.t option
       Cloudflare_runtime.String_map.t
       option;
     usage_model : Deployment_config_values_request_usage_model.t option;
     vectorize_bindings :
-      Deployment_config_values_request_vectorize_bindings_value.t
+      Deployment_config_values_request_vectorize_bindings_value.t option
       Cloudflare_runtime.String_map.t
       option;
     wrangler_config_hash : string option;
@@ -1773,7 +1776,8 @@ module Deployment_config_values_request = struct
     |> Jsont.Object.mem "ai_bindings"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Deployment_config_values_request_ai_bindings_value.jsont))
+               (Jsont.option
+                  Deployment_config_values_request_ai_bindings_value.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_bindings)
     |> Jsont.Object.mem "always_use_latest_compatibility_date"
@@ -1783,12 +1787,13 @@ module Deployment_config_values_request = struct
     |> Jsont.Object.mem "analytics_engine_datasets"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Deployment_config_values_request_analytics_engine_datasets_value
-               .jsont))
+               (Jsont.option
+                  Deployment_config_values_request_analytics_engine_datasets_value
+                  .jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.analytics_engine_datasets)
     |> Jsont.Object.mem "browsers"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+         (Jsont.option (Jsont.Object.as_string_map (Jsont.option Jsont.json)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.browsers)
     |> Jsont.Object.mem "build_image_major_version" (Jsont.option Jsont.int)
@@ -1804,18 +1809,21 @@ module Deployment_config_values_request = struct
     |> Jsont.Object.mem "d1_databases"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Deployment_config_values_request_d1_databases_value.jsont))
+               (Jsont.option
+                  Deployment_config_values_request_d1_databases_value.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.d1_databases)
     |> Jsont.Object.mem "durable_object_namespaces"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Deployment_config_values_request_durable_object_namespaces_value
-               .jsont))
+               (Jsont.option
+                  Deployment_config_values_request_durable_object_namespaces_value
+                  .jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.durable_object_namespaces)
     |> Jsont.Object.mem "env_vars"
-         (Jsont.option (Jsont.Object.as_string_map Env_vars_value.jsont))
+         (Jsont.option
+            (Jsont.Object.as_string_map (Jsont.option Env_vars_value.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.env_vars)
     |> Jsont.Object.mem "fail_open" (Jsont.option Jsont.bool)
@@ -1824,13 +1832,16 @@ module Deployment_config_values_request = struct
     |> Jsont.Object.mem "hyperdrive_bindings"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Deployment_config_values_request_hyperdrive_bindings_value.jsont))
+               (Jsont.option
+                  Deployment_config_values_request_hyperdrive_bindings_value
+                  .jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hyperdrive_bindings)
     |> Jsont.Object.mem "kv_namespaces"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Deployment_config_values_request_kv_namespaces_value.jsont))
+               (Jsont.option
+                  Deployment_config_values_request_kv_namespaces_value.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.kv_namespaces)
     |> Jsont.Object.mem "limits"
@@ -1840,7 +1851,8 @@ module Deployment_config_values_request = struct
     |> Jsont.Object.mem "mtls_certificates"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Deployment_config_values_request_mtls_certificates_value.jsont))
+               (Jsont.option
+                  Deployment_config_values_request_mtls_certificates_value.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mtls_certificates)
     |> Jsont.Object.mem "placement"
@@ -1850,19 +1862,22 @@ module Deployment_config_values_request = struct
     |> Jsont.Object.mem "queue_producers"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Deployment_config_values_request_queue_producers_value.jsont))
+               (Jsont.option
+                  Deployment_config_values_request_queue_producers_value.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.queue_producers)
     |> Jsont.Object.mem "r2_buckets"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Deployment_config_values_request_r2_buckets_value.jsont))
+               (Jsont.option
+                  Deployment_config_values_request_r2_buckets_value.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.r2_buckets)
     |> Jsont.Object.mem "services"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Deployment_config_values_request_services_value.jsont))
+               (Jsont.option
+                  Deployment_config_values_request_services_value.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.services)
     |> Jsont.Object.mem "usage_model"
@@ -1872,7 +1887,9 @@ module Deployment_config_values_request = struct
     |> Jsont.Object.mem "vectorize_bindings"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Deployment_config_values_request_vectorize_bindings_value.jsont))
+               (Jsont.option
+                  Deployment_config_values_request_vectorize_bindings_value
+                  .jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vectorize_bindings)
     |> Jsont.Object.mem "wrangler_config_hash" (Jsont.option Jsont.string)
@@ -2179,7 +2196,8 @@ let list ~account_id ?page ?per_page () =
          ])
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }

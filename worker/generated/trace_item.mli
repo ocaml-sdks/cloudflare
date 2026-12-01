@@ -222,7 +222,7 @@ module Trace_log : sig
     timestamp : float;
     level : string;
     message : Jsont.json;
-    error_info : Trace_log_error_info.t list option;
+    error_info : Trace_log_error_info.t option list option;
   }
 
   val jsont : t Jsont.t
@@ -232,7 +232,7 @@ module Trace_log : sig
     timestamp:float ->
     level:string ->
     message:Jsont.json ->
-    ?error_info:Trace_log_error_info.t list ->
+    ?error_info:Trace_log_error_info.t option list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

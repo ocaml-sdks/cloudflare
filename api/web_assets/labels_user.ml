@@ -185,7 +185,8 @@ let bulk_create ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Jsont.list Label_request.jsont, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }
@@ -205,7 +206,8 @@ let bulk_delete ~zone_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Jsont.list Jsont.string, body))
     ~paging:
       {
-        Cloudflare_runtime.cursor_param = Stdlib.Option.None;
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
         page_param = Stdlib.Option.None;
         offset_param = Stdlib.Option.None;
       }

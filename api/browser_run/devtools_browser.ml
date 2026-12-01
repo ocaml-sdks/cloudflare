@@ -89,12 +89,12 @@ end
 
 module Protocol_response_domains_item = struct
   type t = {
-    commands : Jsont.json Cloudflare_runtime.String_map.t list option;
+    commands : Jsont.json option Cloudflare_runtime.String_map.t list option;
     dependencies : string list option;
     domain : string;
-    events : Jsont.json Cloudflare_runtime.String_map.t list option;
+    events : Jsont.json option Cloudflare_runtime.String_map.t list option;
     experimental : bool option;
-    types : Jsont.json Cloudflare_runtime.String_map.t list option;
+    types : Jsont.json option Cloudflare_runtime.String_map.t list option;
   }
 
   let jsont =
@@ -102,7 +102,8 @@ module Protocol_response_domains_item = struct
       (fun commands dependencies domain events experimental types ->
         { commands; dependencies; domain; events; experimental; types })
     |> Jsont.Object.mem "commands"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+         (Jsont.option
+            (Jsont.list (Jsont.Object.as_string_map (Jsont.option Jsont.json))))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.commands)
     |> Jsont.Object.mem "dependencies"
@@ -112,14 +113,16 @@ module Protocol_response_domains_item = struct
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "events"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+         (Jsont.option
+            (Jsont.list (Jsont.Object.as_string_map (Jsont.option Jsont.json))))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.events)
     |> Jsont.Object.mem "experimental" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.experimental)
     |> Jsont.Object.mem "types"
-         (Jsont.option (Jsont.list (Jsont.Object.as_string_map Jsont.json)))
+         (Jsont.option
+            (Jsont.list (Jsont.Object.as_string_map (Jsont.option Jsont.json))))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.types)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

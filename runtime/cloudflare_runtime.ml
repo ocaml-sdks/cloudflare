@@ -159,13 +159,15 @@ let to_http ?(base_url = base_url) ?user_agent ~auth (op : _ op) =
         ( Some (String.concat "&" (List.map (fun (k, v) -> query_encode k ^ "=" ^ query_encode v) fields)),
           [ ("Content-Type", "application/x-www-form-urlencoded") ] )
   in
-  (* An explicit header (e.g. a Content-Type parameter) replaces the
-     default one. *)
-  let lower = List.map (fun (k, _) -> String.lowercase_ascii k) op.headers in
-  let content_type = List.filter (fun (k, _) -> not (List.mem (String.lowercase_ascii k) lower)) content_type in
+  (* An operation's header (e.g. a Content-Type parameter) replaces the
+     credentials' and the default ones; a credentials' header (Headers)
+     replaces a default one. *)
+  let names l = List.map (fun (k, _) -> String.lowercase_ascii k) l in
+  let without l hs = List.filter (fun (k, _) -> not (List.mem (String.lowercase_ascii k) (names l))) hs in
+  let auth_headers = without op.headers auth_headers in
+  let content_type = without (op.headers @ auth_headers) content_type in
   let user_agent =
-    if List.mem "user-agent" lower then []
-    else
+    without (op.headers @ auth_headers)
       [ ("User-Agent", match user_agent with Some app -> app ^ " " ^ default_user_agent | None -> default_user_agent) ]
   in
   let headers = auth_headers @ content_type @ user_agent @ op.headers in
@@ -187,22 +189,74 @@ let error_body body =
 let unexpected ~status ~reason body = Unexpected { status; reason = plain reason; body = error_body body }
 
 (* The general forms of error bodies: {"error": {"type": T, "message": M}}
-   (Anthropic's, among others), {"error": M}, {"message": M}. *)
+   (Anthropic's, among others; a top-level "message" if the error object
+   has none), {"error": M}, {"message": M}, and FastAPI's {"detail": M}. *)
 let status_error ~status body =
   let mem k = function Jsont.Object (m, _) -> List.find_map (fun ((n, _), v) -> if n = k then Some v else None) m | _ -> None in
   let str = function Some (Jsont.String (s, _)) -> Some s | _ -> None in
   match Jsont_bytesrw.decode_string Jsont.json body with
   | Error _ -> None
   | Ok j -> (
+      let top = match str (mem "message" j) with Some m -> Some m | None -> str (mem "detail" j) in
       let found =
         match mem "error" j with
-        | Some (Jsont.Object _ as e) -> Option.map (fun m -> (str (mem "type" e), m)) (str (mem "message" e))
+        | Some (Jsont.Object _ as e) -> (
+            match (str (mem "message" e), top) with
+            | Some m, _ | None, Some m -> Some (str (mem "type" e), m)
+            | None, None -> None)
         | Some (Jsont.String (m, _)) -> Some (None, m)
-        | _ -> Option.map (fun m -> (None, m)) (str (mem "message" j))
+        | _ -> Option.map (fun m -> (None, m)) top
       in
       match found with
       | Some (kind, message) -> Some (Status { status; kind; message; body = error_body body })
       | None -> None)
+
+(* The value of [param] in the URL of a Link header's rel="next" entry:
+   <https://api.github.com/repos/o/r/issues?per_page=2&page=3>; rel="next". *)
+let link_cursor link param =
+  let pct s =
+    let b = Buffer.create (String.length s) in
+    let n = String.length s in
+    let rec go i =
+      if i < n then
+        if s.[i] = '%' && i + 2 < n then (
+          match int_of_string_opt ("0x" ^ String.sub s (i + 1) 2) with
+          | Some c -> Buffer.add_char b (Char.chr c); go (i + 3)
+          | None -> Buffer.add_char b s.[i]; go (i + 1))
+        else (
+          Buffer.add_char b (if s.[i] = '+' then ' ' else s.[i]);
+          go (i + 1))
+    in
+    go 0;
+    Buffer.contents b
+  in
+  let entries = String.split_on_char ',' link in
+  List.find_map
+    (fun e ->
+      match (String.index_opt e '<', String.index_opt e '>') with
+      | Some i, Some j when j > i ->
+          let url = String.sub e (i + 1) (j - i - 1) and attrs = String.sub e (j + 1) (String.length e - j - 1) in
+          let is_next =
+            List.exists
+              (fun a ->
+                match String.split_on_char '=' (String.trim a) with
+                | [ "rel"; v ] -> List.mem "next" (String.split_on_char ' ' (String.trim (String.map (function '"' -> ' ' | c -> c) v)))
+                | _ -> false)
+              (String.split_on_char ';' attrs)
+          in
+          if not is_next then None
+          else
+            Option.bind (String.index_opt url '?') (fun q ->
+                List.find_map
+                  (fun kv ->
+                    match String.index_opt kv '=' with
+                    | Some k when pct (String.sub kv 0 k) = param ->
+                        let v = pct (String.sub kv (k + 1) (String.length kv - k - 1)) in
+                        if v = "" then None else Some v
+                    | _ -> None)
+                  (String.split_on_char '&' (String.sub url (q + 1) (String.length url - q - 1))))
+      | _ -> None)
+    entries
 
 let of_http : type a. ?headers:(string * string) list -> a op -> status:int -> string -> (a, error) result =
  fun ?(headers = []) op ~status body ->
@@ -215,8 +269,27 @@ let of_http : type a. ?headers:(string * string) list -> a op -> status:int -> s
     | Text -> Ok body
     | Empty -> Ok ()
     | Raw -> Ok { status; headers = List.map (fun (k, v) -> (String.lowercase_ascii k, v)) headers; body }
+    | Link_page t -> (
+        match decode_json (Jsont.list t) body with
+        | Error reason -> Error (unexpected ~status ~reason body)
+        | Ok items ->
+            let link = List.find_map (fun (k, v) -> if String.lowercase_ascii k = "link" then Some v else None) headers in
+            let cursor =
+              match (link, op.paging.cursor_param) with
+              | Some link, Some param -> link_cursor link param
+              | _ -> None
+            in
+            let raw = Jsont.Json.object' (match link with Some l -> [ Jsont.Json.mem (Jsont.Json.name "link") (Jsont.Json.string l) ] | None -> []) in
+            Ok
+              {
+                items;
+                info =
+                  Some
+                    { page = None; per_page = None; count = Some (List.length items); total_count = None; total_pages = None; cursor; raw };
+              })
   else
     match decode_json failure_jsont body with
+    | Ok ([], []) when status_error ~status body <> None -> Error (Option.get (status_error ~status body))
     | Ok (errors, messages) -> Error (Api { status; errors; messages })
     | Error reason -> (
         match status_error ~status body with Some e -> Error e | None -> Error (unexpected ~status ~reason body))

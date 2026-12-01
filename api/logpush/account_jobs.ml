@@ -733,7 +733,7 @@ let list ~account_or_zone ~account_or_zone_id () =
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:[]
-            (Jsont.list Logpush_job.jsont)))
+            (Jsont.list (Jsont.option Logpush_job.jsont))))
     ()
 
 let create ~account_or_zone ~account_or_zone_id ~body () =
