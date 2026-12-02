@@ -36,8 +36,9 @@ let print_records ~zone_name =
   first page. `page.info.raw` keeps the whole `result_info`.
 - **Dates and times** are [Ptime](https://erratique.ch/software/ptime)
   values: `Ptime.t` for `date-time` members and parameters, `Ptime.date`
-  for `date` ones, read from RFC 3339 strings with any offset and written
-  in UTC (`Cloudflare_runtime.date_time_to_string`:
+  for `date` ones, read from RFC 3339 strings with any offset (or none,
+  read as UTC, as Pages' examples have them) and written in UTC
+  (`Cloudflare_runtime.date_time_to_string`:
   `2026-11-16T20:45:29.697332Z`). Such members are options, even required
   ones (`null`, absent or `""` is `None`; a malformed value fails
   decoding), except in form bodies.
