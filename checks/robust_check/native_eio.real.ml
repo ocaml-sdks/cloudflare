@@ -11,9 +11,10 @@ let services_summary ~base_url events =
     | R.Log.Response { status; _ } -> "response " ^ string_of_int status
     | R.Log.Retry _ -> "retry"
     | R.Log.Failure _ -> "failure"
+    | R.Log.Redirect _ -> "redirect"
   in
   let url = function
-    | R.Log.Request { url; _ } | R.Log.Response { url; _ } | R.Log.Retry { url; _ } | R.Log.Failure { url; _ } -> url
+    | R.Log.Request { url; _ } | R.Log.Response { url; _ } | R.Log.Retry { url; _ } | R.Log.Failure { url; _ } | R.Log.Redirect { url; _ } -> url
   in
   Printf.sprintf "services through a client: %s; all at base_url: %b"
     (String.concat ", " (List.map kind events))

@@ -31,6 +31,7 @@ let t : Profile.t =
     env = None;
     credentials = None;
     retry_rules = None;
+    pacing = None;
     docs =
       (fun o ->
         let token_groups = strings "x-api-token-group" o in

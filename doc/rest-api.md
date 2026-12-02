@@ -110,6 +110,11 @@ let print_records ~zone_name =
     is still retried.
   - No runner reuses connections: each request (each page of `all`)
     opens its own, TLS handshake included.
+  - Redirects are followed (301, 302, 307, 308; 303 as a `GET`), up to 5,
+    credentials kept only on the same origin, except for operations that
+    only redirect (whose response is `Raw`); `~follow_redirects` says
+    otherwise (see openapi-gen's `Openapi_runtime.Redirect`). Requests are
+    not paced (`Api.pacing` is `Pacing.none`).
   - `Cloudflare_runtime.Retry.make` builds a policy: number of retries,
     delays, and the longest delay waited for; which statuses are retried is
     the API's (`Api.retry_rules`).
@@ -184,7 +189,7 @@ let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
     secrets.
 - **Logging:** pass `~log` to a runner function or a client to receive
   every request, response (status, duration, and rate-limit headers and
-  request ids), retry and failure, as `Cloudflare_runtime.Log.event`s
+  request ids), redirect, retry and failure, as `Cloudflare_runtime.Log.event`s
   (request headers, and so credentials, are never included). `Cloudflare_runtime.Log.to_stderr` prints them.
   - Without `~log`, `CLOUDFLARE_LOG=debug` prints every event on stderr,
     and `CLOUDFLARE_LOG=info` only retries and failures.
