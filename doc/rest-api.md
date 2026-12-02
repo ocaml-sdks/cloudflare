@@ -39,8 +39,8 @@ let print_records ~zone_name =
   for `date` ones, read from RFC 3339 strings with any offset and written
   in UTC (`Cloudflare_runtime.date_time_to_string`:
   `2026-11-16T20:45:29.697332Z`). Such members are options, even required
-  ones (`null`, absent or `""` is `None`), except in request bodies when
-  the server does not set them.
+  ones (`null`, absent or `""` is `None`; a malformed value fails
+  decoding), except in form bodies.
 - **Request bodies** are records for JSON bodies, strings for raw ones,
   and records with one field per part for `multipart/form-data` (text,
   JSON, or a `Cloudflare_runtime.Multipart.file` for files). Uploading a

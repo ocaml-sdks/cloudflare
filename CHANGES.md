@@ -25,8 +25,7 @@ First release.
   parameters), RFC 3339 strings in JSON with any offset, encoded in UTC
   (`Cloudflare_runtime.date_time`, from openapi-runtime). Their members
   are options even when required (`null`, absent and `""` are `None`;
-  1,158 were plain strings), except in request bodies for members the
-  server does not set. Checked live on DNS records' `modified_on`.
+  1,187 were plain strings). Checked live on DNS records' `modified_on`.
 - Every record type has a `make` constructor (optional arguments for the
   members that may be absent; required members the server sets default to
   their zero value). Path parameters come first, in the order of the path.
