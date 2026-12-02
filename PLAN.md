@@ -6,21 +6,18 @@ runtime and the runners). Updated 2026-12-02.
 
 ## Now
 
-- [ ] **Push openapi-gen** (local commits, not pushed): 88e1c88 (Stripe's
-  shapes: deepObject parameters and form fields, last-item cursors, names
-  from the method and the path), 31171cd (fixes from the review). Their
-  `doc/generator.md` and `CHANGES.md` entries are still to write.
-- [ ] **Shared schemas** (openapi-gen). Each group's module has its own copy
-  of every schema it reaches: Stripe's 1,538 components become 76,084 type
-  modules (5,048 distinct), 4.2 million lines, 20 minutes and 3.5 GB to
-  compile. Generate the component schemas once, in units of about 100
-  (`Schemas_1`, ...; more costs quadratic typing time with OCaml 5.4), in
-  dependency order, recursive ones together; groups refer to them through
-  `Profile.external_schema` and keep aliases (`Github_api.Issues.Issue`);
-  the library's main module aliases every schema. Port the mechanism of the
-  gcloud branch (`gcloud-support`, `gen/src/main.ml` in ~/tmp/gcloud), with
-  the same hook, and tell the gcloud session. Cloudflare's output must not
-  change (cloudflare-gen does not use library mode).
+Done on 2026-12-02 and pushed (openapi-gen 0630c70; Cloudflare after it):
+Stripe's shapes and the review fixes, shared schemas (Stripe 4.2 million
+lines → 640,000, 46 → 3 CPU minutes), rate limits and retries, redirects
+and pacing, Stripe's error fields, dates as `Ptime` (`Profile.formats`),
+integers (`int64` lenient, `Uint32.t`, Stripe's `unix-time` as `Ptime.t`,
+`Profile.integer` and `--int64`), transport hardening (truncated bodies,
+redacted log URLs), and the gcloud SDK's features (per-operation base
+URLs, reserved paths, enum docs, custom responses, `x-zero-default`,
+`Emit.generate ?header`, string codecs for 64-bit integers and bytes,
+`Openapi_gen.Shared`). This repository's CI now pins openapi-gen to a
+commit: bump it in `.github/workflows/{ci,spec-update}.yml` with the code
+that needs it (a floating pin let an openapi-gen push break a run here).
 
 ## openapi-gen
 
@@ -57,27 +54,13 @@ runtime and the runners). Updated 2026-12-02.
 
 ### Dates and times
 
-Decided 2026-12-02 (Jérôme): `date-time` is `Ptime.t` and `date` is
-`Ptime.date` in openapi-gen's default profile, and in Cloudflare's too
-(before 0.1.0: a breaking change in `api/`), as in the gcloud SDK.
-
-- [ ] Port the gcloud branch's `formats` hook (`formats : typ:string ->
-  format:string -> scalar option`, `scalar = { ocaml; codec; to_text;
-  zero }`, `Prim (Scalar _)`), same names and meaning.
-- [ ] Codecs in openapi-runtime (a `ptime` dependency; gcloud will use
-  ours, it has none): decode RFC 3339 with any UTC offset and 0 to 9
-  fractional digits, precision kept; encode in UTC with `Z` and only the
-  fractional digits needed (at most 9); `date` likewise; text forms (the
-  scalar's `to_text`) for query, path and header parameters, the same
-  format as the JSON string; `zero = None` (timestamp members stay
-  options); named values gcloud can refer to (e.g. `Openapi_runtime.date_time`
-  and its text conversion; it maps Google's `google-datetime` to them).
-  Leniency: `""` is absent for optional fields; a malformed required value
-  fails decoding.
-- [ ] Cloudflare: check that its timestamps parse (the spec's examples, the
-  live checks), regenerate `api/`, update the examples and docs; CHANGES.
-- [ ] Round-trip tests compare instants, not text (`…23.5Z` re-encodes as
-  `…23.500000000Z`).
+- [x] `date-time` is `Ptime.t` and `date` is `Ptime.date` (decided
+  2026-12-02), in the default profile and Cloudflare's, through the gcloud
+  branch's `formats` hook; codecs in openapi-runtime (any offset, 0 to 9
+  fractional digits, a missing offset read as UTC; `""` absent; required
+  members are options). Cloudflare: 2,308 members and 625 parameters.
+  Pages' live timestamps carry `Z` (checked against real captures and the
+  Go SDK), whatever the spec's examples say.
 
 ### Rate limits and HTTP behaviour
 
@@ -108,7 +91,7 @@ redirects, pacing, Stripe's error fields.
   takes one (Stripe's `Idempotency-Key`, which its SDKs set on every POST).
 - [x] **409 is retried** (as in Cloudflare's SDKs); for GitHub (and Google)
   it is a conflict (a merge, an empty repository). Per API.
-- [ ] **No pacing**: GitHub wants serial requests (at most 100 concurrent
+- [x] **No pacing**: GitHub wants serial requests (at most 100 concurrent
   across REST and GraphQL, 900 points per minute for REST, 2,000 for
   GraphQL, 80 content-creating requests per minute) and at least 1 s
   between mutations. A per-client queue in the runners (they have `sleep`):
@@ -118,7 +101,7 @@ redirects, pacing, Stripe's error fields.
   (`x-ratelimit-*`, `retry-after`, `x-github-request-id`), and successful
   responses should be able to report them (a log event or a hook), since
   GitHub says to pace on `x-ratelimit-remaining`.
-- [ ] **Redirects are not followed** (backends use `followlocation false`
+- [x] **Redirects are not followed** (backends use `followlocation false`
   and `redirect: "manual"`): GitHub says to follow 301, 302 and 307 for any
   request (a renamed repository answers 301). Follow them, keeping
   credentials on the same host only; the operations that only redirect
@@ -152,15 +135,11 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
 
 ### Integers on js_of_ocaml and wasm_of_ocaml
 
-- [ ] `integer` is OCaml `int` (also `int32` and `uint32`), decoded with
-  `Jsont.int`: under js_of_ocaml values from 2^31 fail to decode, under
-  wasm_of_ocaml from 2^30 (31-bit ints), and one such member fails the
-  whole response. Examples: Google's 592 `uint32` members (AS numbers
-  around 4.2e9), Stripe's Unix timestamps (around 1.8e9, over 2^30), any
-  large count or size. Natively ints have 63 bits. To decide: map `uint32`
-  (and `int64`, and integers without a format?) to `Int64`/`float`, or make
-  the codec lenient on those targets; Cloudflare's Workers run under both.
-  (From the gcloud review; gcloud routes `uint32` to int64 on its side.)
+- [x] `int64` decodes leniently (number or decimal string), `uint32` is
+  `Openapi_runtime.Uint32.t` (a private `int64`), Stripe's `unix-time` is
+  `Ptime.t`; integers without a format follow `Profile.integer` (`int` by
+  default and for Cloudflare, `int64` for GitHub) or `openapi-gen --int64`.
+  `int32` and `int` are limited to 2^30 under wasm_of_ocaml (documented).
 
 ### Runtime and runners
 
@@ -188,6 +167,19 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
 - [ ] Retrying 409 by default (as Cloudflare's SDKs): Google uses 409 for
   conflicts (gcloud overrides it). Maybe per API.
 
+- [ ] From the gcloud SDK's port (2026-12-02): `Env_api` cannot customise
+  the User-Agent, retry rules or pacing; `Openapi_runtime` mixes what
+  generated code needs with what runners share (a front end including it
+  gets shadowed `Error`, `auth`; odoc cannot resolve them): split it;
+  `Retry.retryable rules status` and `Retry.failure` without `~now`;
+  `Emit`'s global refs (`rt`, `canonical`) as parameters; a `.ocamlformat`
+  so contributions can be formatted; `exchange`'s doc on idempotence
+  (resumable chunks); 403s classified as rate limits are wrong for Google
+  (per-API rules).
+- [ ] `path_reserved` keeps only `/` unencoded, while its doc cites RFC
+  6570's `{+name}` (which keeps all reserved characters): fix the doc or
+  the behaviour.
+
 ### Release
 
 - [ ] Prepare 0.1.0 (it does not wait for wasm_of_ocaml): version
@@ -197,17 +189,13 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
 
 ## Coordination with the gcloud branch
 
-The Google Cloud SDK (`~/tmp/gcloud`) depends on a worktree of this
-repository (`~/tmp/cloudflare-gcloud`, branch `gcloud-support`, based on
-a734d639, before the split): do not delete, rebase or move it. Its
-additions to the generator and runtime are to be rebased onto openapi-gen
-(tell that session before changing `Profile.t`, the normalise IR,
-`Emit.generate`, `Openapi_runtime.op`/`make`, `Retry.t`, `IO`/`RUNNER`):
-`op.base_url` (per-operation host), `path_reserved`, int64/uint64/base64
-codecs, `Retry.t.body_delay`, profile fields `base_url`, `reserved_paths`,
-`formats`, `external_schema`, `Prim (Scalar _)`, enum value docs,
-`Custom_response`, `Emit.generate ?header`, a `canonical` hook. Already
-told (2026-12-02) of the split and of the interface changes since.
+The Google Cloud SDK (`~/tmp/gcloud`) builds on openapi-gen: its port is on
+branch `gcloud-support` in `~/tmp/openapi-gen-gcloud` (its worktree; the
+old `~/tmp/cloudflare-gcloud` worktree and branch too: do not delete,
+rebase or move them). Its 8 general features were taken into openapi-gen
+main (df9a98b..7ba301f, 2026-12-02); it rebases onto 0630c70. Tell that
+session before changing `Profile.t`, the normalise IR, `Emit.generate`,
+`Openapi_runtime.op`/`make`, `Retry`, `API`, `IO`/`RUNNER`.
 
 ## This repository
 

@@ -19,8 +19,9 @@ jobs:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       # openapi-gen (the generator library, the runtime and the runners):
-      # not released yet.
-      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git
+      # not released yet. Pinned to a commit (bumped with the code that
+      # follows it), so that pushes to openapi-gen do not break this build.
+      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git#0630c7061c4ff12b7cdad5daabd89fc1c9f20bba
       - run: >
           opam install --deps-only --with-test ./cloudflare-api.opam
           ./cloudflare-api-lwt.opam ./cloudflare-api-eio.opam
@@ -91,8 +92,9 @@ jobs:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       # openapi-gen (the generator library, the runtime and the runners):
-      # not released yet.
-      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git
+      # not released yet. Pinned to a commit (bumped with the code that
+      # follows it), so that pushes to openapi-gen do not break this build.
+      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git#0630c7061c4ff12b7cdad5daabd89fc1c9f20bba
       - run: >
           opam install ./cloudflare-api.opam ./cloudflare-api-lwt.opam
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
@@ -115,8 +117,9 @@ jobs:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       # openapi-gen (the generator library, the runtime and the runners):
-      # not released yet.
-      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git
+      # not released yet. Pinned to a commit (bumped with the code that
+      # follows it), so that pushes to openapi-gen do not break this build.
+      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git#0630c7061c4ff12b7cdad5daabd89fc1c9f20bba
       - run: >
           opam install --deps-only ./cloudflare-api.opam ./cloudflare-api-lwt.opam
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
@@ -143,8 +146,9 @@ jobs:
           ocaml-compiler: "5.4"
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       # openapi-gen (the generator library, the runtime and the runners):
-      # not released yet.
-      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git
+      # not released yet. Pinned to a commit (bumped with the code that
+      # follows it), so that pushes to openapi-gen do not break this build.
+      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git#0630c7061c4ff12b7cdad5daabd89fc1c9f20bba
       - run: |
           for p in js_of_ocaml-compiler js_of_ocaml js_of_ocaml-ppx js_of_ocaml-lwt wasm_of_ocaml-compiler; do
             opam pin add -n "$p" "git+https://github.com/ocsigen/js_of_ocaml.git#master"

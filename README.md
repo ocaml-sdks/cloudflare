@@ -246,6 +246,9 @@ git clone https://github.com/vouillon/openapi-gen.git ../openapi-gen
 ln -s ../openapi-gen openapi-gen
 ```
 
+CI pins openapi-gen to a commit (in `.github/workflows/ci.yml` and
+`spec-update.yml`): bump it together with the code that needs it.
+
 ## Not done yet
 
 - **Live checks of some generated bindings:** Browser Rendering, AI
