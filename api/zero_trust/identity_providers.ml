@@ -100,7 +100,7 @@ end
 module Saml_certificate = struct
   type t = {
     is_current : bool;
-    not_after : Ptime.t;
+    not_after : Ptime.t option;
     public_certificate : string;
     uid : string;
   }
@@ -112,7 +112,9 @@ module Saml_certificate = struct
     |> Jsont.Object.mem "is_current"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.is_current)
-    |> Jsont.Object.mem "not_after" Openapi_runtime.date_time
+    |> Jsont.Object.mem "not_after"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.not_after)
     |> Jsont.Object.mem "public_certificate"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -121,17 +123,17 @@ module Saml_certificate = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~is_current ~not_after ~public_certificate ~uid () =
+  let make ~is_current ?not_after ~public_certificate ~uid () =
     { is_current; not_after; public_certificate; uid }
 end
 
 module Saml_certificate_set = struct
   type t = {
-    created_at : Ptime.t;
+    created_at : Ptime.t option;
     current_certificate : Saml_certificate.t option;
     previous_certificate : Jsont.json option option;
     uid : string;
-    updated_at : Ptime.t;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -144,7 +146,9 @@ module Saml_certificate_set = struct
           uid;
           updated_at;
         })
-    |> Jsont.Object.mem "created_at" Openapi_runtime.date_time
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "current_certificate"
          (Jsont.option Saml_certificate.jsont)
@@ -156,12 +160,14 @@ module Saml_certificate_set = struct
          ~enc:(fun (r : t) -> r.previous_certificate)
     |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updated_at" Openapi_runtime.date_time
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?current_certificate ?previous_certificate ~uid
-      ~updated_at () =
+  let make ?created_at ?current_certificate ?previous_certificate ~uid
+      ?updated_at () =
     { created_at; current_certificate; previous_certificate; uid; updated_at }
 end
 

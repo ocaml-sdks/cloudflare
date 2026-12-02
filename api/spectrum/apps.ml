@@ -280,9 +280,9 @@ end
 
 module App_config = struct
   type t = {
-    created_on : Ptime.t;
+    created_on : Ptime.t option;
     id : string;
-    modified_on : Ptime.t;
+    modified_on : Ptime.t option;
     argo_smart_routing : bool option;
     dns : Dns.t;
     edge_alpn_protocols : string list option;
@@ -345,11 +345,15 @@ module App_config = struct
           traffic_type;
           virtual_network_id;
         })
-    |> Jsont.Object.mem "created_on" Openapi_runtime.date_time
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" Openapi_runtime.date_time
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "argo_smart_routing" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -400,7 +404,7 @@ module App_config = struct
          ~enc:(fun (r : t) -> r.virtual_network_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_on ~id ~modified_on ?argo_smart_routing ~dns
+  let make ?created_on ~id ?modified_on ?argo_smart_routing ~dns
       ?edge_alpn_protocols ?edge_ips ?ip_firewall ?origin_direct ?origin_dns
       ?origin_port ?origin_worker_id ?origin_worker_name ?origin_worker_status
       ~protocol ?proxy_protocol ?tls ~traffic_type ?virtual_network_id () =
@@ -429,9 +433,9 @@ end
 
 module Paygo_app_config = struct
   type t = {
-    created_on : Ptime.t;
+    created_on : Ptime.t option;
     id : string;
-    modified_on : Ptime.t;
+    modified_on : Ptime.t option;
     dns : Dns.t;
     origin_direct : string list option;
     origin_worker_id : string option;
@@ -467,11 +471,15 @@ module Paygo_app_config = struct
           protocol;
           traffic_type;
         })
-    |> Jsont.Object.mem "created_on" Openapi_runtime.date_time
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" Openapi_runtime.date_time
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "dns" Dns.jsont ~enc:(fun (r : t) -> r.dns)
     |> Jsont.Object.mem "origin_direct"
@@ -495,7 +503,7 @@ module Paygo_app_config = struct
          ~enc:(fun (r : t) -> r.traffic_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_on ~id ~modified_on ~dns ?origin_direct ?origin_worker_id
+  let make ?created_on ~id ?modified_on ~dns ?origin_direct ?origin_worker_id
       ?origin_worker_name ?origin_worker_status ~protocol ?traffic_type () =
     {
       created_on;

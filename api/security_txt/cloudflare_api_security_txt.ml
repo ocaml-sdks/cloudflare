@@ -9,7 +9,7 @@ module Security_txt = struct
     contact : string list;
     enabled : bool option;
     encryption : string list option;
-    expires : Ptime.t;
+    expires : Ptime.t option;
     hiring : string list option;
     policy : string list option;
     preferred_languages : string option;
@@ -58,8 +58,10 @@ module Security_txt = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.encryption)
-    |> Jsont.Object.mem "expires" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.expires)
+    |> Jsont.Object.mem "expires"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires)
     |> Jsont.Object.mem "hiring"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -73,7 +75,7 @@ module Security_txt = struct
          ~enc:(fun (r : t) -> r.preferred_languages)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?acknowledgments ?canonical ~contact ?enabled ?encryption ~expires
+  let make ?acknowledgments ?canonical ~contact ?enabled ?encryption ?expires
       ?hiring ?policy ?preferred_languages () =
     {
       acknowledgments;

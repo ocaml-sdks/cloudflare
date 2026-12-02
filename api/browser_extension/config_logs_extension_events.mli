@@ -99,11 +99,11 @@ module Extension_events_search_request : sig
   type t = {
     fields : Extension_event_field.t list option;
     filters : Extension_event_filter.t list option;
-    from : Ptime.t;
+    from : Ptime.t option;
     include_total : bool option;
     limit : int option;
     page : int option;
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -112,11 +112,11 @@ module Extension_events_search_request : sig
   val make :
     ?fields:Extension_event_field.t list ->
     ?filters:Extension_event_filter.t list ->
-    from:Ptime.t ->
+    ?from:Ptime.t ->
     ?include_total:bool ->
     ?limit:int ->
     ?page:int ->
-    to_:Ptime.t ->
+    ?to_:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -184,7 +184,7 @@ end
 module Extension_events_timeseries_request : sig
   type t = {
     filters : Extension_event_filter.t list option;
-    from : Ptime.t;  (** Start of the query range (inclusive). *)
+    from : Ptime.t option;  (** Start of the query range (inclusive). *)
     group_by : Extension_events_timeseries_request_group_by_item.t list option;
         (** Fields to group each bucket by. Each requested field is returned on every slot. An empty array returns one total per bucket. *)
     resolution : string option;
@@ -192,7 +192,7 @@ module Extension_events_timeseries_request : sig
 
 Example: [1 hours]. *)
     stats : string list option;
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
         (** End of the query range (exclusive). The range must not exceed 30 days. *)
   }
 
@@ -201,11 +201,11 @@ Example: [1 hours]. *)
 
   val make :
     ?filters:Extension_event_filter.t list ->
-    from:Ptime.t ->
+    ?from:Ptime.t ->
     ?group_by:Extension_events_timeseries_request_group_by_item.t list ->
     ?resolution:string ->
     ?stats:string list ->
-    to_:Ptime.t ->
+    ?to_:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -605,7 +605,7 @@ module Create_body : sig
     attacker_country : string option;  (** Example: [CN]. *)
     category : string;  (** Example: [Domain Resolution]. *)
     dataset_id : string option;  (** Example: [durableObjectName]. *)
-    date : Ptime.t;  (** Example: [2022-04-01T00:00:00Z]. *)
+    date : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     event : string;
         (** Example: [An attacker registered the domain domain.com]. *)
     indicator : string option;  (** Example: [domain.com]. *)
@@ -632,7 +632,7 @@ module Create_body : sig
     ?attacker_country:string ->
     category:string ->
     ?dataset_id:string ->
-    date:Ptime.t ->
+    ?date:Ptime.t ->
     event:string ->
     ?indicator:string ->
     ?indicator_type:string ->
@@ -733,7 +733,7 @@ module Bulk_create_body_data_item : sig
     attacker_country : string option;  (** Example: [CN]. *)
     category : string;  (** Example: [Domain Resolution]. *)
     dataset_id : string option;  (** Example: [durableObjectName]. *)
-    date : Ptime.t;  (** Example: [2022-04-01T00:00:00Z]. *)
+    date : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     event : string;
         (** Example: [An attacker registered the domain domain.com]. *)
     indicator : string option;  (** Example: [domain.com]. *)
@@ -758,7 +758,7 @@ module Bulk_create_body_data_item : sig
     ?attacker_country:string ->
     category:string ->
     ?dataset_id:string ->
-    date:Ptime.t ->
+    ?date:Ptime.t ->
     event:string ->
     ?indicator:string ->
     ?indicator_type:string ->

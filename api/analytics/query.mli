@@ -53,7 +53,7 @@ module Query_summary : sig
         (** Filters to apply before aggregating results.
 
 Example: [[]]. *)
-    from : Ptime.t;
+    from : Ptime.t option;
         (** The start of the query time range (inclusive). RFC3339 format with timezone is required (e.g. [2024-11-05T00:00:00Z]).
 
 Example: [2024-11-05T00:00:00Z]. *)
@@ -67,7 +67,7 @@ Example: [2024-11-05T00:00:00Z]. *)
           "Specifies the stat names to include in results. Requires valid \
            stats for the target dataset (e.g. [attemptsTotal], [bytesTotal]).\n\n\
            Example: [[\"attemptsTotal\"]]."]
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
         (** Specifies the end of the query time range (exclusive). Requires RFC3339 format with timezone.
 
 Example: [2024-11-06T00:00:00Z]. *)
@@ -78,10 +78,10 @@ Example: [2024-11-06T00:00:00Z]. *)
 
   val make :
     filters:Filter.t list ->
-    from:Ptime.t ->
+    ?from:Ptime.t ->
     group_by:string list ->
     stats:string list ->
-    to_:Ptime.t ->
+    ?to_:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -116,7 +116,7 @@ module Query_timeseries : sig
         (** Filters to apply before aggregating results.
 
 Example: [[]]. *)
-    from : Ptime.t;
+    from : Ptime.t option;
         (** The start of the query time range (inclusive). RFC3339 format with timezone is required (e.g. [2024-11-05T00:00:00Z]).
 
 Example: [2024-11-05T00:00:00Z]. *)
@@ -130,7 +130,7 @@ Example: [2024-11-05T00:00:00Z]. *)
           "Specifies the stat names to include in results. Requires valid \
            stats for the target dataset (e.g. [attemptsTotal], [bytesTotal]).\n\n\
            Example: [[\"attemptsTotal\"]]."]
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
         (** Specifies the end of the query time range (exclusive). Requires RFC3339 format with timezone.
 
 Example: [2024-11-06T00:00:00Z]. *)
@@ -145,10 +145,10 @@ Example: [hour]. *)
 
   val make :
     filters:Filter.t list ->
-    from:Ptime.t ->
+    ?from:Ptime.t ->
     group_by:string list ->
     stats:string list ->
-    to_:Ptime.t ->
+    ?to_:Ptime.t ->
     resolution:string ->
     unit ->
     t
@@ -184,7 +184,7 @@ module Query_top_n : sig
         (** Filters to apply before aggregating results.
 
 Example: [[]]. *)
-    from : Ptime.t;
+    from : Ptime.t option;
         (** The start of the query time range (inclusive). RFC3339 format with timezone is required (e.g. [2024-11-05T00:00:00Z]).
 
 Example: [2024-11-05T00:00:00Z]. *)
@@ -198,7 +198,7 @@ Example: [2024-11-05T00:00:00Z]. *)
           "Specifies the stat names to include in results. Requires valid \
            stats for the target dataset (e.g. [attemptsTotal], [bytesTotal]).\n\n\
            Example: [[\"attemptsTotal\"]]."]
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
         (** Specifies the end of the query time range (exclusive). Requires RFC3339 format with timezone.
 
 Example: [2024-11-06T00:00:00Z]. *)
@@ -216,10 +216,10 @@ Example: [attemptsTotal]. *)
 
   val make :
     filters:Filter.t list ->
-    from:Ptime.t ->
+    ?from:Ptime.t ->
     group_by:string list ->
     stats:string list ->
-    to_:Ptime.t ->
+    ?to_:Ptime.t ->
     n:int64 ->
     order_by:string ->
     unit ->

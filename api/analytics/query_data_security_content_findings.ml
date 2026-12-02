@@ -54,7 +54,12 @@ module Filter = struct
 end
 
 module Data_security_content_findings_top_n_query = struct
-  type t = { filters : Filter.t list; from : Ptime.t; n : int64; to_ : Ptime.t }
+  type t = {
+    filters : Filter.t list;
+    from : Ptime.t option;
+    n : int64;
+    to_ : Ptime.t option;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Data_security_content_findings_top_n_query"
@@ -63,15 +68,19 @@ module Data_security_content_findings_top_n_query = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Filter.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "from" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.from)
+    |> Jsont.Object.mem "from"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.mem "n" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.n)
-    |> Jsont.Object.mem "to" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.to_)
+    |> Jsont.Object.mem "to"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~filters ~from ~n ~to_ () = { filters; from; n; to_ }
+  let make ~filters ?from ~n ?to_ () = { filters; from; n; to_ }
 end
 
 let top_n ~account_id ~body () =

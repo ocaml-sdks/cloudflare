@@ -160,11 +160,11 @@ module Extension_events_search_request = struct
   type t = {
     fields : Extension_event_field.t list option;
     filters : Extension_event_filter.t list option;
-    from : Ptime.t;
+    from : Ptime.t option;
     include_total : bool option;
     limit : int option;
     page : int option;
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
   }
 
   let jsont =
@@ -179,8 +179,10 @@ module Extension_events_search_request = struct
          (Jsont.option (Jsont.list Extension_event_filter.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "from" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.from)
+    |> Jsont.Object.mem "from"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.mem "includeTotal" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.include_total)
@@ -190,11 +192,13 @@ module Extension_events_search_request = struct
     |> Jsont.Object.mem "page" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.page)
-    |> Jsont.Object.mem "to" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.to_)
+    |> Jsont.Object.mem "to"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?fields ?filters ~from ?include_total ?limit ?page ~to_ () =
+  let make ?fields ?filters ?from ?include_total ?limit ?page ?to_ () =
     { fields; filters; from; include_total; limit; page; to_ }
 end
 
@@ -331,11 +335,11 @@ end
 module Extension_events_timeseries_request = struct
   type t = {
     filters : Extension_event_filter.t list option;
-    from : Ptime.t;
+    from : Ptime.t option;
     group_by : Extension_events_timeseries_request_group_by_item.t list option;
     resolution : string option;
     stats : string list option;
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
   }
 
   let jsont =
@@ -346,8 +350,10 @@ module Extension_events_timeseries_request = struct
          (Jsont.option (Jsont.list Extension_event_filter.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "from" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.from)
+    |> Jsont.Object.mem "from"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.mem "groupBy"
          (Jsont.option
             (Jsont.list Extension_events_timeseries_request_group_by_item.jsont))
@@ -360,11 +366,13 @@ module Extension_events_timeseries_request = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stats)
-    |> Jsont.Object.mem "to" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.to_)
+    |> Jsont.Object.mem "to"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?filters ~from ?group_by ?resolution ?stats ~to_ () =
+  let make ?filters ?from ?group_by ?resolution ?stats ?to_ () =
     { filters; from; group_by; resolution; stats; to_ }
 end
 

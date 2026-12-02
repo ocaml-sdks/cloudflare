@@ -71,7 +71,7 @@ module Expiration = struct
   type t = {
     duration : int option;
     expired : bool option;
-    expires_at : Ptime.t;
+    expires_at : Ptime.t option;
   }
 
   let jsont =
@@ -83,11 +83,13 @@ module Expiration = struct
     |> Jsont.Object.mem "expired" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expired)
-    |> Jsont.Object.mem "expires_at" Openapi_runtime.date_time
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?duration ?expired ~expires_at () = { duration; expired; expires_at }
+  let make ?duration ?expired ?expires_at () = { duration; expired; expires_at }
 end
 
 module Filters_item = struct

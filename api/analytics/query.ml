@@ -56,10 +56,10 @@ end
 module Query_summary = struct
   type t = {
     filters : Filter.t list;
-    from : Ptime.t;
+    from : Ptime.t option;
     group_by : string list;
     stats : string list;
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
   }
 
   let jsont =
@@ -70,8 +70,10 @@ module Query_summary = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Filter.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "from" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.from)
+    |> Jsont.Object.mem "from"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.mem "groupBy"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -80,11 +82,13 @@ module Query_summary = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.stats)
-    |> Jsont.Object.mem "to" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.to_)
+    |> Jsont.Object.mem "to"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~filters ~from ~group_by ~stats ~to_ () =
+  let make ~filters ?from ~group_by ~stats ?to_ () =
     { filters; from; group_by; stats; to_ }
 end
 
@@ -110,10 +114,10 @@ end
 module Query_timeseries = struct
   type t = {
     filters : Filter.t list;
-    from : Ptime.t;
+    from : Ptime.t option;
     group_by : string list;
     stats : string list;
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
     resolution : string;
   }
 
@@ -125,8 +129,10 @@ module Query_timeseries = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Filter.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "from" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.from)
+    |> Jsont.Object.mem "from"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.mem "groupBy"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -135,14 +141,16 @@ module Query_timeseries = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.stats)
-    |> Jsont.Object.mem "to" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.to_)
+    |> Jsont.Object.mem "to"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.mem "resolution"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.resolution)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~filters ~from ~group_by ~stats ~to_ ~resolution () =
+  let make ~filters ?from ~group_by ~stats ?to_ ~resolution () =
     { filters; from; group_by; stats; to_; resolution }
 end
 
@@ -167,10 +175,10 @@ end
 module Query_top_n = struct
   type t = {
     filters : Filter.t list;
-    from : Ptime.t;
+    from : Ptime.t option;
     group_by : string list;
     stats : string list;
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
     n : int64;
     order_by : string;
   }
@@ -183,8 +191,10 @@ module Query_top_n = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Filter.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "from" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.from)
+    |> Jsont.Object.mem "from"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.from)
     |> Jsont.Object.mem "groupBy"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -193,15 +203,17 @@ module Query_top_n = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.stats)
-    |> Jsont.Object.mem "to" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.to_)
+    |> Jsont.Object.mem "to"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.mem "n" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.n)
     |> Jsont.Object.mem "orderBy" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.order_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~filters ~from ~group_by ~stats ~to_ ~n ~order_by () =
+  let make ~filters ?from ~group_by ~stats ?to_ ~n ~order_by () =
     { filters; from; group_by; stats; to_; n; order_by }
 end
 

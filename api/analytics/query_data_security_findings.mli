@@ -52,11 +52,11 @@ module Data_security_findings_summary_query : sig
     filters : Filter.t list;  (** Filters to apply.
 
 Example: [[]]. *)
-    from : Ptime.t;
+    from : Ptime.t option;
         (** Start of the query time range (inclusive). RFC3339.
 
 Example: [2024-11-01T00:00:00Z]. *)
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
         (** End of the query time range (exclusive). RFC3339.
 
 Example: [2024-11-08T00:00:00Z]. *)
@@ -65,7 +65,7 @@ Example: [2024-11-08T00:00:00Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : filters:Filter.t list -> from:Ptime.t -> to_:Ptime.t -> unit -> t
+  val make : filters:Filter.t list -> ?from:Ptime.t -> ?to_:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -97,11 +97,11 @@ module Data_security_findings_timeseries_query : sig
     filters : Filter.t list;  (** Filters to apply.
 
 Example: [[]]. *)
-    from : Ptime.t;
+    from : Ptime.t option;
         (** Start of the query time range (inclusive). RFC3339.
 
 Example: [2024-11-01T00:00:00Z]. *)
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
         (** End of the query time range (exclusive). RFC3339.
 
 Example: [2024-11-08T00:00:00Z]. *)
@@ -110,7 +110,7 @@ Example: [2024-11-08T00:00:00Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : filters:Filter.t list -> from:Ptime.t -> to_:Ptime.t -> unit -> t
+  val make : filters:Filter.t list -> ?from:Ptime.t -> ?to_:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

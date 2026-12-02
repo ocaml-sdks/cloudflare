@@ -53,14 +53,14 @@ module Data_security_content_findings_top_n_query : sig
         (** Filters to apply. [findingType = content] is applied automatically for CASB data.
 
 Example: [[]]. *)
-    from : Ptime.t;
+    from : Ptime.t option;
         (** Start of the query time range (inclusive). RFC3339.
 
 Example: [2024-11-01T00:00:00Z]. *)
     n : int64;  (** Maximum number of integrations to return.
 
 Example: [10]. *)
-    to_ : Ptime.t;
+    to_ : Ptime.t option;
         (** End of the query time range (exclusive). RFC3339.
 
 Example: [2024-11-08T00:00:00Z]. *)
@@ -70,7 +70,12 @@ Example: [2024-11-08T00:00:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    filters:Filter.t list -> from:Ptime.t -> n:int64 -> to_:Ptime.t -> unit -> t
+    filters:Filter.t list ->
+    ?from:Ptime.t ->
+    n:int64 ->
+    ?to_:Ptime.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

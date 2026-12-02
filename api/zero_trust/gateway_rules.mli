@@ -51,13 +51,13 @@ Example: [10]. *)
         (** Indicates whether the policy is expired.
 
 Example: [false]. *)
-    expires_at : Ptime.t;
+    expires_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?duration:int -> ?expired:bool -> expires_at:Ptime.t -> unit -> t
+  val make : ?duration:int -> ?expired:bool -> ?expires_at:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

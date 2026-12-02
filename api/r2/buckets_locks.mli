@@ -21,12 +21,12 @@ end
 
 (** Condition to apply a lock rule to an object until a specific date. *)
 module Lock_rule_date_condition : sig
-  type t = { date : Ptime.t }
+  type t = { date : Ptime.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : date:Ptime.t -> unit -> t
+  val make : ?date:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

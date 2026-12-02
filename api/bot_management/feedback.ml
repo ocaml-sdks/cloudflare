@@ -39,8 +39,8 @@ module Feedback_report = struct
     created_at : Ptime.t option;
     description : string;
     expression : string;
-    first_request_seen_at : Ptime.t;
-    last_request_seen_at : Ptime.t;
+    first_request_seen_at : Ptime.t option;
+    last_request_seen_at : Ptime.t option;
     requests : int64;
     requests_by_attribute :
       Metric_requests.t list Cloudflare_runtime.String_map.t;
@@ -88,9 +88,13 @@ module Feedback_report = struct
     |> Jsont.Object.mem "expression"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.expression)
-    |> Jsont.Object.mem "first_request_seen_at" Openapi_runtime.date_time
+    |> Jsont.Object.mem "first_request_seen_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_request_seen_at)
-    |> Jsont.Object.mem "last_request_seen_at" Openapi_runtime.date_time
+    |> Jsont.Object.mem "last_request_seen_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_request_seen_at)
     |> Jsont.Object.mem "requests" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.requests)
@@ -115,8 +119,8 @@ module Feedback_report = struct
     |> Jsont.Object.mem "type" Feedback_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~description ~expression ~first_request_seen_at
-      ~last_request_seen_at ~requests ~requests_by_attribute ~requests_by_score
+  let make ?created_at ~description ~expression ?first_request_seen_at
+      ?last_request_seen_at ~requests ~requests_by_attribute ~requests_by_score
       ~requests_by_score_src ?subtype ~type_ () =
     {
       created_at;

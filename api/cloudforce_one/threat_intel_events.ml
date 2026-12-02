@@ -992,7 +992,7 @@ module Create_body = struct
     attacker_country : string option;
     category : string;
     dataset_id : string option;
-    date : Ptime.t;
+    date : Ptime.t option;
     event : string;
     indicator : string option;
     indicator_type : string option;
@@ -1060,8 +1060,10 @@ module Create_body = struct
     |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "date" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.date)
+    |> Jsont.Object.mem "date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "event" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
     |> Jsont.Object.mem "indicator" (Jsont.option Jsont.string)
@@ -1095,7 +1097,7 @@ module Create_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?account_id ?attacker ?attacker_country ~category ?dataset_id ~date
+  let make ?account_id ?attacker ?attacker_country ~category ?dataset_id ?date
       ~event ?indicator ?indicator_type ?indicators ?insight ~raw ?source ?tags
       ?target_country ?target_industry ~tlp () =
     {
@@ -1348,7 +1350,7 @@ module Bulk_create_body_data_item = struct
     attacker_country : string option;
     category : string;
     dataset_id : string option;
-    date : Ptime.t;
+    date : Ptime.t option;
     event : string;
     indicator : string option;
     indicator_type : string option;
@@ -1413,8 +1415,10 @@ module Bulk_create_body_data_item = struct
     |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "date" Openapi_runtime.date_time ~enc:(fun (r : t) ->
-        r.date)
+    |> Jsont.Object.mem "date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "event" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
     |> Jsont.Object.mem "indicator" (Jsont.option Jsont.string)
@@ -1445,7 +1449,7 @@ module Bulk_create_body_data_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?account_id ?attacker ?attacker_country ~category ?dataset_id ~date
+  let make ?account_id ?attacker ?attacker_country ~category ?dataset_id ?date
       ~event ?indicator ?indicator_type ?indicators ?insight ~raw ?tags
       ?target_country ?target_industry ~tlp () =
     {
