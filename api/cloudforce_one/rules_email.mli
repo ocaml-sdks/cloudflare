@@ -97,7 +97,7 @@ module Pending_rule_change : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-create}. *)
+(** Response of {!val-get}. *)
 module Rule_preview : sig
   type t = {
     content : string option;
@@ -542,6 +542,33 @@ module Create_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** An alternative of {!Create_response.t}. *)
+module Approval_pending_response : sig
+  type t = {
+    approval_id : float;  (** Example: [1]. *)
+    message : string;  (** Example: [Rule creation pending approval]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : approval_id:float -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The response, by status. *)
+module Create_response : sig
+  type t =
+    | Created of Rule_preview.t
+        (** Status 201: Email rule created immediately when submitted by a customer with silent status and no compiler warnings. *)
+    | Accepted of Approval_pending_response.t
+        (** Status 202: Rule pending approval (internal accounts, blocking customer rules, and customer rules with compiler warnings). *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-validate}. *)
 module Validate_body : sig
   type t = {
@@ -639,6 +666,19 @@ module Update_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The response, by status. *)
+module Update_response : sig
+  type t =
+    | Success of Rule_preview.t
+        (** Status 200: Rule updated immediately when submitted by a customer with silent status and no compiler warnings. *)
+    | Accepted of Approval_pending_response.t
+        (** Status 202: Update pending approval (internal accounts, blocking customer rules, and customer rules with compiler warnings). *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-test}. *)
 module Test_body : sig
   type t = { sample_json : string }
@@ -684,7 +724,7 @@ val create :
   account_id:string ->
   body:Create_body.t ->
   unit ->
-  Rule_preview.t Cloudflare_runtime.op
+  Create_response.t Cloudflare_runtime.op
 (** Create an email rule.
 
 Create a structured email rule.
@@ -723,7 +763,7 @@ val update :
   id:string ->
   body:Update_body.t ->
   unit ->
-  Rule_preview.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update an email rule.
 
 Updates an existing structured email rule.

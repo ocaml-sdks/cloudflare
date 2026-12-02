@@ -815,6 +815,86 @@ module Create_body = struct
     { condition; description; enabled; meta; name; status; strings }
 end
 
+module Approval_pending_response = struct
+  type t = { approval_id : float; message : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Approval_pending_response"
+      (fun approval_id message -> { approval_id; message })
+    |> Jsont.Object.mem "approval_id"
+         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         ~enc:(fun (r : t) -> r.approval_id)
+    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~approval_id ~message () = { approval_id; message }
+end
+
+module Create_response = struct
+  type t =
+    | Created of Rule_preview.t
+    | Accepted of Approval_pending_response.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "content";
+                   "created_at";
+                   "created_by";
+                   "description";
+                   "enabled";
+                   "id";
+                   "is_public";
+                   "meta";
+                   "name";
+                   "namespaces";
+                   "path";
+                   "pending_approval_id";
+                   "pending_change";
+                   "structured_source";
+                   "updated_at";
+                   "updated_by";
+                 ],
+                 [
+                   "id";
+                   "name";
+                   "path";
+                   "description";
+                   "namespaces";
+                   "is_public";
+                   "enabled";
+                   "created_at";
+                   "updated_at";
+                   "created_by";
+                   "updated_by";
+                   "pending_approval_id";
+                   "pending_change";
+                 ] ))
+            Rule_preview.jsont
+            (fun x -> Created x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "approval_id"; "message" ], [ "approval_id"; "message" ]))
+            Approval_pending_response.jsont
+            (fun x -> Accepted x);
+        ]
+    in
+    let enc = function
+      | Created x -> Cloudflare_runtime.Untagged.encode Rule_preview.jsont x
+      | Accepted x ->
+          Cloudflare_runtime.Untagged.encode Approval_pending_response.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_response" ~dec ~enc Jsont.json
+end
+
 module Validate_body = struct
   type t = {
     condition : Email_rule_condition_group.t;
@@ -975,6 +1055,70 @@ module Update_body = struct
     { condition; description; enabled; meta; name; status; strings }
 end
 
+module Update_response = struct
+  type t =
+    | Success of Rule_preview.t
+    | Accepted of Approval_pending_response.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "content";
+                   "created_at";
+                   "created_by";
+                   "description";
+                   "enabled";
+                   "id";
+                   "is_public";
+                   "meta";
+                   "name";
+                   "namespaces";
+                   "path";
+                   "pending_approval_id";
+                   "pending_change";
+                   "structured_source";
+                   "updated_at";
+                   "updated_by";
+                 ],
+                 [
+                   "id";
+                   "name";
+                   "path";
+                   "description";
+                   "namespaces";
+                   "is_public";
+                   "enabled";
+                   "created_at";
+                   "updated_at";
+                   "created_by";
+                   "updated_by";
+                   "pending_approval_id";
+                   "pending_change";
+                 ] ))
+            Rule_preview.jsont
+            (fun x -> Success x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ([ "approval_id"; "message" ], [ "approval_id"; "message" ]))
+            Approval_pending_response.jsont
+            (fun x -> Accepted x);
+        ]
+    in
+    let enc = function
+      | Success x -> Cloudflare_runtime.Untagged.encode Rule_preview.jsont x
+      | Accepted x ->
+          Cloudflare_runtime.Untagged.encode Approval_pending_response.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Update_response" ~dec ~enc Jsont.json
+end
+
 module Test_body = struct
   type t = { sample_json : string }
 
@@ -1038,7 +1182,7 @@ let create ~account_id ~body () =
            "/cloudforce-one/rules/structured";
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Rule_preview.jsont) ()
+    ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
 
 let validate ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -1075,7 +1219,7 @@ let update ~account_id ~id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Rule_preview.jsont) ()
+    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
 
 let delete ~account_id ~id () =
   Cloudflare_runtime.make ~meth:`DELETE

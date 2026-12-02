@@ -352,7 +352,7 @@ Example: [[]]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-create}. *)
+(** An alternative of {!Create_response.t}. *)
 module Rule : sig
   type t = {
     content : string;  (** Example: [rule example { condition: true }]. *)
@@ -406,6 +406,33 @@ Example: [false]. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** An alternative of {!Create_response.t}. *)
+module Approval_pending_response : sig
+  type t = {
+    approval_id : float;  (** Example: [1]. *)
+    message : string;  (** Example: [Rule creation pending approval]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : approval_id:float -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The response, by status. *)
+module Create_response : sig
+  type t =
+    | Created of Rule.t
+        (** Status 201: Rule created (non-email customer accounts, or silent warning-free customer email rules). *)
+    | Accepted of Approval_pending_response.t
+        (** Status 202: Rule pending approval (internal accounts, blocking customer email rules, and customer email rules with compiler warnings). *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** Response of {!val-delete_all}. *)
@@ -684,6 +711,19 @@ Example: [yara/workers]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** The response, by status. *)
+module Update_response : sig
+  type t =
+    | Success of Rule_preview.t
+        (** Status 200: Rule updated (non-email customer accounts, or silent warning-free customer email rules). *)
+    | Accepted of Approval_pending_response.t
+        (** Status 202: Update pending approval (internal accounts, blocking customer email rules, and customer email rules with compiler warnings). *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-delete}. *)
 module Delete_rule_body : sig
   type t = {
@@ -735,7 +775,7 @@ val create :
   account_id:string ->
   body:Create_rule.t ->
   unit ->
-  Rule.t Cloudflare_runtime.op
+  Create_response.t Cloudflare_runtime.op
 (** Create a rule.
 
 Create a new detection rule.
@@ -820,7 +860,7 @@ val update :
   id:string ->
   body:Update_rule.t ->
   unit ->
-  Rule_preview.t Cloudflare_runtime.op
+  Update_response.t Cloudflare_runtime.op
 (** Update a rule.
 
 Updates an existing rule.
