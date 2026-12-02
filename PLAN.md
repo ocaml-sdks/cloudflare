@@ -55,6 +55,25 @@ runtime and the runners). Updated 2026-12-02.
   computes) fails to decode on that status. Type the response per status,
   or fall back to `Jsont.json`.
 
+### Dates and times
+
+Decided 2026-12-02 (Jérôme): `date-time` is `Ptime.t` and `date` is
+`Ptime.date` in openapi-gen's default profile, and in Cloudflare's too
+(before 0.1.0: a breaking change in `api/`), as in the gcloud SDK.
+
+- [ ] Port the gcloud branch's `formats` hook (`formats : typ:string ->
+  format:string -> scalar option`, `scalar = { ocaml; codec; to_text;
+  zero }`, `Prim (Scalar _)`), same names and meaning.
+- [ ] Codecs in openapi-runtime (a `ptime` dependency): RFC 3339 with
+  fractional seconds up to nanoseconds, `date`, and their text forms for
+  query, path and header parameters; take gcloud's self-contained module if
+  it exists. Leniency: `""` is absent for optional fields; a malformed
+  required value fails decoding.
+- [ ] Cloudflare: check that its timestamps parse (the spec's examples, the
+  live checks), regenerate `api/`, update the examples and docs; CHANGES.
+- [ ] Round-trip tests compare instants, not text (`…23.5Z` re-encodes as
+  `…23.500000000Z`).
+
 ### Rate limits and HTTP behaviour
 
 From GitHub's REST best practices and rate-limit pages (2026-03-10), checked
