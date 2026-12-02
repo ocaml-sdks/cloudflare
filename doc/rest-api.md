@@ -77,9 +77,14 @@ let print_records ~zone_name =
   - `Api` for Cloudflare's errors, with their codes;
   - `Status` for other APIs' error bodies (`{"error": {"type",
     "message"}}`, as Anthropic's);
-  - `Unexpected`, `Transport` and `Runtime`.
+  - `Unexpected`, `Transport` and `Runtime`;
+  - `Rate_limited`, around one of the above, for a rate limit (429):
+    with the delay the server asked for and the rate-limit headers and
+    request ids (`cf-ray`).
 - **Retries and timeouts:** as in Cloudflare's official SDKs, requests are
-  retried on transport errors and on HTTP 408, 409, 429 and 5xx.
+  retried on transport errors and on HTTP 408, 409, 429 and 5xx
+  (`Cloudflare_runtime.Api.retry_rules`; see openapi-gen's
+  `Openapi_runtime.Retry`).
   - By default there are 2 retries, with exponential backoff and jitter,
     from 0.5 s up to 8 s.
   - The delay the server asks for is honoured: `retry-after-ms`, or
@@ -93,13 +98,14 @@ let print_records ~zone_name =
   - All methods are retried, POST included, as in the official SDKs: a
     request that timed out on the client's side may still have been
     performed, so a retried D1 `INSERT` or queue send can happen twice.
-    Pass `~retry:Cloudflare_lwt.no_retry` (or a client with it) where that
-    matters.
+    Pass `~idempotent:false` (or `~retry:Cloudflare_lwt.no_retry`) where
+    that matters: a rate-limited request (429), which was not performed,
+    is still retried.
   - No runner reuses connections: each request (each page of `all`)
     opens its own, TLS handshake included.
   - `Cloudflare_runtime.Retry.make` builds a policy: number of retries,
-    delays, and which statuses are retried
-    (`~retryable:(fun s -> s = 429)`; transport errors always are).
+    delays, and the longest delay waited for; which statuses are retried is
+    the API's (`Api.retry_rules`).
   - openapi-gen's `checks/robust` checks all this against a
     fault-injection server, with every runner (curl, cohttp, fetch in
     node, Eio, Async); `checks/robust_check` here checks Cloudflare's
@@ -170,9 +176,9 @@ let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
     `~getenv:(Cloudflare_worker.var env)` reads the Worker's variables and
     secrets.
 - **Logging:** pass `~log` to a runner function or a client to receive
-  every request, response (status and duration), retry and failure, as
-  `Cloudflare_runtime.Log.event`s (headers, and so credentials, are never
-  included). `Cloudflare_runtime.Log.to_stderr` prints them.
+  every request, response (status, duration, and rate-limit headers and
+  request ids), retry and failure, as `Cloudflare_runtime.Log.event`s
+  (request headers, and so credentials, are never included). `Cloudflare_runtime.Log.to_stderr` prints them.
   - Without `~log`, `CLOUDFLARE_LOG=debug` prints every event on stderr,
     and `CLOUDFLARE_LOG=info` only retries and failures.
 

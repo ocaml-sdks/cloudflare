@@ -108,4 +108,6 @@ end
 
 module Api : API
 (** Cloudflare's API, for the runners ([Cloudflare_lwt] is
-    [Openapi_lwt.Make (Cloudflare_runtime.Api)], ...). *)
+    [Openapi_lwt.Make (Cloudflare_runtime.Api)], ...). Its retry rules are
+    those of Cloudflare's official SDKs: rate limits (429), 408, 409 and
+    5xx are retried, whatever the method. *)

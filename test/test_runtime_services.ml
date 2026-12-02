@@ -96,8 +96,17 @@ let test_retry_and_log () =
   check
     (R.Retry.retry_after [ ("retry-after-ms", "-5"); ("Retry-After", "4") ] = Some 4.)
     "negative retry-after-ms falls back to Retry-After";
-  (* 408 Request Timeout is retryable by default. *)
-  check (R.Retry.default.retryable 408) "408 retryable";
+  (* Cloudflare's rules (as its SDKs): 408 and 409 retried, and every
+     method. *)
+  let rules = R.Api.retry_rules in
+  let verdict status = rules.classify ~now:0. ~status ~headers:[] "{}" in
+  check (match verdict 408 with R.Retry.Retry _ -> true | _ -> false) "408 retryable";
+  check (match verdict 409 with R.Retry.Retry _ -> true | _ -> false) "409 retryable";
+  check (match verdict 429 with R.Retry.Rate_limit _ -> true | _ -> false) "429 a rate limit";
+  check rules.retry_all_methods "every method retried";
+  check
+    (R.Retry.decide R.Retry.default rules ~idempotent:true ~attempt:1 (verdict 503) <> None)
+    "503 retried";
   (* Invalid HTTP dates rejected. *)
   check (R.Retry.http_date "Sun, 32 Nov 1994 08:49:37 GMT" = None) "day 32 rejected";
   check (R.Retry.http_date "Sun, 06 Nov 1994 25:00:00 GMT" = None) "hour 25 rejected";

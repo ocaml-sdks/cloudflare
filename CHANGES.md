@@ -108,6 +108,15 @@ First release.
   client (`Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id
   client`), whose settings apply to every request, streams included.
 
+- Retries follow openapi-gen's rules per API (`Cloudflare_runtime.Api`
+  has `retry_rules`: 409 and every method retried, as Cloudflare's SDKs,
+  unchanged); a rate-limited request fails with `Rate_limited` (around the
+  `Api` error, with the server's delay and `cf-ray`), and calls take
+  `?idempotent` (`~idempotent:false`: no retry after a failure that may
+  have been performed). `Retry.t.retryable` is gone. Runners have
+  `exchange`, `sleep` and `now`; `Log.Response` has the rate-limit
+  headers.
+
 ### Services
 
 - `cloudflare-services`: KV, R2, D1, Queues and Workers AI, each with one

@@ -113,4 +113,7 @@ module Api = struct
   let headers = []
   let log = Log.resolve
   let config_from_env = Config.from_env
+
+  (* As Cloudflare's official SDKs: 409 retried, and every method. *)
+  let retry_rules = { Retry.default_rules with classify = Retry.classify ~conflict:true; retry_all_methods = true }
 end
