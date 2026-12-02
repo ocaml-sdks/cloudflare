@@ -26,7 +26,7 @@ jobs:
           ocaml-compiler: "5.4"
       # What the generator needs (openapi-gen, not released yet), and the
       # formatter CI checks with.
-      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git#0630c7061c4ff12b7cdad5daabd89fc1c9f20bba
+      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git#5730a10a3ea548f29ec4d11d019ca7361ab19477
       - run: opam install dune openapi-gen cmarkit yojson ocamlformat.0.30.0
       - id: update
         run: |
