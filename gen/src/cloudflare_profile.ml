@@ -8,6 +8,7 @@ let t : Profile.t =
   Profile.{
     runtime = "Cloudflare_runtime";
     runtime_library = "cloudflare-api.runtime";
+    libraries = [];
     generator = "cloudflare-gen";
     api = "the Cloudflare API";
     spec = "Cloudflare's OpenAPI specification";
