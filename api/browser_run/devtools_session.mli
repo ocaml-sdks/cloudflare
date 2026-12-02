@@ -108,7 +108,7 @@ val get :
   account_id:string ->
   session_id:string ->
   unit ->
-  Get_response.t Cloudflare_runtime.op
+  Get_response.t option Cloudflare_runtime.op
 (** Get session details.
 
 Get details for a specific browser session.

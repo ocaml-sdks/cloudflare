@@ -222,4 +222,5 @@ let get ~account_id ~session_id () =
            "/browser-rendering/devtools/session/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
          ])
-    ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
+    ~response:(Cloudflare_runtime.Json (Jsont.option Get_response.jsont))
+    ()
