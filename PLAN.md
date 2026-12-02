@@ -26,12 +26,26 @@ runtime and the runners). Updated 2026-12-02.
 
 ### Specifications
 
-- [ ] **Stripe, live**: with a test-mode key (list, create, update a
-  customer; deepObject bodies; pages). Then maybe a `stripe` profile:
-  `STRIPE_API_KEY` (or the secret key as a bearer token, as now from
-  `bearerAuth`), `Stripe-Version`, backward pages (`ending_before`, the
-  first item's id), and the `people`/`persons` name collision in Accounts
-  (`get_people_2`).
+- [x] **Stripe, live** (2026-12-02): stripe-mock v0.206.0 on our spec, then
+  the real API in test mode: customers (create, get with expand, update,
+  unset a metadata key, list pages, search pages, delete), a PaymentIntent
+  (create, confirm with a test card, partial capture), charges with
+  `created[gt]`, a rejected request; all decoded. Found: `has_more` read in
+  the last item (fixed in 30f43e0). Programs in
+  `~/tmp/openapi-scratch/stripe-mock/` (`live-run.txt`).
+- [ ] Stripe's generated names and types: the enum value `""` is a
+  constructor `M` (`Empty`?), `deleted_customer` is `Customer_2`, an
+  `anyOf` with one alternative stays a variant, `metadata`/`address`
+  accept `String of string` where only `""` is allowed, some docs come out
+  as `[@@ocaml.doc]` attributes. After the shared schemas.
+- [ ] README: building `ocurl` against libcurl's GnuTLS flavour
+  (`libcurl4-gnutls-dev`) cannot verify Stripe's certificate chain (2026
+  DigiCert cross-signs); use `libcurl4-openssl-dev` (OpenSSL), as CI does.
+
+- [ ] Stripe profile (it exists since 30f43e0, with `Idempotency-Key`):
+  maybe `STRIPE_API_KEY`, `Stripe-Version`, backward pages
+  (`ending_before`, the first item's id), and the `people`/`persons` name
+  collision in Accounts (`get_people_2`).
 - [ ] **GitHub**: a `github` profile sending `X-GitHub-Api-Version` and
   `Accept: application/vnd.github+json`; a way to set `Accept` per call
   (dated stargazers). Stargazers need credentials: check them live with a
@@ -46,22 +60,29 @@ runtime and the runners). Updated 2026-12-02.
 From GitHub's REST best practices and rate-limit pages (2026-03-10), checked
 against the runtime (2026-12-02):
 
-- [ ] **Rate-limited 403s are not recognised.** GitHub answers 403 (or
+Done on 2026-12-02 (openapi-gen 30f43e0, 047699c; Cloudflare b2bbba3e): the
+first six items below and the error headers (`API.retry_rules`,
+`Retry.classify`, `Rate_limited` errors, `?idempotent` per call and per op,
+idempotency keys, `github` and `stripe` profiles), plus `exchange`, `sleep`
+and `now` in the runners and the cohttp `Content-Range` framing fix. Next:
+redirects, pacing, Stripe's error fields.
+
+- [x] **Rate-limited 403s are not recognised.** GitHub answers 403 (or
   429) with `x-ratelimit-remaining: 0` (primary limit) or a message saying
   a secondary limit was hit; 403 is never retried today. Retry decisions
   only see the status (`Retry.t.retryable : int -> bool`): they need the
   headers and the body too (as the gcloud branch's `body_delay`). Per API.
-- [ ] **`x-ratelimit-reset` is ignored**: with `remaining: 0`, wait until
+- [x] **`x-ratelimit-reset` is ignored**: with `remaining: 0`, wait until
   the reset (epoch seconds), or fail at once with the reset time when it is
   further than `max_retry_after`.
-- [ ] **Backoff far too short for secondary limits**: without `retry-after`,
+- [x] **Backoff far too short for secondary limits**: without `retry-after`,
   GitHub says wait at least a minute, then back off exponentially; ours is
   0.5 s doubling up to 8 s, 2 retries. Retrying sooner risks a ban.
-- [ ] **Non-idempotent requests are retried** (POST, PATCH after a 5xx or
+- [x] **Non-idempotent requests are retried** (POST, PATCH after a 5xx or
   a transport error): creating an issue twice on GitHub. Retry only
   idempotent methods by default, or send an idempotency key where the API
   takes one (Stripe's `Idempotency-Key`, which its SDKs set on every POST).
-- [ ] **409 is retried** (as in Cloudflare's SDKs); for GitHub (and Google)
+- [x] **409 is retried** (as in Cloudflare's SDKs); for GitHub (and Google)
   it is a conflict (a merge, an empty repository). Per API.
 - [ ] **No pacing**: GitHub wants serial requests (at most 100 concurrent
   across REST and GraphQL, 900 points per minute for REST, 2,000 for
@@ -69,7 +90,7 @@ against the runtime (2026-12-02):
   between mutations. A per-client queue in the runners (they have `sleep`):
   a concurrency cap and a minimum interval between mutations, per API
   (`API`), before the transport's per-host policies exist.
-- [ ] **Errors lose the headers**: a rate-limit error should carry them
+- [x] **Errors lose the headers**: a rate-limit error should carry them
   (`x-ratelimit-*`, `retry-after`, `x-github-request-id`), and successful
   responses should be able to report them (a log event or a hook), since
   GitHub says to pace on `x-ratelimit-remaining`.
