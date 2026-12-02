@@ -46,7 +46,7 @@ module Asset_schema_summary = struct
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "origin" Asset_schema_summary_origin.jsont
          ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "version" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -175,7 +175,7 @@ module Asset_schema_detail = struct
     |> Jsont.Object.mem "origin" Asset_schema_summary_origin.jsont
          ~enc:(fun (r : t) -> r.origin)
     |> Jsont.Object.mem "schema" Jsont.json ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "version" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

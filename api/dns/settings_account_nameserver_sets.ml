@@ -43,8 +43,9 @@ module Nameserver_set_standard_response = struct
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ip_set" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.ip_set)
+    |> Jsont.Object.mem "ip_set"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.ip_set)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "advanced" (Cloudflare_runtime.lenient false Jsont.bool)
@@ -131,8 +132,9 @@ module Nameserver_set_advanced_response = struct
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ip_set" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.ip_set)
+    |> Jsont.Object.mem "ip_set"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.ip_set)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "advanced" (Cloudflare_runtime.lenient false Jsont.bool)
@@ -219,7 +221,7 @@ module Nameserver_set_create_member = struct
   let jsont =
     Jsont.Object.map ~kind:"Nameserver_set_create_member" (fun ip_count name ->
         { ip_count; name })
-    |> Jsont.Object.mem "ip_count" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "ip_count" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ip_count)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -244,7 +246,7 @@ module Nameserver_set_create = struct
     |> Jsont.Object.mem "advanced" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advanced)
-    |> Jsont.Object.mem "ip_set" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "ip_set" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ip_set)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

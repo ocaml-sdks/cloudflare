@@ -18,7 +18,7 @@ end
 
 module Bgp_settings = struct
   type t = {
-    cloudflare_asn : int;
+    cloudflare_asn : Openapi_runtime.Uint32.t;
     modified_on : Ptime.t option;
     redistribute : Bgp_redistribute_sources.t;
   }
@@ -28,8 +28,10 @@ module Bgp_settings = struct
       (fun cloudflare_asn modified_on redistribute ->
         { cloudflare_asn; modified_on; redistribute })
     |> Jsont.Object.mem "cloudflare_asn"
-         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.cloudflare_asn)
+         (Cloudflare_runtime.lenient Openapi_runtime.Uint32.zero
+            Openapi_runtime.Uint32.jsont)
+         ~dec_absent:Openapi_runtime.Uint32.zero ~enc:(fun (r : t) ->
+           r.cloudflare_asn)
     |> Jsont.Object.mem "modified_on"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -58,14 +60,15 @@ end
 
 module Update_bgp_settings_request = struct
   type t = {
-    cloudflare_asn : int option;
+    cloudflare_asn : Openapi_runtime.Uint32.t option;
     redistribute : Update_bgp_settings_redistribute_sources.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_bgp_settings_request"
       (fun cloudflare_asn redistribute -> { cloudflare_asn; redistribute })
-    |> Jsont.Object.mem "cloudflare_asn" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "cloudflare_asn"
+         (Jsont.option Openapi_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cloudflare_asn)
     |> Jsont.Object.mem "redistribute"

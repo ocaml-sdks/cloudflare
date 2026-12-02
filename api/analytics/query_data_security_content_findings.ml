@@ -72,8 +72,9 @@ module Data_security_content_findings_top_n_query = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "n" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.n)
+    |> Jsont.Object.mem "n"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.n)
     |> Jsont.Object.mem "to"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none

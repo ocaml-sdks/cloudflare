@@ -15,7 +15,7 @@ module Ppu_operator_configuration_result = struct
       (fun default_price_usd_microcents enabled name non_billable_since ->
         { default_price_usd_microcents; enabled; name; non_billable_since })
     |> Jsont.Object.mem "default_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.default_price_usd_microcents)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -43,7 +43,7 @@ module Ppu_operator_configuration = struct
       (fun default_price_usd_microcents enabled name ->
         { default_price_usd_microcents; enabled; name })
     |> Jsont.Object.mem "default_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.default_price_usd_microcents)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -67,9 +67,9 @@ module Ppu_operator_configuration_update = struct
       (fun default_price_usd_microcents enabled name ->
         { default_price_usd_microcents; enabled; name })
     |> Jsont.Object.mem "default_price_usd_microcents"
-         (Jsont.option Jsont.int64) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.default_price_usd_microcents)
+         (Jsont.option Cloudflare_runtime.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.default_price_usd_microcents)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)

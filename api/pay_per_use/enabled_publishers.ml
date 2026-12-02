@@ -59,7 +59,7 @@ module Enabled_publisher = struct
     |> Jsont.Object.mem "license_status" Enabled_publisher_license_status.jsont
          ~enc:(fun (r : t) -> r.license_status)
     |> Jsont.Object.mem "price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.mem "publisher_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""

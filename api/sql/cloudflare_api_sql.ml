@@ -169,12 +169,15 @@ module Sql_query_statistics = struct
     Jsont.Object.map ~kind:"Sql_query_statistics"
       (fun bytes_read elapsed_ms rows_read ->
         { bytes_read; elapsed_ms; rows_read })
-    |> Jsont.Object.mem "bytes_read" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.bytes_read)
-    |> Jsont.Object.mem "elapsed_ms" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.elapsed_ms)
-    |> Jsont.Object.mem "rows_read" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.rows_read)
+    |> Jsont.Object.mem "bytes_read"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.bytes_read)
+    |> Jsont.Object.mem "elapsed_ms"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.elapsed_ms)
+    |> Jsont.Object.mem "rows_read"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.rows_read)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~bytes_read ~elapsed_ms ~rows_read () =
@@ -195,8 +198,9 @@ module Sql_query_response = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.rows)
+    |> Jsont.Object.mem "rows"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.mem "statistics" Sql_query_statistics.jsont
          ~enc:(fun (r : t) -> r.statistics)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -241,10 +245,11 @@ module Click_house_json_query_response = struct
             (Jsont.list Click_house_json_query_response_meta_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.rows)
+    |> Jsont.Object.mem "rows"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.mem "rows_before_limit_at_least"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.rows_before_limit_at_least)
     |> Jsont.Object.mem "statistics" Sql_query_statistics.jsont
          ~enc:(fun (r : t) -> r.statistics)
@@ -264,8 +269,9 @@ module Log_explorer_query_response = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.rows)
+    |> Jsont.Object.mem "rows"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~data ~rows () = { data; rows }

@@ -117,19 +117,21 @@ module Extension_event_filter_value = struct
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
             Jsont.string (fun x -> String x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Integer
-            Jsont.int64 (fun x -> Int x);
+            Cloudflare_runtime.int64 (fun x -> Int x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
             (Jsont.list Jsont.string) (fun x -> List x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Jsont.int64) (fun x -> List_2 x);
+            (Jsont.list Cloudflare_runtime.int64) (fun x -> List_2 x);
         ]
     in
     let enc = function
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Int x -> Cloudflare_runtime.Untagged.encode Jsont.int64 x
+      | Int x -> Cloudflare_runtime.Untagged.encode Cloudflare_runtime.int64 x
       | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
       | List_2 x ->
-          Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.int64) x
+          Cloudflare_runtime.Untagged.encode
+            (Jsont.list Cloudflare_runtime.int64)
+            x
       | Other j -> j
     in
     Jsont.map ~kind:"Extension_event_filter_value" ~dec ~enc Jsont.json

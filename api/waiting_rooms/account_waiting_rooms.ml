@@ -415,7 +415,8 @@ module Waitingroom = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "new_users_per_minute" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "new_users_per_minute"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.new_users_per_minute)
     |> Jsont.Object.mem "next_event_prequeue_start_time"
@@ -443,7 +444,8 @@ module Waitingroom = struct
     |> Jsont.Object.mem "suspended" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suspended)
-    |> Jsont.Object.mem "total_active_users" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "total_active_users"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_active_users)
     |> Jsont.Object.mem "turnstile_action" (Jsont.option Turnstile_action.jsont)

@@ -398,7 +398,8 @@ module Zaraz_config_return_settings = struct
     |> Jsont.Object.mem "autoInjectScript"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.auto_inject_script)
-    |> Jsont.Object.mem "botScoreThreshold" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "botScoreThreshold"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bot_score_threshold)
     |> Jsont.Object.mem "contextEnricher"

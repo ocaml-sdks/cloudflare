@@ -37,7 +37,8 @@ module Daric_config = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "price_usd_microcents" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "price_usd_microcents"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -65,7 +66,7 @@ module Daric_config_create = struct
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

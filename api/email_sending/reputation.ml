@@ -17,7 +17,7 @@ module Reputation_threshold = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.at_risk_at)
     |> Jsont.Object.mem "minimum_denominator"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.minimum_denominator)
     |> Jsont.Object.mem "warning_at"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -47,7 +47,7 @@ module Reputation_policy = struct
     |> Jsont.Object.mem "spam_rejection" Reputation_threshold.jsont
          ~enc:(fun (r : t) -> r.spam_rejection)
     |> Jsont.Object.mem "suspension_after_hours"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.suspension_after_hours)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

@@ -74,13 +74,16 @@ module Sink_rolling_policy = struct
     Jsont.Object.map ~kind:"Sink_rolling_policy"
       (fun file_size_bytes inactivity_seconds interval_seconds ->
         { file_size_bytes; inactivity_seconds; interval_seconds })
-    |> Jsont.Object.mem "file_size_bytes" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "file_size_bytes"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.file_size_bytes)
-    |> Jsont.Object.mem "inactivity_seconds" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "inactivity_seconds"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.inactivity_seconds)
-    |> Jsont.Object.mem "interval_seconds" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "interval_seconds"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.interval_seconds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -365,7 +368,7 @@ module Sink_parquet_format = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.compression)
     |> Jsont.Object.mem "row_group_bytes"
-         (Cloudflare_runtime.nullable Jsont.int64)
+         (Cloudflare_runtime.nullable Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.row_group_bytes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

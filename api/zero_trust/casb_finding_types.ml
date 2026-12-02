@@ -192,7 +192,7 @@ module Base_finding_type = struct
     severity : Base_finding_type_severity.t;
     updated_at : Ptime.t option;
     vendor : string;
-    version : int option;
+    version : Openapi_runtime.Uint32.t option;
   }
 
   let jsont =
@@ -263,7 +263,7 @@ module Base_finding_type = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration_ids)
-    |> Jsont.Object.mem "match_count" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "match_count" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.match_count)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -282,7 +282,7 @@ module Base_finding_type = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "version" (Jsont.option Openapi_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -617,7 +617,7 @@ module Custom_finding_type_response = struct
     severity : Base_finding_type_severity.t;
     updated_at : Ptime.t option;
     vendor : string;
-    version : int;
+    version : Openapi_runtime.Uint32.t;
   }
 
   let jsont =
@@ -685,7 +685,7 @@ module Custom_finding_type_response = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration_ids)
-    |> Jsont.Object.mem "match_count" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "match_count" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.match_count)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -703,14 +703,16 @@ module Custom_finding_type_response = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.mem "version"
+         (Cloudflare_runtime.lenient Openapi_runtime.Uint32.zero
+            Openapi_runtime.Uint32.jsont)
+         ~dec_absent:Openapi_runtime.Uint32.zero ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~applies_to_all_integrations ~asset_class ~asset_vendor ~category
       ?created_at ?description ~expression ?(id = "") ?integration_ids
       ?match_count ~name ~origin ?quarantined ~severity ?updated_at
-      ?(vendor = "") ?(version = 0) () =
+      ?(vendor = "") ?(version = Openapi_runtime.Uint32.zero) () =
     {
       applies_to_all_integrations;
       asset_class;

@@ -86,7 +86,7 @@ module Shadow_host = struct
     |> Jsont.Object.mem "ip_address"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.ip_address)
-    |> Jsont.Object.mem "issue_count" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "issue_count" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issue_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -128,7 +128,7 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.mem "total_count"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

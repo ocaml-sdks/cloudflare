@@ -45,8 +45,9 @@ module List_item = struct
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "namespace" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.namespace)
-    |> Jsont.Object.mem "repo_count" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.repo_count)
+    |> Jsont.Object.mem "repo_count"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.repo_count)
     |> Jsont.Object.mem "updated_at"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -120,8 +121,9 @@ module Create_result = struct
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "namespace" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.namespace)
-    |> Jsont.Object.mem "repo_count" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.repo_count)
+    |> Jsont.Object.mem "repo_count"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.repo_count)
     |> Jsont.Object.mem "updated_at"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none

@@ -227,7 +227,7 @@ module Finding_type = struct
     severity : Finding_type_severity.t;
     updated_at : Ptime.t option;
     vendor : string;
-    version : int option;
+    version : Openapi_runtime.Uint32.t option;
     remediation : Finding_remediation.t option;
   }
 
@@ -301,7 +301,7 @@ module Finding_type = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration_ids)
-    |> Jsont.Object.mem "match_count" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "match_count" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.match_count)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -320,7 +320,7 @@ module Finding_type = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "version" (Jsont.option Openapi_runtime.Uint32.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.mem "remediation" (Jsont.option Finding_remediation.jsont)

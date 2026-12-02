@@ -14,7 +14,7 @@ module Usage_report_created = struct
     |> Jsont.Object.mem "sha256" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sha256)
     |> Jsont.Object.mem "submission_id"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.submission_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

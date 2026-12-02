@@ -243,7 +243,7 @@ module Update_body_concurrency = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Update_body_concurrency" (fun limit -> { limit })
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "limit" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -323,7 +323,7 @@ module Update_body_limits = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Update_body_limits" (fun steps -> { steps })
-    |> Jsont.Object.mem "steps" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "steps" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.steps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

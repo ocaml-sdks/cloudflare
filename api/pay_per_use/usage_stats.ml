@@ -21,10 +21,10 @@ module Ppu_usage_stats_buyer = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.operator_name)
     |> Jsont.Object.mem "total_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_price_usd_microcents)
     |> Jsont.Object.mem "usage_count"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -69,10 +69,10 @@ module Ppu_usage_stats_data_point = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.period_start)
     |> Jsont.Object.mem "total_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_price_usd_microcents)
     |> Jsont.Object.mem "usage_count"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -106,10 +106,10 @@ module Ppu_usage_stats_totals = struct
       (fun total_price_usd_microcents usage_count ->
         { total_price_usd_microcents; usage_count })
     |> Jsont.Object.mem "total_price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_price_usd_microcents)
     |> Jsont.Object.mem "usage_count"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

@@ -76,7 +76,7 @@ module Webhook = struct
     label : string;
     status : Webhook_status.t;
     updated_at : Ptime.t option;
-    version : int;
+    version : Openapi_runtime.Uint32.t;
   }
 
   let jsont =
@@ -126,12 +126,14 @@ module Webhook = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.mem "version"
+         (Cloudflare_runtime.lenient Openapi_runtime.Uint32.zero
+            Openapi_runtime.Uint32.jsont)
+         ~dec_absent:Openapi_runtime.Uint32.zero ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~authentication_type ?created_at ~destination_url ?headers ?(id = "")
-      ~label ~status ?updated_at ?(version = 0) () =
+      ~label ~status ?updated_at ?(version = Openapi_runtime.Uint32.zero) () =
     {
       authentication_type;
       created_at;

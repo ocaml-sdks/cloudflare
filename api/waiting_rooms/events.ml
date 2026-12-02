@@ -140,7 +140,8 @@ module Event_result = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "new_users_per_minute" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "new_users_per_minute"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.new_users_per_minute)
     |> Jsont.Object.mem "prequeue_start_time" (Jsont.option Jsont.string)
@@ -158,7 +159,8 @@ module Event_result = struct
     |> Jsont.Object.mem "suspended" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suspended)
-    |> Jsont.Object.mem "total_active_users" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "total_active_users"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_active_users)
     |> Jsont.Object.mem "turnstile_action"
@@ -273,7 +275,7 @@ module Query_event = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "new_users_per_minute"
-         (Cloudflare_runtime.nullable Jsont.int64)
+         (Cloudflare_runtime.nullable Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.new_users_per_minute)
     |> Jsont.Object.mem "prequeue_start_time"
@@ -295,7 +297,7 @@ module Query_event = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suspended)
     |> Jsont.Object.mem "total_active_users"
-         (Cloudflare_runtime.nullable Jsont.int64)
+         (Cloudflare_runtime.nullable Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_active_users)
     |> Jsont.Object.mem "turnstile_action"

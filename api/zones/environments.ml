@@ -66,7 +66,7 @@ module Environment = struct
          ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.mem "ref" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "version" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

@@ -80,7 +80,7 @@ module Policy_audit_entry = struct
     |> Jsont.Object.mem "action" Policy_action.jsont ~enc:(fun (r : t) ->
         r.action)
     |> Jsont.Object.mem "balance_cents"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.balance_cents)
     |> Jsont.Object.mem "billing_period_end"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -95,14 +95,14 @@ module Policy_audit_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "policy_version"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.policy_version)
     |> Jsont.Object.mem "reason" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.mem "source" Policy_audit_entry_source.jsont
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "threshold_cents"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.threshold_cents)
     |> Jsont.Object.mem "trigger" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.trigger)

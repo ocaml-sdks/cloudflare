@@ -93,7 +93,7 @@ module Snapshot_expiration_config = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.max_snapshot_age)
     |> Jsont.Object.mem "min_snapshots_to_keep"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.min_snapshots_to_keep)
     |> Jsont.Object.mem "state" Catalog_maintenance_state.jsont
          ~enc:(fun (r : t) -> r.state)

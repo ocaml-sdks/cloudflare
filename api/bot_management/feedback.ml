@@ -10,8 +10,9 @@ module Metric_requests = struct
         { metric; requests })
     |> Jsont.Object.mem "metric" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.metric)
-    |> Jsont.Object.mem "requests" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.requests)
+    |> Jsont.Object.mem "requests"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.requests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~metric ~requests () = { metric; requests }
@@ -96,8 +97,9 @@ module Feedback_report = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_request_seen_at)
-    |> Jsont.Object.mem "requests" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.requests)
+    |> Jsont.Object.mem "requests"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.requests)
     |> Jsont.Object.mem "requests_by_attribute"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map (Jsont.list Metric_requests.jsont)))
@@ -105,12 +107,12 @@ module Feedback_report = struct
          ~enc:(fun (r : t) -> r.requests_by_attribute)
     |> Jsont.Object.mem "requests_by_score"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.int64))
+            (Jsont.Object.as_string_map Cloudflare_runtime.int64))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.requests_by_score)
     |> Jsont.Object.mem "requests_by_score_src"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
-            (Jsont.Object.as_string_map Jsont.int64))
+            (Jsont.Object.as_string_map Cloudflare_runtime.int64))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.requests_by_score_src)
     |> Jsont.Object.mem "subtype" (Jsont.option Jsont.string)

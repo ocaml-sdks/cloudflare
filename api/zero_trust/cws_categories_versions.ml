@@ -52,17 +52,17 @@ module Category_version_summary = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.bundle_hash)
     |> Jsont.Object.mem "category_count"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.category_count)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "definition_count"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.definition_count)
     |> Jsont.Object.mem "group_count"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.group_count)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -128,7 +128,7 @@ module Bundle_group = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "legacy_id" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "legacy_id" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.legacy_id)
     |> Jsont.Object.mem "member_ids"
@@ -234,7 +234,7 @@ module Bundle_category = struct
            ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
       |> Jsont.Object.mem "kind" (Cloudflare_runtime.lenient "" Jsont.string)
            ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
-      |> Jsont.Object.mem "legacy_id" (Jsont.option Jsont.int64)
+      |> Jsont.Object.mem "legacy_id" (Jsont.option Cloudflare_runtime.int64)
            ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
            ~enc:(fun (r : t) -> r.legacy_id)
       |> Jsont.Object.mem "metadata"
@@ -334,17 +334,17 @@ module Category_version = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.bundle_hash)
     |> Jsont.Object.mem "category_count"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.category_count)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "definition_count"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.definition_count)
     |> Jsont.Object.mem "group_count"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.group_count)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)

@@ -31,22 +31,22 @@ module Limits = struct
           used_document_fingerprints;
         })
     |> Jsont.Object.mem "max_custom_regex_entries"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.max_custom_regex_entries)
     |> Jsont.Object.mem "max_dataset_cells"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.max_dataset_cells)
     |> Jsont.Object.mem "max_document_fingerprints"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.max_document_fingerprints)
     |> Jsont.Object.mem "used_custom_regex_entries"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.used_custom_regex_entries)
     |> Jsont.Object.mem "used_dataset_cells"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.used_dataset_cells)
     |> Jsont.Object.mem "used_document_fingerprints"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.used_document_fingerprints)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

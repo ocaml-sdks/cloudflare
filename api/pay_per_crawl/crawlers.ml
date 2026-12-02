@@ -66,7 +66,7 @@ module Crawler_entry = struct
     |> Jsont.Object.mem "category_id" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.category_id)
-    |> Jsont.Object.mem "heuristic_id" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "heuristic_id" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.heuristic_id)
     |> Jsont.Object.mem "info_url" (Jsont.option Jsont.string)
@@ -93,7 +93,7 @@ module Crawler_entry = struct
     |> Jsont.Object.mem "user_agent" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user_agent)
-    |> Jsont.Object.mem "verified_id" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "verified_id" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verified_id)
     |> Jsont.Object.mem "visible" (Jsont.option Jsont.bool)

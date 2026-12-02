@@ -422,7 +422,7 @@ module Videos = struct
     |> Jsont.Object.mem "maxDurationSeconds" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_duration_seconds)
-    |> Jsont.Object.mem "maxSizeBytes" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "maxSizeBytes" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_size_bytes)
     |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)

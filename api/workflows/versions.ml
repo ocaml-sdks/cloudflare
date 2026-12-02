@@ -7,7 +7,7 @@ module List_item_concurrency = struct
 
   let jsont =
     Jsont.Object.map ~kind:"List_item_concurrency" (fun limit -> { limit })
-    |> Jsont.Object.mem "limit" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "limit" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -22,10 +22,12 @@ module List_item_default_retention = struct
     Jsont.Object.map ~kind:"List_item_default_retention"
       (fun error_retention success_retention ->
         { error_retention; success_retention })
-    |> Jsont.Object.mem "error_retention" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "error_retention"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_retention)
-    |> Jsont.Object.mem "success_retention" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "success_retention"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -57,7 +59,7 @@ module List_item_limits = struct
 
   let jsont =
     Jsont.Object.map ~kind:"List_item_limits" (fun steps -> { steps })
-    |> Jsont.Object.mem "steps" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "steps" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.steps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

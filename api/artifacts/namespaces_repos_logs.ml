@@ -52,10 +52,11 @@ module Get_item = struct
         })
     |> Jsont.Object.mem "author" Get_item_author.jsont ~enc:(fun (r : t) ->
         r.author)
-    |> Jsont.Object.mem "authoredAt" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.authored_at)
+    |> Jsont.Object.mem "authoredAt"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.authored_at)
     |> Jsont.Object.mem "committedAt"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.committed_at)
     |> Jsont.Object.mem "committer" Get_item_author.jsont ~enc:(fun (r : t) ->
         r.committer)

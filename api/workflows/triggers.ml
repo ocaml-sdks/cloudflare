@@ -109,8 +109,9 @@ module Delete_result = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Delete_result" (fun deleted -> { deleted })
-    |> Jsont.Object.mem "deleted" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.deleted)
+    |> Jsont.Object.mem "deleted"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.deleted)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~deleted () = { deleted }

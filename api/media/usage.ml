@@ -8,10 +8,11 @@ module Stream_usage_data_point = struct
   let jsont =
     Jsont.Object.map ~kind:"Stream_usage_data_point"
       (fun stream_minutes_viewed ts -> { stream_minutes_viewed; ts })
-    |> Jsont.Object.mem "streamMinutesViewed" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "streamMinutesViewed"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stream_minutes_viewed)
-    |> Jsont.Object.mem "ts" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "ts" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

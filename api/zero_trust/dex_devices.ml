@@ -379,7 +379,7 @@ module Device = struct
     |> Jsont.Object.mem "batteryCharging" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.battery_charging)
-    |> Jsont.Object.mem "batteryCycles" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "batteryCycles" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.battery_cycles)
     |> Jsont.Object.mem "batteryPct" (Jsont.option Jsont.number)
@@ -411,13 +411,13 @@ module Device = struct
     |> Jsont.Object.mem "deviceRegistration" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.device_registration)
-    |> Jsont.Object.mem "diskReadBps" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "diskReadBps" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disk_read_bps)
     |> Jsont.Object.mem "diskUsagePct" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disk_usage_pct)
-    |> Jsont.Object.mem "diskWriteBps" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "diskWriteBps" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disk_write_bps)
     |> Jsont.Object.mem "dohSubdomain" (Jsont.option Jsont.string)
@@ -449,10 +449,10 @@ module Device = struct
          ~enc:(fun (r : t) -> r.metal)
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "networkRcvdBps" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "networkRcvdBps" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.network_rcvd_bps)
-    |> Jsont.Object.mem "networkSentBps" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "networkSentBps" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.network_sent_bps)
     |> Jsont.Object.mem "networkSsid" (Jsont.option Jsont.string)
@@ -463,7 +463,7 @@ module Device = struct
          ~enc:(fun (r : t) -> r.person_email)
     |> Jsont.Object.mem "platform" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.platform)
-    |> Jsont.Object.mem "ramAvailableKb" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "ramAvailableKb" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ram_available_kb)
     |> Jsont.Object.mem "ramUsedPct" (Jsont.option Jsont.number)
@@ -494,7 +494,8 @@ module Device = struct
          ~enc:(fun (r : t) -> r.tunnel_type)
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "wifiStrengthDbm" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "wifiStrengthDbm"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wifi_strength_dbm)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

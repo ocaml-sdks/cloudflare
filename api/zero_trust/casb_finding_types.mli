@@ -206,7 +206,7 @@ Example: [2024-01-15T10:30:00Z]. *)
         (** The SaaS/Cloud vendor of the platform with which the finding is associated.
 
 Example: [Google Workspace]. *)
-    version : int option;
+    version : Openapi_runtime.Uint32.t option;
         (** Current version of the finding type. Incremented on each update. *)
   }
 
@@ -230,7 +230,7 @@ Example: [Google Workspace]. *)
     severity:Base_finding_type_severity.t ->
     ?updated_at:Ptime.t ->
     ?vendor:string ->
-    ?version:int ->
+    ?version:Openapi_runtime.Uint32.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -478,7 +478,7 @@ Example: [2024-01-15T10:30:00Z]. *)
         (** The SaaS/Cloud vendor of the platform with which the finding is associated.
 
 Example: [Google Workspace]. *)
-    version : int;
+    version : Openapi_runtime.Uint32.t;
         (** Current version of the finding type. Incremented on each update. *)
   }
 
@@ -502,7 +502,7 @@ Example: [Google Workspace]. *)
     severity:Base_finding_type_severity.t ->
     ?updated_at:Ptime.t ->
     ?vendor:string ->
-    ?version:int ->
+    ?version:Openapi_runtime.Uint32.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

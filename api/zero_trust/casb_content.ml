@@ -54,10 +54,12 @@ module Dlp_context = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "match_context_max_extent" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "match_context_max_extent"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.match_context_max_extent)
-    |> Jsont.Object.mem "match_context_min_extent" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "match_context_min_extent"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.match_context_min_extent)
     |> Jsont.Object.mem "match_context_payload" (Jsont.option Jsont.json)

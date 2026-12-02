@@ -925,8 +925,9 @@ module Get_result = struct
          ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.mem "status" List_item_status.jsont ~enc:(fun (r : t) ->
         r.status)
-    |> Jsont.Object.mem "step_count" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.step_count)
+    |> Jsont.Object.mem "step_count"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.step_count)
     |> Jsont.Object.mem "steps"
          (Cloudflare_runtime.lenient []
             (Jsont.list Get_result_steps_item.jsont))
