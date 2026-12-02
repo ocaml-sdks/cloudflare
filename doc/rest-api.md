@@ -42,6 +42,11 @@ let print_records ~zone_name =
   `2026-11-16T20:45:29.697332Z`). Such members are options, even required
   ones (`null`, absent or `""` is `None`; a malformed value fails
   decoding), except in form bodies.
+- **Integers** are `int`s, which hold 31 bits with wasm_of_ocaml and 32
+  with js_of_ocaml (63 natively): those the specification says may be
+  larger are `int64` (`format: int64`, read from JSON numbers or decimal
+  strings) or `Openapi_runtime.Uint32.t` (`format: uint32`, a private
+  `int64`: `(asn :> int64)`).
 - **Request bodies** are records for JSON bodies, strings for raw ones,
   and records with one field per part for `multipart/form-data` (text,
   JSON, or a `Cloudflare_runtime.Multipart.file` for files). Uploading a

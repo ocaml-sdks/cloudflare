@@ -26,6 +26,11 @@ First release.
   (`Cloudflare_runtime.date_time`, from openapi-runtime). Their members
   are options even when required (`null`, absent and `""` are `None`;
   1,187 were plain strings). Checked live on DNS records' `modified_on`.
+- Integers that an OCaml `int` does not hold with wasm_of_ocaml (31
+  bits) or js_of_ocaml (32): `uint32` members are
+  `Openapi_runtime.Uint32.t` (a private `int64`: `cloudflare_asn`,
+  `version`, `error_code`, 7 members), and `int64` ones are read leniently
+  (JSON numbers or decimal strings, `Cloudflare_runtime.int64`).
 - Every record type has a `make` constructor (optional arguments for the
   members that may be absent; required members the server sets default to
   their zero value). Path parameters come first, in the order of the path.
