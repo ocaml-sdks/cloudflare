@@ -1035,7 +1035,7 @@ let get ~account_id ~script_tag ~preview_id () =
          (Cloudflare_runtime.result_jsont Preview_response.jsont))
     ()
 
-let update ~account_id ~script_tag ~preview_id ~body () =
+let edit ~account_id ~script_tag ~preview_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""

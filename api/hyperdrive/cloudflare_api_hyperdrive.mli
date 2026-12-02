@@ -862,3 +862,8 @@ Returns a short-lived signed authorization for creating a database that is bille
 {b Accepted API token permissions} (at least one required){b :} Hyperdrive PlanetScale Setup, Billing Write.
 
 @param account_id The Cloudflare account ID. *)
+
+(** {1 Subgroups} *)
+
+module Mtls = Mtls
+(** Group [hyperdrive.mtls]. *)

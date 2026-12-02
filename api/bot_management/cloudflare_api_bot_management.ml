@@ -265,6 +265,7 @@ module Bot_fight_mode_config = struct
     enable_js : bool option;
     is_robots_txt_managed : bool option;
     jsd_api_results_enabled : bool option;
+    site_insights_sharing_enabled : bool option;
     using_latest_model : bool option;
     fight_mode : bool option;
     stale_zone_configuration :
@@ -287,6 +288,7 @@ module Bot_fight_mode_config = struct
         enable_js
         is_robots_txt_managed
         jsd_api_results_enabled
+        site_insights_sharing_enabled
         using_latest_model
         fight_mode
         stale_zone_configuration
@@ -305,6 +307,7 @@ module Bot_fight_mode_config = struct
           enable_js;
           is_robots_txt_managed;
           jsd_api_results_enabled;
+          site_insights_sharing_enabled;
           using_latest_model;
           fight_mode;
           stale_zone_configuration;
@@ -352,6 +355,10 @@ module Bot_fight_mode_config = struct
     |> Jsont.Object.mem "jsd_api_results_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jsd_api_results_enabled)
+    |> Jsont.Object.mem "site_insights_sharing_enabled"
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.site_insights_sharing_enabled)
     |> Jsont.Object.mem "using_latest_model" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.using_latest_model)
@@ -367,8 +374,9 @@ module Bot_fight_mode_config = struct
   let make ?ai_agents ?ai_bots_migration_opt_out ?ai_bots_protection ?ai_search
       ?ai_training ?ai_user ?bot_preference_sync_enabled ?cf_robots_variant
       ?content_bots_protection ?crawler_protection ?enable_js
-      ?is_robots_txt_managed ?jsd_api_results_enabled ?using_latest_model
-      ?fight_mode ?stale_zone_configuration () =
+      ?is_robots_txt_managed ?jsd_api_results_enabled
+      ?site_insights_sharing_enabled ?using_latest_model ?fight_mode
+      ?stale_zone_configuration () =
     {
       ai_agents;
       ai_bots_migration_opt_out;
@@ -383,6 +391,7 @@ module Bot_fight_mode_config = struct
       enable_js;
       is_robots_txt_managed;
       jsd_api_results_enabled;
+      site_insights_sharing_enabled;
       using_latest_model;
       fight_mode;
       stale_zone_configuration;
@@ -454,6 +463,7 @@ module Sbfm_definitely_config = struct
     enable_js : bool option;
     is_robots_txt_managed : bool option;
     jsd_api_results_enabled : bool option;
+    site_insights_sharing_enabled : bool option;
     using_latest_model : bool option;
     optimize_wordpress : bool option;
     sbfm_definitely_automated : Sbfm_definitely_automated.t option;
@@ -479,6 +489,7 @@ module Sbfm_definitely_config = struct
         enable_js
         is_robots_txt_managed
         jsd_api_results_enabled
+        site_insights_sharing_enabled
         using_latest_model
         optimize_wordpress
         sbfm_definitely_automated
@@ -500,6 +511,7 @@ module Sbfm_definitely_config = struct
           enable_js;
           is_robots_txt_managed;
           jsd_api_results_enabled;
+          site_insights_sharing_enabled;
           using_latest_model;
           optimize_wordpress;
           sbfm_definitely_automated;
@@ -550,6 +562,10 @@ module Sbfm_definitely_config = struct
     |> Jsont.Object.mem "jsd_api_results_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jsd_api_results_enabled)
+    |> Jsont.Object.mem "site_insights_sharing_enabled"
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.site_insights_sharing_enabled)
     |> Jsont.Object.mem "using_latest_model" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.using_latest_model)
@@ -577,10 +593,10 @@ module Sbfm_definitely_config = struct
   let make ?ai_agents ?ai_bots_migration_opt_out ?ai_bots_protection ?ai_search
       ?ai_training ?ai_user ?bot_preference_sync_enabled ?cf_robots_variant
       ?content_bots_protection ?crawler_protection ?enable_js
-      ?is_robots_txt_managed ?jsd_api_results_enabled ?using_latest_model
-      ?optimize_wordpress ?sbfm_definitely_automated
-      ?sbfm_static_resource_protection ?sbfm_verified_bots
-      ?stale_zone_configuration () =
+      ?is_robots_txt_managed ?jsd_api_results_enabled
+      ?site_insights_sharing_enabled ?using_latest_model ?optimize_wordpress
+      ?sbfm_definitely_automated ?sbfm_static_resource_protection
+      ?sbfm_verified_bots ?stale_zone_configuration () =
     {
       ai_agents;
       ai_bots_migration_opt_out;
@@ -595,6 +611,7 @@ module Sbfm_definitely_config = struct
       enable_js;
       is_robots_txt_managed;
       jsd_api_results_enabled;
+      site_insights_sharing_enabled;
       using_latest_model;
       optimize_wordpress;
       sbfm_definitely_automated;
@@ -653,6 +670,7 @@ module Sbfm_likely_config = struct
     enable_js : bool option;
     is_robots_txt_managed : bool option;
     jsd_api_results_enabled : bool option;
+    site_insights_sharing_enabled : bool option;
     using_latest_model : bool option;
     optimize_wordpress : bool option;
     sbfm_definitely_automated : Sbfm_definitely_automated.t option;
@@ -679,6 +697,7 @@ module Sbfm_likely_config = struct
         enable_js
         is_robots_txt_managed
         jsd_api_results_enabled
+        site_insights_sharing_enabled
         using_latest_model
         optimize_wordpress
         sbfm_definitely_automated
@@ -701,6 +720,7 @@ module Sbfm_likely_config = struct
           enable_js;
           is_robots_txt_managed;
           jsd_api_results_enabled;
+          site_insights_sharing_enabled;
           using_latest_model;
           optimize_wordpress;
           sbfm_definitely_automated;
@@ -752,6 +772,10 @@ module Sbfm_likely_config = struct
     |> Jsont.Object.mem "jsd_api_results_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jsd_api_results_enabled)
+    |> Jsont.Object.mem "site_insights_sharing_enabled"
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.site_insights_sharing_enabled)
     |> Jsont.Object.mem "using_latest_model" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.using_latest_model)
@@ -783,8 +807,9 @@ module Sbfm_likely_config = struct
   let make ?ai_agents ?ai_bots_migration_opt_out ?ai_bots_protection ?ai_search
       ?ai_training ?ai_user ?bot_preference_sync_enabled ?cf_robots_variant
       ?content_bots_protection ?crawler_protection ?enable_js
-      ?is_robots_txt_managed ?jsd_api_results_enabled ?using_latest_model
-      ?optimize_wordpress ?sbfm_definitely_automated ?sbfm_likely_automated
+      ?is_robots_txt_managed ?jsd_api_results_enabled
+      ?site_insights_sharing_enabled ?using_latest_model ?optimize_wordpress
+      ?sbfm_definitely_automated ?sbfm_likely_automated
       ?sbfm_static_resource_protection ?sbfm_verified_bots
       ?stale_zone_configuration () =
     {
@@ -801,6 +826,7 @@ module Sbfm_likely_config = struct
       enable_js;
       is_robots_txt_managed;
       jsd_api_results_enabled;
+      site_insights_sharing_enabled;
       using_latest_model;
       optimize_wordpress;
       sbfm_definitely_automated;
@@ -888,6 +914,7 @@ module Bm_subscription_config = struct
     enable_js : bool option;
     is_robots_txt_managed : bool option;
     jsd_api_results_enabled : bool option;
+    site_insights_sharing_enabled : bool option;
     using_latest_model : bool option;
     auto_update_model : bool option;
     bm_cookie_enabled : bool option;
@@ -912,6 +939,7 @@ module Bm_subscription_config = struct
         enable_js
         is_robots_txt_managed
         jsd_api_results_enabled
+        site_insights_sharing_enabled
         using_latest_model
         auto_update_model
         bm_cookie_enabled
@@ -932,6 +960,7 @@ module Bm_subscription_config = struct
           enable_js;
           is_robots_txt_managed;
           jsd_api_results_enabled;
+          site_insights_sharing_enabled;
           using_latest_model;
           auto_update_model;
           bm_cookie_enabled;
@@ -981,6 +1010,10 @@ module Bm_subscription_config = struct
     |> Jsont.Object.mem "jsd_api_results_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jsd_api_results_enabled)
+    |> Jsont.Object.mem "site_insights_sharing_enabled"
+         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.site_insights_sharing_enabled)
     |> Jsont.Object.mem "using_latest_model" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.using_latest_model)
@@ -1002,9 +1035,9 @@ module Bm_subscription_config = struct
   let make ?ai_agents ?ai_bots_migration_opt_out ?ai_bots_protection ?ai_search
       ?ai_training ?ai_user ?bot_preference_sync_enabled ?cf_robots_variant
       ?content_bots_protection ?crawler_protection ?enable_js
-      ?is_robots_txt_managed ?jsd_api_results_enabled ?using_latest_model
-      ?auto_update_model ?bm_cookie_enabled ?stale_zone_configuration
-      ?suppress_session_score () =
+      ?is_robots_txt_managed ?jsd_api_results_enabled
+      ?site_insights_sharing_enabled ?using_latest_model ?auto_update_model
+      ?bm_cookie_enabled ?stale_zone_configuration ?suppress_session_score () =
     {
       ai_agents;
       ai_bots_migration_opt_out;
@@ -1019,6 +1052,7 @@ module Bm_subscription_config = struct
       enable_js;
       is_robots_txt_managed;
       jsd_api_results_enabled;
+      site_insights_sharing_enabled;
       using_latest_model;
       auto_update_model;
       bm_cookie_enabled;
@@ -1056,6 +1090,7 @@ module Get_result = struct
                    "enable_js";
                    "is_robots_txt_managed";
                    "jsd_api_results_enabled";
+                   "site_insights_sharing_enabled";
                    "using_latest_model";
                    "fight_mode";
                    "stale_zone_configuration";
@@ -1079,6 +1114,7 @@ module Get_result = struct
                    "enable_js";
                    "is_robots_txt_managed";
                    "jsd_api_results_enabled";
+                   "site_insights_sharing_enabled";
                    "using_latest_model";
                    "optimize_wordpress";
                    "sbfm_definitely_automated";
@@ -1105,6 +1141,7 @@ module Get_result = struct
                    "enable_js";
                    "is_robots_txt_managed";
                    "jsd_api_results_enabled";
+                   "site_insights_sharing_enabled";
                    "using_latest_model";
                    "optimize_wordpress";
                    "sbfm_definitely_automated";
@@ -1132,6 +1169,7 @@ module Get_result = struct
                    "enable_js";
                    "is_robots_txt_managed";
                    "jsd_api_results_enabled";
+                   "site_insights_sharing_enabled";
                    "using_latest_model";
                    "auto_update_model";
                    "bm_cookie_enabled";
@@ -1186,6 +1224,7 @@ module Config_single = struct
                    "enable_js";
                    "is_robots_txt_managed";
                    "jsd_api_results_enabled";
+                   "site_insights_sharing_enabled";
                    "using_latest_model";
                    "fight_mode";
                    "stale_zone_configuration";
@@ -1209,6 +1248,7 @@ module Config_single = struct
                    "enable_js";
                    "is_robots_txt_managed";
                    "jsd_api_results_enabled";
+                   "site_insights_sharing_enabled";
                    "using_latest_model";
                    "optimize_wordpress";
                    "sbfm_definitely_automated";
@@ -1235,6 +1275,7 @@ module Config_single = struct
                    "enable_js";
                    "is_robots_txt_managed";
                    "jsd_api_results_enabled";
+                   "site_insights_sharing_enabled";
                    "using_latest_model";
                    "optimize_wordpress";
                    "sbfm_definitely_automated";
@@ -1262,6 +1303,7 @@ module Config_single = struct
                    "enable_js";
                    "is_robots_txt_managed";
                    "jsd_api_results_enabled";
+                   "site_insights_sharing_enabled";
                    "using_latest_model";
                    "auto_update_model";
                    "bm_cookie_enabled";

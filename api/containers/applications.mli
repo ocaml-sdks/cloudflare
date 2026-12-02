@@ -395,8 +395,6 @@ end
 (** The Containers scheduler manages this application's instances, configuration, versions, and rollouts. *)
 module Scheduled_application : sig
   type t = {
-    active_rollout_id : string option;
-        (** An identifier for a specific rollout within an application. *)
     configuration : User_deployment_configuration.t;
         (** User-specified container configuration. *)
     constraints : Application_constraints.t option;
@@ -417,7 +415,6 @@ module Scheduled_application : sig
   (** JSON codec. *)
 
   val make :
-    ?active_rollout_id:string ->
     configuration:User_deployment_configuration.t ->
     ?constraints:Application_constraints.t ->
     ?durable_objects:Application_durable_objects_configuration.t ->
@@ -429,6 +426,17 @@ module Scheduled_application : sig
     version:int ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Default disk allocation. Cannot be combined with instance_type. *)
+module Durable_object_application_configuration_disk : sig
+  type t = { size_mb : int }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : size_mb:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -447,6 +455,35 @@ end
 module Durable_object_application_configuration : sig
   type t = {
     authorized_keys : User_ssh_public_key.t list option;
+    command : string list option;
+        [@ocaml.doc
+          "The command that runs when the container starts, passed to the \
+           entrypoint. You can override this at run-time. If you override only \
+           the command, it gets passed to the default entrypoint specified in \
+           the image.\n\n\
+           Example: [[\"myapp\",\"--default-option\"]]."]
+    disk : Durable_object_application_configuration_disk.t option;
+        (** Default disk allocation. Cannot be combined with instance_type. *)
+    entrypoint : string list option;
+        [@ocaml.doc
+          "The entry point for the container, specifying the executable to run \
+           when the container starts. You can override this at run-time. If \
+           you do, the default command from the image is ignored. Specify both \
+           entrypoint and command at run-time to completely replace the image \
+           defaults.\n\n\
+           Example: [[\"/bin/bash\"]]."]
+    environment_variables : Environment_variable.t list option;
+        (** Container environment variables. Start options override matching application variable names. *)
+    image : string option;
+        (** Default image for a container started without an explicit image or guest snapshot. *)
+    instance_type : string option;
+        (** Default resource allocation for a container started without an explicit instance.
+
+Example: [lite]. *)
+    memory_mib : int option;
+        (** Default memory allocation, in MiB. Cannot be combined with instance_type. *)
+    vcpu : float option;
+        (** Default vCPU allocation. Cannot be combined with instance_type. *)
     wrangler_ssh : Wrangler_ssh_config.t option;
         (** Configuration properties for connecting with SSH to a container using Wrangler. *)
   }
@@ -456,6 +493,14 @@ module Durable_object_application_configuration : sig
 
   val make :
     ?authorized_keys:User_ssh_public_key.t list ->
+    ?command:string list ->
+    ?disk:Durable_object_application_configuration_disk.t ->
+    ?entrypoint:string list ->
+    ?environment_variables:Environment_variable.t list ->
+    ?image:string ->
+    ?instance_type:string ->
+    ?memory_mib:int ->
+    ?vcpu:float ->
     ?wrangler_ssh:Wrangler_ssh_config.t ->
     unit ->
     t
@@ -569,6 +614,7 @@ module Durable_object_application : sig
         (** Aggregate current activity for the latest observed placement of each instance. Runtime snapshots feed periodic background sweeps. Counts refresh after each complete sweep. Instance listings retain their separate three-month history for failure discovery. *)
     observability : Durable_object_application_observability.t option;
         (** Application-wide logging settings for a Durable Object-managed application. The application publishes these settings to its runtime metadata. Updating them does not create a deployment or rollout. *)
+    version : int option;  (** The latest application configuration version. *)
   }
 
   val jsont : t Jsont.t
@@ -580,6 +626,7 @@ module Durable_object_application : sig
     durable_objects:Durable_objects_configuration_namespace_id.t ->
     ?health:Durable_object_application_health.t ->
     ?observability:Durable_object_application_observability.t ->
+    ?version:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -596,6 +643,8 @@ module Containers_application_response : sig
 
   type t = {
     account_id : string;  (** A unique identifier for the user's account. *)
+    active_rollout_id : string option;
+        (** An identifier for a specific rollout within an application. *)
     created_at : string;
         (** UTC timestamp string in ISO 8601 format.
 
@@ -616,6 +665,7 @@ Example: [2021-04-01T12:32:41.488Z]. *)
 
   val make :
     account_id:string ->
+    ?active_rollout_id:string ->
     created_at:string ->
     id:string ->
     name:string ->

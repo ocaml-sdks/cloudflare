@@ -145,9 +145,8 @@ val list :
   Application_version.t list Cloudflare_runtime.op
 [@@ocaml.doc
   "List all application versions.\n\n\
-   Returns all versions for a scheduler-backed application with \
-   [scheduling_policy: \"default\"]. Versions and rollouts do not apply to \
-   applications with [scheduling_policy: \"durable_object\"].\n\n\
+   Returns configuration history for applications with [scheduling_policy: \
+   \"default\"] and for Durable Object applications with versioning enabled.\n\n\
    {b Request:} [GET \
    /accounts/{account_id}/containers/applications/{application_id}/versions]\n\n\
    {b Accepted API token permissions} (at least one required){b :} Workers \

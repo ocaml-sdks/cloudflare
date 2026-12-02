@@ -383,21 +383,52 @@ module Queue = struct
     }
 end
 
-module Create_body = struct
-  type t = { jurisdiction : Jurisdiction.t option; queue_name : string }
+module Create_body_settings = struct
+  type t = {
+    delivery_delay : int option;
+    message_retention_period : int option;
+  }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun jurisdiction queue_name ->
-        { jurisdiction; queue_name })
+    Jsont.Object.map ~kind:"Create_body_settings"
+      (fun delivery_delay message_retention_period ->
+        { delivery_delay; message_retention_period })
+    |> Jsont.Object.mem "delivery_delay" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.delivery_delay)
+    |> Jsont.Object.mem "message_retention_period" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.message_retention_period)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?delivery_delay ?message_retention_period () =
+    { delivery_delay; message_retention_period }
+end
+
+module Create_body = struct
+  type t = {
+    jurisdiction : Jurisdiction.t option;
+    queue_name : string;
+    settings : Create_body_settings.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body"
+      (fun jurisdiction queue_name settings ->
+        { jurisdiction; queue_name; settings })
     |> Jsont.Object.mem "jurisdiction" (Jsont.option Jurisdiction.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "queue_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.queue_name)
+    |> Jsont.Object.mem "settings" (Jsont.option Create_body_settings.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?jurisdiction ~queue_name () = { jurisdiction; queue_name }
+  let make ?jurisdiction ~queue_name ?settings () =
+    { jurisdiction; queue_name; settings }
 end
 
 let list ~account_id ?page ?per_page () =

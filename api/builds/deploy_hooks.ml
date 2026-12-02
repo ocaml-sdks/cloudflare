@@ -269,7 +269,7 @@ let get ~account_id ~script_name ~deploy_hook_uuid () =
          (Cloudflare_runtime.result_jsont Deploy_hook_response.jsont))
     ()
 
-let update ~account_id ~script_name ~deploy_hook_uuid ~body () =
+let replace ~account_id ~script_name ~deploy_hook_uuid ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""

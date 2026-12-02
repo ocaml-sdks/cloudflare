@@ -271,17 +271,44 @@ module Queue : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-create}. *)
-module Create_body : sig
+(** Optional delivery and message retention settings for the new queue. *)
+module Create_body_settings : sig
   type t = {
-    jurisdiction : Jurisdiction.t option;  (** Example: [eu]. *)
-    queue_name : string;  (** Example: [example-queue]. *)
+    delivery_delay : int option;
+        (** Number of seconds to delay delivery of all messages to consumers.
+
+Example: [5]. *)
+    message_retention_period : int option;
+        (** Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.
+
+Example: [3600]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?jurisdiction:Jurisdiction.t -> queue_name:string -> unit -> t
+  val make : ?delivery_delay:int -> ?message_retention_period:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-create}. *)
+module Create_body : sig
+  type t = {
+    jurisdiction : Jurisdiction.t option;  (** Example: [eu]. *)
+    queue_name : string;  (** Example: [example-queue]. *)
+    settings : Create_body_settings.t option;
+        (** Optional delivery and message retention settings for the new queue. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?jurisdiction:Jurisdiction.t ->
+    queue_name:string ->
+    ?settings:Create_body_settings.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
