@@ -150,6 +150,18 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
 - [ ] Later, maybe: typed queries from GitHub's GraphQL schema (generated
   codecs, or graphql_ppx).
 
+### Integers on js_of_ocaml and wasm_of_ocaml
+
+- [ ] `integer` is OCaml `int` (also `int32` and `uint32`), decoded with
+  `Jsont.int`: under js_of_ocaml values from 2^31 fail to decode, under
+  wasm_of_ocaml from 2^30 (31-bit ints), and one such member fails the
+  whole response. Examples: Google's 592 `uint32` members (AS numbers
+  around 4.2e9), Stripe's Unix timestamps (around 1.8e9, over 2^30), any
+  large count or size. Natively ints have 63 bits. To decide: map `uint32`
+  (and `int64`, and integers without a format?) to `Int64`/`float`, or make
+  the codec lenient on those targets; Cloudflare's Workers run under both.
+  (From the gcloud review; gcloud routes `uint32` to int64 on its side.)
+
 ### Runtime and runners
 
 - [ ] **HTTP transport** (notes: `ocaml_cloud_sdk_http_transport_architecture.md`):
