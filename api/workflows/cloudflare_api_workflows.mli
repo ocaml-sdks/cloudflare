@@ -41,18 +41,18 @@ end
 module List_item : sig
   type t = {
     class_name : string;
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
     instances : float Cloudflare_runtime.String_map.t;
     jurisdiction : List_item_jurisdiction.t option;
         (** Jurisdiction where instances of this workflow run and store data. Set when the workflow is created and cannot be changed. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     schedules : List_item_schedules_item.t list option;
     script_deleted : bool option;
         (** Whether the bound Worker was deleted, leaving this Workflow inactive. *)
     script_name : string;
-    triggered_on : string option;
+    triggered_on : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -60,16 +60,16 @@ module List_item : sig
 
   val make :
     class_name:string ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
     instances:float Cloudflare_runtime.String_map.t ->
     ?jurisdiction:List_item_jurisdiction.t ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     ?schedules:List_item_schedules_item.t list ->
     ?script_deleted:bool ->
     script_name:string ->
-    ?triggered_on:string ->
+    ?triggered_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -79,18 +79,18 @@ end
 module Get_result : sig
   type t = {
     class_name : string;
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
     instances : float Cloudflare_runtime.String_map.t;
     jurisdiction : List_item_jurisdiction.t option;
         (** Jurisdiction where instances of this workflow run and store data. Set when the workflow is created and cannot be changed. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     schedules : List_item_schedules_item.t list option;
     script_deleted : bool option;
         (** Whether the bound Worker was deleted, leaving this Workflow inactive. *)
     script_name : string;
-    triggered_on : string option;
+    triggered_on : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -98,16 +98,16 @@ module Get_result : sig
 
   val make :
     class_name:string ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
     instances:float Cloudflare_runtime.String_map.t ->
     ?jurisdiction:List_item_jurisdiction.t ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     ?schedules:List_item_schedules_item.t list ->
     ?script_deleted:bool ->
     script_name:string ->
-    ?triggered_on:string ->
+    ?triggered_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -232,16 +232,16 @@ end
 module Update_result : sig
   type t = {
     class_name : string;
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
     is_deleted : float;
     jurisdiction : List_item_jurisdiction.t option;
         (** Jurisdiction where instances of this workflow run and store data. Set when the workflow is created and cannot be changed. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     script_name : string;
     terminator_running : float;
-    triggered_on : string option;
+    triggered_on : Ptime.t option;
     version_id : string;
   }
 
@@ -250,15 +250,15 @@ module Update_result : sig
 
   val make :
     class_name:string ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
     is_deleted:float ->
     ?jurisdiction:List_item_jurisdiction.t ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     script_name:string ->
     terminator_running:float ->
-    ?triggered_on:string ->
+    ?triggered_on:Ptime.t ->
     version_id:string ->
     unit ->
     t

@@ -41,7 +41,7 @@ Example: [The billing item description]. *)
         (** Billing item identifier tag.
 
 Example: [b69a9f3492637782896352daae219e7d]. *)
-    occurred_at : string;
+    occurred_at : Ptime.t option;
         (** When the billing item was created.
 
 Example: [2014-03-01T12:21:59.3456Z]. *)
@@ -60,7 +60,7 @@ Example: [charge]. *)
     ?currency:string ->
     ?description:string ->
     ?id:string ->
-    ?occurred_at:string ->
+    ?occurred_at:Ptime.t ->
     ?type_:string ->
     zone:Schemas_zone.t ->
     unit ->
@@ -94,7 +94,7 @@ val list :
   ?page:float ->
   ?per_page:float ->
   ?order:List_order.t ->
-  ?occurred_at:string ->
+  ?occurred_at:Ptime.t ->
   ?type_:string ->
   ?action:string ->
   unit ->

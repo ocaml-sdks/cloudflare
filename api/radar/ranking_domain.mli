@@ -67,11 +67,11 @@ end
 (** Type of the [dateRange] member of {!Get_result_meta.t}. *)
 module Get_result_meta_date_range_item : sig
   type t = {
-    end_time : string;
+    end_time : Ptime.t option;
         (** Adjusted end of date range.
 
 Example: [2022-09-17T10:22:57.555Z]. *)
-    start_time : string;
+    start_time : Ptime.t option;
         (** Adjusted start of date range.
 
 Example: [2022-09-16T10:22:57.555Z]. *)
@@ -80,7 +80,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : end_time:string -> start_time:string -> unit -> t
+  val make : ?end_time:Ptime.t -> ?start_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -152,7 +152,7 @@ val get :
   ?ranking_type:Get_ranking_type.t ->
   ?name:string list ->
   ?include_top_locations:bool ->
-  ?date:string list ->
+  ?date:Ptime.date list ->
   ?format:Get_format.t ->
   unit ->
   Get_result.t Cloudflare_runtime.op

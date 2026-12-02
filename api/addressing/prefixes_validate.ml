@@ -48,19 +48,19 @@ module Ipam_prefixes = struct
   type t = {
     account_id : string option;
     advertised : bool option;
-    advertised_modified_at : string option;
+    advertised_modified_at : Ptime.t option;
     approved : string option;
     asn : int option;
     asn_ownership_validation_state : Asn_ownership_validation_state.t option;
     aspa_validation_state : Aspa_validation_state.t option;
     cidr : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     delegate_loa_creation : bool option;
     description : string option;
     id : string option;
     irr_validation_state : string option;
     loa_document_id : string option;
-    modified_at : string option;
+    modified_at : Ptime.t option;
     on_demand_enabled : bool option;
     on_demand_locked : bool option;
     ownership_validation_state : string option;
@@ -120,7 +120,8 @@ module Ipam_prefixes = struct
     |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advertised)
-    |> Jsont.Object.mem "advertised_modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "advertised_modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advertised_modified_at)
     |> Jsont.Object.mem "approved" (Jsont.option Jsont.string)
@@ -140,7 +141,8 @@ module Ipam_prefixes = struct
     |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "delegate_loa_creation" (Jsont.option Jsont.bool)
@@ -158,7 +160,8 @@ module Ipam_prefixes = struct
     |> Jsont.Object.mem "loa_document_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.loa_document_id)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "on_demand_enabled" (Jsont.option Jsont.bool)

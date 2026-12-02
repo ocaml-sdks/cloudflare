@@ -18,7 +18,7 @@ module Permission_group_meta = struct
     deprecated : string option;
     description : string option;
     editable : string option;
-    eol_at : string option;
+    eol_at : Ptime.t option;
     label : string option;
     scopes : string option;
     visibility : string option;
@@ -58,7 +58,8 @@ module Permission_group_meta = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "eol_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "eol_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.eol_at)
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)

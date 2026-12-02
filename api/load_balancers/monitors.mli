@@ -87,9 +87,9 @@ Example: [example.com]. *)
         (** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'.
 
 Example: [https]. *)
-    created_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string option;  (** Example: [f1aba936b94213e5b8dca0c0dbf1f9cc]. *)
-    modified_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -112,9 +112,9 @@ Example: [https]. *)
     ?retries:int ->
     ?timeout:int ->
     ?type_:Type.t ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

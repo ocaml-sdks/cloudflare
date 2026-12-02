@@ -75,14 +75,14 @@ module Browser_result_meta_confidence_info_annotations_item : sig
       Browser_result_meta_confidence_info_annotations_item_data_source.t;
         (** Data source for annotations. *)
     description : string;  (** Example: [Cable cut in Tonga]. *)
-    end_date : string;
+    end_date : Ptime.t option;
     event_type :
       Browser_result_meta_confidence_info_annotations_item_event_type.t;
         (** Event type for annotations. *)
     is_instantaneous : bool;
         (** Whether event is a single point in time or a time range. *)
     linked_url : string;
-    start_date : string;
+    start_date : Ptime.t option;
     tags : string list option;
   }
 
@@ -93,11 +93,11 @@ module Browser_result_meta_confidence_info_annotations_item : sig
     data_source:
       Browser_result_meta_confidence_info_annotations_item_data_source.t ->
     description:string ->
-    end_date:string ->
+    ?end_date:Ptime.t ->
     event_type:Browser_result_meta_confidence_info_annotations_item_event_type.t ->
     is_instantaneous:bool ->
     linked_url:string ->
-    start_date:string ->
+    ?start_date:Ptime.t ->
     ?tags:string list ->
     unit ->
     t
@@ -126,11 +126,11 @@ end
 (** Type of the [dateRange] member of {!Browser_result_meta.t}. *)
 module Browser_result_meta_date_range_item : sig
   type t = {
-    end_time : string;
+    end_time : Ptime.t option;
         (** Adjusted end of date range.
 
 Example: [2022-09-17T10:22:57.555Z]. *)
-    start_time : string;
+    start_time : Ptime.t option;
         (** Adjusted start of date range.
 
 Example: [2022-09-16T10:22:57.555Z]. *)
@@ -139,7 +139,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : end_time:string -> start_time:string -> unit -> t
+  val make : ?end_time:Ptime.t -> ?start_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -185,7 +185,7 @@ module Browser_result_meta : sig
   type t = {
     confidence_info : Browser_result_meta_confidence_info.t option;
     date_range : Browser_result_meta_date_range_item.t list;
-    last_updated : string;  (** Timestamp of the last dataset update. *)
+    last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
     normalization : Browser_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
     units : Browser_result_meta_units_item.t list;
@@ -198,7 +198,7 @@ module Browser_result_meta : sig
   val make :
     ?confidence_info:Browser_result_meta_confidence_info.t ->
     date_range:Browser_result_meta_date_range_item.t list ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     normalization:Browser_result_meta_normalization.t ->
     units:Browser_result_meta_units_item.t list ->
     unit ->
@@ -411,8 +411,8 @@ val browser :
   ?limit:int ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
@@ -480,8 +480,8 @@ val browser_family :
   ?limit:int ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->

@@ -86,12 +86,12 @@ module List_item = struct
   type t = {
     checksum : string;
     chunks_count : int option;
-    created_at : string;
+    created_at : Ptime.t option;
     error : string option;
     file_size : float option;
     id : string;
     key : string;
-    last_seen_at : string;
+    last_seen_at : Ptime.t option;
     metadata :
       List_item_metadata_value.t Cloudflare_runtime.String_map.t option;
     namespace : string;
@@ -137,7 +137,8 @@ module List_item = struct
     |> Jsont.Object.mem "chunks_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.chunks_count)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -149,7 +150,8 @@ module List_item = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "last_seen_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen_at)
     |> Jsont.Object.mem "metadata"
          (Jsont.option
@@ -166,8 +168,8 @@ module List_item = struct
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(checksum = "") ?chunks_count ?(created_at = "") ?error ?file_size
-      ?(id = "") ?(key = "") ?(last_seen_at = "") ?metadata ?(namespace = "")
+  let make ?(checksum = "") ?chunks_count ?created_at ?error ?file_size
+      ?(id = "") ?(key = "") ?last_seen_at ?metadata ?(namespace = "")
       ?next_action ?source_id ~status () =
     {
       checksum;
@@ -350,12 +352,12 @@ module Upload_result = struct
   type t = {
     checksum : string;
     chunks_count : int option;
-    created_at : string;
+    created_at : Ptime.t option;
     error : string option;
     file_size : float option;
     id : string;
     key : string;
-    last_seen_at : string;
+    last_seen_at : Ptime.t option;
     metadata :
       List_item_metadata_value.t Cloudflare_runtime.String_map.t option;
     namespace : string;
@@ -404,7 +406,8 @@ module Upload_result = struct
     |> Jsont.Object.mem "chunks_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.chunks_count)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -416,7 +419,8 @@ module Upload_result = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "last_seen_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen_at)
     |> Jsont.Object.mem "metadata"
          (Jsont.option
@@ -437,8 +441,8 @@ module Upload_result = struct
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(checksum = "") ?chunks_count ?(created_at = "") ?error ?file_size
-      ?(id = "") ?(key = "") ?(last_seen_at = "") ?metadata ?(namespace = "")
+  let make ?(checksum = "") ?chunks_count ?created_at ?error ?file_size
+      ?(id = "") ?(key = "") ?last_seen_at ?metadata ?(namespace = "")
       ?next_action ?source_id ~status ?warnings () =
     {
       checksum;
@@ -487,12 +491,12 @@ module Upsert_result = struct
   type t = {
     checksum : string;
     chunks_count : int option;
-    created_at : string;
+    created_at : Ptime.t option;
     error : string option;
     file_size : float option;
     id : string;
     key : string;
-    last_seen_at : string;
+    last_seen_at : Ptime.t option;
     metadata :
       List_item_metadata_value.t Cloudflare_runtime.String_map.t option;
     namespace : string;
@@ -538,7 +542,8 @@ module Upsert_result = struct
     |> Jsont.Object.mem "chunks_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.chunks_count)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -550,7 +555,8 @@ module Upsert_result = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "last_seen_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen_at)
     |> Jsont.Object.mem "metadata"
          (Jsont.option
@@ -567,8 +573,8 @@ module Upsert_result = struct
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(checksum = "") ?chunks_count ?(created_at = "") ?error ?file_size
-      ?(id = "") ?(key = "") ?(last_seen_at = "") ?metadata ?(namespace = "")
+  let make ?(checksum = "") ?chunks_count ?created_at ?error ?file_size
+      ?(id = "") ?(key = "") ?last_seen_at ?metadata ?(namespace = "")
       ?next_action ?source_id ~status () =
     {
       checksum;
@@ -735,7 +741,7 @@ module Logs_item = struct
     file_key : string;
     message : string option;
     processing_time_ms : int option;
-    timestamp : string;
+    timestamp : Ptime.t option;
   }
 
   let jsont =
@@ -771,12 +777,14 @@ module Logs_item = struct
     |> Jsont.Object.mem "processingTimeMs" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.processing_time_ms)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~action ?chunk_count ?error_type ~file_key ?message
-      ?processing_time_ms ~timestamp () =
+      ?processing_time_ms ?timestamp () =
     {
       action;
       chunk_count;

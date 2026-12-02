@@ -14,7 +14,7 @@ module Risk_score_integration : sig
     account_tag : string;  (** The Cloudflare account tag. *)
     active : bool;
         (** Whether this integration is enabled and should export changes in risk score. *)
-    created_at : string;
+    created_at : Ptime.t option;
         (** When the integration was created in RFC3339 format. *)
     id : string;  (** The id of the integration, a UUIDv4. *)
     integration_type : string;
@@ -36,7 +36,7 @@ module Risk_score_integration : sig
   val make :
     account_tag:string ->
     active:bool ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     integration_type:string ->
     reference_id:string ->

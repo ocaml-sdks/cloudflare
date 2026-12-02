@@ -347,7 +347,7 @@ module List_result_item : sig
 Example: [unauthenticated]. *)
     authentication_status : List_result_item_authentication_status.t option;
         (** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     created_by : string option;
     description : string option;
         (** Optional description of the MCP server.
@@ -365,16 +365,16 @@ Example: [https://example.com/mcp]. *)
 Example: [my-mcp-server]. *)
     is_shared_oauth_callback_enabled : bool option;
         (** When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server. *)
-    last_successful_sync : string option;
-    last_synced : string option;
-    modified_at : string option;
+    last_successful_sync : Ptime.t option;
+    last_synced : Ptime.t option;
+    modified_at : Ptime.t option;
     modified_by : string option;
     name : string;
         (** Display name for the MCP server.
 
 Example: [My MCP Server]. *)
     prompts : Jsont.json list;
-    registered_at : string option;
+    registered_at : Ptime.t option;
         (** Timestamp of the most recent successful admin OAuth registration. *)
     secure_web_gateway : bool option;
         (** Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
@@ -398,7 +398,7 @@ Example: [ready]. *)
     ?auth_config_summary:List_result_item_auth_config_summary.t ->
     auth_type:List_result_item_auth_type.t ->
     ?authentication_status:List_result_item_authentication_status.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?created_by:string ->
     ?description:string ->
     ?error:string ->
@@ -406,13 +406,13 @@ Example: [ready]. *)
     hostname:string ->
     id:string ->
     ?is_shared_oauth_callback_enabled:bool ->
-    ?last_successful_sync:string ->
-    ?last_synced:string ->
-    ?modified_at:string ->
+    ?last_successful_sync:Ptime.t ->
+    ?last_synced:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?modified_by:string ->
     name:string ->
     ?prompts:Jsont.json list ->
-    ?registered_at:string ->
+    ?registered_at:Ptime.t ->
     ?secure_web_gateway:bool ->
     ?status:List_result_item_status.t ->
     ?tools:Jsont.json list ->
@@ -515,7 +515,7 @@ module Create_result : sig
 Example: [unauthenticated]. *)
     authentication_status : List_result_item_authentication_status.t option;
         (** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     created_by : string option;
     description : string option;
         (** Optional description of the MCP server.
@@ -533,16 +533,16 @@ Example: [https://example.com/mcp]. *)
 Example: [my-mcp-server]. *)
     is_shared_oauth_callback_enabled : bool option;
         (** When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server. *)
-    last_successful_sync : string option;
-    last_synced : string option;
-    modified_at : string option;
+    last_successful_sync : Ptime.t option;
+    last_synced : Ptime.t option;
+    modified_at : Ptime.t option;
     modified_by : string option;
     name : string;
         (** Display name for the MCP server.
 
 Example: [My MCP Server]. *)
     prompts : Jsont.json list;
-    registered_at : string option;
+    registered_at : Ptime.t option;
         (** Timestamp of the most recent successful admin OAuth registration. *)
     secure_web_gateway : bool option;
         (** Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
@@ -566,7 +566,7 @@ Example: [ready]. *)
     ?auth_config_summary:List_result_item_auth_config_summary.t ->
     auth_type:List_result_item_auth_type.t ->
     ?authentication_status:List_result_item_authentication_status.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?created_by:string ->
     ?description:string ->
     ?error:string ->
@@ -574,13 +574,13 @@ Example: [ready]. *)
     hostname:string ->
     id:string ->
     ?is_shared_oauth_callback_enabled:bool ->
-    ?last_successful_sync:string ->
-    ?last_synced:string ->
-    ?modified_at:string ->
+    ?last_successful_sync:Ptime.t ->
+    ?last_synced:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?modified_by:string ->
     name:string ->
     ?prompts:Jsont.json list ->
-    ?registered_at:string ->
+    ?registered_at:Ptime.t ->
     ?secure_web_gateway:bool ->
     ?status:List_result_item_status.t ->
     ?tools:Jsont.json list ->

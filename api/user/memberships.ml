@@ -192,7 +192,7 @@ end
 
 module Schemas_account = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     id : string;
     legacy_flags : Schemas_account_legacy_flags.t option;
     managed_by : Schemas_account_managed_by.t option;
@@ -205,7 +205,8 @@ module Schemas_account = struct
     Jsont.Object.map ~kind:"Schemas_account"
       (fun created_on id legacy_flags managed_by name settings type_ ->
         { created_on; id; legacy_flags; managed_by; name; settings; type_ })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -458,7 +459,7 @@ module Permission_group_meta = struct
     deprecated : string option;
     description : string option;
     editable : string option;
-    eol_at : string option;
+    eol_at : Ptime.t option;
     label : string option;
     scopes : string option;
     visibility : string option;
@@ -498,7 +499,8 @@ module Permission_group_meta = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "eol_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "eol_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.eol_at)
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)

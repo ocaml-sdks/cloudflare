@@ -41,21 +41,23 @@ end
 
 module Priority_item = struct
   type t = {
-    created : string;
+    created : Ptime.t option;
     id : string;
     labels : string list;
     priority : int;
     requirement : string;
     tlp : Tlp.t;
-    updated : string;
+    updated : Ptime.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Priority_item"
       (fun created id labels priority requirement tlp updated ->
         { created; id; labels; priority; requirement; tlp; updated })
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "labels"
@@ -68,11 +70,13 @@ module Priority_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.requirement)
     |> Jsont.Object.mem "tlp" Tlp.jsont ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created ~id ~labels ~priority ~requirement ~tlp ~updated () =
+  let make ?created ~id ~labels ~priority ~requirement ~tlp ?updated () =
     { created; id; labels; priority; requirement; tlp; updated }
 end
 
@@ -106,8 +110,8 @@ end
 
 module Quota = struct
   type t = {
-    anniversary_date : string option;
-    quarter_anniversary_date : string option;
+    anniversary_date : Ptime.t option;
+    quarter_anniversary_date : Ptime.t option;
     quota : int option;
     remaining : int option;
   }
@@ -116,10 +120,12 @@ module Quota = struct
     Jsont.Object.map ~kind:"Quota"
       (fun anniversary_date quarter_anniversary_date quota remaining ->
         { anniversary_date; quarter_anniversary_date; quota; remaining })
-    |> Jsont.Object.mem "anniversary_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "anniversary_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.anniversary_date)
-    |> Jsont.Object.mem "quarter_anniversary_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "quarter_anniversary_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.quarter_anniversary_date)
     |> Jsont.Object.mem "quota" (Jsont.option Jsont.int)
@@ -168,19 +174,19 @@ end
 
 module Request_item = struct
   type t = {
-    completed : string option;
+    completed : Ptime.t option;
     content : string;
-    created : string;
+    created : Ptime.t option;
     id : string;
     message_tokens : int option;
-    priority : string;
+    priority : Ptime.t option;
     readable_id : string option;
     request : string;
     status : Request_status.t option;
     summary : string;
     tlp : Tlp.t;
     tokens : int option;
-    updated : string;
+    updated : Ptime.t option;
   }
 
   let jsont =
@@ -215,20 +221,25 @@ module Request_item = struct
           tokens;
           updated;
         })
-    |> Jsont.Object.mem "completed" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "completed"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completed)
     |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "message_tokens" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message_tokens)
-    |> Jsont.Object.mem "priority" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.priority)
+    |> Jsont.Object.mem "priority"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.mem "readable_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.readable_id)
@@ -243,12 +254,14 @@ module Request_item = struct
     |> Jsont.Object.mem "tokens" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tokens)
-    |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?completed ~content ~created ~id ?message_tokens ~priority
-      ?readable_id ~request ?status ~summary ~tlp ?tokens ~updated () =
+  let make ?completed ~content ?created ~id ?message_tokens ?priority
+      ?readable_id ~request ?status ~summary ~tlp ?tokens ?updated () =
     {
       completed;
       content;

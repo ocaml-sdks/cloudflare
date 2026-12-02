@@ -48,8 +48,8 @@ module Certificates = struct
   type t = {
     binding_status : Binding_status.t option;
     certificate : string option;
-    created_at : string option;
-    expires_on : string option;
+    created_at : Ptime.t option;
+    expires_on : Ptime.t option;
     fingerprint : string option;
     id : string option;
     in_use : bool option;
@@ -57,8 +57,8 @@ module Certificates = struct
     issuer_raw : string option;
     region : string option;
     type_ : Type.t option;
-    updated_at : string option;
-    uploaded_on : string option;
+    updated_at : Ptime.t option;
+    uploaded_on : Ptime.t option;
   }
 
   let jsont =
@@ -99,10 +99,12 @@ module Certificates = struct
     |> Jsont.Object.mem "certificate" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.certificate)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
@@ -126,10 +128,12 @@ module Certificates = struct
     |> Jsont.Object.mem "type" (Jsont.option Type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "uploaded_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "uploaded_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

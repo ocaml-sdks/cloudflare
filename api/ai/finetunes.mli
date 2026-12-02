@@ -11,11 +11,11 @@
 (** Response of {!val-list}. *)
 module List_result : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     id : string;
     model : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
   }
 
@@ -23,11 +23,11 @@ module List_result : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     id:string ->
     model:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     unit ->
     t
@@ -59,11 +59,11 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     id : string;
     model : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     public : bool;
   }
@@ -72,11 +72,11 @@ module Create_result : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     id:string ->
     model:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     public:bool ->
     unit ->

@@ -426,14 +426,14 @@ module List_item : sig
   type t = {
     config : List_item_config.t option;
         (** Defines the configuration of the R2 Sink. *)
-    created_at : string;
+    created_at : Ptime.t option;
     format : Sink_format.t option;
         (** Defines the output data format of a sink. *)
     id : string;
         (** Indicates a unique identifier for this sink.
 
 Example: [01234567890123457689012345678901]. *)
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;  (** Defines the name of the Sink.
 
 Example: [my_sink]. *)
@@ -449,10 +449,10 @@ Example: [r2]. *)
 
   val make :
     ?config:List_item_config.t ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?format:Sink_format.t ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     ?schema:Connection_schema.t ->
     type_:List_item_type.t ->
@@ -635,14 +635,14 @@ end
 module Create_result : sig
   type t = {
     config : Create_result_config.t option;
-    created_at : string;
+    created_at : Ptime.t option;
     format : Sink_format.t option;
         (** Defines the output data format of a sink. *)
     id : string;
         (** Indicates a unique identifier for this sink.
 
 Example: [01234567890123457689012345678901]. *)
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;  (** Defines the name of the Sink.
 
 Example: [my_sink]. *)
@@ -658,10 +658,10 @@ Example: [r2]. *)
 
   val make :
     ?config:Create_result_config.t ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?format:Sink_format.t ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     ?schema:Connection_schema.t ->
     type_:List_item_type.t ->
@@ -696,7 +696,7 @@ module Sink : sig
   type t = {
     config : List_item_config.t option;
         (** Defines the configuration of the R2 Sink. *)
-    created_at : string;
+    created_at : Ptime.t option;
     format : Sink_format.t option;
         (** Defines the output data format of a sink. *)
     id : string;
@@ -707,7 +707,7 @@ Example: [01234567890123457689012345678901]. *)
         (** Indicates the latest version of this sink.
 
 Example: [2]. *)
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;  (** Defines the name of the Sink.
 
 Example: [my_sink]. *)
@@ -729,11 +729,11 @@ Example: [2]. *)
 
   val make :
     ?config:List_item_config.t ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?format:Sink_format.t ->
     id:string ->
     latest:int ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     ?schema:Connection_schema.t ->
     type_:List_item_type.t ->

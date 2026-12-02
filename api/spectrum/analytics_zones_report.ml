@@ -52,8 +52,10 @@ let get ?since ?until ?cdn_traffic () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.opt "cdn_traffic" Stdlib.string_of_bool
              cdn_traffic;
          ])

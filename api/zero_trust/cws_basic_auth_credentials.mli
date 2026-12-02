@@ -11,9 +11,9 @@
 (** An item of the response of {!val-list}. *)
 module Basic_auth_credential : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;  (** Server-assigned UUID *)
-    updated_at : string;
+    updated_at : Ptime.t option;
     username : string;
         (** Login presented by the client. Printable ASCII only, excluding space and colon (RFC 7617 forbids a colon in the user-id). *)
   }
@@ -22,9 +22,9 @@ module Basic_auth_credential : sig
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     username:string ->
     unit ->
     t

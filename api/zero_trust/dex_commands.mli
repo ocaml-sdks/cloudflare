@@ -11,8 +11,8 @@
 (** Type of the [commands] member of {!Get_commands_response.t}. *)
 module Get_commands_response_commands_item : sig
   type t = {
-    completed_date : string option;
-    created_date : string option;
+    completed_date : Ptime.t option;
+    created_date : Ptime.t option;
     device_id : string option;
     filename : string option;
     id : string option;
@@ -27,8 +27,8 @@ module Get_commands_response_commands_item : sig
   (** JSON codec. *)
 
   val make :
-    ?completed_date:string ->
-    ?created_date:string ->
+    ?completed_date:Ptime.t ->
+    ?created_date:Ptime.t ->
     ?device_id:string ->
     ?filename:string ->
     ?id:string ->
@@ -309,8 +309,8 @@ val list :
   account_id:string ->
   page:float ->
   per_page:float ->
-  ?from:string ->
-  ?to_:string ->
+  ?from:Ptime.t ->
+  ?to_:Ptime.t ->
   ?device_id:string ->
   ?user_email:string ->
   ?command_type:List_command_type.t ->

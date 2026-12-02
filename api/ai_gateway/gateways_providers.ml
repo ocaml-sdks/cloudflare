@@ -8,8 +8,8 @@ module List_result_item = struct
     default_config : bool;
     gateway_id : string;
     id : string;
-    last_used_at : string option;
-    modified_at : string;
+    last_used_at : Ptime.date option;
+    modified_at : Ptime.t option;
     provider_slug : string;
     rate_limit : float option;
     rate_limit_period : float option;
@@ -55,11 +55,13 @@ module List_result_item = struct
          ~enc:(fun (r : t) -> r.gateway_id)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_used_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_used_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_used_at)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "provider_slug"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -77,7 +79,7 @@ module List_result_item = struct
          ~enc:(fun (r : t) -> r.secret_preview)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~alias ~default_config ~gateway_id ~id ?last_used_at ~modified_at
+  let make ~alias ~default_config ~gateway_id ~id ?last_used_at ?modified_at
       ~provider_slug ?rate_limit ?rate_limit_period ~secret_id ~secret_preview
       () =
     {
@@ -167,8 +169,8 @@ module Create_result = struct
     default_config : bool;
     gateway_id : string;
     id : string;
-    last_used_at : string option;
-    modified_at : string;
+    last_used_at : Ptime.date option;
+    modified_at : Ptime.t option;
     provider_slug : string;
     rate_limit : float option;
     rate_limit_period : float option;
@@ -214,11 +216,13 @@ module Create_result = struct
          ~enc:(fun (r : t) -> r.gateway_id)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_used_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_used_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_used_at)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "provider_slug"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -236,7 +240,7 @@ module Create_result = struct
          ~enc:(fun (r : t) -> r.secret_preview)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~alias ~default_config ~gateway_id ~id ?last_used_at ~modified_at
+  let make ~alias ~default_config ~gateway_id ~id ?last_used_at ?modified_at
       ~provider_slug ?rate_limit ?rate_limit_period ~secret_id ~secret_preview
       () =
     {

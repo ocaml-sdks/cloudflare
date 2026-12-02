@@ -13,7 +13,7 @@ module Application : sig
   type t = {
     application_type_id : int option;
         (** Identify the type of this application. Multiple applications can share the same type. Refers to the [id] of a returned application type. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : int option;
         (** Identify this application. Only one application per ID. *)
     name : string option;
@@ -27,7 +27,7 @@ Example: [Facebook]. *)
 
   val make :
     ?application_type_id:int ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:int ->
     ?name:string ->
     unit ->
@@ -38,7 +38,7 @@ end
 (** An alternative of {!App_types.t}. *)
 module Application_type : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** Provide a short summary of applications with this type.
 
@@ -55,7 +55,7 @@ Example: [Facebook]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     ?id:int ->
     ?name:string ->

@@ -34,7 +34,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Webhooks : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Timestamp of when the webhook destination was created.
 
 Example: [2020-10-26T18:25:04.532316Z]. *)
@@ -42,11 +42,11 @@ Example: [2020-10-26T18:25:04.532316Z]. *)
         (** The unique identifier of a webhook
 
 Example: [b115d5ec15c641ee8b7692c449b5227b]. *)
-    last_failure : string option;
+    last_failure : Ptime.t option;
         (** Timestamp of the last time an attempt to dispatch a notification to this webhook failed.
 
 Example: [2020-10-26T18:25:04.532316Z]. *)
-    last_success : string option;
+    last_success : Ptime.t option;
         (** Timestamp of the last time Cloudflare was able to successfully dispatch a notification using this webhook.
 
 Example: [2020-10-26T18:25:04.532316Z]. *)
@@ -70,10 +70,10 @@ Example: [https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?last_failure:string ->
-    ?last_success:string ->
+    ?last_failure:Ptime.t ->
+    ?last_success:Ptime.t ->
     ?name:string ->
     ?secret:string ->
     ?type_:Components_schemas_type.t ->

@@ -4,17 +4,18 @@
 
 module Namespace_details = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     namespace : string list;
     namespace_uuid : string;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Namespace_details"
       (fun created_at namespace namespace_uuid updated_at ->
         { created_at; namespace; namespace_uuid; updated_at })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "namespace"
@@ -24,7 +25,8 @@ module Namespace_details = struct
     |> Jsont.Object.mem "namespace_uuid"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.namespace_uuid)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

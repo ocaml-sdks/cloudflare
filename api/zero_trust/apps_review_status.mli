@@ -13,12 +13,12 @@ module Applications_review_status_response_content : sig
   type t = {
     approved_apps : int64 list option;
         (** Contains the ids of the approved applications. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     in_review_apps : int64 list option;
         (** Contains the ids of the applications in review. *)
     unapproved_apps : int64 list option;
         (** Contains the ids of the unapproved applications. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -26,10 +26,10 @@ module Applications_review_status_response_content : sig
 
   val make :
     ?approved_apps:int64 list ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?in_review_apps:int64 list ->
     ?unapproved_apps:int64 list ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

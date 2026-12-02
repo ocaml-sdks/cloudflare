@@ -349,7 +349,7 @@ end
 
 module Submitted_abuse_report_list_item = struct
   type t = {
-    cdate : string;
+    cdate : Ptime.t option;
     denial_reason : Submitted_abuse_report_denial_reason.t option;
     domain : string;
     id : string;
@@ -362,8 +362,10 @@ module Submitted_abuse_report_list_item = struct
     Jsont.Object.map ~kind:"Submitted_abuse_report_list_item"
       (fun cdate denial_reason domain id status submitter type_ ->
         { cdate; denial_reason; domain; id; status; submitter; type_ })
-    |> Jsont.Object.mem "cdate" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cdate)
+    |> Jsont.Object.mem "cdate"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cdate)
     |> Jsont.Object.mem "denial_reason"
          (Jsont.option Submitted_abuse_report_denial_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.denial_reason)
@@ -379,7 +381,7 @@ module Submitted_abuse_report_list_item = struct
     |> Jsont.Object.mem "type" Report_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~cdate ?denial_reason ~domain ~id ~status ?submitter ~type_ () =
+  let make ?cdate ?denial_reason ~domain ~id ~status ?submitter ~type_ () =
     { cdate; denial_reason; domain; id; status; submitter; type_ }
 end
 
@@ -582,7 +584,7 @@ end
 
 module Submitted_abuse_report_detail = struct
   type t = {
-    cdate : string;
+    cdate : Ptime.t option;
     denial_reason : Submitted_abuse_report_denial_reason.t option;
     domain : string;
     id : string;
@@ -674,8 +676,10 @@ module Submitted_abuse_report_detail = struct
           urls;
           urs;
         })
-    |> Jsont.Object.mem "cdate" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cdate)
+    |> Jsont.Object.mem "cdate"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cdate)
     |> Jsont.Object.mem "denial_reason"
          (Jsont.option Submitted_abuse_report_denial_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.denial_reason)
@@ -760,7 +764,7 @@ module Submitted_abuse_report_detail = struct
          ~enc:(fun (r : t) -> r.urs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~cdate ?denial_reason ~domain ~id ~status ?submitter ~type_
+  let make ?cdate ?denial_reason ~domain ~id ~status ?submitter ~type_
       ?agent_name ?comments ?court ?destination_ips ~dsa_attestation
       ?host_notification ?justification ?ncmec_notification
       ?ncsei_subject_representation ?original_work ?owner_notification
@@ -1502,10 +1506,10 @@ let list_submitted ~account_id ?page ?per_page ?sort ?id ?domain ?created_before
            Cloudflare_runtime.Query.opt "sort" Stdlib.Fun.id sort;
            Cloudflare_runtime.Query.opt "id" Stdlib.Fun.id id;
            Cloudflare_runtime.Query.opt_list "domain" Stdlib.Fun.id domain;
-           Cloudflare_runtime.Query.opt "created_before" Stdlib.Fun.id
-             created_before;
-           Cloudflare_runtime.Query.opt "created_after" Stdlib.Fun.id
-             created_after;
+           Cloudflare_runtime.Query.opt "created_before"
+             Openapi_runtime.date_time_to_string created_before;
+           Cloudflare_runtime.Query.opt "created_after"
+             Openapi_runtime.date_time_to_string created_after;
            Cloudflare_runtime.Query.opt_list "status"
              Submitted_abuse_report_status.to_string status;
            Cloudflare_runtime.Query.opt_list "type" Report_type.to_string type_;

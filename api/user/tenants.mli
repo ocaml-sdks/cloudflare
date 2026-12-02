@@ -186,9 +186,9 @@ end
 (** An item of the response of {!val-list}. *)
 module Legacy_tenant : sig
   type t = {
-    cdate : string;
+    cdate : Ptime.t option;
     customer_id : string option;
-    edate : string;
+    edate : Ptime.t option;
     tenant_contacts : Legacy_tenant_tenant_contacts.t;
     tenant_labels : string list option;
     tenant_metadata : Legacy_tenant_tenant_metadata.t;
@@ -206,9 +206,9 @@ module Legacy_tenant : sig
   (** JSON codec. *)
 
   val make :
-    cdate:string ->
+    ?cdate:Ptime.t ->
     ?customer_id:string ->
-    edate:string ->
+    ?edate:Ptime.t ->
     tenant_contacts:Legacy_tenant_tenant_contacts.t ->
     ?tenant_labels:string list ->
     tenant_metadata:Legacy_tenant_tenant_metadata.t ->

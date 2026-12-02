@@ -75,14 +75,14 @@ module Model_result_meta_confidence_info_annotations_item : sig
       Model_result_meta_confidence_info_annotations_item_data_source.t;
         (** Data source for annotations. *)
     description : string;  (** Example: [Cable cut in Tonga]. *)
-    end_date : string;
+    end_date : Ptime.t option;
     event_type :
       Model_result_meta_confidence_info_annotations_item_event_type.t;
         (** Event type for annotations. *)
     is_instantaneous : bool;
         (** Whether event is a single point in time or a time range. *)
     linked_url : string;
-    start_date : string;
+    start_date : Ptime.t option;
     tags : string list option;
   }
 
@@ -92,11 +92,11 @@ module Model_result_meta_confidence_info_annotations_item : sig
   val make :
     data_source:Model_result_meta_confidence_info_annotations_item_data_source.t ->
     description:string ->
-    end_date:string ->
+    ?end_date:Ptime.t ->
     event_type:Model_result_meta_confidence_info_annotations_item_event_type.t ->
     is_instantaneous:bool ->
     linked_url:string ->
-    start_date:string ->
+    ?start_date:Ptime.t ->
     ?tags:string list ->
     unit ->
     t
@@ -125,11 +125,11 @@ end
 (** Type of the [dateRange] member of {!Model_result_meta.t}. *)
 module Model_result_meta_date_range_item : sig
   type t = {
-    end_time : string;
+    end_time : Ptime.t option;
         (** Adjusted end of date range.
 
 Example: [2022-09-17T10:22:57.555Z]. *)
-    start_time : string;
+    start_time : Ptime.t option;
         (** Adjusted start of date range.
 
 Example: [2022-09-16T10:22:57.555Z]. *)
@@ -138,7 +138,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : end_time:string -> start_time:string -> unit -> t
+  val make : ?end_time:Ptime.t -> ?start_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -184,7 +184,7 @@ module Model_result_meta : sig
   type t = {
     confidence_info : Model_result_meta_confidence_info.t;
     date_range : Model_result_meta_date_range_item.t list;
-    last_updated : string;  (** Timestamp of the last dataset update. *)
+    last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
     normalization : Model_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
     units : Model_result_meta_units_item.t list;
@@ -197,7 +197,7 @@ module Model_result_meta : sig
   val make :
     confidence_info:Model_result_meta_confidence_info.t ->
     date_range:Model_result_meta_date_range_item.t list ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     normalization:Model_result_meta_normalization.t ->
     units:Model_result_meta_units_item.t list ->
     unit ->
@@ -268,8 +268,8 @@ end
 val model :
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?limit_per_group:int ->
   ?format:Model_format.t ->
   unit ->
@@ -317,8 +317,8 @@ val model :
 val task :
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?limit_per_group:int ->
   ?format:Model_format.t ->
   unit ->

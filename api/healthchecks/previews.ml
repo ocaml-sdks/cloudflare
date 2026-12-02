@@ -301,13 +301,13 @@ module Healthchecks = struct
     check_regions : Check_regions_item.t list option;
     consecutive_fails : int option;
     consecutive_successes : int option;
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string option;
     failure_reason : string option;
     http_config : Http_config.t option;
     id : string option;
     interval : int option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string option;
     retries : int option;
     status : Status.t option;
@@ -372,7 +372,8 @@ module Healthchecks = struct
     |> Jsont.Object.mem "consecutive_successes" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.consecutive_successes)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -390,7 +391,8 @@ module Healthchecks = struct
     |> Jsont.Object.mem "interval" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

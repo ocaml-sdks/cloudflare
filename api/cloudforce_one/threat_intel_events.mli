@@ -605,7 +605,7 @@ module Create_body : sig
     attacker_country : string option;  (** Example: [CN]. *)
     category : string;  (** Example: [Domain Resolution]. *)
     dataset_id : string option;  (** Example: [durableObjectName]. *)
-    date : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    date : Ptime.t;  (** Example: [2022-04-01T00:00:00Z]. *)
     event : string;
         (** Example: [An attacker registered the domain domain.com]. *)
     indicator : string option;  (** Example: [domain.com]. *)
@@ -632,7 +632,7 @@ module Create_body : sig
     ?attacker_country:string ->
     category:string ->
     ?dataset_id:string ->
-    date:string ->
+    date:Ptime.t ->
     event:string ->
     ?indicator:string ->
     ?indicator_type:string ->
@@ -733,7 +733,7 @@ module Bulk_create_body_data_item : sig
     attacker_country : string option;  (** Example: [CN]. *)
     category : string;  (** Example: [Domain Resolution]. *)
     dataset_id : string option;  (** Example: [durableObjectName]. *)
-    date : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    date : Ptime.t;  (** Example: [2022-04-01T00:00:00Z]. *)
     event : string;
         (** Example: [An attacker registered the domain domain.com]. *)
     indicator : string option;  (** Example: [domain.com]. *)
@@ -758,7 +758,7 @@ module Bulk_create_body_data_item : sig
     ?attacker_country:string ->
     category:string ->
     ?dataset_id:string ->
-    date:string ->
+    date:Ptime.t ->
     event:string ->
     ?indicator:string ->
     ?indicator_type:string ->
@@ -1008,7 +1008,7 @@ module Bulk_update_body_updates : sig
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     attacker_country : string option;  (** Example: [CN]. *)
     category : string option;  (** Example: [Domain Resolution]. *)
-    created_at : string option;  (** Example: [2025-12-19T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2025-12-19T00:00:00Z]. *)
     event : string option;
         (** Example: [An attacker registered the domain domain.com]. *)
     indicator : string option;  (** Example: [domain2.com]. *)
@@ -1028,7 +1028,7 @@ module Bulk_update_body_updates : sig
     ?attacker:string option ->
     ?attacker_country:string ->
     ?category:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?event:string ->
     ?indicator:string ->
     ?indicator_type:string ->
@@ -1113,12 +1113,12 @@ module Replace_body : sig
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     attacker_country : string option;  (** Example: [CN]. *)
     category : string option;  (** Example: [Domain Resolution]. *)
-    created_at : string option;  (** Example: [2025-12-19T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2025-12-19T00:00:00Z]. *)
     dataset_id : string;
         (** Dataset ID containing the event to update.
 
 Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
-    date : string option;  (** Example: [2022-04-01T00:00:00Z]. *)
+    date : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     event : string option;
         (** Example: [An attacker registered the domain domain.com]. *)
     indicator : string option;  (** Example: [domain2.com]. *)
@@ -1137,9 +1137,9 @@ Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
     ?attacker:string option ->
     ?attacker_country:string ->
     ?category:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     dataset_id:string ->
-    ?date:string ->
+    ?date:Ptime.t ->
     ?event:string ->
     ?indicator:string ->
     ?indicator_type:string ->

@@ -4,13 +4,13 @@
 
 module Indicator_feed_item = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string option;
     id : int option;
     is_attributable : bool option;
     is_downloadable : bool option;
     is_public : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string option;
   }
 
@@ -36,7 +36,8 @@ module Indicator_feed_item = struct
           modified_on;
           name;
         })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -54,7 +55,8 @@ module Indicator_feed_item = struct
     |> Jsont.Object.mem "is_public" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_public)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -261,7 +263,7 @@ end
 
 module Indicator_feed_metadata = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string option;
     id : int option;
     is_attributable : bool option;
@@ -271,7 +273,7 @@ module Indicator_feed_metadata = struct
     latest_upload_error : string option;
     latest_upload_status :
       Indicator_feed_metadata_latest_upload_status.t option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string option;
     provider_id : int option;
     provider_name : string option;
@@ -309,7 +311,8 @@ module Indicator_feed_metadata = struct
           provider_id;
           provider_name;
         })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -338,7 +341,8 @@ module Indicator_feed_metadata = struct
          (Jsont.option Indicator_feed_metadata_latest_upload_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.latest_upload_status)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

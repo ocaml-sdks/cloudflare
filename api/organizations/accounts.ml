@@ -27,7 +27,7 @@ end
 module Account_settings = struct
   type t = {
     abuse_contact_email : string option;
-    access_approval_expiry : string option;
+    access_approval_expiry : Ptime.t option;
     api_access_enabled : bool option;
     default_nameservers : string option;
     enforce_twofactor : bool option;
@@ -55,9 +55,10 @@ module Account_settings = struct
     |> Jsont.Object.mem "abuse_contact_email" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.abuse_contact_email)
-    |> Jsont.Object.mem "access_approval_expiry" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.access_approval_expiry)
+    |> Jsont.Object.mem "access_approval_expiry"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.access_approval_expiry)
     |> Jsont.Object.mem "api_access_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.api_access_enabled)
@@ -104,7 +105,7 @@ end
 
 module Account = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     enterprise_provisioning_status :
       Account_enterprise_provisioning_status.t option;
     id : string;
@@ -138,7 +139,8 @@ module Account = struct
           type_;
         })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "enterprise_provisioning_status"
          (Jsont.option Account_enterprise_provisioning_status.jsont)
@@ -160,7 +162,7 @@ module Account = struct
     |> Jsont.Object.mem "type" Account_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_on ?enterprise_provisioning_status ~id ?name
+  let make ?created_on ?enterprise_provisioning_status ~id ?name
       ?provisioning_mode ~settings ?tags ~type_ () =
     {
       created_on;
@@ -176,7 +178,7 @@ end
 
 module Legacy_account_settings = struct
   type t = {
-    access_approval_expiry : string option;
+    access_approval_expiry : Ptime.t option;
     api_access_enabled : bool;
     enforce_two_factor : bool;
     use_account_custom_ns_by_default : bool;
@@ -196,9 +198,10 @@ module Legacy_account_settings = struct
           enforce_two_factor;
           use_account_custom_ns_by_default;
         })
-    |> Jsont.Object.mem "access_approval_expiry" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.access_approval_expiry)
+    |> Jsont.Object.mem "access_approval_expiry"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.access_approval_expiry)
     |> Jsont.Object.mem "api_access_enabled"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.api_access_enabled)
@@ -225,7 +228,7 @@ module Legacy_account = struct
     account_pubname : string option;
     account_tag : string;
     account_type : Account_type.t;
-    created_on : string;
+    created_on : Ptime.t option;
     settings : Legacy_account_settings.t;
   }
 
@@ -241,13 +244,14 @@ module Legacy_account = struct
     |> Jsont.Object.mem "account_type" Account_type.jsont ~enc:(fun (r : t) ->
         r.account_type)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "settings" Legacy_account_settings.jsont
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?account_pubname ~account_tag ~account_type ~created_on ~settings ()
+  let make ?account_pubname ~account_tag ~account_type ?created_on ~settings ()
       =
     { account_pubname; account_tag; account_type; created_on; settings }
 end

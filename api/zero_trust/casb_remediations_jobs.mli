@@ -190,7 +190,7 @@ module Remediation_job : sig
   type t = {
     asset : Remediation_job_asset.t;
         (** Asset information for a remediation job. *)
-    created_at : string;
+    created_at : Ptime.t option;
         (** When the remediation job was created.
 
 Example: [2025-07-07T18:39:13.123456Z]. *)
@@ -218,7 +218,7 @@ Example: [c416bc38-75db-425f-ae25-c37b5df5c37f]. *)
         (** Name of the integration.
 
 Example: [Microsoft]. *)
-    last_updated : string;
+    last_updated : Ptime.t option;
         (** When the remediation job was last updated.
 
 Example: [2025-07-07T18:39:13.123456Z]. *)
@@ -251,14 +251,14 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val make :
     asset:Remediation_job_asset.t ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     finding_id:string ->
     finding_instance_id:string ->
     finding_type_id:string ->
     finding_type_name:string ->
     id:string ->
     integration_name:string ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     remediation_type:string ->
     status:Remediation_job_status_enum.t ->
     ?triggered_by_actor:Remediation_job_triggered_by_actor.t ->
@@ -455,11 +455,11 @@ module Remediation_jobs_export_filter_request : sig
         [@ocaml.doc
           "Filter by multiple integration IDs.\n\n\
            Example: [[\"55d7337e-1d0a-49fc-9826-925ba40df035\"]]."]
-    max_updated_at : string option;
+    max_updated_at : Ptime.t option;
         (** Filter to view remediation jobs updated on or before this datetime. Can be a date-time in ISO 8601 format or an epoch timestamp.
 
 Example: [2025-01-01T00:00:00Z]. *)
-    min_updated_at : string option;
+    min_updated_at : Ptime.t option;
         (** Filter to view remediation jobs updated on or after this datetime. Can be a date-time in ISO 8601 format or an epoch timestamp.
 
 Example: [2024-01-01T00:00:00Z]. *)
@@ -479,8 +479,8 @@ Example: [public access]. *)
 
   val make :
     ?integration_id:string list ->
-    ?max_updated_at:string ->
-    ?min_updated_at:string ->
+    ?max_updated_at:Ptime.t ->
+    ?min_updated_at:Ptime.t ->
     ?orders:Remediation_jobs_export_order_filter_request.t list ->
     ?search:string ->
     ?status:Remediation_job_status_enum.t list ->
@@ -590,8 +590,8 @@ val list :
   ?page:int ->
   ?per_page:int ->
   ?search:string ->
-  ?min_updated_at:string ->
-  ?max_updated_at:string ->
+  ?min_updated_at:Ptime.t ->
+  ?max_updated_at:Ptime.t ->
   ?status:Remediation_job_status_enum.t ->
   ?triggered_by_actor:Remediation_job_actor_type_enum.t list ->
   ?integration_id:string ->

@@ -22,7 +22,7 @@ module Appeal_eligibility : sig
     has_pending_notice : bool;
         (** Whether the report is in its Notice and Takedown notice period. No mitigation is applied yet, but one will be applied at [notice_deadline] unless the report is resolved first. *)
     max_appeals : int;  (** Maximum number of appeals allowed per report. *)
-    notice_deadline : string option;
+    notice_deadline : Ptime.t option;
         (** When the notice period ends and the mitigation is applied. Present only when [has_pending_notice] is true. Time in RFC 3339 format (https://www.rfc-editor.org/rfc/rfc3339.html)
 
 Example: [2009-11-10T23:00:00Z]. *)
@@ -38,7 +38,7 @@ Example: [2009-11-10T23:00:00Z]. *)
     has_open_appeal:bool ->
     has_pending_notice:bool ->
     max_appeals:int ->
-    ?notice_deadline:string ->
+    ?notice_deadline:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

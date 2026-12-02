@@ -23,11 +23,11 @@ end
 module Tenant_structure = struct
   type t = {
     application : Tenant_structure_application.t;
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
     import_path : string option;
     name : string;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -37,7 +37,8 @@ module Tenant_structure = struct
     |> Jsont.Object.mem "application" Tenant_structure_application.jsont
          ~enc:(fun (r : t) -> r.application)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -47,12 +48,13 @@ module Tenant_structure = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~application ?(created_at = "") ?(id = "") ?import_path ~name
-      ?(updated_at = "") () =
+  let make ~application ?created_at ?(id = "") ?import_path ~name ?updated_at ()
+      =
     { application; created_at; id; import_path; name; updated_at }
 end
 

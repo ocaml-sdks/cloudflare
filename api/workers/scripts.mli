@@ -11,7 +11,7 @@
 (** An item of the response of {!val-search}. *)
 module Search_item : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
         (** When the script was created.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -27,7 +27,7 @@ Example: [production]. *)
         (** Identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** When the script was last modified.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -45,11 +45,11 @@ Example: [my-service]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?environment_is_default:bool ->
     ?environment_name:string ->
     id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     script_name:string ->
     ?service_name:string ->
     unit ->

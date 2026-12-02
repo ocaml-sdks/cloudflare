@@ -95,14 +95,14 @@ module Http_method_result_meta_confidence_info_annotations_item : sig
       Http_method_result_meta_confidence_info_annotations_item_data_source.t;
         (** Data source for annotations. *)
     description : string;  (** Example: [Cable cut in Tonga]. *)
-    end_date : string;
+    end_date : Ptime.t option;
     event_type :
       Http_method_result_meta_confidence_info_annotations_item_event_type.t;
         (** Event type for annotations. *)
     is_instantaneous : bool;
         (** Whether event is a single point in time or a time range. *)
     linked_url : string;
-    start_date : string;
+    start_date : Ptime.t option;
     tags : string list option;
   }
 
@@ -113,12 +113,12 @@ module Http_method_result_meta_confidence_info_annotations_item : sig
     data_source:
       Http_method_result_meta_confidence_info_annotations_item_data_source.t ->
     description:string ->
-    end_date:string ->
+    ?end_date:Ptime.t ->
     event_type:
       Http_method_result_meta_confidence_info_annotations_item_event_type.t ->
     is_instantaneous:bool ->
     linked_url:string ->
-    start_date:string ->
+    ?start_date:Ptime.t ->
     ?tags:string list ->
     unit ->
     t
@@ -148,11 +148,11 @@ end
 (** Type of the [dateRange] member of {!Http_method_result_meta.t}. *)
 module Http_method_result_meta_date_range_item : sig
   type t = {
-    end_time : string;
+    end_time : Ptime.t option;
         (** Adjusted end of date range.
 
 Example: [2022-09-17T10:22:57.555Z]. *)
-    start_time : string;
+    start_time : Ptime.t option;
         (** Adjusted start of date range.
 
 Example: [2022-09-16T10:22:57.555Z]. *)
@@ -161,7 +161,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : end_time:string -> start_time:string -> unit -> t
+  val make : ?end_time:Ptime.t -> ?start_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -209,7 +209,7 @@ module Http_method_result_meta : sig
         (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. *)
     confidence_info : Http_method_result_meta_confidence_info.t;
     date_range : Http_method_result_meta_date_range_item.t list;
-    last_updated : string;  (** Timestamp of the last dataset update. *)
+    last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
     normalization : Http_method_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
     units : Http_method_result_meta_units_item.t list;
@@ -223,7 +223,7 @@ module Http_method_result_meta : sig
     agg_interval:Http_method_result_meta_agg_interval.t ->
     confidence_info:Http_method_result_meta_confidence_info.t ->
     date_range:Http_method_result_meta_date_range_item.t list ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     normalization:Http_method_result_meta_normalization.t ->
     units:Http_method_result_meta_units_item.t list ->
     unit ->
@@ -233,12 +233,12 @@ end
 
 (** Type of the [serie_0] member of {!Http_method_result.t}. *)
 module Http_method_result_serie_0 : sig
-  type t = { timestamps : string list }
+  type t = { timestamps : Ptime.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : timestamps:string list -> unit -> t
+  val make : timestamps:Ptime.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -379,7 +379,7 @@ module Http_version_result_serie_0 : sig
     http_1_x : string list;
     http_2 : string list;
     http_3 : string list;
-    timestamps : string list;
+    timestamps : Ptime.t list;
   }
 
   val jsont : t Jsont.t
@@ -389,7 +389,7 @@ module Http_version_result_serie_0 : sig
     http_1_x:string list ->
     http_2:string list ->
     http_3:string list ->
-    timestamps:string list ->
+    timestamps:Ptime.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -479,12 +479,12 @@ end
 
 (** Type of the [serie_0] member of {!Industry_result.t}. *)
 module Industry_result_serie_0 : sig
-  type t = { timestamps : string list }
+  type t = { timestamps : Ptime.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : timestamps:string list -> unit -> t
+  val make : timestamps:Ptime.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -514,7 +514,7 @@ module Ip_version_result_serie_0 : sig
   type t = {
     i_pv4 : string list;
     i_pv6 : string list;
-    timestamps : string list;
+    timestamps : Ptime.t list;
   }
 
   val jsont : t Jsont.t
@@ -523,7 +523,7 @@ module Ip_version_result_serie_0 : sig
   val make :
     i_pv4:string list ->
     i_pv6:string list ->
-    timestamps:string list ->
+    timestamps:Ptime.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -552,12 +552,12 @@ end
 
 (** Type of the [serie_0] member of {!Managed_rules_result.t}. *)
 module Managed_rules_result_serie_0 : sig
-  type t = { timestamps : string list }
+  type t = { timestamps : Ptime.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : timestamps:string list -> unit -> t
+  val make : timestamps:Ptime.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -584,12 +584,12 @@ end
 
 (** Type of the [serie_0] member of {!Mitigation_product_result.t}. *)
 module Mitigation_product_result_serie_0 : sig
-  type t = { timestamps : string list }
+  type t = { timestamps : Ptime.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : timestamps:string list -> unit -> t
+  val make : timestamps:Ptime.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -616,12 +616,12 @@ end
 
 (** Type of the [serie_0] member of {!Vertical_result.t}. *)
 module Vertical_result_serie_0 : sig
-  type t = { timestamps : string list }
+  type t = { timestamps : Ptime.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : timestamps:string list -> unit -> t
+  val make : timestamps:Ptime.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -654,8 +654,8 @@ val http_method :
   ?agg_interval:Http_method_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
@@ -737,8 +737,8 @@ val http_version :
   ?agg_interval:Http_method_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
@@ -791,8 +791,8 @@ val industry :
   ?agg_interval:Http_method_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
@@ -877,8 +877,8 @@ val ip_version :
   ?agg_interval:Http_method_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
@@ -931,8 +931,8 @@ val managed_rules :
   ?agg_interval:Http_method_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
@@ -1016,8 +1016,8 @@ val mitigation_product :
   ?agg_interval:Http_method_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
@@ -1100,8 +1100,8 @@ val vertical :
   ?agg_interval:Http_method_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->

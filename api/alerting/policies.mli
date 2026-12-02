@@ -428,7 +428,7 @@ Example: [30m]. *)
         (** Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call [GET /accounts/{account_id}/alerting/v3/available_alerts].
 
 Example: [universal_ssl_event_type]. *)
-    created : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** Optional description for the Notification policy.
 
@@ -450,7 +450,7 @@ Example: [true]. *)
 Example: [0da2b59ef118439d8097bdfb215203c9]. *)
     mechanisms : Mechanisms.t option;
         (** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. *)
-    modified : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** Name of the policy.
 
@@ -463,13 +463,13 @@ Example: [SSL Notification Event Policy]. *)
   val make :
     ?alert_interval:string ->
     ?alert_type:Alert_type.t ->
-    ?created:string ->
+    ?created:Ptime.t ->
     ?description:string ->
     ?enabled:bool ->
     ?filters:Filters.t ->
     ?id:string ->
     ?mechanisms:Mechanisms.t ->
-    ?modified:string ->
+    ?modified:Ptime.t ->
     ?name:string ->
     unit ->
     t

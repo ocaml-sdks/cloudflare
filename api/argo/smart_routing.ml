@@ -16,7 +16,7 @@ module Result_object = struct
   type t = {
     editable : bool;
     id : string;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Setting_value.t;
   }
 
@@ -27,7 +27,8 @@ module Result_object = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Setting_value.jsont ~enc:(fun (r : t) ->

@@ -122,7 +122,7 @@ module List_result_annotations_item = struct
     asns_details : List_result_annotations_item_asns_details_item.t list;
     data_source : string;
     description : string option;
-    end_date : string option;
+    end_date : Ptime.t option;
     entities : List_result_annotations_item_entities_item.t list;
     event_type : string;
     geo_ids : string list;
@@ -135,7 +135,7 @@ module List_result_annotations_item = struct
     origins_details : List_result_annotations_item_origins_details_item.t list;
     outage : List_result_annotations_item_outage.t option;
     scope : string option;
-    start_date : string;
+    start_date : Ptime.t option;
     tags : string list;
   }
 
@@ -195,8 +195,10 @@ module List_result_annotations_item = struct
          ~enc:(fun (r : t) -> r.data_source)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "endDate" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.end_date)
+    |> Jsont.Object.mem "endDate"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "entities"
          (Cloudflare_runtime.lenient []
             (Jsont.list List_result_annotations_item_entities_item.jsont))
@@ -236,8 +238,10 @@ module List_result_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.outage)
     |> Jsont.Object.mem "scope" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "startDate" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
+    |> Jsont.Object.mem "startDate"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -246,7 +250,7 @@ module List_result_annotations_item = struct
 
   let make ~asns ~asns_details ~data_source ?description ?end_date ~entities
       ~event_type ~geo_ids ~id ?linked_url ~locations ~locations_details
-      ~origins ~origins_details ?outage ?scope ~start_date ~tags () =
+      ~origins ~origins_details ?outage ?scope ?start_date ~tags () =
     {
       asns;
       asns_details;
@@ -826,8 +830,10 @@ let list ?limit ?offset ?date_range ?date_start ?date_end ?data_source
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "dateRange" Stdlib.Fun.id date_range;
-           Cloudflare_runtime.Query.opt "dateStart" Stdlib.Fun.id date_start;
-           Cloudflare_runtime.Query.opt "dateEnd" Stdlib.Fun.id date_end;
+           Cloudflare_runtime.Query.opt "dateStart"
+             Openapi_runtime.date_time_to_string date_start;
+           Cloudflare_runtime.Query.opt "dateEnd"
+             Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt "dataSource" List_data_source.to_string
              data_source;
            Cloudflare_runtime.Query.opt "outageType" List_outage_type.to_string
@@ -860,8 +866,10 @@ let locations ?limit ?date_range ?date_start ?date_end ?format () =
          [
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "dateRange" Stdlib.Fun.id date_range;
-           Cloudflare_runtime.Query.opt "dateStart" Stdlib.Fun.id date_start;
-           Cloudflare_runtime.Query.opt "dateEnd" Stdlib.Fun.id date_end;
+           Cloudflare_runtime.Query.opt "dateStart"
+             Openapi_runtime.date_time_to_string date_start;
+           Cloudflare_runtime.Query.opt "dateEnd"
+             Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt "format" List_format.to_string format;
          ])
     ~response:

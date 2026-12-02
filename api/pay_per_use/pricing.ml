@@ -24,9 +24,9 @@ end
 
 module Ppu_price = struct
   type t = {
-    created_at : string;
-    effective_at : string option;
-    expires_at : string option;
+    created_at : Ptime.t option;
+    effective_at : Ptime.t option;
+    expires_at : Ptime.t option;
     price_usd_microcents : int;
     status : Ppu_price_status.t;
   }
@@ -36,12 +36,15 @@ module Ppu_price = struct
       (fun created_at effective_at expires_at price_usd_microcents status ->
         { created_at; effective_at; expires_at; price_usd_microcents; status })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "effective_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "effective_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.effective_at)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "price_usd_microcents"
@@ -51,7 +54,7 @@ module Ppu_price = struct
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?effective_at ?expires_at ~price_usd_microcents ~status
+  let make ?created_at ?effective_at ?expires_at ~price_usd_microcents ~status
       () =
     { created_at; effective_at; expires_at; price_usd_microcents; status }
 end

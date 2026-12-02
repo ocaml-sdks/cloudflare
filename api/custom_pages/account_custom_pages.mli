@@ -28,10 +28,10 @@ end
 (** An item of the response of {!val-list}. *)
 module Custom_page : sig
   type t = {
-    created_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;  (** Example: [Basic Challenge]. *)
     id : string option;  (** Example: [basic_challenge]. *)
-    modified_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     preview_target : string option;  (** Example: [block:basic-sec-captcha]. *)
     required_tokens : string list option;
         [@ocaml.doc "Example: [[\"::CAPTCHA_BOX::\"]]."]
@@ -48,10 +48,10 @@ Example: [http://www.example.com]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?preview_target:string ->
     ?required_tokens:string list ->
     ?state:State.t ->

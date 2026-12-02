@@ -9,7 +9,7 @@ module Rule_result = struct
     enabled : bool option;
     expression : string option;
     id : string option;
-    last_updated : string option;
+    last_updated : Ptime.t option;
     version : string option;
   }
 
@@ -32,7 +32,8 @@ module Rule_result = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "version" (Jsont.option Jsont.string)

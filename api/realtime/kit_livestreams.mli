@@ -85,8 +85,8 @@ val list :
   ?per_page:int ->
   ?page_no:int ->
   ?status:List_status.t ->
-  ?start_time:string ->
-  ?end_time:string ->
+  ?start_time:Ptime.t ->
+  ?end_time:Ptime.t ->
   ?sort_order:List_sort_order.t ->
   unit ->
   unit Cloudflare_runtime.op

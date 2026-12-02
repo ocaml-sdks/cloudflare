@@ -199,7 +199,7 @@ end
 
 module Watermarks = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     downloaded_from : string option;
     height : int option;
     name : string option;
@@ -240,7 +240,8 @@ module Watermarks = struct
           uid;
           width;
         })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "downloadedFrom" (Jsont.option Jsont.string)
@@ -296,7 +297,7 @@ module Videos = struct
   type t = {
     allowed_origins : string list option;
     clipped_from : string option;
-    created : string option;
+    created : Ptime.t option;
     creator : string option;
     customer_code : string option;
     duration : float option;
@@ -306,22 +307,22 @@ module Videos = struct
     max_duration_seconds : int option;
     max_size_bytes : int64 option;
     meta : Jsont.json option;
-    modified : string option;
+    modified : Ptime.t option;
     playback : Playback.t option;
     preview : string option;
     preview_status : Preview_status.t option;
     public_details : Videos_public_details.t option;
     ready_to_stream : bool option;
-    ready_to_stream_at : string option;
+    ready_to_stream_at : Ptime.t option;
     require_signed_ur_ls : bool option;
-    scheduled_deletion : string option;
+    scheduled_deletion : Ptime.t option;
     size : float option;
     status : Media_status.t option;
     thumbnail : string option;
     thumbnail_timestamp_pct : float option;
     uid : string option;
-    upload_expiry : string option;
-    uploaded : string option;
+    upload_expiry : Ptime.t option;
+    uploaded : Ptime.t option;
     watermark : Watermarks.t option;
   }
 
@@ -396,7 +397,8 @@ module Videos = struct
     |> Jsont.Object.mem "clippedFrom" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.clipped_from)
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "creator" (Jsont.option Jsont.string)
@@ -426,7 +428,8 @@ module Videos = struct
     |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "playback" (Jsont.option Playback.jsont)
@@ -445,13 +448,15 @@ module Videos = struct
     |> Jsont.Object.mem "readyToStream" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ready_to_stream)
-    |> Jsont.Object.mem "readyToStreamAt" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "readyToStreamAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ready_to_stream_at)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_signed_ur_ls)
-    |> Jsont.Object.mem "scheduledDeletion" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "scheduledDeletion"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_deletion)
     |> Jsont.Object.mem "size" (Jsont.option Jsont.number)
@@ -469,10 +474,12 @@ module Videos = struct
     |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "uploadExpiry" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "uploadExpiry"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upload_expiry)
-    |> Jsont.Object.mem "uploaded" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "uploaded"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded)
     |> Jsont.Object.mem "watermark" (Jsont.option Watermarks.jsont)
@@ -542,7 +549,7 @@ module Video_clip_standard = struct
     meta : Jsont.json option;
     name : string option;
     require_signed_ur_ls : bool option;
-    scheduled_deletion : string option;
+    scheduled_deletion : Ptime.t option;
     start_time_seconds : int;
     thumbnail_timestamp_pct : float option;
     url : string option;
@@ -606,7 +613,8 @@ module Video_clip_standard = struct
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_signed_ur_ls)
-    |> Jsont.Object.mem "scheduledDeletion" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "scheduledDeletion"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_deletion)
     |> Jsont.Object.mem "startTimeSeconds"
@@ -688,10 +696,10 @@ module Video_update = struct
     meta : Jsont.json option;
     public_details : Video_update_public_details.t option;
     require_signed_ur_ls : bool option;
-    scheduled_deletion : string option;
+    scheduled_deletion : Ptime.t option;
     thumbnail_timestamp_pct : float option;
     uid : string option;
-    upload_expiry : string option;
+    upload_expiry : Ptime.t option;
   }
 
   let jsont =
@@ -740,7 +748,8 @@ module Video_update = struct
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_signed_ur_ls)
-    |> Jsont.Object.mem "scheduledDeletion" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "scheduledDeletion"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_deletion)
     |> Jsont.Object.mem "thumbnailTimestampPct" (Jsont.option Jsont.number)
@@ -749,7 +758,8 @@ module Video_update = struct
     |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "uploadExpiry" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "uploadExpiry"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.upload_expiry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -790,16 +800,20 @@ let list ~account_id ?status ?creator ?type_ ?asc ?video_name ?search ?start
            Cloudflare_runtime.Query.opt "asc" Stdlib.string_of_bool asc;
            Cloudflare_runtime.Query.opt "video_name" Stdlib.Fun.id video_name;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt "start" Stdlib.Fun.id start;
-           Cloudflare_runtime.Query.opt "end" Stdlib.Fun.id end_;
+           Cloudflare_runtime.Query.opt "start"
+             Openapi_runtime.date_time_to_string start;
+           Cloudflare_runtime.Query.opt "end"
+             Openapi_runtime.date_time_to_string end_;
            Cloudflare_runtime.Query.opt "include_counts" Stdlib.string_of_bool
              include_counts;
            Cloudflare_runtime.Query.opt "id" Stdlib.Fun.id id;
            Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt "live_input_id" Stdlib.Fun.id
              live_input_id;
-           Cloudflare_runtime.Query.opt "before" Stdlib.Fun.id before;
-           Cloudflare_runtime.Query.opt "after" Stdlib.Fun.id after;
+           Cloudflare_runtime.Query.opt "before"
+             Openapi_runtime.date_time_to_string before;
+           Cloudflare_runtime.Query.opt "after"
+             Openapi_runtime.date_time_to_string after;
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
          ])
     ~response:

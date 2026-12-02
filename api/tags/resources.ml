@@ -261,7 +261,7 @@ module Tagged_resource_object = struct
     id : string;
     name : string;
     tags : string Cloudflare_runtime.String_map.t;
-    tags_updated_at : string option;
+    tags_updated_at : Ptime.t option;
     type_ : case;
   }
 
@@ -604,7 +604,8 @@ module Tagged_resource_object = struct
             (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "tags_updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "tags_updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags_updated_at)
     |> Jsont.Object.case_mem "type"

@@ -123,7 +123,7 @@ end
 module Index_list_vectors_response = struct
   type t = {
     count : int;
-    cursor_expiration_timestamp : string option;
+    cursor_expiration_timestamp : Ptime.t option;
     is_truncated : bool;
     next_cursor : string option;
     total_count : int;
@@ -150,7 +150,8 @@ module Index_list_vectors_response = struct
         })
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "cursorExpirationTimestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "cursorExpirationTimestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cursor_expiration_timestamp)
     |> Jsont.Object.mem "isTruncated"

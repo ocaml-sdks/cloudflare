@@ -89,11 +89,11 @@ module Sending_reputation_properties : sig
   type t = {
     active_policy : Reputation_policy.t;
         (** The reputation policy thresholds currently applied to the account. *)
-    evaluated_at : string option;
+    evaluated_at : Ptime.t option;
         (** When the account's reputation was last evaluated. Null when the account has never been evaluated.
 
 Example: [2026-07-08T00:00:00Z]. *)
-    grace_started_at : string option;
+    grace_started_at : Ptime.t option;
         (** When the current At Risk suspension grace period started. This can be later than status_since if the grace period was restarted. Null outside At Risk, and null when the account cannot be suspended automatically.
 
 Example: [2026-07-09T00:00:00Z]. *)
@@ -101,7 +101,7 @@ Example: [2026-07-09T00:00:00Z]. *)
         (** The account's current reputation status.
 
 Example: [healthy]. *)
-    status_since : string option;
+    status_since : Ptime.t option;
         (** When the account most recently transitioned into its current status. Null if the account has been Healthy since it was first tracked and has never changed status.
 
 Example: [2026-07-08T00:00:00Z]. *)
@@ -112,10 +112,10 @@ Example: [2026-07-08T00:00:00Z]. *)
 
   val make :
     active_policy:Reputation_policy.t ->
-    ?evaluated_at:string ->
-    ?grace_started_at:string ->
+    ?evaluated_at:Ptime.t ->
+    ?grace_started_at:Ptime.t ->
     status:Sending_reputation_properties_status.t ->
-    ?status_since:string ->
+    ?status_since:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -35,11 +35,11 @@ end
 (** The metadata of the SCIM resource. *)
 module Meta : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** The timestamp of when the SCIM resource was created.
 
 Example: [2025-01-01T00:00:00Z]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** The timestamp of when the SCIM resource was last modified.
 
 Example: [2025-01-02T00:00:00Z]. *)
@@ -48,7 +48,7 @@ Example: [2025-01-02T00:00:00Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?created:string -> ?last_modified:string -> unit -> t
+  val make : ?created:Ptime.t -> ?last_modified:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

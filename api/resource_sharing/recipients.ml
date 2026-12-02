@@ -60,9 +60,9 @@ module Share_recipient_object = struct
   type t = {
     account_id : string;
     association_status : Recipient_association_status.t;
-    created : string;
+    created : Ptime.t option;
     id : string;
-    modified : string;
+    modified : Ptime.t option;
     resources : Share_recipient_resource_object.t list option;
   }
 
@@ -75,19 +75,23 @@ module Share_recipient_object = struct
          ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.mem "association_status" Recipient_association_status.jsont
          ~enc:(fun (r : t) -> r.association_status)
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.modified)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "resources"
          (Jsont.option (Jsont.list Share_recipient_resource_object.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~account_id ~association_status ~created ~id ~modified ?resources ()
+  let make ~account_id ~association_status ?created ~id ?modified ?resources ()
       =
     { account_id; association_status; created; id; modified; resources }
 end

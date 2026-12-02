@@ -32,7 +32,7 @@ end
 (** Response of {!val-get}. *)
 module Fallbackorigin : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
         (** This is the time the fallback origin was created.
 
 Example: [2019-10-28T18:11:23.37411Z]. *)
@@ -50,7 +50,7 @@ Example: [fallback.example.com]. *)
         (** Status of the fallback origin's activation.
 
 Example: [pending_deployment]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** This is the time the fallback origin was updated.
 
 Example: [2020-03-16T18:11:23.531995Z]. *)
@@ -60,11 +60,11 @@ Example: [2020-03-16T18:11:23.531995Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?errors:string list ->
     ?origin:string ->
     ?status:Status_4.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

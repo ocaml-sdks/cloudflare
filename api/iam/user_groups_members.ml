@@ -97,7 +97,7 @@ end
 
 module User_group_member_detailed = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     email : string option;
     id : string;
     status : User_group_member_status.t option;
@@ -108,7 +108,8 @@ module User_group_member_detailed = struct
     Jsont.Object.map ~kind:"User_group_member_detailed"
       (fun created_at email id status user ->
         { created_at; email; id; status; user })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "email" (Jsont.option Jsont.string)

@@ -72,7 +72,7 @@ end
 (** An item of the response of {!val-get}. *)
 module Get_item : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
         (** This is the time the tls setting was originally created for this hostname.
 
 Example: [2023-07-10T20:01:50.219171Z]. *)
@@ -84,7 +84,7 @@ Example: [app.example.com]. *)
         (** Deployment status for the given tls setting.
 
 Example: [pending_deployment]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** This is the time the tls setting was updated.
 
 Example: [2023-07-10T20:01:50.219171Z]. *)
@@ -107,10 +107,10 @@ Example: [2023-07-10T20:01:50.219171Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?hostname:string ->
     ?status:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?value:Value.t ->
     unit ->
     t
@@ -170,7 +170,7 @@ end
 (** Response of {!val-update}. *)
 module Setting_object : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
         (** This is the time the tls setting was originally created for this hostname.
 
 Example: [2023-07-10T20:01:50.219171Z]. *)
@@ -182,7 +182,7 @@ Example: [app.example.com]. *)
         (** Deployment status for the given tls setting.
 
 Example: [pending_deployment]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** This is the time the tls setting was updated.
 
 Example: [2023-07-10T20:01:50.219171Z]. *)
@@ -205,10 +205,10 @@ Example: [2023-07-10T20:01:50.219171Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?hostname:string ->
     ?status:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?value:Value.t ->
     unit ->
     t
@@ -218,7 +218,7 @@ end
 (** Response of {!val-delete}. *)
 module Setting_object_delete : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
         (** This is the time the tls setting was originally created for this hostname.
 
 Example: [2023-07-10T20:01:50.219171Z]. *)
@@ -230,7 +230,7 @@ Example: [app.example.com]. *)
         (** Deployment status for the given tls setting.
 
 Example: [pending_deployment]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** This is the time the tls setting was updated.
 
 Example: [2023-07-10T20:01:50.219171Z]. *)
@@ -253,10 +253,10 @@ Example: [2023-07-10T20:01:50.219171Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?hostname:string ->
     ?status:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?value:Value.t ->
     unit ->
     t

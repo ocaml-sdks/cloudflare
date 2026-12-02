@@ -224,7 +224,7 @@ Example: [true]. *)
         (** The name of the interconnect. The name cannot share a name with other tunnels.
 
 Example: [pni_ord]. *)
-    created_on : string option;
+    created_on : Ptime.t option;
         (** The date and time the tunnel was created.
 
 Example: [2017-06-14T00:00:00Z]. *)
@@ -246,7 +246,7 @@ Example: [192.0.2.0/31]. *)
         (** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127
 
 Example: [2606:54c1:7:0:a9fe:12d2:1:200/127]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** The date and time the tunnel was last modified.
 
 Example: [2017-06-14T05:20:00Z]. *)
@@ -274,14 +274,14 @@ Example: [pni_ord]. *)
     ?automatic_return_routing:bool ->
     ?bgp:Interconnect_bgp_config.t ->
     ?colo_name:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
     ?gre:Interconnect_gre.t ->
     ?health_check:Interconnect_health_check.t ->
     ?id:string ->
     ?interface_address:string ->
     ?interface_address6:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?mtu:int ->
     ?name:string ->
     ?version:string ->

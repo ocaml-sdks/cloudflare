@@ -173,7 +173,7 @@ module Bulk_search_params : sig
         (** Match messages that mention this domain — sender domain, recipient domain, or a domain in a link.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    end_ : string option;
+    end_ : Ptime.t option;
         (** End of search date range.
 
 Example: [2022-07-25T14:30:00Z]. *)
@@ -213,7 +213,7 @@ Example: [2022-07-25T14:30:00Z]. *)
         (** Matches messages whose SMTP HELO server IP address equals this value.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    start : string option;
+    start : Ptime.t option;
         (** Beginning of search date range.
 
 Example: [2022-06-25T14:30:00Z]. *)
@@ -234,7 +234,7 @@ Example: [2022-06-25T14:30:00Z]. *)
     ?delivery_status:Message_delivery_status.t option ->
     ?detections_only:bool ->
     ?domain:string option ->
-    ?end_:string ->
+    ?end_:Ptime.t ->
     ?exact_subject:string option ->
     ?final_disposition:Disposition_label.t option ->
     ?message_action:Bulk_search_params_message_action.t option ->
@@ -244,7 +244,7 @@ Example: [2022-06-25T14:30:00Z]. *)
     ?recipient:string option ->
     ?sender:string option ->
     ?smtp_helo_ip:string option ->
-    ?start:string ->
+    ?start:Ptime.t ->
     ?subject:string option ->
     ?submissions:bool ->
     unit ->
@@ -279,8 +279,8 @@ module Bulk_job_detail : sig
     action_params : Bulk_job_action_params.t;
     action_type : Bulk_job_detail_action_type.t;
     comment : string option;
-    completed_at : string option;
-    created_at : string;
+    completed_at : Ptime.t option;
+    created_at : Ptime.t option;
     job_id : string;
     messages_cancelled : int;
         (** Messages that were cancelled: rows cancelled via the API before being claimed, and rows whose in-flight attempt ended when the job reached a terminal state. Together the counters satisfy total_messages_discovered = messages_pending + messages_successful + messages_failed + messages_skipped + messages_cancelled. *)
@@ -290,7 +290,7 @@ module Bulk_job_detail : sig
         (** Messages that discovery skipped (for example, phish submissions, which the job cannot action). *)
     messages_successful : int;
     search_params : Bulk_search_params.t;
-    started_at : string option;
+    started_at : Ptime.t option;
     status : Bulk_job_status.t;  (** Status of a bulk action job. *)
     status_message : string option;
     total_messages_discovered : int;
@@ -303,8 +303,8 @@ module Bulk_job_detail : sig
     action_params:Bulk_job_action_params.t ->
     action_type:Bulk_job_detail_action_type.t ->
     ?comment:string ->
-    ?completed_at:string ->
-    created_at:string ->
+    ?completed_at:Ptime.t ->
+    ?created_at:Ptime.t ->
     job_id:string ->
     messages_cancelled:int ->
     messages_failed:int ->
@@ -312,7 +312,7 @@ module Bulk_job_detail : sig
     messages_skipped:int ->
     messages_successful:int ->
     search_params:Bulk_search_params.t ->
-    ?started_at:string ->
+    ?started_at:Ptime.t ->
     status:Bulk_job_status.t ->
     ?status_message:string ->
     total_messages_discovered:int ->

@@ -311,7 +311,7 @@ module Custom_certificate_settings = struct
     binding_status : string option;
     enabled : bool option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -326,7 +326,8 @@ module Custom_certificate_settings = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -649,8 +650,8 @@ end
 module Get_result = struct
   type t = {
     settings : Get_result_settings.t option;
-    created_at : string option;
-    updated_at : string option;
+    created_at : Ptime.t option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -659,10 +660,12 @@ module Get_result = struct
     |> Jsont.Object.mem "settings" (Jsont.option Get_result_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

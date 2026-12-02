@@ -222,9 +222,9 @@ module R2_bucket_job = struct
     | Other of Jsont.json
 
   type t = {
-    end_time : string option;
+    end_time : Ptime.t option;
     id : string;
-    start_time : string;
+    start_time : Ptime.t option;
     status : R2_bucket_job_status.t;
     job_type : case;
   }
@@ -252,13 +252,16 @@ module R2_bucket_job = struct
     Jsont.Object.map ~kind:"R2_bucket_job"
       (fun end_time id start_time status job_type ->
         { end_time; id; start_time; status; job_type })
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
+    |> Jsont.Object.mem "startTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "status" R2_bucket_job_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.case_mem "jobType"
@@ -280,7 +283,7 @@ module R2_bucket_job = struct
            ]
     |> Jsont.Object.finish
 
-  let make ?end_time ~id ~start_time ~status ~job_type () =
+  let make ?end_time ~id ?start_time ~status ~job_type () =
     { end_time; id; start_time; status; job_type }
 end
 

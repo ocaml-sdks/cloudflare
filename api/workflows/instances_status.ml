@@ -181,18 +181,20 @@ module Edit_result_status = struct
 end
 
 module Edit_result = struct
-  type t = { status : Edit_result_status.t; timestamp : string }
+  type t = { status : Edit_result_status.t; timestamp : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Edit_result" (fun status timestamp ->
         { status; timestamp })
     |> Jsont.Object.mem "status" Edit_result_status.jsont ~enc:(fun (r : t) ->
         r.status)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~status ~timestamp () = { status; timestamp }
+  let make ~status ?timestamp () = { status; timestamp }
 end
 
 let edit ~account_id ~workflow_name ~instance_id ~body () =

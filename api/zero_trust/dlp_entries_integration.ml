@@ -26,12 +26,12 @@ end
 
 module Integration_entry = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     enabled : bool;
     id : string;
     name : string;
     profile_id : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -39,7 +39,8 @@ module Integration_entry = struct
       (fun created_at enabled id name profile_id updated_at ->
         { created_at; enabled; id; name; profile_id; updated_at })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -51,11 +52,12 @@ module Integration_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~enabled ~id ~name ?profile_id ~updated_at () =
+  let make ?created_at ~enabled ~id ~name ?profile_id ?updated_at () =
     { created_at; enabled; id; name; profile_id; updated_at }
 end
 

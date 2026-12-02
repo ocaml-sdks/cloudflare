@@ -5,10 +5,10 @@
 module Applications_review_status_response_content = struct
   type t = {
     approved_apps : int64 list option;
-    created_at : string option;
+    created_at : Ptime.t option;
     in_review_apps : int64 list option;
     unapproved_apps : int64 list option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -25,7 +25,8 @@ module Applications_review_status_response_content = struct
          (Jsont.option (Jsont.list Jsont.int64))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.approved_apps)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "in_review_apps"
@@ -36,7 +37,8 @@ module Applications_review_status_response_content = struct
          (Jsont.option (Jsont.list Jsont.int64))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unapproved_apps)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -54,11 +54,11 @@ end
 
 module Target = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     hostname : string;
     id : string;
     ip : Ip_info.t;
-    modified_at : string;
+    modified_at : Ptime.t option;
     tags : string Cloudflare_runtime.String_map.t option;
   }
 
@@ -67,7 +67,8 @@ module Target = struct
       (fun created_at hostname id ip modified_at tags ->
         { created_at; hostname; id; ip; modified_at; tags })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
@@ -75,7 +76,8 @@ module Target = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
@@ -83,7 +85,7 @@ module Target = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~hostname ~id ~ip ~modified_at ?tags () =
+  let make ?created_at ~hostname ~id ~ip ?modified_at ?tags () =
     { created_at; hostname; id; ip; modified_at; tags }
 end
 
@@ -233,14 +235,14 @@ let list ~account_id ?hostname ?hostname_contains ?virtual_network_id ?ip_v4
              virtual_network_id;
            Cloudflare_runtime.Query.opt "ip_v4" Stdlib.Fun.id ip_v4;
            Cloudflare_runtime.Query.opt "ip_v6" Stdlib.Fun.id ip_v6;
-           Cloudflare_runtime.Query.opt "created_before" Stdlib.Fun.id
-             created_before;
-           Cloudflare_runtime.Query.opt "created_after" Stdlib.Fun.id
-             created_after;
-           Cloudflare_runtime.Query.opt "modified_before" Stdlib.Fun.id
-             modified_before;
-           Cloudflare_runtime.Query.opt "modified_after" Stdlib.Fun.id
-             modified_after;
+           Cloudflare_runtime.Query.opt "created_before"
+             Openapi_runtime.date_time_to_string created_before;
+           Cloudflare_runtime.Query.opt "created_after"
+             Openapi_runtime.date_time_to_string created_after;
+           Cloudflare_runtime.Query.opt "modified_before"
+             Openapi_runtime.date_time_to_string modified_before;
+           Cloudflare_runtime.Query.opt "modified_after"
+             Openapi_runtime.date_time_to_string modified_after;
            Cloudflare_runtime.Query.opt_list "ips" Stdlib.Fun.id ips;
            Cloudflare_runtime.Query.opt_list "target_ids" Stdlib.Fun.id
              target_ids;

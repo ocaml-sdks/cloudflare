@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** The date and time a signing key was created.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -28,14 +28,14 @@ Example: [e9db990a82666dd571c77f944a5c5c8d]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?created:string -> ?id:string -> ?key_id:string -> unit -> t
+  val make : ?created:Ptime.t -> ?id:string -> ?key_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-create}. *)
 module Keys : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** The date and time a signing key was created.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -51,7 +51,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string -> ?id:string -> ?jwk:string -> ?pem:string -> unit -> t
+    ?created:Ptime.t -> ?id:string -> ?jwk:string -> ?pem:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

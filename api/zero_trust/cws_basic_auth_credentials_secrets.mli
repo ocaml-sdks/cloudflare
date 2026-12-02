@@ -11,8 +11,8 @@
 (** An item of the response of {!val-list}. *)
 module Basic_auth_secret_response : sig
   type t = {
-    created_at : string;
-    expires_at : string option;
+    created_at : Ptime.t option;
+    expires_at : Ptime.t option;
         (** Optional RFC 3339 expiration time. Omit for no expiration. *)
     id : string;  (** Server-assigned UUID *)
   }
@@ -20,7 +20,8 @@ module Basic_auth_secret_response : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?created_at:string -> ?expires_at:string -> ?id:string -> unit -> t
+  val make :
+    ?created_at:Ptime.t -> ?expires_at:Ptime.t -> ?id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -44,7 +45,7 @@ end
 (** Request body of {!val-create}. *)
 module Create_basic_auth_secret_body : sig
   type t = {
-    expires_at : string option option;
+    expires_at : Ptime.t option option;
         (** Optional deactivation deadline (RFC 3339). Omit or null for no expiry.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
@@ -55,7 +56,7 @@ module Create_basic_auth_secret_body : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?expires_at:string option -> password:string -> unit -> t
+  val make : ?expires_at:Ptime.t option -> password:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

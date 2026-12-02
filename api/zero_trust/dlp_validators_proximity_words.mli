@@ -108,7 +108,7 @@ end
 (** A reusable list of weighted words. Attaching it to a detection entry raises the confidence of that entry's matches when one of the words appears nearby, and lowers it when none do. *)
 module Proximity_word_validator : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
     name : string;
         (** A name for this validator, at most 50 characters.
@@ -118,7 +118,7 @@ Example: [HIPAA context words]. *)
         (** What currently uses a validator. Deleting a validator that is still in use returns [409], so check this first.
 
 Read-only. A validator is attached or detached by updating the detection entry that uses it, not by writing this back. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
     words : Proximity_word.t list;
         (** The words that raise confidence when found near a match. *)
   }
@@ -127,11 +127,11 @@ Read-only. A validator is attached or detached by updating the detection entry t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     name:string ->
     referenced_by:Validator_references.t ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     words:Proximity_word.t list ->
     unit ->
     t

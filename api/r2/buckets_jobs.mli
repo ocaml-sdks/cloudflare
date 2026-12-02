@@ -174,10 +174,10 @@ module R2_bucket_job : sig
             object's members other than the common ones, [jobType] included. *)
 
   type t = {
-    end_time : string option;
+    end_time : Ptime.t option;
         (** When the job finished. Absent while the job is still [ENQUEUED] or [RUNNING]. *)
     id : string;  (** Unique identifier used to poll the job. *)
-    start_time : string;  (** When the job was created. *)
+    start_time : Ptime.t option;  (** When the job was created. *)
     status : R2_bucket_job_status.t;
         (** Lifecycle status of a bucket background job. *)
     job_type : case;  (** The member [jobType] selects the case. *)
@@ -187,9 +187,9 @@ module R2_bucket_job : sig
   (** JSON codec. *)
 
   val make :
-    ?end_time:string ->
+    ?end_time:Ptime.t ->
     id:string ->
-    start_time:string ->
+    ?start_time:Ptime.t ->
     status:R2_bucket_job_status.t ->
     job_type:case ->
     unit ->

@@ -107,11 +107,11 @@ end
 
 module Proximity_word_validator = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
     name : string;
     referenced_by : Validator_references.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
     words : Proximity_word.t list;
   }
 
@@ -120,7 +120,8 @@ module Proximity_word_validator = struct
       (fun created_at id name referenced_by updated_at words ->
         { created_at; id; name; referenced_by; updated_at; words })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -129,7 +130,8 @@ module Proximity_word_validator = struct
     |> Jsont.Object.mem "referenced_by" Validator_references.jsont
          ~enc:(fun (r : t) -> r.referenced_by)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "words"
          (Cloudflare_runtime.lenient [] (Jsont.list Proximity_word.jsont))
@@ -137,7 +139,7 @@ module Proximity_word_validator = struct
          ~enc:(fun (r : t) -> r.words)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~id ~name ~referenced_by ~updated_at ~words () =
+  let make ?created_at ~id ~name ~referenced_by ?updated_at ~words () =
     { created_at; id; name; referenced_by; updated_at; words }
 end
 

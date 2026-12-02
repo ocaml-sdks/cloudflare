@@ -75,10 +75,10 @@ end
 module Zonelockdown = struct
   type t = {
     configurations : Configurations_item.t list;
-    created_on : string;
+    created_on : Ptime.t option;
     description : string;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     paused : bool;
     urls : string list;
   }
@@ -100,7 +100,8 @@ module Zonelockdown = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.configurations)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -108,7 +109,8 @@ module Zonelockdown = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "paused" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.paused)
@@ -118,8 +120,8 @@ module Zonelockdown = struct
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~configurations ?(created_on = "") ~description ?(id = "")
-      ?(modified_on = "") ~paused ~urls () =
+  let make ~configurations ?created_on ~description ?(id = "") ?modified_on
+      ~paused ~urls () =
     { configurations; created_on; description; id; modified_on; paused; urls }
 end
 
@@ -220,7 +222,8 @@ let list ~zone_id ?page ?description ?modified_on ?ip ?priority ?uri_search
            Cloudflare_runtime.Query.opt "page" Cloudflare_runtime.Query.float
              page;
            Cloudflare_runtime.Query.opt "description" Stdlib.Fun.id description;
-           Cloudflare_runtime.Query.opt "modified_on" Stdlib.Fun.id modified_on;
+           Cloudflare_runtime.Query.opt "modified_on"
+             Openapi_runtime.date_time_to_string modified_on;
            Cloudflare_runtime.Query.opt "ip" Stdlib.Fun.id ip;
            Cloudflare_runtime.Query.opt "priority"
              Cloudflare_runtime.Query.float priority;
@@ -229,7 +232,8 @@ let list ~zone_id ?page ?description ?modified_on ?ip ?priority ?uri_search
              ip_range_search;
            Cloudflare_runtime.Query.opt "per_page"
              Cloudflare_runtime.Query.float per_page;
-           Cloudflare_runtime.Query.opt "created_on" Stdlib.Fun.id created_on;
+           Cloudflare_runtime.Query.opt "created_on"
+             Openapi_runtime.date_time_to_string created_on;
            Cloudflare_runtime.Query.opt "description_search" Stdlib.Fun.id
              description_search;
            Cloudflare_runtime.Query.opt "ip_search" Stdlib.Fun.id ip_search;

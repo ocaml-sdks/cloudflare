@@ -222,7 +222,7 @@ end
 module Create_result : sig
   type t = {
     columns : Create_result_columns_item.t list;
-    created_at : string;
+    created_at : Ptime.t option;
     created_by : string;
     description : string option;
     id : string;
@@ -231,7 +231,7 @@ module Create_result : sig
     project_id : string option;
     status : Create_result_status.t;
     tags : string list option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -239,7 +239,7 @@ module Create_result : sig
 
   val make :
     columns:Create_result_columns_item.t list ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     created_by:string ->
     ?description:string ->
     id:string ->
@@ -248,7 +248,7 @@ module Create_result : sig
     ?project_id:string ->
     status:Create_result_status.t ->
     ?tags:string list ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

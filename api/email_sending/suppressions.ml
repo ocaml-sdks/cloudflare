@@ -64,9 +64,9 @@ end
 
 module List_item = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     email : string;
-    expires_at : string option;
+    expires_at : Ptime.t option;
     id : string;
     note : string option;
     read_only : bool;
@@ -79,12 +79,15 @@ module List_item = struct
       (fun created_at email expires_at id note read_only reason scope ->
         { created_at; email; expires_at; id; note; read_only; reason; scope })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "note" (Jsont.option Jsont.string)
@@ -100,7 +103,7 @@ module List_item = struct
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~email ?expires_at ~id ?note ~read_only ~reason ?scope ()
+  let make ?created_at ~email ?expires_at ~id ?note ~read_only ~reason ?scope ()
       =
     { created_at; email; expires_at; id; note; read_only; reason; scope }
 end
@@ -214,7 +217,7 @@ end
 module Create_body = struct
   type t = {
     email : string;
-    expires_at : string option option;
+    expires_at : Ptime.t option option;
     note : string option;
     scope : Create_body_scope.t option;
   }
@@ -224,7 +227,8 @@ module Create_body = struct
         { email; expires_at; note; scope })
     |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "note" (Jsont.option Jsont.string)
@@ -257,7 +261,7 @@ end
 module Import_body_items_item = struct
   type t = {
     email : string;
-    expires_at : string option option;
+    expires_at : Ptime.t option option;
     note : string option;
     scope : Create_body_scope.t option;
   }
@@ -267,7 +271,8 @@ module Import_body_items_item = struct
       (fun email expires_at note scope -> { email; expires_at; note; scope })
     |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "note" (Jsont.option Jsont.string)
@@ -395,9 +400,9 @@ end
 
 module Get_result = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     email : string;
-    expires_at : string option;
+    expires_at : Ptime.t option;
     id : string;
     note : string option;
     read_only : bool;
@@ -410,12 +415,15 @@ module Get_result = struct
       (fun created_at email expires_at id note read_only reason scope ->
         { created_at; email; expires_at; id; note; read_only; reason; scope })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "note" (Jsont.option Jsont.string)
@@ -431,14 +439,14 @@ module Get_result = struct
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~email ?expires_at ~id ?note ~read_only ~reason ?scope ()
+  let make ?created_at ~email ?expires_at ~id ?note ~read_only ~reason ?scope ()
       =
     { created_at; email; expires_at; id; note; read_only; reason; scope }
 end
 
 module Edit_body = struct
   type t = {
-    expires_at : string option option;
+    expires_at : Ptime.t option option;
     note : string option;
     scope : Jsont.json option;
   }
@@ -446,7 +454,8 @@ module Edit_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Edit_body" (fun expires_at note scope ->
         { expires_at; note; scope })
-    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "note" (Jsont.option Jsont.string)

@@ -38,14 +38,14 @@ end
 module Upload_status = struct
   type t = {
     attempts : int;
-    created_at : string option;
+    created_at : Ptime.t option;
     error : string option;
     feed_id : int;
     filename : string;
     poll_after_seconds : int;
     stage : Upload_status_stage.t option;
     status : string;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     upload_id : int64;
   }
 
@@ -77,7 +77,8 @@ module Upload_status = struct
         })
     |> Jsont.Object.mem "attempts" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.attempts)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "error" (Jsont.option Jsont.string)
@@ -95,7 +96,8 @@ module Upload_status = struct
          ~enc:(fun (r : t) -> r.stage)
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "upload_id" (Cloudflare_runtime.lenient 0L Jsont.int64)

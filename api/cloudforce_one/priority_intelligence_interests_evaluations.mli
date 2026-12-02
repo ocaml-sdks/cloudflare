@@ -11,7 +11,7 @@
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    as_of : string option;
+    as_of : Ptime.t option;
     candidate_limit : int option;
     dataset_ids : string list option;
     emerging_min_current_count : int option;
@@ -26,7 +26,7 @@ module Create_body : sig
   (** JSON codec. *)
 
   val make :
-    ?as_of:string ->
+    ?as_of:Ptime.t ->
     ?candidate_limit:int ->
     ?dataset_ids:string list ->
     ?emerging_min_current_count:int ->

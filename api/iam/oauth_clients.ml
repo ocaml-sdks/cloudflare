@@ -139,10 +139,10 @@ module Oauth_client = struct
     tos_uri : string option;
     client_id : string;
     client_uri_verification : Oauth_client_uri_verification.t option;
-    created_at : string option;
+    created_at : Ptime.t option;
     has_rotated_secret : bool option;
-    promoted_at : string option;
-    updated_at : string option;
+    promoted_at : Ptime.t option;
+    updated_at : Ptime.t option;
     visibility : Oauth_client_visibility.t;
   }
 
@@ -245,16 +245,19 @@ module Oauth_client = struct
          (Jsont.option Oauth_client_uri_verification.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_uri_verification)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "has_rotated_secret" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.has_rotated_secret)
-    |> Jsont.Object.mem "promoted_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "promoted_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.promoted_at)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "visibility" Oauth_client_visibility.jsont
@@ -427,10 +430,10 @@ module Oauth_client_with_secret = struct
     tos_uri : string option;
     client_id : string;
     client_uri_verification : Oauth_client_uri_verification.t option;
-    created_at : string option;
+    created_at : Ptime.t option;
     has_rotated_secret : bool option;
-    promoted_at : string option;
-    updated_at : string option;
+    promoted_at : Ptime.t option;
+    updated_at : Ptime.t option;
     visibility : Oauth_client_visibility.t;
     client_secret : string option;
   }
@@ -536,16 +539,19 @@ module Oauth_client_with_secret = struct
          (Jsont.option Oauth_client_uri_verification.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_uri_verification)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "has_rotated_secret" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.has_rotated_secret)
-    |> Jsont.Object.mem "promoted_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "promoted_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.promoted_at)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "visibility" Oauth_client_visibility.jsont

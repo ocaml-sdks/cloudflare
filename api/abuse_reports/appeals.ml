@@ -10,7 +10,7 @@ module Appeal_eligibility = struct
     has_open_appeal : bool;
     has_pending_notice : bool;
     max_appeals : int;
-    notice_deadline : string option;
+    notice_deadline : Ptime.t option;
   }
 
   let jsont =
@@ -49,7 +49,8 @@ module Appeal_eligibility = struct
          ~enc:(fun (r : t) -> r.has_pending_notice)
     |> Jsont.Object.mem "max_appeals" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.max_appeals)
-    |> Jsont.Object.mem "notice_deadline" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "notice_deadline"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.notice_deadline)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

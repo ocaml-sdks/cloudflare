@@ -4,11 +4,11 @@
 
 module Sending_subdomain = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     dkim_selector : string option;
     drop_suppressed_recipients : bool option;
     enabled : bool;
-    modified : string option;
+    modified : Ptime.t option;
     name : string;
     preview_enabled : bool option;
     return_path_domain : string option;
@@ -39,7 +39,8 @@ module Sending_subdomain = struct
           return_path_domain;
           tag;
         })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "dkim_selector" (Jsont.option Jsont.string)
@@ -50,7 +51,8 @@ module Sending_subdomain = struct
          ~enc:(fun (r : t) -> r.drop_suppressed_recipients)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

@@ -14,8 +14,8 @@ module List_response_item : sig
     account_id : string;  (** Example: [123]. *)
     account_tag : string option;
         (** Example: [5e785ae7a11e4c3c8df4bce13f1b9c02]. *)
-    created_at : string option;  (** Example: [2022-04-01T00:00:00Z]. *)
-    updated_at : string option;  (** Example: [2022-04-01T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
   }
 
@@ -25,8 +25,8 @@ module List_response_item : sig
   val make :
     account_id:string ->
     ?account_tag:string ->
-    ?created_at:string ->
-    ?updated_at:string ->
+    ?created_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
     uuid:string ->
     unit ->
     t
@@ -54,8 +54,8 @@ module Create_response : sig
     account_id : string;  (** Example: [123]. *)
     account_tag : string option;
         (** Example: [5e785ae7a11e4c3c8df4bce13f1b9c02]. *)
-    created_at : string option;  (** Example: [2022-04-01T00:00:00Z]. *)
-    updated_at : string option;  (** Example: [2022-04-01T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
   }
 
@@ -65,8 +65,8 @@ module Create_response : sig
   val make :
     account_id:string ->
     ?account_tag:string ->
-    ?created_at:string ->
-    ?updated_at:string ->
+    ?created_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
     uuid:string ->
     unit ->
     t

@@ -37,8 +37,8 @@ module Jit_request_log : sig
         (** Number of unique actors who approved the request. *)
     approver_emails : string list option;
         (** Unique actors who approved the request. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    expires_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     knock_request_id : string option;
         (** Unique identifier for the JIT request. *)
     purpose_justification : string option;
@@ -55,8 +55,8 @@ module Jit_request_log : sig
     ?app_hostname:string ->
     ?approvals_received:int ->
     ?approver_emails:string list ->
-    ?created_at:string ->
-    ?expires_at:string ->
+    ?created_at:Ptime.t ->
+    ?expires_at:Ptime.t ->
     ?knock_request_id:string ->
     ?purpose_justification:string ->
     ?requester_email:string ->
@@ -97,7 +97,7 @@ module Jit_request_event : sig
     ray_id : string option;
     session_duration_seconds : int option;
     success : bool option;
-    timestamp : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    timestamp : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     type_ : Jit_request_event_type.t option;
   }
 
@@ -112,7 +112,7 @@ module Jit_request_event : sig
     ?ray_id:string ->
     ?session_duration_seconds:int ->
     ?success:bool ->
-    ?timestamp:string ->
+    ?timestamp:Ptime.t ->
     ?type_:Jit_request_event_type.t ->
     unit ->
     t
@@ -128,8 +128,8 @@ module Jit_request_log_detail : sig
         (** Number of unique actors who approved the request. *)
     approver_emails : string list option;
         (** Unique actors who approved the request. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    expires_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     knock_request_id : string option;
         (** Unique identifier for the JIT request. *)
     purpose_justification : string option;
@@ -147,8 +147,8 @@ module Jit_request_log_detail : sig
     ?app_hostname:string ->
     ?approvals_received:int ->
     ?approver_emails:string list ->
-    ?created_at:string ->
-    ?expires_at:string ->
+    ?created_at:Ptime.t ->
+    ?expires_at:Ptime.t ->
     ?knock_request_id:string ->
     ?purpose_justification:string ->
     ?requester_email:string ->
@@ -169,8 +169,8 @@ val list :
   ?per_page:int ->
   ?status:Jit_request_status.t ->
   ?search:string ->
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   unit ->
   Jit_request_log.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List Access JIT request logs.

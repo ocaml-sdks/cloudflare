@@ -66,12 +66,12 @@ end
 module Rule = struct
   type t = {
     action : Action.t;
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string;
     enabled : bool;
     expression : string;
     id : string option;
-    last_updated : string option;
+    last_updated : Ptime.t option;
     selector : Selector.t;
     title : string;
   }
@@ -101,7 +101,8 @@ module Rule = struct
           title;
         })
     |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description"
@@ -115,7 +116,8 @@ module Rule = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "selector" Selector.jsont ~enc:(fun (r : t) ->
@@ -365,7 +367,7 @@ module Preview_result_operations_item = struct
   type t = {
     endpoint : string option;
     host : string option;
-    last_updated : string option;
+    last_updated : Ptime.t option;
     method_ : Method.t option;
     operation_id : string option;
     state : Selector_operation_state.t option;
@@ -381,7 +383,8 @@ module Preview_result_operations_item = struct
     |> Jsont.Object.mem "host" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.mem "last_updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "method" (Jsont.option Method.jsont)

@@ -21,12 +21,12 @@ end
 
 module Table_details = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     identifier : Table_identifier.t;
     location : string option;
     metadata_location : string option;
     table_uuid : string;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -47,7 +47,8 @@ module Table_details = struct
           table_uuid;
           updated_at;
         })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "identifier" Table_identifier.jsont ~enc:(fun (r : t) ->
@@ -61,7 +62,8 @@ module Table_details = struct
     |> Jsont.Object.mem "table_uuid"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.table_uuid)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

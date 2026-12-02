@@ -224,7 +224,7 @@ module Origin : sig
         (** The IP address (IPv4 or IPv6) of the origin, or its publicly addressable hostname. Hostnames entered here should resolve directly to the origin, and not be a hostname proxied by Cloudflare. To set an internal/reserved address, virtual_network_id must also be set.
 
 Example: [0.0.0.0]. *)
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
         (** This field shows up only if the origin is disabled. This field is set with the time the origin was disabled. *)
     enabled : bool option;
         (** Whether to enable (the default) this origin within the pool. Disabled origins will not receive traffic and are excluded from health checks. The origin will only be disabled for the current pool.
@@ -262,7 +262,7 @@ Example: [a5624d4e-044a-4ff0-b3e1-e2465353d4b4]. *)
 
   val make :
     ?address:string ->
-    ?disabled_at:string ->
+    ?disabled_at:Ptime.t ->
     ?enabled:bool ->
     ?flatten_cname:bool ->
     ?header:Schemas_header.t ->
@@ -283,12 +283,12 @@ module Pool : sig
           "A list of regions from which to run health checks. Null means every \
            Cloudflare data center.\n\n\
            Example: [[\"WEU\",\"ENAM\"]]."]
-    created_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** A human-readable description of the pool.
 
 Example: [Primary data center - Provider XYZ]. *)
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
         (** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. *)
     enabled : bool option;
         (** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any).
@@ -316,7 +316,7 @@ Example: [false]. *)
         (** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. *)
     minimum_origins : int option;
         (** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. *)
-    modified_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     monitor : string option;
         (** The ID of the Monitor to use for checking the health of origins within this pool. *)
     monitor_group : string option;
@@ -350,9 +350,9 @@ Example: [someone@example.com,sometwo@example.com]. *)
 
   val make :
     ?check_regions:Check_regions_item.t list ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
-    ?disabled_at:string ->
+    ?disabled_at:Ptime.t ->
     ?enabled:bool ->
     ?health_sources:Health_sources_item.t list ->
     ?id:string ->
@@ -360,7 +360,7 @@ Example: [someone@example.com,sometwo@example.com]. *)
     ?load_shedding:Load_shedding.t ->
     ?longitude:float ->
     ?minimum_origins:int ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?monitor:string ->
     ?monitor_group:string ->
     ?name:string ->
@@ -503,7 +503,7 @@ module Update_body : sig
         (** A human-readable description of the pool.
 
 Example: [Primary data center - Provider XYZ]. *)
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
         (** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. *)
     enabled : bool option;
         (** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any).
@@ -570,7 +570,7 @@ Example: [someone@example.com,sometwo@example.com]. *)
   val make :
     ?check_regions:Check_regions_item.t list option ->
     ?description:string ->
-    ?disabled_at:string ->
+    ?disabled_at:Ptime.t ->
     ?enabled:bool ->
     ?health_sources:Health_sources_item.t list option ->
     ?latitude:float ->
@@ -603,7 +603,7 @@ module Edit_body : sig
         (** A human-readable description of the pool.
 
 Example: [Primary data center - Provider XYZ]. *)
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
         (** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. *)
     enabled : bool option;
         (** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any).
@@ -670,7 +670,7 @@ Example: [someone@example.com,sometwo@example.com]. *)
   val make :
     ?check_regions:Check_regions_item.t list option ->
     ?description:string ->
-    ?disabled_at:string ->
+    ?disabled_at:Ptime.t ->
     ?enabled:bool ->
     ?health_sources:Health_sources_item.t list option ->
     ?latitude:float ->

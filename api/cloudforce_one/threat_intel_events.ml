@@ -992,7 +992,7 @@ module Create_body = struct
     attacker_country : string option;
     category : string;
     dataset_id : string option;
-    date : string;
+    date : Ptime.t;
     event : string;
     indicator : string option;
     indicator_type : string option;
@@ -1060,8 +1060,8 @@ module Create_body = struct
     |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
+    |> Jsont.Object.mem "date" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.date)
     |> Jsont.Object.mem "event" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
     |> Jsont.Object.mem "indicator" (Jsont.option Jsont.string)
@@ -1348,7 +1348,7 @@ module Bulk_create_body_data_item = struct
     attacker_country : string option;
     category : string;
     dataset_id : string option;
-    date : string;
+    date : Ptime.t;
     event : string;
     indicator : string option;
     indicator_type : string option;
@@ -1413,8 +1413,8 @@ module Bulk_create_body_data_item = struct
     |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
+    |> Jsont.Object.mem "date" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.date)
     |> Jsont.Object.mem "event" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
     |> Jsont.Object.mem "indicator" (Jsont.option Jsont.string)
@@ -1782,7 +1782,7 @@ module Bulk_update_body_updates = struct
     attacker : string option option;
     attacker_country : string option;
     category : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     event : string option;
     indicator : string option;
     indicator_type : string option;
@@ -1832,7 +1832,8 @@ module Bulk_update_body_updates = struct
     |> Jsont.Object.mem "category" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createdAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "event" (Jsont.option Jsont.string)
@@ -1950,9 +1951,9 @@ module Replace_body = struct
     attacker : string option option;
     attacker_country : string option;
     category : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     dataset_id : string;
-    date : string option;
+    date : Ptime.t option;
     event : string option;
     indicator : string option;
     indicator_type : string option;
@@ -2006,12 +2007,14 @@ module Replace_body = struct
     |> Jsont.Object.mem "category" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createdAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "datasetId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset_id)
-    |> Jsont.Object.mem "date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "event" (Jsont.option Jsont.string)

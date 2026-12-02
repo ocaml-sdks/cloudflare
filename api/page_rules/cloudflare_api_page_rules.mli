@@ -1165,7 +1165,7 @@ module Page_rule : sig
            request. Actions can redirect to another URL or override settings, \
            but not both.\n\n\
            Example: [[{\"id\":\"browser_check\",\"value\":\"on\"}]]."]
-    created_on : string;
+    created_on : Ptime.t option;
         (** The timestamp of when the Page Rule was created.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1173,7 +1173,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
         (** Identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** The timestamp of when the Page Rule was last modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1194,9 +1194,9 @@ Example: [active]. *)
 
   val make :
     actions:Actions_item.t list ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     priority:int ->
     status:Status.t ->
     targets:Target.t list ->

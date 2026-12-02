@@ -16,7 +16,7 @@ module Get_result : sig
         (** ID of the zone setting.
 
 Example: [origin_tls_compliance_modes]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -40,7 +40,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val make :
     editable:bool ->
     id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:string list ->
     unit ->
     t
@@ -88,7 +88,7 @@ module Delete_result : sig
         (** ID of the zone setting.
 
 Example: [origin_tls_compliance_modes]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -97,7 +97,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : editable:bool -> id:string -> ?modified_on:string -> unit -> t
+  val make : editable:bool -> id:string -> ?modified_on:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

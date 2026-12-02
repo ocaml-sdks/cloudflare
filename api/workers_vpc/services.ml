@@ -177,13 +177,13 @@ end
 
 module Http_service_config = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     host : Service_host.t;
     name : string;
     service_id : string option;
     tls_settings : Api_tls_settings.t option option;
     type_ : Service_type.t;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     http_port : int option option;
     https_port : int option option;
   }
@@ -212,7 +212,8 @@ module Http_service_config = struct
           http_port;
           https_port;
         })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "host" Service_host.jsont ~enc:(fun (r : t) -> r.host)
@@ -226,7 +227,8 @@ module Http_service_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tls_settings)
     |> Jsont.Object.mem "type" Service_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "http_port" (Cloudflare_runtime.nullable Jsont.int)
@@ -272,13 +274,13 @@ end
 
 module Tcp_service_config = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     host : Service_host.t;
     name : string;
     service_id : string option;
     tls_settings : Api_tls_settings.t option option;
     type_ : Service_type.t;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     app_protocol : Tcp_service_config_app_protocol.t option option;
     tcp_port : int option option;
   }
@@ -307,7 +309,8 @@ module Tcp_service_config = struct
           app_protocol;
           tcp_port;
         })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "host" Service_host.jsont ~enc:(fun (r : t) -> r.host)
@@ -321,7 +324,8 @@ module Tcp_service_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tls_settings)
     |> Jsont.Object.mem "type" Service_type.jsont ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "app_protocol"

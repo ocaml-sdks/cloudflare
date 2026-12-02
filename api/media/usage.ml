@@ -79,8 +79,10 @@ let get ~account_or_zone ~account_or_zone_id ?metrics ?since ?until ?time_delta
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "metrics" Stdlib.Fun.id metrics;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.opt "time_delta" Get_time_delta.to_string
              time_delta;
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;

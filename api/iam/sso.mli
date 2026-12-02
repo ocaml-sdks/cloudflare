@@ -54,7 +54,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Sso_connector : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
         (** Timestamp for the creation of the SSO connector
 
 Example: [2025-01-01T12:21:02Z]. *)
@@ -64,7 +64,7 @@ Example: [2025-01-01T12:21:02Z]. *)
         (** Identifier
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    updated_on : string option;
+    updated_on : Ptime.t option;
         (** Timestamp for the last update of the SSO connector
 
 Example: [2025-01-01T12:21:02Z]. *)
@@ -79,11 +79,11 @@ Example: [false]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?email_domain:string ->
     ?enabled:bool ->
     ?id:string ->
-    ?updated_on:string ->
+    ?updated_on:Ptime.t ->
     ?use_fedramp_language:bool ->
     ?verification:Sso_connector_verification_info.t ->
     unit ->

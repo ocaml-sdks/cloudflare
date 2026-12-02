@@ -301,11 +301,11 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     elements : Create_body_elements_item.t list;
     gateway_id : string;
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
   }
 
@@ -313,11 +313,11 @@ module Create_result : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     elements:Create_body_elements_item.t list ->
     gateway_id:string ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     unit ->
     t
@@ -351,7 +351,7 @@ module Get_result : sig
     gateway_id : string;
     id : string;
     is_valid : bool option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     version_id : string;
   }
@@ -367,7 +367,7 @@ module Get_result : sig
     gateway_id:string ->
     id:string ->
     ?is_valid:bool ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     version_id:string ->
     unit ->

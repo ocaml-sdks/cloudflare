@@ -15,8 +15,8 @@ end
 
 module Request_message_list = struct
   type t = {
-    after : string option;
-    before : string option;
+    after : Ptime.t option;
+    before : Ptime.t option;
     page : int;
     per_page : int;
     sort_by : string option;
@@ -27,10 +27,12 @@ module Request_message_list = struct
     Jsont.Object.map ~kind:"Request_message_list"
       (fun after before page per_page sort_by sort_order ->
         { after; before; page; per_page; sort_by; sort_order })
-    |> Jsont.Object.mem "after" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "after"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.after)
-    |> Jsont.Object.mem "before" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "before"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.before)
     |> Jsont.Object.mem "page" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -54,10 +56,10 @@ module Request_message_item = struct
   type t = {
     author : string;
     content : string;
-    created : string option;
+    created : Ptime.t option;
     id : int;
     is_follow_on_request : bool;
-    updated : string;
+    updated : Ptime.t option;
   }
 
   let jsont =
@@ -68,7 +70,8 @@ module Request_message_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.author)
     |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -76,11 +79,13 @@ module Request_message_item = struct
     |> Jsont.Object.mem "is_follow_on_request"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.is_follow_on_request)
-    |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~author ~content ?created ~id ~is_follow_on_request ~updated () =
+  let make ~author ~content ?created ~id ~is_follow_on_request ?updated () =
     { author; content; created; id; is_follow_on_request; updated }
 end
 

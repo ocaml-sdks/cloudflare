@@ -24,7 +24,7 @@ module Scans_result_tasks_item = struct
   type t = {
     country : string;
     success : bool;
-    time : string;
+    time : Ptime.t option;
     url : string;
     uuid : string;
     visibility : Scans_result_tasks_item_visibility.t;
@@ -38,8 +38,10 @@ module Scans_result_tasks_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.country)
     |> Jsont.Object.mem "success" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.mem "time" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.time)
+    |> Jsont.Object.mem "time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.time)
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -48,7 +50,7 @@ module Scans_result_tasks_item = struct
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~country ~success ~time ~url ~uuid ~visibility () =
+  let make ~country ~success ?time ~url ~uuid ~visibility () =
     { country; success; time; url; uuid; visibility }
 end
 
@@ -1707,8 +1709,10 @@ let scans ~account_id ?scan_id ?limit ?next_cursor ?date_start ?date_end ?url
            Cloudflare_runtime.Query.opt "scan_id" Stdlib.Fun.id scan_id;
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "next_cursor" Stdlib.Fun.id next_cursor;
-           Cloudflare_runtime.Query.opt "date_start" Stdlib.Fun.id date_start;
-           Cloudflare_runtime.Query.opt "date_end" Stdlib.Fun.id date_end;
+           Cloudflare_runtime.Query.opt "date_start"
+             Openapi_runtime.date_time_to_string date_start;
+           Cloudflare_runtime.Query.opt "date_end"
+             Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt "url" Stdlib.Fun.id url;
            Cloudflare_runtime.Query.opt "hostname" Stdlib.Fun.id hostname;
            Cloudflare_runtime.Query.opt "path" Stdlib.Fun.id path;

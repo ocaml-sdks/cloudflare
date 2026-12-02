@@ -3,14 +3,15 @@
 [@@@warning "-30"]
 
 module Settings_result = struct
-  type t = { enabled : bool; updated_at : string option }
+  type t = { enabled : bool; updated_at : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Settings_result" (fun enabled updated_at ->
         { enabled; updated_at })
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

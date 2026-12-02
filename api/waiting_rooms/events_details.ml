@@ -4,14 +4,14 @@
 
 module Event_details_result = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     custom_page_html : string option;
     description : string option;
     disable_session_renewal : bool option;
     event_end_time : string option;
     event_start_time : string option;
     id : string option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string option;
     new_users_per_minute : int option;
     prequeue_start_time : string option;
@@ -60,7 +60,8 @@ module Event_details_result = struct
           suspended;
           total_active_users;
         })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "custom_page_html" (Jsont.option Jsont.string)
@@ -81,7 +82,8 @@ module Event_details_result = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

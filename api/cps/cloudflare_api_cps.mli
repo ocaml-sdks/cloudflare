@@ -56,7 +56,7 @@ end
 (** A single communication preference subscription state. *)
 module Customer_preference : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
         (** When this preference first appeared.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -64,7 +64,7 @@ Example: [2024-01-15T10:30:00Z]. *)
         (** Whether the user subscribes to this communication type.
 
 Example: [true]. *)
-    updated_on : string option;
+    updated_on : Ptime.t option;
         (** When this preference last changed.
 
 Example: [2024-06-01T14:20:00Z]. *)
@@ -74,14 +74,14 @@ Example: [2024-06-01T14:20:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string -> subscribed:bool -> ?updated_on:string -> unit -> t
+    ?created_on:Ptime.t -> subscribed:bool -> ?updated_on:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** The user's communication preferences. *)
 module Communication_preferences : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
         (** Timestamp of the most recently created preference.
 
 Example: [2024-06-01T14:20:00Z]. *)
@@ -95,7 +95,7 @@ Example: [en-US]. *)
         [@ocaml.doc
           "Preference keys mapped to subscription states. Keys use \
            human-readable slugs (e.g. \"product_news\", \"marketing\")."]
-    updated_on : string;
+    updated_on : Ptime.t option;
         (** Timestamp of the most recently updated preference.
 
 Example: [2024-08-12T09:45:00Z]. *)
@@ -105,11 +105,11 @@ Example: [2024-08-12T09:45:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    created_on:string ->
+    ?created_on:Ptime.t ->
     email:Communication_preferences_email.t ->
     language_locale:Communication_preferences_language_locale.t ->
     preferences:Customer_preference.t Cloudflare_runtime.String_map.t ->
-    updated_on:string ->
+    ?updated_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

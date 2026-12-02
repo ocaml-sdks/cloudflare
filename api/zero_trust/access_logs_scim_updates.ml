@@ -8,7 +8,7 @@ module Responses = struct
     error_description : string option;
     idp_id : string option;
     idp_resource_id : string option;
-    logged_at : string option;
+    logged_at : Ptime.t option;
     request_body : string option;
     request_method : string option;
     resource_group_name : string option;
@@ -57,7 +57,8 @@ module Responses = struct
     |> Jsont.Object.mem "idp_resource_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.idp_resource_id)
-    |> Jsont.Object.mem "logged_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "logged_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logged_at)
     |> Jsont.Object.mem "request_body" (Jsont.option Jsont.string)
@@ -175,8 +176,10 @@ let list ~account_id ?limit ?direction ?since ?until ~idp_id ?status
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.list "idp_id" Stdlib.Fun.id idp_id;
            Cloudflare_runtime.Query.opt_list "status" Status_2_item.to_string
              status;

@@ -32,7 +32,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Document_fingerprint : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string;
     entry_id : string;
     file_name : string option;
@@ -40,7 +40,7 @@ module Document_fingerprint : sig
     match_percent : int;
     name : string;
     status : Dataset_upload_status.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
     version : int64 option;
   }
 
@@ -48,7 +48,7 @@ module Document_fingerprint : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     description:string ->
     entry_id:string ->
     ?file_name:string ->
@@ -56,7 +56,7 @@ module Document_fingerprint : sig
     match_percent:int ->
     name:string ->
     status:Dataset_upload_status.t ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?version:int64 ->
     unit ->
     t
@@ -101,7 +101,7 @@ end
 (** Response of {!val-upload}. *)
 module Document_fingerprint_upload : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string;
     entry_id : string;
     file_name : string;
@@ -109,7 +109,7 @@ module Document_fingerprint_upload : sig
     match_percent : int;
     name : string;
     status : Dataset_upload_status.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
     version : int64;
   }
 
@@ -117,7 +117,7 @@ module Document_fingerprint_upload : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     description:string ->
     entry_id:string ->
     file_name:string ->
@@ -125,7 +125,7 @@ module Document_fingerprint_upload : sig
     match_percent:int ->
     name:string ->
     status:Dataset_upload_status.t ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     version:int64 ->
     unit ->
     t

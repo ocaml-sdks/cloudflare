@@ -33,14 +33,14 @@ module Domain_authorization : sig
   type t = {
     authorized : bool;
     status_message : string option;
-    timestamp : string;
+    timestamp : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    authorized:bool -> ?status_message:string -> ?timestamp:string -> unit -> t
+    authorized:bool -> ?status_message:string -> ?timestamp:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -90,7 +90,7 @@ end
 (** Type of the [emails_processed] member of {!Domain.t}. *)
 module Emails_processed : sig
   type t = {
-    timestamp : string;
+    timestamp : Ptime.t option;
     total_emails_processed : int;
     total_emails_processed_previous : int;
   }
@@ -99,7 +99,7 @@ module Emails_processed : sig
   (** JSON codec. *)
 
   val make :
-    ?timestamp:string ->
+    ?timestamp:Ptime.t ->
     total_emails_processed:int ->
     total_emails_processed_previous:int ->
     unit ->
@@ -205,7 +205,7 @@ module Domain : sig
   type t = {
     allowed_delivery_modes : Delivery_mode.t list option;
     authorization : Domain_authorization.t option;
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     dmarc_status : Dmarc_status.t option;
     domain : string option;  (** Example: [example.com]. *)
     drop_dispositions : Disposition_label.t list option;
@@ -220,14 +220,14 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     integration_id : string option;
     ip_restrictions : string list option;
         [@ocaml.doc "Example: [[\"192.0.2.0/24\",\"2001:db8::/32\"]]."]
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
     lookback_hops : int option;
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     o365_tenant_id : string option;
     regions : Region.t list option;
     require_tls_inbound : bool option;
@@ -243,7 +243,7 @@ Example: [2014-01-01T05:20:00.12345Z].
   val make :
     ?allowed_delivery_modes:Delivery_mode.t list ->
     ?authorization:Domain_authorization.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?dmarc_status:Dmarc_status.t ->
     ?domain:string ->
     ?drop_dispositions:Disposition_label.t list ->
@@ -253,9 +253,9 @@ Example: [2014-01-01T05:20:00.12345Z].
     ?inbox_provider:Domain_inbox_provider.t ->
     ?integration_id:string ->
     ?ip_restrictions:string list ->
-    ?last_modified:string ->
+    ?last_modified:Ptime.t ->
     ?lookback_hops:int ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?o365_tenant_id:string ->
     ?regions:Region.t list ->
     ?require_tls_inbound:bool ->

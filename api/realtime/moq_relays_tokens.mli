@@ -28,8 +28,9 @@ end
 (** Type of the [cloudflare_tokens] member of {!Issuer.t}. *)
 module Cloudflare_jwt_token : sig
   type t = {
-    created : string;
-    expires : string;  (** Mandatory; no more than 1 year after [created]. *)
+    created : Ptime.t option;
+    expires : Ptime.t option;
+        (** Mandatory; no more than 1 year after [created]. *)
     jti : string;
         (** Token identity and registry key (32 hex chars).
 
@@ -54,8 +55,8 @@ Example: [eyJhbGciOiJFZDI1NTE5...]. *)
   (** JSON codec. *)
 
   val make :
-    created:string ->
-    expires:string ->
+    ?created:Ptime.t ->
+    ?expires:Ptime.t ->
     jti:string ->
     ?label:string ->
     operations:Cloudflare_jwt_token_operations_item.t list ->
@@ -106,7 +107,7 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    expires : string option;
+    expires : Ptime.t option;
         (** Optional expiry (RFC 3339). Defaults to 1 year from creation; rejected if more than 1 year in the future.
 
 Example: [2027-03-27T15:00:00Z]. *)
@@ -125,7 +126,7 @@ Example: [primary-encoder]. *)
   (** JSON codec. *)
 
   val make :
-    ?expires:string ->
+    ?expires:Ptime.t ->
     ?label:string ->
     operations:Cloudflare_jwt_token_operations_item.t list ->
     unit ->

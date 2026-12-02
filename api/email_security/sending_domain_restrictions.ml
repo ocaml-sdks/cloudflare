@@ -5,12 +5,12 @@
 module Sending_domain_restriction = struct
   type t = {
     comments : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     domain : string option;
     exclude : string list option;
     id : string option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
   }
 
   let jsont =
@@ -28,7 +28,8 @@ module Sending_domain_restriction = struct
     |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
@@ -41,10 +42,12 @@ module Sending_domain_restriction = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -84,12 +87,12 @@ end
 module Create_sending_domain_restriction = struct
   type t = {
     comments : string option option;
-    created_at : string option;
+    created_at : Ptime.t option;
     domain : string option;
     exclude : string list option;
     id : string option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
   }
 
   let jsont =
@@ -107,7 +110,8 @@ module Create_sending_domain_restriction = struct
     |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
@@ -120,10 +124,12 @@ module Create_sending_domain_restriction = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -178,12 +184,12 @@ end
 module Update_sending_domain_restriction = struct
   type t = {
     comments : string option option;
-    created_at : string option;
+    created_at : Ptime.t option;
     domain : string option;
     exclude : string list option;
     id : string option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
   }
 
   let jsont =
@@ -201,7 +207,8 @@ module Update_sending_domain_restriction = struct
     |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
@@ -214,10 +221,12 @@ module Update_sending_domain_restriction = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

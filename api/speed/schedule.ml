@@ -412,7 +412,7 @@ end
 
 module Page_test = struct
   type t = {
-    date : string option;
+    date : Ptime.t option;
     desktop_report : Lighthouse_report.t option;
     id : string option;
     mobile_report : Lighthouse_report.t option;
@@ -433,7 +433,8 @@ module Page_test = struct
           schedule_frequency;
           url;
         })
-    |> Jsont.Object.mem "date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "desktopReport" (Jsont.option Lighthouse_report.jsont)

@@ -8,7 +8,7 @@ module Schemas_warp_connector_connection = struct
     client_version : string option;
     colo_name : string option;
     id : string option;
-    opened_at : string option;
+    opened_at : Ptime.t option;
     origin_ip : string option;
   }
 
@@ -28,7 +28,8 @@ module Schemas_warp_connector_connection = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "opened_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "opened_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.opened_at)
     |> Jsont.Object.mem "origin_ip" (Jsont.option Jsont.string)
@@ -66,7 +67,7 @@ module Tunnel_warp_connector_client = struct
     features : string list option;
     ha_status : Ha_status.t option;
     id : string option;
-    run_at : string option;
+    run_at : Ptime.t option;
     version : string option;
   }
 
@@ -91,7 +92,8 @@ module Tunnel_warp_connector_client = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "run_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "run_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.run_at)
     |> Jsont.Object.mem "version" (Jsont.option Jsont.string)

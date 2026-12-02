@@ -211,12 +211,12 @@ module App_response_end_user_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
     destinations : End_user_destinations_item.t list option;
@@ -249,9 +249,9 @@ Example: [Admin Site]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?allowed_idps:string list ->
     ?destinations:End_user_destinations_item.t list ->
     ?domain:string ->
@@ -1893,7 +1893,7 @@ Example: [true]. *)
         (** The amount of time that tokens issued for the application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
 Example: [24h]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     decision : Decision.t option;
         (** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
 
@@ -1914,7 +1914,7 @@ Example: [Allow devs]. *)
         (** The account ID used to resolve policy resources and identity for cross-account WARP authentication. The account must be trusted by the account that owns this policy. *)
     require : Rule.t list option;
         (** Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     account_id : string option;
         (** Identifier.
 
@@ -1935,7 +1935,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     ?purpose_justification_prompt:string ->
     ?purpose_justification_required:bool ->
     ?session_duration:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?decision:Decision.t ->
     ?exclude:Rule.t list ->
     ?id:string ->
@@ -1943,7 +1943,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     ?name:string ->
     ?policy_resolution_account_id:string ->
     ?require:Rule.t list ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?account_id:string ->
     ?precedence:int ->
     unit ->
@@ -1958,12 +1958,12 @@ module App_response_self_hosted_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allow_authenticate_via_warp : bool option;
         (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
 
@@ -2079,9 +2079,9 @@ Example: [false]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?allow_authenticate_via_warp:bool ->
     ?allow_iframe:bool ->
     ?allowed_idps:string list ->
@@ -2265,7 +2265,7 @@ module Saml_saas_app : sig
         (** The service provider's endpoint that is responsible for receiving and parsing a SAML assertion.
 
 Example: [https://example.com]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     custom_attributes : Saml_saas_app_custom_attributes_item.t list option;
     default_relay_state : string option;
         (** The URL that the user will be redirected to after a successful login for IDP initiated logins.
@@ -2297,7 +2297,7 @@ Example: [$ ~>| groups | {'group_name': name} |]. *)
 Example: [example unique name]. *)
     sso_endpoint : string option;
         (** The endpoint where your SaaS application will send login requests. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -2306,7 +2306,7 @@ Example: [example unique name]. *)
   val make :
     ?auth_type:Saml_saas_app_auth_type.t ->
     ?consumer_service_url:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?custom_attributes:Saml_saas_app_custom_attributes_item.t list ->
     ?default_relay_state:string ->
     ?idp_entity_id:string ->
@@ -2316,7 +2316,7 @@ Example: [example unique name]. *)
     ?saml_attribute_transform_jsonata:string ->
     ?sp_entity_id:string ->
     ?sso_endpoint:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2516,7 +2516,7 @@ Example: [oidc client id]. *)
         (** The application client secret, only returned on POST request.
 
 Example: [oidc client secret]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     custom_claims : Oidc_saas_app_custom_claims_item.t list option;
     grant_types : Oidc_saas_app_grant_types_item.t list option;
         [@ocaml.doc
@@ -2543,7 +2543,7 @@ Example: [example unique name]. *)
           "Define the user information shared with access, \"offline_access\" \
            scope will be automatically enabled if refresh tokens are enabled\n\n\
            Example: [[\"openid\",\"groups\",\"email\",\"profile\"]]."]
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -2556,7 +2556,7 @@ Example: [example unique name]. *)
     ?auth_type:Oidc_saas_app_auth_type.t ->
     ?client_id:string ->
     ?client_secret:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?custom_claims:Oidc_saas_app_custom_claims_item.t list ->
     ?grant_types:Oidc_saas_app_grant_types_item.t list ->
     ?group_filter_regex:string ->
@@ -2565,7 +2565,7 @@ Example: [example unique name]. *)
     ?redirect_uris:string list ->
     ?refresh_token_options:Oidc_saas_app_refresh_token_options.t ->
     ?scopes:Oidc_saas_app_scopes_item.t list ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2619,12 +2619,12 @@ module App_response_saa_s_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
     app_launcher_visible : bool option;
@@ -2657,9 +2657,9 @@ Example: [Admin Site]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?allowed_idps:string list ->
     ?app_launcher_visible:bool ->
     ?auto_redirect_to_identity:bool ->
@@ -2713,12 +2713,12 @@ module App_response_browser_ssh_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allow_authenticate_via_warp : bool option;
         (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
 
@@ -2834,9 +2834,9 @@ Example: [false]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?allow_authenticate_via_warp:bool ->
     ?allow_iframe:bool ->
     ?allowed_idps:string list ->
@@ -2911,12 +2911,12 @@ module App_response_browser_vnc_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allow_authenticate_via_warp : bool option;
         (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
 
@@ -3032,9 +3032,9 @@ Example: [false]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?allow_authenticate_via_warp:bool ->
     ?allow_iframe:bool ->
     ?allowed_idps:string list ->
@@ -3168,12 +3168,12 @@ module App_response_app_launcher_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
     auto_redirect_to_identity : bool option;
@@ -3222,9 +3222,9 @@ Example: [true]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?allowed_idps:string list ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_url:string ->
@@ -3283,12 +3283,12 @@ module App_response_device_enrollment_permissions_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
     auto_redirect_to_identity : bool option;
@@ -3315,9 +3315,9 @@ Example: [24h]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?allowed_idps:string list ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_url:string ->
@@ -3370,12 +3370,12 @@ module App_response_browser_isolation_permissions_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
     auto_redirect_to_identity : bool option;
@@ -3402,9 +3402,9 @@ Example: [24h]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?allowed_idps:string list ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_url:string ->
@@ -3457,12 +3457,12 @@ module App_response_gateway_identity_proxy_endpoint_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
     auto_redirect_to_identity : bool option;
@@ -3491,9 +3491,9 @@ Example: [24h]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?allowed_idps:string list ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_url:string ->
@@ -3546,12 +3546,12 @@ module App_response_bookmark_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     app_launcher_visible : bool option;
         (** Displays the application in the App Launcher.
 
@@ -3579,9 +3579,9 @@ Example: [Admin Site]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?app_launcher_visible:bool ->
     ?domain:string ->
     ?logo_url:string ->
@@ -3722,7 +3722,7 @@ module Infra_policy_resp : sig
         (** The rules that define how users may connect to the targets secured by your application. *)
     mfa_config : Infra_mfa_config.t option;
         (** Configures multi-factor authentication (MFA) settings for infrastructure applications. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     decision : Decision.t option;
         (** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
 
@@ -3743,7 +3743,7 @@ Example: [Allow devs]. *)
         (** The account ID used to resolve policy resources and identity for cross-account WARP authentication. The account must be trusted by the account that owns this policy. *)
     require : Rule.t list option;
         (** Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -3752,7 +3752,7 @@ Example: [Allow devs]. *)
   val make :
     ?connection_rules:Connection_rules_infra.t ->
     ?mfa_config:Infra_mfa_config.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?decision:Decision.t ->
     ?exclude:Rule.t list ->
     ?id:string ->
@@ -3760,7 +3760,7 @@ Example: [Allow devs]. *)
     ?name:string ->
     ?policy_resolution_account_id:string ->
     ?require:Rule.t list ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -3773,12 +3773,12 @@ module App_response_infrastructure_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     mfa_config : Infra_mfa_config.t option;
         (** Configures multi-factor authentication (MFA) settings for infrastructure applications. *)
     name : string option;
@@ -3799,9 +3799,9 @@ Example: [8h]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?mfa_config:Infra_mfa_config.t ->
     ?name:string ->
     ?session_duration:string ->
@@ -3859,12 +3859,12 @@ module App_response_browser_rdp_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     target_criteria : Target_criteria_self_hosted_app.t list;
     allow_authenticate_via_warp : bool option;
         (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
@@ -3981,9 +3981,9 @@ Example: [false]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     target_criteria:Target_criteria_self_hosted_app.t list ->
     ?allow_authenticate_via_warp:bool ->
     ?allow_iframe:bool ->
@@ -4059,12 +4059,12 @@ module App_response_mcp_server_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allow_authenticate_via_warp : bool option;
         (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
 
@@ -4122,9 +4122,9 @@ Example: [24h]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?allow_authenticate_via_warp:bool ->
     ?allowed_idps:string list ->
     ?auto_redirect_to_identity:bool ->
@@ -4186,12 +4186,12 @@ module App_response_mcp_server_portal_application : sig
         (** Audience tag.
 
 Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allow_authenticate_via_warp : bool option;
         (** When set to true, users can authenticate to this application using their WARP session.  When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
 
@@ -4253,9 +4253,9 @@ Example: [24h]. *)
 
   val make :
     ?aud:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?allow_authenticate_via_warp:bool ->
     ?allowed_idps:string list ->
     ?auto_redirect_to_identity:bool ->

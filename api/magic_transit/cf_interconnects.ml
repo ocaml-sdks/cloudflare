@@ -239,14 +239,14 @@ module Interconnect = struct
     automatic_return_routing : bool option;
     bgp : Interconnect_bgp_config.t option;
     colo_name : string option;
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string option;
     gre : Interconnect_gre.t option;
     health_check : Interconnect_health_check.t option;
     id : string option;
     interface_address : string option;
     interface_address6 : string option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     mtu : int option;
     name : string option;
     version : string option;
@@ -298,7 +298,8 @@ module Interconnect = struct
     |> Jsont.Object.mem "colo_name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.colo_name)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -320,7 +321,8 @@ module Interconnect = struct
     |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.interface_address6)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "mtu" (Jsont.option Jsont.int)

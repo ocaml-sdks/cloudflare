@@ -3,15 +3,17 @@
 [@@@warning "-30"]
 
 module Meta = struct
-  type t = { created : string option; last_modified : string option }
+  type t = { created : Ptime.t option; last_modified : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Meta" (fun created last_modified ->
         { created; last_modified })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "lastModified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "lastModified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

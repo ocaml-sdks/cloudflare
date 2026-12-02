@@ -76,9 +76,9 @@ end
 
 module Upsert_repo_connection_response = struct
   type t = {
-    created_on : string option;
-    deleted_on : string option;
-    modified_on : string option;
+    created_on : Ptime.t option;
+    deleted_on : Ptime.t option;
+    modified_on : Ptime.t option;
     provider_account_id : string option;
     provider_account_name : string option;
     provider_type : Scm_provider_type.t option;
@@ -111,13 +111,16 @@ module Upsert_repo_connection_response = struct
           repo_id;
           repo_name;
         })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deleted_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleted_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_on)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "provider_account_id" (Jsont.option Jsont.string)

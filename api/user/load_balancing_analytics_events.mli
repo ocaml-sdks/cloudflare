@@ -66,7 +66,7 @@ module Analytics : sig
         [@ocaml.doc
           "Example: \
            [{\"changed\":true,\"healthy\":true,\"id\":\"74bc6a8b9b0dda3d651707a2928bad0c\",\"minimum_origins\":1,\"name\":\"some-pool\"}]."]
-    timestamp : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    timestamp : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -76,7 +76,7 @@ module Analytics : sig
     ?id:int ->
     ?origins:Origin_analytics.t list ->
     ?pool:Jsont.json ->
-    ?timestamp:string ->
+    ?timestamp:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -87,11 +87,11 @@ end
     Each function describes a request; run it with a transport. *)
 
 val list :
-  ?until:string ->
+  ?until:Ptime.t ->
   ?pool_name:string ->
   ?origin_healthy:bool ->
   ?pool_id:string ->
-  ?since:string ->
+  ?since:Ptime.t ->
   ?origin_name:string ->
   ?pool_healthy:bool ->
   unit ->

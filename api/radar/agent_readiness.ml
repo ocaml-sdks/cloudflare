@@ -73,9 +73,9 @@ end
 
 module Summary_result_meta = struct
   type t = {
-    date : string;
+    date : Ptime.date option;
     domain_categories : Summary_result_meta_domain_categories_item.t list;
-    last_updated : string;
+    last_updated : Ptime.t option;
     normalization : Summary_result_meta_normalization.t;
     successful_domains : int;
     total_domains : int;
@@ -102,15 +102,18 @@ module Summary_result_meta = struct
           total_domains;
           units;
         })
-    |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
+    |> Jsont.Object.mem "date"
+         (Cloudflare_runtime.optional Openapi_runtime.date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "domainCategories"
          (Cloudflare_runtime.lenient []
             (Jsont.list Summary_result_meta_domain_categories_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.domain_categories)
     |> Jsont.Object.mem "lastUpdated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "normalization" Summary_result_meta_normalization.jsont
          ~enc:(fun (r : t) -> r.normalization)
@@ -126,7 +129,7 @@ module Summary_result_meta = struct
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~date ~domain_categories ~last_updated ~normalization
+  let make ?date ~domain_categories ?last_updated ~normalization
       ~successful_domains ~total_domains ~units () =
     {
       date;
@@ -181,7 +184,8 @@ let summary ~dimension ?date ?domain_category ?name ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "date" Stdlib.Fun.id date;
+           Cloudflare_runtime.Query.opt "date" Openapi_runtime.date_to_string
+             date;
            Cloudflare_runtime.Query.opt_list "domainCategory" Stdlib.Fun.id
              domain_category;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;

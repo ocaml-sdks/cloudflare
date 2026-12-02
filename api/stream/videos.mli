@@ -170,7 +170,7 @@ end
 (** Type of the [watermark] member of {!Videos.t}. *)
 module Watermarks : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** The date and a time a watermark profile was created.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -214,7 +214,7 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?downloaded_from:string ->
     ?height:int ->
     ?name:string ->
@@ -243,7 +243,7 @@ module Videos : sig
         (** The unique identifier of the source video this video was clipped from.
 
 Example: [ea95132c15732412d22c1476fa83f27a]. *)
-    created : string option;
+    created : Ptime.t option;
         (** The date and time the media item was created.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -273,7 +273,7 @@ Example: [fc0a8dc887b16759bfd9ad922230a014]. *)
           "A user modifiable key-value store used to reference other systems \
            of record for managing videos.\n\n\
            Example: [{\"name\":\"video12345.mp4\"}]."]
-    modified : string option;
+    modified : Ptime.t option;
         (** The date and time the media item was last modified.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -290,7 +290,7 @@ Example: [https://customer-m033z5x00ks6nunl.cloudflarestream.com/ea95132c1573241
         (** Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
 
 Example: [true]. *)
-    ready_to_stream_at : string option;
+    ready_to_stream_at : Ptime.t option;
         (** Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -298,7 +298,7 @@ Example: [2014-01-02T02:20:00Z]. *)
         (** Indicates whether the video can be a accessed using the UID. When set to [true], a signed token must be generated with a signing key to view the video.
 
 Example: [true]. *)
-    scheduled_deletion : string option;
+    scheduled_deletion : Ptime.t option;
         (** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a [null] value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -320,11 +320,11 @@ Example: [0.529241]. *)
         (** A Cloudflare-generated unique identifier for a media item.
 
 Example: [ea95132c15732412d22c1476fa83f27a]. *)
-    upload_expiry : string option;
+    upload_expiry : Ptime.t option;
         (** The date and time when the video upload URL is no longer valid for direct user uploads.
 
 Example: [2014-01-02T02:20:00Z]. *)
-    uploaded : string option;
+    uploaded : Ptime.t option;
         (** The date and time the media item was uploaded.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -337,7 +337,7 @@ Example: [2014-01-02T02:20:00Z]. *)
   val make :
     ?allowed_origins:string list ->
     ?clipped_from:string ->
-    ?created:string ->
+    ?created:Ptime.t ->
     ?creator:string ->
     ?customer_code:string ->
     ?duration:float ->
@@ -347,22 +347,22 @@ Example: [2014-01-02T02:20:00Z]. *)
     ?max_duration_seconds:int ->
     ?max_size_bytes:int64 ->
     ?meta:Jsont.json ->
-    ?modified:string ->
+    ?modified:Ptime.t ->
     ?playback:Playback.t ->
     ?preview:string ->
     ?preview_status:Preview_status.t ->
     ?public_details:Videos_public_details.t ->
     ?ready_to_stream:bool ->
-    ?ready_to_stream_at:string ->
+    ?ready_to_stream_at:Ptime.t ->
     ?require_signed_ur_ls:bool ->
-    ?scheduled_deletion:string ->
+    ?scheduled_deletion:Ptime.t ->
     ?size:float ->
     ?status:Media_status.t ->
     ?thumbnail:string ->
     ?thumbnail_timestamp_pct:float ->
     ?uid:string ->
-    ?upload_expiry:string ->
-    ?uploaded:string ->
+    ?upload_expiry:Ptime.t ->
+    ?uploaded:Ptime.t ->
     ?watermark:Watermarks.t ->
     unit ->
     t
@@ -420,7 +420,7 @@ Example: [myvideo.mp4]. *)
         (** Indicates whether the video can be a accessed using the UID. When set to [true], a signed token must be generated with a signing key to view the video.
 
 Example: [true]. *)
-    scheduled_deletion : string option;
+    scheduled_deletion : Ptime.t option;
         (** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a [null] value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -449,7 +449,7 @@ Example: [https://example.com/myvideo.mp4]. *)
     ?meta:Jsont.json ->
     ?name:string ->
     ?require_signed_ur_ls:bool ->
-    ?scheduled_deletion:string ->
+    ?scheduled_deletion:Ptime.t ->
     start_time_seconds:int ->
     ?thumbnail_timestamp_pct:float ->
     ?url:string ->
@@ -520,7 +520,7 @@ Example: [creator-id_abcde12345]. *)
         (** Indicates whether the video can be a accessed using the UID. When set to [true], a signed token must be generated with a signing key to view the video.
 
 Example: [true]. *)
-    scheduled_deletion : string option;
+    scheduled_deletion : Ptime.t option;
         (** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a [null] value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -532,7 +532,7 @@ Example: [0.529241]. *)
         (** The unique identifier for the video. Can be used to verify the video being updated.
 
 Example: [ea95132c15732412d22c1476fa83f27a]. *)
-    upload_expiry : string option;
+    upload_expiry : Ptime.t option;
         (** The date and time when the video upload URL is no longer valid for direct user uploads.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -548,10 +548,10 @@ Example: [2014-01-02T02:20:00Z]. *)
     ?meta:Jsont.json ->
     ?public_details:Video_update_public_details.t ->
     ?require_signed_ur_ls:bool ->
-    ?scheduled_deletion:string ->
+    ?scheduled_deletion:Ptime.t ->
     ?thumbnail_timestamp_pct:float ->
     ?uid:string ->
-    ?upload_expiry:string ->
+    ?upload_expiry:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -569,14 +569,14 @@ val list :
   ?asc:bool ->
   ?video_name:string ->
   ?search:string ->
-  ?start:string ->
-  ?end_:string ->
+  ?start:Ptime.t ->
+  ?end_:Ptime.t ->
   ?include_counts:bool ->
   ?id:string ->
   ?name:string ->
   ?live_input_id:string ->
-  ?before:string ->
-  ?after:string ->
+  ?before:Ptime.t ->
+  ?after:Ptime.t ->
   ?limit:int ->
   unit ->
   Videos.t list Cloudflare_runtime.op

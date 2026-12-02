@@ -16,7 +16,7 @@ module Get_response_account : sig
         (** True when the saved datasets mix analytics and intelligence datasets, for example after a dataset's analytics setting changed. Such a preference is skipped. *)
     unresolvable_dataset_ids : string list;
         (** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. *)
-    updated_at : string;  (** When the preference was last set. *)
+    updated_at : Ptime.t option;  (** When the preference was last set. *)
     updated_by : string option;
         (** The email address of the user who last set the preference. *)
   }
@@ -28,7 +28,7 @@ module Get_response_account : sig
     dataset_ids:string list ->
     mixes_dataset_kinds:bool ->
     unresolvable_dataset_ids:string list ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?updated_by:string ->
     unit ->
     t
@@ -80,7 +80,7 @@ module Get_response_user : sig
         (** True when the saved datasets mix analytics and intelligence datasets, for example after a dataset's analytics setting changed. Such a preference is skipped. *)
     unresolvable_dataset_ids : string list;
         (** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. *)
-    updated_at : string;  (** When the preference was last set. *)
+    updated_at : Ptime.t option;  (** When the preference was last set. *)
     updated_by : string option;
         (** The email address of the user who last set the preference. *)
   }
@@ -92,7 +92,7 @@ module Get_response_user : sig
     dataset_ids:string list ->
     mixes_dataset_kinds:bool ->
     unresolvable_dataset_ids:string list ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?updated_by:string ->
     unit ->
     t

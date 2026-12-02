@@ -22,7 +22,7 @@ module Billing_history = struct
     currency : string;
     description : string;
     id : string;
-    occurred_at : string;
+    occurred_at : Ptime.t option;
     type_ : string;
     zone : Schemas_zone.t;
   }
@@ -43,7 +43,8 @@ module Billing_history = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "occurred_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.occurred_at)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -51,7 +52,7 @@ module Billing_history = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?(action = "") ?(amount = 0.) ?(currency = "") ?(description = "")
-      ?(id = "") ?(occurred_at = "") ?(type_ = "") ~zone () =
+      ?(id = "") ?occurred_at ?(type_ = "") ~zone () =
     { action; amount; currency; description; id; occurred_at; type_; zone }
 end
 
@@ -85,7 +86,8 @@ let list ?page ?per_page ?order ?occurred_at ?type_ ?action () =
            Cloudflare_runtime.Query.opt "per_page"
              Cloudflare_runtime.Query.float per_page;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
-           Cloudflare_runtime.Query.opt "occurred_at" Stdlib.Fun.id occurred_at;
+           Cloudflare_runtime.Query.opt "occurred_at"
+             Openapi_runtime.date_time_to_string occurred_at;
            Cloudflare_runtime.Query.opt "type" Stdlib.Fun.id type_;
            Cloudflare_runtime.Query.opt "action" Stdlib.Fun.id action;
          ])

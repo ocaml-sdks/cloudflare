@@ -78,7 +78,7 @@ Example: [42]. *)
         (** Algorithm key type.
 
 Example: [ECDSAP256SHA256]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** When DNSSEC was last modified.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -107,7 +107,7 @@ Example: [active]. *)
     ?flags:float ->
     ?key_tag:float ->
     ?key_type:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?public_key:string ->
     ?status:Status.t ->
     unit ->

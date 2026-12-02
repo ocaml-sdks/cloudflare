@@ -249,14 +249,14 @@ end
 
 module Create_response = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     dataset_id : string option;
     indicator_type : string;
     related_events : Create_response_related_events_item.t list option;
     related_events_has_more : bool option;
     tags : Create_response_tags_item.t list option;
     tlp : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
     uuid : string;
     value : string;
   }
@@ -287,8 +287,10 @@ module Create_response = struct
           uuid;
           value;
         })
-    |> Jsont.Object.mem "createdAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "createdAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dataset_id)
@@ -309,16 +311,18 @@ module Create_response = struct
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "updatedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?dataset_id ~indicator_type ?related_events
-      ?related_events_has_more ?tags ?tlp ~updated_at ~uuid ~value () =
+  let make ?created_at ?dataset_id ~indicator_type ?related_events
+      ?related_events_has_more ?tags ?tlp ?updated_at ~uuid ~value () =
     {
       created_at;
       dataset_id;
@@ -601,7 +605,7 @@ end
 
 module List_response_properties_indicators_items = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     dataset_id : string option;
     indicator_type : string;
     related_events : Create_response_related_events_item.t list option;
@@ -609,7 +613,7 @@ module List_response_properties_indicators_items = struct
     sources : List_response_properties_indicators_items_sources_item.t list;
     tags : Create_response_tags_item.t list option;
     tlp : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
     uuid : string;
     value : string;
   }
@@ -642,8 +646,10 @@ module List_response_properties_indicators_items = struct
           uuid;
           value;
         })
-    |> Jsont.Object.mem "createdAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "createdAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dataset_id)
@@ -670,16 +676,18 @@ module List_response_properties_indicators_items = struct
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "updatedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?dataset_id ~indicator_type ?related_events
-      ?related_events_has_more ~sources ?tags ?tlp ~updated_at ~uuid ~value () =
+  let make ?created_at ?dataset_id ~indicator_type ?related_events
+      ?related_events_has_more ~sources ?tags ?tlp ?updated_at ~uuid ~value () =
     {
       created_at;
       dataset_id;
@@ -1355,10 +1363,10 @@ let list ~account_id ?dataset_ids ?page ?page_size ?search ?name ?indicator_type
            Cloudflare_runtime.Query.opt_list "tagSearch"
              (Cloudflare_runtime.Query.json List_tag_search_item.jsont)
              tag_search;
-           Cloudflare_runtime.Query.opt "createdAfter" Stdlib.Fun.id
-             created_after;
-           Cloudflare_runtime.Query.opt "createdBefore" Stdlib.Fun.id
-             created_before;
+           Cloudflare_runtime.Query.opt "createdAfter"
+             Openapi_runtime.date_time_to_string created_after;
+           Cloudflare_runtime.Query.opt "createdBefore"
+             Openapi_runtime.date_time_to_string created_before;
            Cloudflare_runtime.Query.opt "relatedEventsLimit"
              Cloudflare_runtime.Query.float related_events_limit;
            Cloudflare_runtime.Query.opt "includeTags" Stdlib.string_of_bool

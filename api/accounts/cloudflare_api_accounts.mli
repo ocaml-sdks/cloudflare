@@ -119,7 +119,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Account : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
         (** Timestamp for the creation of the account
 
 Example: [2014-03-01T12:21:02Z]. *)
@@ -141,7 +141,7 @@ Example: [Demo Account]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
     ?legacy_flags:Account_legacy_flags.t ->
     ?managed_by:Account_managed_by.t ->
@@ -218,7 +218,7 @@ end
 (** Request body of {!val-update}. *)
 module Components_schemas_account : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
         (** Timestamp for the creation of the account
 
 Example: [2014-03-01T12:21:02Z]. *)
@@ -240,7 +240,7 @@ Example: [Demo Account]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
     ?legacy_flags:Account_legacy_flags.t ->
     ?managed_by:Account_managed_by.t ->

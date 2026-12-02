@@ -8,7 +8,7 @@ module Snippet_rules_item = struct
     enabled : bool option;
     expression : string;
     id : string;
-    last_updated : string;
+    last_updated : Ptime.t option;
     snippet_name : string;
   }
 
@@ -31,16 +31,15 @@ module Snippet_rules_item = struct
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "snippet_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.snippet_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ?enabled ~expression ?(id = "") ?(last_updated = "")
+  let make ?description ?enabled ~expression ?(id = "") ?last_updated
       ~snippet_name () =
     { description; enabled; expression; id; last_updated; snippet_name }
 end

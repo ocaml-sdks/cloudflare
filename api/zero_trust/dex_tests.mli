@@ -75,7 +75,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Device_dex_test_schemas_http : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** Date the test was created, in RFC 3339 format.
 
 Example: [2023-10-11T00:00:00Z]. *)
@@ -107,7 +107,7 @@ Example: [HTTP dash health check]. *)
         (** The unique identifier for the test.
 
 Example: [372e67954025e0ba6aaa6d586b9e0b59]. *)
-    updated : string option;
+    updated : Ptime.t option;
         (** Date the test was last updated, in RFC 3339 format.
 
 Example: [2023-10-11T00:00:00Z]. *)
@@ -117,7 +117,7 @@ Example: [2023-10-11T00:00:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     data:Device_dex_test_schemas_data.t ->
     ?description:string ->
     enabled:bool ->
@@ -126,7 +126,7 @@ Example: [2023-10-11T00:00:00Z]. *)
     ?target_policies:Dex_target_policy.t list ->
     ?targeted:bool ->
     ?test_id:string ->
-    ?updated:string ->
+    ?updated:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

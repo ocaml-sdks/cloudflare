@@ -34,7 +34,7 @@ Example: [true]. *)
     id : string;  (** Zone setting identifier.
 
 Example: [nel]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** When the setting was last modified. A zero value (0001-01-01T00:00:00Z) indicates the setting has never been explicitly set and is using the default value.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -47,7 +47,7 @@ Example: [2024-01-15T10:30:00Z]. *)
   val make :
     ?editable:bool ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Nel_value.t ->
     unit ->
     t

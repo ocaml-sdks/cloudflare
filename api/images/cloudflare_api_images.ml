@@ -9,7 +9,7 @@ module Image = struct
     id : string option;
     meta : Jsont.json option;
     require_signed_ur_ls : bool option;
-    uploaded : string option;
+    uploaded : Ptime.t option;
     variants : string list option;
   }
 
@@ -40,7 +40,8 @@ module Image = struct
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_signed_ur_ls)
-    |> Jsont.Object.mem "uploaded" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "uploaded"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded)
     |> Jsont.Object.mem "variants"
@@ -198,7 +199,7 @@ end
 module Direct_upload_body = struct
   type t = {
     creator : string option;
-    expiry : string option;
+    expiry : Ptime.t option;
     id : string option;
     metadata : Jsont.json option;
     require_signed_ur_ls : bool option;
@@ -211,7 +212,11 @@ module Direct_upload_body = struct
         | Some v -> [ Cloudflare_runtime.Multipart.text "creator" v ]
         | None -> []);
         (match r.expiry with
-        | Some v -> [ Cloudflare_runtime.Multipart.text "expiry" v ]
+        | Some v ->
+            [
+              Cloudflare_runtime.Multipart.text "expiry"
+                (Openapi_runtime.date_time_to_string v);
+            ]
         | None -> []);
         (match r.id with
         | Some v -> [ Cloudflare_runtime.Multipart.text "id" v ]

@@ -23,7 +23,7 @@ module Category_version_summary : sig
     bundle_format : string;
     bundle_hash : string;
     category_count : int64;
-    created_at : string;
+    created_at : Ptime.t option;
     definition_count : int64;
     group_count : int64;
     id : string;
@@ -38,7 +38,7 @@ module Category_version_summary : sig
     ?bundle_format:string ->
     ?bundle_hash:string ->
     ?category_count:int64 ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?definition_count:int64 ->
     ?group_count:int64 ->
     ?id:string ->
@@ -171,7 +171,7 @@ module Category_version : sig
     bundle_format : string;
     bundle_hash : string;
     category_count : int64;
-    created_at : string;
+    created_at : Ptime.t option;
     definition_count : int64;
     group_count : int64;
     id : string;
@@ -187,7 +187,7 @@ module Category_version : sig
     ?bundle_format:string ->
     ?bundle_hash:string ->
     ?category_count:int64 ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?definition_count:int64 ->
     ?group_count:int64 ->
     ?id:string ->

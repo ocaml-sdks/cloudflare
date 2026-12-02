@@ -15,7 +15,7 @@ module Origin_h2_max_streams : sig
         (** Value of the zone setting.
 
 Example: [origin_h2_max_streams]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -28,7 +28,7 @@ Example: [50]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:string -> ?modified_on:string -> ?value:int -> unit -> t
+  val make : id:string -> ?modified_on:Ptime.t -> ?value:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

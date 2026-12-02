@@ -40,13 +40,13 @@ end
 module Certificate_object_2 = struct
   type t = {
     certificate : string option;
-    expires_on : string option;
+    expires_on : Ptime.t option;
     id : string option;
     issuer : string option;
     serial_number : string option;
     signature : string option;
     status : Status_9.t option;
-    uploaded_on : string option;
+    uploaded_on : Ptime.t option;
   }
 
   let jsont =
@@ -74,7 +74,8 @@ module Certificate_object_2 = struct
     |> Jsont.Object.mem "certificate" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.certificate)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -92,7 +93,8 @@ module Certificate_object_2 = struct
     |> Jsont.Object.mem "status" (Jsont.option Status_9.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "uploaded_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "uploaded_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

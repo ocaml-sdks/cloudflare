@@ -18,9 +18,9 @@ module List_result_item : sig
 
 Example: [my-gateway]. *)
     id : string;
-    last_used_at : string option;
+    last_used_at : Ptime.date option;
         (** UTC date (YYYY-MM-DD) the gateway last selected this key to authenticate a request to the provider, whether or not the request succeeded. Updated at most once a day. Null if the gateway has not used the key since this field was introduced. *)
-    modified_at : string;
+    modified_at : Ptime.t option;
     provider_slug : string;
     rate_limit : float option;
     rate_limit_period : float option;
@@ -36,8 +36,8 @@ Example: [my-gateway]. *)
     default_config:bool ->
     gateway_id:string ->
     id:string ->
-    ?last_used_at:string ->
-    modified_at:string ->
+    ?last_used_at:Ptime.date ->
+    ?modified_at:Ptime.t ->
     provider_slug:string ->
     ?rate_limit:float ->
     ?rate_limit_period:float ->
@@ -87,9 +87,9 @@ module Create_result : sig
 
 Example: [my-gateway]. *)
     id : string;
-    last_used_at : string option;
+    last_used_at : Ptime.date option;
         (** UTC date (YYYY-MM-DD) the gateway last selected this key to authenticate a request to the provider, whether or not the request succeeded. Updated at most once a day. Null if the gateway has not used the key since this field was introduced. *)
-    modified_at : string;
+    modified_at : Ptime.t option;
     provider_slug : string;
     rate_limit : float option;
     rate_limit_period : float option;
@@ -105,8 +105,8 @@ Example: [my-gateway]. *)
     default_config:bool ->
     gateway_id:string ->
     id:string ->
-    ?last_used_at:string ->
-    modified_at:string ->
+    ?last_used_at:Ptime.date ->
+    ?modified_at:Ptime.t ->
     provider_slug:string ->
     ?rate_limit:float ->
     ?rate_limit_period:float ->

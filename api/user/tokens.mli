@@ -73,7 +73,7 @@ module Permission_group_meta : sig
         (** Additional information about the permission group. *)
     editable : string option;
         (** Indicates whether the permission group can be edited. *)
-    eol_at : string option;
+    eol_at : Ptime.t option;
         (** The planned end-of-life date and time, when provided. *)
     label : string option;  (** A label identifying the permission group. *)
     scopes : string option;
@@ -90,7 +90,7 @@ module Permission_group_meta : sig
     ?deprecated:string ->
     ?description:string ->
     ?editable:string ->
-    ?eol_at:string ->
+    ?eol_at:Ptime.t ->
     ?label:string ->
     ?scopes:string ->
     ?visibility:string ->
@@ -198,7 +198,7 @@ module Token_base : sig
         (** The email address of the user who created the token at the time of creation. Only present for Account Owned API Tokens when a creator email was available.
 
 Example: [user@example.com]. *)
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** The expiration time on or after which the JWT MUST NOT be accepted for processing.
 
 Example: [2020-01-01T00:00:00Z]. *)
@@ -206,22 +206,22 @@ Example: [2020-01-01T00:00:00Z]. *)
         (** Token identifier tag.
 
 Example: [ed17574386854bf78a67040be0a770b0]. *)
-    issued_on : string option;
+    issued_on : Ptime.t option;
         (** The time on which the token was created.
 
 Example: [2018-07-01T05:20:00Z]. *)
-    last_used_on : string option;
+    last_used_on : Ptime.t option;
         (** Last time the token was used.
 
 Example: [2020-01-02T12:34:00Z]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time the token was modified.
 
 Example: [2018-07-02T05:20:00Z]. *)
     name : string option;  (** Token name.
 
 Example: [readonly token]. *)
-    not_before : string option;
+    not_before : Ptime.t option;
         (** The time before which the token MUST NOT be accepted for processing.
 
 Example: [2018-07-01T05:20:00Z]. *)
@@ -255,13 +255,13 @@ Example: [a1b2]. *)
   val make :
     ?condition:Condition.t ->
     ?creator_email_at_creation:string ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?id:string ->
-    ?issued_on:string ->
-    ?last_used_on:string ->
-    ?modified_on:string ->
+    ?issued_on:Ptime.t ->
+    ?last_used_on:Ptime.t ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
-    ?not_before:string ->
+    ?not_before:Ptime.t ->
     ?policies:Policy_with_permission_groups_and_resources.t list ->
     ?provisioner_id:string ->
     ?provisioner_type:string ->
@@ -294,14 +294,14 @@ end
 module Create_payload : sig
   type t = {
     condition : Condition.t option;
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** The expiration time on or after which the JWT MUST NOT be accepted for processing.
 
 Example: [2020-01-01T00:00:00Z]. *)
     name : string;  (** Token name.
 
 Example: [readonly token]. *)
-    not_before : string option;
+    not_before : Ptime.t option;
         (** The time before which the token MUST NOT be accepted for processing.
 
 Example: [2018-07-01T05:20:00Z]. *)
@@ -314,9 +314,9 @@ Example: [2018-07-01T05:20:00Z]. *)
 
   val make :
     ?condition:Condition.t ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     name:string ->
-    ?not_before:string ->
+    ?not_before:Ptime.t ->
     policies:Policy_with_permission_groups_and_resources.t list ->
     unit ->
     t
@@ -331,7 +331,7 @@ module Token_with_value : sig
         (** The email address of the user who created the token at the time of creation. Only present for Account Owned API Tokens when a creator email was available.
 
 Example: [user@example.com]. *)
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** The expiration time on or after which the JWT MUST NOT be accepted for processing.
 
 Example: [2020-01-01T00:00:00Z]. *)
@@ -339,22 +339,22 @@ Example: [2020-01-01T00:00:00Z]. *)
         (** Token identifier tag.
 
 Example: [ed17574386854bf78a67040be0a770b0]. *)
-    issued_on : string option;
+    issued_on : Ptime.t option;
         (** The time on which the token was created.
 
 Example: [2018-07-01T05:20:00Z]. *)
-    last_used_on : string option;
+    last_used_on : Ptime.t option;
         (** Last time the token was used.
 
 Example: [2020-01-02T12:34:00Z]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time the token was modified.
 
 Example: [2018-07-02T05:20:00Z]. *)
     name : string option;  (** Token name.
 
 Example: [readonly token]. *)
-    not_before : string option;
+    not_before : Ptime.t option;
         (** The time before which the token MUST NOT be accepted for processing.
 
 Example: [2018-07-01T05:20:00Z]. *)
@@ -392,13 +392,13 @@ Example: [8M7wS6hCpXVc-DoRnPPY_UCWPgy8aea4Wy6kCe5T]. *)
   val make :
     ?condition:Condition.t ->
     ?creator_email_at_creation:string ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?id:string ->
-    ?issued_on:string ->
-    ?last_used_on:string ->
-    ?modified_on:string ->
+    ?issued_on:Ptime.t ->
+    ?last_used_on:Ptime.t ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
-    ?not_before:string ->
+    ?not_before:Ptime.t ->
     ?policies:Policy_with_permission_groups_and_resources.t list ->
     ?provisioner_id:string ->
     ?provisioner_type:string ->
@@ -414,7 +414,7 @@ end
 (** Response of {!val-verify}. *)
 module Verify_result : sig
   type t = {
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** The expiration time on or after which the JWT MUST NOT be accepted for processing.
 
 Example: [2020-01-01T00:00:00Z]. *)
@@ -422,7 +422,7 @@ Example: [2020-01-01T00:00:00Z]. *)
         (** Token identifier tag.
 
 Example: [ed17574386854bf78a67040be0a770b0]. *)
-    not_before : string option;
+    not_before : Ptime.t option;
         (** The time before which the token MUST NOT be accepted for processing.
 
 Example: [2018-07-01T05:20:00Z]. *)
@@ -435,9 +435,9 @@ Example: [active]. *)
   (** JSON codec. *)
 
   val make :
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?id:string ->
-    ?not_before:string ->
+    ?not_before:Ptime.t ->
     status:Token_status.t ->
     unit ->
     t
@@ -452,7 +452,7 @@ module Token_body : sig
         (** The email address of the user who created the token at the time of creation. Only present for Account Owned API Tokens when a creator email was available.
 
 Example: [user@example.com]. *)
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** The expiration time on or after which the JWT MUST NOT be accepted for processing.
 
 Example: [2020-01-01T00:00:00Z]. *)
@@ -460,22 +460,22 @@ Example: [2020-01-01T00:00:00Z]. *)
         (** Token identifier tag.
 
 Example: [ed17574386854bf78a67040be0a770b0]. *)
-    issued_on : string option;
+    issued_on : Ptime.t option;
         (** The time on which the token was created.
 
 Example: [2018-07-01T05:20:00Z]. *)
-    last_used_on : string option;
+    last_used_on : Ptime.t option;
         (** Last time the token was used.
 
 Example: [2020-01-02T12:34:00Z]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time the token was modified.
 
 Example: [2018-07-02T05:20:00Z]. *)
     name : string;  (** Token name.
 
 Example: [readonly token]. *)
-    not_before : string option;
+    not_before : Ptime.t option;
         (** The time before which the token MUST NOT be accepted for processing.
 
 Example: [2018-07-01T05:20:00Z]. *)
@@ -509,13 +509,13 @@ Example: [a1b2]. *)
   val make :
     ?condition:Condition.t ->
     ?creator_email_at_creation:string ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?id:string ->
-    ?issued_on:string ->
-    ?last_used_on:string ->
-    ?modified_on:string ->
+    ?issued_on:Ptime.t ->
+    ?last_used_on:Ptime.t ->
+    ?modified_on:Ptime.t ->
     name:string ->
-    ?not_before:string ->
+    ?not_before:Ptime.t ->
     policies:Policy_with_permission_groups_and_resources.t list ->
     ?provisioner_id:string ->
     ?provisioner_type:string ->

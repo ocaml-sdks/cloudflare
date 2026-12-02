@@ -59,7 +59,7 @@ Example: [2009-11-10T23:00:00Z]. *)
     entity_type : Mitigated_entity_type.t;
         (** The type of entity targeted by a mitigation. *)
     id : string;  (** ID of remediation. *)
-    scheduled_removal_date : string option;
+    scheduled_removal_date : Ptime.t option;
         (** Date when the mitigation is scheduled to be removed. Present only when a removal is scheduled, for example after an approved counter notice. Time in RFC 3339 format (https://www.rfc-editor.org/rfc/rfc3339.html)
 
 Example: [2009-11-10T23:00:00Z]. *)
@@ -75,7 +75,7 @@ Example: [2009-11-10T23:00:00Z]. *)
     entity_id:string ->
     entity_type:Mitigated_entity_type.t ->
     id:string ->
-    ?scheduled_removal_date:string ->
+    ?scheduled_removal_date:Ptime.t ->
     status:Mitigation_status.t ->
     type_:string ->
     unit ->

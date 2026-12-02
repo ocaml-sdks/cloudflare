@@ -43,7 +43,7 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    expires_at : string;
+    expires_at : Ptime.t option;
     id : string;
     plaintext : string;
     scope : Create_body_scope.t;
@@ -53,7 +53,7 @@ module Create_result : sig
   (** JSON codec. *)
 
   val make :
-    expires_at:string ->
+    ?expires_at:Ptime.t ->
     id:string ->
     plaintext:string ->
     scope:Create_body_scope.t ->

@@ -505,9 +505,9 @@ module Series_response = struct
   type t = {
     days : Series_response_days_item.t list;
     interval : string;
-    since : string;
+    since : Ptime.t option;
     total : int;
-    until : string;
+    until : Ptime.t option;
     without_created_at : int;
   }
 
@@ -522,18 +522,22 @@ module Series_response = struct
          ~enc:(fun (r : t) -> r.days)
     |> Jsont.Object.mem "interval" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "since" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.since)
+    |> Jsont.Object.mem "since"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.since)
     |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.mem "until" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.until)
+    |> Jsont.Object.mem "until"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.mem "without_created_at"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.without_created_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~days ~interval ~since ~total ~until ~without_created_at () =
+  let make ~days ~interval ?since ~total ?until ~without_created_at () =
     { days; interval; since; total; until; without_created_at }
 end
 
@@ -552,7 +556,8 @@ let aggregate_all ~account_id ~aggregate_by ?limit ?since ?triage_state
          [
            [ ("aggregate_by", Stdlib.Fun.id aggregate_by) ];
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
            Cloudflare_runtime.Query.opt "triage_state"
              Aggregate_all_triage_state.to_string triage_state;
            Cloudflare_runtime.Query.opt "include_backfill"
@@ -612,7 +617,8 @@ let aggregate ~account_id ~priority_id ~aggregate_by ?limit ?since ?triage_state
          [
            [ ("aggregate_by", Stdlib.Fun.id aggregate_by) ];
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
            Cloudflare_runtime.Query.opt "triage_state"
              Aggregate_all_triage_state.to_string triage_state;
            Cloudflare_runtime.Query.opt "include_backfill"
@@ -635,8 +641,10 @@ let series ~account_id ~priority_id ?since ?until ?triage_state
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.opt "triage_state"
              Aggregate_all_triage_state.to_string triage_state;
            Cloudflare_runtime.Query.opt "include_backfill"

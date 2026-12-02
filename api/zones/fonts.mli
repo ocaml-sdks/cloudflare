@@ -33,7 +33,7 @@ module Cloudflare_fonts : sig
     id : string option;  (** ID of the zone setting.
 
 Example: [fonts]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -47,7 +47,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val make :
     ?editable:bool ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?value:Cloudflare_fonts_value.t ->
     unit ->
     t

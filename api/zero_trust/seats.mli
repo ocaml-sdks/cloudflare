@@ -40,7 +40,7 @@ module Seats : sig
         (** True if the seat is part of Access.
 
 Example: [false]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     gateway_seat : bool option;
         (** True if the seat is part of Gateway.
 
@@ -49,7 +49,7 @@ Example: [false]. *)
         (** The unique API identifier for the Zero Trust seat.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -57,10 +57,10 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val make :
     ?access_seat:bool ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?gateway_seat:bool ->
     ?seat_uid:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

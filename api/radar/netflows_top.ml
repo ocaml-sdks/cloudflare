@@ -129,11 +129,11 @@ module Ases_result_meta_confidence_info_annotations_item = struct
     data_source :
       Ases_result_meta_confidence_info_annotations_item_data_source.t;
     description : string;
-    end_date : string;
+    end_date : Ptime.t option;
     event_type : Ases_result_meta_confidence_info_annotations_item_event_type.t;
     is_instantaneous : bool;
     linked_url : string;
-    start_date : string;
+    start_date : Ptime.t option;
     tags : string list option;
   }
 
@@ -165,8 +165,10 @@ module Ases_result_meta_confidence_info_annotations_item = struct
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "endDate" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.end_date)
+    |> Jsont.Object.mem "endDate"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "eventType"
          Ases_result_meta_confidence_info_annotations_item_event_type.jsont
          ~enc:(fun (r : t) -> r.event_type)
@@ -175,16 +177,18 @@ module Ases_result_meta_confidence_info_annotations_item = struct
          ~enc:(fun (r : t) -> r.is_instantaneous)
     |> Jsont.Object.mem "linkedUrl" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.linked_url)
-    |> Jsont.Object.mem "startDate" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
+    |> Jsont.Object.mem "startDate"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~data_source ~description ~end_date ~event_type ~is_instantaneous
-      ~linked_url ~start_date ?tags () =
+  let make ~data_source ~description ?end_date ~event_type ~is_instantaneous
+      ~linked_url ?start_date ?tags () =
     {
       data_source;
       description;
@@ -219,18 +223,22 @@ module Ases_result_meta_confidence_info = struct
 end
 
 module Ases_result_meta_date_range_item = struct
-  type t = { end_time : string; start_time : string }
+  type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Ases_result_meta_date_range_item"
       (fun end_time start_time -> { end_time; start_time })
-    |> Jsont.Object.mem "endTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
+    |> Jsont.Object.mem "endTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_time)
+    |> Jsont.Object.mem "startTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~end_time ~start_time () = { end_time; start_time }
+  let make ?end_time ?start_time () = { end_time; start_time }
 end
 
 module Ases_result_meta_normalization = struct
@@ -291,7 +299,7 @@ module Ases_result_meta = struct
   type t = {
     confidence_info : Ases_result_meta_confidence_info.t option;
     date_range : Ases_result_meta_date_range_item.t list;
-    last_updated : string;
+    last_updated : Ptime.t option;
     normalization : Ases_result_meta_normalization.t;
     units : Ases_result_meta_units_item.t list;
   }
@@ -309,7 +317,8 @@ module Ases_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "normalization" Ases_result_meta_normalization.jsont
          ~enc:(fun (r : t) -> r.normalization)
@@ -320,7 +329,7 @@ module Ases_result_meta = struct
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?confidence_info ~date_range ~last_updated ~normalization ~units () =
+  let make ?confidence_info ~date_range ?last_updated ~normalization ~units () =
     { confidence_info; date_range; last_updated; normalization; units }
 end
 
@@ -455,9 +464,10 @@ let ases ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
-           Cloudflare_runtime.Query.opt_list "dateStart" Stdlib.Fun.id
-             date_start;
-           Cloudflare_runtime.Query.opt_list "dateEnd" Stdlib.Fun.id date_end;
+           Cloudflare_runtime.Query.opt_list "dateStart"
+             Openapi_runtime.date_time_to_string date_start;
+           Cloudflare_runtime.Query.opt_list "dateEnd"
+             Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
@@ -482,9 +492,10 @@ let locations ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
-           Cloudflare_runtime.Query.opt_list "dateStart" Stdlib.Fun.id
-             date_start;
-           Cloudflare_runtime.Query.opt_list "dateEnd" Stdlib.Fun.id date_end;
+           Cloudflare_runtime.Query.opt_list "dateStart"
+             Openapi_runtime.date_time_to_string date_start;
+           Cloudflare_runtime.Query.opt_list "dateEnd"
+             Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;

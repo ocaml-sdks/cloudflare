@@ -11,9 +11,9 @@
 (** Type of the [meta] member of {!Timeseries_result.t}. *)
 module Timeseries_result_meta : sig
   type t = {
-    data_time : string option;  (** Timestamp of the underlying RIB data. *)
+    data_time : Ptime.t option;  (** Timestamp of the underlying RIB data. *)
     effective_collector : string option;
-    query_time : string option;  (** Timestamp when the query was executed. *)
+    query_time : Ptime.t option;  (** Timestamp when the query was executed. *)
     stale : bool;
   }
 
@@ -21,9 +21,9 @@ module Timeseries_result_meta : sig
   (** JSON codec. *)
 
   val make :
-    ?data_time:string ->
+    ?data_time:Ptime.t ->
     ?effective_collector:string ->
-    ?query_time:string ->
+    ?query_time:Ptime.t ->
     stale:bool ->
     unit ->
     t
@@ -32,12 +32,12 @@ end
 
 (** Type of the [serie_0] member of {!Timeseries_result.t}. *)
 module Timeseries_result_serie_0 : sig
-  type t = { timestamps : string list }
+  type t = { timestamps : Ptime.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : timestamps:string list -> unit -> t
+  val make : timestamps:Ptime.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -103,8 +103,8 @@ end
 val timeseries :
   asn:int ->
   ?ip_version:Timeseries_ip_version.t ->
-  ?date_start:string ->
-  ?date_end:string ->
+  ?date_start:Ptime.t ->
+  ?date_end:Ptime.t ->
   ?limit:int ->
   ?format:Timeseries_format.t ->
   unit ->

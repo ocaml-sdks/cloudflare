@@ -58,7 +58,7 @@ end
 
 module List_response_indicators_item = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     dataset_id : string option;
     indicator_type : string;
     related_events :
@@ -66,7 +66,7 @@ module List_response_indicators_item = struct
     related_events_has_more : bool option;
     tags : List_response_indicators_item_tags_item.t list option;
     tlp : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
     uuid : string;
     value : string;
   }
@@ -97,8 +97,10 @@ module List_response_indicators_item = struct
           uuid;
           value;
         })
-    |> Jsont.Object.mem "createdAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "createdAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dataset_id)
@@ -121,16 +123,18 @@ module List_response_indicators_item = struct
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "updatedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?dataset_id ~indicator_type ?related_events
-      ?related_events_has_more ?tags ?tlp ~updated_at ~uuid ~value () =
+  let make ?created_at ?dataset_id ~indicator_type ?related_events
+      ?related_events_has_more ?tags ?tlp ?updated_at ~uuid ~value () =
     {
       created_at;
       dataset_id;

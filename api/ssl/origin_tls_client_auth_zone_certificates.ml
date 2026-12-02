@@ -43,11 +43,11 @@ module Zone_authenticated_origin_pull = struct
     enabled : bool option;
     id : string option;
     private_key : string option;
-    expires_on : string option;
+    expires_on : Ptime.t option;
     issuer : string option;
     signature : string option;
     status : Status_8.t option;
-    uploaded_on : string option;
+    uploaded_on : Ptime.t option;
   }
 
   let jsont =
@@ -86,7 +86,8 @@ module Zone_authenticated_origin_pull = struct
     |> Jsont.Object.mem "private_key" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_key)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
@@ -98,7 +99,8 @@ module Zone_authenticated_origin_pull = struct
     |> Jsont.Object.mem "status" (Jsont.option Status_8.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "uploaded_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "uploaded_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

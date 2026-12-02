@@ -48,7 +48,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Keyless_certificate : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
         (** When the Keyless SSL was created.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -63,7 +63,7 @@ Example: [example.com]. *)
         (** Keyless certificate identifier tag.
 
 Example: [4d2844d2ce78891c34d0b6c0535a291e]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** When the Keyless SSL was last modified.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -91,11 +91,11 @@ Example: [active]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?enabled:bool ->
     host:string ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     ?permissions:string list ->
     port:float ->
@@ -166,7 +166,7 @@ end
 (** Response of {!val-create}. *)
 module Base : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
         (** When the Keyless SSL was created.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -181,7 +181,7 @@ Example: [example.com]. *)
         (** Keyless certificate identifier tag.
 
 Example: [4d2844d2ce78891c34d0b6c0535a291e]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** When the Keyless SSL was last modified.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -209,11 +209,11 @@ Example: [active]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?enabled:bool ->
     host:string ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     ?permissions:string list ->
     port:float ->

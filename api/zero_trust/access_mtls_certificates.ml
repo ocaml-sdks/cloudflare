@@ -5,12 +5,12 @@
 module Certificates = struct
   type t = {
     associated_hostnames : string list option;
-    created_at : string option;
-    expires_on : string option;
+    created_at : Ptime.t option;
+    expires_on : Ptime.t option;
     fingerprint : string option;
     id : string option;
     name : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -37,10 +37,12 @@ module Certificates = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.associated_hostnames)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
@@ -52,7 +54,8 @@ module Certificates = struct
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

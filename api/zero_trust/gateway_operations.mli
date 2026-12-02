@@ -30,7 +30,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Operation : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     data : Jsont.json option;
         (** Provide metadata describing the resource the operation acts on. The fields present depend on the [operation_type]. *)
     id : string option;
@@ -49,21 +49,21 @@ Example: [create_list]. *)
         (** The status of the operation.
 
 Example: [pending]. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?data:Jsont.json ->
     ?id:string ->
     ?operation_type:string ->
     ?processing_error:string ->
     ?result:string ->
     ?status:Operation_status.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

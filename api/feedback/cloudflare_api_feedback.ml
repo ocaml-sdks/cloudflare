@@ -575,7 +575,7 @@ module Feedback_submission = struct
     product : string option;
     rating : int option;
     schema_version : int;
-    sent_at : string option;
+    sent_at : Ptime.t option;
     sentiment : Feedback_submission_sentiment.t option;
     submission_id : string;
     suggestion : string option;
@@ -662,7 +662,8 @@ module Feedback_submission = struct
     |> Jsont.Object.mem "schema_version"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.schema_version)
-    |> Jsont.Object.mem "sent_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "sent_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sent_at)
     |> Jsont.Object.mem "sentiment"

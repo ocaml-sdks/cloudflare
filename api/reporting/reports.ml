@@ -3,15 +3,19 @@
 [@@@warning "-30"]
 
 module List_result_item_report_settings_value_time_range = struct
-  type t = { end_time : string option; start_time : string option }
+  type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"List_result_item_report_settings_value_time_range"
       (fun end_time start_time -> { end_time; start_time })
-    |> Jsont.Object.mem "end_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "start_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.start_time)
+    |> Jsont.Object.mem "end_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_time)
+    |> Jsont.Object.mem "start_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?end_time ?start_time () = { end_time; start_time }
@@ -84,8 +88,8 @@ module List_result_item = struct
     report_id : string;
     report_settings : List_result_item_report_settings.t option;
     report_status : string;
-    scheduled_for : string option;
-    scheduled_on : string option;
+    scheduled_for : Ptime.t option;
+    scheduled_on : Ptime.t option;
   }
 
   let jsont =
@@ -137,10 +141,14 @@ module List_result_item = struct
     |> Jsont.Object.mem "report_status"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.report_status)
-    |> Jsont.Object.mem "scheduled_for" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.scheduled_for)
-    |> Jsont.Object.mem "scheduled_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.scheduled_on)
+    |> Jsont.Object.mem "scheduled_for"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scheduled_for)
+    |> Jsont.Object.mem "scheduled_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scheduled_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?generated_on ~generation_id ~policy_id ~policy_version ?reason
@@ -161,15 +169,19 @@ module List_result_item = struct
 end
 
 module Application_security_report_v1_input_time_range = struct
-  type t = { end_time : string option; start_time : string option }
+  type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Application_security_report_v1_input_time_range"
       (fun end_time start_time -> { end_time; start_time })
-    |> Jsont.Object.mem "end_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "start_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.start_time)
+    |> Jsont.Object.mem "end_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_time)
+    |> Jsont.Object.mem "start_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?end_time ?start_time () = { end_time; start_time }
@@ -499,8 +511,8 @@ module Get_report_response = struct
     report_id : string;
     report_settings : List_result_item_report_settings.t option;
     report_status : string;
-    scheduled_for : string option;
-    scheduled_on : string option;
+    scheduled_for : Ptime.t option;
+    scheduled_on : Ptime.t option;
   }
 
   let jsont =
@@ -556,10 +568,14 @@ module Get_report_response = struct
     |> Jsont.Object.mem "report_status"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.report_status)
-    |> Jsont.Object.mem "scheduled_for" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.scheduled_for)
-    |> Jsont.Object.mem "scheduled_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.scheduled_on)
+    |> Jsont.Object.mem "scheduled_for"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scheduled_for)
+    |> Jsont.Object.mem "scheduled_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scheduled_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?generated_on ~generation_id ~policy_id ~policy_version ?reason

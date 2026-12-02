@@ -23,7 +23,7 @@ end
 module Enabled_publisher = struct
   type t = {
     domains : string list;
-    license_expires_at : string option;
+    license_expires_at : Ptime.t option;
     license_status : Enabled_publisher_license_status.t;
     price_usd_microcents : int64;
     publisher_id : string;
@@ -52,9 +52,10 @@ module Enabled_publisher = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.mem "license_expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.license_expires_at)
+    |> Jsont.Object.mem "license_expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.license_expires_at)
     |> Jsont.Object.mem "license_status" Enabled_publisher_license_status.jsont
          ~enc:(fun (r : t) -> r.license_status)
     |> Jsont.Object.mem "price_usd_microcents"

@@ -107,7 +107,7 @@ module Webhook_job : sig
   type t = {
     asset_data : Jsont.json;
         (** Asset data associated with this webhook job. *)
-    created_at : string;
+    created_at : Ptime.t option;
         (** When the webhook job was created.
 
 Example: [2025-07-07T18:39:13.123456Z]. *)
@@ -123,7 +123,7 @@ Example: [c416bc38-75db-425f-ae25-c37b5df5c37f]. *)
         (** ID of the integration.
 
 Example: [9f8e7d6c-5b4a-3210-fedc-ba0987654321]. *)
-    last_updated_at : string;
+    last_updated_at : Ptime.t option;
         (** When the webhook job was last updated.
 
 Example: [2025-07-07T18:39:13.123456Z]. *)
@@ -146,12 +146,12 @@ Example: [a1b2c3d4-e5f6-7890-abcd-ef1234567890]. *)
 
   val make :
     asset_data:Jsont.json ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?failure_details:Jsont.json ->
     ?failure_reason:Webhook_job_failure_reason_enum.t ->
     id:string ->
     integration_id:string ->
-    last_updated_at:string ->
+    ?last_updated_at:Ptime.t ->
     parameters:Webhook_job_parameters.t ->
     status:Webhook_job_status_enum.t ->
     triggered_by_actor:Webhook_job_actor_type_enum.t ->

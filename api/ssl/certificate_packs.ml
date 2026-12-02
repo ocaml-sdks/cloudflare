@@ -62,16 +62,16 @@ end
 module Certificate_pack_certificate = struct
   type t = {
     bundle_method : string option;
-    expires_on : string option;
+    expires_on : Ptime.t option;
     geo_restrictions : Certificate_pack_certificate_geo_restrictions.t option;
     hosts : string list;
     id : string;
     issuer : string option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     priority : float option;
     signature : string option;
     status : string;
-    uploaded_on : string option;
+    uploaded_on : Ptime.t option;
     zone_id : string option;
   }
 
@@ -108,7 +108,8 @@ module Certificate_pack_certificate = struct
     |> Jsont.Object.mem "bundle_method" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bundle_method)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "geo_restrictions"
@@ -124,7 +125,8 @@ module Certificate_pack_certificate = struct
     |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issuer)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "priority" (Jsont.option Jsont.number)
@@ -135,7 +137,8 @@ module Certificate_pack_certificate = struct
          ~enc:(fun (r : t) -> r.signature)
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "uploaded_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "uploaded_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.mem "zone_id" (Jsont.option Jsont.string)

@@ -31,7 +31,8 @@ Example: [ip.src in {10.20.30.40}]. *)
         (** The ID of the rule.
 
 Example: [25756b2dfe6e378a06b033b670413757]. *)
-    last_updated : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    last_updated : Ptime.t option;
+        (** Example: [2014-01-01T05:20:00.12345Z]. *)
     version : string option;  (** The version of the rule.
 
 Example: [1]. *)
@@ -46,7 +47,7 @@ Example: [1]. *)
     ?enabled:bool ->
     ?expression:string ->
     ?id:string ->
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     ?version:string ->
     unit ->
     t

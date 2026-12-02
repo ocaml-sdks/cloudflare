@@ -45,7 +45,7 @@ end
 (** An item of the response of {!val-list}. *)
 module List_response_item : sig
   type t = {
-    created_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     resource_id : string option;
         (** The resource ID this permission applies to account_id or group_id
 
@@ -55,7 +55,7 @@ Example: [08846b9f-dba9-4410-be6f-cf883b5ea8d2]. *)
     subject_id : string;  (** Example: [123]. *)
     subject_type : List_response_item_subject_type.t;
         (** Example: [account]. *)
-    updated_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
   }
 
@@ -63,13 +63,13 @@ Example: [08846b9f-dba9-4410-be6f-cf883b5ea8d2]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?resource_id:string ->
     resource_type:string ->
     role:List_response_item_role.t ->
     subject_id:string ->
     subject_type:List_response_item_subject_type.t ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     uuid:string ->
     unit ->
     t
@@ -99,7 +99,7 @@ end
 (** Response of {!val-create}. *)
 module Create_response : sig
   type t = {
-    created_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     resource_id : string option;
         (** The resource ID this permission applies to account_id or group_id
 
@@ -109,7 +109,7 @@ Example: [08846b9f-dba9-4410-be6f-cf883b5ea8d2]. *)
     subject_id : string;  (** Example: [123]. *)
     subject_type : List_response_item_subject_type.t;
         (** Example: [account]. *)
-    updated_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
   }
 
@@ -117,13 +117,13 @@ Example: [08846b9f-dba9-4410-be6f-cf883b5ea8d2]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?resource_id:string ->
     resource_type:string ->
     role:List_response_item_role.t ->
     subject_id:string ->
     subject_type:List_response_item_subject_type.t ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     uuid:string ->
     unit ->
     t

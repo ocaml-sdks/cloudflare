@@ -77,12 +77,12 @@ module Integration_v2_list_item : sig
         (** The integration's authentication method. *)
     config : Integration_config.t;
         (** Vendor-specific integration configuration. *)
-    created : string;  (** When the integration was created. *)
+    created : Ptime.t option;  (** When the integration was created. *)
     id : string;  (** Integration ID. *)
     is_paused : bool;  (** Whether the user paused the integration. *)
     name : string;  (** Name of the integration. *)
     status : string;  (** Integration status. *)
-    updated : string;  (** When the integration was last updated. *)
+    updated : Ptime.t option;  (** When the integration was last updated. *)
     use_cases : string list;  (** Use cases enabled for the integration. *)
   }
 
@@ -93,12 +93,12 @@ module Integration_v2_list_item : sig
     ?application:string option Cloudflare_runtime.String_map.t ->
     ?auth_method:Integration_v2_list_item_auth_method.t ->
     config:Integration_config.t ->
-    ?created:string ->
+    ?created:Ptime.t ->
     ?id:string ->
     ?is_paused:bool ->
     ?name:string ->
     status:string ->
-    ?updated:string ->
+    ?updated:Ptime.t ->
     ?use_cases:string list ->
     unit ->
     t
@@ -304,18 +304,19 @@ module Integration_v2_detail : sig
         (** Authorization link for the integration. *)
     config : Integration_config.t;
         (** Vendor-specific integration configuration. *)
-    created : string;  (** When the integration was created. *)
-    credentials_expiry : string;  (** Credentials expiry time. *)
+    created : Ptime.t option;  (** When the integration was created. *)
+    credentials_expiry : Ptime.t option;  (** Credentials expiry time. *)
     dlp_profiles : string list;
         (** DLP Profiles enabled for the integration. *)
     health_details : Jsont.json list;
         (** Health details with remediation hints. *)
     id : string;  (** Integration ID. *)
     is_paused : bool;  (** Whether the user paused the integration. *)
-    last_hydrated : string;  (** Last time the integration was hydrated. *)
+    last_hydrated : Ptime.t option;
+        (** Last time the integration was hydrated. *)
     name : string;  (** Name of the integration. *)
     status : string;  (** Integration status. *)
-    updated : string;  (** When the integration was last updated. *)
+    updated : Ptime.t option;  (** When the integration was last updated. *)
     use_cases : Jsont.json list;  (** Use cases enabled for the integration. *)
   }
 
@@ -327,16 +328,16 @@ module Integration_v2_detail : sig
     ?auth_method:string Cloudflare_runtime.String_map.t ->
     ?authorization_link:Integration_v2_detail_authorization_link.t ->
     config:Integration_config.t ->
-    ?created:string ->
-    ?credentials_expiry:string ->
+    ?created:Ptime.t ->
+    ?credentials_expiry:Ptime.t ->
     ?dlp_profiles:string list ->
     ?health_details:Jsont.json list ->
     ?id:string ->
     ?is_paused:bool ->
-    ?last_hydrated:string ->
+    ?last_hydrated:Ptime.t ->
     ?name:string ->
     status:string ->
-    ?updated:string ->
+    ?updated:Ptime.t ->
     ?use_cases:Jsont.json list ->
     unit ->
     t

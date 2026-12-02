@@ -30,7 +30,7 @@ module Risk_event = struct
     name : string;
     points : int;
     risk_level : Risk_level.t;
-    timestamp : string;
+    timestamp : Ptime.t option;
   }
 
   let jsont =
@@ -48,11 +48,13 @@ module Risk_event = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.points)
     |> Jsont.Object.mem "risk_level" Risk_level.jsont ~enc:(fun (r : t) ->
         r.risk_level)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?event_details ~id ~name ~points ~risk_level ~timestamp () =
+  let make ?event_details ~id ~name ~points ~risk_level ?timestamp () =
     { event_details; id; name; points; risk_level; timestamp }
 end
 
@@ -60,7 +62,7 @@ module Risk_events = struct
   type t = {
     email : string;
     events : Risk_event.t list;
-    last_reset_time : string option;
+    last_reset_time : Ptime.t option;
     name : string;
     risk_level : Risk_level.t option;
   }
@@ -75,8 +77,10 @@ module Risk_events = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Risk_event.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "last_reset_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_reset_time)
+    |> Jsont.Object.mem "last_reset_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_reset_time)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "risk_level" (Jsont.option Risk_level.jsont)

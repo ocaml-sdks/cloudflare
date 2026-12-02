@@ -1303,7 +1303,7 @@ module Websearch_response_items_item : sig
     description : string option;
     favicon_url : string option;
     image_url : string option;
-    last_modified_date : string option;
+    last_modified_date : Ptime.t option;
     title : string;
     url : string;
   }
@@ -1315,7 +1315,7 @@ module Websearch_response_items_item : sig
     ?description:string ->
     ?favicon_url:string ->
     ?image_url:string ->
-    ?last_modified_date:string ->
+    ?last_modified_date:Ptime.t ->
     title:string ->
     url:string ->
     unit ->

@@ -4,8 +4,8 @@
 
 module Get_commands_response_commands_item = struct
   type t = {
-    completed_date : string option;
-    created_date : string option;
+    completed_date : Ptime.t option;
+    created_date : Ptime.t option;
     device_id : string option;
     filename : string option;
     id : string option;
@@ -39,10 +39,12 @@ module Get_commands_response_commands_item = struct
           type_;
           user_email;
         })
-    |> Jsont.Object.mem "completed_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "completed_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completed_date)
-    |> Jsont.Object.mem "created_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_date)
     |> Jsont.Object.mem "device_id" (Jsont.option Jsont.string)
@@ -423,8 +425,10 @@ let list ~account_id ~page ~per_page ?from ?to_ ?device_id ?user_email
          [
            [ ("page", Cloudflare_runtime.Query.float page) ];
            [ ("per_page", Cloudflare_runtime.Query.float per_page) ];
-           Cloudflare_runtime.Query.opt "from" Stdlib.Fun.id from;
-           Cloudflare_runtime.Query.opt "to" Stdlib.Fun.id to_;
+           Cloudflare_runtime.Query.opt "from"
+             Openapi_runtime.date_time_to_string from;
+           Cloudflare_runtime.Query.opt "to" Openapi_runtime.date_time_to_string
+             to_;
            Cloudflare_runtime.Query.opt "device_id" Stdlib.Fun.id device_id;
            Cloudflare_runtime.Query.opt "user_email" Stdlib.Fun.id user_email;
            Cloudflare_runtime.Query.opt "command_type"

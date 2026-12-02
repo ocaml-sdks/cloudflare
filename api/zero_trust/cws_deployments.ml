@@ -27,7 +27,7 @@ end
 module Deployment = struct
   type t = {
     basic_auth_credential_ids : string list option;
-    created_at : string;
+    created_at : Ptime.t option;
     default_mode : Deployment_default_mode.t;
     description : string option;
     domain_acl_id : string option;
@@ -37,7 +37,7 @@ module Deployment = struct
     policy_set_ids : string list option;
     rego_raise_error : bool;
     tags : string Cloudflare_runtime.String_map.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -75,7 +75,8 @@ module Deployment = struct
          ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.basic_auth_credential_ids)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "default_mode" Deployment_default_mode.jsont
          ~enc:(fun (r : t) -> r.default_mode)
@@ -104,13 +105,14 @@ module Deployment = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?basic_auth_credential_ids ?(created_at = "") ~default_mode
-      ?description ?domain_acl_id ?(id = "") ~name ~on_error_action
-      ?policy_set_ids ~rego_raise_error ~tags ?(updated_at = "") () =
+  let make ?basic_auth_credential_ids ?created_at ~default_mode ?description
+      ?domain_acl_id ?(id = "") ~name ~on_error_action ?policy_set_ids
+      ~rego_raise_error ~tags ?updated_at () =
     {
       basic_auth_credential_ids;
       created_at;

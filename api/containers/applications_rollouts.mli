@@ -730,7 +730,7 @@ Example: [2021-04-01T12:32:41.488Z]. *)
            \"new_instances\" strategy."]
     progress : Application_rollout_progress.t option;
         (** Progress details of an application rollout. *)
-    started_at : string option;  (** Timestamp when the rollout started. *)
+    started_at : Ptime.t option;  (** Timestamp when the rollout started. *)
     status : Application_rollout_status.t;
         (** Current status of the rollout. *)
     steps : Rollout_step.t list option;
@@ -771,7 +771,7 @@ Example: [2021-04-01T12:32:41.488Z]. *)
     last_updated_at:string ->
     ?percentage:int ->
     ?progress:Application_rollout_progress.t ->
-    ?started_at:string ->
+    ?started_at:Ptime.t ->
     status:Application_rollout_status.t ->
     ?steps:Rollout_step.t list ->
     strategy:Application_rollout_strategy.t ->

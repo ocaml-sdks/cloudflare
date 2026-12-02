@@ -35,7 +35,7 @@ end
 (** Type of the [rules] member of {!Site.t}. *)
 module Rule : sig
   type t = {
-    created : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     host : string option;
         (** The hostname the rule will be applied to.
 
@@ -62,7 +62,7 @@ Example: [false]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?host:string ->
     ?id:string ->
     ?inclusive:bool ->
@@ -112,7 +112,7 @@ module Site : sig
         (** If enabled, the JavaScript snippet is automatically injected for orange-clouded sites.
 
 Example: [true]. *)
-    created : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     rules : Rule.t list option;  (** A list of rules. *)
     ruleset : Ruleset.t option;
     site_tag : string option;
@@ -131,7 +131,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val make :
     ?auto_install:bool ->
-    ?created:string ->
+    ?created:Ptime.t ->
     ?rules:Rule.t list ->
     ?ruleset:Ruleset.t ->
     ?site_tag:string ->

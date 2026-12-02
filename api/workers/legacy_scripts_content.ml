@@ -835,7 +835,7 @@ module Script_response = struct
     cache_options : Cache_options.t option;
     compatibility_date : string option;
     compatibility_flags : string list option;
-    created_on : string option;
+    created_on : Ptime.t option;
     etag : string option;
     exports : Export_config.t Cloudflare_runtime.String_map.t option;
     handlers : string list option;
@@ -845,7 +845,7 @@ module Script_response = struct
     last_deployed_from : string option;
     logpush : bool option;
     migration_tag : string option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     named_handlers : Script_response_named_handlers_item.t list option;
     observability : Observability_2.t option;
     placement : Placement_info.t option;
@@ -919,7 +919,8 @@ module Script_response = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.compatibility_flags)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
@@ -951,7 +952,8 @@ module Script_response = struct
     |> Jsont.Object.mem "migration_tag" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.migration_tag)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "named_handlers"

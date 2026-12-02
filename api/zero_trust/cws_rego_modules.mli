@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Rego_module : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;  (** Server-assigned UUID *)
     name : string;  (** Human-readable name; unique per account *)
     package_path : string;
@@ -20,19 +20,19 @@ module Rego_module : sig
         [@ocaml.doc
           "Library Rego source with a package beginning with \"lib.\" Maximum \
            16384 UTF-8 bytes."]
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
     name:string ->
     ?package_path:string ->
     rego_source:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

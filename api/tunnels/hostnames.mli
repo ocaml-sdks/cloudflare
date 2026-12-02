@@ -15,7 +15,7 @@ module Hostname_record : sig
         (** Whether this is the canonical hostname for the tunnel.
 
 Example: [true]. *)
-    created_at : string;
+    created_at : Ptime.t option;
         (** Timestamp of when the resource was created.
 
 Example: [2021-01-25T18:22:34.317854Z]. *)
@@ -38,7 +38,7 @@ Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
 
   val make :
     canonical:bool ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     hostname:string ->
     id:string ->
     tunnel_id:string ->

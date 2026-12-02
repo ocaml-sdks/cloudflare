@@ -54,11 +54,11 @@ end
 
 module K2_stream = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     endpoint : string;
     http : K2_stream_http_input.t;
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     retention_seconds : int;
     worker_binding : K2_stream_worker_binding_input.t;
@@ -87,7 +87,8 @@ module K2_stream = struct
           worker_binding;
         })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.endpoint)
@@ -96,7 +97,8 @@ module K2_stream = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -107,7 +109,7 @@ module K2_stream = struct
          ~enc:(fun (r : t) -> r.worker_binding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~endpoint ~http ~id ~modified_at ~name ~retention_seconds
+  let make ?created_at ~endpoint ~http ~id ?modified_at ~name ~retention_seconds
       ~worker_binding () =
     {
       created_at;

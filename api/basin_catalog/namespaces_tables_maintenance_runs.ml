@@ -133,7 +133,7 @@ end
 
 module Maintenance_run_record = struct
   type t = {
-    completed_at : string option;
+    completed_at : Ptime.t option;
     configuration_type : Maintenance_run_record_configuration_type.t;
     customer_message : string option;
     duration_ms : int64 option;
@@ -142,7 +142,7 @@ module Maintenance_run_record = struct
     primary_error_code : int option;
     request_id : string option;
     run_id : int64;
-    started_at : string;
+    started_at : Ptime.t option;
     status : Maintenance_run_record_status.t;
   }
 
@@ -174,7 +174,8 @@ module Maintenance_run_record = struct
           started_at;
           status;
         })
-    |> Jsont.Object.mem "completed_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "completed_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completed_at)
     |> Jsont.Object.mem "configuration_type"
@@ -203,7 +204,8 @@ module Maintenance_run_record = struct
     |> Jsont.Object.mem "run_id" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.run_id)
     |> Jsont.Object.mem "started_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.mem "status" Maintenance_run_record_status.jsont
          ~enc:(fun (r : t) -> r.status)
@@ -211,7 +213,7 @@ module Maintenance_run_record = struct
 
   let make ?completed_at ~configuration_type ?customer_message ?duration_ms
       ~operation_results ?outcome ?primary_error_code ?request_id ~run_id
-      ~started_at ~status () =
+      ?started_at ~status () =
     {
       completed_at;
       configuration_type;

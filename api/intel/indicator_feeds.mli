@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Indicator_feed_item : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
         (** The date and time when the data entry was created *)
     description : string option;  (** The description of the example test *)
     id : int option;  (** The unique identifier for the indicator feed *)
@@ -21,7 +21,7 @@ module Indicator_feed_item : sig
         (** Whether the indicator feed can be downloaded *)
     is_public : bool option;
         (** Whether the indicator feed is exposed to customers *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** The date and time when the data entry was last modified *)
     name : string option;  (** The name of the indicator feed *)
   }
@@ -30,13 +30,13 @@ module Indicator_feed_item : sig
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
     ?id:int ->
     ?is_attributable:bool ->
     ?is_downloadable:bool ->
     ?is_public:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     unit ->
     t
@@ -168,7 +168,7 @@ end
 (** Response of {!val-get}. *)
 module Indicator_feed_metadata : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
         (** The date and time when the data entry was created *)
     description : string option;  (** The description of the example test *)
     id : int option;  (** The unique identifier for the indicator feed *)
@@ -185,7 +185,7 @@ module Indicator_feed_metadata : sig
     latest_upload_status :
       Indicator_feed_metadata_latest_upload_status.t option;
         (** Status of the latest snapshot uploaded *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** The date and time when the data entry was last modified *)
     name : string option;  (** The name of the indicator feed *)
     provider_id : int option;
@@ -199,7 +199,7 @@ Example: [1]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
     ?id:int ->
     ?is_attributable:bool ->
@@ -208,7 +208,7 @@ Example: [1]. *)
     ?last_upload_summary:Last_upload_summary.t ->
     ?latest_upload_error:string ->
     ?latest_upload_status:Indicator_feed_metadata_latest_upload_status.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     ?provider_id:int ->
     ?provider_name:string ->

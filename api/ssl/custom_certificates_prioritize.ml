@@ -121,11 +121,11 @@ end
 
 module Keyless_certificate = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     enabled : bool;
     host : string;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     permissions : string list;
     port : float;
@@ -160,7 +160,8 @@ module Keyless_certificate = struct
           tunnel;
         })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -169,7 +170,8 @@ module Keyless_certificate = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -185,9 +187,8 @@ module Keyless_certificate = struct
          ~enc:(fun (r : t) -> r.tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_on = "") ?(enabled = false) ~host ?(id = "")
-      ?(modified_on = "") ?(name = "") ?(permissions = []) ~port ~status ?tunnel
-      () =
+  let make ?created_on ?(enabled = false) ~host ?(id = "") ?modified_on
+      ?(name = "") ?(permissions = []) ~port ~status ?tunnel () =
     {
       created_on;
       enabled;
@@ -235,18 +236,18 @@ module Custom_certificate = struct
   type t = {
     bundle_method : Bundle_method.t option;
     custom_csr_id : string option;
-    expires_on : string option;
+    expires_on : Ptime.t option;
     geo_restrictions : Geo_restrictions.t option;
     hosts : string list option;
     id : string;
     issuer : string option;
     keyless_server : Keyless_certificate.t option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     policy_restrictions : string option;
     priority : float option;
     signature : string option;
     status : Status.t option;
-    uploaded_on : string option;
+    uploaded_on : Ptime.t option;
     zone_id : string;
   }
 
@@ -292,7 +293,8 @@ module Custom_certificate = struct
     |> Jsont.Object.mem "custom_csr_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_csr_id)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "geo_restrictions" (Jsont.option Geo_restrictions.jsont)
@@ -311,7 +313,8 @@ module Custom_certificate = struct
          (Jsont.option Keyless_certificate.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keyless_server)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "policy_restrictions" (Jsont.option Jsont.string)
@@ -326,7 +329,8 @@ module Custom_certificate = struct
     |> Jsont.Object.mem "status" (Jsont.option Status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "uploaded_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "uploaded_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)

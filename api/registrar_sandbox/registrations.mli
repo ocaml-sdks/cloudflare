@@ -347,7 +347,7 @@ module Registration : sig
         (** Whether automatic renewal occurs before expiration.
 
 Example: [true]. *)
-    created_at : string;
+    created_at : Ptime.t option;
         (** When the domain was registered. Present when the registration resource exists.
 
 Example: [2025-01-15T10:00:00Z]. *)
@@ -355,7 +355,7 @@ Example: [2025-01-15T10:00:00Z]. *)
         (** Provides a fully qualified domain name (FQDN), including the extension (e.g., [example.com], [mybrand.app]). The domain name uniquely identifies a registration. Cloudflare permits only one registration per domain, making the domain name a natural idempotency key for registration requests.
 
 Example: [example.com]. *)
-    expires_at : string option;
+    expires_at : Ptime.t option;
         (** When the domain registration expires. Ready registrations include this value; only [registration_pending] and [transfer_pending] may return null.
 
 Example: [2026-01-15T10:00:00Z]. *)
@@ -387,9 +387,9 @@ Example: [active]. *)
 
   val make :
     auto_renew:bool ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     domain_name:string ->
-    ?expires_at:string ->
+    ?expires_at:Ptime.t ->
     locked:bool ->
     privacy_mode:Registration_privacy_mode.t ->
     status:Registration_status.t ->
@@ -732,7 +732,7 @@ Example: [false]. *)
         (** Provides workflow-specific data.
 
 For domain-centric workflows, [context.domain_name] identifies the workflow subject. *)
-    created_at : string;
+    created_at : Ptime.t option;
     error : Workflow_error.t option;
         (** Provides error details when a workflow reaches the [failed] state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error [errors[].code] values in non-2xx responses. Surface [error.message] to the user for context. *)
     links : Workflow_links.t;
@@ -748,7 +748,7 @@ For domain-centric workflows, [context.domain_name] identifies the workflow subj
 {- [failed]: Terminal state. The operation failed. [completed] equals [true]. See [error.code] and [error.message] for the reason. Require user review before retrying.}}
 
 Example: [in_progress]. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -757,11 +757,11 @@ Example: [in_progress]. *)
   val make :
     completed:bool ->
     ?context:Jsont.json ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?error:Workflow_error.t ->
     links:Workflow_links.t ->
     state:Workflow_status_state.t ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

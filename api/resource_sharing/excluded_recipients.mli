@@ -15,7 +15,7 @@ module Share_excluded_recipient_object : sig
         (** Account identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    created : string;
+    created : Ptime.t option;
         (** When the object was created.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -23,7 +23,7 @@ Example: [2023-09-21T18:56:32.624632Z]. *)
         (** Share Excluded Recipient identifier tag.
 
 Example: [4ae96b85c43850f2c0a7b9101a0eeb18]. *)
-    modified : string;
+    modified : Ptime.t option;
         (** When the object was last modified.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -34,9 +34,9 @@ Example: [2023-09-21T18:56:32.624632Z]. *)
 
   val make :
     account_id:string ->
-    created:string ->
+    ?created:Ptime.t ->
     id:string ->
-    modified:string ->
+    ?modified:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

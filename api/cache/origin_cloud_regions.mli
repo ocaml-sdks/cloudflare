@@ -30,7 +30,7 @@ end
 (** A single origin IP-to-cloud-region mapping. *)
 module Origin_cloud_region_entry : sig
   type t = {
-    modified_on : string option;  (** Time this mapping was last modified. *)
+    modified_on : Ptime.t option;  (** Time this mapping was last modified. *)
     origin_ip : string;
         (** The origin IP address (IPv4 or IPv6, canonicalized).
 
@@ -49,7 +49,7 @@ Example: [aws]. *)
   (** JSON codec. *)
 
   val make :
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     origin_ip:string ->
     region:string ->
     vendor:Origin_cloud_region_entry_vendor.t ->
@@ -64,7 +64,7 @@ module Origin_cloud_regions_list_result : sig
     editable : bool;
         (** Whether the setting can be modified by the current user. *)
     id : string;  (** Example: [origin_public_cloud_region]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Time the mapping set was last modified. Null when no mappings exist. *)
     value : Origin_cloud_region_entry.t list;
   }
@@ -75,7 +75,7 @@ module Origin_cloud_regions_list_result : sig
   val make :
     editable:bool ->
     id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Origin_cloud_region_entry.t list ->
     unit ->
     t
@@ -136,7 +136,7 @@ module Origin_cloud_region_single_result : sig
     editable : bool;
         (** Whether the setting can be modified by the current user. *)
     id : string;  (** Example: [origin_public_cloud_region]. *)
-    modified_on : string option;  (** Time the mapping was last modified. *)
+    modified_on : Ptime.t option;  (** Time the mapping was last modified. *)
     value : Origin_cloud_region_entry.t;
         (** A single origin IP-to-cloud-region mapping. *)
   }
@@ -147,7 +147,7 @@ module Origin_cloud_region_single_result : sig
   val make :
     editable:bool ->
     id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Origin_cloud_region_entry.t ->
     unit ->
     t
@@ -212,7 +212,7 @@ module Origin_cloud_region_batch_result : sig
     editable : bool;
         (** Whether the setting can be modified by the current user. *)
     id : string;  (** Example: [origin_public_cloud_region]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Time the mapping set was last modified. Null when no items were successfully applied. *)
     value : Origin_cloud_region_batch_result_value.t;
   }
@@ -223,7 +223,7 @@ module Origin_cloud_region_batch_result : sig
   val make :
     editable:bool ->
     id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Origin_cloud_region_batch_result_value.t ->
     unit ->
     t
@@ -275,7 +275,7 @@ end
 (** A single origin IP-to-cloud-region mapping. *)
 module Origin_cloud_region_v2_entry : sig
   type t = {
-    modified_on : string option;  (** Time this mapping was last modified. *)
+    modified_on : Ptime.t option;  (** Time this mapping was last modified. *)
     origin_ip : string;
         (** The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6).
 
@@ -294,7 +294,7 @@ Example: [aws]. *)
   (** JSON codec. *)
 
   val make :
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     origin_ip:string ->
     region:string ->
     vendor:Origin_cloud_region_entry_vendor.t ->

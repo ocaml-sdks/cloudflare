@@ -79,7 +79,7 @@ module Bgp_status_with_state = struct
     customer_speaker_port : int option;
     state : Bgp_status_with_state_state.t;
     tcp_established : bool;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -125,12 +125,13 @@ module Bgp_status_with_state = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.tcp_established)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?bgp_state ?cf_speaker_ip ?cf_speaker_port ?customer_speaker_ip
-      ?customer_speaker_port ~state ~tcp_established ~updated_at () =
+      ?customer_speaker_port ~state ~tcp_established ?updated_at () =
     {
       bgp_state;
       cf_speaker_ip;
@@ -294,12 +295,13 @@ module Tunnel_health_check = struct
 end
 
 module Psk_metadata = struct
-  type t = { last_generated_on : string option }
+  type t = { last_generated_on : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Psk_metadata" (fun last_generated_on ->
         { last_generated_on })
-    |> Jsont.Object.mem "last_generated_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_generated_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_generated_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -314,7 +316,7 @@ module Ipsec_tunnel = struct
     bgp : Bgp_config.t option;
     bgp_status : Bgp_status_with_state.t option;
     cloudflare_endpoint : string;
-    created_on : string option;
+    created_on : Ptime.t option;
     custom_remote_identities : Custom_remote_identities.t option;
     customer_endpoint : string option;
     description : string option;
@@ -322,7 +324,7 @@ module Ipsec_tunnel = struct
     id : string;
     interface_address : string;
     interface_address6 : string option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string;
     psk_metadata : Psk_metadata.t option;
     replay_protection : bool option;
@@ -383,7 +385,8 @@ module Ipsec_tunnel = struct
     |> Jsont.Object.mem "cloudflare_endpoint"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.cloudflare_endpoint)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "custom_remote_identities"
@@ -407,7 +410,8 @@ module Ipsec_tunnel = struct
     |> Jsont.Object.mem "interface_address6" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.interface_address6)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

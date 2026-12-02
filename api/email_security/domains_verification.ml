@@ -25,7 +25,7 @@ end
 
 module Domain_verification_info = struct
   type t = {
-    last_checked_at : string option;
+    last_checked_at : Ptime.t option;
     status : Domain_status.t option;
     txt_record_name : string option;
     txt_record_value : string option;
@@ -35,7 +35,8 @@ module Domain_verification_info = struct
     Jsont.Object.map ~kind:"Domain_verification_info"
       (fun last_checked_at status txt_record_name txt_record_value ->
         { last_checked_at; status; txt_record_name; txt_record_value })
-    |> Jsont.Object.mem "last_checked_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_checked_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_checked_at)
     |> Jsont.Object.mem "status" (Jsont.option Domain_status.jsont)

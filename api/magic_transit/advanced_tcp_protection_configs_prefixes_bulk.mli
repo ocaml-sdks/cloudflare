@@ -30,10 +30,11 @@ end
 module Prefix : sig
   type t = {
     comment : string;  (** A comment describing the prefix. *)
-    created_on : string;  (** The creation timestamp of the prefix. *)
+    created_on : Ptime.t option;  (** The creation timestamp of the prefix. *)
     excluded : bool;  (** Whether to exclude the prefix from protection. *)
     id : string;  (** The unique ID of the prefix. *)
-    modified_on : string;  (** The last modification timestamp of the prefix. *)
+    modified_on : Ptime.t option;
+        (** The last modification timestamp of the prefix. *)
     prefix : string;  (** The prefix in CIDR format.
 
 Example: [192.0.2.0/24]. *)
@@ -44,10 +45,10 @@ Example: [192.0.2.0/24]. *)
 
   val make :
     comment:string ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     excluded:bool ->
     id:string ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     prefix:string ->
     unit ->
     t

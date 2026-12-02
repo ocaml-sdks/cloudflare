@@ -15,13 +15,14 @@ module Get_commands_quota_response : sig
         (** The total number of commands that can be initiated for an account. *)
     quota_usage : float;
         (** The number of commands that have been initiated for an account. *)
-    reset_time : string;  (** The time when the quota resets. *)
+    reset_time : Ptime.t option;  (** The time when the quota resets. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : quota:float -> quota_usage:float -> reset_time:string -> unit -> t
+  val make :
+    quota:float -> quota_usage:float -> ?reset_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

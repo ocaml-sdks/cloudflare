@@ -77,7 +77,7 @@ end
 module Create_index_response : sig
   type t = {
     config : Create_index_response_config.t option;
-    created_on : string option;
+    created_on : Ptime.t option;
         (** Specifies the timestamp the resource was created as an ISO8601 string.
 
 Example: [2022-11-15T18:25:44.442097Z]. *)
@@ -85,7 +85,7 @@ Example: [2022-11-15T18:25:44.442097Z]. *)
         (** Specifies the description of the index.
 
 Example: [This is my example index.]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Specifies the timestamp the resource was modified as an ISO8601 string.
 
 Example: [2022-11-15T18:25:44.442097Z]. *)
@@ -97,9 +97,9 @@ Example: [2022-11-15T18:25:44.442097Z]. *)
 
   val make :
     ?config:Create_index_response_config.t ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     unit ->
     t

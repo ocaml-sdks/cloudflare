@@ -53,14 +53,14 @@ end
 (** Response of {!val-update}. *)
 module Custom_entry : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     enabled : bool;  (** {b Deprecated.} *)
     id : string;
     name : string;
     pattern : Pattern.t;
     profile_id : string option;  (** {b Deprecated.} *)
-    updated_at : string;
+    updated_at : Ptime.t option;
     validator_ids : string list option;
         (** Validators this entry references, by id, at most 10. An empty list means the entry references none.
 
@@ -71,14 +71,14 @@ Returned by the entry endpoints. Not returned on entries embedded in other respo
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
     id:string ->
     name:string ->
     pattern:Pattern.t ->
     ?profile_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?validator_ids:string list ->
     unit ->
     t

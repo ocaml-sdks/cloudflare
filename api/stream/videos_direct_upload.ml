@@ -37,11 +37,11 @@ module Direct_upload_request = struct
     allowed_origins : string list option;
     creator : string option;
     encoding_mode : Encoding_mode.t option;
-    expiry : string option;
+    expiry : Ptime.t option;
     max_duration_seconds : int;
     meta : Jsont.json option;
     require_signed_ur_ls : bool option;
-    scheduled_deletion : string option;
+    scheduled_deletion : Ptime.t option;
     thumbnail_timestamp_pct : float option;
     watermark : Watermark_at_upload.t option;
   }
@@ -82,7 +82,8 @@ module Direct_upload_request = struct
     |> Jsont.Object.mem "encodingMode" (Jsont.option Encoding_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.encoding_mode)
-    |> Jsont.Object.mem "expiry" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expiry"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expiry)
     |> Jsont.Object.mem "maxDurationSeconds"
@@ -94,7 +95,8 @@ module Direct_upload_request = struct
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_signed_ur_ls)
-    |> Jsont.Object.mem "scheduledDeletion" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "scheduledDeletion"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_deletion)
     |> Jsont.Object.mem "thumbnailTimestampPct" (Jsont.option Jsont.number)
@@ -124,7 +126,7 @@ end
 
 module Watermarks = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     downloaded_from : string option;
     height : int option;
     name : string option;
@@ -165,7 +167,8 @@ module Watermarks = struct
           uid;
           width;
         })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "downloadedFrom" (Jsont.option Jsont.string)
@@ -219,7 +222,7 @@ end
 
 module Create_result = struct
   type t = {
-    scheduled_deletion : string option;
+    scheduled_deletion : Ptime.t option;
     uid : string option;
     upload_url : string option;
     watermark : Watermarks.t option;
@@ -229,7 +232,8 @@ module Create_result = struct
     Jsont.Object.map ~kind:"Create_result"
       (fun scheduled_deletion uid upload_url watermark ->
         { scheduled_deletion; uid; upload_url; watermark })
-    |> Jsont.Object.mem "scheduledDeletion" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "scheduledDeletion"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_deletion)
     |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)

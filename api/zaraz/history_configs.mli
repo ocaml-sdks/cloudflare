@@ -755,9 +755,10 @@ end
 (** Configuration record corresponding to an ID provided in query params. *)
 module Get_result_value : sig
   type t = {
-    created_at : string;  (** Date and time the configuration was created. *)
+    created_at : Ptime.t option;
+        (** Date and time the configuration was created. *)
     id : int;  (** ID of the configuration. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** Date and time the configuration was last updated. *)
     user_id : string;
         (** Alpha-numeric ID of the account user who published the configuration. *)
@@ -768,9 +769,9 @@ module Get_result_value : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:int ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     user_id:string ->
     config:Zaraz_config_return.t ->
     unit ->

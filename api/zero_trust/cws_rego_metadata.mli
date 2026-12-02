@@ -28,26 +28,26 @@ end
 (** An item of the response of {!val-list}. *)
 module Rego_metadata : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     data : Json_document.t;
         (** Arbitrary non-null JSON document with at most 100 nesting levels. Nested null values are supported. PostgreSQL-normalized JSON must not exceed 65536 bytes; exponent-form numbers count at expanded decimal size. *)
     id : string;  (** Server-assigned UUID *)
     import_path : string;
         (** Unique Rego import path in the form metadata.<segment>, with one alphanumeric or underscore segment. Reference it as data.<import_path>. *)
     name : string;  (** Human-readable name; unique per account *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     data:Json_document.t ->
     ?id:string ->
     import_path:string ->
     name:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

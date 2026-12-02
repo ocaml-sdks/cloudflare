@@ -2162,7 +2162,7 @@ Example: [2021-01-01T00:00:00Z]. *)
           "List of containers attached to a Worker. Containers can only be \
            attached to Durable Object classes of this Worker script.\n\n\
            Example: [[{\"class_name\":\"MyDurableObject\"}]]."]
-    created_on : string;  (** When the version was created. *)
+    created_on : Ptime.t option;  (** When the version was created. *)
     env : Env_binding_item.t Cloudflare_runtime.String_map.t option;
         [@ocaml.doc
           "Bindings attached to the version, as a map from binding name to \
@@ -2243,7 +2243,7 @@ Example: [standard].
     ?compatibility_date:string ->
     ?compatibility_flags:string list ->
     ?containers:Container_item.t list ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?env:Env_binding_item.t Cloudflare_runtime.String_map.t ->
     ?exports:Export_config.t Cloudflare_runtime.String_map.t ->
     ?exports_reconciliation:Exports_reconciliation_result.t ->
@@ -2327,7 +2327,7 @@ Example: [2021-01-01T00:00:00Z]. *)
           "List of containers attached to a Worker. Containers can only be \
            attached to Durable Object classes of this Worker script.\n\n\
            Example: [[{\"class_name\":\"MyDurableObject\"}]]."]
-    created_on : string;  (** When the version was created. *)
+    created_on : Ptime.t option;  (** When the version was created. *)
     env : Env_binding_item.t Cloudflare_runtime.String_map.t option;
         [@ocaml.doc
           "Bindings attached to the version, as a map from binding name to \
@@ -2408,7 +2408,7 @@ Example: [standard].
     ?compatibility_date:string ->
     ?compatibility_flags:string list ->
     ?containers:Container_item.t list ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?env:Env_binding_item.t Cloudflare_runtime.String_map.t ->
     ?exports:Export_config.t Cloudflare_runtime.String_map.t ->
     ?exports_reconciliation:Exports_reconciliation_result.t ->

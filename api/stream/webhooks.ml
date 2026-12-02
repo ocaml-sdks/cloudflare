@@ -4,7 +4,7 @@
 
 module Get_result = struct
   type t = {
-    modified : string option;
+    modified : Ptime.t option;
     notification_url : string option;
     notification_url_2 : string option;
     secret : string option;
@@ -14,7 +14,8 @@ module Get_result = struct
     Jsont.Object.map ~kind:"Get_result"
       (fun modified notification_url notification_url_2 secret ->
         { modified; notification_url; notification_url_2; secret })
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "notificationUrl" (Jsont.option Jsont.string)

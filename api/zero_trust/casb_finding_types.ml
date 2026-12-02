@@ -180,7 +180,7 @@ module Base_finding_type = struct
     asset_class : string option;
     asset_vendor : Base_finding_type_asset_vendor.t option;
     category : Base_finding_type_category.t;
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
     expression : string option;
     id : string;
@@ -190,7 +190,7 @@ module Base_finding_type = struct
     origin : Base_finding_type_origin.t option;
     quarantined : bool option;
     severity : Base_finding_type_severity.t;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     vendor : string;
     version : int option;
   }
@@ -247,7 +247,8 @@ module Base_finding_type = struct
          ~enc:(fun (r : t) -> r.asset_vendor)
     |> Jsont.Object.mem "category" Base_finding_type_category.jsont
          ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -275,7 +276,8 @@ module Base_finding_type = struct
          ~enc:(fun (r : t) -> r.quarantined)
     |> Jsont.Object.mem "severity" Base_finding_type_severity.jsont
          ~enc:(fun (r : t) -> r.severity)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -603,7 +605,7 @@ module Custom_finding_type_response = struct
     asset_class : string;
     asset_vendor : Base_finding_type_asset_vendor.t;
     category : Base_finding_type_category.t;
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     expression : string;
     id : string;
@@ -613,7 +615,7 @@ module Custom_finding_type_response = struct
     origin : Base_finding_type_origin.t;
     quarantined : bool option;
     severity : Base_finding_type_severity.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
     vendor : string;
     version : int;
   }
@@ -669,7 +671,8 @@ module Custom_finding_type_response = struct
     |> Jsont.Object.mem "category" Base_finding_type_category.jsont
          ~enc:(fun (r : t) -> r.category)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
@@ -695,7 +698,8 @@ module Custom_finding_type_response = struct
     |> Jsont.Object.mem "severity" Base_finding_type_severity.jsont
          ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
@@ -704,8 +708,8 @@ module Custom_finding_type_response = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~applies_to_all_integrations ~asset_class ~asset_vendor ~category
-      ?(created_at = "") ?description ~expression ?(id = "") ?integration_ids
-      ?match_count ~name ~origin ?quarantined ~severity ?(updated_at = "")
+      ?created_at ?description ~expression ?(id = "") ?integration_ids
+      ?match_count ~name ~origin ?quarantined ~severity ?updated_at
       ?(vendor = "") ?(version = 0) () =
     {
       applies_to_all_integrations;
@@ -880,10 +884,10 @@ let list ~account_id ?page ?per_page ?vendors ?types ?origins ?severities
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "quarantined" Stdlib.string_of_bool
              quarantined;
-           Cloudflare_runtime.Query.opt "min_updated_at" Stdlib.Fun.id
-             min_updated_at;
-           Cloudflare_runtime.Query.opt "max_updated_at" Stdlib.Fun.id
-             max_updated_at;
+           Cloudflare_runtime.Query.opt "min_updated_at"
+             Openapi_runtime.date_time_to_string min_updated_at;
+           Cloudflare_runtime.Query.opt "max_updated_at"
+             Openapi_runtime.date_time_to_string max_updated_at;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;

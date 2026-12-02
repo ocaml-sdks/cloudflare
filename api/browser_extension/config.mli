@@ -14,9 +14,9 @@ module Browser_extension_config : sig
     min_extension_version : string option;
         (** Minimum required browser extension version. *)
     team_domain : string;  (** Team domain for the browser extension. *)
-    created_at : string;
+    created_at : Ptime.t option;
         (** ISO 8601 timestamp of when the configuration was created. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** ISO 8601 timestamp of the last configuration update. *)
   }
 
@@ -26,8 +26,8 @@ module Browser_extension_config : sig
   val make :
     ?min_extension_version:string ->
     team_domain:string ->
-    created_at:string ->
-    updated_at:string ->
+    ?created_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -70,8 +70,8 @@ val list :
   ?per_page:float ->
   ?sort_by:List_sort_by.t ->
   ?sort_order:List_sort_order.t ->
-  ?start_time:string ->
-  ?end_time:string ->
+  ?start_time:Ptime.t ->
+  ?end_time:Ptime.t ->
   ?participants:string ->
   ?status:List_status.t ->
   ?search:string ->

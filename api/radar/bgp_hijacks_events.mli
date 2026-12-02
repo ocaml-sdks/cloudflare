@@ -168,8 +168,8 @@ val list :
   ?min_confidence:int ->
   ?max_confidence:int ->
   ?date_range:string ->
-  ?date_start:string ->
-  ?date_end:string ->
+  ?date_start:Ptime.t ->
+  ?date_end:Ptime.t ->
   ?sort_by:List_sort_by.t ->
   ?sort_order:List_sort_order.t ->
   ?format:List_format.t ->

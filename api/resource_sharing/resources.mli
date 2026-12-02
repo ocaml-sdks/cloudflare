@@ -51,7 +51,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Share_resource_object : sig
   type t = {
-    created : string;
+    created : Ptime.t option;
         (** When the object was created.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -60,7 +60,7 @@ Example: [2023-09-21T18:56:32.624632Z]. *)
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     meta : Jsont.json;  (** Resource Metadata. *)
-    modified : string;
+    modified : Ptime.t option;
         (** When the object was last modified.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -81,10 +81,10 @@ Example: [0a679032-bbb2-4b7e-9acc-dd5c5cb27a17]. *)
   (** JSON codec. *)
 
   val make :
-    created:string ->
+    ?created:Ptime.t ->
     id:string ->
     meta:Jsont.json ->
-    modified:string ->
+    ?modified:Ptime.t ->
     resource_account_id:string ->
     resource_id:string ->
     resource_type:Resource_type.t ->

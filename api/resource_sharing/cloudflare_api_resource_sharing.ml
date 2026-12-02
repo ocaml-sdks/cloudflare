@@ -75,10 +75,10 @@ end
 
 module Share_resource_object = struct
   type t = {
-    created : string;
+    created : Ptime.t option;
     id : string;
     meta : Jsont.json;
-    modified : string;
+    modified : Ptime.t option;
     resource_account_id : string;
     resource_id : string;
     resource_type : Resource_type.t;
@@ -110,13 +110,17 @@ module Share_resource_object = struct
           resource_version;
           status;
         })
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "meta" Jsont.json ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "modified" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.modified)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "resource_account_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.resource_account_id)
@@ -132,7 +136,7 @@ module Share_resource_object = struct
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created ~id ~meta ~modified ~resource_account_id ~resource_id
+  let make ?created ~id ~meta ?modified ~resource_account_id ~resource_id
       ~resource_type ~resource_version ~status () =
     {
       created;
@@ -190,12 +194,12 @@ module Share_object = struct
     account_name : string;
     associated_recipient_count : int option;
     associating_recipient_count : int option;
-    created : string;
+    created : Ptime.t option;
     disassociated_recipient_count : int option;
     disassociating_recipient_count : int option;
     id : string;
     kind : Share_kind.t option;
-    modified : string;
+    modified : Ptime.t option;
     name : string;
     organization_id : string;
     resources : Share_resource_object.t list option;
@@ -254,8 +258,10 @@ module Share_object = struct
     |> Jsont.Object.mem "associating_recipient_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.associating_recipient_count)
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "disassociated_recipient_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disassociated_recipient_count)
@@ -268,8 +274,10 @@ module Share_object = struct
     |> Jsont.Object.mem "kind" (Jsont.option Share_kind.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "modified" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.modified)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "organization_id"
@@ -290,8 +298,8 @@ module Share_object = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~account_id ~account_name ?associated_recipient_count
-      ?associating_recipient_count ~created ?disassociated_recipient_count
-      ?disassociating_recipient_count ~id ?kind ~modified ~name ~organization_id
+      ?associating_recipient_count ?created ?disassociated_recipient_count
+      ?disassociating_recipient_count ~id ?kind ?modified ~name ~organization_id
       ?resources ~status ?tags ~target_type () =
     {
       account_id;

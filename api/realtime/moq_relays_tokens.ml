@@ -22,8 +22,8 @@ end
 
 module Cloudflare_jwt_token = struct
   type t = {
-    created : string;
-    expires : string;
+    created : Ptime.t option;
+    expires : Ptime.t option;
     jti : string;
     label : string option;
     operations : Cloudflare_jwt_token_operations_item.t list;
@@ -34,10 +34,14 @@ module Cloudflare_jwt_token = struct
     Jsont.Object.map ~kind:"Cloudflare_jwt_token"
       (fun created expires jti label operations secret ->
         { created; expires; jti; label; operations; secret })
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "expires" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.expires)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "expires"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires)
     |> Jsont.Object.mem "jti" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.jti)
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
@@ -53,7 +57,7 @@ module Cloudflare_jwt_token = struct
          ~enc:(fun (r : t) -> r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created ~expires ~jti ?label ~operations ?secret () =
+  let make ?created ?expires ~jti ?label ~operations ?secret () =
     { created; expires; jti; label; operations; secret }
 end
 
@@ -123,7 +127,7 @@ end
 
 module Create_body = struct
   type t = {
-    expires : string option;
+    expires : Ptime.t option;
     label : string option;
     operations : Cloudflare_jwt_token_operations_item.t list;
   }
@@ -131,7 +135,8 @@ module Create_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Create_body" (fun expires label operations ->
         { expires; label; operations })
-    |> Jsont.Object.mem "expires" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires)
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)

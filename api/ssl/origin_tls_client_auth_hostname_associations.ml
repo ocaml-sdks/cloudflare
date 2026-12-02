@@ -40,11 +40,11 @@ end
 module Hostname_assoc_object = struct
   type t = {
     cert_id : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     enabled : bool option;
     hostname : string option;
     status : Status_9.t option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -54,7 +54,8 @@ module Hostname_assoc_object = struct
     |> Jsont.Object.mem "cert_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cert_id)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -66,7 +67,8 @@ module Hostname_assoc_object = struct
     |> Jsont.Object.mem "status" (Jsont.option Status_9.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

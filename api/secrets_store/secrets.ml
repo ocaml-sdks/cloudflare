@@ -57,9 +57,9 @@ end
 module Secret_object = struct
   type t = {
     comment : string option;
-    created : string;
+    created : Ptime.t option;
     id : string;
-    modified : string;
+    modified : Ptime.t option;
     name : string;
     scopes : Inheritable_scopes_item.t list option;
     status : Secret_status.t;
@@ -73,12 +73,16 @@ module Secret_object = struct
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.modified)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scopes"
@@ -91,8 +95,8 @@ module Secret_object = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.store_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?comment ?(created = "") ?(id = "") ?(modified = "") ~name ?scopes
-      ~status ?(store_id = "") () =
+  let make ?comment ?created ?(id = "") ?modified ~name ?scopes ~status
+      ?(store_id = "") () =
     { comment; created; id; modified; name; scopes; status; store_id }
 end
 

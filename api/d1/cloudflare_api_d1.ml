@@ -24,7 +24,7 @@ end
 
 module Database_response = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     file_size : float option;
     jurisdiction : Jurisdiction_nullable.t option;
     name : string option;
@@ -56,7 +56,8 @@ module Database_response = struct
           uuid;
           version;
         })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "file_size" (Jsont.option Jsont.number)
@@ -276,7 +277,7 @@ end
 
 module Database_details_response = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     file_size : float option;
     jurisdiction : Jurisdiction_nullable.t option;
     name : string option;
@@ -308,7 +309,8 @@ module Database_details_response = struct
           uuid;
           version;
         })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "file_size" (Jsont.option Jsont.number)

@@ -80,9 +80,9 @@ end
 (** An item of the response of {!val-create}. *)
 module Move_response_item : sig
   type t = {
-    completed_at : string option;
+    completed_at : Ptime.t option;
         (** When the move operation completed (UTC). *)
-    completed_timestamp : string option;
+    completed_timestamp : Ptime.t option;
         (** Deprecated, use [completed_at] instead. End of life: November 1, 2026.
 
 {b Deprecated.} *)
@@ -102,8 +102,8 @@ module Move_response_item : sig
   (** JSON codec. *)
 
   val make :
-    ?completed_at:string ->
-    ?completed_timestamp:string ->
+    ?completed_at:Ptime.t ->
+    ?completed_timestamp:Ptime.t ->
     ?destination:string ->
     ?item_count:int ->
     ?message_id:string ->

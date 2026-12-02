@@ -55,7 +55,7 @@ end
 module Sending_limits_properties_usage = struct
   type t = {
     over_quota : bool option;
-    resets_at : string option;
+    resets_at : Ptime.t option;
     sent : int option;
   }
 
@@ -65,7 +65,8 @@ module Sending_limits_properties_usage = struct
     |> Jsont.Object.mem "over_quota" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.over_quota)
-    |> Jsont.Object.mem "resets_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "resets_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resets_at)
     |> Jsont.Object.mem "sent" (Jsont.option Jsont.int)

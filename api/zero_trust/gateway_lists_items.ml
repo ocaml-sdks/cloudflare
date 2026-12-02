@@ -4,7 +4,7 @@
 
 module List_item = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
     value : string option;
   }
@@ -12,7 +12,8 @@ module List_item = struct
   let jsont =
     Jsont.Object.map ~kind:"List_item" (fun created_at description value ->
         { created_at; description; value })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)

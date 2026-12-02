@@ -47,7 +47,7 @@ module Operation_feature_thresholds_thresholds = struct
   type t = {
     auth_id_tokens : int option;
     data_points : int option;
-    last_updated : string option;
+    last_updated : Ptime.t option;
     p50 : int option;
     p90 : int option;
     p99 : int option;
@@ -86,7 +86,8 @@ module Operation_feature_thresholds_thresholds = struct
     |> Jsont.Object.mem "data_points" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data_points)
-    |> Jsont.Object.mem "last_updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "p50" (Jsont.option Jsont.int)
@@ -162,7 +163,7 @@ end
 
 module Operation_feature_parameter_schemas_parameter_schemas = struct
   type t = {
-    last_updated : string option;
+    last_updated : Ptime.t option;
     parameter_schemas : Parameter_schemas_definition.t option;
   }
 
@@ -171,7 +172,8 @@ module Operation_feature_parameter_schemas_parameter_schemas = struct
       ~kind:"Operation_feature_parameter_schemas_parameter_schemas"
       (fun last_updated parameter_schemas ->
         { last_updated; parameter_schemas })
-    |> Jsont.Object.mem "last_updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "parameter_schemas"
@@ -201,12 +203,13 @@ module Operation_feature_parameter_schemas = struct
 end
 
 module Operation_feature_api_routing_api_routing = struct
-  type t = { last_updated : string option; route : string option }
+  type t = { last_updated : Ptime.t option; route : string option }
 
   let jsont =
     Jsont.Object.map ~kind:"Operation_feature_api_routing_api_routing"
       (fun last_updated route -> { last_updated; route })
-    |> Jsont.Object.mem "last_updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "route" (Jsont.option Jsont.string)
@@ -309,7 +312,7 @@ end
 
 module Operation_feature_confidence_intervals_confidence_intervals = struct
   type t = {
-    last_updated : string option;
+    last_updated : Ptime.t option;
     suggested_threshold :
       Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold
       .t
@@ -321,7 +324,8 @@ module Operation_feature_confidence_intervals_confidence_intervals = struct
       ~kind:"Operation_feature_confidence_intervals_confidence_intervals"
       (fun last_updated suggested_threshold ->
         { last_updated; suggested_threshold })
-    |> Jsont.Object.mem "last_updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "suggested_threshold"
@@ -357,7 +361,7 @@ end
 
 module Operation_feature_schema_info_schema_info_active_schema = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
     name : string option;
   }
@@ -366,7 +370,8 @@ module Operation_feature_schema_info_schema_info_active_schema = struct
     Jsont.Object.map
       ~kind:"Operation_feature_schema_info_schema_info_active_schema"
       (fun created_at id name -> { created_at; id; name })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -509,7 +514,7 @@ module Operation = struct
     endpoint : string;
     host : string;
     method_ : Method.t;
-    last_updated : string;
+    last_updated : Ptime.t option;
     operation_id : string;
     features : Operation_features.t option;
   }
@@ -524,7 +529,8 @@ module Operation = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.mem "method" Method.jsont ~enc:(fun (r : t) -> r.method_)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "operation_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -534,7 +540,7 @@ module Operation = struct
          ~enc:(fun (r : t) -> r.features)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~endpoint ~host ~method_ ~last_updated ~operation_id ?features () =
+  let make ~endpoint ~host ~method_ ?last_updated ~operation_id ?features () =
     { endpoint; host; method_; last_updated; operation_id; features }
 end
 
@@ -673,7 +679,7 @@ module Create_result = struct
     endpoint : string;
     host : string;
     method_ : Method.t;
-    last_updated : string;
+    last_updated : Ptime.t option;
     operation_id : string;
     features : Operation_features.t option;
     schemas : Operation_schemas.t option;
@@ -697,7 +703,8 @@ module Create_result = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.mem "method" Method.jsont ~enc:(fun (r : t) -> r.method_)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "operation_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -710,7 +717,7 @@ module Create_result = struct
          ~enc:(fun (r : t) -> r.schemas)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~endpoint ~host ~method_ ~last_updated ~operation_id ?features
+  let make ~endpoint ~host ~method_ ?last_updated ~operation_id ?features
       ?schemas () =
     { endpoint; host; method_; last_updated; operation_id; features; schemas }
 end

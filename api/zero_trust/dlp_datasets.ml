@@ -87,7 +87,7 @@ module Dataset = struct
   type t = {
     case_sensitive : bool option;
     columns : Dataset_column.t list;
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     encoding_version : int;
     id : string;
@@ -95,7 +95,7 @@ module Dataset = struct
     num_cells : int64;
     secret : bool;
     status : Dataset_upload_status.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
     uploads : Dataset_upload.t list;
   }
 
@@ -137,7 +137,8 @@ module Dataset = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.columns)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -156,7 +157,8 @@ module Dataset = struct
     |> Jsont.Object.mem "status" Dataset_upload_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "uploads"
          (Cloudflare_runtime.lenient [] (Jsont.list Dataset_upload.jsont))
@@ -164,8 +166,8 @@ module Dataset = struct
          ~enc:(fun (r : t) -> r.uploads)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?case_sensitive ~columns ~created_at ?description ~encoding_version
-      ~id ~name ~num_cells ~secret ~status ~updated_at ~uploads () =
+  let make ?case_sensitive ~columns ?created_at ?description ~encoding_version
+      ~id ~name ~num_cells ~secret ~status ?updated_at ~uploads () =
     {
       case_sensitive;
       columns;

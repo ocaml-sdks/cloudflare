@@ -3,7 +3,7 @@
 [@@@warning "-30"]
 
 module Global_warp_override = struct
-  type t = { disconnect : bool option; timestamp : string option }
+  type t = { disconnect : bool option; timestamp : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Global_warp_override" (fun disconnect timestamp ->
@@ -11,7 +11,8 @@ module Global_warp_override = struct
     |> Jsont.Object.mem "disconnect" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disconnect)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

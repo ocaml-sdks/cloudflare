@@ -684,7 +684,7 @@ module List_result_item = struct
     cache_invalidate_on_update : bool;
     cache_ttl : int option;
     collect_logs : bool;
-    created_at : string;
+    created_at : Ptime.t option;
     dlp : List_result_item_dlp.t option;
     fedramp_level : List_result_item_fedramp_level.t option;
     fedramp_mode : List_result_item_fedramp_mode.t option;
@@ -697,7 +697,7 @@ module List_result_item = struct
     log_management_strategy : List_result_item_log_management_strategy.t option;
     logpush : bool option;
     logpush_public_key : string option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     multiprovider_enabled : bool option;
     otel : List_result_item_otel_item.t list option;
     rate_limiting_interval : int option;
@@ -798,7 +798,8 @@ module List_result_item = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.collect_logs)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "dlp" (Jsont.option List_result_item_dlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -840,7 +841,8 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logpush_public_key)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "multiprovider_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -889,9 +891,9 @@ module List_result_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?authentication ?byok_only ~cache_invalidate_on_update ?cache_ttl
-      ~collect_logs ~created_at ?dlp ?fedramp_level ?fedramp_mode ?guardrails
+      ~collect_logs ?created_at ?dlp ?fedramp_level ?fedramp_mode ?guardrails
       ~id ~internal_id ?is_default ?log_classification ?log_management
-      ?log_management_strategy ?logpush ?logpush_public_key ~modified_at
+      ?log_management_strategy ?logpush ?logpush_public_key ?modified_at
       ?multiprovider_enabled ?otel ?rate_limiting_interval ?rate_limiting_limit
       ?rate_limiting_technique ?retry_backoff ?retry_delay ?retry_max_attempts
       ?spend_limits ?store_id ?stripe ?workers_ai_billing_mode ?zdr () =
@@ -1155,7 +1157,7 @@ module Create_result = struct
     cache_invalidate_on_update : bool;
     cache_ttl : int option;
     collect_logs : bool;
-    created_at : string;
+    created_at : Ptime.t option;
     dlp : List_result_item_dlp.t option;
     fedramp_level : List_result_item_fedramp_level.t option;
     fedramp_mode : List_result_item_fedramp_mode.t option;
@@ -1168,7 +1170,7 @@ module Create_result = struct
     log_management_strategy : List_result_item_log_management_strategy.t option;
     logpush : bool option;
     logpush_public_key : string option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     multiprovider_enabled : bool option;
     otel : List_result_item_otel_item.t list option;
     rate_limiting_interval : int option;
@@ -1269,7 +1271,8 @@ module Create_result = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.collect_logs)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "dlp" (Jsont.option List_result_item_dlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1311,7 +1314,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logpush_public_key)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "multiprovider_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1360,9 +1364,9 @@ module Create_result = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?authentication ?byok_only ~cache_invalidate_on_update ?cache_ttl
-      ~collect_logs ~created_at ?dlp ?fedramp_level ?fedramp_mode ?guardrails
+      ~collect_logs ?created_at ?dlp ?fedramp_level ?fedramp_mode ?guardrails
       ~id ~internal_id ?is_default ?log_classification ?log_management
-      ?log_management_strategy ?logpush ?logpush_public_key ~modified_at
+      ?log_management_strategy ?logpush ?logpush_public_key ?modified_at
       ?multiprovider_enabled ?otel ?rate_limiting_interval ?rate_limiting_limit
       ?rate_limiting_technique ?retry_backoff ?retry_delay ?retry_max_attempts
       ?spend_limits ?store_id ?stripe ?workers_ai_billing_mode ?zdr () =

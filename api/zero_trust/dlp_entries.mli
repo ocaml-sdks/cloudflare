@@ -46,12 +46,12 @@ end
 (** Custom Entry *)
 module Entry_with_upload_status_Custom : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     enabled : bool;  (** {b Deprecated.} *)
     pattern : Pattern.t;
     profile_id : string option;  (** {b Deprecated.} *)
-    updated_at : string;
+    updated_at : Ptime.t option;
     validator_ids : string list option;
         (** Validators this entry references, by id, at most 10. An empty list means the entry references none.
 
@@ -62,12 +62,12 @@ Returned by the entry endpoints. Not returned on entries embedded in other respo
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
     pattern:Pattern.t ->
     ?profile_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?validator_ids:string list ->
     unit ->
     t
@@ -77,21 +77,21 @@ end
 (** Custom Prompt Topic Entry *)
 module Entry_with_upload_status_Custom_prompt_topic : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
         (** The optional description of the custom prompt topic entry. *)
     enabled : bool;  (** {b Deprecated.} *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -205,20 +205,20 @@ end
 (** Integration Entry *)
 module Entry_with_upload_status_Integration : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     enabled : bool;
     profile_id : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     enabled:bool ->
     ?profile_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -229,12 +229,12 @@ module Entry_with_upload_status_Exact_data : sig
   type t = {
     case_sensitive : bool;
         (** Only applies to custom word lists. Determines if the words should be matched in a case-sensitive manner Cannot be set to false if secret is true *)
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
         (** The optional description of the exact data entry. *)
     enabled : bool;
     secret : bool;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -242,11 +242,11 @@ module Entry_with_upload_status_Exact_data : sig
 
   val make :
     case_sensitive:bool ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
     secret:bool ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -255,21 +255,21 @@ end
 (** Document Fingerprint Entry *)
 module Entry_with_upload_status_Document_fingerprint : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
         (** The optional description of the document fingerprint entry. *)
     enabled : bool;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -278,10 +278,10 @@ end
 (** Word List Entry *)
 module Entry_with_upload_status_Word_list : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     enabled : bool;
     profile_id : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
     word_list : string list;
   }
 
@@ -289,10 +289,10 @@ module Entry_with_upload_status_Word_list : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     enabled:bool ->
     ?profile_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     word_list:string list ->
     unit ->
     t
@@ -364,14 +364,14 @@ end
 (** Response of {!val-create}. *)
 module Custom_entry : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     enabled : bool;  (** {b Deprecated.} *)
     id : string;
     name : string;
     pattern : Pattern.t;
     profile_id : string option;  (** {b Deprecated.} *)
-    updated_at : string;
+    updated_at : Ptime.t option;
     validator_ids : string list option;
         (** Validators this entry references, by id, at most 10. An empty list means the entry references none.
 
@@ -382,14 +382,14 @@ Returned by the entry endpoints. Not returned on entries embedded in other respo
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
     id:string ->
     name:string ->
     pattern:Pattern.t ->
     ?profile_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?validator_ids:string list ->
     unit ->
     t
@@ -410,12 +410,12 @@ end
 (** Custom Entry *)
 module Entry_with_shared_profiles_Custom : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     enabled : bool;  (** {b Deprecated.} *)
     pattern : Pattern.t;
     profile_id : string option;  (** {b Deprecated.} *)
-    updated_at : string;
+    updated_at : Ptime.t option;
     validator_ids : string list option;
         (** Validators this entry references, by id, at most 10. An empty list means the entry references none.
 
@@ -426,12 +426,12 @@ Returned by the entry endpoints. Not returned on entries embedded in other respo
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
     pattern:Pattern.t ->
     ?profile_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?validator_ids:string list ->
     unit ->
     t
@@ -441,21 +441,21 @@ end
 (** Custom Prompt Topic Entry *)
 module Entry_with_shared_profiles_Custom_prompt_topic : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
         (** The optional description of the custom prompt topic entry. *)
     enabled : bool;  (** {b Deprecated.} *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -489,20 +489,20 @@ end
 (** Integration Entry *)
 module Entry_with_shared_profiles_Integration : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     enabled : bool;
     profile_id : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     enabled:bool ->
     ?profile_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -513,12 +513,12 @@ module Entry_with_shared_profiles_Exact_data : sig
   type t = {
     case_sensitive : bool;
         (** Only applies to custom word lists. Determines if the words should be matched in a case-sensitive manner Cannot be set to false if secret is true *)
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
         (** The optional description of the exact data entry. *)
     enabled : bool;
     secret : bool;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -526,11 +526,11 @@ module Entry_with_shared_profiles_Exact_data : sig
 
   val make :
     case_sensitive:bool ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
     secret:bool ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -539,21 +539,21 @@ end
 (** Document Fingerprint Entry *)
 module Entry_with_shared_profiles_Document_fingerprint : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
         (** The optional description of the document fingerprint entry. *)
     enabled : bool;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -562,10 +562,10 @@ end
 (** Word List Entry *)
 module Entry_with_shared_profiles_Word_list : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     enabled : bool;
     profile_id : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
     word_list : string list;
   }
 
@@ -573,10 +573,10 @@ module Entry_with_shared_profiles_Word_list : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     enabled:bool ->
     ?profile_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     word_list:string list ->
     unit ->
     t
@@ -670,12 +670,12 @@ end
 (** Custom Entry *)
 module Entry_Custom : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     enabled : bool;  (** {b Deprecated.} *)
     pattern : Pattern.t;
     profile_id : string option;  (** {b Deprecated.} *)
-    updated_at : string;
+    updated_at : Ptime.t option;
     validator_ids : string list option;
         (** Validators this entry references, by id, at most 10. An empty list means the entry references none.
 
@@ -686,12 +686,12 @@ Returned by the entry endpoints. Not returned on entries embedded in other respo
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
     pattern:Pattern.t ->
     ?profile_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?validator_ids:string list ->
     unit ->
     t
@@ -701,21 +701,21 @@ end
 (** Custom Prompt Topic Entry *)
 module Entry_Custom_prompt_topic : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
         (** The optional description of the custom prompt topic entry. *)
     enabled : bool;  (** {b Deprecated.} *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -749,20 +749,20 @@ end
 (** Integration Entry *)
 module Entry_Integration : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     enabled : bool;
     profile_id : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     enabled:bool ->
     ?profile_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -773,12 +773,12 @@ module Entry_Exact_data : sig
   type t = {
     case_sensitive : bool;
         (** Only applies to custom word lists. Determines if the words should be matched in a case-sensitive manner Cannot be set to false if secret is true *)
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
         (** The optional description of the exact data entry. *)
     enabled : bool;
     secret : bool;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -786,11 +786,11 @@ module Entry_Exact_data : sig
 
   val make :
     case_sensitive:bool ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
     secret:bool ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -799,21 +799,21 @@ end
 (** Document Fingerprint Entry *)
 module Entry_Document_fingerprint : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
         (** The optional description of the document fingerprint entry. *)
     enabled : bool;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -822,10 +822,10 @@ end
 (** Word List Entry *)
 module Entry_Word_list : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     enabled : bool;
     profile_id : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
     word_list : string list;
   }
 
@@ -833,10 +833,10 @@ module Entry_Word_list : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     enabled:bool ->
     ?profile_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     word_list:string list ->
     unit ->
     t

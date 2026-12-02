@@ -56,10 +56,10 @@ end
 module Query_summary = struct
   type t = {
     filters : Filter.t list;
-    from : string;
+    from : Ptime.t;
     group_by : string list;
     stats : string list;
-    to_ : string;
+    to_ : Ptime.t;
   }
 
   let jsont =
@@ -70,8 +70,8 @@ module Query_summary = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Filter.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+    |> Jsont.Object.mem "from" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.from)
     |> Jsont.Object.mem "groupBy"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -80,8 +80,8 @@ module Query_summary = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.stats)
-    |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
+    |> Jsont.Object.mem "to" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~filters ~from ~group_by ~stats ~to_ () =
@@ -110,10 +110,10 @@ end
 module Query_timeseries = struct
   type t = {
     filters : Filter.t list;
-    from : string;
+    from : Ptime.t;
     group_by : string list;
     stats : string list;
-    to_ : string;
+    to_ : Ptime.t;
     resolution : string;
   }
 
@@ -125,8 +125,8 @@ module Query_timeseries = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Filter.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+    |> Jsont.Object.mem "from" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.from)
     |> Jsont.Object.mem "groupBy"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -135,8 +135,8 @@ module Query_timeseries = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.stats)
-    |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
+    |> Jsont.Object.mem "to" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.to_)
     |> Jsont.Object.mem "resolution"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.resolution)
@@ -167,10 +167,10 @@ end
 module Query_top_n = struct
   type t = {
     filters : Filter.t list;
-    from : string;
+    from : Ptime.t;
     group_by : string list;
     stats : string list;
-    to_ : string;
+    to_ : Ptime.t;
     n : int64;
     order_by : string;
   }
@@ -183,8 +183,8 @@ module Query_top_n = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Filter.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+    |> Jsont.Object.mem "from" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.from)
     |> Jsont.Object.mem "groupBy"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -193,8 +193,8 @@ module Query_top_n = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.stats)
-    |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
+    |> Jsont.Object.mem "to" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.to_)
     |> Jsont.Object.mem "n" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.n)
     |> Jsont.Object.mem "orderBy" (Cloudflare_runtime.lenient "" Jsont.string)

@@ -61,7 +61,7 @@ end
 (** Response of {!val-create}. *)
 module Client_notification : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** Time at which the notification sendout was created.
 
 Example: [2023-10-11T00:00:00Z]. *)
@@ -87,7 +87,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     message:string ->
     ?outcome_counts:Notification_outcome_counts.t ->
@@ -183,8 +183,8 @@ val list :
   ?page:int ->
   ?per_page:int ->
   ?search:string ->
-  ?from:string ->
-  ?to_:string ->
+  ?from:Ptime.t ->
+  ?to_:Ptime.t ->
   ?scope:List_scope.t ->
   ?status:List_status.t ->
   unit ->

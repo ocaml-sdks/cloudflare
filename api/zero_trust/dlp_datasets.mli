@@ -76,7 +76,7 @@ module Dataset : sig
   type t = {
     case_sensitive : bool option;
     columns : Dataset_column.t list;
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;  (** The description of the dataset. *)
     encoding_version : int;
     id : string;
@@ -84,7 +84,7 @@ module Dataset : sig
     num_cells : int64;
     secret : bool;
     status : Dataset_upload_status.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** Stores when the dataset was last updated.
 
 This includes name or description changes as well as uploads. *)
@@ -97,7 +97,7 @@ This includes name or description changes as well as uploads. *)
   val make :
     ?case_sensitive:bool ->
     columns:Dataset_column.t list ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     encoding_version:int ->
     id:string ->
@@ -105,7 +105,7 @@ This includes name or description changes as well as uploads. *)
     num_cells:int64 ->
     secret:bool ->
     status:Dataset_upload_status.t ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     uploads:Dataset_upload.t list ->
     unit ->
     t

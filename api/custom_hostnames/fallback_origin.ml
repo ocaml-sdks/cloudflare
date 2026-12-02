@@ -36,18 +36,19 @@ end
 
 module Fallbackorigin = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     errors : string list option;
     origin : string option;
     status : Status_4.t option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Fallbackorigin"
       (fun created_at errors origin status updated_at ->
         { created_at; errors; origin; status; updated_at })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "errors"
@@ -60,7 +61,8 @@ module Fallbackorigin = struct
     |> Jsont.Object.mem "status" (Jsont.option Status_4.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -32,7 +32,7 @@ module Get_result : sig
     id : string;  (** ID of the zone setting.
 
 Example: [tc_regional]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -46,7 +46,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val make :
     editable:bool ->
     id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Regional_tiered_cache_value.t ->
     unit ->
     t

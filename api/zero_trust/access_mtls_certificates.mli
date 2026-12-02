@@ -13,8 +13,8 @@ module Certificates : sig
   type t = {
     associated_hostnames : string list option;
         (** The hostnames of the applications that will use this certificate. *)
-    created_at : string option;
-    expires_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;
+    expires_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     fingerprint : string option;
         (** The MD5 fingerprint of the certificate.
 
@@ -25,7 +25,7 @@ Example: [MD5 Fingerprint=1E:80:0F:7A:FD:31:55:96:DE:D5:CB:E2:F0:91:F6:91]. *)
         (** The name of the certificate.
 
 Example: [Allow devs]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -33,12 +33,12 @@ Example: [Allow devs]. *)
 
   val make :
     ?associated_hostnames:string list ->
-    ?created_at:string ->
-    ?expires_on:string ->
+    ?created_at:Ptime.t ->
+    ?expires_on:Ptime.t ->
     ?fingerprint:string ->
     ?id:string ->
     ?name:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

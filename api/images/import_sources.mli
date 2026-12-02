@@ -32,7 +32,7 @@ module Sourcingkit_source : sig
         (** The name of the storage bucket.
 
 Example: [my-images-bucket]. *)
-    created_at : string option;  (** When the source was created. *)
+    created_at : Ptime.t option;  (** When the source was created. *)
     id : string option;
         (** Source unique identifier.
 
@@ -45,7 +45,7 @@ Example: [my-s3-bucket]. *)
         (** The region of the storage bucket (S3 sources only).
 
 Example: [us-east-1]. *)
-    updated_at : string option;  (** When the source was last updated. *)
+    updated_at : Ptime.t option;  (** When the source was last updated. *)
     vendor : Sourcingkit_vendor.t option;
         (** The cloud storage vendor of the source bucket.
 
@@ -57,11 +57,11 @@ Example: [s3]. *)
 
   val make :
     ?bucket:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
     ?name:string ->
     ?region:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?vendor:Sourcingkit_vendor.t ->
     unit ->
     t

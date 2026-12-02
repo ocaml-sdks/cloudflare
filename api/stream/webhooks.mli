@@ -11,7 +11,7 @@
 (** Response of {!val-get}. *)
 module Get_result : sig
   type t = {
-    modified : string option;
+    modified : Ptime.t option;
         (** The date and time the webhook was last modified.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -30,7 +30,7 @@ Example: [https://example.com]. *)
   (** JSON codec. *)
 
   val make :
-    ?modified:string ->
+    ?modified:Ptime.t ->
     ?notification_url:string ->
     ?notification_url_2:string ->
     ?secret:string ->

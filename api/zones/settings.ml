@@ -15,7 +15,7 @@ end
 module M0rtt = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : M0rtt_value.t;
   }
 
@@ -25,7 +25,8 @@ module M0rtt = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" M0rtt_value.jsont ~enc:(fun (r : t) -> r.value)
@@ -48,7 +49,7 @@ end
 module Advanced_ddos = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Advanced_ddos_value.t;
   }
 
@@ -58,7 +59,8 @@ module Advanced_ddos = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Advanced_ddos_value.jsont ~enc:(fun (r : t) ->
@@ -87,14 +89,15 @@ end
 
 module Cache_rules_aegis = struct
   type t = {
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Cache_rules_aegis_value.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Cache_rules_aegis" (fun modified_on value ->
         { modified_on; value })
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Jsont.option Cache_rules_aegis_value.jsont)
@@ -119,7 +122,7 @@ end
 module Always_online = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Always_online_value.t;
   }
 
@@ -129,7 +132,8 @@ module Always_online = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Always_online_value.jsont ~enc:(fun (r : t) ->
@@ -153,7 +157,7 @@ end
 module Always_use_https_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Always_use_https_value.t;
   }
 
@@ -163,7 +167,8 @@ module Always_use_https_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Always_use_https_value.jsont
@@ -187,7 +192,7 @@ end
 module Automatic_https_rewrites_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Automatic_https_rewrites_value.t;
   }
 
@@ -197,7 +202,8 @@ module Automatic_https_rewrites_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Automatic_https_rewrites_value.jsont
@@ -220,7 +226,7 @@ end
 module Brotli = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Brotli_value.t;
   }
 
@@ -230,7 +236,8 @@ module Brotli = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Brotli_value.jsont ~enc:(fun (r : t) -> r.value)
@@ -240,7 +247,7 @@ module Brotli = struct
 end
 
 module Browser_cache_ttl_2 = struct
-  type t = { editable : bool option; modified_on : string option; value : int }
+  type t = { editable : bool option; modified_on : Ptime.t option; value : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Browser_cache_ttl_2"
@@ -248,7 +255,8 @@ module Browser_cache_ttl_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -272,7 +280,7 @@ end
 module Browser_check_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Browser_check_value.t;
   }
 
@@ -282,7 +290,8 @@ module Browser_check_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Browser_check_value.jsont ~enc:(fun (r : t) ->
@@ -315,7 +324,7 @@ end
 module Cache_level_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Cache_level_value.t;
   }
 
@@ -325,7 +334,8 @@ module Cache_level_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Cache_level_value.jsont ~enc:(fun (r : t) ->
@@ -338,7 +348,7 @@ end
 module Challenge_ttl = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : float;
   }
 
@@ -348,7 +358,8 @@ module Challenge_ttl = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
@@ -361,7 +372,7 @@ end
 module Ciphers = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : string list;
   }
 
@@ -371,7 +382,8 @@ module Ciphers = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value"
@@ -397,7 +409,7 @@ end
 module Content_converter = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Content_converter_value.t;
   }
 
@@ -407,7 +419,8 @@ module Content_converter = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Content_converter_value.jsont
@@ -438,7 +451,7 @@ end
 module Cname_flattening = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Cname_flattening_value.t;
   }
 
@@ -448,7 +461,8 @@ module Cname_flattening = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Cname_flattening_value.jsont
@@ -472,7 +486,7 @@ end
 module Development_mode = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Development_mode_value.t;
     time_remaining : float option;
   }
@@ -484,7 +498,8 @@ module Development_mode = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Development_mode_value.jsont
@@ -512,7 +527,7 @@ end
 module Early_hints = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Early_hints_value.t;
   }
 
@@ -522,7 +537,8 @@ module Early_hints = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Early_hints_value.jsont ~enc:(fun (r : t) ->
@@ -535,7 +551,7 @@ end
 module Edge_cache_ttl_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : float;
   }
 
@@ -545,7 +561,8 @@ module Edge_cache_ttl_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
@@ -569,7 +586,7 @@ end
 module Email_obfuscation_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Email_obfuscation_value.t;
   }
 
@@ -579,7 +596,8 @@ module Email_obfuscation_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Email_obfuscation_value.jsont
@@ -612,7 +630,7 @@ end
 module H2_prioritization = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : H2_prioritization_value.t;
   }
 
@@ -622,7 +640,8 @@ module H2_prioritization = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" H2_prioritization_value.jsont
@@ -646,7 +665,7 @@ end
 module Hotlink_protection = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Hotlink_protection_value.t;
   }
 
@@ -656,7 +675,8 @@ module Hotlink_protection = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Hotlink_protection_value.jsont
@@ -679,7 +699,7 @@ end
 module Http2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Http2_value.t;
   }
 
@@ -689,7 +709,8 @@ module Http2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Http2_value.jsont ~enc:(fun (r : t) -> r.value)
@@ -711,7 +732,7 @@ end
 module Http3 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Http3_value.t;
   }
 
@@ -721,7 +742,8 @@ module Http3 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Http3_value.jsont ~enc:(fun (r : t) -> r.value)
@@ -753,7 +775,7 @@ end
 module Image_resizing = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Image_resizing_value.t;
   }
 
@@ -763,7 +785,8 @@ module Image_resizing = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Image_resizing_value.jsont ~enc:(fun (r : t) ->
@@ -787,7 +810,7 @@ end
 module Ip_geolocation_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Ip_geolocation_value.t;
   }
 
@@ -797,7 +820,8 @@ module Ip_geolocation_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Ip_geolocation_value.jsont ~enc:(fun (r : t) ->
@@ -820,7 +844,7 @@ end
 module Ipv6 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Ipv6_value.t;
   }
 
@@ -830,7 +854,8 @@ module Ipv6 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Ipv6_value.jsont ~enc:(fun (r : t) -> r.value)
@@ -840,7 +865,7 @@ module Ipv6 = struct
 end
 
 module Max_upload = struct
-  type t = { editable : bool option; modified_on : string option; value : int }
+  type t = { editable : bool option; modified_on : Ptime.t option; value : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Max_upload" (fun editable modified_on value ->
@@ -848,7 +873,8 @@ module Max_upload = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -883,7 +909,7 @@ end
 module Min_tls_version = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Min_tls_version_value.t;
   }
 
@@ -893,7 +919,8 @@ module Min_tls_version = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Min_tls_version_value.jsont ~enc:(fun (r : t) ->
@@ -916,7 +943,7 @@ end
 module Mirage_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Mirage_value.t;
   }
 
@@ -926,7 +953,8 @@ module Mirage_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Mirage_value.jsont ~enc:(fun (r : t) -> r.value)
@@ -951,7 +979,7 @@ end
 module Nel = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Nel_value.t;
   }
 
@@ -961,7 +989,8 @@ module Nel = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Nel_value.jsont ~enc:(fun (r : t) -> r.value)
@@ -984,7 +1013,7 @@ end
 module Opportunistic_encryption_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Opportunistic_encryption_value.t;
   }
 
@@ -994,7 +1023,8 @@ module Opportunistic_encryption_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Opportunistic_encryption_value.jsont
@@ -1018,7 +1048,7 @@ end
 module Opportunistic_onion = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Opportunistic_onion_value.t;
   }
 
@@ -1028,7 +1058,8 @@ module Opportunistic_onion = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Opportunistic_onion_value.jsont
@@ -1052,7 +1083,7 @@ end
 module Orange_to_orange = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Orange_to_orange_value.t;
   }
 
@@ -1062,7 +1093,8 @@ module Orange_to_orange = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Orange_to_orange_value.jsont
@@ -1086,7 +1118,7 @@ end
 module Origin_error_page_pass_thru_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Origin_error_page_pass_thru_value.t;
   }
 
@@ -1096,7 +1128,8 @@ module Origin_error_page_pass_thru_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Origin_error_page_pass_thru_value.jsont
@@ -1107,12 +1140,13 @@ module Origin_error_page_pass_thru_2 = struct
 end
 
 module Cache_rules_origin_h2_max_streams = struct
-  type t = { modified_on : string option; value : int option }
+  type t = { modified_on : Ptime.t option; value : int option }
 
   let jsont =
     Jsont.Object.map ~kind:"Cache_rules_origin_h2_max_streams"
       (fun modified_on value -> { modified_on; value })
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Jsont.option Jsont.int)
@@ -1136,14 +1170,15 @@ end
 
 module Cache_rules_origin_max_http_version = struct
   type t = {
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Cache_rules_origin_max_http_version_value.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Cache_rules_origin_max_http_version"
       (fun modified_on value -> { modified_on; value })
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value"
@@ -1177,7 +1212,7 @@ end
 module Polish_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Polish_value.t;
   }
 
@@ -1187,7 +1222,8 @@ module Polish_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Polish_value.jsont ~enc:(fun (r : t) -> r.value)
@@ -1210,7 +1246,7 @@ end
 module Prefetch_preload = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Prefetch_preload_value.t;
   }
 
@@ -1220,7 +1256,8 @@ module Prefetch_preload = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Prefetch_preload_value.jsont
@@ -1244,7 +1281,7 @@ end
 module Pre_render = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Pre_render_value.t;
   }
 
@@ -1254,7 +1291,8 @@ module Pre_render = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Pre_render_value.jsont ~enc:(fun (r : t) ->
@@ -1278,7 +1316,7 @@ end
 module Privacy_pass = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Privacy_pass_value.t;
   }
 
@@ -1288,7 +1326,8 @@ module Privacy_pass = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Privacy_pass_value.jsont ~enc:(fun (r : t) ->
@@ -1323,7 +1362,7 @@ end
 module Proxy_read_timeout = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Proxy_read_timeout_value.t;
   }
 
@@ -1333,7 +1372,8 @@ module Proxy_read_timeout = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Proxy_read_timeout_value.jsont
@@ -1366,7 +1406,7 @@ end
 module Pseudo_ipv4 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Pseudo_ipv4_value.t;
   }
 
@@ -1376,7 +1416,8 @@ module Pseudo_ipv4 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Pseudo_ipv4_value.jsont ~enc:(fun (r : t) ->
@@ -1400,7 +1441,7 @@ end
 module Redirects_for_ai_training = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Redirects_for_ai_training_value.t;
   }
 
@@ -1410,7 +1451,8 @@ module Redirects_for_ai_training = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Redirects_for_ai_training_value.jsont
@@ -1434,7 +1476,7 @@ end
 module Replace_insecure_js = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Replace_insecure_js_value.t;
   }
 
@@ -1444,7 +1486,8 @@ module Replace_insecure_js = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Replace_insecure_js_value.jsont
@@ -1468,7 +1511,7 @@ end
 module Response_buffering_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Response_buffering_value.t;
   }
 
@@ -1478,7 +1521,8 @@ module Response_buffering_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Response_buffering_value.jsont
@@ -1502,7 +1546,7 @@ end
 module Rocket_loader_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Rocket_loader_value.t;
   }
 
@@ -1512,7 +1556,8 @@ module Rocket_loader_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Rocket_loader_value.jsont ~enc:(fun (r : t) ->
@@ -1563,7 +1608,7 @@ end
 module Schemas_automatic_platform_optimization = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Automatic_platform_optimization.t;
   }
 
@@ -1573,7 +1618,8 @@ module Schemas_automatic_platform_optimization = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Automatic_platform_optimization.jsont
@@ -1597,7 +1643,7 @@ end
 module Search_for_agents = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Search_for_agents_value.t;
   }
 
@@ -1607,7 +1653,8 @@ module Search_for_agents = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Search_for_agents_value.jsont
@@ -1672,7 +1719,7 @@ end
 module Security_header = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Security_header_value.t;
   }
 
@@ -1682,7 +1729,8 @@ module Security_header = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Security_header_value.jsont ~enc:(fun (r : t) ->
@@ -1728,7 +1776,7 @@ end
 module Security_level_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Security_level_value.t;
   }
 
@@ -1738,7 +1786,8 @@ module Security_level_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Security_level_value.jsont ~enc:(fun (r : t) ->
@@ -1762,7 +1811,7 @@ end
 module Server_side_exclude = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Server_side_exclude_value.t;
   }
 
@@ -1772,7 +1821,8 @@ module Server_side_exclude = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Server_side_exclude_value.jsont
@@ -1796,7 +1846,7 @@ end
 module Sha1_support = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Sha1_support_value.t;
   }
 
@@ -1806,7 +1856,8 @@ module Sha1_support = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Sha1_support_value.jsont ~enc:(fun (r : t) ->
@@ -1830,7 +1881,7 @@ end
 module Sort_query_string_for_cache_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Sort_query_string_for_cache_value.t;
   }
 
@@ -1840,7 +1891,8 @@ module Sort_query_string_for_cache_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Sort_query_string_for_cache_value.jsont
@@ -1874,7 +1926,7 @@ end
 module Ssl_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Ssl_value.t;
   }
 
@@ -1884,7 +1936,8 @@ module Ssl_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Ssl_value.jsont ~enc:(fun (r : t) -> r.value)
@@ -1920,7 +1973,7 @@ end
 module Tls_1_2_only = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Tls_1_2_only_value.t;
   }
 
@@ -1930,7 +1983,8 @@ module Tls_1_2_only = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Tls_1_2_only_value.jsont ~enc:(fun (r : t) ->
@@ -1962,7 +2016,7 @@ end
 module Tls_1_3 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Tls_1_3_value.t;
   }
 
@@ -1972,7 +2026,8 @@ module Tls_1_3 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Tls_1_3_value.jsont ~enc:(fun (r : t) ->
@@ -1996,7 +2051,7 @@ end
 module Tls_client_auth = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Tls_client_auth_value.t;
   }
 
@@ -2006,7 +2061,8 @@ module Tls_client_auth = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Tls_client_auth_value.jsont ~enc:(fun (r : t) ->
@@ -2019,7 +2075,7 @@ end
 module Transformations = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Image_resizing_value.t;
   }
 
@@ -2029,7 +2085,8 @@ module Transformations = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Image_resizing_value.jsont ~enc:(fun (r : t) ->
@@ -2042,7 +2099,7 @@ end
 module Transformations_allowed_origins = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : string;
   }
 
@@ -2052,7 +2109,8 @@ module Transformations_allowed_origins = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -2076,7 +2134,7 @@ end
 module True_client_ip_header_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : True_client_ip_header_value.t;
   }
 
@@ -2086,7 +2144,8 @@ module True_client_ip_header_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" True_client_ip_header_value.jsont
@@ -2109,7 +2168,7 @@ end
 module Waf_2 = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Waf_value.t;
   }
 
@@ -2119,7 +2178,8 @@ module Waf_2 = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Waf_value.jsont ~enc:(fun (r : t) -> r.value)
@@ -2142,7 +2202,7 @@ end
 module Webmcp_enabled = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Webmcp_enabled_value.t;
   }
 
@@ -2152,7 +2212,8 @@ module Webmcp_enabled = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Webmcp_enabled_value.jsont ~enc:(fun (r : t) ->
@@ -2165,7 +2226,7 @@ end
 module Webmcp_mcp_url = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : string;
   }
 
@@ -2175,7 +2236,8 @@ module Webmcp_mcp_url = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -2188,7 +2250,7 @@ end
 module Webmcp_packs = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : string;
   }
 
@@ -2198,7 +2260,8 @@ module Webmcp_packs = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -2221,7 +2284,7 @@ end
 module Webp = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Webp_value.t;
   }
 
@@ -2231,7 +2294,8 @@ module Webp = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Webp_value.jsont ~enc:(fun (r : t) -> r.value)
@@ -2253,7 +2317,7 @@ end
 module Avif = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Avif_value.t;
   }
 
@@ -2263,7 +2327,8 @@ module Avif = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Avif_value.jsont ~enc:(fun (r : t) -> r.value)
@@ -2286,7 +2351,7 @@ end
 module Websockets = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Websockets_value.t;
   }
 
@@ -2296,7 +2361,8 @@ module Websockets = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Websockets_value.jsont ~enc:(fun (r : t) ->
@@ -2932,7 +2998,7 @@ end
 module China_network_enabled = struct
   type t = {
     editable : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : China_network_enabled_value.t;
   }
 
@@ -2942,7 +3008,8 @@ module China_network_enabled = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" China_network_enabled_value.jsont

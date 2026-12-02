@@ -7,7 +7,7 @@ module Ppu_operator_configuration_result = struct
     default_price_usd_microcents : int64;
     enabled : bool;
     name : string;
-    non_billable_since : string option;
+    non_billable_since : Ptime.t option;
   }
 
   let jsont =
@@ -21,9 +21,10 @@ module Ppu_operator_configuration_result = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "non_billable_since" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.non_billable_since)
+    |> Jsont.Object.mem "non_billable_since"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.non_billable_since)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~default_price_usd_microcents ~enabled ~name ?non_billable_since () =

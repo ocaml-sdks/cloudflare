@@ -103,13 +103,13 @@ module Email_rule : sig
     action : Email_rule_action.t;
     conditions : Email_rule_condition.t list;
         (** Triggered if all conditions match. *)
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     enabled : bool;
     name : string;
     priority : int;
     rule_id : string;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -118,13 +118,13 @@ module Email_rule : sig
   val make :
     action:Email_rule_action.t ->
     conditions:Email_rule_condition.t list ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
     name:string ->
     priority:int ->
     rule_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

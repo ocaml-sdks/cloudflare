@@ -319,8 +319,8 @@ module Logpush_job = struct
     frequency : Frequency.t option;
     id : int option;
     kind : Kind.t option;
-    last_complete : string option;
-    last_error : string option;
+    last_complete : Ptime.t option;
+    last_error : Ptime.t option;
     logpull_options : string option;
     max_upload_bytes : int option;
     max_upload_interval_seconds : int option;
@@ -396,10 +396,12 @@ module Logpush_job = struct
     |> Jsont.Object.mem "kind" (Jsont.option Kind.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.kind)
-    |> Jsont.Object.mem "last_complete" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_complete"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_complete)
-    |> Jsont.Object.mem "last_error" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_error"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_error)
     |> Jsont.Object.mem "logpull_options" (Jsont.option Jsont.string)

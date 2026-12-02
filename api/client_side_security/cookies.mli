@@ -47,15 +47,15 @@ end
 module Cookie : sig
   type t = {
     domain_attribute : string option;  (** Example: [cloudflare.com]. *)
-    expires_attribute : string option;  (** Example: [2021-10-02T09:57:54Z]. *)
-    first_seen_at : string;  (** Example: [2021-08-18T10:51:08Z]. *)
+    expires_attribute : Ptime.t option;  (** Example: [2021-10-02T09:57:54Z]. *)
+    first_seen_at : Ptime.t option;  (** Example: [2021-08-18T10:51:08Z]. *)
     host : string;  (** Example: [blog.cloudflare.com]. *)
     http_only_attribute : bool option;  (** Example: [true]. *)
     id : string;
         (** Identifier
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    last_seen_at : string;  (** Example: [2021-09-02T09:57:54Z]. *)
+    last_seen_at : Ptime.t option;  (** Example: [2021-09-02T09:57:54Z]. *)
     max_age_attribute : int option;  (** Example: [3600]. *)
     name : string;  (** Example: [session_id]. *)
     page_urls : string list option;
@@ -74,12 +74,12 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val make :
     ?domain_attribute:string ->
-    ?expires_attribute:string ->
-    first_seen_at:string ->
+    ?expires_attribute:Ptime.t ->
+    ?first_seen_at:Ptime.t ->
     host:string ->
     ?http_only_attribute:bool ->
     ?id:string ->
-    last_seen_at:string ->
+    ?last_seen_at:Ptime.t ->
     ?max_age_attribute:int ->
     name:string ->
     ?page_urls:string list ->

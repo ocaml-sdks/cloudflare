@@ -77,12 +77,12 @@ end
 module Device_state = struct
   type t = {
     account_id : string;
-    created_at : string;
+    created_at : Ptime.t option;
     installed_extensions : Installed_extension.t list;
-    observed_at : string;
+    observed_at : Ptime.t option;
     physical_device_id : string option;
     registration_id : string;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -109,14 +109,16 @@ module Device_state = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "installed_extensions"
          (Cloudflare_runtime.lenient [] (Jsont.list Installed_extension.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.installed_extensions)
     |> Jsont.Object.mem "observed_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.observed_at)
     |> Jsont.Object.mem "physical_device_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -125,12 +127,13 @@ module Device_state = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.registration_id)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~account_id ~created_at ~installed_extensions ~observed_at
-      ?physical_device_id ~registration_id ~updated_at () =
+  let make ~account_id ?created_at ~installed_extensions ?observed_at
+      ?physical_device_id ~registration_id ?updated_at () =
     {
       account_id;
       created_at;

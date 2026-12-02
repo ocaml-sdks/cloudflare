@@ -11,12 +11,12 @@
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string;
     enable : bool;
     id : string;
     mandatory : bool;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     type_ : string;
   }
@@ -25,12 +25,12 @@ module List_item : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     description:string ->
     enable:bool ->
     id:string ->
     mandatory:bool ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     type_:string ->
     unit ->

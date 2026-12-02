@@ -70,7 +70,7 @@ module Usage_limit = struct
   type t = {
     limit : Usage_limit_limit.t;
     plan : Usage_limit_plan.t;
-    resets_at : string option;
+    resets_at : Ptime.t option;
     sample_rate : float;
     status : Usage_limit_status.t;
   }
@@ -83,8 +83,10 @@ module Usage_limit = struct
         r.limit)
     |> Jsont.Object.mem "plan" Usage_limit_plan.jsont ~enc:(fun (r : t) ->
         r.plan)
-    |> Jsont.Object.mem "resets_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resets_at)
+    |> Jsont.Object.mem "resets_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resets_at)
     |> Jsont.Object.mem "sample_rate"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.sample_rate)

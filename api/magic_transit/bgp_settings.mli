@@ -26,7 +26,7 @@ module Bgp_settings : sig
         (** Route advertisements from Cloudflare to ramps in this account will use this ASN.
 
 Example: [13335]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
     redistribute : Bgp_redistribute_sources.t;
         (** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. *)
   }
@@ -36,7 +36,7 @@ Example: [13335]. *)
 
   val make :
     cloudflare_asn:int ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     redistribute:Bgp_redistribute_sources.t ->
     unit ->
     t

@@ -39,11 +39,11 @@ module Whois : sig
     billing_province : string option;
     billing_referral_url : string option;
     billing_street : string option;
-    created_date : string option;  (** Example: [2009-02-17T22:07:54Z]. *)
+    created_date : Ptime.t option;  (** Example: [2009-02-17T22:07:54Z]. *)
     created_date_raw : string option;  (** Example: [2009-02-17T22:07:54Z]. *)
     dnssec : bool;  (** Example: [true]. *)
     domain : string;  (** Example: [cloudflare.com]. *)
-    expiration_date : string option;  (** Example: [2033-02-17T22:07:54Z]. *)
+    expiration_date : Ptime.t option;  (** Example: [2033-02-17T22:07:54Z]. *)
     expiration_date_raw : string option;
         (** Example: [2033-02-17T22:07:54Z]. *)
     extension : string;  (** Example: [com]. *)
@@ -99,7 +99,7 @@ module Whois : sig
     technical_province : string option;
     technical_referral_url : string option;
     technical_street : string option;
-    updated_date : string option;  (** Example: [2024-01-09T16:45:28Z]. *)
+    updated_date : Ptime.t option;  (** Example: [2024-01-09T16:45:28Z]. *)
     updated_date_raw : string option;  (** Example: [2024-01-09T16:45:28Z]. *)
     whois_server : string option;  (** Example: [whois.cloudflare.com]. *)
   }
@@ -136,11 +136,11 @@ module Whois : sig
     ?billing_province:string ->
     ?billing_referral_url:string ->
     ?billing_street:string ->
-    ?created_date:string ->
+    ?created_date:Ptime.t ->
     ?created_date_raw:string ->
     dnssec:bool ->
     domain:string ->
-    ?expiration_date:string ->
+    ?expiration_date:Ptime.t ->
     ?expiration_date_raw:string ->
     extension:string ->
     found:bool ->
@@ -192,7 +192,7 @@ module Whois : sig
     ?technical_province:string ->
     ?technical_referral_url:string ->
     ?technical_street:string ->
-    ?updated_date:string ->
+    ?updated_date:Ptime.t ->
     ?updated_date_raw:string ->
     ?whois_server:string ->
     unit ->

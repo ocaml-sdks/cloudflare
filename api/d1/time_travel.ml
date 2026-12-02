@@ -54,7 +54,10 @@ let get_bookmark ~account_id ~database_id ?timestamp () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "timestamp" Stdlib.Fun.id timestamp ])
+         [
+           Cloudflare_runtime.Query.opt "timestamp"
+             Openapi_runtime.date_time_to_string timestamp;
+         ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_bookmark_result.jsont))
@@ -75,7 +78,8 @@ let restore ~account_id ~database_id ?bookmark ?timestamp () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "bookmark" Stdlib.Fun.id bookmark;
-           Cloudflare_runtime.Query.opt "timestamp" Stdlib.Fun.id timestamp;
+           Cloudflare_runtime.Query.opt "timestamp"
+             Openapi_runtime.date_time_to_string timestamp;
          ])
     ~response:
       (Cloudflare_runtime.Json

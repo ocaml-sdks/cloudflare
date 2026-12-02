@@ -1141,7 +1141,7 @@ module App_policy_response = struct
     purpose_justification_prompt : string option;
     purpose_justification_required : bool option;
     session_duration : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     decision : Decision.t option;
     exclude : Rule.t list option;
     id : string option;
@@ -1149,7 +1149,7 @@ module App_policy_response = struct
     name : string option;
     policy_resolution_account_id : string option;
     require : Rule.t list option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     account_id : string option;
     precedence : int option;
   }
@@ -1225,7 +1225,8 @@ module App_policy_response = struct
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "decision" (Jsont.option Decision.jsont)
@@ -1253,7 +1254,8 @@ module App_policy_response = struct
          (Jsont.option (Jsont.list Rule.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
@@ -1374,7 +1376,7 @@ module Infra_policy_resp = struct
   type t = {
     connection_rules : Connection_rules_infra.t option;
     mfa_config : Infra_mfa_config.t option;
-    created_at : string option;
+    created_at : Ptime.t option;
     decision : Decision.t option;
     exclude : Rule.t list option;
     id : string option;
@@ -1382,7 +1384,7 @@ module Infra_policy_resp = struct
     name : string option;
     policy_resolution_account_id : string option;
     require : Rule.t list option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -1420,7 +1422,8 @@ module Infra_policy_resp = struct
     |> Jsont.Object.mem "mfa_config" (Jsont.option Infra_mfa_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mfa_config)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "decision" (Jsont.option Decision.jsont)
@@ -1448,7 +1451,8 @@ module Infra_policy_resp = struct
          (Jsont.option (Jsont.list Rule.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

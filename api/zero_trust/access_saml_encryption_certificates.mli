@@ -15,7 +15,7 @@ module Saml_certificate_2 : sig
         (** Indicates whether the certificate can be used for IdP configuration.
 
 Example: [true]. *)
-    not_after : string;
+    not_after : Ptime.t option;
         (** Certificate expiration date
 
 Example: [2027-03-21T12:00:00Z]. *)
@@ -34,7 +34,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val make :
     is_current:bool ->
-    not_after:string ->
+    ?not_after:Ptime.t ->
     public_certificate:string ->
     uid:string ->
     unit ->
@@ -45,7 +45,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Saml_certificate_set_2 : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** When the certificate set was created
 
 Example: [2024-03-21T10:30:00Z]. *)
@@ -57,7 +57,7 @@ Example: [2024-03-21T10:30:00Z]. *)
         (** Unique identifier for the certificate set
 
 Example: [a5bb4b3f-c2d1-4e6a-8f9b-1d3e4f5a6b7c]. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** When the certificate set was last updated
 
 Example: [2024-03-21T10:30:00Z]. *)
@@ -67,11 +67,11 @@ Example: [2024-03-21T10:30:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?current_certificate:Saml_certificate_2.t ->
     ?previous_certificate:Jsont.json ->
     uid:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

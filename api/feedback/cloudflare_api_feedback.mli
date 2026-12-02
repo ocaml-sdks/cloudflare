@@ -399,7 +399,7 @@ Example: [workers deploy]. *)
 Example: [workers]. *)
     rating : int option;  (** An overall rating from 1 to 5. *)
     schema_version : int;  (** Version of this request format. *)
-    sent_at : string option;  (** When the client sent the feedback. *)
+    sent_at : Ptime.t option;  (** When the client sent the feedback. *)
     sentiment : Feedback_submission_sentiment.t option;
         (** The overall sentiment. *)
     submission_id : string;
@@ -426,7 +426,7 @@ Example: [workers]. *)
     ?product:string ->
     ?rating:int ->
     schema_version:int ->
-    ?sent_at:string ->
+    ?sent_at:Ptime.t ->
     ?sentiment:Feedback_submission_sentiment.t ->
     submission_id:string ->
     ?suggestion:string ->

@@ -11,8 +11,8 @@
 (** Abbreviated relay for list responses. *)
 module Relay_list_item : sig
   type t = {
-    created : string;
-    modified : string;
+    created : Ptime.t option;
+    modified : Ptime.t option;
     name : string;
     uid : string;  (** Example: [a1b2c3d4e5f67890a1b2c3d4e5f67890]. *)
   }
@@ -21,7 +21,12 @@ module Relay_list_item : sig
   (** JSON codec. *)
 
   val make :
-    created:string -> modified:string -> name:string -> uid:string -> unit -> t
+    ?created:Ptime.t ->
+    ?modified:Ptime.t ->
+    name:string ->
+    uid:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -104,8 +109,9 @@ end
 (** Type of the [cloudflare_tokens] member of {!Issuer.t}. *)
 module Cloudflare_jwt_token : sig
   type t = {
-    created : string;
-    expires : string;  (** Mandatory; no more than 1 year after [created]. *)
+    created : Ptime.t option;
+    expires : Ptime.t option;
+        (** Mandatory; no more than 1 year after [created]. *)
     jti : string;
         (** Token identity and registry key (32 hex chars).
 
@@ -130,8 +136,8 @@ Example: [eyJhbGciOiJFZDI1NTE5...]. *)
   (** JSON codec. *)
 
   val make :
-    created:string ->
-    expires:string ->
+    ?created:Ptime.t ->
+    ?expires:Ptime.t ->
     jti:string ->
     ?label:string ->
     operations:Cloudflare_jwt_token_operations_item.t list ->
@@ -173,10 +179,10 @@ module Relay_create_response : sig
   type t = {
     config : Relay_config.t;
         (** Relay configuration. All sub-objects use whole-object replacement when present; omitted sub-objects preserve the existing value. *)
-    created : string;
+    created : Ptime.t option;
     issuers : Issuer.t list;
         (** Token collection (discriminated union on [type]). On create this holds the auto-created default pair, each including its one-time secret. *)
-    modified : string;
+    modified : Ptime.t option;
     name : string;  (** Example: [Production Live Stream]. *)
     uid : string;
         (** Server-generated unique identifier (32 hex chars).
@@ -189,9 +195,9 @@ Example: [a1b2c3d4e5f67890a1b2c3d4e5f67890]. *)
 
   val make :
     config:Relay_config.t ->
-    created:string ->
+    ?created:Ptime.t ->
     issuers:Issuer.t list ->
-    modified:string ->
+    ?modified:Ptime.t ->
     name:string ->
     uid:string ->
     unit ->
@@ -204,8 +210,8 @@ module Relay : sig
   type t = {
     config : Relay_config.t;
         (** Relay configuration. All sub-objects use whole-object replacement when present; omitted sub-objects preserve the existing value. *)
-    created : string;
-    modified : string;
+    created : Ptime.t option;
+    modified : Ptime.t option;
     name : string;  (** Example: [Production Live Stream]. *)
     status : string option;
         [@ocaml.doc "\"connected\" when active, omitted otherwise."]
@@ -217,8 +223,8 @@ module Relay : sig
 
   val make :
     config:Relay_config.t ->
-    created:string ->
-    modified:string ->
+    ?created:Ptime.t ->
+    ?modified:Ptime.t ->
     name:string ->
     ?status:string ->
     uid:string ->
@@ -248,8 +254,8 @@ end
 
 val list :
   account_id:string ->
-  ?created_before:string ->
-  ?created_after:string ->
+  ?created_before:Ptime.t ->
+  ?created_after:Ptime.t ->
   ?per_page:int ->
   ?asc:bool ->
   unit ->

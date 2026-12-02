@@ -864,7 +864,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Groups_2 : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     exclude : Rule.t list option;
         (** Rules evaluated with a NOT logical operator. To match a policy, a user cannot meet any of the Exclude rules. *)
     id : string option;
@@ -881,21 +881,21 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 Example: [Allow devs]. *)
     require : Rule.t list option;
         (** Rules evaluated with an AND logical operator. To match a policy, a user must meet all of the Require rules. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?exclude:Rule.t list ->
     ?id:string ->
     ?include_:Rule.t list ->
     ?is_default:Rule.t list ->
     ?name:string ->
     ?require:Rule.t list ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

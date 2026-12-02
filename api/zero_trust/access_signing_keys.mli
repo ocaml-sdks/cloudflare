@@ -19,7 +19,7 @@ Example: [1]. *)
         (** The number of days between key rotations.
 
 Example: [30]. *)
-    last_key_rotation_at : string option;
+    last_key_rotation_at : Ptime.t option;
         (** The timestamp of the previous key rotation.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -31,7 +31,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val make :
     ?days_until_next_rotation:float ->
     ?key_rotation_interval_days:float ->
-    ?last_key_rotation_at:string ->
+    ?last_key_rotation_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

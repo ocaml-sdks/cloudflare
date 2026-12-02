@@ -27,7 +27,7 @@ module Notification_outcome = struct
     duration_ms : int64;
     registration_id : string;
     status : Notification_outcome_status.t;
-    timestamp : string;
+    timestamp : Ptime.t option;
   }
 
   let jsont =
@@ -42,11 +42,13 @@ module Notification_outcome = struct
          ~enc:(fun (r : t) -> r.registration_id)
     |> Jsont.Object.mem "status" Notification_outcome_status.jsont
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~duration_ms ~registration_id ~status ~timestamp () =
+  let make ~duration_ms ~registration_id ~status ?timestamp () =
     { duration_ms; registration_id; status; timestamp }
 end
 

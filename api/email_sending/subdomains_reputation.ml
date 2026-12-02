@@ -29,8 +29,8 @@ let get_complaints ~zone_id ~subdomain_id ~start_at ~end_at () =
     ~query:
       (Stdlib.List.concat
          [
-           [ ("start_at", Stdlib.Fun.id start_at) ];
-           [ ("end_at", Stdlib.Fun.id end_at) ];
+           [ ("start_at", Openapi_runtime.date_time_to_string start_at) ];
+           [ ("end_at", Openapi_runtime.date_time_to_string end_at) ];
          ])
     ~response:
       (Cloudflare_runtime.Json

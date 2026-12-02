@@ -18,7 +18,7 @@ module Permission_group_meta = struct
     deprecated : string option;
     description : string option;
     editable : string option;
-    eol_at : string option;
+    eol_at : Ptime.t option;
     label : string option;
     scopes : string option;
     visibility : string option;
@@ -58,7 +58,8 @@ module Permission_group_meta = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "eol_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "eol_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.eol_at)
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
@@ -213,9 +214,9 @@ end
 
 module User_group = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     policies : User_group_policies_item.t list option;
   }
@@ -225,12 +226,14 @@ module User_group = struct
       (fun created_on id modified_on name policies ->
         { created_on; id; modified_on; name; policies })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -240,8 +243,7 @@ module User_group = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_on = "") ?(id = "") ?(modified_on = "") ?(name = "")
-      ?policies () =
+  let make ?created_on ?(id = "") ?modified_on ?(name = "") ?policies () =
     { created_on; id; modified_on; name; policies }
 end
 

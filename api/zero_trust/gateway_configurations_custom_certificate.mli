@@ -23,7 +23,7 @@ Example: [true]. *)
         (** Specify the UUID of the certificate (ID from MTLS certificate store).
 
 Example: [d1b364c5-1311-466e-a194-f0e943e0799f]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -33,7 +33,7 @@ Example: [d1b364c5-1311-466e-a194-f0e943e0799f]. *)
     ?binding_status:string ->
     ?enabled:bool ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

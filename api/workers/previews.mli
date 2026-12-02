@@ -160,8 +160,8 @@ end
 (** An item of the response of {!val-list}. *)
 module Preview : sig
   type t = {
-    created_on : string;  (** When the Preview was created. *)
-    deployed_on : string option;
+    created_on : Ptime.t option;  (** When the Preview was created. *)
+    deployed_on : Ptime.t option;
         (** When the Preview's most recent deployment was created. [null] if the Preview has never been deployed. *)
     id : string;
         (** Immutable ID of the Preview.
@@ -184,7 +184,8 @@ Example: [feature-my-branch]. *)
            Example: [[\"my-team\",\"my-preview\"]]."]
     tail_consumers : Preview_tail_consumers_item.t list;
         (** Other Workers that should consume logs from the Preview. *)
-    updated_on : string;  (** When the Preview was most recently updated. *)
+    updated_on : Ptime.t option;
+        (** When the Preview was most recently updated. *)
     urls : string list;  (** Routable URLs for the Preview. *)
   }
 
@@ -192,8 +193,8 @@ Example: [feature-my-branch]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
-    ?deployed_on:string ->
+    ?created_on:Ptime.t ->
+    ?deployed_on:Ptime.t ->
     ?id:string ->
     logpush:bool ->
     name:string ->
@@ -201,7 +202,7 @@ Example: [feature-my-branch]. *)
     ?slug:string ->
     tags:string list ->
     tail_consumers:Preview_tail_consumers_item.t list ->
-    ?updated_on:string ->
+    ?updated_on:Ptime.t ->
     ?urls:string list ->
     unit ->
     t
@@ -248,8 +249,8 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    created_on : string;  (** When the Preview was created. *)
-    deployed_on : string option;
+    created_on : Ptime.t option;  (** When the Preview was created. *)
+    deployed_on : Ptime.t option;
         (** When the Preview's most recent deployment was created. [null] if the Preview has never been deployed. *)
     id : string;
         (** Immutable ID of the Preview.
@@ -272,7 +273,8 @@ Example: [feature-my-branch]. *)
            Example: [[\"my-team\",\"my-preview\"]]."]
     tail_consumers : Preview_tail_consumers_item.t list;
         (** Other Workers that should consume logs from the Preview. *)
-    updated_on : string;  (** When the Preview was most recently updated. *)
+    updated_on : Ptime.t option;
+        (** When the Preview was most recently updated. *)
     urls : string list;  (** Routable URLs for the Preview. *)
   }
 
@@ -280,8 +282,8 @@ Example: [feature-my-branch]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
-    ?deployed_on:string ->
+    ?created_on:Ptime.t ->
+    ?deployed_on:Ptime.t ->
     ?id:string ->
     logpush:bool ->
     name:string ->
@@ -289,7 +291,7 @@ Example: [feature-my-branch]. *)
     ?slug:string ->
     tags:string list ->
     tail_consumers:Preview_tail_consumers_item.t list ->
-    ?updated_on:string ->
+    ?updated_on:Ptime.t ->
     ?urls:string list ->
     unit ->
     t
@@ -302,8 +304,8 @@ module Update_body = Create_body
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
   type t = {
-    created_on : string;  (** When the Preview was created. *)
-    deployed_on : string option;
+    created_on : Ptime.t option;  (** When the Preview was created. *)
+    deployed_on : Ptime.t option;
         (** When the Preview's most recent deployment was created. [null] if the Preview has never been deployed. *)
     id : string;
         (** Immutable ID of the Preview.
@@ -326,7 +328,8 @@ Example: [feature-my-branch]. *)
            Example: [[\"my-team\",\"my-preview\"]]."]
     tail_consumers : Preview_tail_consumers_item.t list;
         (** Other Workers that should consume logs from the Preview. *)
-    updated_on : string;  (** When the Preview was most recently updated. *)
+    updated_on : Ptime.t option;
+        (** When the Preview was most recently updated. *)
     urls : string list;  (** Routable URLs for the Preview. *)
   }
 
@@ -334,8 +337,8 @@ Example: [feature-my-branch]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
-    ?deployed_on:string ->
+    ?created_on:Ptime.t ->
+    ?deployed_on:Ptime.t ->
     ?id:string ->
     logpush:bool ->
     name:string ->
@@ -343,7 +346,7 @@ Example: [feature-my-branch]. *)
     ?slug:string ->
     tags:string list ->
     tail_consumers:Preview_tail_consumers_item.t list ->
-    ?updated_on:string ->
+    ?updated_on:Ptime.t ->
     ?urls:string list ->
     unit ->
     t

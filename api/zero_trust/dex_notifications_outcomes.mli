@@ -35,7 +35,7 @@ module Notification_outcome : sig
         (** Registration ID of the device that produced the outcome. *)
     status : Notification_outcome_status.t;
         (** Observed notification delivery status. *)
-    timestamp : string;
+    timestamp : Ptime.t option;
         (** Time when the outcome was observed.
 
 Example: [2023-10-11T00:00:00Z]. *)
@@ -48,7 +48,7 @@ Example: [2023-10-11T00:00:00Z]. *)
     duration_ms:int64 ->
     registration_id:string ->
     status:Notification_outcome_status.t ->
-    timestamp:string ->
+    ?timestamp:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

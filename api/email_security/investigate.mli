@@ -46,7 +46,7 @@ end
 (** Type of the [action_log] member of {!Message_details.t}. *)
 module Action_log_entry : sig
   type t = {
-    completed_at : string;  (** Timestamp when action completed. *)
+    completed_at : Ptime.t option;  (** Timestamp when action completed. *)
     completed_timestamp : string option;
         (** Deprecated, use [completed_at] instead. End of life: November 1, 2026.
 
@@ -61,7 +61,7 @@ module Action_log_entry : sig
   (** JSON codec. *)
 
   val make :
-    ?completed_at:string ->
+    ?completed_at:Ptime.t ->
     ?completed_timestamp:string ->
     operation:Action_log_entry_operation.t ->
     ?properties:Action_log_entry_properties.t ->
@@ -370,8 +370,8 @@ Example: [4Njp3P0STMz2c02Q]. *)
     properties : Message_details_properties.t;
         (** Message processing properties. *)
     replyto : string option;
-    scanned_at : string option;  (** When the message was scanned (UTC). *)
-    sent_at : string option;  (** When the message was sent (UTC). *)
+    scanned_at : Ptime.t option;  (** When the message was scanned (UTC). *)
+    sent_at : Ptime.t option;  (** When the message was sent (UTC). *)
     sent_date : string option;
     smtp_helo_server_ip : string option;
     smtp_previous_hop_ip : string option;
@@ -415,8 +415,8 @@ Example: [4Njp3P0STMz2c02Q]. *)
     ?postfix_id_outbound:string ->
     properties:Message_details_properties.t ->
     ?replyto:string ->
-    ?scanned_at:string ->
-    ?sent_at:string ->
+    ?scanned_at:Ptime.t ->
+    ?sent_at:Ptime.t ->
     ?sent_date:string ->
     ?smtp_helo_server_ip:string ->
     ?smtp_previous_hop_ip:string ->
@@ -525,9 +525,9 @@ end
 (** An item of the response of {!val-move}. *)
 module Move_response_item : sig
   type t = {
-    completed_at : string option;
+    completed_at : Ptime.t option;
         (** When the move operation completed (UTC). *)
-    completed_timestamp : string option;
+    completed_timestamp : Ptime.t option;
         (** Deprecated, use [completed_at] instead. End of life: November 1, 2026.
 
 {b Deprecated.} *)
@@ -547,8 +547,8 @@ module Move_response_item : sig
   (** JSON codec. *)
 
   val make :
-    ?completed_at:string ->
-    ?completed_timestamp:string ->
+    ?completed_at:Ptime.t ->
+    ?completed_timestamp:Ptime.t ->
     ?destination:string ->
     ?item_count:int ->
     ?message_id:string ->
@@ -612,8 +612,8 @@ end
 
 val list :
   account_id:string ->
-  ?start:string ->
-  ?end_:string ->
+  ?start:Ptime.t ->
+  ?end_:Ptime.t ->
   ?query:string ->
   ?detections_only:bool ->
   ?final_disposition:List_final_disposition.t ->

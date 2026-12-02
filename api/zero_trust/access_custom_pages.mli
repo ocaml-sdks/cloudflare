@@ -51,14 +51,14 @@ module Custom_page_without_html : sig
         (** Number of apps the custom page is assigned to. *)
     contract_version : int option;
         (** Contract version of the page's Liquid template. Present (>= 1) marks a sanitized template; absent or 0 marks a legacy page served verbatim. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     name : string;  (** Custom page name. *)
     type_ : Type_2.t;  (** Custom page type. *)
     uid : string option;
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     warnings : Template_violation.t list option;
         (** Advisory validation findings returned when creating or updating a template. Omitted when empty. *)
   }
@@ -69,11 +69,11 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   val make :
     ?app_count:int ->
     ?contract_version:int ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     name:string ->
     type_:Type_2.t ->
     ?uid:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?warnings:Template_violation.t list ->
     unit ->
     t
@@ -87,7 +87,7 @@ module Custom_page : sig
         (** Number of apps the custom page is assigned to. *)
     contract_version : int option;
         (** Contract version of the page's Liquid template. Present (>= 1) marks a sanitized template; absent or 0 marks a legacy page served verbatim. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     custom_html : string;
         (** Custom page HTML.
 
@@ -98,7 +98,7 @@ Example: [<html><body><h1>Access Denied</h1></body></html>]. *)
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -107,12 +107,12 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   val make :
     ?app_count:int ->
     ?contract_version:int ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     custom_html:string ->
     name:string ->
     type_:Type_2.t ->
     ?uid:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

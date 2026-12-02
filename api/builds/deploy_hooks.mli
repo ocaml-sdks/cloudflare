@@ -10,12 +10,12 @@
 
 (** Type of the [latest_build] member of {!Detailed_deploy_hook_response.t}. *)
 module Detailed_deploy_hook_response_latest_build : sig
-  type t = { created_on : string option }
+  type t = { created_on : Ptime.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?created_on:string -> unit -> t
+  val make : ?created_on:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -25,7 +25,7 @@ module Detailed_deploy_hook_response : sig
     branch : string option;  (** Git branch name.
 
 Example: [main]. *)
-    created_on : string option;
+    created_on : Ptime.t option;
     deploy_hook_name : string option;
         (** Deploy hook name (1-58 characters).
 
@@ -36,7 +36,7 @@ Example: [Production Deploy Hook]. *)
 
 Example: [0123456789abcdef0123456789abcdef]. *)
     latest_build : Detailed_deploy_hook_response_latest_build.t option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -44,12 +44,12 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val make :
     ?branch:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?deploy_hook_name:string ->
     ?deploy_hook_uuid:string ->
     ?external_script_id:string ->
     ?latest_build:Detailed_deploy_hook_response_latest_build.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -80,7 +80,7 @@ module Deploy_hook_response : sig
     branch : string option;  (** Git branch name.
 
 Example: [main]. *)
-    created_on : string option;
+    created_on : Ptime.t option;
     deploy_hook_name : string option;
         (** Deploy hook name (1-58 characters).
 
@@ -90,7 +90,7 @@ Example: [Production Deploy Hook]. *)
         (** System-generated tag of the Worker. This is not the Worker name.
 
 Example: [0123456789abcdef0123456789abcdef]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -98,11 +98,11 @@ Example: [0123456789abcdef0123456789abcdef]. *)
 
   val make :
     ?branch:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?deploy_hook_name:string ->
     ?deploy_hook_uuid:string ->
     ?external_script_id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -135,7 +135,7 @@ module Trigger_deploy_hook_response : sig
 
 Example: [false]. *)
     build_uuid : string option;  (** Build UUID. *)
-    created_on : string option;
+    created_on : Ptime.t option;
     status : Build_status.t option;  (** Example: [running]. *)
   }
 
@@ -145,7 +145,7 @@ Example: [false]. *)
   val make :
     ?already_exists:bool ->
     ?build_uuid:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?status:Build_status.t ->
     unit ->
     t

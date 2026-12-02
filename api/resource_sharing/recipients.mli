@@ -80,7 +80,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 {- [associated] — Shared resources have been successfully applied to the recipient account.}
 {- [disassociating] — The recipient was removed (via DELETE or PUT replacement); the workflow is removing shared resources from the recipient account.}
 {- [disassociated] — Shared resources have been removed from the recipient account. The recipient record remains in the database.}} *)
-    created : string;
+    created : Ptime.t option;
         (** When the object was created.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -88,7 +88,7 @@ Example: [2023-09-21T18:56:32.624632Z]. *)
         (** Share Recipient identifier tag.
 
 Example: [3fd85f74b32742f1bff64a85009dda07]. *)
-    modified : string;
+    modified : Ptime.t option;
         (** When the object was last modified.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -101,9 +101,9 @@ Example: [2023-09-21T18:56:32.624632Z]. *)
   val make :
     account_id:string ->
     association_status:Recipient_association_status.t ->
-    created:string ->
+    ?created:Ptime.t ->
     id:string ->
-    modified:string ->
+    ?modified:Ptime.t ->
     ?resources:Share_recipient_resource_object.t list ->
     unit ->
     t

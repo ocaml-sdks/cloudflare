@@ -11,7 +11,7 @@
 (** Type of the [traffic_stats] member of {!Traffic_stats.t}. *)
 module Traffic_stats_traffic_stats : sig
   type t = {
-    last_updated : string;
+    last_updated : Ptime.t option;
     period_seconds : int;
         (** The period in seconds these statistics were computed over
 
@@ -26,7 +26,7 @@ Example: [1987.06]. *)
   (** JSON codec. *)
 
   val make :
-    last_updated:string -> ?period_seconds:int -> ?requests:float -> unit -> t
+    ?last_updated:Ptime.t -> ?period_seconds:int -> ?requests:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -112,7 +112,7 @@ module Discovery_operation : sig
   type t = {
     features : Traffic_stats.t option;
     id : string;
-    last_updated : string;
+    last_updated : Ptime.t option;
     origin : Api_discovery_origin.t list;
         (** API discovery engine(s) that discovered this operation *)
     state : Api_discovery_state.t;
@@ -141,7 +141,7 @@ Example: [GET]. *)
   val make :
     ?features:Traffic_stats.t ->
     id:string ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     origin:Api_discovery_origin.t list ->
     state:Api_discovery_state.t ->
     endpoint:string ->

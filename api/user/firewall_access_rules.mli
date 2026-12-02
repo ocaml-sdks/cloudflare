@@ -137,7 +137,7 @@ module Rule : sig
            Example: \
            [[\"whitelist\",\"block\",\"challenge\",\"js_challenge\",\"managed_challenge\"]]."]
     configuration : Configuration.t;  (** The rule configuration. *)
-    created_on : string option;
+    created_on : Ptime.t option;
         (** The timestamp of when the rule was created.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -149,7 +149,7 @@ Example: [92f17202ed8bd63d69a66b86a49a8f6b]. *)
         (** The action to apply to a matched request.
 
 Example: [challenge]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** The timestamp of when the rule was last modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -165,10 +165,10 @@ Example: [This rule is enabled because of an event that occurred on date X.]. *)
   val make :
     ?allowed_modes:Schemas_mode.t list ->
     configuration:Configuration.t ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?id:string ->
     mode:Schemas_mode.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?notes:string ->
     unit ->
     t

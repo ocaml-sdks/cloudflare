@@ -9,7 +9,7 @@ module Access_requests = struct
     app_domain : string option;
     app_uid : string option;
     connection : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     ip_address : string option;
     ray_id : string option;
     user_email : string option;
@@ -54,7 +54,8 @@ module Access_requests = struct
     |> Jsont.Object.mem "connection" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.connection)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "ip_address" (Jsont.option Jsont.string)
@@ -139,8 +140,10 @@ let list ~account_id ?limit ?direction ?since ?until ?page ?per_page ?email
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "email" Stdlib.Fun.id email;

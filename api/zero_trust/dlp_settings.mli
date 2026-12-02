@@ -46,7 +46,7 @@ module Payload_log_setting : sig
 {- [default]: DLP uses its default masking behavior.}} *)
     public_key : string option;
         (** Base64-encoded public key for encrypting payload logs. Null when payload logging is disabled. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -55,7 +55,7 @@ module Payload_log_setting : sig
   val make :
     ?masking_level:Payload_log_masking_level.t ->
     ?public_key:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

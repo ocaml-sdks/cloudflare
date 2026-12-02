@@ -60,7 +60,7 @@ end
 (** An item of the response of {!val-list}. *)
 module K2_stream : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     endpoint : string;
         (** Indicates the base HTTP endpoint for producing and consuming records.
 
@@ -71,7 +71,7 @@ Example: [https://053e105f4ecef8ad9ca31a8372d0c353.k2.cloudflarestorage.com]. *)
         (** Specifies the public ID of the K2 stream.
 
 Example: [053e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
         (** Indicates the name of the K2 stream.
 
@@ -88,11 +88,11 @@ Example: [604800]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     endpoint:string ->
     http:K2_stream_http_input.t ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     retention_seconds:int ->
     worker_binding:K2_stream_worker_binding_input.t ->

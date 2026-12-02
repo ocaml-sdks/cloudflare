@@ -105,10 +105,10 @@ module Mesh_configuration_response = struct
   type t = {
     config : Mesh_configuration_response_config.t option;
     configuration_version : int;
-    created_at : string;
+    created_at : Ptime.t option;
     ha_mode : Mesh_ha_mode.t;
     tunnel_id : string;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -131,19 +131,21 @@ module Mesh_configuration_response = struct
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.configuration_version)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "ha_mode" Mesh_ha_mode.jsont ~enc:(fun (r : t) ->
         r.ha_mode)
     |> Jsont.Object.mem "tunnel_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?config ~configuration_version ?(created_at = "") ~ha_mode
-      ?(tunnel_id = "") ?updated_at () =
+  let make ?config ~configuration_version ?created_at ~ha_mode ?(tunnel_id = "")
+      ?updated_at () =
     {
       config;
       configuration_version;

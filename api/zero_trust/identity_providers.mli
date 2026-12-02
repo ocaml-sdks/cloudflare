@@ -82,7 +82,7 @@ module Saml_certificate : sig
         (** Indicates whether this is the currently active certificate
 
 Example: [true]. *)
-    not_after : string;
+    not_after : Ptime.t;
         (** Certificate expiration date. Certificates are automatically rotated 30 days before expiration.
 
 Example: [2027-05-07T19:11:00Z]. *)
@@ -99,7 +99,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 
   val make :
     is_current:bool ->
-    not_after:string ->
+    not_after:Ptime.t ->
     public_certificate:string ->
     uid:string ->
     unit ->
@@ -110,7 +110,7 @@ end
 (** A SAML encryption certificate set containing current and optionally previous certificates for encryption key rotation. *)
 module Saml_certificate_set : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t;
         (** Timestamp when the certificate set was created
 
 Example: [2026-05-07T19:16:19.821162Z]. *)
@@ -124,7 +124,7 @@ Example: [2026-05-07T19:16:19.821162Z]. *)
         (** Unique identifier for the certificate set
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    updated_at : string;
+    updated_at : Ptime.t;
         (** Timestamp when the certificate set was last updated (e.g., during rotation)
 
 Example: [2026-05-07T19:16:19.821162Z]. *)
@@ -134,11 +134,11 @@ Example: [2026-05-07T19:16:19.821162Z]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    created_at:Ptime.t ->
     ?current_certificate:Saml_certificate.t ->
     ?previous_certificate:Jsont.json option ->
     uid:string ->
-    updated_at:string ->
+    updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

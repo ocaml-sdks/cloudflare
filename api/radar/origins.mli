@@ -136,14 +136,14 @@ module Summary_result_meta_confidence_info_annotations_item : sig
       Summary_result_meta_confidence_info_annotations_item_data_source.t;
         (** Data source for annotations. *)
     description : string;  (** Example: [Cable cut in Tonga]. *)
-    end_date : string;
+    end_date : Ptime.t option;
     event_type :
       Summary_result_meta_confidence_info_annotations_item_event_type.t;
         (** Event type for annotations. *)
     is_instantaneous : bool;
         (** Whether event is a single point in time or a time range. *)
     linked_url : string;
-    start_date : string;
+    start_date : Ptime.t option;
     tags : string list option;
   }
 
@@ -154,11 +154,11 @@ module Summary_result_meta_confidence_info_annotations_item : sig
     data_source:
       Summary_result_meta_confidence_info_annotations_item_data_source.t ->
     description:string ->
-    end_date:string ->
+    ?end_date:Ptime.t ->
     event_type:Summary_result_meta_confidence_info_annotations_item_event_type.t ->
     is_instantaneous:bool ->
     linked_url:string ->
-    start_date:string ->
+    ?start_date:Ptime.t ->
     ?tags:string list ->
     unit ->
     t
@@ -187,11 +187,11 @@ end
 (** Type of the [dateRange] member of {!Summary_result_meta.t}. *)
 module Summary_result_meta_date_range_item : sig
   type t = {
-    end_time : string;
+    end_time : Ptime.t option;
         (** Adjusted end of date range.
 
 Example: [2022-09-17T10:22:57.555Z]. *)
-    start_time : string;
+    start_time : Ptime.t option;
         (** Adjusted start of date range.
 
 Example: [2022-09-16T10:22:57.555Z]. *)
@@ -200,7 +200,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : end_time:string -> start_time:string -> unit -> t
+  val make : ?end_time:Ptime.t -> ?start_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -246,7 +246,7 @@ module Summary_result_meta : sig
   type t = {
     confidence_info : Summary_result_meta_confidence_info.t;
     date_range : Summary_result_meta_date_range_item.t list;
-    last_updated : string;  (** Timestamp of the last dataset update. *)
+    last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
     normalization : Summary_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
     units : Summary_result_meta_units_item.t list;
@@ -259,7 +259,7 @@ module Summary_result_meta : sig
   val make :
     confidence_info:Summary_result_meta_confidence_info.t ->
     date_range:Summary_result_meta_date_range_item.t list ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     normalization:Summary_result_meta_normalization.t ->
     units:Summary_result_meta_units_item.t list ->
     unit ->
@@ -374,7 +374,7 @@ module Timeseries_result_meta : sig
         (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. *)
     confidence_info : Summary_result_meta_confidence_info.t;
     date_range : Summary_result_meta_date_range_item.t list;
-    last_updated : string;  (** Timestamp of the last dataset update. *)
+    last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
     normalization : Summary_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
     units : Summary_result_meta_units_item.t list;
@@ -388,7 +388,7 @@ module Timeseries_result_meta : sig
     agg_interval:Timeseries_result_meta_agg_interval.t ->
     confidence_info:Summary_result_meta_confidence_info.t ->
     date_range:Summary_result_meta_date_range_item.t list ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     normalization:Summary_result_meta_normalization.t ->
     units:Summary_result_meta_units_item.t list ->
     unit ->
@@ -449,12 +449,12 @@ end
 
 (** Type of the [serie_0] member of {!Timeseries_groups_result.t}. *)
 module Timeseries_groups_result_serie_0 : sig
-  type t = { timestamps : string list }
+  type t = { timestamps : Ptime.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : timestamps:string list -> unit -> t
+  val make : timestamps:Ptime.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -576,8 +576,8 @@ val summary :
   dimension:Summary_dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?limit_per_group:int ->
   ?origin:Summary_origin_item.t list ->
   metric:Summary_metric.t ->
@@ -643,8 +643,8 @@ val timeseries :
   ?agg_interval:Timeseries_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   origin:Summary_origin_item.t list ->
   metric:Timeseries_metric.t ->
   ?region:string list ->
@@ -684,8 +684,8 @@ val timeseries_groups :
   ?agg_interval:Timeseries_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?limit_per_group:int ->
   ?origin:Summary_origin_item.t list ->
   metric:Summary_metric.t ->

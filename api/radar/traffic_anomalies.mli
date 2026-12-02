@@ -60,7 +60,7 @@ end
 module List_result_traffic_anomalies_item : sig
   type t = {
     asn_details : List_result_traffic_anomalies_item_asn_details.t option;
-    end_date : string option;
+    end_date : Ptime.t option;
     location_details :
       List_result_traffic_anomalies_item_asn_details_location.t option;
     origin_details : List_result_traffic_anomalies_item_origin_details.t option;
@@ -68,7 +68,7 @@ module List_result_traffic_anomalies_item : sig
         (** ID of the published outage this anomaly was confirmed as, if any.
 
 Example: [1234]. *)
-    start_date : string;  (** Example: [2023-08-02T23:15:00Z]. *)
+    start_date : Ptime.t option;  (** Example: [2023-08-02T23:15:00Z]. *)
     status : string;
         (** Verification status: UNVERIFIED (automatically detected, not yet validated by Radar), TP (verified by Radar) or VERIFIED (verified by Radar and a third-party source).
 
@@ -83,11 +83,11 @@ Example: [UNVERIFIED]. *)
 
   val make :
     ?asn_details:List_result_traffic_anomalies_item_asn_details.t ->
-    ?end_date:string ->
+    ?end_date:Ptime.t ->
     ?location_details:List_result_traffic_anomalies_item_asn_details_location.t ->
     ?origin_details:List_result_traffic_anomalies_item_origin_details.t ->
     ?outage_id:string ->
-    start_date:string ->
+    ?start_date:Ptime.t ->
     status:string ->
     type_:string ->
     uuid:string ->
@@ -205,7 +205,7 @@ end
 module Get_result_traffic_anomaly : sig
   type t = {
     asn_details : List_result_traffic_anomalies_item_asn_details.t option;
-    end_date : string option;
+    end_date : Ptime.t option;
     location_details :
       List_result_traffic_anomalies_item_asn_details_location.t option;
     origin_details : List_result_traffic_anomalies_item_origin_details.t option;
@@ -213,7 +213,7 @@ module Get_result_traffic_anomaly : sig
         (** ID of the published outage this anomaly was confirmed as, if any.
 
 Example: [1234]. *)
-    start_date : string;  (** Example: [2023-08-02T23:15:00Z]. *)
+    start_date : Ptime.t option;  (** Example: [2023-08-02T23:15:00Z]. *)
     status : string;
         (** Verification status: UNVERIFIED (automatically detected, not yet validated by Radar), TP (verified by Radar) or VERIFIED (verified by Radar and a third-party source).
 
@@ -228,11 +228,11 @@ Example: [UNVERIFIED]. *)
 
   val make :
     ?asn_details:List_result_traffic_anomalies_item_asn_details.t ->
-    ?end_date:string ->
+    ?end_date:Ptime.t ->
     ?location_details:List_result_traffic_anomalies_item_asn_details_location.t ->
     ?origin_details:List_result_traffic_anomalies_item_origin_details.t ->
     ?outage_id:string ->
-    start_date:string ->
+    ?start_date:Ptime.t ->
     status:string ->
     type_:string ->
     uuid:string ->
@@ -261,8 +261,8 @@ val list :
   ?limit:int ->
   ?offset:int ->
   ?date_range:string ->
-  ?date_start:string ->
-  ?date_end:string ->
+  ?date_start:Ptime.t ->
+  ?date_end:Ptime.t ->
   ?status:List_status.t ->
   ?type_:List_type_item.t list ->
   ?data_source:List_data_source.t ->

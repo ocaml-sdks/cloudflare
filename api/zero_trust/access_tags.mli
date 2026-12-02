@@ -15,11 +15,11 @@ module Tag : sig
         (** The number of applications that have this tag
 
 Example: [1]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     name : string;  (** The name of the tag
 
 Example: [engineers]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -27,9 +27,9 @@ Example: [engineers]. *)
 
   val make :
     ?app_count:int ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     name:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -53,18 +53,18 @@ end
 (** A tag *)
 module Tag_without_app_count : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     name : string;  (** The name of the tag
 
 Example: [engineers]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string -> name:string -> ?updated_at:string -> unit -> t
+    ?created_at:Ptime.t -> name:string -> ?updated_at:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

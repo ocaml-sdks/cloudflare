@@ -238,8 +238,8 @@ module Get_result_certificate_authority = struct
       List_result_certificate_authorities_item_revocation_status.t;
     sha256_fingerprint : string;
     subject_key_identifier : string;
-    valid_from : string;
-    valid_to : string;
+    valid_from : Ptime.date option;
+    valid_to : Ptime.date option;
   }
 
   let jsont =
@@ -331,17 +331,21 @@ module Get_result_certificate_authority = struct
     |> Jsont.Object.mem "subjectKeyIdentifier"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.subject_key_identifier)
-    |> Jsont.Object.mem "validFrom" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.valid_from)
-    |> Jsont.Object.mem "validTo" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.valid_to)
+    |> Jsont.Object.mem "validFrom"
+         (Cloudflare_runtime.optional Openapi_runtime.date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.valid_from)
+    |> Jsont.Object.mem "validTo"
+         (Cloudflare_runtime.optional Openapi_runtime.date)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.valid_to)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~apple_status ~authority_key_identifier ~certificate_record_type
       ~chrome_status ~country ~country_name ~microsoft_status ~mozilla_status
       ~name ~owner ~parent_name ~parent_sha256_fingerprint ~related
-      ~revocation_status ~sha256_fingerprint ~subject_key_identifier ~valid_from
-      ~valid_to () =
+      ~revocation_status ~sha256_fingerprint ~subject_key_identifier ?valid_from
+      ?valid_to () =
     {
       apple_status;
       authority_key_identifier;

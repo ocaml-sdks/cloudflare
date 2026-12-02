@@ -58,7 +58,7 @@ module Search_result_items_item_Article : sig
   type t = {
     article_id : string;
     feed_id : string;
-    published_at : string option;
+    published_at : Ptime.t option;
     title : string option;
   }
 
@@ -68,7 +68,7 @@ module Search_result_items_item_Article : sig
   val make :
     article_id:string ->
     feed_id:string ->
-    ?published_at:string ->
+    ?published_at:Ptime.t ->
     ?title:string ->
     unit ->
     t

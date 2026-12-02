@@ -29,10 +29,10 @@ end
 (** Response of {!val-set_operator_price}. *)
 module Ppu_price : sig
   type t = {
-    created_at : string;
-    effective_at : string option;
+    created_at : Ptime.t option;
+    effective_at : Ptime.t option;
         (** The first accepted price is effective from the start of the current UTC day. A replacement becomes effective at the start of the next UTC day. *)
-    expires_at : string option;
+    expires_at : Ptime.t option;
         (** The exclusive per-agreement expiration timestamp. Publisher opt-out schedules it for the start of the next UTC month. When an active price is replaced, the previous price expires at the start of the next UTC day as the replacement becomes effective. Zone-wide grace is represented by the zone configuration expires_at instead. *)
     price_usd_microcents : int;
         (** Price in microcents. 1 USD = 100,000,000 microcents. *)
@@ -43,9 +43,9 @@ module Ppu_price : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
-    ?effective_at:string ->
-    ?expires_at:string ->
+    ?created_at:Ptime.t ->
+    ?effective_at:Ptime.t ->
+    ?expires_at:Ptime.t ->
     price_usd_microcents:int ->
     status:Ppu_price_status.t ->
     unit ->

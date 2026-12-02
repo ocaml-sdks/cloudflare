@@ -31,7 +31,7 @@ module History = struct
     mechanism_type : Mechanism_type.t option;
     name : string option;
     policy_id : string option;
-    sent : string option;
+    sent : Ptime.t option;
   }
 
   let jsont =
@@ -82,7 +82,8 @@ module History = struct
     |> Jsont.Object.mem "policy_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policy_id)
-    |> Jsont.Object.mem "sent" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "sent"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -116,10 +117,12 @@ let list ~account_id ?per_page ?before ?page ?since () =
          [
            Cloudflare_runtime.Query.opt "per_page"
              Cloudflare_runtime.Query.float per_page;
-           Cloudflare_runtime.Query.opt "before" Stdlib.Fun.id before;
+           Cloudflare_runtime.Query.opt "before"
+             Openapi_runtime.date_time_to_string before;
            Cloudflare_runtime.Query.opt "page" Cloudflare_runtime.Query.float
              page;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
          ])
     ~paging:
       {

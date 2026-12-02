@@ -44,11 +44,11 @@ end
 
 module Web3_hostname = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string option;
     dnslink : string option;
     id : string option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string option;
     status : Status.t option;
     target : Target.t option;
@@ -67,7 +67,8 @@ module Web3_hostname = struct
           status;
           target;
         })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -79,7 +80,8 @@ module Web3_hostname = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

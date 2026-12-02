@@ -22,7 +22,7 @@ module Warp_toggle_change_event = struct
     hostname : string option;
     registration_id : string option;
     serial_number : string option;
-    timestamp : string option;
+    timestamp : Ptime.t option;
     toggle : Warp_toggle_change_event_toggle.t option;
     user_email : string option;
   }
@@ -74,7 +74,8 @@ module Warp_toggle_change_event = struct
     |> Jsont.Object.mem "serial_number" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.serial_number)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.mem "toggle"
@@ -136,7 +137,7 @@ module Warp_config_change_event = struct
     hostname : string option;
     registration_id : string option;
     serial_number : string option;
-    timestamp : string option;
+    timestamp : Ptime.t option;
     to_ : Warp_config_details.t option;
     user_email : string option;
   }
@@ -183,7 +184,8 @@ module Warp_config_change_event = struct
     |> Jsont.Object.mem "serial_number" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.serial_number)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.mem "to" (Jsont.option Warp_config_details.jsont)

@@ -321,7 +321,7 @@ end
 (** Type of the [environment_variables] member of {!Worker_build_settings.t}. *)
 module Environment_variables_response_value : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     is_secret : bool;
         (** Whether to hide the value after it is saved. Secret values remain available to builds but appear as [null] when you list variables; non-secret values remain visible.
 
@@ -332,7 +332,7 @@ Example: [false]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : created_on:string -> is_secret:bool -> ?value:string -> unit -> t
+  val make : ?created_on:Ptime.t -> is_secret:bool -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

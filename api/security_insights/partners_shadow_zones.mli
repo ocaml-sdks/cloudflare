@@ -28,7 +28,7 @@ end
 (** Type of the [items] member of {!List_result.t}. *)
 module Shadow_zone : sig
   type t = {
-    discovered_at : string;
+    discovered_at : Ptime.t option;
         (** When the partner first discovered the domain.
 
 Example: [2026-09-16T10:30:00.123Z]. *)
@@ -46,7 +46,7 @@ Example: [4]. *)
   (** JSON codec. *)
 
   val make :
-    discovered_at:string ->
+    ?discovered_at:Ptime.t ->
     domain:string ->
     shadow_host_count:int64 ->
     unit ->

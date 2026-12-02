@@ -15,7 +15,7 @@ module Namespace_response : sig
         (** Identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    created_on : string option;
+    created_on : Ptime.t option;
         (** When the script was created.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -23,7 +23,7 @@ Example: [2017-01-01T00:00:00Z]. *)
         (** Identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** When the script was last modified.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -56,9 +56,9 @@ Example: [800]. *)
 
   val make :
     ?created_by:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?modified_by:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?namespace_id:string ->
     ?namespace_name:string ->
     ?script_count:int ->

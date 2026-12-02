@@ -4,18 +4,18 @@
 
 module Script = struct
   type t = {
-    added_at : string;
+    added_at : Ptime.t option;
     cryptomining_score : int option;
     dataflow_score : int option;
     domain_reported_malicious : bool option;
     fetched_at : string option;
     first_page_url : string option;
-    first_seen_at : string;
+    first_seen_at : Ptime.t option;
     hash : string option;
     host : string;
     id : string;
     js_integrity_score : int option;
-    last_seen_at : string;
+    last_seen_at : Ptime.t option;
     magecart_score : int option;
     malicious_domain_categories : string list option;
     malicious_url_categories : string list option;
@@ -75,8 +75,10 @@ module Script = struct
           url_contains_cdn_cgi_path;
           url_reported_malicious;
         })
-    |> Jsont.Object.mem "added_at" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.added_at)
+    |> Jsont.Object.mem "added_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.added_at)
     |> Jsont.Object.mem "cryptomining_score" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cryptomining_score)
@@ -93,7 +95,8 @@ module Script = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_page_url)
     |> Jsont.Object.mem "first_seen_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_seen_at)
     |> Jsont.Object.mem "hash" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -106,7 +109,8 @@ module Script = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.js_integrity_score)
     |> Jsont.Object.mem "last_seen_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen_at)
     |> Jsont.Object.mem "magecart_score" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -139,9 +143,9 @@ module Script = struct
          ~enc:(fun (r : t) -> r.url_reported_malicious)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~added_at ?cryptomining_score ?dataflow_score
-      ?domain_reported_malicious ?fetched_at ?first_page_url ~first_seen_at
-      ?hash ~host ?(id = "") ?js_integrity_score ~last_seen_at ?magecart_score
+  let make ?added_at ?cryptomining_score ?dataflow_score
+      ?domain_reported_malicious ?fetched_at ?first_page_url ?first_seen_at
+      ?hash ~host ?(id = "") ?js_integrity_score ?last_seen_at ?magecart_score
       ?malicious_domain_categories ?malicious_url_categories ?malware_score
       ?obfuscation_score ?page_urls ~url ~url_contains_cdn_cgi_path
       ?url_reported_malicious () =
@@ -273,18 +277,18 @@ end
 
 module Get_result = struct
   type t = {
-    added_at : string;
+    added_at : Ptime.t option;
     cryptomining_score : int option;
     dataflow_score : int option;
     domain_reported_malicious : bool option;
     fetched_at : string option;
     first_page_url : string option;
-    first_seen_at : string;
+    first_seen_at : Ptime.t option;
     hash : string option;
     host : string;
     id : string;
     js_integrity_score : int option;
-    last_seen_at : string;
+    last_seen_at : Ptime.t option;
     magecart_score : int option;
     malicious_domain_categories : string list option;
     malicious_url_categories : string list option;
@@ -347,8 +351,10 @@ module Get_result = struct
           url_reported_malicious;
           versions;
         })
-    |> Jsont.Object.mem "added_at" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.added_at)
+    |> Jsont.Object.mem "added_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.added_at)
     |> Jsont.Object.mem "cryptomining_score" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cryptomining_score)
@@ -365,7 +371,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_page_url)
     |> Jsont.Object.mem "first_seen_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_seen_at)
     |> Jsont.Object.mem "hash" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -378,7 +385,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.js_integrity_score)
     |> Jsont.Object.mem "last_seen_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen_at)
     |> Jsont.Object.mem "magecart_score" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -415,9 +423,9 @@ module Get_result = struct
          ~enc:(fun (r : t) -> r.versions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~added_at ?cryptomining_score ?dataflow_score
-      ?domain_reported_malicious ?fetched_at ?first_page_url ~first_seen_at
-      ?hash ~host ?(id = "") ?js_integrity_score ~last_seen_at ?magecart_score
+  let make ?added_at ?cryptomining_score ?dataflow_score
+      ?domain_reported_malicious ?fetched_at ?first_page_url ?first_seen_at
+      ?hash ~host ?(id = "") ?js_integrity_score ?last_seen_at ?magecart_score
       ?malicious_domain_categories ?malicious_url_categories ?malware_score
       ?obfuscation_score ?page_urls ~url ~url_contains_cdn_cgi_path
       ?url_reported_malicious ?versions () =

@@ -139,7 +139,8 @@ let list ?limit ?offset ?dataset_type ?date ?format () =
            Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "datasetType"
              List_dataset_type.to_string dataset_type;
-           Cloudflare_runtime.Query.opt "date" Stdlib.Fun.id date;
+           Cloudflare_runtime.Query.opt "date" Openapi_runtime.date_to_string
+             date;
            Cloudflare_runtime.Query.opt "format" List_format.to_string format;
          ])
     ~response:

@@ -19,14 +19,14 @@ end
 
 module Data_class = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     data_tags : string list;
     description : string option;
     expression : string;
     id : string;
     name : string;
     sensitivity_levels : Sensitivity_level_ref.t list;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -52,7 +52,8 @@ module Data_class = struct
           updated_at;
         })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "data_tags"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -74,12 +75,13 @@ module Data_class = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.sensitivity_levels)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~data_tags ?description ~expression ~id ~name
-      ~sensitivity_levels ~updated_at () =
+  let make ?created_at ~data_tags ?description ~expression ~id ~name
+      ~sensitivity_levels ?updated_at () =
     {
       created_at;
       data_tags;

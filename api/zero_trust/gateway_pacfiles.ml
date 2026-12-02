@@ -4,12 +4,12 @@
 
 module List_item = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
     id : string option;
     name : string option;
     slug : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     url : string option;
   }
 
@@ -17,7 +17,8 @@ module List_item = struct
     Jsont.Object.map ~kind:"List_item"
       (fun created_at description id name slug updated_at url ->
         { created_at; description; id; name; slug; updated_at; url })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -32,7 +33,8 @@ module List_item = struct
     |> Jsont.Object.mem "slug" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -74,12 +76,12 @@ end
 module Pacfile = struct
   type t = {
     contents : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
     id : string option;
     name : string option;
     slug : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     url : string option;
   }
 
@@ -90,7 +92,8 @@ module Pacfile = struct
     |> Jsont.Object.mem "contents" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.contents)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -105,7 +108,8 @@ module Pacfile = struct
     |> Jsont.Object.mem "slug" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)

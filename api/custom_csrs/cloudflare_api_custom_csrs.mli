@@ -40,7 +40,7 @@ Example: [example.com]. *)
         (** Two-letter ISO 3166-1 alpha-2 country code.
 
 Example: [US]. *)
-    created_at : string;
+    created_at : Ptime.t option;
         (** When the CSR was created.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -93,7 +93,7 @@ Example: [California]. *)
     ?account_tag:string ->
     ?common_name:string ->
     ?country:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?csr:string ->
     ?description:string ->
     ?id:string ->

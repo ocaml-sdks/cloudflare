@@ -2180,7 +2180,7 @@ Source maps use content type [application/source-map]. Responses include them on
         (** Email of the user who created the deployment. May be empty for deployments created using an API token. *)
     author_id : string;
         (** Identifier of the user who created the deployment. *)
-    created_on : string;  (** When the deployment was created. *)
+    created_on : Ptime.t option;  (** When the deployment was created. *)
     exports_reconciliation : Exports_reconciliation_result.t option;
         (** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an [exports] block. Durable Object entries drive reconciliation; [type: worker] entries do not contribute to this summary. *)
     id : string;  (** Deployment identifier. *)
@@ -2225,7 +2225,7 @@ Example: [10]. *)
     ?modules:Preview_deployment_modules_item.t list ->
     ?author_email:string ->
     ?author_id:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?exports_reconciliation:Exports_reconciliation_result.t ->
     ?id:string ->
     ?migration_tag:string ->

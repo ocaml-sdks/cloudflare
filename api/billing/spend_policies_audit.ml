@@ -41,9 +41,9 @@ module Policy_audit_entry = struct
   type t = {
     action : Policy_action.t;
     balance_cents : int64;
-    billing_period_end : string;
-    billing_period_start : string;
-    created_at : string;
+    billing_period_end : Ptime.t option;
+    billing_period_start : Ptime.t option;
+    created_at : Ptime.t option;
     policy_version : int64;
     reason : string;
     source : Policy_audit_entry_source.t;
@@ -83,13 +83,16 @@ module Policy_audit_entry = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.balance_cents)
     |> Jsont.Object.mem "billing_period_end"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.billing_period_end)
     |> Jsont.Object.mem "billing_period_start"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.billing_period_start)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "policy_version"
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
@@ -105,8 +108,8 @@ module Policy_audit_entry = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.trigger)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ~balance_cents ~billing_period_end ~billing_period_start
-      ~created_at ~policy_version ~reason ~source ~threshold_cents ~trigger () =
+  let make ~action ~balance_cents ?billing_period_end ?billing_period_start
+      ?created_at ~policy_version ~reason ~source ~threshold_cents ~trigger () =
     {
       action;
       balance_cents;

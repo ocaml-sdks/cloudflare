@@ -15,11 +15,11 @@ end
 
 module Bgp_filter_profile = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string;
     id : string;
     match_action : Bgp_filter_match_action.t;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string;
     targets : string list;
   }
@@ -36,7 +36,8 @@ module Bgp_filter_profile = struct
           name;
           targets;
         })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "description"
@@ -46,7 +47,8 @@ module Bgp_filter_profile = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "match_action" Bgp_filter_match_action.jsont
          ~enc:(fun (r : t) -> r.match_action)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

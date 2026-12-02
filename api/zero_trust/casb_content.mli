@@ -11,11 +11,11 @@
 (** DLP context information for a finding. *)
 module Dlp_context : sig
   type t = {
-    created : string;
+    created : Ptime.t option;
         (** When the DLP context was created.
 
 Example: [2025-03-18T17:25:38.695977Z]. *)
-    deleted : string option;
+    deleted : Ptime.t option;
         (** When the DLP context was deleted.
 
 Example: [2025-03-18T17:25:38.695977Z]. *)
@@ -44,7 +44,7 @@ Example: [{}]. *)
         (** DLP Profile ID.
 
 Example: [ab20a60b-21f2-4b13-ac98-24dcee27ac0e]. *)
-    updated : string;
+    updated : Ptime.t option;
         (** When the DLP context was last updated.
 
 Example: [2025-03-18T17:25:38.695977Z]. *)
@@ -54,15 +54,15 @@ Example: [2025-03-18T17:25:38.695977Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
-    ?deleted:string ->
+    ?created:Ptime.t ->
+    ?deleted:Ptime.t ->
     entry_ids:string list ->
     ?id:string ->
     ?match_context_max_extent:int64 ->
     ?match_context_min_extent:int64 ->
     ?match_context_payload:Jsont.json ->
     profile_id:string ->
-    ?updated:string ->
+    ?updated:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -215,7 +215,7 @@ end
 (** Summary information about an integration. *)
 module Integration_summary : sig
   type t = {
-    created : string;
+    created : Ptime.t option;
         (** When entity was created.
 
 Example: [2021-08-10T20:16:11.851451Z]. *)
@@ -223,7 +223,7 @@ Example: [2021-08-10T20:16:11.851451Z]. *)
         (** Health status of integration credentials.
 
 Example: [Healthy]. *)
-    credentials_expiry : string option;
+    credentials_expiry : Ptime.t option;
         (** The date and time when the integration credentials will expire.
 
 Example: [2025-03-18T17:25:38.697902Z]. *)
@@ -235,7 +235,7 @@ Example: [c416bc38-75dc-425f-ae25-c37b5df5c37f]. *)
         (** Whether the given integration is paused by the user.
 
 Example: [false]. *)
-    last_hydrated : string;
+    last_hydrated : Ptime.t option;
         (** When were the integration credentials last updated.
 
 Example: [2025-03-18T17:25:38.697894Z]. *)
@@ -253,7 +253,7 @@ Example: [Example integration]. *)
         (** Current status of the integration.
 
 Example: [Healthy]. *)
-    updated : string;
+    updated : Ptime.t option;
         (** Last entity was updated.
 
 Example: [2021-08-10T20:16:11.851451Z]. *)
@@ -274,17 +274,17 @@ Example: [false]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?credential_health_status:Credential_health_status_enum.t ->
-    ?credentials_expiry:string ->
+    ?credentials_expiry:Ptime.t ->
     ?id:string ->
     ?is_paused:bool ->
-    ?last_hydrated:string ->
+    ?last_hydrated:Ptime.t ->
     name:string ->
     ?permissions:string list ->
     policy:Integration_policy.t ->
     ?status:string ->
-    ?updated:string ->
+    ?updated:Ptime.t ->
     ?upgradable:bool ->
     ?upgrade_dismissed:bool ->
     vendor:Vendor.t ->
@@ -317,7 +317,7 @@ Example: [2]. *)
            [[\"c12f2059-8df4-43f8-9eb9-d27112d92b63\",\"822c051b-0bb4-4747-8929-471a1d506eef\"]]."]
     integration : Integration_summary.t;
         (** Summary information about an integration. *)
-    latest_affliction_date : string;
+    latest_affliction_date : Ptime.t option;
         (** Most recent date this asset was flagged.
 
 Example: [2024-10-18T19:53:57.626659Z]. *)
@@ -333,7 +333,7 @@ Example: [2024-10-18T19:53:57.626659Z]. *)
     dlp_profile_count:int ->
     dlp_profile_ids:string list ->
     integration:Integration_summary.t ->
-    latest_affliction_date:string ->
+    ?latest_affliction_date:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -523,11 +523,11 @@ module Content_export_request : sig
         [@ocaml.doc
           "Filter by integration IDs.\n\n\
            Example: [[\"c416bc38-75dc-425f-ae25-c37b5df5c37f\"]]."]
-    max_affliction_date : string option;
+    max_affliction_date : Ptime.t option;
         (** Filter to view content flagged on or before this date.
 
 Example: [2024-01-01T00:00:00Z]. *)
-    min_affliction_date : string option;
+    min_affliction_date : Ptime.t option;
         (** Filter to view content flagged on or after this date.
 
 Example: [2023-01-01T00:00:00Z]. *)
@@ -549,8 +549,8 @@ Example: [sensitive]. *)
     ?dlp_profile_id:string list ->
     dlp_profile_information:Dlp_profile.t list ->
     ?integration_id:string list ->
-    ?max_affliction_date:string ->
-    ?min_affliction_date:string ->
+    ?max_affliction_date:Ptime.t ->
+    ?min_affliction_date:Ptime.t ->
     ?orders:Content_order.t list ->
     ?search:string ->
     ?vendors:Vendors_enum.t list ->
@@ -659,8 +659,8 @@ val list :
   ?direction:List_direction.t ->
   ?dlp_profile_id:string ->
   ?integration_id:string ->
-  ?max_affliction_date:string ->
-  ?min_affliction_date:string ->
+  ?max_affliction_date:Ptime.t ->
+  ?min_affliction_date:Ptime.t ->
   ?order:List_order.t ->
   ?page:int ->
   ?per_page:int ->

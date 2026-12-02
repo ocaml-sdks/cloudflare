@@ -26,12 +26,12 @@ end
 module Blocked_sender = struct
   type t = {
     comments : string option;
-    created_at : string option;
-    expires_at : string option;
+    created_at : Ptime.t option;
+    expires_at : Ptime.t option;
     id : string option;
     is_regex : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     pattern : string option;
     pattern_type : Pattern_type.t option;
   }
@@ -63,10 +63,12 @@ module Blocked_sender = struct
     |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -75,10 +77,12 @@ module Blocked_sender = struct
     |> Jsont.Object.mem "is_regex" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_regex)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
@@ -134,12 +138,12 @@ end
 module Create_blocked_sender = struct
   type t = {
     comments : string option option;
-    created_at : string option;
-    expires_at : string option option;
+    created_at : Ptime.t option;
+    expires_at : Ptime.t option option;
     id : string option;
     is_regex : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     pattern : string option;
     pattern_type : Pattern_type.t option;
   }
@@ -171,10 +175,12 @@ module Create_blocked_sender = struct
     |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -183,10 +189,12 @@ module Create_blocked_sender = struct
     |> Jsont.Object.mem "is_regex" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_regex)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
@@ -227,12 +235,12 @@ end
 module Bulk_apply_body_patches_item = struct
   type t = {
     comments : string option option;
-    created_at : string option;
-    expires_at : string option option;
+    created_at : Ptime.t option;
+    expires_at : Ptime.t option option;
     id : string;
     is_regex : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     pattern : string option;
     pattern_type : Pattern_type.t option;
   }
@@ -264,10 +272,12 @@ module Bulk_apply_body_patches_item = struct
     |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -275,10 +285,12 @@ module Bulk_apply_body_patches_item = struct
     |> Jsont.Object.mem "is_regex" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_regex)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
@@ -307,12 +319,12 @@ end
 module Bulk_apply_body_puts_item = struct
   type t = {
     comments : string option option;
-    created_at : string option;
-    expires_at : string option option;
+    created_at : Ptime.t option;
+    expires_at : Ptime.t option option;
     id : string;
     is_regex : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     pattern : string option;
     pattern_type : Pattern_type.t option;
   }
@@ -344,10 +356,12 @@ module Bulk_apply_body_puts_item = struct
     |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -355,10 +369,12 @@ module Bulk_apply_body_puts_item = struct
     |> Jsont.Object.mem "is_regex" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_regex)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
@@ -467,12 +483,12 @@ end
 module Update_blocked_sender = struct
   type t = {
     comments : string option option;
-    created_at : string option;
-    expires_at : string option option;
+    created_at : Ptime.t option;
+    expires_at : Ptime.t option option;
     id : string option;
     is_regex : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     pattern : string option;
     pattern_type : Pattern_type.t option;
   }
@@ -504,10 +520,12 @@ module Update_blocked_sender = struct
     |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -516,10 +534,12 @@ module Update_blocked_sender = struct
     |> Jsont.Object.mem "is_regex" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_regex)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)

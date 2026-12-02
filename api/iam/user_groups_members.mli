@@ -121,7 +121,7 @@ end
 (** Detailed member information for a User Group member. *)
 module User_group_member_detailed : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
         (** When the member was added to the user group.
 
 Example: [2026-01-15T10:30:00Z]. *)
@@ -145,7 +145,7 @@ Example: [accepted]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?email:string ->
     ?id:string ->
     ?status:User_group_member_status.t ->

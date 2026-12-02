@@ -75,7 +75,7 @@ module Get_result = struct
   type t = {
     editable : bool;
     id : string;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Variants_value.t;
   }
 
@@ -86,7 +86,8 @@ module Get_result = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Variants_value.jsont ~enc:(fun (r : t) ->
@@ -112,7 +113,7 @@ end
 module Edit_result = Get_result
 
 module Delete_result = struct
-  type t = { editable : bool; id : string; modified_on : string option }
+  type t = { editable : bool; id : string; modified_on : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Delete_result" (fun editable id modified_on ->
@@ -121,7 +122,8 @@ module Delete_result = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

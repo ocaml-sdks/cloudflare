@@ -457,7 +457,7 @@ module Get_topup_eligibility_v2_result = struct
   type t = {
     auto_topup : Get_topup_eligibility_v2_result_auto_topup.t;
     contract_version : float;
-    evaluated_at : string;
+    evaluated_at : Ptime.t option;
     manual_topup : Get_topup_eligibility_v2_result_manual_topup.t;
     payment_methods :
       Get_topup_eligibility_v2_result_payment_methods_item.t list;
@@ -492,7 +492,8 @@ module Get_topup_eligibility_v2_result = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.contract_version)
     |> Jsont.Object.mem "evaluated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.evaluated_at)
     |> Jsont.Object.mem "manual_topup"
          Get_topup_eligibility_v2_result_manual_topup.jsont ~enc:(fun (r : t) ->
@@ -509,7 +510,7 @@ module Get_topup_eligibility_v2_result = struct
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~auto_topup ~contract_version ~evaluated_at ~manual_topup
+  let make ~auto_topup ~contract_version ?evaluated_at ~manual_topup
       ~payment_methods ~reason ~status () =
     {
       auto_topup;

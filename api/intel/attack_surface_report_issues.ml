@@ -135,11 +135,11 @@ module Issue = struct
     resolve_link : string option;
     resolve_text : string option;
     severity : Issue_severity.t option;
-    since : string option;
+    since : Ptime.t option;
     source : Source.t option;
     status : Issue_status.t option;
     subject : string option;
-    timestamp : string option;
+    timestamp : Ptime.t option;
     user_classification : User_classification.t option;
   }
 
@@ -206,7 +206,8 @@ module Issue = struct
     |> Jsont.Object.mem "severity" (Jsont.option Issue_severity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.severity)
-    |> Jsont.Object.mem "since" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "since"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.since)
     |> Jsont.Object.mem "source" (Jsont.option Source.jsont)
@@ -218,7 +219,8 @@ module Issue = struct
     |> Jsont.Object.mem "subject" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subject)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.mem "user_classification"

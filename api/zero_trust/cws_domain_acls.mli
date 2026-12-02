@@ -61,26 +61,26 @@ end
 (** An item of the response of {!val-list}. *)
 module Domain_acl : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     default_action : Domain_acl_default_action.t;
         (** Action applied when no entry matches the request domain *)
     entries : Domain_acl_entry.t list option;
         (** Per-domain action overrides. Each domain appears at most once. *)
     id : string;  (** Server-assigned UUID *)
     name : string;  (** Human-readable name; unique per account *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     default_action:Domain_acl_default_action.t ->
     ?entries:Domain_acl_entry.t list ->
     ?id:string ->
     name:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

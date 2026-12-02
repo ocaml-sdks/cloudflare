@@ -49,19 +49,19 @@ end
 (** Request body of {!val-list_account}. *)
 module Request_list : sig
   type t = {
-    completed_after : string option;
+    completed_after : Ptime.t option;
         (** Retrieve requests completed after this time.
 
 Example: [2022-01-01T00:00:00Z]. *)
-    completed_before : string option;
+    completed_before : Ptime.t option;
         (** Retrieve requests completed before this time.
 
 Example: [2024-01-01T00:00:00Z]. *)
-    created_after : string option;
+    created_after : Ptime.t option;
         (** Retrieve requests created after this time.
 
 Example: [2022-01-01T00:00:00Z]. *)
-    created_before : string option;
+    created_before : Ptime.t option;
         (** Retrieve requests created before this time.
 
 Example: [2024-01-01T00:00:00Z]. *)
@@ -86,10 +86,10 @@ Example: [created]. *)
   (** JSON codec. *)
 
   val make :
-    ?completed_after:string ->
-    ?completed_before:string ->
-    ?created_after:string ->
-    ?created_before:string ->
+    ?completed_after:Ptime.t ->
+    ?completed_before:Ptime.t ->
+    ?created_after:Ptime.t ->
+    ?created_before:Ptime.t ->
     page:int ->
     per_page:int ->
     ?request_type:string ->
@@ -142,11 +142,11 @@ end
 (** An item of the response of {!val-list_account}. *)
 module Request_list_item : sig
   type t = {
-    completed : string option;
+    completed : Ptime.t option;
         (** Request completion time.
 
 Example: [2024-01-01T00:00:00Z]. *)
-    created : string;
+    created : Ptime.t option;
         (** Request creation time.
 
 Example: [2022-04-01T00:00:00Z]. *)
@@ -173,7 +173,7 @@ Example: [Victomology]. *)
 Example: [DoS attack]. *)
     tlp : Tlp.t;  (** The CISA defined Traffic Light Protocol (TLP). *)
     tokens : int option;  (** Tokens for the request. *)
-    updated : string;
+    updated : Ptime.t option;
         (** Request last updated time.
 
 Example: [2022-04-01T00:00:00Z]. *)
@@ -183,8 +183,8 @@ Example: [2022-04-01T00:00:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?completed:string ->
-    created:string ->
+    ?completed:Ptime.t ->
+    ?created:Ptime.t ->
     id:string ->
     ?message_tokens:int ->
     priority:Priority.t ->
@@ -194,7 +194,7 @@ Example: [2022-04-01T00:00:00Z]. *)
     summary:string ->
     tlp:Tlp.t ->
     ?tokens:int ->
-    updated:string ->
+    ?updated:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -265,12 +265,12 @@ end
 (** Response of {!val-create_account}. *)
 module Request_item : sig
   type t = {
-    completed : string option;  (** Example: [2022-04-01T05:20:00Z]. *)
+    completed : Ptime.t option;  (** Example: [2022-04-01T05:20:00Z]. *)
     content : string;
         (** Request content.
 
 Example: [What regions were most effected by the recent DoS?]. *)
-    created : string;  (** Example: [2022-04-01T05:20:00Z]. *)
+    created : Ptime.t option;  (** Example: [2022-04-01T05:20:00Z]. *)
     id : string;  (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
@@ -278,7 +278,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Tokens for the request messages.
 
 Example: [1]. *)
-    priority : string;  (** Example: [2022-04-01T05:20:00Z]. *)
+    priority : Ptime.t option;  (** Example: [2022-04-01T05:20:00Z]. *)
     readable_id : string option;
         (** Readable Request ID.
 
@@ -296,26 +296,26 @@ Example: [DoS attack]. *)
     tokens : int option;  (** Tokens for the request.
 
 Example: [16]. *)
-    updated : string;  (** Example: [2022-04-01T05:20:00Z]. *)
+    updated : Ptime.t option;  (** Example: [2022-04-01T05:20:00Z]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?completed:string ->
+    ?completed:Ptime.t ->
     content:string ->
-    created:string ->
+    ?created:Ptime.t ->
     id:string ->
     ?message_tokens:int ->
-    priority:string ->
+    ?priority:Ptime.t ->
     ?readable_id:string ->
     request:string ->
     ?status:Request_status.t ->
     summary:string ->
     tlp:Tlp.t ->
     ?tokens:int ->
-    updated:string ->
+    ?updated:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -324,11 +324,11 @@ end
 (** Response of {!val-quota}. *)
 module Quota : sig
   type t = {
-    anniversary_date : string option;
+    anniversary_date : Ptime.t option;
         (** Anniversary date is when annual quota limit is refreshed.
 
 Example: [2022-04-01T00:00:00Z]. *)
-    quarter_anniversary_date : string option;
+    quarter_anniversary_date : Ptime.t option;
         (** Quarter anniversary date is when quota limit is refreshed each quarter.
 
 Example: [2022-04-01T00:00:00Z]. *)
@@ -345,8 +345,8 @@ Example: [64]. *)
   (** JSON codec. *)
 
   val make :
-    ?anniversary_date:string ->
-    ?quarter_anniversary_date:string ->
+    ?anniversary_date:Ptime.t ->
+    ?quarter_anniversary_date:Ptime.t ->
     ?quota:int ->
     ?remaining:int ->
     unit ->
@@ -520,7 +520,7 @@ end
 (** Type of the [account] member of {!Create_response.t}. *)
 module Create_response_account : sig
   type t = {
-    anniversary : string;
+    anniversary : Ptime.t option;
         (** Account anniversary
 
 Example: [2024-12-30T17:31:04.914016Z]. *)
@@ -536,7 +536,7 @@ Example: [JPMC]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : anniversary:string -> id:string -> name:string -> unit -> t
+  val make : ?anniversary:Ptime.t -> id:string -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -655,8 +655,8 @@ module Create_response : sig
         (** Assignee email
 
 Example: [juliette@cloudflare.com]. *)
-    completed : string option;  (** Completion timestamp *)
-    created : string;
+    completed : Ptime.t option;  (** Completion timestamp *)
+    created : Ptime.t option;
         (** Creation timestamp
 
 Example: [2025-09-03T00:35:11.194629Z]. *)
@@ -699,7 +699,7 @@ Example: [red]. *)
     tokens : float;  (** Total tokens used
 
 Example: [9]. *)
-    updated : string;
+    updated : Ptime.t option;
         (** Last update timestamp
 
 Example: [2025-09-03T19:45:47.412319Z]. *)
@@ -711,8 +711,8 @@ Example: [2025-09-03T19:45:47.412319Z]. *)
   val make :
     account:Create_response_account.t ->
     ?assignee:string ->
-    ?completed:string ->
-    created:string ->
+    ?completed:Ptime.t ->
+    ?created:Ptime.t ->
     id:string ->
     ?investigation_id:string ->
     is_free_request:bool ->
@@ -727,7 +727,7 @@ Example: [2025-09-03T19:45:47.412319Z]. *)
     summary:string ->
     tlp:Create_response_tlp.t ->
     tokens:float ->
-    updated:string ->
+    ?updated:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

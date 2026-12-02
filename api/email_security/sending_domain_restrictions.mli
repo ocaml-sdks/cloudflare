@@ -13,7 +13,7 @@ module Sending_domain_restriction : sig
   type t = {
     comments : string option;
         (** Example: [Enforce TLS for all mail from this domain]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     domain : string option;
         (** Domain that requires TLS enforcement.
 
@@ -26,13 +26,13 @@ Example: [example.com]. *)
         (** Sending domain restriction identifier.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -40,12 +40,12 @@ Example: [2014-01-01T05:20:00.12345Z].
 
   val make :
     ?comments:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?domain:string ->
     ?exclude:string list ->
     ?id:string ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -92,7 +92,7 @@ module Create_sending_domain_restriction : sig
         (** Example: [Enforce TLS for all mail from this domain].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     domain : string option;
         (** Domain that requires TLS enforcement.
 
@@ -105,13 +105,13 @@ Example: [example.com]. *)
         (** Sending domain restriction identifier.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -119,12 +119,12 @@ Example: [2014-01-01T05:20:00.12345Z].
 
   val make :
     ?comments:string option ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?domain:string ->
     ?exclude:string list ->
     ?id:string ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -178,7 +178,7 @@ module Update_sending_domain_restriction : sig
         (** Example: [Enforce TLS for all mail from this domain].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     domain : string option;
         (** Domain that requires TLS enforcement.
 
@@ -191,13 +191,13 @@ Example: [example.com]. *)
         (** Sending domain restriction identifier.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -205,12 +205,12 @@ Example: [2014-01-01T05:20:00.12345Z].
 
   val make :
     ?comments:string option ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?domain:string ->
     ?exclude:string list ->
     ?id:string ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

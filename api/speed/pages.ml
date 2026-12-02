@@ -311,7 +311,7 @@ end
 
 module Page_test = struct
   type t = {
-    date : string option;
+    date : Ptime.t option;
     desktop_report : Lighthouse_report.t option;
     id : string option;
     mobile_report : Lighthouse_report.t option;
@@ -332,7 +332,8 @@ module Page_test = struct
           schedule_frequency;
           url;
         })
-    |> Jsont.Object.mem "date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "desktopReport" (Jsont.option Lighthouse_report.jsont)
@@ -478,8 +479,9 @@ let trend ~zone_id ~url ~region ~device_type ~start ?end_ ~tz ~metrics () =
          [
            [ ("region", Region.to_string region) ];
            [ ("deviceType", Device_type.to_string device_type) ];
-           [ ("start", Stdlib.Fun.id start) ];
-           Cloudflare_runtime.Query.opt "end" Stdlib.Fun.id end_;
+           [ ("start", Openapi_runtime.date_time_to_string start) ];
+           Cloudflare_runtime.Query.opt "end"
+             Openapi_runtime.date_time_to_string end_;
            [ ("tz", Stdlib.Fun.id tz) ];
            [ ("metrics", Stdlib.Fun.id metrics) ];
          ])

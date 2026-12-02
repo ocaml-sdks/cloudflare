@@ -5,10 +5,10 @@
 module Tcp_flow_protection_rule = struct
   type t = {
     burst_sensitivity : string;
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
     mode : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     rate_sensitivity : string;
     scope : string;
@@ -40,14 +40,16 @@ module Tcp_flow_protection_rule = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.burst_sensitivity)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -58,7 +60,7 @@ module Tcp_flow_protection_rule = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~burst_sensitivity ~created_on ~id ~mode ~modified_on ~name
+  let make ~burst_sensitivity ?created_on ~id ~mode ?modified_on ~name
       ~rate_sensitivity ~scope () =
     {
       burst_sensitivity;

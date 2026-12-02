@@ -12,14 +12,14 @@
 module Send_result : sig
   type t = {
     instance_id : string;
-    timestamp : string;
+    timestamp : Ptime.t option;
         (** Accepts ISO 8601 with no timezone offsets and in UTC. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : instance_id:string -> timestamp:string -> unit -> t
+  val make : instance_id:string -> ?timestamp:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

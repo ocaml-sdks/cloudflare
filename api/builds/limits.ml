@@ -4,7 +4,7 @@
 
 module Get_account_limit_response = struct
   type t = {
-    build_minutes_refresh_on : string option;
+    build_minutes_refresh_on : Ptime.t option;
     has_reached_build_minutes_limit : bool option;
   }
 
@@ -12,7 +12,8 @@ module Get_account_limit_response = struct
     Jsont.Object.map ~kind:"Get_account_limit_response"
       (fun build_minutes_refresh_on has_reached_build_minutes_limit ->
         { build_minutes_refresh_on; has_reached_build_minutes_limit })
-    |> Jsont.Object.mem "build_minutes_refresh_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "build_minutes_refresh_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.build_minutes_refresh_on)
     |> Jsont.Object.mem "has_reached_build_minutes_limit"

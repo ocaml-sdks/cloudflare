@@ -2156,7 +2156,7 @@ module Websearch_response_items_item = struct
     description : string option;
     favicon_url : string option;
     image_url : string option;
-    last_modified_date : string option;
+    last_modified_date : Ptime.t option;
     title : string;
     url : string;
   }
@@ -2174,7 +2174,8 @@ module Websearch_response_items_item = struct
     |> Jsont.Object.mem "imageUrl" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.image_url)
-    |> Jsont.Object.mem "lastModifiedDate" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "lastModifiedDate"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified_date)
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)

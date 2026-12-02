@@ -12,14 +12,14 @@
 module Day_report_result : sig
   type t = {
     cidr : string option;  (** Example: [1.1.1.1/32]. *)
-    date : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    date : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     offense_count : int option;  (** Example: [1000]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?cidr:string -> ?date:string -> ?offense_count:int -> unit -> t
+  val make : ?cidr:string -> ?date:Ptime.t -> ?offense_count:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -33,7 +33,7 @@ module Full_report_result = Day_report_result
 val day_report :
   account_id:string ->
   asn_id:int ->
-  ?date:string ->
+  ?date:Ptime.t ->
   unit ->
   Day_report_result.t Cloudflare_runtime.op
 (** Get daily report.

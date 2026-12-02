@@ -36,7 +36,7 @@ module Custom_trust_store : sig
         (** The root CA certificate in PEM format. Only root CA certificates are accepted; intermediate and leaf certificates are not supported.
 
 Example: [-----BEGIN CERTIFICATE----- MIIDdjCCAl6gAwIBAgIJAPnMg0Fs+/B0MA0GCSqGSIb3DQEBCwUAMFsx... -----END CERTIFICATE----- ]. *)
-    expires_on : string;
+    expires_on : Ptime.t option;
         (** When the certificate expires.
 
 Example: [2122-10-29T16:59:47Z]. *)
@@ -56,11 +56,11 @@ Example: [SHA256WithRSA]. *)
         (** Status of the zone's custom SSL.
 
 Example: [active]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** When the certificate was last modified. Only returned when uploading a certificate.
 
 Example: [2014-01-01T05:20:00Z]. *)
-    uploaded_on : string;
+    uploaded_on : Ptime.t option;
         (** When the certificate was uploaded to Cloudflare.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -71,13 +71,13 @@ Example: [2014-01-01T05:20:00Z]. *)
 
   val make :
     certificate:string ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?id:string ->
     ?issuer:string ->
     ?signature:string ->
     status:Status_7.t ->
-    ?updated_at:string ->
-    ?uploaded_on:string ->
+    ?updated_at:Ptime.t ->
+    ?uploaded_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -80,14 +80,14 @@ end
 (** Membership returned after handling an Organization invitation. Invite handling populates user ID and email; name, two-factor status, and timestamps contain placeholder values. *)
 module Organization_invite_member : sig
   type t = {
-    create_time : string;
+    create_time : Ptime.t option;
     id : string;
         (** Organization Member ID
 
 Example: [a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8]. *)
     meta : Jsont.json Cloudflare_runtime.String_map.t option;
     status : Organization_invite_member_status.t;
-    update_time : string;
+    update_time : Ptime.t option;
     user : Member_subject_user.t;
   }
 
@@ -95,11 +95,11 @@ Example: [a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8]. *)
   (** JSON codec. *)
 
   val make :
-    create_time:string ->
+    ?create_time:Ptime.t ->
     id:string ->
     ?meta:Jsont.json Cloudflare_runtime.String_map.t ->
     status:Organization_invite_member_status.t ->
-    update_time:string ->
+    ?update_time:Ptime.t ->
     user:Member_subject_user.t ->
     unit ->
     t

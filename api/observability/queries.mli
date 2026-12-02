@@ -497,13 +497,13 @@ end
 module Query : sig
   type t = {
     adhoc : bool;  (** If the query wasn't explcitly saved *)
-    created : string;
+    created : Ptime.t option;
     created_by : string;
     description : string option;  (** Example: [Query description]. *)
     id : string;
     name : string;  (** Query name *)
     parameters : Query_parameters.t;
-    updated : string;
+    updated : Ptime.t option;
     updated_by : string;
   }
 
@@ -512,13 +512,13 @@ module Query : sig
 
   val make :
     adhoc:bool ->
-    created:string ->
+    ?created:Ptime.t ->
     created_by:string ->
     ?description:string ->
     id:string ->
     name:string ->
     parameters:Query_parameters.t ->
-    updated:string ->
+    ?updated:Ptime.t ->
     updated_by:string ->
     unit ->
     t

@@ -18,7 +18,7 @@ module Nel_setting = struct
   type t = {
     editable : bool;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     value : Nel_value.t;
   }
 
@@ -30,12 +30,13 @@ module Nel_setting = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Nel_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(editable = false) ?(id = "") ?(modified_on = "") ~value () =
+  let make ?(editable = false) ?(id = "") ?modified_on ~value () =
     { editable; id; modified_on; value }
 end
 

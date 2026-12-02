@@ -13,11 +13,12 @@ module Infra_prefix : sig
   type t = {
     comment : string;
         (** An optional comment describing the allowlist prefix. *)
-    created_on : string;  (** The creation timestamp of the allowlist prefix. *)
+    created_on : Ptime.t option;
+        (** The creation timestamp of the allowlist prefix. *)
     enabled : bool;
         (** Whether to enable the allowlist prefix into effect. Defaults to false. *)
     id : string;  (** The unique ID of the allowlist prefix. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** The last modification timestamp of the allowlist prefix. *)
     prefix : string;  (** The allowlist prefix in CIDR format. *)
   }
@@ -27,10 +28,10 @@ module Infra_prefix : sig
 
   val make :
     comment:string ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     enabled:bool ->
     id:string ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     prefix:string ->
     unit ->
     t

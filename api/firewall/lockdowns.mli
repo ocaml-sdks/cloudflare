@@ -63,7 +63,7 @@ module Zonelockdown : sig
   type t = {
     configurations : Configurations_item.t list;
         (** A list of IP addresses or CIDR ranges that will be allowed to access the URLs specified in the Zone Lockdown rule. You can include any number of [ip] or [ip_range] configurations. *)
-    created_on : string;
+    created_on : Ptime.t option;
         (** The timestamp of when the rule was created.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -75,7 +75,7 @@ Example: [Restrict access to these endpoints to requests from a known IP address
         (** The unique identifier of the Zone Lockdown rule.
 
 Example: [372e67954025e0ba6aaa6d586b9e0b59]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** The timestamp of when the rule was last modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -92,10 +92,10 @@ Example: [false]. *)
 
   val make :
     configurations:Configurations_item.t list ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     description:string ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     paused:bool ->
     urls:string list ->
     unit ->
@@ -190,13 +190,13 @@ val list :
   zone_id:string ->
   ?page:float ->
   ?description:string ->
-  ?modified_on:string ->
+  ?modified_on:Ptime.t ->
   ?ip:string ->
   ?priority:float ->
   ?uri_search:string ->
   ?ip_range_search:string ->
   ?per_page:float ->
-  ?created_on:string ->
+  ?created_on:Ptime.t ->
   ?description_search:string ->
   ?ip_search:string ->
   unit ->

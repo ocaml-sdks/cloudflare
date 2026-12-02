@@ -133,7 +133,7 @@ end
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
         (** Optional description for the namespace. Max 256 characters.
 
@@ -147,7 +147,7 @@ Example: [Production environment]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     name:string ->
     ?public_endpoint_id:string ->
@@ -229,7 +229,7 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
         (** Optional description for the namespace. Max 256 characters.
 
@@ -243,7 +243,7 @@ Example: [Production environment]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     name:string ->
     ?public_endpoint_id:string ->

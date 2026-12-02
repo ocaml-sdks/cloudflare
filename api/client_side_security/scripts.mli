@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Script : sig
   type t = {
-    added_at : string;  (** Example: [2021-08-18T10:51:10.09615Z]. *)
+    added_at : Ptime.t option;  (** Example: [2021-08-18T10:51:10.09615Z]. *)
     cryptomining_score : int option;
         (** The cryptomining score of the JavaScript content. *)
     dataflow_score : int option;
@@ -22,7 +22,7 @@ module Script : sig
     fetched_at : string option;
         (** The timestamp of when the script was last fetched. *)
     first_page_url : string option;  (** Example: [blog.cloudflare.com/page]. *)
-    first_seen_at : string;  (** Example: [2021-08-18T10:51:08Z]. *)
+    first_seen_at : Ptime.t option;  (** Example: [2021-08-18T10:51:08Z]. *)
     hash : string option;  (** The computed hash of the analyzed script. *)
     host : string;  (** Example: [blog.cloudflare.com]. *)
     id : string;
@@ -31,7 +31,7 @@ module Script : sig
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     js_integrity_score : int option;
         (** The integrity score of the JavaScript content. *)
-    last_seen_at : string;  (** Example: [2021-09-02T09:57:54Z]. *)
+    last_seen_at : Ptime.t option;  (** Example: [2021-09-02T09:57:54Z]. *)
     magecart_score : int option;
         (** The magecart score of the JavaScript content. *)
     malicious_domain_categories : string list option;
@@ -58,18 +58,18 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** JSON codec. *)
 
   val make :
-    added_at:string ->
+    ?added_at:Ptime.t ->
     ?cryptomining_score:int ->
     ?dataflow_score:int ->
     ?domain_reported_malicious:bool ->
     ?fetched_at:string ->
     ?first_page_url:string ->
-    first_seen_at:string ->
+    ?first_seen_at:Ptime.t ->
     ?hash:string ->
     host:string ->
     ?id:string ->
     ?js_integrity_score:int ->
-    last_seen_at:string ->
+    ?last_seen_at:Ptime.t ->
     ?magecart_score:int ->
     ?malicious_domain_categories:string list ->
     ?malicious_url_categories:string list ->
@@ -162,7 +162,7 @@ end
 (** Response of {!val-get}. *)
 module Get_result : sig
   type t = {
-    added_at : string;  (** Example: [2021-08-18T10:51:10.09615Z]. *)
+    added_at : Ptime.t option;  (** Example: [2021-08-18T10:51:10.09615Z]. *)
     cryptomining_score : int option;
         (** The cryptomining score of the JavaScript content. *)
     dataflow_score : int option;
@@ -173,7 +173,7 @@ module Get_result : sig
     fetched_at : string option;
         (** The timestamp of when the script was last fetched. *)
     first_page_url : string option;  (** Example: [blog.cloudflare.com/page]. *)
-    first_seen_at : string;  (** Example: [2021-08-18T10:51:08Z]. *)
+    first_seen_at : Ptime.t option;  (** Example: [2021-08-18T10:51:08Z]. *)
     hash : string option;  (** The computed hash of the analyzed script. *)
     host : string;  (** Example: [blog.cloudflare.com]. *)
     id : string;
@@ -182,7 +182,7 @@ module Get_result : sig
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     js_integrity_score : int option;
         (** The integrity score of the JavaScript content. *)
-    last_seen_at : string;  (** Example: [2021-09-02T09:57:54Z]. *)
+    last_seen_at : Ptime.t option;  (** Example: [2021-09-02T09:57:54Z]. *)
     magecart_score : int option;
         (** The magecart score of the JavaScript content. *)
     malicious_domain_categories : string list option;
@@ -210,18 +210,18 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** JSON codec. *)
 
   val make :
-    added_at:string ->
+    ?added_at:Ptime.t ->
     ?cryptomining_score:int ->
     ?dataflow_score:int ->
     ?domain_reported_malicious:bool ->
     ?fetched_at:string ->
     ?first_page_url:string ->
-    first_seen_at:string ->
+    ?first_seen_at:Ptime.t ->
     ?hash:string ->
     host:string ->
     ?id:string ->
     ?js_integrity_score:int ->
-    last_seen_at:string ->
+    ?last_seen_at:Ptime.t ->
     ?magecart_score:int ->
     ?malicious_domain_categories:string list ->
     ?malicious_url_categories:string list ->

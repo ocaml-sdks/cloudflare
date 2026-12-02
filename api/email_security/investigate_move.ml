@@ -101,8 +101,8 @@ end
 
 module Move_response_item = struct
   type t = {
-    completed_at : string option;
-    completed_timestamp : string option;
+    completed_at : Ptime.t option;
+    completed_timestamp : Ptime.t option;
     destination : string option;
     item_count : int option;
     message_id : string option;
@@ -136,10 +136,12 @@ module Move_response_item = struct
           status;
           success;
         })
-    |> Jsont.Object.mem "completed_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "completed_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completed_at)
-    |> Jsont.Object.mem "completed_timestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "completed_timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completed_timestamp)
     |> Jsont.Object.mem "destination" (Jsont.option Jsont.string)

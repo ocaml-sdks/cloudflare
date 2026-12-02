@@ -6,15 +6,15 @@ module Users_2 = struct
   type t = {
     access_seat : bool option;
     active_device_count : float option;
-    created_at : string option;
+    created_at : Ptime.t option;
     email : string option;
     gateway_seat : bool option;
     id : string option;
-    last_successful_login : string option;
+    last_successful_login : Ptime.t option;
     name : string option;
     seat_uid : string option;
     uid : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -51,7 +51,8 @@ module Users_2 = struct
     |> Jsont.Object.mem "active_device_count" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.active_device_count)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
@@ -63,7 +64,8 @@ module Users_2 = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_successful_login" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_successful_login"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_successful_login)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -75,7 +77,8 @@ module Users_2 = struct
     |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

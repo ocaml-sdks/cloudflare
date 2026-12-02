@@ -170,10 +170,10 @@ module Rule = struct
   type t = {
     allowed_modes : Schemas_mode.t list;
     configuration : Configuration.t;
-    created_on : string option;
+    created_on : Ptime.t option;
     id : string;
     mode : Schemas_mode.t;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     notes : string option;
   }
 
@@ -195,13 +195,15 @@ module Rule = struct
          ~enc:(fun (r : t) -> r.allowed_modes)
     |> Jsont.Object.mem "configuration" Configuration.jsont ~enc:(fun (r : t) ->
         r.configuration)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "mode" Schemas_mode.jsont ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "notes" (Jsont.option Jsont.string)

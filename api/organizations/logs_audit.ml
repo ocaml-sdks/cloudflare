@@ -6,7 +6,7 @@ module Audit_log_action = struct
   type t = {
     description : string option;
     result : string option;
-    time : string option;
+    time : Ptime.t option;
     type_ : string option;
   }
 
@@ -20,7 +20,8 @@ module Audit_log_action = struct
     |> Jsont.Object.mem "result" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.mem "time" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time)
     |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
@@ -445,8 +446,8 @@ let get ~organization_id ?action_result ?action_type ?actor_context ?actor_email
              resource_type_not;
            Cloudflare_runtime.Query.opt_list "resource_scope.not" Stdlib.Fun.id
              resource_scope_not;
-           [ ("since", Stdlib.Fun.id since) ];
-           [ ("before", Stdlib.Fun.id before) ];
+           [ ("since", Openapi_runtime.date_to_string since) ];
+           [ ("before", Openapi_runtime.date_to_string before) ];
            Cloudflare_runtime.Query.opt "direction" Get_direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "limit" Cloudflare_runtime.Query.float
@@ -480,9 +481,9 @@ let history ~organization_id ~id ~action_time ~since ~before ?direction ?limit
     ~query:
       (Stdlib.List.concat
          [
-           [ ("action_time", Stdlib.Fun.id action_time) ];
-           [ ("since", Stdlib.Fun.id since) ];
-           [ ("before", Stdlib.Fun.id before) ];
+           [ ("action_time", Openapi_runtime.date_time_to_string action_time) ];
+           [ ("since", Openapi_runtime.date_to_string since) ];
+           [ ("before", Openapi_runtime.date_to_string before) ];
            Cloudflare_runtime.Query.opt "direction" Get_direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "limit" Cloudflare_runtime.Query.float

@@ -49,7 +49,7 @@ module Permission_group_meta = struct
     deprecated : string option;
     description : string option;
     editable : string option;
-    eol_at : string option;
+    eol_at : Ptime.t option;
     label : string option;
     scopes : string option;
     visibility : string option;
@@ -89,7 +89,8 @@ module Permission_group_meta = struct
     |> Jsont.Object.mem "editable" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.editable)
-    |> Jsont.Object.mem "eol_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "eol_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.eol_at)
     |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
@@ -230,13 +231,13 @@ module Token_base = struct
   type t = {
     condition : Condition.t option;
     creator_email_at_creation : string option;
-    expires_on : string option;
+    expires_on : Ptime.t option;
     id : string option;
-    issued_on : string option;
-    last_used_on : string option;
-    modified_on : string option;
+    issued_on : Ptime.t option;
+    last_used_on : Ptime.t option;
+    modified_on : Ptime.t option;
     name : string option;
-    not_before : string option;
+    not_before : Ptime.t option;
     policies : Policy_with_permission_groups_and_resources.t list option;
     provisioner_id : string option;
     provisioner_type : string option;
@@ -287,25 +288,30 @@ module Token_base = struct
     |> Jsont.Object.mem "creator_email_at_creation" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.creator_email_at_creation)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "issued_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "issued_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issued_on)
-    |> Jsont.Object.mem "last_used_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_used_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_used_on)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "not_before" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "not_before"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.not_before)
     |> Jsont.Object.mem "policies"
@@ -365,9 +371,9 @@ end
 module Create_payload = struct
   type t = {
     condition : Condition.t option;
-    expires_on : string option;
+    expires_on : Ptime.t option;
     name : string;
-    not_before : string option;
+    not_before : Ptime.t option;
     policies : Policy_with_permission_groups_and_resources.t list;
   }
 
@@ -378,12 +384,14 @@ module Create_payload = struct
     |> Jsont.Object.mem "condition" (Jsont.option Condition.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.condition)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "not_before" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "not_before"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.not_before)
     |> Jsont.Object.mem "policies"
@@ -401,13 +409,13 @@ module Token_with_value = struct
   type t = {
     condition : Condition.t option;
     creator_email_at_creation : string option;
-    expires_on : string option;
+    expires_on : Ptime.t option;
     id : string option;
-    issued_on : string option;
-    last_used_on : string option;
-    modified_on : string option;
+    issued_on : Ptime.t option;
+    last_used_on : Ptime.t option;
+    modified_on : Ptime.t option;
     name : string option;
-    not_before : string option;
+    not_before : Ptime.t option;
     policies : Policy_with_permission_groups_and_resources.t list option;
     provisioner_id : string option;
     provisioner_type : string option;
@@ -461,25 +469,30 @@ module Token_with_value = struct
     |> Jsont.Object.mem "creator_email_at_creation" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.creator_email_at_creation)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "issued_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "issued_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issued_on)
-    |> Jsont.Object.mem "last_used_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_used_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_used_on)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "not_before" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "not_before"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.not_before)
     |> Jsont.Object.mem "policies"
@@ -532,9 +545,9 @@ end
 
 module Verify_result = struct
   type t = {
-    expires_on : string option;
+    expires_on : Ptime.t option;
     id : string;
-    not_before : string option;
+    not_before : Ptime.t option;
     status : Token_status.t;
   }
 
@@ -542,12 +555,14 @@ module Verify_result = struct
     Jsont.Object.map ~kind:"Verify_result"
       (fun expires_on id not_before status ->
         { expires_on; id; not_before; status })
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "not_before" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "not_before"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.not_before)
     |> Jsont.Object.mem "status" Token_status.jsont ~enc:(fun (r : t) ->
@@ -562,13 +577,13 @@ module Token_body = struct
   type t = {
     condition : Condition.t option;
     creator_email_at_creation : string option;
-    expires_on : string option;
+    expires_on : Ptime.t option;
     id : string option;
-    issued_on : string option;
-    last_used_on : string option;
-    modified_on : string option;
+    issued_on : Ptime.t option;
+    last_used_on : Ptime.t option;
+    modified_on : Ptime.t option;
     name : string;
-    not_before : string option;
+    not_before : Ptime.t option;
     policies : Policy_with_permission_groups_and_resources.t list;
     provisioner_id : string option;
     provisioner_type : string option;
@@ -619,24 +634,29 @@ module Token_body = struct
     |> Jsont.Object.mem "creator_email_at_creation" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.creator_email_at_creation)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "issued_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "issued_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issued_on)
-    |> Jsont.Object.mem "last_used_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_used_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_used_on)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "not_before" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "not_before"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.not_before)
     |> Jsont.Object.mem "policies"

@@ -68,7 +68,11 @@ module Action = struct
 end
 
 module Expiration = struct
-  type t = { duration : int option; expired : bool option; expires_at : string }
+  type t = {
+    duration : int option;
+    expired : bool option;
+    expires_at : Ptime.t;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Expiration" (fun duration expired expires_at ->
@@ -79,8 +83,7 @@ module Expiration = struct
     |> Jsont.Object.mem "expired" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expired)
-    |> Jsont.Object.mem "expires_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+    |> Jsont.Object.mem "expires_at" Openapi_runtime.date_time
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -1049,8 +1052,8 @@ end
 module Rules = struct
   type t = {
     action : Action.t;
-    created_at : string option;
-    deleted_at : string option;
+    created_at : Ptime.t option;
+    deleted_at : Ptime.t option;
     description : string option;
     device_posture : string option;
     enabled : bool;
@@ -1066,7 +1069,7 @@ module Rules = struct
     sharable : bool option;
     source_account : string option;
     traffic : string;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     version : int option;
     warning_status : string option;
   }
@@ -1120,10 +1123,12 @@ module Rules = struct
           warning_status;
         })
     |> Jsont.Object.mem "action" Action.jsont ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "deleted_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleted_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -1168,7 +1173,8 @@ module Rules = struct
          ~enc:(fun (r : t) -> r.source_account)
     |> Jsont.Object.mem "traffic" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.traffic)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "version" (Jsont.option Jsont.int)

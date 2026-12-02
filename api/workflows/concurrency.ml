@@ -3,13 +3,19 @@
 [@@@warning "-30"]
 
 module List_item = struct
-  type t = { created_on : string; id : string; limit : int64; name : string }
+  type t = {
+    created_on : Ptime.t option;
+    id : string;
+    limit : int64;
+    name : string;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"List_item" (fun created_on id limit name ->
         { created_on; id; limit; name })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -19,7 +25,7 @@ module List_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_on ~id ~limit ~name () = { created_on; id; limit; name }
+  let make ?created_on ~id ~limit ~name () = { created_on; id; limit; name }
 end
 
 module Create_body = struct
@@ -37,13 +43,19 @@ module Create_body = struct
 end
 
 module Create_result = struct
-  type t = { created_on : string; id : string; limit : int64; name : string }
+  type t = {
+    created_on : Ptime.t option;
+    id : string;
+    limit : int64;
+    name : string;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_result" (fun created_on id limit name ->
         { created_on; id; limit; name })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -53,7 +65,7 @@ module Create_result = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_on ~id ~limit ~name () = { created_on; id; limit; name }
+  let make ?created_on ~id ~limit ~name () = { created_on; id; limit; name }
 end
 
 module Get_result_referencing_workflows_item = struct
@@ -75,7 +87,7 @@ end
 
 module Get_result = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
     limit : int64;
     name : string;
@@ -87,7 +99,8 @@ module Get_result = struct
       (fun created_on id limit name referencing_workflows ->
         { created_on; id; limit; name; referencing_workflows })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -102,7 +115,7 @@ module Get_result = struct
          ~enc:(fun (r : t) -> r.referencing_workflows)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_on ~id ~limit ~name ~referencing_workflows () =
+  let make ?created_on ~id ~limit ~name ~referencing_workflows () =
     { created_on; id; limit; name; referencing_workflows }
 end
 

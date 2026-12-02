@@ -56,8 +56,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val get :
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   ?cdn_traffic:bool ->
   unit ->
   Zone_report.t Cloudflare_runtime.page Cloudflare_runtime.op

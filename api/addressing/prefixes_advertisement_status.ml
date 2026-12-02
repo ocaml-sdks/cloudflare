@@ -3,7 +3,7 @@
 [@@@warning "-30"]
 
 module Get_result = struct
-  type t = { advertised : bool option; advertised_modified_at : string option }
+  type t = { advertised : bool option; advertised_modified_at : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_result"
@@ -12,7 +12,8 @@ module Get_result = struct
     |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advertised)
-    |> Jsont.Object.mem "advertised_modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "advertised_modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advertised_modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

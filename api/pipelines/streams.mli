@@ -287,7 +287,7 @@ end
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     endpoint : string option;
         (** Indicates the endpoint URL of this stream.
 
@@ -298,7 +298,7 @@ Example: [https://01234567890123457689012345678901.ingest.cloudflare.com/v1]. *)
         (** Indicates a unique identifier for this stream.
 
 Example: [01234567890123457689012345678901]. *)
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
         (** Indicates the name of the Stream.
 
@@ -316,12 +316,12 @@ Example: [3]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?endpoint:string ->
     ?format:Format.t ->
     http:List_item_http.t ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     ?schema:Connection_schema.t ->
     version:int ->
@@ -441,7 +441,7 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     endpoint : string option;
         (** Indicates the endpoint URL of this stream.
 
@@ -452,7 +452,7 @@ Example: [https://01234567890123457689012345678901.ingest.cloudflare.com/v1]. *)
         (** Indicates a unique identifier for this stream.
 
 Example: [01234567890123457689012345678901]. *)
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
         (** Indicates the name of the Stream.
 
@@ -470,12 +470,12 @@ Example: [3]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?endpoint:string ->
     ?format:Format.t ->
     http:List_item_http.t ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     ?schema:Connection_schema.t ->
     version:int ->

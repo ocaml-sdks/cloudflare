@@ -631,8 +631,8 @@ val list :
   app_id:string ->
   ?page_no:float ->
   ?per_page:float ->
-  ?start_time:string ->
-  ?end_time:string ->
+  ?start_time:Ptime.t ->
+  ?end_time:Ptime.t ->
   ?search:string ->
   ?status:List_status.t ->
   unit ->

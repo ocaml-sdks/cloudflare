@@ -54,7 +54,7 @@ module Secret_object : sig
         (** Freeform text describing the secret.
 
 Example: [info about my secret]. *)
-    created : string;
+    created : Ptime.t option;
         (** When the secret was created.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -62,7 +62,7 @@ Example: [2023-09-21T18:56:32.624632Z]. *)
         (** Secret identifier tag.
 
 Example: [3fd85f74b32742f1bff64a85009dda07]. *)
-    modified : string;
+    modified : Ptime.t option;
         (** When the secret was modified.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -88,9 +88,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val make :
     ?comment:string ->
-    ?created:string ->
+    ?created:Ptime.t ->
     ?id:string ->
-    ?modified:string ->
+    ?modified:Ptime.t ->
     name:string ->
     ?scopes:Inheritable_scopes_item.t list ->
     status:Secret_status.t ->

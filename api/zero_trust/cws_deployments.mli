@@ -47,7 +47,7 @@ module Deployment : sig
   type t = {
     basic_auth_credential_ids : string list option;
         (** IDs of basic-auth credentials attached to this deployment *)
-    created_at : string;
+    created_at : Ptime.t option;
     default_mode : Deployment_default_mode.t;
         (** Default traffic decision when no policy set matches *)
     description : string option;  (** Optional free-form description. *)
@@ -63,7 +63,7 @@ module Deployment : sig
         (** Whether OPA builtin failures are raised as runtime evaluation errors *)
     tags : string Cloudflare_runtime.String_map.t;
         (** Tags attached to this deployment *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -71,7 +71,7 @@ module Deployment : sig
 
   val make :
     ?basic_auth_credential_ids:string list ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     default_mode:Deployment_default_mode.t ->
     ?description:string ->
     ?domain_acl_id:string ->
@@ -81,7 +81,7 @@ module Deployment : sig
     ?policy_set_ids:string list ->
     rego_raise_error:bool ->
     tags:string Cloudflare_runtime.String_map.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

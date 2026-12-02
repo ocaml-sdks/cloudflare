@@ -11,12 +11,12 @@
 (** Response of {!val-get}. *)
 module Full_managed_label : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string;
         (** The description of the label
 
 Example: [All endpoints that deal with logins]. *)
-    last_updated : string;
+    last_updated : Ptime.t option;
     metadata : Jsont.json;
         [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
     name : string;  (** The name of the label
@@ -33,9 +33,9 @@ Example: [login]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     description:string ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     metadata:Jsont.json ->
     name:string ->
     source:string ->

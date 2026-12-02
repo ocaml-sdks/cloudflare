@@ -26,11 +26,11 @@ end
 
 module List_item = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     jurisdiction : List_item_jurisdiction.t;
     namespace : string;
     repo_count : int64;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -38,7 +38,8 @@ module List_item = struct
       (fun created_at jurisdiction namespace repo_count updated_at ->
         { created_at; jurisdiction; namespace; repo_count; updated_at })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "jurisdiction" List_item_jurisdiction.jsont
          ~enc:(fun (r : t) -> r.jurisdiction)
@@ -47,11 +48,12 @@ module List_item = struct
     |> Jsont.Object.mem "repo_count" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.repo_count)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~jurisdiction ~namespace ~repo_count ~updated_at () =
+  let make ?created_at ~jurisdiction ~namespace ~repo_count ?updated_at () =
     { created_at; jurisdiction; namespace; repo_count; updated_at }
 end
 
@@ -99,11 +101,11 @@ end
 
 module Create_result = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     jurisdiction : List_item_jurisdiction.t;
     namespace : string;
     repo_count : int64;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -111,7 +113,8 @@ module Create_result = struct
       (fun created_at jurisdiction namespace repo_count updated_at ->
         { created_at; jurisdiction; namespace; repo_count; updated_at })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "jurisdiction" List_item_jurisdiction.jsont
          ~enc:(fun (r : t) -> r.jurisdiction)
@@ -120,11 +123,12 @@ module Create_result = struct
     |> Jsont.Object.mem "repo_count" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.repo_count)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~jurisdiction ~namespace ~repo_count ~updated_at () =
+  let make ?created_at ~jurisdiction ~namespace ~repo_count ?updated_at () =
     { created_at; jurisdiction; namespace; repo_count; updated_at }
 end
 

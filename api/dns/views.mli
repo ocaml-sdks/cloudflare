@@ -11,11 +11,11 @@
 (** An item of the response of {!val-list}. *)
 module Dns_view_response : sig
   type t = {
-    created_time : string;
+    created_time : Ptime.t option;
         (** When the view was created.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
-    modified_time : string;
+    modified_time : Ptime.t option;
         (** When the view was last modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -33,8 +33,8 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_time:string ->
-    ?modified_time:string ->
+    ?created_time:Ptime.t ->
+    ?modified_time:Ptime.t ->
     name:string ->
     zones:string list ->
     id:string ->
@@ -98,11 +98,11 @@ end
 (** Request body of {!val-create}. *)
 module Dns_view_post : sig
   type t = {
-    created_time : string option;
+    created_time : Ptime.t option;
         (** When the view was created.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
-    modified_time : string option;
+    modified_time : Ptime.t option;
         (** When the view was last modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -116,8 +116,8 @@ Example: [my view]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_time:string ->
-    ?modified_time:string ->
+    ?created_time:Ptime.t ->
+    ?modified_time:Ptime.t ->
     ?name:string ->
     ?zones:string list ->
     unit ->
@@ -128,11 +128,11 @@ end
 (** Request body of {!val-edit}. *)
 module Dns_view_patch : sig
   type t = {
-    created_time : string option;
+    created_time : Ptime.t option;
         (** When the view was created.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
-    modified_time : string option;
+    modified_time : Ptime.t option;
         (** When the view was last modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -146,8 +146,8 @@ Example: [my view]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_time:string ->
-    ?modified_time:string ->
+    ?created_time:Ptime.t ->
+    ?modified_time:Ptime.t ->
     ?name:string ->
     ?zones:string list ->
     unit ->

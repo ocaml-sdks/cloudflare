@@ -32,7 +32,7 @@ module Get_result : sig
     id : string;  (** ID of the zone setting.
 
 Example: [aegis]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -45,7 +45,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val make :
     editable:bool ->
     id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Aegis_value.t ->
     unit ->
     t
@@ -73,7 +73,7 @@ module Delete_result : sig
     id : string;  (** ID of the zone setting.
 
 Example: [aegis]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -86,7 +86,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val make :
     editable:bool ->
     id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?value:Aegis_value.t ->
     unit ->
     t

@@ -4,13 +4,13 @@
 
 module Connection = struct
   type t = {
-    added_at : string;
+    added_at : Ptime.t option;
     domain_reported_malicious : bool option;
     first_page_url : string option;
-    first_seen_at : string;
+    first_seen_at : Ptime.t option;
     host : string;
     id : string;
-    last_seen_at : string;
+    last_seen_at : Ptime.t option;
     malicious_domain_categories : string list option;
     malicious_url_categories : string list option;
     page_urls : string list option;
@@ -51,8 +51,10 @@ module Connection = struct
           url_contains_cdn_cgi_path;
           url_reported_malicious;
         })
-    |> Jsont.Object.mem "added_at" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.added_at)
+    |> Jsont.Object.mem "added_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.added_at)
     |> Jsont.Object.mem "domain_reported_malicious" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.domain_reported_malicious)
@@ -60,14 +62,16 @@ module Connection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_page_url)
     |> Jsont.Object.mem "first_seen_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_seen_at)
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_seen_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen_at)
     |> Jsont.Object.mem "malicious_domain_categories"
          (Jsont.option (Jsont.list Jsont.string))
@@ -91,8 +95,8 @@ module Connection = struct
          ~enc:(fun (r : t) -> r.url_reported_malicious)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~added_at ?domain_reported_malicious ?first_page_url ~first_seen_at
-      ~host ?(id = "") ~last_seen_at ?malicious_domain_categories
+  let make ?added_at ?domain_reported_malicious ?first_page_url ?first_seen_at
+      ~host ?(id = "") ?last_seen_at ?malicious_domain_categories
       ?malicious_url_categories ?page_urls ~url ~url_contains_cdn_cgi_path
       ?url_reported_malicious () =
     {

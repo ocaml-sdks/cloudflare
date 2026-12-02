@@ -107,7 +107,7 @@ module Pcaps_response_simple = struct
   type t = {
     filter_v1 : Pcaps_filter_v1.t option;
     id : string option;
-    offset_time : string option;
+    offset_time : Ptime.t option;
     status : Pcaps_status.t option;
     submitted : string option;
     system : string option;
@@ -134,7 +134,8 @@ module Pcaps_response_simple = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "offset_time" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "offset_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.offset_time)
     |> Jsont.Object.mem "status" (Jsont.option Pcaps_status.jsont)
@@ -169,7 +170,7 @@ module Pcaps_response_full = struct
     id : string option;
     packets_captured : int option;
     status : Pcaps_status.t option;
-    stop_requested : string option;
+    stop_requested : Ptime.t option;
     submitted : string option;
     system : string option;
     time_limit : float option;
@@ -232,7 +233,8 @@ module Pcaps_response_full = struct
     |> Jsont.Object.mem "status" (Jsont.option Pcaps_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "stop_requested" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "stop_requested"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stop_requested)
     |> Jsont.Object.mem "submitted" (Jsont.option Jsont.string)
@@ -330,7 +332,7 @@ end
 module Pcaps_request_simple = struct
   type t = {
     filter_v1 : Pcaps_filter_v1.t option;
-    offset_time : string option;
+    offset_time : Ptime.t option;
     packet_limit : float;
     system : string;
     time_limit : float;
@@ -344,7 +346,8 @@ module Pcaps_request_simple = struct
     |> Jsont.Object.mem "filter_v1" (Jsont.option Pcaps_filter_v1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter_v1)
-    |> Jsont.Object.mem "offset_time" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "offset_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.offset_time)
     |> Jsont.Object.mem "packet_limit"

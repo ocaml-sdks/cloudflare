@@ -186,7 +186,7 @@ end
 
 module List_item = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
     name : string;
     public_endpoint_id : string option;
@@ -204,8 +204,10 @@ module List_item = struct
           public_endpoint_id;
           public_endpoint_params;
         })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
@@ -350,7 +352,7 @@ end
 
 module Create_result = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
     name : string;
     public_endpoint_id : string option;
@@ -368,8 +370,10 @@ module Create_result = struct
           public_endpoint_id;
           public_endpoint_params;
         })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)

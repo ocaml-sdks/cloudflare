@@ -56,7 +56,7 @@ module Direct_upload_request : sig
 Example: [creator-id_abcde12345]. *)
     encoding_mode : Encoding_mode.t option;
         (** Specifies whether to generate a preview rendition before the standard encoding ladder. [default] generates only the standard encoding ladder. [previewFirst] generates a preview rendition first. *)
-    expiry : string option;
+    expiry : Ptime.t option;
         (** The date and time after upload when videos will not be accepted.
 
 Example: [2021-01-02T02:20:00Z]. *)
@@ -71,7 +71,7 @@ Example: [2021-01-02T02:20:00Z]. *)
         (** Indicates whether the video can be a accessed using the UID. When set to [true], a signed token must be generated with a signing key to view the video.
 
 Example: [true]. *)
-    scheduled_deletion : string option;
+    scheduled_deletion : Ptime.t option;
         (** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a [null] value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -89,11 +89,11 @@ Example: [0.529241]. *)
     ?allowed_origins:string list ->
     ?creator:string ->
     ?encoding_mode:Encoding_mode.t ->
-    ?expiry:string ->
+    ?expiry:Ptime.t ->
     max_duration_seconds:int ->
     ?meta:Jsont.json ->
     ?require_signed_ur_ls:bool ->
-    ?scheduled_deletion:string ->
+    ?scheduled_deletion:Ptime.t ->
     ?thumbnail_timestamp_pct:float ->
     ?watermark:Watermark_at_upload.t ->
     unit ->
@@ -104,7 +104,7 @@ end
 (** Type of the [watermark] member of {!Create_result.t}. *)
 module Watermarks : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** The date and a time a watermark profile was created.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -148,7 +148,7 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?downloaded_from:string ->
     ?height:int ->
     ?name:string ->
@@ -167,7 +167,7 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    scheduled_deletion : string option;
+    scheduled_deletion : Ptime.t option;
         (** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a [null] value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -186,7 +186,7 @@ Example: [www.example.com/samplepath]. *)
   (** JSON codec. *)
 
   val make :
-    ?scheduled_deletion:string ->
+    ?scheduled_deletion:Ptime.t ->
     ?uid:string ->
     ?upload_url:string ->
     ?watermark:Watermarks.t ->

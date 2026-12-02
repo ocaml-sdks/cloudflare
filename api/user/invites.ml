@@ -26,12 +26,12 @@ end
 
 module User_invite = struct
   type t = {
-    expires_on : string option;
+    expires_on : Ptime.t option;
     id : string option;
     invited_by : string option;
     invited_member_email : string option;
     invited_member_id : string option;
-    invited_on : string option;
+    invited_on : Ptime.t option;
     organization_id : string;
     organization_is_enforcing_twofactor : bool option;
     organization_name : string option;
@@ -67,7 +67,8 @@ module User_invite = struct
           roles;
           status;
         })
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -82,7 +83,8 @@ module User_invite = struct
     |> Jsont.Object.mem "invited_member_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.invited_member_id)
-    |> Jsont.Object.mem "invited_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "invited_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.invited_on)
     |> Jsont.Object.mem "organization_id"

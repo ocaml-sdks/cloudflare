@@ -4,7 +4,7 @@
 
 module Create_body = struct
   type t = {
-    as_of : string option;
+    as_of : Ptime.t option;
     candidate_limit : int option;
     dataset_ids : string list option;
     emerging_min_current_count : int option;
@@ -36,7 +36,8 @@ module Create_body = struct
           established_min_relative_delta;
           window_days;
         })
-    |> Jsont.Object.mem "as_of" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "as_of"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.as_of)
     |> Jsont.Object.mem "candidate_limit" (Jsont.option Jsont.int)

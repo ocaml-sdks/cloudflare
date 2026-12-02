@@ -134,9 +134,9 @@ end
 
 module Upsert_repo_connection_response = struct
   type t = {
-    created_on : string option;
-    deleted_on : string option;
-    modified_on : string option;
+    created_on : Ptime.t option;
+    deleted_on : Ptime.t option;
+    modified_on : Ptime.t option;
     provider_account_id : string option;
     provider_account_name : string option;
     provider_type : Scm_provider_type.t option;
@@ -169,13 +169,16 @@ module Upsert_repo_connection_response = struct
           repo_id;
           repo_name;
         })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deleted_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleted_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_on)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "provider_account_id" (Jsont.option Jsont.string)
@@ -222,11 +225,11 @@ module Trigger_response = struct
     build_command : string option;
     build_token_name : string option;
     build_token_uuid : string option;
-    created_on : string option;
-    deleted_on : string option;
+    created_on : Ptime.t option;
+    deleted_on : Ptime.t option;
     deploy_command : string option;
     external_script_id : string option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     path_excludes : string list option;
     path_includes : string list option;
     repo_connection : Upsert_repo_connection_response.t option;
@@ -295,10 +298,12 @@ module Trigger_response = struct
     |> Jsont.Object.mem "build_token_uuid" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.build_token_uuid)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deleted_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleted_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_on)
     |> Jsont.Object.mem "deploy_command" (Jsont.option Jsont.string)
@@ -307,7 +312,8 @@ module Trigger_response = struct
     |> Jsont.Object.mem "external_script_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.external_script_id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "path_excludes"
@@ -747,8 +753,8 @@ end
 
 module Build_response_pull_request = struct
   type t = {
-    closed_on : string option;
-    created_on : string option;
+    closed_on : Ptime.t option;
+    created_on : Ptime.t option;
     pull_request_url : string option;
   }
 
@@ -756,10 +762,12 @@ module Build_response_pull_request = struct
     Jsont.Object.map ~kind:"Build_response_pull_request"
       (fun closed_on created_on pull_request_url ->
         { closed_on; created_on; pull_request_url })
-    |> Jsont.Object.mem "closed_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "closed_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.closed_on)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "pull_request_url" (Jsont.option Jsont.string)
@@ -798,11 +806,11 @@ module Build_response_trigger = struct
     branch_includes : string list option;
     build_caching_enabled : bool option;
     build_command : string option;
-    created_on : string option;
-    deleted_on : string option;
+    created_on : Ptime.t option;
+    deleted_on : Ptime.t option;
     deploy_command : string option;
     external_script_id : string option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     path_excludes : string list option;
     path_includes : string list option;
     repo_connection : Upsert_repo_connection_response.t option;
@@ -861,10 +869,12 @@ module Build_response_trigger = struct
     |> Jsont.Object.mem "build_command" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.build_command)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deleted_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleted_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_on)
     |> Jsont.Object.mem "deploy_command" (Jsont.option Jsont.string)
@@ -873,7 +883,8 @@ module Build_response_trigger = struct
     |> Jsont.Object.mem "external_script_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.external_script_id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "path_excludes"
@@ -927,15 +938,15 @@ module Build_response = struct
     build_outcome : Build_outcome.t option;
     build_trigger_metadata : Build_trigger_metadata_response.t option;
     build_uuid : string option;
-    created_on : string option;
+    created_on : Ptime.t option;
     deploy_hook : Build_response_deploy_hook.t option;
-    initializing_on : string option;
-    modified_on : string option;
+    initializing_on : Ptime.t option;
+    modified_on : Ptime.t option;
     preview_url : string option;
     pull_request : Build_response_pull_request.t option;
-    running_on : string option;
+    running_on : Ptime.t option;
     status : Build_status.t option;
-    stopped_on : string option;
+    stopped_on : Ptime.t option;
     trigger : Build_response_trigger.t option;
   }
 
@@ -981,17 +992,20 @@ module Build_response = struct
     |> Jsont.Object.mem "build_uuid" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.build_uuid)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "deploy_hook"
          (Jsont.option Build_response_deploy_hook.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deploy_hook)
-    |> Jsont.Object.mem "initializing_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "initializing_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.initializing_on)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "preview_url" (Jsont.option Jsont.string)
@@ -1001,13 +1015,15 @@ module Build_response = struct
          (Jsont.option Build_response_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "running_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "running_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.running_on)
     |> Jsont.Object.mem "status" (Jsont.option Build_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "stopped_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "stopped_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stopped_on)
     |> Jsont.Object.mem "trigger" (Jsont.option Build_response_trigger.jsont)

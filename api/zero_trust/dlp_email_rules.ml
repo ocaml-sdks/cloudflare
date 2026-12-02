@@ -137,13 +137,13 @@ module Email_rule = struct
   type t = {
     action : Email_rule_action.t;
     conditions : Email_rule_condition.t list;
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     enabled : bool;
     name : string;
     priority : int;
     rule_id : string;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -177,7 +177,8 @@ module Email_rule = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.conditions)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -191,12 +192,13 @@ module Email_rule = struct
     |> Jsont.Object.mem "rule_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.rule_id)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ~conditions ~created_at ?description ~enabled ~name ~priority
-      ~rule_id ~updated_at () =
+  let make ~action ~conditions ?created_at ?description ~enabled ~name ~priority
+      ~rule_id ?updated_at () =
     {
       action;
       conditions;

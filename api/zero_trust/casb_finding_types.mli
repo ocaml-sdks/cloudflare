@@ -166,7 +166,7 @@ module Base_finding_type : sig
 Example: [GoogleWorkspaceFile]. *)
     asset_vendor : Base_finding_type_asset_vendor.t option;
     category : Base_finding_type_category.t;
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Timestamp when the finding type was created.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -198,7 +198,7 @@ Example: [Slack File Publicly Accessible]. *)
     quarantined : bool option;
         (** Whether evaluation of this finding type is suspended by an operator. Present only when true. *)
     severity : Base_finding_type_severity.t;
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** Timestamp when the finding type was last updated.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -218,7 +218,7 @@ Example: [Google Workspace]. *)
     ?asset_class:string ->
     ?asset_vendor:Base_finding_type_asset_vendor.t ->
     category:Base_finding_type_category.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     ?expression:string ->
     ?id:string ->
@@ -228,7 +228,7 @@ Example: [Google Workspace]. *)
     ?origin:Base_finding_type_origin.t ->
     ?quarantined:bool ->
     severity:Base_finding_type_severity.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?vendor:string ->
     ?version:int ->
     unit ->
@@ -438,7 +438,7 @@ module Custom_finding_type_response : sig
 Example: [GoogleWorkspaceFile]. *)
     asset_vendor : Base_finding_type_asset_vendor.t;
     category : Base_finding_type_category.t;
-    created_at : string;
+    created_at : Ptime.t option;
         (** Timestamp when the finding type was created.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -470,7 +470,7 @@ Example: [Slack File Publicly Accessible]. *)
     quarantined : bool option;
         (** Whether evaluation of this finding type is suspended by an operator. Present only when true. *)
     severity : Base_finding_type_severity.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** Timestamp when the finding type was last updated.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -490,7 +490,7 @@ Example: [Google Workspace]. *)
     asset_class:string ->
     asset_vendor:Base_finding_type_asset_vendor.t ->
     category:Base_finding_type_category.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     expression:string ->
     ?id:string ->
@@ -500,7 +500,7 @@ Example: [Google Workspace]. *)
     origin:Base_finding_type_origin.t ->
     ?quarantined:bool ->
     severity:Base_finding_type_severity.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?vendor:string ->
     ?version:int ->
     unit ->
@@ -641,8 +641,8 @@ val list :
   ?severities:Finding_type_severity_enum.t list ->
   ?search:string ->
   ?quarantined:bool ->
-  ?min_updated_at:string ->
-  ?max_updated_at:string ->
+  ?min_updated_at:Ptime.t ->
+  ?max_updated_at:Ptime.t ->
   ?order:List_order.t ->
   ?direction:List_direction.t ->
   unit ->

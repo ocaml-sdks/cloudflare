@@ -247,7 +247,7 @@ end
 module Hyperdrive_config_response : sig
   type t = {
     caching : Hyperdrive_caching_response.t;
-    created_on : string option;
+    created_on : Ptime.t option;
         (** Defines the creation time of the Hyperdrive configuration.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -257,7 +257,7 @@ Example: [2017-01-01T00:00:00Z]. *)
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     integration : Hyperdrive_planet_scale_integration.t option;
         (** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Defines the last modified time of the Hyperdrive configuration.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -275,7 +275,7 @@ Example: [example-hyperdrive]. *)
 Maximum allowed: 20 for free tier accounts, 100 for paid tier accounts. If not specified, defaults to 20 for free tier and 60 for paid tier. Certain Cloudflare-managed origins may be permitted a higher limit. Contact Cloudflare if you need a higher limit.
 
 Example: [60]. *)
-    restarted_on : string option;
+    restarted_on : Ptime.t option;
         (** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -286,15 +286,15 @@ Example: [2017-01-01T00:00:00Z]. *)
 
   val make :
     caching:Hyperdrive_caching_response.t ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?id:string ->
     ?integration:Hyperdrive_planet_scale_integration.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?mtls:Hyperdrive_mtls.t ->
     name:string ->
     origin:Hyperdrive_origin_full.t ->
     ?origin_connection_limit:int ->
-    ?restarted_on:string ->
+    ?restarted_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -507,7 +507,7 @@ end
 module Hyperdrive_config : sig
   type t = {
     caching : Hyperdrive_caching.t option;
-    created_on : string option;
+    created_on : Ptime.t option;
         (** Defines the creation time of the Hyperdrive configuration.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -515,7 +515,7 @@ Example: [2017-01-01T00:00:00Z]. *)
         (** Define configurations using a unique string identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Defines the last modified time of the Hyperdrive configuration.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -533,7 +533,7 @@ Example: [example-hyperdrive]. *)
 Maximum allowed: 20 for free tier accounts, 100 for paid tier accounts. If not specified, defaults to 20 for free tier and 60 for paid tier. Certain Cloudflare-managed origins may be permitted a higher limit. Contact Cloudflare if you need a higher limit.
 
 Example: [60]. *)
-    restarted_on : string option;
+    restarted_on : Ptime.t option;
         (** Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -544,14 +544,14 @@ Example: [2017-01-01T00:00:00Z]. *)
 
   val make :
     ?caching:Hyperdrive_caching.t ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?mtls:Hyperdrive_mtls.t ->
     name:string ->
     origin:Hyperdrive_origin_full.t ->
     ?origin_connection_limit:int ->
-    ?restarted_on:string ->
+    ?restarted_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -595,7 +595,7 @@ module List_item : sig
     chunk : bool;
     chunk_overlap : float option;
     chunk_size : float option;
-    created_at : string;
+    created_at : Ptime.t option;
     created_by : string option;
     custom_metadata : List_item_custom_metadata_item.t list option;
     embedding_model : string option;
@@ -606,10 +606,10 @@ module List_item : sig
     id : string;
     index_method : List_item_index_method.t;
     indexing_options : List_item_indexing_options.t option;
-    last_activity : string option;
+    last_activity : Ptime.t option;
     max_num_results : float option;
     metadata : List_item_metadata.t option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     modified_by : string option;
     namespace : string;
     paused : bool;
@@ -655,7 +655,7 @@ module List_item : sig
     chunk:bool ->
     ?chunk_overlap:float ->
     ?chunk_size:float ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?created_by:string ->
     ?custom_metadata:List_item_custom_metadata_item.t list ->
     ?embedding_model:string ->
@@ -666,10 +666,10 @@ module List_item : sig
     id:string ->
     index_method:List_item_index_method.t ->
     ?indexing_options:List_item_indexing_options.t ->
-    ?last_activity:string ->
+    ?last_activity:Ptime.t ->
     ?max_num_results:float ->
     ?metadata:List_item_metadata.t ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?modified_by:string ->
     namespace:string ->
     paused:bool ->
@@ -1445,7 +1445,7 @@ module Create_result : sig
         (** Cache entry TTL in seconds. Allowed values: 600 (10min), 1800 (30min), 3600 (1h), 7200 (2h), 21600 (6h), 43200 (12h), 86400 (24h), 172800 (48h), 259200 (72h), 518400 (6d). *)
     chunk_overlap : int option;
     chunk_size : int option;
-    created_at : string;
+    created_at : Ptime.t option;
     created_by : string option;
     custom_metadata : Create_body_custom_metadata_item.t list option;
     embedding_model : string option;
@@ -1463,10 +1463,10 @@ Example: [my-ai-search]. *)
     index_method : Create_body_index_method.t option;
         (** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. *)
     indexing_options : Create_body_indexing_options.t option;
-    last_activity : string option;
+    last_activity : Ptime.t option;
     max_num_results : int option;
     metadata : Create_body_metadata.t option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     modified_by : string option;
     namespace : string option;
     paused : bool option;
@@ -1502,7 +1502,7 @@ Example: [my-ai-search]. *)
     ?cache_ttl:float ->
     ?chunk_overlap:int ->
     ?chunk_size:int ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?created_by:string ->
     ?custom_metadata:Create_body_custom_metadata_item.t list ->
     ?embedding_model:string ->
@@ -1513,10 +1513,10 @@ Example: [my-ai-search]. *)
     id:string ->
     ?index_method:Create_body_index_method.t ->
     ?indexing_options:Create_body_indexing_options.t ->
-    ?last_activity:string ->
+    ?last_activity:Ptime.t ->
     ?max_num_results:int ->
     ?metadata:Create_body_metadata.t ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?modified_by:string ->
     ?namespace:string ->
     ?paused:bool ->
@@ -2460,7 +2460,7 @@ module Stats_result : sig
     error : int option;
     file_embed_errors : Jsont.json option;
     index_source_errors : Jsont.json option;
-    last_activity : string option;
+    last_activity : Ptime.t option;
     outdated : int option;
     queued : int option;
     running : int option;
@@ -2477,7 +2477,7 @@ module Stats_result : sig
     ?error:int ->
     ?file_embed_errors:Jsont.json ->
     ?index_source_errors:Jsont.json ->
-    ?last_activity:string ->
+    ?last_activity:Ptime.t ->
     ?outdated:int ->
     ?queued:int ->
     ?running:int ->

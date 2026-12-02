@@ -11,10 +11,10 @@
 (** An item of the response of {!val-list}. *)
 module List_response_item : sig
   type t = {
-    created_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     description : string;  (** Example: [Cloudforce subscribers]. *)
     name : string;  (** Example: [loudforce-subscribers]. *)
-    updated_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
   }
 
@@ -22,10 +22,10 @@ module List_response_item : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     description:string ->
     name:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     uuid:string ->
     unit ->
     t
@@ -49,10 +49,10 @@ end
 (** Response of {!val-create}. *)
 module Create_response : sig
   type t = {
-    created_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     description : string;  (** Example: [Cloudforce subscribers]. *)
     name : string;  (** Example: [loudforce-subscribers]. *)
-    updated_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
   }
 
@@ -60,10 +60,10 @@ module Create_response : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     description:string ->
     name:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     uuid:string ->
     unit ->
     t
@@ -76,8 +76,8 @@ module Get_response_members_item : sig
     account_id : string;  (** Example: [123]. *)
     account_tag : string option;
         (** Example: [5e785ae7a11e4c3c8df4bce13f1b9c02]. *)
-    created_at : string option;  (** Example: [2022-04-01T00:00:00Z]. *)
-    updated_at : string option;  (** Example: [2022-04-01T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
   }
 
@@ -87,8 +87,8 @@ module Get_response_members_item : sig
   val make :
     account_id:string ->
     ?account_tag:string ->
-    ?created_at:string ->
-    ?updated_at:string ->
+    ?created_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
     uuid:string ->
     unit ->
     t
@@ -98,11 +98,11 @@ end
 (** Response of {!val-get}. *)
 module Get_response : sig
   type t = {
-    created_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     description : string;  (** Example: [Cloudforce subscribers]. *)
     members : Get_response_members_item.t list;
     name : string;  (** Example: [loudforce-subscribers]. *)
-    updated_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
   }
 
@@ -110,11 +110,11 @@ module Get_response : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     description:string ->
     members:Get_response_members_item.t list ->
     name:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     uuid:string ->
     unit ->
     t

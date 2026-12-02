@@ -11,22 +11,22 @@
 (** Type of the [levels] member of {!Sensitivity_group.t}. *)
 module Sensitivity_level : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     id : string;
     name : string;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     id:string ->
     name:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -35,26 +35,26 @@ end
 (** An item of the response of {!val-list}. *)
 module Sensitivity_group : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     id : string;
     levels : Sensitivity_level.t list;
     name : string;
     template_id : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     id:string ->
     levels:Sensitivity_level.t list ->
     name:string ->
     ?template_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

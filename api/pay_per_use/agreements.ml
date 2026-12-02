@@ -4,7 +4,7 @@
 
 module Ppu_agreement = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     price_usd_microcents : int64 option;
     publisher_id : string;
     publisher_name : string;
@@ -22,7 +22,8 @@ module Ppu_agreement = struct
           status;
         })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "price_usd_microcents" (Jsont.option Jsont.int64)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
@@ -37,7 +38,7 @@ module Ppu_agreement = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?price_usd_microcents ~publisher_id ~publisher_name
+  let make ?created_at ?price_usd_microcents ~publisher_id ~publisher_name
       ~status () =
     { created_at; price_usd_microcents; publisher_id; publisher_name; status }
 end

@@ -1256,9 +1256,9 @@ end
 
 module Get_result_value = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : int;
-    updated_at : string;
+    updated_at : Ptime.t option;
     user_id : string;
     config : Zaraz_config_return.t;
   }
@@ -1267,19 +1267,23 @@ module Get_result_value = struct
     Jsont.Object.map ~kind:"Get_result_value"
       (fun created_at id updated_at user_id config ->
         { created_at; id; updated_at; user_id; config })
-    |> Jsont.Object.mem "createdAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "createdAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "updatedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "userId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.mem "config" Zaraz_config_return.jsont ~enc:(fun (r : t) ->
         r.config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~id ~updated_at ~user_id ~config () =
+  let make ?created_at ~id ?updated_at ~user_id ~config () =
     { created_at; id; updated_at; user_id; config }
 end
 

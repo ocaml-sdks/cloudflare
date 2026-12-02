@@ -34,13 +34,13 @@ end
 module Ppu_zone_can_be_enabled : sig
   type t = {
     can_be_enabled : bool;
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
         (** The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it. *)
     enabled : bool;
-    expires_at : string option;
+    expires_at : Ptime.t option;
         (** The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period. *)
     id : string;
-    non_billable_since : string option;
+    non_billable_since : Ptime.t option;
         (** When this zone was classified for local-only, non-billable settlement. Null for billable or unconfigured zones. Immutable. *)
   }
 
@@ -49,11 +49,11 @@ module Ppu_zone_can_be_enabled : sig
 
   val make :
     can_be_enabled:bool ->
-    ?disabled_at:string ->
+    ?disabled_at:Ptime.t ->
     enabled:bool ->
-    ?expires_at:string ->
+    ?expires_at:Ptime.t ->
     id:string ->
-    ?non_billable_since:string ->
+    ?non_billable_since:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -63,12 +63,12 @@ end
 module Ppu_zone_configuration_result : sig
   type t = {
     can_be_enabled : bool;
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
         (** The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it. *)
     enabled : bool;
-    expires_at : string option;
+    expires_at : Ptime.t option;
         (** The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period. *)
-    non_billable_since : string option;
+    non_billable_since : Ptime.t option;
         (** When this zone was classified for local-only, non-billable settlement. Null for billable or unconfigured zones. Immutable. *)
   }
 
@@ -77,10 +77,10 @@ module Ppu_zone_configuration_result : sig
 
   val make :
     can_be_enabled:bool ->
-    ?disabled_at:string ->
+    ?disabled_at:Ptime.t ->
     enabled:bool ->
-    ?expires_at:string ->
-    ?non_billable_since:string ->
+    ?expires_at:Ptime.t ->
+    ?non_billable_since:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -101,10 +101,10 @@ end
 module Ppu_zone_configuration : sig
   type t = {
     can_be_enabled : bool;
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
         (** The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it. *)
     enabled : bool;
-    expires_at : string option;
+    expires_at : Ptime.t option;
         (** The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period. *)
   }
 
@@ -113,9 +113,9 @@ module Ppu_zone_configuration : sig
 
   val make :
     can_be_enabled:bool ->
-    ?disabled_at:string ->
+    ?disabled_at:Ptime.t ->
     enabled:bool ->
-    ?expires_at:string ->
+    ?expires_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

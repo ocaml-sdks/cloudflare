@@ -28,7 +28,7 @@ end
 (** Type of the [settings] member of {!Legacy_account.t}. *)
 module Legacy_account_settings : sig
   type t = {
-    access_approval_expiry : string option;
+    access_approval_expiry : Ptime.t option;
     api_access_enabled : bool;
     enforce_two_factor : bool;
     use_account_custom_ns_by_default : bool;
@@ -38,7 +38,7 @@ module Legacy_account_settings : sig
   (** JSON codec. *)
 
   val make :
-    ?access_approval_expiry:string ->
+    ?access_approval_expiry:Ptime.t ->
     api_access_enabled:bool ->
     enforce_two_factor:bool ->
     use_account_custom_ns_by_default:bool ->
@@ -53,7 +53,7 @@ module Legacy_account : sig
     account_pubname : string option;
     account_tag : string;
     account_type : Legacy_account_account_type.t;
-    created_on : string;
+    created_on : Ptime.t option;
     settings : Legacy_account_settings.t;
   }
 
@@ -64,7 +64,7 @@ module Legacy_account : sig
     ?account_pubname:string ->
     account_tag:string ->
     account_type:Legacy_account_account_type.t ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     settings:Legacy_account_settings.t ->
     unit ->
     t

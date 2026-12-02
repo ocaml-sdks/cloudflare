@@ -21,9 +21,9 @@ module Get_result : sig
     city : string option;  (** Example: [Anytown]. *)
     company : string option;  (** Example: [Company]. *)
     country : string option;  (** Example: [Anycountry]. *)
-    created_on : string option;  (** Example: [2014-03-01T12:21:59.3456Z]. *)
+    created_on : Ptime.t option;  (** Example: [2014-03-01T12:21:59.3456Z]. *)
     device_data : string option;  (** Example: [sample_data]. *)
-    edited_on : string option;  (** Example: [2014-03-01T12:21:59.3456Z]. *)
+    edited_on : Ptime.t option;  (** Example: [2014-03-01T12:21:59.3456Z]. *)
     enterprise_billing_email : string option;
         (** Example: [johndoe@gmail.com]. *)
     enterprise_primary_email : string option;
@@ -35,7 +35,7 @@ module Get_result : sig
 Example: [b69a9f3492637782896352daae219e7d]. *)
     is_partner : bool option;  (** Example: [false]. *)
     last_name : string option;  (** Example: [Doe]. *)
-    next_bill_date : string option;
+    next_bill_date : Ptime.t option;
         (** Example: [2014-03-01T12:21:59.3456Z]. *)
     payment_address : string option;  (** Example: [123 Main Street]. *)
     payment_address2 : string option;  (** Example: [Apt 1]. *)
@@ -71,16 +71,16 @@ Example: [b69a9f3492637782896352daae219e7d]. *)
     ?city:string ->
     ?company:string ->
     ?country:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?device_data:string ->
-    ?edited_on:string ->
+    ?edited_on:Ptime.t ->
     ?enterprise_billing_email:string ->
     ?enterprise_primary_email:string ->
     ?first_name:string ->
     ?id:string ->
     ?is_partner:bool ->
     ?last_name:string ->
-    ?next_bill_date:string ->
+    ?next_bill_date:Ptime.t ->
     ?payment_address:string ->
     ?payment_address2:string ->
     ?payment_city:string ->

@@ -11,16 +11,16 @@
 (** An item of the response of {!val-list}. *)
 module Connection : sig
   type t = {
-    added_at : string;  (** Example: [2021-08-18T10:51:10.09615Z]. *)
+    added_at : Ptime.t option;  (** Example: [2021-08-18T10:51:10.09615Z]. *)
     domain_reported_malicious : bool option;  (** Example: [false]. *)
     first_page_url : string option;  (** Example: [blog.cloudflare.com/page]. *)
-    first_seen_at : string;  (** Example: [2021-08-18T10:51:08Z]. *)
+    first_seen_at : Ptime.t option;  (** Example: [2021-08-18T10:51:08Z]. *)
     host : string;  (** Example: [blog.cloudflare.com]. *)
     id : string;
         (** Identifier
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    last_seen_at : string;  (** Example: [2021-09-02T09:57:54Z]. *)
+    last_seen_at : Ptime.t option;  (** Example: [2021-09-02T09:57:54Z]. *)
     malicious_domain_categories : string list option;
         [@ocaml.doc "Example: [[\"Malware\"]]."]
     malicious_url_categories : string list option;
@@ -39,13 +39,13 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** JSON codec. *)
 
   val make :
-    added_at:string ->
+    ?added_at:Ptime.t ->
     ?domain_reported_malicious:bool ->
     ?first_page_url:string ->
-    first_seen_at:string ->
+    ?first_seen_at:Ptime.t ->
     host:string ->
     ?id:string ->
-    last_seen_at:string ->
+    ?last_seen_at:Ptime.t ->
     ?malicious_domain_categories:string list ->
     ?malicious_url_categories:string list ->
     ?page_urls:string list ->

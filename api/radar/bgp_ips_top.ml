@@ -21,7 +21,7 @@ end
 
 module Ases_result = struct
   type t = {
-    anchor_ts : string;
+    anchor_ts : Ptime.t option;
     asns : Ases_result_asns_item.t list;
     country : string option;
     metric : string;
@@ -30,8 +30,10 @@ module Ases_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Ases_result" (fun anchor_ts asns country metric ->
         { anchor_ts; asns; country; metric })
-    |> Jsont.Object.mem "anchorTs" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.anchor_ts)
+    |> Jsont.Object.mem "anchorTs"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.anchor_ts)
     |> Jsont.Object.mem "asns"
          (Cloudflare_runtime.lenient []
             (Jsont.list Ases_result_asns_item.jsont))
@@ -43,7 +45,7 @@ module Ases_result = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.metric)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~anchor_ts ~asns ?country ~metric () =
+  let make ?anchor_ts ~asns ?country ~metric () =
     { anchor_ts; asns; country; metric }
 end
 
@@ -80,7 +82,8 @@ let ases ?date ?limit ?metric ?country ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "date" Stdlib.Fun.id date;
+           Cloudflare_runtime.Query.opt "date"
+             Openapi_runtime.date_time_to_string date;
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "metric" Ases_metric.to_string metric;
            Cloudflare_runtime.Query.opt "country" Stdlib.Fun.id country;

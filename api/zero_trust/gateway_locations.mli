@@ -210,7 +210,7 @@ module Locations : sig
         (** Indicate whether this location is the default location.
 
 Example: [false]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     dns64_enabled : bool option;
         (** Enable DNS64 synthesis for DNS queries matched to this location. When updating a location, omitting this field resets it to false.
 
@@ -254,7 +254,7 @@ Example: [172.64.36.2]. *)
 Example: [Austin Office Location]. *)
     networks : Ipv4_network.t list option;
         (** Specify the list of network ranges from which requests at this location originate. The list takes effect only if it is non-empty and the IPv4 endpoint is enabled for this location. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -262,7 +262,7 @@ Example: [Austin Office Location]. *)
 
   val make :
     ?client_default:bool ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?dns64_enabled:bool ->
     ?dns_destination_ips_id:string ->
     ?dns_destination_ipv6_block_id:string ->
@@ -276,7 +276,7 @@ Example: [Austin Office Location]. *)
     ?max_ttl:Max_ttl.t ->
     ?name:string ->
     ?networks:Ipv4_network.t list ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

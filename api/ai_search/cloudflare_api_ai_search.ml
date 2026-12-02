@@ -817,7 +817,7 @@ module List_item = struct
     chunk : bool;
     chunk_overlap : float option;
     chunk_size : float option;
-    created_at : string;
+    created_at : Ptime.t option;
     created_by : string option;
     custom_metadata : List_item_custom_metadata_item.t list option;
     embedding_model : string option;
@@ -828,10 +828,10 @@ module List_item = struct
     id : string;
     index_method : List_item_index_method.t;
     indexing_options : List_item_indexing_options.t option;
-    last_activity : string option;
+    last_activity : Ptime.t option;
     max_num_results : float option;
     metadata : List_item_metadata.t option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     modified_by : string option;
     namespace : string;
     paused : bool;
@@ -970,7 +970,8 @@ module List_item = struct
     |> Jsont.Object.mem "chunk_size" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.chunk_size)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.created_by)
@@ -997,14 +998,17 @@ module List_item = struct
     |> Jsont.Object.mem "indexing_options"
          (Jsont.option List_item_indexing_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.indexing_options)
-    |> Jsont.Object.mem "last_activity" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_activity)
+    |> Jsont.Object.mem "last_activity"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_activity)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.max_num_results)
     |> Jsont.Object.mem "metadata" (Jsont.option List_item_metadata.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "modified_by" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.modified_by)
@@ -1067,10 +1071,10 @@ module List_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?ai_gateway_id ?ai_search_model ~cache ?cache_threshold ~cache_ttl
-      ~chunk ?chunk_overlap ?chunk_size ~created_at ?created_by ?custom_metadata
+      ~chunk ?chunk_overlap ?chunk_size ?created_at ?created_by ?custom_metadata
       ?embedding_model ~enable ~engine_version ~fusion_method
       ~hybrid_search_enabled ~id ~index_method ?indexing_options ?last_activity
-      ?max_num_results ?metadata ~modified_at ?modified_by ~namespace ~paused
+      ?max_num_results ?metadata ?modified_at ?modified_by ~namespace ~paused
       ?public_endpoint_id ?public_endpoint_params ~reranking ?reranking_model
       ?retrieval_options ?rewrite_model ~rewrite_query ?score_threshold ?source
       ?source_params ~status ~summarization ?summarization_model ~sync_interval
@@ -2135,7 +2139,7 @@ module Create_result = struct
     cache_ttl : float option;
     chunk_overlap : int option;
     chunk_size : int option;
-    created_at : string;
+    created_at : Ptime.t option;
     created_by : string option;
     custom_metadata : Create_body_custom_metadata_item.t list option;
     embedding_model : string option;
@@ -2146,10 +2150,10 @@ module Create_result = struct
     id : string;
     index_method : Create_body_index_method.t option;
     indexing_options : Create_body_indexing_options.t option;
-    last_activity : string option;
+    last_activity : Ptime.t option;
     max_num_results : int option;
     metadata : Create_body_metadata.t option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     modified_by : string option;
     namespace : string option;
     paused : bool option;
@@ -2276,7 +2280,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.chunk_size)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2311,7 +2316,8 @@ module Create_result = struct
          (Jsont.option Create_body_indexing_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indexing_options)
-    |> Jsont.Object.mem "last_activity" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_activity"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_activity)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.int)
@@ -2321,7 +2327,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "modified_by" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2380,14 +2387,13 @@ module Create_result = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?ai_gateway_id ?ai_search_model ?cache ?cache_threshold ?cache_ttl
-      ?chunk_overlap ?chunk_size ?(created_at = "") ?created_by ?custom_metadata
+      ?chunk_overlap ?chunk_size ?created_at ?created_by ?custom_metadata
       ?embedding_model ?enable ?engine_version ?fusion_method
       ?hybrid_search_enabled ~id ?index_method ?indexing_options ?last_activity
-      ?max_num_results ?metadata ?(modified_at = "") ?modified_by ?namespace
-      ?paused ?public_endpoint_id ?public_endpoint_params ?reranking
-      ?reranking_model ?retrieval_options ?rewrite_model ?rewrite_query
-      ?score_threshold ?source ?source_params ?status ?sync_interval ?token_id
-      ?type_ () =
+      ?max_num_results ?metadata ?modified_at ?modified_by ?namespace ?paused
+      ?public_endpoint_id ?public_endpoint_params ?reranking ?reranking_model
+      ?retrieval_options ?rewrite_model ?rewrite_query ?score_threshold ?source
+      ?source_params ?status ?sync_interval ?token_id ?type_ () =
     {
       ai_gateway_id;
       ai_search_model;
@@ -3836,7 +3842,7 @@ module Stats_result = struct
     error : int option;
     file_embed_errors : Jsont.json option;
     index_source_errors : Jsont.json option;
-    last_activity : string option;
+    last_activity : Ptime.t option;
     outdated : int option;
     queued : int option;
     running : int option;
@@ -3889,7 +3895,8 @@ module Stats_result = struct
     |> Jsont.Object.mem "index_source_errors" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.index_source_errors)
-    |> Jsont.Object.mem "last_activity" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_activity"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_activity)
     |> Jsont.Object.mem "outdated" (Jsont.option Jsont.int)

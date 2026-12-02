@@ -39,7 +39,7 @@ Example: [The billing item description]. *)
 
 Example: [b69a9f3492637782896352daae219e7d]. *)
     invoice_id : string option;  (** The associated invoice identifier. *)
-    occurred_at : string option;
+    occurred_at : Ptime.t option;
         (** When the billing event occurred.
 
 Example: [2014-03-01T12:21:59.3456Z]. *)
@@ -65,7 +65,7 @@ Example: [charge]. *)
     ?hosted_invoice_url:string ->
     ?id:string ->
     ?invoice_id:string ->
-    ?occurred_at:string ->
+    ?occurred_at:Ptime.t ->
     ?receipt_id:string ->
     ?source:string ->
     ?source_invoice_id:string ->

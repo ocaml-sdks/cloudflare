@@ -258,9 +258,9 @@ end
 
 module Legacy_tenant = struct
   type t = {
-    cdate : string;
+    cdate : Ptime.t option;
     customer_id : string option;
-    edate : string;
+    edate : Ptime.t option;
     tenant_contacts : Legacy_tenant_tenant_contacts.t;
     tenant_labels : string list option;
     tenant_metadata : Legacy_tenant_tenant_metadata.t;
@@ -305,12 +305,16 @@ module Legacy_tenant = struct
           tenant_units;
           ui_flags;
         })
-    |> Jsont.Object.mem "cdate" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cdate)
+    |> Jsont.Object.mem "cdate"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cdate)
     |> Jsont.Object.mem "customer_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.customer_id)
-    |> Jsont.Object.mem "edate" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.edate)
+    |> Jsont.Object.mem "edate"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.edate)
     |> Jsont.Object.mem "tenant_contacts" Legacy_tenant_tenant_contacts.jsont
          ~enc:(fun (r : t) -> r.tenant_contacts)
     |> Jsont.Object.mem "tenant_labels"
@@ -341,7 +345,7 @@ module Legacy_tenant = struct
          ~enc:(fun (r : t) -> r.ui_flags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~cdate ?customer_id ~edate ~tenant_contacts ?tenant_labels
+  let make ?cdate ?customer_id ?edate ~tenant_contacts ?tenant_labels
       ~tenant_metadata ~tenant_name ~tenant_network ~tenant_status ~tenant_tag
       ~tenant_type ?tenant_units ~ui_flags () =
     {

@@ -51,13 +51,13 @@ Example: [10]. *)
         (** Indicates whether the policy is expired.
 
 Example: [false]. *)
-    expires_at : string;
+    expires_at : Ptime.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?duration:int -> ?expired:bool -> expires_at:string -> unit -> t
+  val make : ?duration:int -> ?expired:bool -> expires_at:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -930,8 +930,8 @@ module Rules : sig
         (** Specify the action to perform when the associated traffic, identity, and device posture expressions either absent or evaluate to [true].
 
 Example: [allow]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    deleted_at : string option;  (** Indicate the date of deletion, if any. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    deleted_at : Ptime.t option;  (** Indicate the date of deletion, if any. *)
     description : string option;
         (** Specify the rule description.
 
@@ -990,7 +990,7 @@ Example: [block bad websites]. *)
            expression returned in the API response.\n\n\
            Example: [http.request.uri matches \".*a/partial/uri.*\" and \
            http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10]."]
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     version : int option;
         (** Indicate the version number of the rule(read-only).
 
@@ -1004,8 +1004,8 @@ Example: [1]. *)
 
   val make :
     action:Action.t ->
-    ?created_at:string ->
-    ?deleted_at:string ->
+    ?created_at:Ptime.t ->
+    ?deleted_at:Ptime.t ->
     ?description:string ->
     ?device_posture:string ->
     enabled:bool ->
@@ -1021,7 +1021,7 @@ Example: [1]. *)
     ?sharable:bool ->
     ?source_account:string ->
     traffic:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?version:int ->
     ?warning_status:string ->
     unit ->

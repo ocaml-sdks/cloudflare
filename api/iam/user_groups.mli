@@ -36,7 +36,7 @@ module Permission_group_meta : sig
         (** Additional information about the permission group. *)
     editable : string option;
         (** Indicates whether the permission group can be edited. *)
-    eol_at : string option;
+    eol_at : Ptime.t option;
         (** The planned end-of-life date and time, when provided. *)
     label : string option;  (** A label identifying the permission group. *)
     scopes : string option;
@@ -53,7 +53,7 @@ module Permission_group_meta : sig
     ?deprecated:string ->
     ?description:string ->
     ?editable:string ->
-    ?eol_at:string ->
+    ?eol_at:Ptime.t ->
     ?label:string ->
     ?scopes:string ->
     ?visibility:string ->
@@ -197,7 +197,7 @@ end
 (** A group of policies resources. *)
 module User_group : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
         (** Timestamp for the creation of the user group
 
 Example: [2024-03-01T12:21:02Z]. *)
@@ -205,7 +205,7 @@ Example: [2024-03-01T12:21:02Z]. *)
         (** Identifier of the user group.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** Last time the user group was modified.
 
 Example: [2024-03-01T12:21:02Z]. *)
@@ -221,9 +221,9 @@ Example: [My New User Group]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     ?policies:User_group_policies_item.t list ->
     unit ->

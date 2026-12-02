@@ -96,7 +96,7 @@ module Pcaps_response_simple : sig
         (** The ID for the packet capture.
 
 Example: [66802ca5668e47a2b82c2e6746e45037]. *)
-    offset_time : string option;
+    offset_time : Ptime.t option;
         (** The RFC 3339 offset timestamp from which to query backwards for packets. Must be within the last 24h. When this field is empty, defaults to time of request.
 
 Example: [2020-01-01T08:00:00Z]. *)
@@ -128,7 +128,7 @@ Example: [simple]. *)
   val make :
     ?filter_v1:Pcaps_filter_v1.t ->
     ?id:string ->
-    ?offset_time:string ->
+    ?offset_time:Ptime.t ->
     ?status:Pcaps_status.t ->
     ?submitted:string ->
     ?system:string ->
@@ -169,7 +169,7 @@ Example: [66802ca5668e47a2b82c2e6746e45037]. *)
         (** The status of the packet capture request.
 
 Example: [success]. *)
-    stop_requested : string option;
+    stop_requested : Ptime.t option;
         (** The RFC 3339 timestamp when stopping the packet capture was requested. This field only applies to [full] packet captures. *)
     submitted : string option;
         (** The RFC 3339 timestamp when the packet capture was created.
@@ -201,7 +201,7 @@ Example: [simple]. *)
     ?id:string ->
     ?packets_captured:int ->
     ?status:Pcaps_status.t ->
-    ?stop_requested:string ->
+    ?stop_requested:Ptime.t ->
     ?submitted:string ->
     ?system:string ->
     ?time_limit:float ->
@@ -227,7 +227,7 @@ module Pcaps_request_simple : sig
   type t = {
     filter_v1 : Pcaps_filter_v1.t option;
         (** The packet capture filter. When this field is empty, all packets are captured. *)
-    offset_time : string option;
+    offset_time : Ptime.t option;
         (** The RFC 3339 offset timestamp from which to query backwards for packets. Must be within the last 24h. When this field is empty, defaults to time of request.
 
 Example: [2020-01-01T08:00:00Z]. *)
@@ -254,7 +254,7 @@ Example: [simple]. *)
 
   val make :
     ?filter_v1:Pcaps_filter_v1.t ->
-    ?offset_time:string ->
+    ?offset_time:Ptime.t ->
     packet_limit:float ->
     system:string ->
     time_limit:float ->

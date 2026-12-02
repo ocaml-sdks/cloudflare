@@ -235,7 +235,7 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    time : string;  (** Time when url was submitted for scanning. *)
+    time : Ptime.t option;  (** Time when url was submitted for scanning. *)
     url : string;
         (** Canonical form of submitted URL. Use this if you want to later search by URL. *)
     uuid : string;  (** Scan ID. *)
@@ -249,7 +249,7 @@ Example: [public]. *)
   (** JSON codec. *)
 
   val make :
-    time:string ->
+    ?time:Ptime.t ->
     url:string ->
     uuid:string ->
     visibility:Create_result_visibility.t ->

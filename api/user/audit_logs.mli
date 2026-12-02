@@ -155,7 +155,7 @@ Example: [low]. *)
 Example: [high]. *)
     owner : Audit_logs_owner.t option;
     resource : Audit_logs_resource.t option;
-    when_ : string option;
+    when_ : Ptime.t option;
         (** A UTC RFC3339 timestamp that specifies when the action being logged occured.
 
 Example: [2017-04-26T17:31:07Z]. *)
@@ -174,7 +174,7 @@ Example: [2017-04-26T17:31:07Z]. *)
     ?old_value:string ->
     ?owner:Audit_logs_owner.t ->
     ?resource:Audit_logs_resource.t ->
-    ?when_:string ->
+    ?when_:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

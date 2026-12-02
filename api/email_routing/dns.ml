@@ -149,10 +149,10 @@ end
 
 module Settings = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     enabled : bool;
     id : string;
-    modified : string option;
+    modified : Ptime.t option;
     name : string;
     skip_wizard : bool option;
     status : Email_setting_status.t option;
@@ -184,14 +184,16 @@ module Settings = struct
           support_subaddress;
           tag;
         })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

@@ -4,13 +4,13 @@
 
 module Region_public = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     region_key : string;
     version : int;
-    version_created_on : string;
+    version_created_on : Ptime.t option;
   }
 
   let jsont =
@@ -27,12 +27,14 @@ module Region_public = struct
           version_created_on;
         })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -42,12 +44,13 @@ module Region_public = struct
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.mem "version_created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version_created_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_on ~id ~modified_on ~name ~region_key ~version
-      ~version_created_on () =
+  let make ?created_on ~id ?modified_on ~name ~region_key ~version
+      ?version_created_on () =
     {
       created_on;
       id;

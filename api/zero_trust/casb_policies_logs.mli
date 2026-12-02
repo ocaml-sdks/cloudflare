@@ -173,8 +173,8 @@ end
 
 val list :
   account_id:string ->
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   ?integration_id:string ->
   ?policy_name:string ->
   ?page:int ->

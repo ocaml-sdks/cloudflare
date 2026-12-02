@@ -50,11 +50,11 @@ module Custom_page_without_html = struct
   type t = {
     app_count : int option;
     contract_version : int option;
-    created_at : string option;
+    created_at : Ptime.t option;
     name : string;
     type_ : Type_2.t;
     uid : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     warnings : Template_violation.t list option;
   }
 
@@ -86,7 +86,8 @@ module Custom_page_without_html = struct
     |> Jsont.Object.mem "contract_version" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.contract_version)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -95,7 +96,8 @@ module Custom_page_without_html = struct
     |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "warnings"
@@ -122,12 +124,12 @@ module Custom_page = struct
   type t = {
     app_count : int option;
     contract_version : int option;
-    created_at : string option;
+    created_at : Ptime.t option;
     custom_html : string;
     name : string;
     type_ : Type_2.t;
     uid : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -158,7 +160,8 @@ module Custom_page = struct
     |> Jsont.Object.mem "contract_version" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.contract_version)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "custom_html"
@@ -170,7 +173,8 @@ module Custom_page = struct
     |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

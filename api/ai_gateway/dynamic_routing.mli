@@ -355,12 +355,12 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     deployment : Create_result_deployment.t;
     elements : Create_body_elements_item.t list;
     gateway_id : string;
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     version : Create_result_version.t;
   }
@@ -369,12 +369,12 @@ module Create_result : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     deployment:Create_result_deployment.t ->
     elements:Create_body_elements_item.t list ->
     gateway_id:string ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     version:Create_result_version.t ->
     unit ->
@@ -399,11 +399,11 @@ end
 (** Response of {!val-delete}. *)
 module Delete_result : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     elements : Create_body_elements_item.t list;
     gateway_id : string;
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
   }
 
@@ -411,11 +411,11 @@ module Delete_result : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     elements:Create_body_elements_item.t list ->
     gateway_id:string ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     unit ->
     t

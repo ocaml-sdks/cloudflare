@@ -664,14 +664,14 @@ module Load_balancer = struct
   type t = {
     adaptive_routing : Adaptive_routing.t option;
     country_pools : string list Cloudflare_runtime.String_map.t option;
-    created_on : string option;
+    created_on : Ptime.t option;
     default_pools : string list option;
     description : string option;
     enabled : bool option;
     fallback_pool : string option;
     id : string option;
     location_strategy : Location_strategy.t option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string option;
     networks : string list option;
     pool_sets : Pool_set.t list option;
@@ -749,7 +749,8 @@ module Load_balancer = struct
          (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.country_pools)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "default_pools"
@@ -772,7 +773,8 @@ module Load_balancer = struct
          (Jsont.option Location_strategy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.location_strategy)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

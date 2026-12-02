@@ -4,7 +4,7 @@
 
 module Items_item = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
     value : string option;
   }
@@ -12,7 +12,8 @@ module Items_item = struct
   let jsont =
     Jsont.Object.map ~kind:"Items_item" (fun created_at description value ->
         { created_at; description; value })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -71,13 +72,13 @@ end
 module Lists = struct
   type t = {
     count : float option;
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
     id : string option;
     items : Items_item.t list option;
     name : string option;
     type_ : Type_2.t option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -87,7 +88,8 @@ module Lists = struct
     |> Jsont.Object.mem "count" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -106,7 +108,8 @@ module Lists = struct
     |> Jsont.Object.mem "type" (Jsont.option Type_2.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -193,20 +196,21 @@ end
 
 module Create_result = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
     id : string option;
     items : Items_item.t list option;
     name : string option;
     type_ : Type_2.t option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_result"
       (fun created_at description id items name type_ updated_at ->
         { created_at; description; id; items; name; type_; updated_at })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -225,7 +229,8 @@ module Create_result = struct
     |> Jsont.Object.mem "type" (Jsont.option Type_2.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -282,14 +287,14 @@ end
 
 module Csv_operation = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     data : Csv_operation_data.t option;
     id : string option;
     operation_type : string option;
     processing_error : string option;
     result : string option;
     status : Csv_operation_status.t option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -314,7 +319,8 @@ module Csv_operation = struct
           status;
           updated_at;
         })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "data" (Jsont.option Csv_operation_data.jsont)
@@ -335,7 +341,8 @@ module Csv_operation = struct
     |> Jsont.Object.mem "status" (Jsont.option Csv_operation_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

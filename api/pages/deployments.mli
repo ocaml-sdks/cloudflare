@@ -226,14 +226,14 @@ end
 (** The status of the deployment. *)
 module Stage : sig
   type t = {
-    ended_on : string option;
+    ended_on : Ptime.t option;
         (** When the stage ended.
 
 Example: [2021-03-09T00:58:59.045655]. *)
     name : Stage_name.t;  (** The current build stage.
 
 Example: [deploy]. *)
-    started_on : string option;
+    started_on : Ptime.t option;
         (** When the stage started.
 
 Example: [2021-03-09T00:55:03.923456Z]. *)
@@ -247,9 +247,9 @@ Example: [success]. *)
   (** JSON codec. *)
 
   val make :
-    ?ended_on:string ->
+    ?ended_on:Ptime.t ->
     name:Stage_name.t ->
-    ?started_on:string ->
+    ?started_on:Ptime.t ->
     status:Stage_status.t ->
     unit ->
     t
@@ -400,7 +400,7 @@ module Deployment : sig
            Example: [[\"https://branchname.projectname.pages.dev\"]]."]
     build_config : Build_config.t;
         (** Configs for the project build process. *)
-    created_on : string;
+    created_on : Ptime.t option;
         (** When the deployment was created.
 
 Example: [2021-03-09T00:55:03.923456Z]. *)
@@ -421,7 +421,7 @@ Example: [f64788e9-fccd-4d4a-a28a-cb84f88f6]. *)
 
 Example: [true]. *)
     latest_stage : Stage.t;  (** The status of the deployment. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** When the deployment was last modified.
 
 Example: [2021-03-09T00:58:59.045655]. *)
@@ -456,14 +456,14 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
   val make :
     ?aliases:string list ->
     build_config:Build_config.t ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     deployment_trigger:Deployment_deployment_trigger.t ->
     ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
     environment:Deployment_environment.t ->
     ?id:string ->
     ?is_skipped:bool ->
     latest_stage:Stage.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?project_id:string ->
     project_name:string ->
     ?short_id:string ->

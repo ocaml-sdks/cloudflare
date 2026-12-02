@@ -31,7 +31,7 @@ module Result_object : sig
     editable : bool;  (** Specifies if the setting is editable. *)
     id : string;
         (** Specifies the identifier of the Argo Smart Routing setting. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Specifies the time when the setting was last modified. *)
     value : Setting_value.t;
         (** Specifies the enablement value of Argo Smart Routing.
@@ -45,7 +45,7 @@ Example: [on]. *)
   val make :
     editable:bool ->
     id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Setting_value.t ->
     unit ->
     t

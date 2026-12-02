@@ -201,7 +201,7 @@ end
 
 module Organization = struct
   type t = {
-    create_time : string;
+    create_time : Ptime.t option;
     id : string;
     meta : Organization_meta.t;
     name : string;
@@ -214,7 +214,8 @@ module Organization = struct
       (fun create_time id meta name parent profile ->
         { create_time; id; meta; name; parent; profile })
     |> Jsont.Object.mem "create_time"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -230,7 +231,7 @@ module Organization = struct
          ~enc:(fun (r : t) -> r.profile)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(create_time = "") ?(id = "") ~meta ~name ?parent ?profile () =
+  let make ?create_time ?(id = "") ~meta ~name ?parent ?profile () =
     { create_time; id; meta; name; parent; profile }
 end
 

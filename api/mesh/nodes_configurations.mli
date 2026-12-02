@@ -97,7 +97,7 @@ module Mesh_configuration_response : sig
         (** Provider-specific configuration. Present for [aws] and [local] modes. *)
     configuration_version : int;
         (** Monotonically increasing configuration version, incremented on each PUT. *)
-    created_at : string;
+    created_at : Ptime.t option;
         (** Timestamp of when the resource was created.
 
 Example: [2021-01-25T18:22:34.317854Z]. *)
@@ -109,7 +109,7 @@ Example: [aws]. *)
         (** UUID of the tunnel.
 
 Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** Timestamp of the last update. Null if never updated.
 
 Example: [2021-01-25T18:22:34.317854Z]. *)
@@ -121,10 +121,10 @@ Example: [2021-01-25T18:22:34.317854Z]. *)
   val make :
     ?config:Mesh_configuration_response_config.t ->
     configuration_version:int ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ha_mode:Mesh_ha_mode.t ->
     ?tunnel_id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

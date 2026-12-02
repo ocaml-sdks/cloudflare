@@ -63,12 +63,12 @@ module List_item : sig
   type t = {
     checksum : string;
     chunks_count : int option;
-    created_at : string;
+    created_at : Ptime.t option;
     error : string option;
     file_size : float option;
     id : string;
     key : string;
-    last_seen_at : string;
+    last_seen_at : Ptime.t option;
     metadata :
       List_item_metadata_value.t Cloudflare_runtime.String_map.t option;
         (** Built-in, configured filterable, and retained source metadata for the item. *)
@@ -88,12 +88,12 @@ module List_item : sig
   val make :
     ?checksum:string ->
     ?chunks_count:int ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?error:string ->
     ?file_size:float ->
     ?id:string ->
     ?key:string ->
-    ?last_seen_at:string ->
+    ?last_seen_at:Ptime.t ->
     ?metadata:List_item_metadata_value.t Cloudflare_runtime.String_map.t ->
     ?namespace:string ->
     ?next_action:List_item_next_action.t ->
@@ -214,12 +214,12 @@ module Upload_result : sig
   type t = {
     checksum : string;
     chunks_count : int option;
-    created_at : string;
+    created_at : Ptime.t option;
     error : string option;
     file_size : float option;
     id : string;
     key : string;
-    last_seen_at : string;
+    last_seen_at : Ptime.t option;
     metadata :
       List_item_metadata_value.t Cloudflare_runtime.String_map.t option;
         (** Built-in, configured filterable, and retained source metadata for the item. *)
@@ -240,12 +240,12 @@ module Upload_result : sig
   val make :
     ?checksum:string ->
     ?chunks_count:int ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?error:string ->
     ?file_size:float ->
     ?id:string ->
     ?key:string ->
-    ?last_seen_at:string ->
+    ?last_seen_at:Ptime.t ->
     ?metadata:List_item_metadata_value.t Cloudflare_runtime.String_map.t ->
     ?namespace:string ->
     ?next_action:List_item_next_action.t ->
@@ -279,12 +279,12 @@ module Upsert_result : sig
   type t = {
     checksum : string;
     chunks_count : int option;
-    created_at : string;
+    created_at : Ptime.t option;
     error : string option;
     file_size : float option;
     id : string;
     key : string;
-    last_seen_at : string;
+    last_seen_at : Ptime.t option;
     metadata :
       List_item_metadata_value.t Cloudflare_runtime.String_map.t option;
         (** Built-in, configured filterable, and retained source metadata for the item. *)
@@ -304,12 +304,12 @@ module Upsert_result : sig
   val make :
     ?checksum:string ->
     ?chunks_count:int ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?error:string ->
     ?file_size:float ->
     ?id:string ->
     ?key:string ->
-    ?last_seen_at:string ->
+    ?last_seen_at:Ptime.t ->
     ?metadata:List_item_metadata_value.t Cloudflare_runtime.String_map.t ->
     ?namespace:string ->
     ?next_action:List_item_next_action.t ->
@@ -426,7 +426,7 @@ module Logs_item : sig
     file_key : string;
     message : string option;
     processing_time_ms : int option;
-    timestamp : string;
+    timestamp : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -439,7 +439,7 @@ module Logs_item : sig
     file_key:string ->
     ?message:string ->
     ?processing_time_ms:int ->
-    timestamp:string ->
+    ?timestamp:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

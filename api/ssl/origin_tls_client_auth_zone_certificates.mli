@@ -43,7 +43,7 @@ Example: [true]. *)
 
 Example: [2458ce5a-0c35-4c7f-82c7-8e9487d3ff60]. *)
     private_key : string option;  (** The zone's private key. *)
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** When the certificate from the authority expires.
 
 Example: [2100-01-01T05:20:00Z]. *)
@@ -59,7 +59,7 @@ Example: [SHA256WithRSA]. *)
         (** Status of the certificate activation.
 
 Example: [active]. *)
-    uploaded_on : string option;
+    uploaded_on : Ptime.t option;
         (** This is the time the certificate was uploaded.
 
 Example: [2019-10-28T18:11:23.37411Z]. *)
@@ -73,11 +73,11 @@ Example: [2019-10-28T18:11:23.37411Z]. *)
     ?enabled:bool ->
     ?id:string ->
     ?private_key:string ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?issuer:string ->
     ?signature:string ->
     ?status:Status_8.t ->
-    ?uploaded_on:string ->
+    ?uploaded_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

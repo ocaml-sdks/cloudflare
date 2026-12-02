@@ -28,11 +28,11 @@ end
 (** Request body of {!val-get}. *)
 module Request_message_list : sig
   type t = {
-    after : string option;
+    after : Ptime.t option;
         (** Retrieve mes  ges created after this time.
 
 Example: [2022-01-01T00:00:Z]. *)
-    before : string option;
+    before : Ptime.t option;
         (** Retrieve messages created before this time.
 
 Example: [2024-01-01T00:00:00Z]. *)
@@ -52,8 +52,8 @@ Example: [created]. *)
   (** JSON codec. *)
 
   val make :
-    ?after:string ->
-    ?before:string ->
+    ?after:Ptime.t ->
+    ?before:Ptime.t ->
     page:int ->
     per_page:int ->
     ?sort_by:string ->
@@ -73,14 +73,14 @@ Example: [user@domain.com]. *)
         (** Content of message.
 
 Example: [Can you elaborate on the type of DoS that occurred?]. *)
-    created : string option;
+    created : Ptime.t option;
         (** Defines the message creation time.
 
 Example: [2022-01-01T00:00:00Z]. *)
     id : int;  (** Message ID. *)
     is_follow_on_request : bool;
         (** Whether the message is a follow-on request. *)
-    updated : string;
+    updated : Ptime.t option;
         (** Defines the message last updated time.
 
 Example: [2022-01-01T00:00:00Z]. *)
@@ -92,10 +92,10 @@ Example: [2022-01-01T00:00:00Z]. *)
   val make :
     author:string ->
     content:string ->
-    ?created:string ->
+    ?created:Ptime.t ->
     id:int ->
     is_follow_on_request:bool ->
-    updated:string ->
+    ?updated:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

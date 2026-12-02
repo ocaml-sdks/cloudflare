@@ -26,8 +26,8 @@ end
 (** Type of the [meta] member of {!Scim_user.t}. *)
 module Scim_meta : sig
   type t = {
-    created : string option;
-    last_modified : string option;
+    created : Ptime.t option;
+    last_modified : Ptime.t option;
     location : string option;
     resource_type : string option;
     version : string option;
@@ -37,8 +37,8 @@ module Scim_meta : sig
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
-    ?last_modified:string ->
+    ?created:Ptime.t ->
+    ?last_modified:Ptime.t ->
     ?location:string ->
     ?resource_type:string ->
     ?version:string ->

@@ -29,7 +29,7 @@ end
 module Enabled_domain : sig
   type t = {
     domain : string;
-    license_expires_at : string option;
+    license_expires_at : Ptime.t option;
         (** Earlier non-null exclusive expiration from the accepted price agreement and publisher zone lifecycles, or null when neither expires *)
     license_status : Enabled_domain_license_status.t;
         (** Whether the selected accepted price agreement is currently active or retained after expiration *)
@@ -42,7 +42,7 @@ module Enabled_domain : sig
 
   val make :
     domain:string ->
-    ?license_expires_at:string ->
+    ?license_expires_at:Ptime.t ->
     license_status:Enabled_domain_license_status.t ->
     price_usd_microcents:int64 ->
     unit ->

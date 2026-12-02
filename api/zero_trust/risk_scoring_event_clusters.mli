@@ -44,7 +44,7 @@ Example: [High number of DLP policies triggered]. *)
 
 Example: [85]. *)
     risk_level : Risk_level.t;  (** Risk level of a behavior or an event. *)
-    timestamp : string;
+    timestamp : Ptime.t option;
         (** Time of the event.
 
 Example: [2026-04-08T13:48:01Z]. *)
@@ -59,7 +59,7 @@ Example: [2026-04-08T13:48:01Z]. *)
     name:string ->
     points:int ->
     risk_level:Risk_level.t ->
-    timestamp:string ->
+    ?timestamp:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -88,17 +88,19 @@ end
 (** The risk events of one user on one calendar day. *)
 module Risk_event_cluster : sig
   type t = {
-    end_time : string;
+    end_time : Ptime.t option;
         (** End of the calendar day of the cluster, in the requested time zone. *)
     event_count : int;  (** Number of events in the cluster. *)
     events : Risk_event.t list;
         (** At most 25 events of the cluster, oldest first. *)
-    first_event_time : string;  (** Time of the first event in the cluster. *)
+    first_event_time : Ptime.t option;
+        (** Time of the first event in the cluster. *)
     highest_risk_level : Max_risk_level.t;
         (** Highest risk level. The value is unset when no event maps to a configured behavior. *)
-    last_event_time : string;  (** Time of the last event in the cluster. *)
+    last_event_time : Ptime.t option;
+        (** Time of the last event in the cluster. *)
     points : int;  (** Sum of the points of all events in the cluster. *)
-    start_time : string;
+    start_time : Ptime.t option;
         (** Start of the calendar day of the cluster, in the requested time zone. *)
   }
 
@@ -106,14 +108,14 @@ module Risk_event_cluster : sig
   (** JSON codec. *)
 
   val make :
-    end_time:string ->
+    ?end_time:Ptime.t ->
     event_count:int ->
     events:Risk_event.t list ->
-    first_event_time:string ->
+    ?first_event_time:Ptime.t ->
     highest_risk_level:Max_risk_level.t ->
-    last_event_time:string ->
+    ?last_event_time:Ptime.t ->
     points:int ->
-    start_time:string ->
+    ?start_time:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -128,7 +130,7 @@ module Risk_event_clusters : sig
         (** Email address of the user.
 
 Example: [alice@example.com]. *)
-    last_reset_time : string option;
+    last_reset_time : Ptime.t option;
         (** Time of the last risk score reset of the user. The value is null when the score was never reset. *)
     name : string;  (** Name of the user.
 
@@ -145,7 +147,7 @@ Example: [Alice Johnson]. *)
   val make :
     clusters:Risk_event_cluster.t list ->
     email:string ->
-    ?last_reset_time:string ->
+    ?last_reset_time:Ptime.t ->
     name:string ->
     range_event_count:int ->
     ?risk_level:Risk_level.t ->

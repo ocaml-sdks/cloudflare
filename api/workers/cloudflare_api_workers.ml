@@ -902,8 +902,8 @@ end
 
 module Worker = struct
   type t = {
-    created_on : string;
-    deployed_on : string option;
+    created_on : Ptime.t option;
+    deployed_on : Ptime.t option;
     id : string;
     logpush : bool;
     name : string;
@@ -913,7 +913,7 @@ module Worker = struct
     subdomain : Worker_subdomain.t;
     tags : string list;
     tail_consumers : Previews_base_config_tail_consumers_item.t list;
-    updated_on : string;
+    updated_on : Ptime.t option;
   }
 
   let jsont =
@@ -947,9 +947,11 @@ module Worker = struct
           updated_on;
         })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deployed_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deployed_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deployed_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -978,13 +980,14 @@ module Worker = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tail_consumers)
     |> Jsont.Object.mem "updated_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_on = "") ?deployed_on ?(id = "") ~logpush ~name
-      ~observability ?previews_base_config ~references ~subdomain ~tags
-      ~tail_consumers ?(updated_on = "") () =
+  let make ?created_on ?deployed_on ?(id = "") ~logpush ~name ~observability
+      ?previews_base_config ~references ~subdomain ~tags ~tail_consumers
+      ?updated_on () =
     {
       created_on;
       deployed_on;
@@ -1034,8 +1037,8 @@ end
 
 module Create_body = struct
   type t = {
-    created_on : string;
-    deployed_on : string option;
+    created_on : Ptime.t option;
+    deployed_on : Ptime.t option;
     id : string;
     logpush : bool;
     name : string;
@@ -1045,7 +1048,7 @@ module Create_body = struct
     subdomain : Worker_subdomain.t;
     tags : string list;
     tail_consumers : Previews_base_config_tail_consumers_item.t list;
-    updated_on : string;
+    updated_on : Ptime.t option;
   }
 
   let jsont =
@@ -1079,11 +1082,11 @@ module Create_body = struct
           updated_on;
         })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deployed_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deployed_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deployed_on)
     |> Jsont.Object.mem "id"
@@ -1115,15 +1118,14 @@ module Create_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tail_consumers)
     |> Jsont.Object.mem "updated_on"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_on = "") ?deployed_on ?(id = "") ~logpush ~name
-      ~observability ?previews_base_config ~references ~subdomain ~tags
-      ~tail_consumers ?(updated_on = "") () =
+  let make ?created_on ?deployed_on ?(id = "") ~logpush ~name ~observability
+      ?previews_base_config ~references ~subdomain ~tags ~tail_consumers
+      ?updated_on () =
     {
       created_on;
       deployed_on;
@@ -1144,8 +1146,8 @@ module Update_body = Create_body
 
 module Edit_body = struct
   type t = {
-    created_on : string;
-    deployed_on : string option;
+    created_on : Ptime.t option;
+    deployed_on : Ptime.t option;
     id : string;
     logpush : bool;
     name : string;
@@ -1155,7 +1157,7 @@ module Edit_body = struct
     subdomain : Worker_subdomain.t;
     tags : string list;
     tail_consumers : Previews_base_config_tail_consumers_item.t list;
-    updated_on : string;
+    updated_on : Ptime.t option;
   }
 
   let jsont =
@@ -1189,11 +1191,11 @@ module Edit_body = struct
           updated_on;
         })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "deployed_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deployed_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deployed_on)
     |> Jsont.Object.mem "id"
@@ -1225,15 +1227,14 @@ module Edit_body = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tail_consumers)
     |> Jsont.Object.mem "updated_on"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_on = "") ?deployed_on ?(id = "") ~logpush ~name
-      ~observability ?previews_base_config ~references ~subdomain ~tags
-      ~tail_consumers ?(updated_on = "") () =
+  let make ?created_on ?deployed_on ?(id = "") ~logpush ~name ~observability
+      ?previews_base_config ~references ~subdomain ~tags ~tail_consumers
+      ?updated_on () =
     {
       created_on;
       deployed_on;

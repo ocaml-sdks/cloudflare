@@ -211,11 +211,11 @@ module Subscription_v2 : sig
         (** The monetary unit in which pricing information is displayed.
 
 Example: [USD]. *)
-    current_period_end : string option;
+    current_period_end : Ptime.t option;
         (** The end of the current period and also when the next billing is due.
 
 Example: [2014-03-31T12:20:00Z]. *)
-    current_period_start : string option;
+    current_period_start : Ptime.t option;
         (** When the current billing period started. May match initial_period_start if this is the first period.
 
 Example: [2014-05-11T12:20:00Z]. *)
@@ -248,8 +248,8 @@ Example: [Paid]. *)
     ?app:Subscription_v2_app.t ->
     ?component_values:Component_value.t list ->
     ?currency:string ->
-    ?current_period_end:string ->
-    ?current_period_start:string ->
+    ?current_period_end:Ptime.t ->
+    ?current_period_start:Ptime.t ->
     ?frequency:Frequency.t ->
     ?id:string ->
     ?price:float ->
@@ -296,11 +296,11 @@ module Subscription : sig
         (** The monetary unit in which pricing information is displayed.
 
 Example: [USD]. *)
-    current_period_end : string option;
+    current_period_end : Ptime.t option;
         (** The end of the current period and also when the next billing is due.
 
 Example: [2014-03-31T12:20:00Z]. *)
-    current_period_start : string option;
+    current_period_start : Ptime.t option;
         (** When the current billing period started. May match initial_period_start if this is the first period.
 
 Example: [2014-05-11T12:20:00Z]. *)
@@ -333,8 +333,8 @@ Example: [Paid]. *)
     ?app:Subscription_v2_app.t ->
     ?component_values:Component_value.t list ->
     ?currency:string ->
-    ?current_period_end:string ->
-    ?current_period_start:string ->
+    ?current_period_end:Ptime.t ->
+    ?current_period_start:Ptime.t ->
     ?frequency:Frequency.t ->
     ?id:string ->
     ?price:float ->
@@ -411,7 +411,7 @@ module Cancel_reason : sig
     id : string option;  (** The cancel reason identifier. *)
     other : string option;  (** Additional cancellation details. *)
     reason_code : string list option;  (** The cancellation reason codes. *)
-    submitted : string option;  (** When the cancel reason was submitted. *)
+    submitted : Ptime.t option;  (** When the cancel reason was submitted. *)
     subscription_id : string option;  (** The subscription identifier. *)
   }
 
@@ -422,7 +422,7 @@ module Cancel_reason : sig
     ?id:string ->
     ?other:string ->
     ?reason_code:string list ->
-    ?submitted:string ->
+    ?submitted:Ptime.t ->
     ?subscription_id:string ->
     unit ->
     t

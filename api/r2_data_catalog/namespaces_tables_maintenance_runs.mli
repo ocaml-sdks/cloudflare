@@ -110,7 +110,7 @@ end
 (** Type of the [runs] member of {!Maintenance_runs_response.t}. *)
 module Maintenance_run_record : sig
   type t = {
-    completed_at : string option;
+    completed_at : Ptime.t option;
     configuration_type : Maintenance_run_record_configuration_type.t;
     customer_message : string option;
     duration_ms : int64 option;
@@ -120,7 +120,7 @@ module Maintenance_run_record : sig
     request_id : string option;
         (** The request ID supplied when this run was queued via the manual queue endpoint, so customers can locate their manually-triggered run in this history listing. Absent for runs picked up by normal polling. *)
     run_id : int64;
-    started_at : string;
+    started_at : Ptime.t option;
     status : Maintenance_run_record_status.t;
   }
 
@@ -128,7 +128,7 @@ module Maintenance_run_record : sig
   (** JSON codec. *)
 
   val make :
-    ?completed_at:string ->
+    ?completed_at:Ptime.t ->
     configuration_type:Maintenance_run_record_configuration_type.t ->
     ?customer_message:string ->
     ?duration_ms:int64 ->
@@ -137,7 +137,7 @@ module Maintenance_run_record : sig
     ?primary_error_code:int ->
     ?request_id:string ->
     run_id:int64 ->
-    started_at:string ->
+    ?started_at:Ptime.t ->
     status:Maintenance_run_record_status.t ->
     unit ->
     t

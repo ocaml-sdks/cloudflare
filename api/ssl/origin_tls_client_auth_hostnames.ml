@@ -85,15 +85,15 @@ module Hostname_authenticated_origin_pull = struct
     id : string option;
     private_key : string option;
     cert_status : Status_9.t option;
-    cert_updated_at : string option;
-    cert_uploaded_on : string option;
-    created_at : string option;
-    expires_on : string option;
+    cert_updated_at : Ptime.t option;
+    cert_uploaded_on : Ptime.t option;
+    created_at : Ptime.t option;
+    expires_on : Ptime.t option;
     issuer : string option;
     serial_number : string option;
     signature : string option;
     status : Status_9.t option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -155,16 +155,20 @@ module Hostname_authenticated_origin_pull = struct
     |> Jsont.Object.mem "cert_status" (Jsont.option Status_9.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cert_status)
-    |> Jsont.Object.mem "cert_updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "cert_updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cert_updated_at)
-    |> Jsont.Object.mem "cert_uploaded_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "cert_uploaded_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cert_uploaded_on)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "issuer" (Jsont.option Jsont.string)
@@ -179,7 +183,8 @@ module Hostname_authenticated_origin_pull = struct
     |> Jsont.Object.mem "status" (Jsont.option Status_9.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -211,18 +216,18 @@ module Hostname_certid_object = struct
   type t = {
     cert_id : string option;
     cert_status : Status_9.t option;
-    cert_updated_at : string option;
-    cert_uploaded_on : string option;
+    cert_updated_at : Ptime.t option;
+    cert_uploaded_on : Ptime.t option;
     certificate : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     enabled : bool option;
-    expires_on : string option;
+    expires_on : Ptime.t option;
     hostname : string option;
     issuer : string option;
     serial_number : string option;
     signature : string option;
     status : Status_9.t option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -265,22 +270,26 @@ module Hostname_certid_object = struct
     |> Jsont.Object.mem "cert_status" (Jsont.option Status_9.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cert_status)
-    |> Jsont.Object.mem "cert_updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "cert_updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cert_updated_at)
-    |> Jsont.Object.mem "cert_uploaded_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "cert_uploaded_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cert_uploaded_on)
     |> Jsont.Object.mem "certificate" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.certificate)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
@@ -298,7 +307,8 @@ module Hostname_certid_object = struct
     |> Jsont.Object.mem "status" (Jsont.option Status_9.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -319,7 +319,7 @@ Example: [my-worker-script]. *)
            empty for key-only tags.\n\n\
            Example: \
            [{\"environment\":\"production\",\"team\":\"engineering\"}]."]
-    tags_updated_at : string option;
+    tags_updated_at : Ptime.t option;
         (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -334,7 +334,7 @@ Example: [2024-01-15T10:30:00Z]. *)
     id:string ->
     name:string ->
     tags:string Cloudflare_runtime.String_map.t ->
-    ?tags_updated_at:string ->
+    ?tags_updated_at:Ptime.t ->
     type_:case ->
     unit ->
     t

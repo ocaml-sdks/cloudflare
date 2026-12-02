@@ -61,7 +61,7 @@ Example: [SSL Notification Event Policy]. *)
         (** The unique identifier of a notification policy
 
 Example: [0da2b59ef118439d8097bdfb215203c9]. *)
-    sent : string option;
+    sent : Ptime.t option;
         (** Timestamp of when the notification was dispatched in ISO 8601 format.
 
 Example: [2021-10-08T17:52:17.571336Z]. *)
@@ -79,7 +79,7 @@ Example: [2021-10-08T17:52:17.571336Z]. *)
     ?mechanism_type:Mechanism_type.t ->
     ?name:string ->
     ?policy_id:string ->
-    ?sent:string ->
+    ?sent:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -92,9 +92,9 @@ end
 val list :
   account_id:string ->
   ?per_page:float ->
-  ?before:string ->
+  ?before:Ptime.t ->
   ?page:float ->
-  ?since:string ->
+  ?since:Ptime.t ->
   unit ->
   History.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List History.

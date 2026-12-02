@@ -1141,7 +1141,7 @@ module Reusable_policy_resp = struct
     purpose_justification_prompt : string option;
     purpose_justification_required : bool option;
     session_duration : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     decision : Decision.t option;
     exclude : Rule.t list option;
     id : string option;
@@ -1149,7 +1149,7 @@ module Reusable_policy_resp = struct
     name : string option;
     policy_resolution_account_id : string option;
     require : Rule.t list option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     account_id : string option;
     app_count : int option;
     reusable : bool option;
@@ -1228,7 +1228,8 @@ module Reusable_policy_resp = struct
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "decision" (Jsont.option Decision.jsont)
@@ -1256,7 +1257,8 @@ module Reusable_policy_resp = struct
          (Jsont.option (Jsont.list Rule.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)

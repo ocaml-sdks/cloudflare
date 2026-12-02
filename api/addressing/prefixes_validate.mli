@@ -58,7 +58,7 @@ Example: [258def64c72dae45f3e4c8516e2111f2]. *)
 Example: [true].
 
 {b Deprecated.} *)
-    advertised_modified_at : string option;
+    advertised_modified_at : Ptime.t option;
         (** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled.
 
 Example: [2014-01-01T05:20:00.12345Z].
@@ -84,7 +84,7 @@ Example: [pending]. *)
         (** IP Prefix in Classless Inter-Domain Routing format.
 
 Example: [192.0.2.0/24]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     delegate_loa_creation : bool option;
         (** Whether Cloudflare is allowed to generate the LOA document on behalf of the prefix owner.
 
@@ -105,7 +105,7 @@ Example: [pending]. *)
         (** Identifier for the uploaded LOA document.
 
 Example: [d933b1530bc56c9953cf8ce166da8004]. *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     on_demand_enabled : bool option;
         (** Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled.
 
@@ -138,19 +138,19 @@ Example: [pending]. *)
   val make :
     ?account_id:string ->
     ?advertised:bool ->
-    ?advertised_modified_at:string ->
+    ?advertised_modified_at:Ptime.t ->
     ?approved:string ->
     ?asn:int ->
     ?asn_ownership_validation_state:Asn_ownership_validation_state.t ->
     ?aspa_validation_state:Aspa_validation_state.t ->
     ?cidr:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?delegate_loa_creation:bool ->
     ?description:string ->
     ?id:string ->
     ?irr_validation_state:string ->
     ?loa_document_id:string ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?on_demand_enabled:bool ->
     ?on_demand_locked:bool ->
     ?ownership_validation_state:string ->

@@ -39,7 +39,7 @@ Example: [The billing item description]. *)
 
 Example: [b69a9f3492637782896352daae219e7d]. *)
     invoice_id : string option;  (** The associated invoice identifier. *)
-    occurred_at : string option;
+    occurred_at : Ptime.t option;
         (** When the billing event occurred.
 
 Example: [2014-03-01T12:21:59.3456Z]. *)
@@ -65,7 +65,7 @@ Example: [charge]. *)
     ?hosted_invoice_url:string ->
     ?id:string ->
     ?invoice_id:string ->
-    ?occurred_at:string ->
+    ?occurred_at:Ptime.t ->
     ?receipt_id:string ->
     ?source:string ->
     ?source_invoice_id:string ->
@@ -139,15 +139,15 @@ Example: [10000]. *)
         (** Percentage of the original credit amount consumed.
 
 Example: [50]. *)
-    projected_depletion_date : string option;
+    projected_depletion_date : Ptime.t option;
         (** Projected date when the credits will be depleted.
 
 Example: [2024-07-01T00:00:00Z]. *)
-    valid_from : string option;
+    valid_from : Ptime.t option;
         (** When the credits become valid.
 
 Example: [2024-01-01T00:00:00Z]. *)
-    valid_to : string option;
+    valid_to : Ptime.t option;
         (** When the credits expire.
 
 Example: [2025-01-01T00:00:00Z]. *)
@@ -164,9 +164,9 @@ Example: [2025-01-01T00:00:00Z]. *)
     ?has_record:bool ->
     ?original_amount_cents:int64 ->
     ?percent_consumed:float ->
-    ?projected_depletion_date:string ->
-    ?valid_from:string ->
-    ?valid_to:string ->
+    ?projected_depletion_date:Ptime.t ->
+    ?valid_from:Ptime.t ->
+    ?valid_to:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

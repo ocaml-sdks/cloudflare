@@ -29,7 +29,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Database_response : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Specifies the timestamp the resource was created as an ISO8601 string.
 
 Example: [2022-11-15T18:25:44.442097Z]. *)
@@ -67,7 +67,7 @@ Example: [xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?file_size:float ->
     ?jurisdiction:Jurisdiction_nullable.t ->
     ?name:string ->
@@ -242,7 +242,7 @@ end
 (** The details of the D1 database. *)
 module Database_details_response : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Specifies the timestamp the resource was created as an ISO8601 string.
 
 Example: [2022-11-15T18:25:44.442097Z]. *)
@@ -276,7 +276,7 @@ Example: [xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?file_size:float ->
     ?jurisdiction:Jurisdiction_nullable.t ->
     ?name:string ->

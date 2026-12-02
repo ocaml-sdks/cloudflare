@@ -39,12 +39,12 @@ end
 (** An item of the response of {!val-list}. *)
 module Feedback_report : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string;
     expression : string;
         (** Wirefilter expression describing the traffic being reported. *)
-    first_request_seen_at : string;
-    last_request_seen_at : string;
+    first_request_seen_at : Ptime.t;
+    last_request_seen_at : Ptime.t;
     requests : int64;
     requests_by_attribute :
       Metric_requests.t list Cloudflare_runtime.String_map.t;
@@ -64,11 +64,11 @@ Example: [false_positive]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     description:string ->
     expression:string ->
-    first_request_seen_at:string ->
-    last_request_seen_at:string ->
+    first_request_seen_at:Ptime.t ->
+    last_request_seen_at:Ptime.t ->
     requests:int64 ->
     requests_by_attribute:Metric_requests.t list Cloudflare_runtime.String_map.t ->
     requests_by_score:int64 Cloudflare_runtime.String_map.t ->

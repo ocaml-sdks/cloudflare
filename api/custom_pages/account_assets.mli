@@ -15,7 +15,8 @@ module Custom_asset : sig
         (** A short description of the custom asset.
 
 Example: [Custom 500 error page]. *)
-    last_updated : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    last_updated : Ptime.t option;
+        (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_).
 
@@ -35,7 +36,7 @@ Example: [https://example.com/error.html]. *)
 
   val make :
     ?description:string ->
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     ?name:string ->
     ?size_bytes:int ->
     ?url:string ->

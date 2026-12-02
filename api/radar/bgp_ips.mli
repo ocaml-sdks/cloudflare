@@ -95,14 +95,14 @@ module Timeseries_result_meta_confidence_info_annotations_item : sig
       Timeseries_result_meta_confidence_info_annotations_item_data_source.t;
         (** Data source for annotations. *)
     description : string;  (** Example: [Cable cut in Tonga]. *)
-    end_date : string;
+    end_date : Ptime.t option;
     event_type :
       Timeseries_result_meta_confidence_info_annotations_item_event_type.t;
         (** Event type for annotations. *)
     is_instantaneous : bool;
         (** Whether event is a single point in time or a time range. *)
     linked_url : string;
-    start_date : string;
+    start_date : Ptime.t option;
     tags : string list option;
   }
 
@@ -113,12 +113,12 @@ module Timeseries_result_meta_confidence_info_annotations_item : sig
     data_source:
       Timeseries_result_meta_confidence_info_annotations_item_data_source.t ->
     description:string ->
-    end_date:string ->
+    ?end_date:Ptime.t ->
     event_type:
       Timeseries_result_meta_confidence_info_annotations_item_event_type.t ->
     is_instantaneous:bool ->
     linked_url:string ->
-    start_date:string ->
+    ?start_date:Ptime.t ->
     ?tags:string list ->
     unit ->
     t
@@ -148,11 +148,11 @@ end
 (** Type of the [dateRange] member of {!Timeseries_result_meta.t}. *)
 module Timeseries_result_meta_date_range_item : sig
   type t = {
-    end_time : string;
+    end_time : Ptime.t option;
         (** Adjusted end of date range.
 
 Example: [2022-09-17T10:22:57.555Z]. *)
-    start_time : string;
+    start_time : Ptime.t option;
         (** Adjusted start of date range.
 
 Example: [2022-09-16T10:22:57.555Z]. *)
@@ -161,7 +161,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : end_time:string -> start_time:string -> unit -> t
+  val make : ?end_time:Ptime.t -> ?start_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -298,7 +298,7 @@ module Timeseries_result_meta : sig
     confidence_info : Timeseries_result_meta_confidence_info.t;
     date_range : Timeseries_result_meta_date_range_item.t list;
     delay : Timeseries_result_meta_delay.t option;
-    last_updated : string;  (** Timestamp of the last dataset update. *)
+    last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
     normalization : Timeseries_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
     units : Timeseries_result_meta_units_item.t list;
@@ -313,7 +313,7 @@ module Timeseries_result_meta : sig
     confidence_info:Timeseries_result_meta_confidence_info.t ->
     date_range:Timeseries_result_meta_date_range_item.t list ->
     ?delay:Timeseries_result_meta_delay.t ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     normalization:Timeseries_result_meta_normalization.t ->
     units:Timeseries_result_meta_units_item.t list ->
     unit ->
@@ -323,13 +323,13 @@ end
 
 (** Type of the [serie_0] member of {!Timeseries_result.t}. *)
 module Timeseries_result_serie_0 : sig
-  type t = { ipv4 : string list; ipv6 : string list; timestamps : string list }
+  type t = { ipv4 : string list; ipv6 : string list; timestamps : Ptime.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ipv4:string list -> ipv6:string list -> timestamps:string list -> unit -> t
+    ipv4:string list -> ipv6:string list -> timestamps:Ptime.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -392,8 +392,8 @@ end
 val timeseries :
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?asn:string list ->
   ?location:string list ->
   ?ip_version:Timeseries_ip_version_item.t list ->

@@ -28,7 +28,7 @@ end
 
 module Rule = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     host : string option;
     id : string option;
     inclusive : bool option;
@@ -41,7 +41,8 @@ module Rule = struct
     Jsont.Object.map ~kind:"Rule"
       (fun created host id inclusive is_paused paths priority ->
         { created; host; id; inclusive; is_paused; paths; priority })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "host" (Jsont.option Jsont.string)
@@ -101,7 +102,7 @@ end
 module Site = struct
   type t = {
     auto_install : bool option;
-    created : string option;
+    created : Ptime.t option;
     rules : Rule.t list option;
     ruleset : Ruleset.t option;
     site_tag : string option;
@@ -116,7 +117,8 @@ module Site = struct
     |> Jsont.Object.mem "auto_install" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_install)
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "rules"

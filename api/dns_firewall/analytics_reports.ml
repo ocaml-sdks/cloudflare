@@ -22,9 +22,9 @@ module Query = struct
     filters : string option;
     limit : int;
     metrics : string list;
-    since : string;
+    since : Ptime.t option;
     sort : string list option;
-    until : string;
+    until : Ptime.t option;
   }
 
   let jsont =
@@ -44,17 +44,21 @@ module Query = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.metrics)
-    |> Jsont.Object.mem "since" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.since)
+    |> Jsont.Object.mem "since"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.since)
     |> Jsont.Object.mem "sort"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sort)
-    |> Jsont.Object.mem "until" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.until)
+    |> Jsont.Object.mem "until"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~dimensions ?filters ~limit ~metrics ~since ?sort ~until () =
+  let make ~dimensions ?filters ~limit ~metrics ?since ?sort ?until () =
     { dimensions; filters; limit; metrics; since; sort; until }
 end
 
@@ -108,8 +112,10 @@ let get ~account_id ~dns_firewall_id ?metrics ?dimensions ?since ?until ?limit
          [
            Cloudflare_runtime.Query.opt "metrics" Stdlib.Fun.id metrics;
            Cloudflare_runtime.Query.opt "dimensions" Stdlib.Fun.id dimensions;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "sort" Stdlib.Fun.id sort;
            Cloudflare_runtime.Query.opt "filters" Stdlib.Fun.id filters;

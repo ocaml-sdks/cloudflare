@@ -6,7 +6,7 @@ module List_result_item = struct
   type t = {
     base_url : string;
     beta : bool option;
-    created_at : string;
+    created_at : Ptime.t option;
     curl_example : string option;
     description : string option;
     enable : bool option;
@@ -15,7 +15,7 @@ module List_result_item = struct
     js_example : string option;
     link : string option;
     logo : string option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     position : int option;
     slug : string;
@@ -63,7 +63,8 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.beta)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "curl_example" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -89,7 +90,8 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logo)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -100,8 +102,8 @@ module List_result_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~base_url ?beta ~created_at ?curl_example ?description ?enable
-      ?headers ~id ?js_example ?link ?logo ~modified_at ~name ?position ~slug ()
+  let make ~base_url ?beta ?created_at ?curl_example ?description ?enable
+      ?headers ~id ?js_example ?link ?logo ?modified_at ~name ?position ~slug ()
       =
     {
       base_url;
@@ -218,7 +220,7 @@ module Create_result = struct
   type t = {
     base_url : string;
     beta : bool option;
-    created_at : string;
+    created_at : Ptime.t option;
     curl_example : string option;
     description : string option;
     enable : bool option;
@@ -227,7 +229,7 @@ module Create_result = struct
     js_example : string option;
     link : string option;
     logo : string option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     position : int option;
     slug : string;
@@ -275,7 +277,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.beta)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "curl_example" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -301,7 +304,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logo)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -312,8 +316,8 @@ module Create_result = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~base_url ?beta ~created_at ?curl_example ?description ?enable
-      ?headers ~id ?js_example ?link ?logo ~modified_at ~name ?position ~slug ()
+  let make ~base_url ?beta ?created_at ?curl_example ?description ?enable
+      ?headers ~id ?js_example ?link ?logo ?modified_at ~name ?position ~slug ()
       =
     {
       base_url;

@@ -141,7 +141,7 @@ module Index_list_vectors_response : sig
         (** Number of vectors returned in this response
 
 Example: [100]. *)
-    cursor_expiration_timestamp : string option;
+    cursor_expiration_timestamp : Ptime.t option;
         (** When the cursor expires as an ISO8601 string
 
 Example: [2025-08-12T20:32:52.469144957Z]. *)
@@ -165,7 +165,7 @@ Example: [500]. *)
 
   val make :
     count:int ->
-    ?cursor_expiration_timestamp:string ->
+    ?cursor_expiration_timestamp:Ptime.t ->
     is_truncated:bool ->
     ?next_cursor:string ->
     total_count:int ->

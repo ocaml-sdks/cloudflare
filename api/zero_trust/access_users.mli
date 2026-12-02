@@ -19,7 +19,7 @@ Example: [false]. *)
         (** The number of active devices registered to the user.
 
 Example: [2]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     email : string option;
         (** The email of the user.
 
@@ -32,7 +32,7 @@ Example: [false]. *)
         (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    last_successful_login : string option;
+    last_successful_login : Ptime.t option;
         (** The time at which the user last successfully logged in.
 
 Example: [2020-07-01T05:20:00Z]. *)
@@ -42,7 +42,7 @@ Example: [Jane Doe]. *)
     seat_uid : string option;
         (** The unique API identifier for the Zero Trust seat. *)
     uid : string option;  (** The unique API identifier for the user. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -51,15 +51,15 @@ Example: [Jane Doe]. *)
   val make :
     ?access_seat:bool ->
     ?active_device_count:float ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?email:string ->
     ?gateway_seat:bool ->
     ?id:string ->
-    ?last_successful_login:string ->
+    ?last_successful_login:Ptime.t ->
     ?name:string ->
     ?seat_uid:string ->
     ?uid:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

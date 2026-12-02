@@ -11,25 +11,25 @@
 (** Type of the [meta] member of {!Timeseries_result.t}. *)
 module Timeseries_result_meta : sig
   type t = {
-    data_time : string;  (** Timestamp of the underlying data. *)
-    query_time : string;  (** Timestamp when the query was executed. *)
+    data_time : Ptime.t option;  (** Timestamp of the underlying data. *)
+    query_time : Ptime.t option;  (** Timestamp when the query was executed. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : data_time:string -> query_time:string -> unit -> t
+  val make : ?data_time:Ptime.t -> ?query_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [serie_0] member of {!Timeseries_result.t}. *)
 module Timeseries_result_serie_0 : sig
-  type t = { timestamps : string list; values : string list }
+  type t = { timestamps : Ptime.t list; values : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : timestamps:string list -> values:string list -> unit -> t
+  val make : timestamps:Ptime.t list -> values:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -94,8 +94,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val timeseries :
-  ?date_start:string ->
-  ?date_end:string ->
+  ?date_start:Ptime.t ->
+  ?date_end:Ptime.t ->
   ?metric:Timeseries_metric.t ->
   ?asn:string list ->
   ?location:string list ->

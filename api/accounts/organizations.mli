@@ -105,7 +105,7 @@ end
 (** References an Organization in the Cloudflare data model. *)
 module Organization : sig
   type t = {
-    create_time : string;
+    create_time : Ptime.t option;
     id : string;  (** Example: [a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8]. *)
     meta : Organization_meta.t;
     name : string;
@@ -117,7 +117,7 @@ module Organization : sig
   (** JSON codec. *)
 
   val make :
-    ?create_time:string ->
+    ?create_time:Ptime.t ->
     ?id:string ->
     meta:Organization_meta.t ->
     name:string ->

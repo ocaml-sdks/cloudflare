@@ -32,7 +32,7 @@ end
 (** Contains table with metadata. *)
 module Table_details : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Indicates the creation timestamp in ISO 8601 format. *)
     identifier : Table_identifier.t;
         (** Specifies a unique table identifier within a catalog. *)
@@ -41,7 +41,7 @@ module Table_details : sig
     metadata_location : string option;
         (** Contains the S3 URI to table metadata file. Null for staged tables. *)
     table_uuid : string;  (** Contains the UUID that persists across renames. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** Shows the last update timestamp in ISO 8601 format. Null if never updated. *)
   }
 
@@ -49,12 +49,12 @@ module Table_details : sig
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     identifier:Table_identifier.t ->
     ?location:string ->
     ?metadata_location:string ->
     table_uuid:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

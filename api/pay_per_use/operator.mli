@@ -15,7 +15,7 @@ module Ppu_operator_configuration_result : sig
         (** Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999. *)
     enabled : bool;
     name : string;
-    non_billable_since : string option;
+    non_billable_since : Ptime.t option;
         (** When this operator was classified for local-only, non-billable settlement. Null for billable operators. Immutable. *)
   }
 
@@ -26,7 +26,7 @@ module Ppu_operator_configuration_result : sig
     default_price_usd_microcents:int64 ->
     enabled:bool ->
     name:string ->
-    ?non_billable_since:string ->
+    ?non_billable_since:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

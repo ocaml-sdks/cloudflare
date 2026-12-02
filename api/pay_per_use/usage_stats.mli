@@ -38,7 +38,7 @@ module Ppu_usage_stats_data_point : sig
     operator_id : string;
         (** Stable identifier for the buyer represented by this data point. *)
     operator_name : string;
-    period_start : string;
+    period_start : Ptime.t option;
         (** Inclusive start of the UTC hour or day represented by this data point. *)
     total_price_usd_microcents : int64;
         (** Full gross value of this data point in USD microcents before the publisher revenue share. *)
@@ -51,7 +51,7 @@ module Ppu_usage_stats_data_point : sig
   val make :
     operator_id:string ->
     operator_name:string ->
-    period_start:string ->
+    ?period_start:Ptime.t ->
     total_price_usd_microcents:int64 ->
     usage_count:int64 ->
     unit ->
@@ -101,12 +101,12 @@ module Ppu_usage_stats : sig
         (** Sparse time-series data for buyers on the current page. *)
     interval : Ppu_usage_stats_interval.t;
         (** UTC aggregation interval selected from the requested range duration. *)
-    last_updated_at : string option;
+    last_updated_at : Ptime.t option;
         (** Time the latest included usage-report rollup run finished, or null before the first run completes. *)
-    since : string;
+    since : Ptime.t option;
         (** Inclusive beginning of the resolved range after UTC interval alignment. *)
     totals : Ppu_usage_stats_totals.t;
-    until : string;
+    until : Ptime.t option;
         (** Exclusive end of the resolved range after UTC interval alignment. *)
   }
 
@@ -117,10 +117,10 @@ module Ppu_usage_stats : sig
     buyers:Ppu_usage_stats_buyer.t list ->
     data:Ppu_usage_stats_data_point.t list ->
     interval:Ppu_usage_stats_interval.t ->
-    ?last_updated_at:string ->
-    since:string ->
+    ?last_updated_at:Ptime.t ->
+    ?since:Ptime.t ->
     totals:Ppu_usage_stats_totals.t ->
-    until:string ->
+    ?until:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -150,8 +150,8 @@ end
 val get_account :
   account_or_zone:Get_account_account_or_zone.t ->
   account_or_zone_id:string ->
-  since:string ->
-  until:string ->
+  since:Ptime.t ->
+  until:Ptime.t ->
   ?page:int ->
   ?per_page:int ->
   unit ->

@@ -116,7 +116,7 @@ module List_result_annotations_item : sig
     asns_details : List_result_annotations_item_asns_details_item.t list;
     data_source : string;  (** Example: [ALL]. *)
     description : string option;  (** Example: [example]. *)
-    end_date : string option;
+    end_date : Ptime.t option;
     entities : List_result_annotations_item_entities_item.t list;
     event_type : string;  (** Example: [OUTAGE]. *)
     geo_ids : string list;
@@ -129,7 +129,7 @@ module List_result_annotations_item : sig
     origins_details : List_result_annotations_item_origins_details_item.t list;
     outage : List_result_annotations_item_outage.t option;
     scope : string option;  (** Example: [Colima, Michoacán, México]. *)
-    start_date : string;
+    start_date : Ptime.t option;
     tags : string list;
   }
 
@@ -141,7 +141,7 @@ module List_result_annotations_item : sig
     asns_details:List_result_annotations_item_asns_details_item.t list ->
     data_source:string ->
     ?description:string ->
-    ?end_date:string ->
+    ?end_date:Ptime.t ->
     entities:List_result_annotations_item_entities_item.t list ->
     event_type:string ->
     geo_ids:string list ->
@@ -153,7 +153,7 @@ module List_result_annotations_item : sig
     origins_details:List_result_annotations_item_origins_details_item.t list ->
     ?outage:List_result_annotations_item_outage.t ->
     ?scope:string ->
-    start_date:string ->
+    ?start_date:Ptime.t ->
     tags:string list ->
     unit ->
     t
@@ -431,8 +431,8 @@ val list :
   ?limit:int ->
   ?offset:int ->
   ?date_range:string ->
-  ?date_start:string ->
-  ?date_end:string ->
+  ?date_start:Ptime.t ->
+  ?date_end:Ptime.t ->
   ?data_source:List_data_source.t ->
   ?outage_type:List_outage_type.t ->
   ?outage_cause:List_outage_cause.t ->
@@ -500,8 +500,8 @@ Retrieves the latest Internet outages and anomalies.
 val locations :
   ?limit:int ->
   ?date_range:string ->
-  ?date_start:string ->
-  ?date_end:string ->
+  ?date_start:Ptime.t ->
+  ?date_end:Ptime.t ->
   ?format:List_format.t ->
   unit ->
   Locations_result.t Cloudflare_runtime.op

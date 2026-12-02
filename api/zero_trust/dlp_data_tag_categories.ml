@@ -4,11 +4,11 @@
 
 module Data_tag = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     id : string;
     name : string;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -16,7 +16,8 @@ module Data_tag = struct
       (fun created_at description id name updated_at ->
         { created_at; description; id; name; updated_at })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -26,23 +27,24 @@ module Data_tag = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?description ~id ~name ~updated_at () =
+  let make ?created_at ?description ~id ~name ?updated_at () =
     { created_at; description; id; name; updated_at }
 end
 
 module Data_tag_category = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     id : string;
     name : string;
     tags : Data_tag.t list;
     template_id : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -50,7 +52,8 @@ module Data_tag_category = struct
       (fun created_at description id name tags template_id updated_at ->
         { created_at; description; id; name; tags; template_id; updated_at })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -67,11 +70,12 @@ module Data_tag_category = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.template_id)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?description ~id ~name ~tags ?template_id ~updated_at ()
+  let make ?created_at ?description ~id ~name ~tags ?template_id ?updated_at ()
       =
     { created_at; description; id; name; tags; template_id; updated_at }
 end

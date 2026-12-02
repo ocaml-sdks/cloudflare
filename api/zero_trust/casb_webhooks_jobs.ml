@@ -107,12 +107,12 @@ end
 module Webhook_job = struct
   type t = {
     asset_data : Jsont.json;
-    created_at : string;
+    created_at : Ptime.t option;
     failure_details : Jsont.json option;
     failure_reason : Webhook_job_failure_reason_enum.t option;
     id : string;
     integration_id : string;
-    last_updated_at : string;
+    last_updated_at : Ptime.t option;
     parameters : Webhook_job_parameters.t;
     status : Webhook_job_status_enum.t;
     triggered_by_actor : Webhook_job_actor_type_enum.t;
@@ -153,7 +153,8 @@ module Webhook_job = struct
     |> Jsont.Object.mem "asset_data" Jsont.json ~enc:(fun (r : t) ->
         r.asset_data)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "failure_details" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -168,7 +169,8 @@ module Webhook_job = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.integration_id)
     |> Jsont.Object.mem "last_updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated_at)
     |> Jsont.Object.mem "parameters" Webhook_job_parameters.jsont
          ~enc:(fun (r : t) -> r.parameters)
@@ -184,8 +186,8 @@ module Webhook_job = struct
          ~enc:(fun (r : t) -> r.webhook_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~asset_data ~created_at ?failure_details ?failure_reason ~id
-      ~integration_id ~last_updated_at ~parameters ~status ~triggered_by_actor
+  let make ~asset_data ?created_at ?failure_details ?failure_reason ~id
+      ~integration_id ?last_updated_at ~parameters ~status ~triggered_by_actor
       ~triggered_by_id ~webhook_id () =
     {
       asset_data;

@@ -48,13 +48,13 @@ end
 
 module Devices = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     deleted : bool option;
     device_type : Platform.t option;
     id : string option;
     ip : string option;
     key : string option;
-    last_seen : string option;
+    last_seen : Ptime.t option;
     mac_address : string option;
     manufacturer : string option;
     model : string option;
@@ -63,9 +63,9 @@ module Devices = struct
     os_distro_revision : string option;
     os_version : string option;
     os_version_extra : string option;
-    revoked_at : string option;
+    revoked_at : Ptime.t option;
     serial_number : string option;
-    updated : string option;
+    updated : Ptime.t option;
     user : User.t option;
     version : string option;
   }
@@ -116,7 +116,8 @@ module Devices = struct
           user;
           version;
         })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
@@ -134,7 +135,8 @@ module Devices = struct
     |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "last_seen" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_seen"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen)
     |> Jsont.Object.mem "mac_address" (Jsont.option Jsont.string)
@@ -161,13 +163,15 @@ module Devices = struct
     |> Jsont.Object.mem "os_version_extra" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.os_version_extra)
-    |> Jsont.Object.mem "revoked_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "revoked_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.revoked_at)
     |> Jsont.Object.mem "serial_number" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.serial_number)
-    |> Jsont.Object.mem "updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.mem "user" (Jsont.option User.jsont)
@@ -256,7 +260,7 @@ end
 module Device = struct
   type t = {
     account : Account.t option;
-    created : string option;
+    created : Ptime.t option;
     deleted : bool option;
     device_type : string option;
     gateway_device_id : string option;
@@ -264,14 +268,14 @@ module Device = struct
     ip : string option;
     key : string option;
     key_type : string option;
-    last_seen : string option;
+    last_seen : Ptime.t option;
     mac_address : string option;
     model : string option;
     name : string option;
     os_version : string option;
     serial_number : string option;
     tunnel_type : string option;
-    updated : string option;
+    updated : Ptime.t option;
     user : User.t option;
     version : string option;
   }
@@ -323,7 +327,8 @@ module Device = struct
     |> Jsont.Object.mem "account" (Jsont.option Account.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
@@ -347,7 +352,8 @@ module Device = struct
     |> Jsont.Object.mem "key_type" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_type)
-    |> Jsont.Object.mem "last_seen" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_seen"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen)
     |> Jsont.Object.mem "mac_address" (Jsont.option Jsont.string)
@@ -368,7 +374,8 @@ module Device = struct
     |> Jsont.Object.mem "tunnel_type" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tunnel_type)
-    |> Jsont.Object.mem "updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.mem "user" (Jsont.option User.jsont)

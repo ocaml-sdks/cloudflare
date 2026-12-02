@@ -736,10 +736,10 @@ end
 module List_item = struct
   type t = {
     config : List_item_config.t option;
-    created_at : string;
+    created_at : Ptime.t option;
     format : Sink_format.t option;
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     schema : Connection_schema.t option;
     type_ : List_item_type.t;
@@ -753,7 +753,8 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "format" (Jsont.option Sink_format.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -761,7 +762,8 @@ module List_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -772,7 +774,7 @@ module List_item = struct
         r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?config ~created_at ?format ~id ~modified_at ~name ?schema ~type_ ()
+  let make ?config ?created_at ?format ~id ?modified_at ~name ?schema ~type_ ()
       =
     { config; created_at; format; id; modified_at; name; schema; type_ }
 end
@@ -1070,10 +1072,10 @@ end
 module Create_result = struct
   type t = {
     config : Create_result_config.t option;
-    created_at : string;
+    created_at : Ptime.t option;
     format : Sink_format.t option;
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     schema : Connection_schema.t option;
     type_ : List_item_type.t;
@@ -1087,7 +1089,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "format" (Jsont.option Sink_format.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1095,7 +1098,8 @@ module Create_result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -1106,7 +1110,7 @@ module Create_result = struct
         r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?config ~created_at ?format ~id ~modified_at ~name ?schema ~type_ ()
+  let make ?config ?created_at ?format ~id ?modified_at ~name ?schema ~type_ ()
       =
     { config; created_at; format; id; modified_at; name; schema; type_ }
 end
@@ -1131,11 +1135,11 @@ end
 module Sink = struct
   type t = {
     config : List_item_config.t option;
-    created_at : string;
+    created_at : Ptime.t option;
     format : Sink_format.t option;
     id : string;
     latest : int;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     schema : Connection_schema.t option;
     type_ : List_item_type.t;
@@ -1175,7 +1179,8 @@ module Sink = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "format" (Jsont.option Sink_format.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1185,7 +1190,8 @@ module Sink = struct
     |> Jsont.Object.mem "latest" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.latest)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -1202,7 +1208,7 @@ module Sink = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?config ~created_at ?format ~id ~latest ~modified_at ~name ?schema
+  let make ?config ?created_at ?format ~id ~latest ?modified_at ~name ?schema
       ~type_ ?used_by ~version () =
     {
       config;

@@ -6,8 +6,8 @@ module Browser_extension_config = struct
   type t = {
     min_extension_version : string option;
     team_domain : string;
-    created_at : string;
-    updated_at : string;
+    created_at : Ptime.t option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -21,14 +21,16 @@ module Browser_extension_config = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.team_domain)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?min_extension_version ~team_domain ~created_at ~updated_at () =
+  let make ?min_extension_version ~team_domain ?created_at ?updated_at () =
     { min_extension_version; team_domain; created_at; updated_at }
 end
 

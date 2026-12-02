@@ -2691,7 +2691,7 @@ module Preview_deployment = struct
     modules : Preview_deployment_modules_item.t list option;
     author_email : string;
     author_id : string;
-    created_on : string;
+    created_on : Ptime.t option;
     exports_reconciliation : Exports_reconciliation_result.t option;
     id : string;
     migration_tag : string option;
@@ -2818,7 +2818,8 @@ module Preview_deployment = struct
     |> Jsont.Object.mem "author_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.author_id)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "exports_reconciliation"
          (Jsont.option Exports_reconciliation_result.jsont)
@@ -2846,7 +2847,7 @@ module Preview_deployment = struct
   let make ?annotations ?assets ?bindings ?cache_options ?compatibility_date
       ?compatibility_flags ?containers ?env ?exports ?limits ?main_module
       ?migrations ?placement ?usage_model ?modules ?(author_email = "")
-      ?(author_id = "") ?(created_on = "") ?exports_reconciliation ?(id = "")
+      ?(author_id = "") ?created_on ?exports_reconciliation ?(id = "")
       ?migration_tag ?(number = 0) ?source ?startup_time_ms ?(urls = []) () =
     {
       annotations;

@@ -122,7 +122,7 @@ module Audit_logs = struct
     old_value : string option;
     owner : Audit_logs_owner.t option;
     resource : Audit_logs_resource.t option;
-    when_ : string option;
+    when_ : Ptime.t option;
   }
 
   let jsont =
@@ -178,7 +178,8 @@ module Audit_logs = struct
     |> Jsont.Object.mem "resource" (Jsont.option Audit_logs_resource.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource)
-    |> Jsont.Object.mem "when" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "when"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.when_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

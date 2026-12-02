@@ -35,7 +35,7 @@ module Certificate_object_3 : sig
 Example: [true]. *)
     certificates : string option;
         (** The uploaded root CA certificate. Responses return the certificates as Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each certificate block ends with a newline, base64 lines are wrapped at 64 characters, text between blocks is dropped, and a chain may be reordered. Compare certificates by their decoded content rather than as strings. *)
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** When the certificate expires.
 
 Example: [2122-10-29T16:59:47Z]. *)
@@ -63,7 +63,7 @@ Example: [SHA256WithRSA]. *)
         (** The type of the certificate, indicating how it was created and who manages it.
 
 Example: [custom]. *)
-    uploaded_on : string option;
+    uploaded_on : Ptime.t option;
         (** This is the time the certificate was uploaded.
 
 Example: [2022-11-22T17:32:30.467938Z]. *)
@@ -75,14 +75,14 @@ Example: [2022-11-22T17:32:30.467938Z]. *)
   val make :
     ?ca:bool ->
     ?certificates:string ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?id:string ->
     ?issuer:string ->
     ?name:string ->
     ?serial_number:string ->
     ?signature:string ->
     ?type_:Type_3.t ->
-    ?uploaded_on:string ->
+    ?uploaded_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -145,7 +145,7 @@ module Certificate_object_post : sig
 Example: [true]. *)
     certificates : string option;
         (** The uploaded root CA certificate. Responses return the certificates as Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each certificate block ends with a newline, base64 lines are wrapped at 64 characters, text between blocks is dropped, and a chain may be reordered. Compare certificates by their decoded content rather than as strings. *)
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** When the certificate expires.
 
 Example: [2122-10-29T16:59:47Z]. *)
@@ -173,11 +173,11 @@ Example: [SHA256WithRSA]. *)
         (** The type of the certificate, indicating how it was created and who manages it.
 
 Example: [custom]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** This is the time the certificate was updated.
 
 Example: [2022-11-22T17:32:30.467938Z]. *)
-    uploaded_on : string option;
+    uploaded_on : Ptime.t option;
         (** This is the time the certificate was uploaded.
 
 Example: [2022-11-22T17:32:30.467938Z]. *)
@@ -189,15 +189,15 @@ Example: [2022-11-22T17:32:30.467938Z]. *)
   val make :
     ?ca:bool ->
     ?certificates:string ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?id:string ->
     ?issuer:string ->
     ?name:string ->
     ?serial_number:string ->
     ?signature:string ->
     ?type_:Type_3.t ->
-    ?updated_at:string ->
-    ?uploaded_on:string ->
+    ?updated_at:Ptime.t ->
+    ?uploaded_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

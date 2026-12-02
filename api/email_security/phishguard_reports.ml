@@ -50,10 +50,10 @@ end
 module Phish_guard_report_fields = struct
   type t = {
     from : string option;
-    occurred_at : string option;
+    occurred_at : Ptime.t option;
     postfix_id : string option;
     to_ : string list;
-    ts : string option;
+    ts : Ptime.t option;
   }
 
   let jsont =
@@ -63,7 +63,8 @@ module Phish_guard_report_fields = struct
     |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "occurred_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "occurred_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.occurred_at)
     |> Jsont.Object.mem "postfix_id" (Jsont.option Jsont.string)
@@ -73,7 +74,8 @@ module Phish_guard_report_fields = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.mem "ts" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "ts"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ts)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -100,15 +102,15 @@ end
 module Phish_guard_report = struct
   type t = {
     content : string;
-    created_at : string option;
+    created_at : Ptime.t option;
     disposition : Disposition_label.t;
     fields : Phish_guard_report_fields.t;
     id : int;
     priority : string;
     tags : Phish_guard_report_tag.t list option;
     title : string;
-    ts : string option;
-    updated_at : string option;
+    ts : Ptime.t option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -139,7 +141,8 @@ module Phish_guard_report = struct
         })
     |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "disposition" Disposition_label.jsont
@@ -156,10 +159,12 @@ module Phish_guard_report = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "ts" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "ts"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ts)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -192,10 +197,14 @@ let list ~account_id ?start ?end_ ?from_date ?to_date ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "start" Stdlib.Fun.id start;
-           Cloudflare_runtime.Query.opt "end" Stdlib.Fun.id end_;
-           Cloudflare_runtime.Query.opt "from_date" Stdlib.Fun.id from_date;
-           Cloudflare_runtime.Query.opt "to_date" Stdlib.Fun.id to_date;
+           Cloudflare_runtime.Query.opt "start"
+             Openapi_runtime.date_time_to_string start;
+           Cloudflare_runtime.Query.opt "end"
+             Openapi_runtime.date_time_to_string end_;
+           Cloudflare_runtime.Query.opt "from_date"
+             Openapi_runtime.date_to_string from_date;
+           Cloudflare_runtime.Query.opt "to_date" Openapi_runtime.date_to_string
+             to_date;
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])

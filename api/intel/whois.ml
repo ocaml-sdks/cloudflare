@@ -32,11 +32,11 @@ module Whois = struct
     billing_province : string option;
     billing_referral_url : string option;
     billing_street : string option;
-    created_date : string option;
+    created_date : Ptime.t option;
     created_date_raw : string option;
     dnssec : bool;
     domain : string;
-    expiration_date : string option;
+    expiration_date : Ptime.t option;
     expiration_date_raw : string option;
     extension : string;
     found : bool;
@@ -88,7 +88,7 @@ module Whois = struct
     technical_province : string option;
     technical_referral_url : string option;
     technical_street : string option;
-    updated_date : string option;
+    updated_date : Ptime.t option;
     updated_date_raw : string option;
     whois_server : string option;
   }
@@ -358,7 +358,8 @@ module Whois = struct
     |> Jsont.Object.mem "billing_street" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.billing_street)
-    |> Jsont.Object.mem "created_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_date)
     |> Jsont.Object.mem "created_date_raw" (Jsont.option Jsont.string)
@@ -368,7 +369,8 @@ module Whois = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.dnssec)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "expiration_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expiration_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expiration_date)
     |> Jsont.Object.mem "expiration_date_raw" (Jsont.option Jsont.string)
@@ -522,7 +524,8 @@ module Whois = struct
     |> Jsont.Object.mem "technical_street" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.technical_street)
-    |> Jsont.Object.mem "updated_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_date)
     |> Jsont.Object.mem "updated_date_raw" (Jsont.option Jsont.string)

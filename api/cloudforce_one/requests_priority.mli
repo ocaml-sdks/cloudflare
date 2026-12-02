@@ -47,7 +47,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Priority_item : sig
   type t = {
-    created : string;
+    created : Ptime.t option;
         (** Priority creation time.
 
 Example: [2022-04-01T05:20:00Z]. *)
@@ -64,7 +64,7 @@ Example: [1]. *)
 
 Example: [DoS attacks carried out by CVEs]. *)
     tlp : Tlp.t;  (** The CISA defined Traffic Light Protocol (TLP). *)
-    updated : string;
+    updated : Ptime.t option;
         (** Priority last updated time.
 
 Example: [2022-04-01T05:20:00Z]. *)
@@ -74,13 +74,13 @@ Example: [2022-04-01T05:20:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    created:string ->
+    ?created:Ptime.t ->
     id:string ->
     labels:string list ->
     priority:int ->
     requirement:string ->
     tlp:Tlp.t ->
-    updated:string ->
+    ?updated:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -117,11 +117,11 @@ end
 (** Response of {!val-quota}. *)
 module Quota : sig
   type t = {
-    anniversary_date : string option;
+    anniversary_date : Ptime.t option;
         (** Anniversary date is when annual quota limit is refreshed.
 
 Example: [2022-04-01T00:00:00Z]. *)
-    quarter_anniversary_date : string option;
+    quarter_anniversary_date : Ptime.t option;
         (** Quarter anniversary date is when quota limit is refreshed each quarter.
 
 Example: [2022-04-01T00:00:00Z]. *)
@@ -138,8 +138,8 @@ Example: [64]. *)
   (** JSON codec. *)
 
   val make :
-    ?anniversary_date:string ->
-    ?quarter_anniversary_date:string ->
+    ?anniversary_date:Ptime.t ->
+    ?quarter_anniversary_date:Ptime.t ->
     ?quota:int ->
     ?remaining:int ->
     unit ->
@@ -171,12 +171,12 @@ end
 (** Response of {!val-get}. *)
 module Request_item : sig
   type t = {
-    completed : string option;  (** Example: [2022-04-01T05:20:00Z]. *)
+    completed : Ptime.t option;  (** Example: [2022-04-01T05:20:00Z]. *)
     content : string;
         (** Request content.
 
 Example: [What regions were most effected by the recent DoS?]. *)
-    created : string;  (** Example: [2022-04-01T05:20:00Z]. *)
+    created : Ptime.t option;  (** Example: [2022-04-01T05:20:00Z]. *)
     id : string;  (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
@@ -184,7 +184,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Tokens for the request messages.
 
 Example: [1]. *)
-    priority : string;  (** Example: [2022-04-01T05:20:00Z]. *)
+    priority : Ptime.t option;  (** Example: [2022-04-01T05:20:00Z]. *)
     readable_id : string option;
         (** Readable Request ID.
 
@@ -202,26 +202,26 @@ Example: [DoS attack]. *)
     tokens : int option;  (** Tokens for the request.
 
 Example: [16]. *)
-    updated : string;  (** Example: [2022-04-01T05:20:00Z]. *)
+    updated : Ptime.t option;  (** Example: [2022-04-01T05:20:00Z]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?completed:string ->
+    ?completed:Ptime.t ->
     content:string ->
-    created:string ->
+    ?created:Ptime.t ->
     id:string ->
     ?message_tokens:int ->
-    priority:string ->
+    ?priority:Ptime.t ->
     ?readable_id:string ->
     request:string ->
     ?status:Request_status.t ->
     summary:string ->
     tlp:Tlp.t ->
     ?tokens:int ->
-    updated:string ->
+    ?updated:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

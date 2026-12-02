@@ -5,9 +5,9 @@
 module Namespace_response = struct
   type t = {
     created_by : string option;
-    created_on : string option;
+    created_on : Ptime.t option;
     modified_by : string option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     namespace_id : string option;
     namespace_name : string option;
     script_count : int option;
@@ -39,13 +39,15 @@ module Namespace_response = struct
     |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "modified_by" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_by)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "namespace_id" (Jsont.option Jsont.string)

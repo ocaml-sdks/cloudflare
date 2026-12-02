@@ -54,7 +54,7 @@ module Filter = struct
 end
 
 module Data_security_findings_summary_query = struct
-  type t = { filters : Filter.t list; from : string; to_ : string }
+  type t = { filters : Filter.t list; from : Ptime.t; to_ : Ptime.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Data_security_findings_summary_query"
@@ -63,10 +63,10 @@ module Data_security_findings_summary_query = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Filter.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
+    |> Jsont.Object.mem "from" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.from)
+    |> Jsont.Object.mem "to" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~filters ~from ~to_ () = { filters; from; to_ }
@@ -92,7 +92,7 @@ module Summary_result = struct
 end
 
 module Data_security_findings_timeseries_query = struct
-  type t = { filters : Filter.t list; from : string; to_ : string }
+  type t = { filters : Filter.t list; from : Ptime.t; to_ : Ptime.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Data_security_findings_timeseries_query"
@@ -101,10 +101,10 @@ module Data_security_findings_timeseries_query = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Filter.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
+    |> Jsont.Object.mem "from" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.from)
+    |> Jsont.Object.mem "to" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~filters ~from ~to_ () = { filters; from; to_ }

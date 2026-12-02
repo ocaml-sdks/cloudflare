@@ -71,14 +71,14 @@ module List_item : sig
   type t = {
     class_name : string;
     concurrency : List_item_concurrency.t option;
-    created_on : string;
+    created_on : Ptime.t option;
     default_retention : List_item_default_retention.t option;
     has_dag : bool;
     id : string;
     language : List_item_language.t;
         (** The programming language of the workflow implementation. *)
     limits : List_item_limits.t option;
-    modified_on : string;
+    modified_on : Ptime.t option;
     workflow_id : string;
   }
 
@@ -88,13 +88,13 @@ module List_item : sig
   val make :
     class_name:string ->
     ?concurrency:List_item_concurrency.t ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     ?default_retention:List_item_default_retention.t ->
     has_dag:bool ->
     id:string ->
     language:List_item_language.t ->
     ?limits:List_item_limits.t ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     workflow_id:string ->
     unit ->
     t
@@ -106,14 +106,14 @@ module Get_result : sig
   type t = {
     class_name : string;
     concurrency : List_item_concurrency.t option;
-    created_on : string;
+    created_on : Ptime.t option;
     default_retention : List_item_default_retention.t option;
     has_dag : bool;
     id : string;
     language : List_item_language.t;
         (** The programming language of the workflow implementation. *)
     limits : List_item_limits.t option;
-    modified_on : string;
+    modified_on : Ptime.t option;
     workflow_id : string;
   }
 
@@ -123,13 +123,13 @@ module Get_result : sig
   val make :
     class_name:string ->
     ?concurrency:List_item_concurrency.t ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     ?default_retention:List_item_default_retention.t ->
     has_dag:bool ->
     id:string ->
     language:List_item_language.t ->
     ?limits:List_item_limits.t ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     workflow_id:string ->
     unit ->
     t
@@ -140,10 +140,10 @@ end
 module Dag_result : sig
   type t = {
     class_name : string;
-    created_on : string;
+    created_on : Ptime.t option;
     dag : Jsont.json option;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     workflow_id : string;
   }
 
@@ -152,10 +152,10 @@ module Dag_result : sig
 
   val make :
     class_name:string ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     ?dag:Jsont.json ->
     id:string ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     workflow_id:string ->
     unit ->
     t
@@ -826,11 +826,11 @@ end
 module Graph_result : sig
   type t = {
     class_name : string;
-    created_on : string;
+    created_on : Ptime.t option;
     graph : Graph_result_graph.t option;
         (** Versioned workflow graph payload. *)
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     workflow_id : string;
   }
 
@@ -839,10 +839,10 @@ module Graph_result : sig
 
   val make :
     class_name:string ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     ?graph:Graph_result_graph.t ->
     id:string ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     workflow_id:string ->
     unit ->
     t

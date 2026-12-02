@@ -69,7 +69,7 @@ module Sending_limits_properties_usage : sig
         (** Whether the account has exceeded its daily sending quota.
 
 Example: [false]. *)
-    resets_at : string option;
+    resets_at : Ptime.t option;
         (** When the current daily quota window resets. Null when there is no active window.
 
 Example: [2026-07-08T00:00:00Z]. *)
@@ -82,7 +82,7 @@ Example: [42]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?over_quota:bool -> ?resets_at:string -> ?sent:int -> unit -> t
+  val make : ?over_quota:bool -> ?resets_at:Ptime.t -> ?sent:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

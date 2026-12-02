@@ -91,7 +91,7 @@ module Rule : sig
         (** Action to take on requests that match operations included in [selector] and fail [expression].
 
 Example: [log]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string;
         (** A human-readable description that gives more details than [title].
 
@@ -109,7 +109,7 @@ Example: [true]. *)
            Example: [is_jwt_valid(\"52973293-cb04-4a97-8f55-e7d2ad1107dd\") or \
            is_jwt_valid(\"46eab8d1-6376-45e3-968f-2c649d77d423\")]."]
     id : string option;
-    last_updated : string option;
+    last_updated : Ptime.t option;
     selector : Selector.t;
         (** Select operations covered by this rule.
 
@@ -125,12 +125,12 @@ Example: [Example Token Validation Rule]. *)
 
   val make :
     action:Action.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     description:string ->
     enabled:bool ->
     expression:string ->
     ?id:string ->
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     selector:Selector.t ->
     title:string ->
     unit ->
@@ -356,7 +356,7 @@ Example: [/api/v1/users/{var1}]. *)
         (** RFC3986-compliant host.
 
 Example: [www.example.com]. *)
-    last_updated : string option;
+    last_updated : Ptime.t option;
     method_ : Method.t option;
         (** The HTTP method used to access the endpoint.
 
@@ -379,7 +379,7 @@ Example: [included]. *)
   val make :
     ?endpoint:string ->
     ?host:string ->
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     ?method_:Method.t ->
     ?operation_id:string ->
     ?state:Selector_operation_state.t ->

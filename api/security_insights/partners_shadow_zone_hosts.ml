@@ -47,7 +47,7 @@ end
 module Shadow_host = struct
   type t = {
     criticality : Shadow_host_criticality.t;
-    discovered_at : string;
+    discovered_at : Ptime.t option;
     hosting_provider : string;
     hostname : string;
     ip_address : string;
@@ -75,7 +75,8 @@ module Shadow_host = struct
     |> Jsont.Object.mem "criticality" Shadow_host_criticality.jsont
          ~enc:(fun (r : t) -> r.criticality)
     |> Jsont.Object.mem "discovered_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.discovered_at)
     |> Jsont.Object.mem "hosting_provider"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -90,7 +91,7 @@ module Shadow_host = struct
          ~enc:(fun (r : t) -> r.issue_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~criticality ~discovered_at ~hosting_provider ~hostname ~ip_address
+  let make ~criticality ?discovered_at ~hosting_provider ~hostname ~ip_address
       ?issue_count () =
     {
       criticality;

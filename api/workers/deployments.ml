@@ -113,7 +113,7 @@ module Deployment = struct
     annotations : Deployment_annotations.t option;
     author_email : string option;
     code_update_strategy : Deployment_code_update_strategy.t option;
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
     source : string;
     strategy : string;
@@ -154,9 +154,8 @@ module Deployment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_update_strategy)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id"
          (Cloudflare_runtime.lenient "" Jsont.string)
@@ -177,7 +176,7 @@ module Deployment = struct
          ~enc:(fun (r : t) -> r.versions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?annotations ?author_email ?code_update_strategy ?(created_on = "")
+  let make ?annotations ?author_email ?code_update_strategy ?created_on
       ?(id = "") ?(source = "") ~strategy ~versions () =
     {
       annotations;
@@ -219,8 +218,10 @@ let list ~account_id ~script_name ?since ?until ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])

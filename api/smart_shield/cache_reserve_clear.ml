@@ -23,9 +23,9 @@ end
 module Status_result = struct
   type t = {
     id : string;
-    modified_on : string option;
-    end_ts : string option;
-    start_ts : string;
+    modified_on : Ptime.t option;
+    end_ts : Ptime.t option;
+    start_ts : Ptime.t option;
     state : Cache_reserve_clear_state.t;
   }
 
@@ -35,19 +35,23 @@ module Status_result = struct
         { id; modified_on; end_ts; start_ts; state })
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "end_ts" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "end_ts"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_ts)
-    |> Jsont.Object.mem "start_ts" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.start_ts)
+    |> Jsont.Object.mem "start_ts"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_ts)
     |> Jsont.Object.mem "state" Cache_reserve_clear_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ?modified_on ?end_ts ~start_ts ~state () =
+  let make ~id ?modified_on ?end_ts ?start_ts ~state () =
     { id; modified_on; end_ts; start_ts; state }
 end
 

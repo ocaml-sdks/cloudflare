@@ -81,10 +81,10 @@ end
 module Sending_reputation_properties = struct
   type t = {
     active_policy : Reputation_policy.t;
-    evaluated_at : string option;
-    grace_started_at : string option;
+    evaluated_at : Ptime.t option;
+    grace_started_at : Ptime.t option;
     status : Sending_reputation_properties_status.t;
-    status_since : string option;
+    status_since : Ptime.t option;
   }
 
   let jsont =
@@ -93,14 +93,20 @@ module Sending_reputation_properties = struct
         { active_policy; evaluated_at; grace_started_at; status; status_since })
     |> Jsont.Object.mem "active_policy" Reputation_policy.jsont
          ~enc:(fun (r : t) -> r.active_policy)
-    |> Jsont.Object.mem "evaluated_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.evaluated_at)
-    |> Jsont.Object.mem "grace_started_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.grace_started_at)
+    |> Jsont.Object.mem "evaluated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.evaluated_at)
+    |> Jsont.Object.mem "grace_started_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.grace_started_at)
     |> Jsont.Object.mem "status" Sending_reputation_properties_status.jsont
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "status_since" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status_since)
+    |> Jsont.Object.mem "status_since"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.status_since)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~active_policy ?evaluated_at ?grace_started_at ~status ?status_since

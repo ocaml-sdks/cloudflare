@@ -13,7 +13,7 @@ module Account_billing_history = struct
     hosted_invoice_url : string option;
     id : string option;
     invoice_id : string option;
-    occurred_at : string option;
+    occurred_at : Ptime.t option;
     receipt_id : string option;
     source : string option;
     source_invoice_id : string option;
@@ -84,7 +84,8 @@ module Account_billing_history = struct
     |> Jsont.Object.mem "invoice_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.invoice_id)
-    |> Jsont.Object.mem "occurred_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "occurred_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.occurred_at)
     |> Jsont.Object.mem "receipt_id" (Jsont.option Jsont.string)

@@ -4,19 +4,20 @@
 
 module Addresses = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     email : string option;
     id : string option;
-    modified : string option;
+    modified : Ptime.t option;
     tag : string option;
-    verified : string option;
+    verified : Ptime.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Addresses"
       (fun created email id modified tag verified ->
         { created; email; id; modified; tag; verified })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
@@ -25,13 +26,15 @@ module Addresses = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag)
-    |> Jsont.Object.mem "verified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "verified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verified)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

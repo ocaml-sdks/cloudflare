@@ -4,12 +4,12 @@
 
 module Monitor_group_member = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     enabled : bool;
     monitor_id : string;
     monitoring_only : bool;
     must_be_healthy : bool;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -30,7 +30,8 @@ module Monitor_group_member = struct
           must_be_healthy;
           updated_at;
         })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
@@ -44,7 +45,8 @@ module Monitor_group_member = struct
     |> Jsont.Object.mem "must_be_healthy"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.must_be_healthy)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -63,18 +65,19 @@ end
 
 module Monitor_group = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string;
     id : string;
     members : Monitor_group_member.t list;
-    modified_on : string option;
+    modified_on : Ptime.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Monitor_group"
       (fun created_on description id members modified_on ->
         { created_on; description; id; members; modified_on })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "description"
@@ -89,7 +92,8 @@ module Monitor_group = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Monitor_group_member.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.members)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

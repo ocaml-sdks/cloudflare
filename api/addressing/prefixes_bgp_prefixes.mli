@@ -15,7 +15,7 @@ module Bgp_signal_opts : sig
         (** Whether control of advertisement of the prefix to the Internet is enabled to be performed via BGP signal
 
 Example: [false]. *)
-    modified_at : string option;
+    modified_at : Ptime.t option;
         (** Last time BGP signaling control was toggled. This field is null if BGP signaling has never been enabled.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -24,7 +24,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool -> ?modified_at:string -> unit -> t
+  val make : ?enabled:bool -> ?modified_at:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -35,7 +35,7 @@ module Bgp_on_demand : sig
         (** Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled.
 
 Example: [true]. *)
-    advertised_modified_at : string option;
+    advertised_modified_at : Ptime.t option;
         (** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -54,7 +54,7 @@ Example: [false]. *)
 
   val make :
     ?advertised:bool ->
-    ?advertised_modified_at:string ->
+    ?advertised_modified_at:Ptime.t ->
     ?on_demand_enabled:bool ->
     ?on_demand_locked:bool ->
     unit ->
@@ -82,12 +82,12 @@ Example: [true]. *)
         (** IP Prefix in Classless Inter-Domain Routing format.
 
 Example: [192.0.2.0/24]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string option;
         (** Identifier of BGP Prefix.
 
 Example: [7009ba364c7a5760798ceb430e603b74]. *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     on_demand : Bgp_on_demand.t option;
   }
 
@@ -100,9 +100,9 @@ Example: [7009ba364c7a5760798ceb430e603b74]. *)
     ?auto_advertise_withdraw:bool ->
     ?bgp_signal_opts:Bgp_signal_opts.t ->
     ?cidr:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?on_demand:Bgp_on_demand.t ->
     unit ->
     t

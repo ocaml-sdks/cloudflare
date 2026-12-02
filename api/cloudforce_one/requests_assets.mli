@@ -27,7 +27,7 @@ end
 (** An item of the response of {!val-create}. *)
 module Request_asset_item : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** Defines the asset creation time.
 
 Example: [2022-01-01T00:00:00Z]. *)
@@ -48,7 +48,7 @@ Example: [example.docx]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?description:string ->
     ?file_type:string ->
     id:int ->

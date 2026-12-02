@@ -37,7 +37,7 @@ module Ppu_usage_stats_data_point = struct
   type t = {
     operator_id : string;
     operator_name : string;
-    period_start : string;
+    period_start : Ptime.t option;
     total_price_usd_microcents : int64;
     usage_count : int64;
   }
@@ -65,7 +65,8 @@ module Ppu_usage_stats_data_point = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.operator_name)
     |> Jsont.Object.mem "period_start"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.period_start)
     |> Jsont.Object.mem "total_price_usd_microcents"
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
@@ -75,7 +76,7 @@ module Ppu_usage_stats_data_point = struct
          ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~operator_id ~operator_name ~period_start ~total_price_usd_microcents
+  let make ~operator_id ~operator_name ?period_start ~total_price_usd_microcents
       ~usage_count () =
     {
       operator_id;
@@ -121,10 +122,10 @@ module Ppu_usage_stats = struct
     buyers : Ppu_usage_stats_buyer.t list;
     data : Ppu_usage_stats_data_point.t list;
     interval : Ppu_usage_stats_interval.t;
-    last_updated_at : string option;
-    since : string;
+    last_updated_at : Ptime.t option;
+    since : Ptime.t option;
     totals : Ppu_usage_stats_totals.t;
-    until : string;
+    until : Ptime.t option;
   }
 
   let jsont =
@@ -143,17 +144,23 @@ module Ppu_usage_stats = struct
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "interval" Ppu_usage_stats_interval.jsont
          ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "last_updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_updated_at)
-    |> Jsont.Object.mem "since" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.since)
+    |> Jsont.Object.mem "last_updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_updated_at)
+    |> Jsont.Object.mem "since"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.since)
     |> Jsont.Object.mem "totals" Ppu_usage_stats_totals.jsont
          ~enc:(fun (r : t) -> r.totals)
-    |> Jsont.Object.mem "until" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.until)
+    |> Jsont.Object.mem "until"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~buyers ~data ~interval ?last_updated_at ~since ~totals ~until () =
+  let make ~buyers ~data ~interval ?last_updated_at ?since ~totals ?until () =
     { buyers; data; interval; last_updated_at; since; totals; until }
 end
 
@@ -191,8 +198,8 @@ let get_account ~account_or_zone ~account_or_zone_id ~since ~until ?page
     ~query:
       (Stdlib.List.concat
          [
-           [ ("since", Stdlib.Fun.id since) ];
-           [ ("until", Stdlib.Fun.id until) ];
+           [ ("since", Openapi_runtime.date_time_to_string since) ];
+           [ ("until", Openapi_runtime.date_time_to_string until) ];
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])

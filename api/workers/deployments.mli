@@ -97,7 +97,7 @@ module Deployment : sig
     author_email : string option;
     code_update_strategy : Deployment_code_update_strategy.t option;
         (** Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies. *)
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
     source : string;  (** Example: [api]. *)
     strategy : string;
@@ -122,7 +122,7 @@ module Deployment : sig
     ?annotations:Deployment_annotations.t ->
     ?author_email:string ->
     ?code_update_strategy:Deployment_code_update_strategy.t ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?id:string ->
     ?source:string ->
     strategy:string ->
@@ -150,8 +150,8 @@ end
 val list :
   account_id:string ->
   script_name:string ->
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   ?page:int ->
   ?per_page:int ->
   unit ->

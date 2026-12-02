@@ -28,7 +28,7 @@ module Payload_log_setting = struct
   type t = {
     masking_level : Payload_log_masking_level.t option;
     public_key : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -43,11 +43,12 @@ module Payload_log_setting = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?masking_level ?public_key ~updated_at () =
+  let make ?masking_level ?public_key ?updated_at () =
     { masking_level; public_key; updated_at }
 end
 

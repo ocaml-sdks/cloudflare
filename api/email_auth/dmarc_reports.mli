@@ -11,13 +11,13 @@
 (** A single approved sending source *)
 module Approved_source_response : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** Deprecated, use created_at
 
 Example: [2024-01-15T10:30:00.12345Z].
 
 {b Deprecated.} *)
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Creation timestamp
 
 Example: [2024-01-15T10:30:00.12345Z]. *)
@@ -28,13 +28,13 @@ Example: [sendgrid.net]. *)
         [@ocaml.doc
           "Resolved IP addresses from SPF\n\n\
            Example: [[\"192.168.1.1\",\"10.0.0.1\"]]."]
-    modified : string option;
+    modified : Ptime.t option;
         (** Deprecated, use modified_at
 
 Example: [2024-01-15T11:45:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;
+    modified_at : Ptime.t option;
         (** Last modification timestamp
 
 Example: [2024-01-15T11:45:00.12345Z]. *)
@@ -56,12 +56,12 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
-    ?created_at:string ->
+    ?created:Ptime.t ->
+    ?created_at:Ptime.t ->
     ?domain:string ->
     ?ips:string list ->
-    ?modified:string ->
-    ?modified_at:string ->
+    ?modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?name:string ->
     ?slug:string ->
     ?tag:string ->
@@ -200,13 +200,13 @@ module Dmarc_report_response : sig
   type t = {
     approved_sources : Approved_source_response.t list option;
         (** List of approved sending sources (omitted when empty) *)
-    created : string option;
+    created : Ptime.t option;
         (** Deprecated, use created_at
 
 Example: [2024-01-15T10:30:00.12345Z].
 
 {b Deprecated.} *)
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Creation timestamp
 
 Example: [2024-01-15T10:30:00.12345Z]. *)
@@ -214,13 +214,13 @@ Example: [2024-01-15T10:30:00.12345Z]. *)
         (** Whether DMARC reports are enabled
 
 Example: [true]. *)
-    modified : string option;
+    modified : Ptime.t option;
         (** Deprecated, use modified_at
 
 Example: [2024-01-15T11:45:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;
+    modified_at : Ptime.t option;
         (** Last modification timestamp
 
 Example: [2024-01-15T11:45:00.12345Z]. *)
@@ -253,11 +253,11 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val make :
     ?approved_sources:Approved_source_response.t list ->
-    ?created:string ->
-    ?created_at:string ->
+    ?created:Ptime.t ->
+    ?created_at:Ptime.t ->
     ?enabled:bool ->
-    ?modified:string ->
-    ?modified_at:string ->
+    ?modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?records:Zone_dns_records.t ->
     ?rua_prefix:string ->
     ?skip_wizard:bool ->

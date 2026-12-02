@@ -108,13 +108,13 @@ module Widget_list = struct
   type t = {
     bot_fight_mode : bool;
     clearance_level : Clearance_level.t;
-    created_on : string;
+    created_on : Ptime.t option;
     deployed_via : Deployed_via.t option;
     domains : string list;
     ephemeral_id : bool;
     last_modified_via : Last_modified_via.t option;
     mode : Widget_mode.t;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     offlabel : bool;
     region : Region.t;
@@ -159,7 +159,8 @@ module Widget_list = struct
     |> Jsont.Object.mem "clearance_level" Clearance_level.jsont
          ~enc:(fun (r : t) -> r.clearance_level)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "deployed_via" (Jsont.option Deployed_via.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -177,7 +178,8 @@ module Widget_list = struct
          ~enc:(fun (r : t) -> r.last_modified_via)
     |> Jsont.Object.mem "mode" Widget_mode.jsont ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -188,9 +190,9 @@ module Widget_list = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sitekey)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~bot_fight_mode ~clearance_level ?(created_on = "") ?deployed_via
-      ~domains ~ephemeral_id ?last_modified_via ~mode ?(modified_on = "") ~name
-      ~offlabel ~region ~sitekey () =
+  let make ~bot_fight_mode ~clearance_level ?created_on ?deployed_via ~domains
+      ~ephemeral_id ?last_modified_via ~mode ?modified_on ~name ~offlabel
+      ~region ~sitekey () =
     {
       bot_fight_mode;
       clearance_level;
@@ -317,13 +319,13 @@ module Widget_detail = struct
   type t = {
     bot_fight_mode : bool;
     clearance_level : Clearance_level.t;
-    created_on : string;
+    created_on : Ptime.t option;
     deployed_via : Deployed_via.t option;
     domains : string list;
     ephemeral_id : bool;
     last_modified_via : Last_modified_via.t option;
     mode : Widget_mode.t;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     offlabel : bool;
     region : Region.t;
@@ -371,7 +373,8 @@ module Widget_detail = struct
     |> Jsont.Object.mem "clearance_level" Clearance_level.jsont
          ~enc:(fun (r : t) -> r.clearance_level)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "deployed_via" (Jsont.option Deployed_via.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -389,7 +392,8 @@ module Widget_detail = struct
          ~enc:(fun (r : t) -> r.last_modified_via)
     |> Jsont.Object.mem "mode" Widget_mode.jsont ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -402,9 +406,9 @@ module Widget_detail = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sitekey)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~bot_fight_mode ~clearance_level ?(created_on = "") ?deployed_via
-      ~domains ~ephemeral_id ?last_modified_via ~mode ?(modified_on = "") ~name
-      ~offlabel ~region ~secret ~sitekey () =
+  let make ~bot_fight_mode ~clearance_level ?created_on ?deployed_via ~domains
+      ~ephemeral_id ?last_modified_via ~mode ?modified_on ~name ~offlabel
+      ~region ~secret ~sitekey () =
     {
       bot_fight_mode;
       clearance_level;

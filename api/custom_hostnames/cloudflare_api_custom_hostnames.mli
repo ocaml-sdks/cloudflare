@@ -304,7 +304,7 @@ Example: [google]. *)
 Example: [7b163417-1d2b-4c84-a38a-2fb7a0cd7752]. *)
     dcv_delegation_records : Validation_record.t list option;
         (** DCV Delegation records for domain validation. *)
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** The time the custom certificate expires on.
 
 Example: [2021-02-06T18:11:23.531995Z]. *)
@@ -337,7 +337,7 @@ Example: [SHA256WithRSA]. *)
         (** Status of the hostname's SSL certificates.
 
 Example: [pending_validation]. *)
-    uploaded_on : string option;
+    uploaded_on : Ptime.t option;
         (** The time the custom certificate was uploaded.
 
 Example: [2020-02-06T18:11:23.531995Z]. *)
@@ -359,7 +359,7 @@ Example: [false]. *)
     ?certificate_authority:Certificate_authority.t ->
     ?custom_csr_id:string ->
     ?dcv_delegation_records:Validation_record.t list ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?hosts:string list ->
     ?id:string ->
     ?issuer:string ->
@@ -368,7 +368,7 @@ Example: [false]. *)
     ?settings:Sslsettings.t ->
     ?signature:string ->
     ?status:Ssl_status.t ->
-    ?uploaded_on:string ->
+    ?uploaded_on:Ptime.t ->
     ?validation_errors:Ssl_validation_errors_item.t list ->
     ?validation_records:Validation_record.t list ->
     ?wildcard:bool ->
@@ -478,7 +478,7 @@ Example: [app.example.com]. *)
 
 Example: [0d89c70d-ad9f-4843-b99f-6cc0252067e9]. *)
     ssl : Ssl.t option;  (** SSL properties for the custom hostname. *)
-    created_at : string option;
+    created_at : Ptime.t option;
         (** This is the time the hostname was created.
 
 Example: [2020-02-06T18:11:23.531995Z]. *)
@@ -511,7 +511,7 @@ Example: [pending]. *)
     ?hostname:string ->
     ?id:string ->
     ?ssl:Ssl.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?custom_metadata:string Cloudflare_runtime.String_map.t ->
     ?custom_origin_server:string ->
     ?custom_origin_sni:string ->

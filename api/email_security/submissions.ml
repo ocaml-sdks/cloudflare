@@ -68,7 +68,7 @@ module Submission = struct
   type t = {
     customer_status : Customer_status.t option;
     escalated_as : Optional_submission_disposition.t option;
-    escalated_at : string option;
+    escalated_at : Ptime.t option;
     escalated_by : string option;
     escalated_submission_id : string option;
     original_disposition : Optional_submission_disposition.t option;
@@ -76,7 +76,7 @@ module Submission = struct
     original_postfix_id : string option;
     outcome : string option;
     outcome_disposition : Optional_submission_disposition.t option;
-    requested_at : string;
+    requested_at : Ptime.t option;
     requested_by : string option;
     requested_disposition : Optional_submission_disposition.t option;
     requested_ts : string option;
@@ -135,7 +135,8 @@ module Submission = struct
          (Jsont.option Optional_submission_disposition.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.escalated_as)
-    |> Jsont.Object.mem "escalated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "escalated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.escalated_at)
     |> Jsont.Object.mem "escalated_by" (Jsont.option Jsont.string)
@@ -162,7 +163,8 @@ module Submission = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.outcome_disposition)
     |> Jsont.Object.mem "requested_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.requested_at)
     |> Jsont.Object.mem "requested_by" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -190,7 +192,7 @@ module Submission = struct
 
   let make ?customer_status ?escalated_as ?escalated_at ?escalated_by
       ?escalated_submission_id ?original_disposition ?original_edf_hash
-      ?original_postfix_id ?outcome ?outcome_disposition ~requested_at
+      ?original_postfix_id ?outcome ?outcome_disposition ?requested_at
       ?requested_by ?requested_disposition ?requested_ts ?status ?subject
       ~submission_id ?type_ () =
     {
@@ -513,8 +515,10 @@ let list ~account_id ?start ?end_ ?type_ ?submission_id ?original_disposition
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "start" Stdlib.Fun.id start;
-           Cloudflare_runtime.Query.opt "end" Stdlib.Fun.id end_;
+           Cloudflare_runtime.Query.opt "start"
+             Openapi_runtime.date_time_to_string start;
+           Cloudflare_runtime.Query.opt "end"
+             Openapi_runtime.date_time_to_string end_;
            Cloudflare_runtime.Query.opt "type" List_type.to_string type_;
            Cloudflare_runtime.Query.opt "submission_id" Stdlib.Fun.id
              submission_id;

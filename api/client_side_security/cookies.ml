@@ -42,12 +42,12 @@ end
 module Cookie = struct
   type t = {
     domain_attribute : string option;
-    expires_attribute : string option;
-    first_seen_at : string;
+    expires_attribute : Ptime.t option;
+    first_seen_at : Ptime.t option;
     host : string;
     http_only_attribute : bool option;
     id : string;
-    last_seen_at : string;
+    last_seen_at : Ptime.t option;
     max_age_attribute : int option;
     name : string;
     page_urls : string list option;
@@ -94,11 +94,13 @@ module Cookie = struct
     |> Jsont.Object.mem "domain_attribute" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.domain_attribute)
-    |> Jsont.Object.mem "expires_attribute" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_attribute"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_attribute)
     |> Jsont.Object.mem "first_seen_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_seen_at)
     |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
@@ -108,7 +110,8 @@ module Cookie = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_seen_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen_at)
     |> Jsont.Object.mem "max_age_attribute" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -132,8 +135,8 @@ module Cookie = struct
     |> Jsont.Object.mem "type" Cookie_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?domain_attribute ?expires_attribute ~first_seen_at ~host
-      ?http_only_attribute ?(id = "") ~last_seen_at ?max_age_attribute ~name
+  let make ?domain_attribute ?expires_attribute ?first_seen_at ~host
+      ?http_only_attribute ?(id = "") ?last_seen_at ?max_age_attribute ~name
       ?page_urls ?path_attribute ?same_site_attribute ?secure_attribute ~type_
       () =
     {

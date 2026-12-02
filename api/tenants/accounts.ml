@@ -22,7 +22,7 @@ end
 
 module Legacy_account_settings = struct
   type t = {
-    access_approval_expiry : string option;
+    access_approval_expiry : Ptime.t option;
     api_access_enabled : bool;
     enforce_two_factor : bool;
     use_account_custom_ns_by_default : bool;
@@ -42,9 +42,10 @@ module Legacy_account_settings = struct
           enforce_two_factor;
           use_account_custom_ns_by_default;
         })
-    |> Jsont.Object.mem "access_approval_expiry" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.access_approval_expiry)
+    |> Jsont.Object.mem "access_approval_expiry"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.access_approval_expiry)
     |> Jsont.Object.mem "api_access_enabled"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.api_access_enabled)
@@ -71,7 +72,7 @@ module Legacy_account = struct
     account_pubname : string option;
     account_tag : string;
     account_type : Legacy_account_account_type.t;
-    created_on : string;
+    created_on : Ptime.t option;
     settings : Legacy_account_settings.t;
   }
 
@@ -87,13 +88,14 @@ module Legacy_account = struct
     |> Jsont.Object.mem "account_type" Legacy_account_account_type.jsont
          ~enc:(fun (r : t) -> r.account_type)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "settings" Legacy_account_settings.jsont
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?account_pubname ~account_tag ~account_type ~created_on ~settings ()
+  let make ?account_pubname ~account_tag ~account_type ?created_on ~settings ()
       =
     { account_pubname; account_tag; account_type; created_on; settings }
 end

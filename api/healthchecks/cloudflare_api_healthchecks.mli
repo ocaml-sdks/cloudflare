@@ -156,7 +156,7 @@ Example: [www.example.com]. *)
         (** The number of consecutive fails required from a health check before changing the health to unhealthy. *)
     consecutive_successes : int option;
         (** The number of consecutive successes required from a health check before changing the health to healthy. *)
-    created_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** A human-readable description of the health check.
 
@@ -173,7 +173,7 @@ Example: []. *)
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     interval : int option;
         (** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. *)
-    modified_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** A short name to identify the health check. Only alphanumeric characters, hyphens and underscores are allowed.
 
@@ -204,13 +204,13 @@ Example: [HTTPS]. *)
     ?check_regions:Check_regions_item.t list ->
     ?consecutive_fails:int ->
     ?consecutive_successes:int ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
     ?failure_reason:string ->
     ?http_config:Http_config.t ->
     ?id:string ->
     ?interval:int ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     ?retries:int ->
     ?status:Status.t ->

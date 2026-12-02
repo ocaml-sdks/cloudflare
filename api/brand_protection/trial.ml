@@ -19,7 +19,7 @@ module Create_response_matches_item = struct
     confidence : float;
     domain : string;
     domain_id : int;
-    first_seen : string;
+    first_seen : Ptime.t option;
     reason : string;
   }
 
@@ -35,13 +35,14 @@ module Create_response_matches_item = struct
     |> Jsont.Object.mem "domain_id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.domain_id)
     |> Jsont.Object.mem "first_seen"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_seen)
     |> Jsont.Object.mem "reason" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~confidence ~domain ~domain_id ~first_seen ~reason () =
+  let make ~confidence ~domain ~domain_id ?first_seen ~reason () =
     { confidence; domain; domain_id; first_seen; reason }
 end
 

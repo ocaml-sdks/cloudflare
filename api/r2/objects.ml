@@ -5,7 +5,7 @@
 module R2_object_http_metadata = struct
   type t = {
     cache_control : string option;
-    cache_expiry : string option;
+    cache_expiry : Ptime.t option;
     content_disposition : string option;
     content_encoding : string option;
     content_language : string option;
@@ -33,7 +33,8 @@ module R2_object_http_metadata = struct
     |> Jsont.Object.mem "cacheControl" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_control)
-    |> Jsont.Object.mem "cacheExpiry" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "cacheExpiry"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_expiry)
     |> Jsont.Object.mem "contentDisposition" (Jsont.option Jsont.string)
@@ -85,7 +86,7 @@ module R2_object = struct
     etag : string option;
     http_metadata : R2_object_http_metadata.t option;
     key : string option;
-    last_modified : string option;
+    last_modified : Ptime.t option;
     size : float option;
     ssec : bool option;
     storage_class : Storage_class.t option;
@@ -127,7 +128,8 @@ module R2_object = struct
     |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
     |> Jsont.Object.mem "size" (Jsont.option Jsont.number)
@@ -326,11 +328,11 @@ end
 
 module Prefix_delete_job = struct
   type t = {
-    end_time : string option;
+    end_time : Ptime.t option;
     id : string;
     job_type : string;
     prefix_delete : Prefix_delete_job_prefix_delete.t;
-    start_time : string;
+    start_time : Ptime.t option;
     status : R2_bucket_job_status.t;
   }
 
@@ -338,7 +340,8 @@ module Prefix_delete_job = struct
     Jsont.Object.map ~kind:"Prefix_delete_job"
       (fun end_time id job_type prefix_delete start_time status ->
         { end_time; id; job_type; prefix_delete; start_time; status })
-    |> Jsont.Object.mem "endTime" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_time)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -347,13 +350,15 @@ module Prefix_delete_job = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.job_type)
     |> Jsont.Object.mem "prefixDelete" Prefix_delete_job_prefix_delete.jsont
          ~enc:(fun (r : t) -> r.prefix_delete)
-    |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
+    |> Jsont.Object.mem "startTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.mem "status" R2_bucket_job_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?end_time ~id ~job_type ~prefix_delete ~start_time ~status () =
+  let make ?end_time ~id ~job_type ~prefix_delete ?start_time ~status () =
     { end_time; id; job_type; prefix_delete; start_time; status }
 end
 
@@ -441,7 +446,7 @@ module R2_put_object_result = struct
     key : string option;
     size : string option;
     storage_class : Storage_class.t option;
-    uploaded : string option;
+    uploaded : Ptime.t option;
     version : string option;
   }
 
@@ -461,7 +466,8 @@ module R2_put_object_result = struct
     |> Jsont.Object.mem "storage_class" (Jsont.option Storage_class.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.storage_class)
-    |> Jsont.Object.mem "uploaded" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "uploaded"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded)
     |> Jsont.Object.mem "version" (Jsont.option Jsont.string)

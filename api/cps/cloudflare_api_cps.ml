@@ -66,22 +66,24 @@ end
 
 module Customer_preference = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     subscribed : bool;
-    updated_on : string option;
+    updated_on : Ptime.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Customer_preference"
       (fun created_on subscribed updated_on ->
         { created_on; subscribed; updated_on })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "subscribed"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.subscribed)
-    |> Jsont.Object.mem "updated_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -92,11 +94,11 @@ end
 
 module Communication_preferences = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     email : Communication_preferences_email.t;
     language_locale : Communication_preferences_language_locale.t;
     preferences : Customer_preference.t Cloudflare_runtime.String_map.t;
-    updated_on : string;
+    updated_on : Ptime.t option;
   }
 
   let jsont =
@@ -104,7 +106,8 @@ module Communication_preferences = struct
       (fun created_on email language_locale preferences updated_on ->
         { created_on; email; language_locale; preferences; updated_on })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "email" Communication_preferences_email.jsont
          ~enc:(fun (r : t) -> r.email)
@@ -117,11 +120,12 @@ module Communication_preferences = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.preferences)
     |> Jsont.Object.mem "updated_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_on ~email ~language_locale ~preferences ~updated_on () =
+  let make ?created_on ~email ~language_locale ~preferences ?updated_on () =
     { created_on; email; language_locale; preferences; updated_on }
 end
 

@@ -38,8 +38,8 @@ module Blocked_sender : sig
   type t = {
     comments : string option;
         (** Example: [Block sender with email test@example.com]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option;
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    expires_at : Ptime.t option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z]. *)
@@ -51,13 +51,13 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Whether [pattern] is a regular expression instead of a literal value.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     pattern : string option;
         (** The pattern value to match. The format depends on [pattern_type]: a valid email address for EMAIL (e.g. [user@example.com]), a valid domain name for DOMAIN (e.g. [example.com]), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. [1.2.3.4], [1.2.3.0/24], [2606:4700:4700::1111], or [2606:4700:4700::/48]); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents.
 
@@ -79,12 +79,12 @@ Example: [EMAIL]. *)
 
   val make :
     ?comments:string ->
-    ?created_at:string ->
-    ?expires_at:string ->
+    ?created_at:Ptime.t ->
+    ?expires_at:Ptime.t ->
     ?id:string ->
     ?is_regex:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?pattern:string ->
     ?pattern_type:Pattern_type.t ->
     unit ->
@@ -133,8 +133,8 @@ module Create_blocked_sender : sig
         (** Example: [Block sender with email test@example.com].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option option;
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    expires_at : Ptime.t option option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
@@ -148,13 +148,13 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Whether [pattern] is a regular expression instead of a literal value.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     pattern : string option;
         (** The pattern value to match. The format depends on [pattern_type]: a valid email address for EMAIL (e.g. [user@example.com]), a valid domain name for DOMAIN (e.g. [example.com]), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. [1.2.3.4], [1.2.3.0/24], [2606:4700:4700::1111], or [2606:4700:4700::/48]); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents.
 
@@ -176,12 +176,12 @@ Example: [EMAIL]. *)
 
   val make :
     ?comments:string option ->
-    ?created_at:string ->
-    ?expires_at:string option ->
+    ?created_at:Ptime.t ->
+    ?expires_at:Ptime.t option ->
     ?id:string ->
     ?is_regex:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?pattern:string ->
     ?pattern_type:Pattern_type.t ->
     unit ->
@@ -212,8 +212,8 @@ module Bulk_apply_body_patches_item : sig
         (** Example: [Block sender with email test@example.com].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option option;
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    expires_at : Ptime.t option option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
@@ -227,13 +227,13 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Whether [pattern] is a regular expression instead of a literal value.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     pattern : string option;
         (** The pattern value to match. The format depends on [pattern_type]: a valid email address for EMAIL (e.g. [user@example.com]), a valid domain name for DOMAIN (e.g. [example.com]), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. [1.2.3.4], [1.2.3.0/24], [2606:4700:4700::1111], or [2606:4700:4700::/48]); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents.
 
@@ -255,12 +255,12 @@ Example: [EMAIL]. *)
 
   val make :
     ?comments:string option ->
-    ?created_at:string ->
-    ?expires_at:string option ->
+    ?created_at:Ptime.t ->
+    ?expires_at:Ptime.t option ->
     id:string ->
     ?is_regex:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?pattern:string ->
     ?pattern_type:Pattern_type.t ->
     unit ->
@@ -275,8 +275,8 @@ module Bulk_apply_body_puts_item : sig
         (** Example: [Block sender with email test@example.com].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option option;
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    expires_at : Ptime.t option option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
@@ -290,13 +290,13 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Whether [pattern] is a regular expression instead of a literal value.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     pattern : string option;
         (** The pattern value to match. The format depends on [pattern_type]: a valid email address for EMAIL (e.g. [user@example.com]), a valid domain name for DOMAIN (e.g. [example.com]), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. [1.2.3.4], [1.2.3.0/24], [2606:4700:4700::1111], or [2606:4700:4700::/48]); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents.
 
@@ -318,12 +318,12 @@ Example: [EMAIL]. *)
 
   val make :
     ?comments:string option ->
-    ?created_at:string ->
-    ?expires_at:string option ->
+    ?created_at:Ptime.t ->
+    ?expires_at:Ptime.t option ->
     id:string ->
     ?is_regex:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?pattern:string ->
     ?pattern_type:Pattern_type.t ->
     unit ->
@@ -402,8 +402,8 @@ module Update_blocked_sender : sig
         (** Example: [Block sender with email test@example.com].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_at : string option option;
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    expires_at : Ptime.t option option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
@@ -417,13 +417,13 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Whether [pattern] is a regular expression instead of a literal value.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     pattern : string option;
         (** The pattern value to match. The format depends on [pattern_type]: a valid email address for EMAIL (e.g. [user@example.com]), a valid domain name for DOMAIN (e.g. [example.com]), or a plain IPv4 or IPv6 address or CIDR block for IP (e.g. [1.2.3.4], [1.2.3.0/24], [2606:4700:4700::1111], or [2606:4700:4700::/48]); the API rejects private or unique-local, loopback, link-local, unspecified, and IPv4 broadcast addresses, including their IPv4-mapped IPv6 equivalents.
 
@@ -445,12 +445,12 @@ Example: [EMAIL]. *)
 
   val make :
     ?comments:string option ->
-    ?created_at:string ->
-    ?expires_at:string option ->
+    ?created_at:Ptime.t ->
+    ?expires_at:Ptime.t option ->
     ?id:string ->
     ?is_regex:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?pattern:string ->
     ?pattern_type:Pattern_type.t ->
     unit ->

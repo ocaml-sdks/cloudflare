@@ -11,7 +11,7 @@
 (** Response of {!val-get}. *)
 module Settings : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     public_key : string option;
         (** Provide the Base64-encoded HPKE public key that encrypts SSH session logs. See https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/use-cases/ssh/ssh-infrastructure-access/#enable-ssh-command-logging.
 
@@ -20,17 +20,17 @@ Example: [1pyl6I1tL7xfJuFYVzXlUW8uXXlpxegHXBzGCBKaSFA=]. *)
         (** Identify the seed ID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?public_key:string ->
     ?seed_id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

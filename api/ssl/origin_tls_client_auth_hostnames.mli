@@ -93,19 +93,19 @@ Example: [2458ce5a-0c35-4c7f-82c7-8e9487d3ff60]. *)
         (** Status of the certificate or the association.
 
 Example: [active]. *)
-    cert_updated_at : string option;
+    cert_updated_at : Ptime.t option;
         (** The time when the certificate was updated.
 
 Example: [2100-01-01T05:20:00Z]. *)
-    cert_uploaded_on : string option;
+    cert_uploaded_on : Ptime.t option;
         (** The time when the certificate was uploaded.
 
 Example: [2019-10-28T18:11:23.37411Z]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
         (** The time when the certificate was created.
 
 Example: [2100-01-01T05:20:00Z]. *)
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** The date when the certificate expires.
 
 Example: [2100-01-01T05:20:00Z]. *)
@@ -125,7 +125,7 @@ Example: [SHA256WithRSA]. *)
         (** Status of the certificate or the association.
 
 Example: [active]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** The time when the certificate was updated.
 
 Example: [2100-01-01T05:20:00Z]. *)
@@ -142,15 +142,15 @@ Example: [2100-01-01T05:20:00Z]. *)
     ?id:string ->
     ?private_key:string ->
     ?cert_status:Status_9.t ->
-    ?cert_updated_at:string ->
-    ?cert_uploaded_on:string ->
-    ?created_at:string ->
-    ?expires_on:string ->
+    ?cert_updated_at:Ptime.t ->
+    ?cert_uploaded_on:Ptime.t ->
+    ?created_at:Ptime.t ->
+    ?expires_on:Ptime.t ->
     ?issuer:string ->
     ?serial_number:string ->
     ?signature:string ->
     ?status:Status_9.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -167,16 +167,16 @@ Example: [2458ce5a-0c35-4c7f-82c7-8e9487d3ff60]. *)
         (** Status of the certificate or the association.
 
 Example: [active]. *)
-    cert_updated_at : string option;
+    cert_updated_at : Ptime.t option;
         (** The time when the certificate was updated.
 
 Example: [2100-01-01T05:20:00Z]. *)
-    cert_uploaded_on : string option;
+    cert_uploaded_on : Ptime.t option;
         (** The time when the certificate was uploaded.
 
 Example: [2019-10-28T18:11:23.37411Z]. *)
     certificate : string option;  (** The hostname certificate. *)
-    created_at : string option;
+    created_at : Ptime.t option;
         (** The time when the certificate was created.
 
 Example: [2100-01-01T05:20:00Z]. *)
@@ -184,7 +184,7 @@ Example: [2100-01-01T05:20:00Z]. *)
         (** Indicates whether hostname-level authenticated origin pulls is enabled. A null value voids the association.
 
 Example: [true]. *)
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** The date when the certificate expires.
 
 Example: [2100-01-01T05:20:00Z]. *)
@@ -208,7 +208,7 @@ Example: [SHA256WithRSA]. *)
         (** Status of the certificate or the association.
 
 Example: [active]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** The time when the certificate was updated.
 
 Example: [2100-01-01T05:20:00Z]. *)
@@ -220,18 +220,18 @@ Example: [2100-01-01T05:20:00Z]. *)
   val make :
     ?cert_id:string ->
     ?cert_status:Status_9.t ->
-    ?cert_updated_at:string ->
-    ?cert_uploaded_on:string ->
+    ?cert_updated_at:Ptime.t ->
+    ?cert_uploaded_on:Ptime.t ->
     ?certificate:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?enabled:bool ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?hostname:string ->
     ?issuer:string ->
     ?serial_number:string ->
     ?signature:string ->
     ?status:Status_9.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

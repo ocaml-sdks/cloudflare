@@ -22,7 +22,7 @@ Example: [true]. *)
     id : string option;  (** Feature identifier.
 
 Example: [image_resizing]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** When this setting was last modified.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -39,7 +39,7 @@ Example: [on]. *)
     ?cf_zone_tag:string ->
     ?editable:bool ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?value:string ->
     unit ->
     t

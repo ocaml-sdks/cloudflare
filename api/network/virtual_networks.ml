@@ -5,8 +5,8 @@
 module Virtual_network = struct
   type t = {
     comment : string;
-    created_at : string;
-    deleted_at : string option;
+    created_at : Ptime.t option;
+    deleted_at : Ptime.t option;
     id : string;
     is_default_network : bool;
     name : string;
@@ -19,9 +19,11 @@ module Virtual_network = struct
     |> Jsont.Object.mem "comment" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "deleted_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleted_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -33,8 +35,7 @@ module Virtual_network = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~comment ?(created_at = "") ?deleted_at ~id ~is_default_network ~name
-      () =
+  let make ~comment ?created_at ?deleted_at ~id ~is_default_network ~name () =
     { comment; created_at; deleted_at; id; is_default_network; name }
 end
 

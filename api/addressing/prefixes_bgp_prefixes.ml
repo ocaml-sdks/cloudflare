@@ -3,7 +3,7 @@
 [@@@warning "-30"]
 
 module Bgp_signal_opts = struct
-  type t = { enabled : bool option; modified_at : string option }
+  type t = { enabled : bool option; modified_at : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Bgp_signal_opts" (fun enabled modified_at ->
@@ -11,7 +11,8 @@ module Bgp_signal_opts = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -22,7 +23,7 @@ end
 module Bgp_on_demand = struct
   type t = {
     advertised : bool option;
-    advertised_modified_at : string option;
+    advertised_modified_at : Ptime.t option;
     on_demand_enabled : bool option;
     on_demand_locked : bool option;
   }
@@ -40,7 +41,8 @@ module Bgp_on_demand = struct
     |> Jsont.Object.mem "advertised" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advertised)
-    |> Jsont.Object.mem "advertised_modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "advertised_modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advertised_modified_at)
     |> Jsont.Object.mem "on_demand_enabled" (Jsont.option Jsont.bool)
@@ -63,9 +65,9 @@ module Ipam_bgp_prefixes = struct
     auto_advertise_withdraw : bool option;
     bgp_signal_opts : Bgp_signal_opts.t option;
     cidr : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    modified_at : string option;
+    modified_at : Ptime.t option;
     on_demand : Bgp_on_demand.t option;
   }
 
@@ -108,13 +110,15 @@ module Ipam_bgp_prefixes = struct
     |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "on_demand" (Jsont.option Bgp_on_demand.jsont)

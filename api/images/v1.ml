@@ -9,7 +9,7 @@ module Image = struct
     id : string option;
     meta : Jsont.json option;
     require_signed_ur_ls : bool option;
-    uploaded : string option;
+    uploaded : Ptime.t option;
     variants : string list option;
   }
 
@@ -40,7 +40,8 @@ module Image = struct
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_signed_ur_ls)
-    |> Jsont.Object.mem "uploaded" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "uploaded"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded)
     |> Jsont.Object.mem "variants"

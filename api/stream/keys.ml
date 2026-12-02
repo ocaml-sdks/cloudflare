@@ -4,7 +4,7 @@
 
 module List_result_item = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     id : string option;
     key_id : string option;
   }
@@ -12,7 +12,8 @@ module List_result_item = struct
   let jsont =
     Jsont.Object.map ~kind:"List_result_item" (fun created id key_id ->
         { created; id; key_id })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -28,7 +29,7 @@ end
 
 module Keys = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     id : string option;
     jwk : string option;
     pem : string option;
@@ -37,7 +38,8 @@ module Keys = struct
   let jsont =
     Jsont.Object.map ~kind:"Keys" (fun created id jwk pem ->
         { created; id; jwk; pem })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)

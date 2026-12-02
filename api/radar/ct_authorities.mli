@@ -246,11 +246,11 @@ Example: [24EDD4E503A8D3FDB5FFB4AF66C887359901CBE687A5A0760D10A08EED99A7C3]. *)
         (** The subjectKeyIdentifier value extracted from the certificate PEM.
 
 Example: [VbqXmCURhMmiMtD7nFY6iCr4z]. *)
-    valid_from : string;
+    valid_from : Ptime.date option;
         (** The start date of the certificate’s validity period (ISO format).
 
 Example: [2019-12-09]. *)
-    valid_to : string;
+    valid_to : Ptime.date option;
         (** The end date of the certificate’s validity period (ISO format).
 
 Example: [2032-06-08]. *)
@@ -278,8 +278,8 @@ Example: [2032-06-08]. *)
       List_result_certificate_authorities_item_revocation_status.t ->
     sha256_fingerprint:string ->
     subject_key_identifier:string ->
-    valid_from:string ->
-    valid_to:string ->
+    ?valid_from:Ptime.date ->
+    ?valid_to:Ptime.date ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -63,7 +63,7 @@ module Transformer : sig
   type t = {
     associated_jobs : Transformer_job_ref.t list option;
         (** Logpush jobs that reference this transformer. *)
-    created_at : string option;
+    created_at : Ptime.t option;
         (** When the transformer was created (RFC 3339).
 
 Example: [2026-08-01T12:00:00Z]. *)
@@ -82,7 +82,7 @@ Example: [42]. *)
         (** Customer-provided name for identification.
 
 Example: [redact-pii]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** When the transformer was last modified (RFC 3339).
 
 Example: [2026-08-10T15:30:00Z]. *)
@@ -93,12 +93,12 @@ Example: [2026-08-10T15:30:00Z]. *)
 
   val make :
     ?associated_jobs:Transformer_job_ref.t list ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?dataset:string ->
     ?description:string ->
     ?id:int ->
     ?name:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

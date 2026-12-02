@@ -15,7 +15,7 @@ module R2_object_http_metadata : sig
         (** Specifies caching behavior for the object.
 
 Example: [max-age=3600]. *)
-    cache_expiry : string option;
+    cache_expiry : Ptime.t option;
         (** The date and time at which the object's cache entry expires.
 
 Example: [2024-12-31T23:59:59Z]. *)
@@ -42,7 +42,7 @@ Example: [image/jpeg]. *)
 
   val make :
     ?cache_control:string ->
-    ?cache_expiry:string ->
+    ?cache_expiry:Ptime.t ->
     ?content_disposition:string ->
     ?content_encoding:string ->
     ?content_language:string ->
@@ -86,7 +86,7 @@ Example: [d41d8cd98f00b204e9800998ecf8427e]. *)
         (** The object key (name).
 
 Example: [path/to/my-object.txt]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** The date and time the object was last modified.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -110,7 +110,7 @@ Example: [false]. *)
     ?etag:string ->
     ?http_metadata:R2_object_http_metadata.t ->
     ?key:string ->
-    ?last_modified:string ->
+    ?last_modified:Ptime.t ->
     ?size:float ->
     ?ssec:bool ->
     ?storage_class:Storage_class.t ->
@@ -259,13 +259,13 @@ end
 (** Descriptor of a prefix-delete job. An empty prefix indicates a job that empties the whole bucket. *)
 module Prefix_delete_job : sig
   type t = {
-    end_time : string option;
+    end_time : Ptime.t option;
         (** When the job finished. Absent while the job is still [ENQUEUED] or [RUNNING]. *)
     id : string;  (** Unique identifier used to poll the job. *)
     job_type : string;  (** The job kind. *)
     prefix_delete : Prefix_delete_job_prefix_delete.t;
         (** Details specific to the prefix-delete job. *)
-    start_time : string;  (** When the job was created. *)
+    start_time : Ptime.t option;  (** When the job was created. *)
     status : R2_bucket_job_status.t;
         (** Lifecycle status of a bucket background job. *)
   }
@@ -274,11 +274,11 @@ module Prefix_delete_job : sig
   (** JSON codec. *)
 
   val make :
-    ?end_time:string ->
+    ?end_time:Ptime.t ->
     id:string ->
     job_type:string ->
     prefix_delete:Prefix_delete_job_prefix_delete.t ->
-    start_time:string ->
+    ?start_time:Ptime.t ->
     status:R2_bucket_job_status.t ->
     unit ->
     t
@@ -340,7 +340,7 @@ Example: [path/to/my-object.txt]. *)
 Example: [1048576]. *)
     storage_class : Storage_class.t option;
         (** Storage class for newly uploaded objects, unless specified otherwise. *)
-    uploaded : string option;
+    uploaded : Ptime.t option;
         (** The date and time the object was uploaded.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -358,7 +358,7 @@ Example: [3fd5b4a8-1234-5678-abcd-ef0123456789]. *)
     ?key:string ->
     ?size:string ->
     ?storage_class:Storage_class.t ->
-    ?uploaded:string ->
+    ?uploaded:Ptime.t ->
     ?version:string ->
     unit ->
     t

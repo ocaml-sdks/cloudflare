@@ -61,8 +61,10 @@ let list ~account_id ~app_id ?page_no ?per_page ?sort_by ?sort_order ?start_time
            Cloudflare_runtime.Query.opt "sort_by" List_sort_by.to_string sort_by;
            Cloudflare_runtime.Query.opt "sort_order" List_sort_order.to_string
              sort_order;
-           Cloudflare_runtime.Query.opt "start_time" Stdlib.Fun.id start_time;
-           Cloudflare_runtime.Query.opt "end_time" Stdlib.Fun.id end_time;
+           Cloudflare_runtime.Query.opt "start_time"
+             Openapi_runtime.date_time_to_string start_time;
+           Cloudflare_runtime.Query.opt "end_time"
+             Openapi_runtime.date_time_to_string end_time;
            Cloudflare_runtime.Query.opt "participants" Stdlib.Fun.id
              participants;
            Cloudflare_runtime.Query.opt "status" List_status.to_string status;

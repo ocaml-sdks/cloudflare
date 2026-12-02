@@ -37,11 +37,11 @@ end
 
 module Keyless_certificate = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     enabled : bool;
     host : string;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     permissions : string list;
     port : float;
@@ -76,7 +76,8 @@ module Keyless_certificate = struct
           tunnel;
         })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -85,7 +86,8 @@ module Keyless_certificate = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -101,9 +103,8 @@ module Keyless_certificate = struct
          ~enc:(fun (r : t) -> r.tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_on = "") ?(enabled = false) ~host ?(id = "")
-      ?(modified_on = "") ?(name = "") ?(permissions = []) ~port ~status ?tunnel
-      () =
+  let make ?created_on ?(enabled = false) ~host ?(id = "") ?modified_on
+      ?(name = "") ?(permissions = []) ~port ~status ?tunnel () =
     {
       created_on;
       enabled;
@@ -175,11 +176,11 @@ end
 
 module Base = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     enabled : bool;
     host : string;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     permissions : string list;
     port : float;
@@ -214,7 +215,8 @@ module Base = struct
           tunnel;
         })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -223,7 +225,8 @@ module Base = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -239,9 +242,8 @@ module Base = struct
          ~enc:(fun (r : t) -> r.tunnel)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_on = "") ?(enabled = false) ~host ?(id = "")
-      ?(modified_on = "") ?(name = "") ?(permissions = []) ~port ~status ?tunnel
-      () =
+  let make ?created_on ?(enabled = false) ~host ?(id = "") ?modified_on
+      ?(name = "") ?(permissions = []) ~port ~status ?tunnel () =
     {
       created_on;
       enabled;

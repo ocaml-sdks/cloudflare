@@ -28,12 +28,12 @@ end
 (** A content policy pattern that matches against the subject or body of an email. *)
 module Content_policy : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     enabled : bool option;
         (** Whether the policy is active.
 
 Example: [true]. *)
-    expires_at : string option;
+    expires_at : Ptime.t option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z]. *)
@@ -41,7 +41,7 @@ Example: [2027-01-01T00:00:00Z]. *)
         (** Content policy identifier.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** Human-readable name of the policy.
 
@@ -64,11 +64,11 @@ Example: [urgent.*verify.*account]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?enabled:bool ->
-    ?expires_at:string ->
+    ?expires_at:Ptime.t ->
     ?id:string ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?name:string ->
     ?notes:string ->
     ?pattern:string ->
@@ -115,12 +115,12 @@ end
 (** A content policy pattern that matches against the subject or body of an email. *)
 module Create_content_policy : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     enabled : bool option;
         (** Whether the policy is active.
 
 Example: [true]. *)
-    expires_at : string option option;
+    expires_at : Ptime.t option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
@@ -130,7 +130,7 @@ Example: [2027-01-01T00:00:00Z].
         (** Content policy identifier.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** Human-readable name of the policy.
 
@@ -155,11 +155,11 @@ Example: [urgent.*verify.*account]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?enabled:bool ->
-    ?expires_at:string option ->
+    ?expires_at:Ptime.t option ->
     ?id:string ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?name:string ->
     ?notes:string option ->
     ?pattern:string ->
@@ -188,12 +188,12 @@ end
 (** A content policy pattern that matches against the subject or body of an email. *)
 module Bulk_apply_body_patches_item : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     enabled : bool option;
         (** Whether the policy is active.
 
 Example: [true]. *)
-    expires_at : string option option;
+    expires_at : Ptime.t option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
@@ -203,7 +203,7 @@ Example: [2027-01-01T00:00:00Z].
         (** Content policy identifier.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** Human-readable name of the policy.
 
@@ -228,11 +228,11 @@ Example: [urgent.*verify.*account]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?enabled:bool ->
-    ?expires_at:string option ->
+    ?expires_at:Ptime.t option ->
     id:string ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?name:string ->
     ?notes:string option ->
     ?pattern:string ->
@@ -245,12 +245,12 @@ end
 (** A content policy pattern that matches against the subject or body of an email. *)
 module Bulk_apply_body_puts_item : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     enabled : bool option;
         (** Whether the policy is active.
 
 Example: [true]. *)
-    expires_at : string option option;
+    expires_at : Ptime.t option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
@@ -260,7 +260,7 @@ Example: [2027-01-01T00:00:00Z].
         (** Content policy identifier.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** Human-readable name of the policy.
 
@@ -285,11 +285,11 @@ Example: [urgent.*verify.*account]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?enabled:bool ->
-    ?expires_at:string option ->
+    ?expires_at:Ptime.t option ->
     id:string ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?name:string ->
     ?notes:string option ->
     ?pattern:string ->
@@ -365,12 +365,12 @@ end
 (** A content policy pattern that matches against the subject or body of an email. *)
 module Update_content_policy : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     enabled : bool option;
         (** Whether the policy is active.
 
 Example: [true]. *)
-    expires_at : string option option;
+    expires_at : Ptime.t option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
@@ -380,7 +380,7 @@ Example: [2027-01-01T00:00:00Z].
         (** Content policy identifier.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** Human-readable name of the policy.
 
@@ -405,11 +405,11 @@ Example: [urgent.*verify.*account]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?enabled:bool ->
-    ?expires_at:string option ->
+    ?expires_at:Ptime.t option ->
     ?id:string ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?name:string ->
     ?notes:string option ->
     ?pattern:string ->

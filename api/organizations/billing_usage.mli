@@ -38,11 +38,11 @@ Example: [My Account]. *)
         (** Currency that a charge was billed in (ISO 4217).
 
 Example: [USD]. *)
-    billing_period_end : string option;
+    billing_period_end : Ptime.t option;
         (** Exclusive end of the billing cycle that contains this usage record.
 
 Example: [2025-06-01T00:00:00Z]. *)
-    billing_period_start : string option;
+    billing_period_start : Ptime.t option;
         (** Inclusive start of the billing cycle that contains this usage record.
 
 Example: [2025-05-01T00:00:00Z]. *)
@@ -62,11 +62,11 @@ Example: [Workers Standard Requests]. *)
           "Indicates how often a charge occurs. Currently only \"Usage-Based\" \
            is supported.\n\n\
            Example: [Usage-Based]."]
-    charge_period_end : string;
+    charge_period_end : Ptime.t option;
         (** Exclusive end of the time interval during which the usage was consumed.
 
 Example: [2025-05-02T00:00:00Z]. *)
-    charge_period_start : string;
+    charge_period_start : Ptime.t option;
         (** Inclusive start of the time interval during which the usage was consumed.
 
 Example: [2025-05-01T00:00:00Z]. *)
@@ -183,14 +183,14 @@ Example: [example.com]. *)
     ?billing_account_id:string ->
     ?billing_account_name:string ->
     ?billing_currency:string ->
-    ?billing_period_end:string ->
-    ?billing_period_start:string ->
+    ?billing_period_end:Ptime.t ->
+    ?billing_period_start:Ptime.t ->
     charge_category:string ->
     ?charge_class:string ->
     charge_description:string ->
     charge_frequency:string ->
-    charge_period_end:string ->
-    charge_period_start:string ->
+    ?charge_period_end:Ptime.t ->
+    ?charge_period_start:Ptime.t ->
     ?consumed_quantity:float ->
     consumed_unit:string ->
     ?contracted_cost:float ->
@@ -226,8 +226,8 @@ end
 
 val get :
   organization_id:string ->
-  ?from:string ->
-  ?to_:string ->
+  ?from:Ptime.date ->
+  ?to_:Ptime.date ->
   unit ->
   Cost_and_usage_data.t list Cloudflare_runtime.op
 (** Get Organization Usage (Version 2, Alpha, Restricted).

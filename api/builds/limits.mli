@@ -11,7 +11,7 @@
 (** Response of {!val-get}. *)
 module Get_account_limit_response : sig
   type t = {
-    build_minutes_refresh_on : string option;
+    build_minutes_refresh_on : Ptime.t option;
         (** When build minutes will refresh (only for non-paid plans) *)
     has_reached_build_minutes_limit : bool option;
         (** Whether build minutes limit has been reached (only for non-paid plans) *)
@@ -21,7 +21,7 @@ module Get_account_limit_response : sig
   (** JSON codec. *)
 
   val make :
-    ?build_minutes_refresh_on:string ->
+    ?build_minutes_refresh_on:Ptime.t ->
     ?has_reached_build_minutes_limit:bool ->
     unit ->
     t

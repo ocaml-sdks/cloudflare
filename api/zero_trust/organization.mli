@@ -280,7 +280,7 @@ Example: [false]. *)
 Example: [test.cloudflareaccess.com]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     custom_pages : Custom_pages.t option;
     deny_unmatched_requests : bool option;
         (** Determines whether to deny all requests to Cloudflare-protected resources that lack an associated Access application. If enabled, you must explicitly configure an Access application and policy to allow traffic to your Cloudflare-protected resources. For domains you want to be public across all subdomains, add the domain to the [deny_unmatched_requests_exempted_zone_names] array.
@@ -328,7 +328,7 @@ Example: [true]. *)
         (** A description of the reason why the UI read only field is being toggled.
 
 Example: [Temporarily turn off the UI read only lock to make a change via the UI]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     user_seat_expiration_inactive_time : string option;
         (** The amount of time a user seat is inactive before it expires. When the user seat exceeds the set time of inactivity, the user is removed as an active seat and no longer counts against your Teams seat count.  Minimum value for this setting is 1 month (730h). Must be in the format [300ms] or [2h45m]. Valid time units are: [ns], [us] (or [µs]), [ms], [s], [m], [h].
 
@@ -355,7 +355,7 @@ Example: [24h]. *)
     ?allow_authenticate_via_warp:bool ->
     ?auth_domain:string ->
     ?auto_redirect_to_identity:bool ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?custom_pages:Custom_pages.t ->
     ?deny_unmatched_requests:bool ->
     ?deny_unmatched_requests_exempted_zone_names:string list ->
@@ -370,7 +370,7 @@ Example: [24h]. *)
     ?session_duration:string ->
     ?strict_service_token_auth:bool ->
     ?ui_read_only_toggle_reason:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?user_seat_expiration_inactive_time:string ->
     ?warp_auth_non_browser_401:bool ->
     ?warp_auth_session_duration:string ->
@@ -511,7 +511,7 @@ Example: [false]. *)
 Example: [test.cloudflareaccess.com]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     custom_pages : Custom_pages.t option;
     deny_unmatched_requests : bool option;
         (** Determines whether to deny all requests to Cloudflare-protected resources that lack an associated Access application. If enabled, you must explicitly configure an Access application and policy to allow traffic to your Cloudflare-protected resources. For domains you want to be public across all subdomains, add the domain to the [deny_unmatched_requests_exempted_zone_names] array.
@@ -559,7 +559,7 @@ Example: [true]. *)
         (** A description of the reason why the UI read only field is being toggled.
 
 Example: [Temporarily turn off the UI read only lock to make a change via the UI]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     user_seat_expiration_inactive_time : string option;
         (** The amount of time a user seat is inactive before it expires. When the user seat exceeds the set time of inactivity, the user is removed as an active seat and no longer counts against your Teams seat count.  Minimum value for this setting is 1 month (730h). Must be in the format [300ms] or [2h45m]. Valid time units are: [ns], [us] (or [µs]), [ms], [s], [m], [h].
 
@@ -581,7 +581,7 @@ Example: [24h]. *)
     ?allow_authenticate_via_warp:bool ->
     ?auth_domain:string ->
     ?auto_redirect_to_identity:bool ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?custom_pages:Custom_pages.t ->
     ?deny_unmatched_requests:bool ->
     ?deny_unmatched_requests_exempted_zone_names:string list ->
@@ -596,7 +596,7 @@ Example: [24h]. *)
     ?session_duration:string ->
     ?strict_service_token_auth:bool ->
     ?ui_read_only_toggle_reason:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?user_seat_expiration_inactive_time:string ->
     ?warp_auth_non_browser_401:bool ->
     ?warp_auth_session_duration:string ->

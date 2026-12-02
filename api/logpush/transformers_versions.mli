@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Transformer_version : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
         (** When this version was created (RFC 3339).
 
 Example: [2026-08-10T15:30:00Z]. *)
@@ -27,7 +27,7 @@ Example: [3]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?created_at:string -> ?id:int64 -> ?version:int -> unit -> t
+  val make : ?created_at:Ptime.t -> ?id:int64 -> ?version:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

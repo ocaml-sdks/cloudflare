@@ -48,7 +48,7 @@ end
 module List_result_skills_item : sig
   type t = {
     name : string;  (** Current custom skill name. *)
-    output_saved_at : string option;
+    output_saved_at : Ptime.t option;
         (** RFC3339 time at which the stored output row was last written; null when no output is stored. *)
     output_status : List_result_skills_item_output_status.t;
         (** Whether a stored output is available for this article and custom skill. *)
@@ -63,7 +63,7 @@ module List_result_skills_item : sig
 
   val make :
     name:string ->
-    ?output_saved_at:string ->
+    ?output_saved_at:Ptime.t ->
     output_status:List_result_skills_item_output_status.t ->
     ?output_validation_status:List_result_skills_item_output_validation_status.t ->
     skill_id:string ->

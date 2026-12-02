@@ -6,7 +6,7 @@ module Key_config = struct
   type t = {
     days_until_next_rotation : float option;
     key_rotation_interval_days : float option;
-    last_key_rotation_at : string option;
+    last_key_rotation_at : Ptime.t option;
   }
 
   let jsont =
@@ -27,7 +27,8 @@ module Key_config = struct
     |> Jsont.Object.mem "key_rotation_interval_days" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_rotation_interval_days)
-    |> Jsont.Object.mem "last_key_rotation_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_key_rotation_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_key_rotation_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

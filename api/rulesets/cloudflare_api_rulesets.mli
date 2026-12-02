@@ -75,7 +75,7 @@ module List_item : sig
 
 Example: [A description for my ruleset.]. *)
     id : string;
-    last_updated : string;
+    last_updated : Ptime.t option;
         (** The timestamp of when the ruleset was last modified.
 
 Example: [2000-01-01T00:00:00Z]. *)
@@ -96,7 +96,7 @@ Example: [http_request_firewall_custom]. *)
   val make :
     ?description:string ->
     id:string ->
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     name:string ->
     ?version:string ->
     kind:Ruleset_kind.t ->
@@ -2819,7 +2819,7 @@ Example: [ip.src eq 1.1.1.1]. *)
         (** The unique ID of the rule.
 
 Example: [3a03d665bac047339bb530ecb439a90d]. *)
-    last_updated : string;
+    last_updated : Ptime.t option;
         (** The timestamp of when the rule was last modified.
 
 Example: [2000-01-01T00:00:00Z]. *)
@@ -2846,7 +2846,7 @@ Example: [1]. *)
     ?exposed_credential_check:Rule_exposed_credential_check.t ->
     ?expression:string ->
     ?id:string ->
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     ?logging:Rule_logging.t ->
     ?ratelimit:Rule_ratelimit.t ->
     ?ref:string ->
@@ -2865,7 +2865,7 @@ module Create_body : sig
 
 Example: [A description for my ruleset.]. *)
     id : string;
-    last_updated : string;
+    last_updated : Ptime.t option;
         (** The timestamp of when the ruleset was last modified.
 
 Example: [2000-01-01T00:00:00Z]. *)
@@ -2890,7 +2890,7 @@ Example: [http_request_firewall_custom]. *)
   val make :
     ?description:string ->
     id:string ->
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     name:string ->
     ?version:string ->
     kind:Ruleset_kind.t ->
@@ -2937,7 +2937,7 @@ module Response_rule : sig
     categories : string list option;  (** The categories of the rule. *)
     exposed_credential_check : Rule_exposed_credential_check.t option;
         (** Configuration for exposed credential checking. *)
-    last_updated : string;
+    last_updated : Ptime.t option;
         (** The timestamp of when the rule was last modified.
 
 Example: [2000-01-01T00:00:00Z]. *)
@@ -2961,7 +2961,7 @@ Example: [1]. *)
     ref:string ->
     ?categories:string list ->
     ?exposed_credential_check:Rule_exposed_credential_check.t ->
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     ?logging:Rule_logging.t ->
     ?ratelimit:Rule_ratelimit.t ->
     ?version:string ->
@@ -2979,7 +2979,7 @@ module Create_result_with_id : sig
 
 Example: [A description for my ruleset.]. *)
     id : string;
-    last_updated : string;
+    last_updated : Ptime.t option;
         (** The timestamp of when the ruleset was last modified.
 
 Example: [2000-01-01T00:00:00Z]. *)
@@ -3001,7 +3001,7 @@ Example: [http_request_firewall_custom]. *)
   val make :
     ?description:string ->
     id:string ->
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     name:string ->
     ?version:string ->
     kind:Ruleset_kind.t ->
@@ -3034,7 +3034,7 @@ module Update_body : sig
 
 Example: [A description for my ruleset.]. *)
     id : string;
-    last_updated : string;
+    last_updated : Ptime.t option;
         (** The timestamp of when the ruleset was last modified.
 
 Example: [2000-01-01T00:00:00Z]. *)
@@ -3060,7 +3060,7 @@ Example: [http_request_firewall_custom]. *)
   val make :
     ?description:string ->
     id:string ->
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     ?name:string ->
     ?version:string ->
     ?kind:Ruleset_kind.t ->

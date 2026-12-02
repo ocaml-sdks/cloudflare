@@ -23,8 +23,8 @@ module Domain_history_categorizations_item = struct
   type t = {
     categories :
       Domain_history_categorizations_item_categories_item.t list option;
-    end_ : string option;
-    start : string option;
+    end_ : Ptime.date option;
+    start : Ptime.date option;
   }
 
   let jsont =
@@ -36,10 +36,11 @@ module Domain_history_categorizations_item = struct
                Domain_history_categorizations_item_categories_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.categories)
-    |> Jsont.Object.mem "end" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "end" (Cloudflare_runtime.optional Openapi_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_)
-    |> Jsont.Object.mem "start" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "start"
+         (Cloudflare_runtime.optional Openapi_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -5,7 +5,7 @@
 module Custom_asset = struct
   type t = {
     description : string option;
-    last_updated : string option;
+    last_updated : Ptime.t option;
     name : string option;
     size_bytes : int option;
     url : string option;
@@ -18,7 +18,8 @@ module Custom_asset = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "last_updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

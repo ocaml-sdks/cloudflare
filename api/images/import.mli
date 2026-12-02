@@ -72,8 +72,8 @@ module Sourcingkit_migration : sig
   type t = {
     conflict_behaviour : Sourcingkit_conflict_behaviour.t option;
         (** How to handle objects that already exist at the destination. *)
-    created_at : string option;
-    ended_at : string option;
+    created_at : Ptime.t option;
+    ended_at : Ptime.t option;
     excluded_content_types : Sourcingkit_acceptable_content_type.t list option;
         (** Content types to skip during migration. *)
     id : string option;  (** Migration unique identifier. *)
@@ -85,7 +85,7 @@ module Sourcingkit_migration : sig
     root_directory : string option;
         (** Only import objects under this prefix in the source bucket. *)
     source_id : string option;  (** The source this migration imports from. *)
-    started_at : string option;
+    started_at : Ptime.t option;
     status : Sourcingkit_migration_status.t option;
         (** Current status of the migration. *)
   }
@@ -95,8 +95,8 @@ module Sourcingkit_migration : sig
 
   val make :
     ?conflict_behaviour:Sourcingkit_conflict_behaviour.t ->
-    ?created_at:string ->
-    ?ended_at:string ->
+    ?created_at:Ptime.t ->
+    ?ended_at:Ptime.t ->
     ?excluded_content_types:Sourcingkit_acceptable_content_type.t list ->
     ?id:string ->
     ?images_path_prefix:string ->
@@ -104,7 +104,7 @@ module Sourcingkit_migration : sig
     ?path_prefix:string ->
     ?root_directory:string ->
     ?source_id:string ->
-    ?started_at:string ->
+    ?started_at:Ptime.t ->
     ?status:Sourcingkit_migration_status.t ->
     unit ->
     t
@@ -152,7 +152,7 @@ end
 (** Response of {!val-progress}. *)
 module Progress_result : sig
   type t = {
-    ended_at : string option;
+    ended_at : Ptime.t option;
     import_errors_count : int option;  (** Objects that failed to import. *)
     import_success_count : int option;  (** Objects successfully imported. *)
     is_accurate : bool option;
@@ -173,7 +173,7 @@ module Progress_result : sig
         (** Objects skipped due to unsupported storage class. *)
     skipped_unsupported_content_type_count : int option;
         (** Objects skipped because their content type is not supported. *)
-    started_at : string option;
+    started_at : Ptime.t option;
     status : Sourcingkit_migration_status.t option;
         (** Current status of the migration. *)
   }
@@ -182,7 +182,7 @@ module Progress_result : sig
   (** JSON codec. *)
 
   val make :
-    ?ended_at:string ->
+    ?ended_at:Ptime.t ->
     ?import_errors_count:int ->
     ?import_success_count:int ->
     ?is_accurate:bool ->
@@ -194,7 +194,7 @@ module Progress_result : sig
     ?skipped_oversize_count:int ->
     ?skipped_storage_class_count:int ->
     ?skipped_unsupported_content_type_count:int ->
-    ?started_at:string ->
+    ?started_at:Ptime.t ->
     ?status:Sourcingkit_migration_status.t ->
     unit ->
     t
@@ -231,7 +231,7 @@ end
 (** Type of the [logs] member of {!Logs_result.t}. *)
 module Sourcingkit_migration_log : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     log_type : Sourcingkit_migration_log_type.t option;
         (** The type of log entry. *)
     msg : string option;  (** Log message detail. *)
@@ -241,7 +241,7 @@ module Sourcingkit_migration_log : sig
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?log_type:Sourcingkit_migration_log_type.t ->
     ?msg:string ->
     unit ->

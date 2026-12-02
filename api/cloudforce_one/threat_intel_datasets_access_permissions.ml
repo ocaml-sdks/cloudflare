@@ -33,13 +33,13 @@ end
 
 module List_response_item = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     resource_id : string option;
     resource_type : string;
     role : List_response_item_role.t;
     subject_id : string;
     subject_type : List_response_item_subject_type.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
     uuid : string;
   }
 
@@ -65,8 +65,10 @@ module List_response_item = struct
           updated_at;
           uuid;
         })
-    |> Jsont.Object.mem "createdAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "createdAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "resourceId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_id)
@@ -79,14 +81,16 @@ module List_response_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subject_id)
     |> Jsont.Object.mem "subjectType" List_response_item_subject_type.jsont
          ~enc:(fun (r : t) -> r.subject_type)
-    |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "updatedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?resource_id ~resource_type ~role ~subject_id
-      ~subject_type ~updated_at ~uuid () =
+  let make ?created_at ?resource_id ~resource_type ~role ~subject_id
+      ~subject_type ?updated_at ~uuid () =
     {
       created_at;
       resource_id;
@@ -123,13 +127,13 @@ end
 
 module Create_response = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     resource_id : string option;
     resource_type : string;
     role : List_response_item_role.t;
     subject_id : string;
     subject_type : List_response_item_subject_type.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
     uuid : string;
   }
 
@@ -155,8 +159,10 @@ module Create_response = struct
           updated_at;
           uuid;
         })
-    |> Jsont.Object.mem "createdAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "createdAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "resourceId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resource_id)
@@ -169,14 +175,16 @@ module Create_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subject_id)
     |> Jsont.Object.mem "subjectType" List_response_item_subject_type.jsont
          ~enc:(fun (r : t) -> r.subject_type)
-    |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "updatedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?resource_id ~resource_type ~role ~subject_id
-      ~subject_type ~updated_at ~uuid () =
+  let make ?created_at ?resource_id ~resource_type ~role ~subject_id
+      ~subject_type ?updated_at ~uuid () =
     {
       created_at;
       resource_id;

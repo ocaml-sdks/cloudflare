@@ -131,12 +131,12 @@ module Directive_result_meta_confidence_info_annotations_item = struct
     data_source :
       Directive_result_meta_confidence_info_annotations_item_data_source.t;
     description : string;
-    end_date : string;
+    end_date : Ptime.t option;
     event_type :
       Directive_result_meta_confidence_info_annotations_item_event_type.t;
     is_instantaneous : bool;
     linked_url : string;
-    start_date : string;
+    start_date : Ptime.t option;
     tags : string list option;
   }
 
@@ -169,8 +169,10 @@ module Directive_result_meta_confidence_info_annotations_item = struct
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "endDate" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.end_date)
+    |> Jsont.Object.mem "endDate"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "eventType"
          Directive_result_meta_confidence_info_annotations_item_event_type.jsont
          ~enc:(fun (r : t) -> r.event_type)
@@ -179,16 +181,18 @@ module Directive_result_meta_confidence_info_annotations_item = struct
          ~enc:(fun (r : t) -> r.is_instantaneous)
     |> Jsont.Object.mem "linkedUrl" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.linked_url)
-    |> Jsont.Object.mem "startDate" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.start_date)
+    |> Jsont.Object.mem "startDate"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_date)
     |> Jsont.Object.mem "tags"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~data_source ~description ~end_date ~event_type ~is_instantaneous
-      ~linked_url ~start_date ?tags () =
+  let make ~data_source ~description ?end_date ~event_type ~is_instantaneous
+      ~linked_url ?start_date ?tags () =
     {
       data_source;
       description;
@@ -224,18 +228,22 @@ module Directive_result_meta_confidence_info = struct
 end
 
 module Directive_result_meta_date_range_item = struct
-  type t = { end_time : string; start_time : string }
+  type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Directive_result_meta_date_range_item"
       (fun end_time start_time -> { end_time; start_time })
-    |> Jsont.Object.mem "endTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
+    |> Jsont.Object.mem "endTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_time)
+    |> Jsont.Object.mem "startTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~end_time ~start_time () = { end_time; start_time }
+  let make ?end_time ?start_time () = { end_time; start_time }
 end
 
 module Directive_result_meta_normalization = struct
@@ -296,7 +304,7 @@ module Directive_result_meta = struct
   type t = {
     confidence_info : Directive_result_meta_confidence_info.t option;
     date_range : Directive_result_meta_date_range_item.t list;
-    last_updated : string;
+    last_updated : Ptime.t option;
     normalization : Directive_result_meta_normalization.t;
     units : Directive_result_meta_units_item.t list;
   }
@@ -314,7 +322,8 @@ module Directive_result_meta = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "normalization"
          Directive_result_meta_normalization.jsont ~enc:(fun (r : t) ->
@@ -326,7 +335,7 @@ module Directive_result_meta = struct
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?confidence_info ~date_range ~last_updated ~normalization ~units () =
+  let make ?confidence_info ~date_range ?last_updated ~normalization ~units () =
     { confidence_info; date_range; last_updated; normalization; units }
 end
 
@@ -419,7 +428,8 @@ let directive ?limit ?name ?user_agent_category ?date ?domain_category
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt "userAgentCategory" Stdlib.Fun.id
              user_agent_category;
-           Cloudflare_runtime.Query.opt_list "date" Stdlib.Fun.id date;
+           Cloudflare_runtime.Query.opt_list "date"
+             Openapi_runtime.date_to_string date;
            Cloudflare_runtime.Query.opt_list "domainCategory" Stdlib.Fun.id
              domain_category;
            Cloudflare_runtime.Query.opt "directive"

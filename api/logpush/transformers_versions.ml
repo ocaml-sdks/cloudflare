@@ -4,7 +4,7 @@
 
 module Transformer_version = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     id : int64 option;
     version : int option;
   }
@@ -12,7 +12,8 @@ module Transformer_version = struct
   let jsont =
     Jsont.Object.map ~kind:"Transformer_version" (fun created_at id version ->
         { created_at; id; version })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.int64)

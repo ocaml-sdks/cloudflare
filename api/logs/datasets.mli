@@ -28,7 +28,7 @@ end
 (** A Log Explorer dataset summary. List endpoints return this type and omit field configuration; use the single-dataset endpoint to retrieve it. *)
 module Dataset_summary : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** RFC3339 timestamp recording when the API created this dataset. *)
     dataset : string;  (** Dataset type name (e.g. [http_requests]). *)
     dataset_id : string;  (** Unique dataset ID. *)
@@ -40,7 +40,7 @@ module Dataset_summary : sig
         (** Public ID of the account or zone that owns this dataset. *)
     object_type : Dataset_summary_object_type.t;
         (** Whether this dataset belongs to an account or a zone. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** RFC3339 timestamp recording when the API last updated this dataset. *)
   }
 
@@ -48,14 +48,14 @@ module Dataset_summary : sig
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     dataset:string ->
     ?dataset_id:string ->
     deletion_protection:bool ->
     enabled:bool ->
     ?object_id:string ->
     object_type:Dataset_summary_object_type.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -121,7 +121,7 @@ end
 (** A Log Explorer dataset summary. List endpoints return this type and omit field configuration; use the single-dataset endpoint to retrieve it. *)
 module Dataset_response : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** RFC3339 timestamp recording when the API created this dataset. *)
     dataset : string;  (** Dataset type name (e.g. [http_requests]). *)
     dataset_id : string;  (** Unique dataset ID. *)
@@ -133,7 +133,7 @@ module Dataset_response : sig
         (** Public ID of the account or zone that owns this dataset. *)
     object_type : Dataset_summary_object_type.t;
         (** Whether this dataset belongs to an account or a zone. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** RFC3339 timestamp recording when the API last updated this dataset. *)
     fields : Log_field.t list;  (** The field configuration for this dataset. *)
     filter : string option;
@@ -146,14 +146,14 @@ module Dataset_response : sig
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     dataset:string ->
     ?dataset_id:string ->
     deletion_protection:bool ->
     enabled:bool ->
     ?object_id:string ->
     object_type:Dataset_summary_object_type.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     fields:Log_field.t list ->
     ?filter:string ->
     ?filter_attack_traffic:bool ->

@@ -3,14 +3,19 @@
 [@@@warning "-30"]
 
 module Traffic_stats_traffic_stats = struct
-  type t = { last_updated : string; period_seconds : int; requests : float }
+  type t = {
+    last_updated : Ptime.t option;
+    period_seconds : int;
+    requests : float;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Traffic_stats_traffic_stats"
       (fun last_updated period_seconds requests ->
         { last_updated; period_seconds; requests })
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "period_seconds"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
@@ -19,7 +24,7 @@ module Traffic_stats_traffic_stats = struct
          ~dec_absent:0. ~enc:(fun (r : t) -> r.requests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~last_updated ?(period_seconds = 0) ?(requests = 0.) () =
+  let make ?last_updated ?(period_seconds = 0) ?(requests = 0.) () =
     { last_updated; period_seconds; requests }
 end
 
@@ -123,7 +128,7 @@ module Discovery_operation = struct
   type t = {
     features : Traffic_stats.t option;
     id : string;
-    last_updated : string;
+    last_updated : Ptime.t option;
     origin : Api_discovery_origin.t list;
     state : Api_discovery_state.t;
     endpoint : string;
@@ -141,7 +146,8 @@ module Discovery_operation = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "origin"
          (Cloudflare_runtime.lenient [] (Jsont.list Api_discovery_origin.jsont))
@@ -156,7 +162,7 @@ module Discovery_operation = struct
     |> Jsont.Object.mem "method" Method.jsont ~enc:(fun (r : t) -> r.method_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?features ~id ~last_updated ~origin ~state ~endpoint ~host ~method_
+  let make ?features ~id ?last_updated ~origin ~state ~endpoint ~host ~method_
       () =
     { features; id; last_updated; origin; state; endpoint; host; method_ }
 end

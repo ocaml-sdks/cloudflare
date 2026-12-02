@@ -11,7 +11,7 @@
 (** Contains namespace with metadata details. *)
 module Namespace_details : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Indicates the creation timestamp in ISO 8601 format. *)
     namespace : string list;
         [@ocaml.doc
@@ -21,7 +21,7 @@ module Namespace_details : sig
            Example: [[\"bronze\",\"analytics\"]]."]
     namespace_uuid : string;
         (** Contains the UUID that persists across renames. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** Shows the last update timestamp in ISO 8601 format. Null if never updated. *)
   }
 
@@ -29,10 +29,10 @@ module Namespace_details : sig
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     namespace:string list ->
     namespace_uuid:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

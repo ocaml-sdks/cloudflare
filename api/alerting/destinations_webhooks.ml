@@ -43,10 +43,10 @@ end
 
 module Webhooks = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    last_failure : string option;
-    last_success : string option;
+    last_failure : Ptime.t option;
+    last_success : Ptime.t option;
     name : string option;
     secret : string option;
     type_ : Components_schemas_type.t option;
@@ -57,16 +57,19 @@ module Webhooks = struct
     Jsont.Object.map ~kind:"Webhooks"
       (fun created_at id last_failure last_success name secret type_ url ->
         { created_at; id; last_failure; last_success; name; secret; type_; url })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_failure" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_failure"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_failure)
-    |> Jsont.Object.mem "last_success" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_success"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_success)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

@@ -30,7 +30,7 @@ module Enabled_publisher : sig
   type t = {
     domains : string list;
         (** Domains the publisher covers, sorted. Empty when the publisher covers no domains. *)
-    license_expires_at : string option;
+    license_expires_at : Ptime.t option;
         (** Earlier non-null exclusive expiration from the accepted offer and the publisher lifecycle, or null when neither expires *)
     license_status : Enabled_publisher_license_status.t;
         (** Whether the selected accepted offer is currently active or retained after expiration *)
@@ -46,7 +46,7 @@ module Enabled_publisher : sig
 
   val make :
     domains:string list ->
-    ?license_expires_at:string ->
+    ?license_expires_at:Ptime.t ->
     license_status:Enabled_publisher_license_status.t ->
     price_usd_microcents:int64 ->
     publisher_id:string ->

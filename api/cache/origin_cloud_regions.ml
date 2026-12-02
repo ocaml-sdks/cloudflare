@@ -26,7 +26,7 @@ end
 
 module Origin_cloud_region_entry = struct
   type t = {
-    modified_on : string option;
+    modified_on : Ptime.t option;
     origin_ip : string;
     region : string;
     vendor : Origin_cloud_region_entry_vendor.t;
@@ -36,7 +36,8 @@ module Origin_cloud_region_entry = struct
     Jsont.Object.map ~kind:"Origin_cloud_region_entry"
       (fun modified_on origin_ip region vendor ->
         { modified_on; origin_ip; region; vendor })
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "origin-ip" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -55,7 +56,7 @@ module Origin_cloud_regions_list_result = struct
   type t = {
     editable : bool;
     id : string;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Origin_cloud_region_entry.t list;
   }
 
@@ -67,7 +68,8 @@ module Origin_cloud_regions_list_result = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value"
@@ -128,7 +130,7 @@ module Origin_cloud_region_single_result = struct
   type t = {
     editable : bool;
     id : string;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Origin_cloud_region_entry.t;
   }
 
@@ -140,7 +142,8 @@ module Origin_cloud_region_single_result = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Origin_cloud_region_entry.jsont
@@ -208,7 +211,7 @@ module Origin_cloud_region_batch_result = struct
   type t = {
     editable : bool;
     id : string;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Origin_cloud_region_batch_result_value.t;
   }
 
@@ -220,7 +223,8 @@ module Origin_cloud_region_batch_result = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Origin_cloud_region_batch_result_value.jsont
@@ -273,7 +277,7 @@ end
 
 module Origin_cloud_region_v2_entry = struct
   type t = {
-    modified_on : string option;
+    modified_on : Ptime.t option;
     origin_ip : string;
     region : string;
     vendor : Origin_cloud_region_entry_vendor.t;
@@ -283,7 +287,8 @@ module Origin_cloud_region_v2_entry = struct
     Jsont.Object.map ~kind:"Origin_cloud_region_v2_entry"
       (fun modified_on origin_ip region vendor ->
         { modified_on; origin_ip; region; vendor })
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "origin_ip" (Cloudflare_runtime.lenient "" Jsont.string)

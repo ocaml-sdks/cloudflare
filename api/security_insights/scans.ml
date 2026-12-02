@@ -38,7 +38,7 @@ end
 module Scan_status_response = struct
   type t = {
     scan_id : string;
-    started_at : string;
+    started_at : Ptime.t option;
     status : Scan_status_response_status.t;
   }
 
@@ -48,13 +48,14 @@ module Scan_status_response = struct
     |> Jsont.Object.mem "scan_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.scan_id)
     |> Jsont.Object.mem "started_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.mem "status" Scan_status_response_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~scan_id ~started_at ~status () = { scan_id; started_at; status }
+  let make ~scan_id ?started_at ~status () = { scan_id; started_at; status }
 end
 
 module Scans_list_response = struct

@@ -6,7 +6,7 @@ module Risk_score_integration = struct
   type t = {
     account_tag : string;
     active : bool;
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
     integration_type : string;
     reference_id : string;
@@ -42,7 +42,8 @@ module Risk_score_integration = struct
     |> Jsont.Object.mem "active" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.active)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -60,7 +61,7 @@ module Risk_score_integration = struct
          ~enc:(fun (r : t) -> r.well_known_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~account_tag ~active ~created_at ~id ~integration_type ~reference_id
+  let make ~account_tag ~active ?created_at ~id ~integration_type ~reference_id
       ~tenant_url ~well_known_url () =
     {
       account_tag;

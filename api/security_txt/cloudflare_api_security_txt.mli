@@ -32,7 +32,7 @@ module Security_txt : sig
 Example: [true]. *)
     encryption : string list option;
         (** URI(s) pointing to a location where an encryption key that researchers should use for encrypted communications can be retrieved. The key itself must not appear in this field. *)
-    expires : string;
+    expires : Ptime.t;
         (** RFC3339-formatted date and time string indicating the time that, after which, the contents of the security.txt file should be considered stale. It is recommended that this value is less than a year into the future.
 
 Example: [2027-12-31T23:59:59Z]. *)
@@ -59,7 +59,7 @@ Example: [en, es, fr]. *)
     contact:string list ->
     ?enabled:bool ->
     ?encryption:string list ->
-    expires:string ->
+    expires:Ptime.t ->
     ?hiring:string list ->
     ?policy:string list ->
     ?preferred_languages:string ->

@@ -44,7 +44,7 @@ end
 (** Response of {!val-get}. *)
 module Redundancy_group_with_members : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string option;
         (** Optional description
 
@@ -53,7 +53,7 @@ Example: [Primary tunnel redundancy group]. *)
         (** Redundancy group identifier
 
 Example: [a1b2c3d4e5f647890a1b2c3d4e5f6789]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string option;  (** Human-readable name
 
 Example: [primary-group]. *)
@@ -64,10 +64,10 @@ Example: [primary-group]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     ?member_data:Redundancy_member_data.t list ->
     unit ->
@@ -150,7 +150,7 @@ end
 (** Response of {!val-create}. *)
 module Redundancy_group : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string option;
         (** Optional description
 
@@ -159,7 +159,7 @@ Example: [Primary tunnel redundancy group]. *)
         (** Redundancy group identifier
 
 Example: [a1b2c3d4e5f647890a1b2c3d4e5f6789]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string option;  (** Human-readable name
 
 Example: [primary-group]. *)
@@ -169,10 +169,10 @@ Example: [primary-group]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     unit ->
     t

@@ -11,11 +11,11 @@
 (** Time range that the report covers *)
 module List_result_item_report_settings_value_time_range : sig
   type t = {
-    end_time : string option;
+    end_time : Ptime.t option;
         (** End timestamp for the time range (exclusive). Must be after start_time. Accepts ISO 8601 date strings or Date objects.
 
 Example: [2024-01-08T00:00:00Z]. *)
-    start_time : string option;
+    start_time : Ptime.t option;
         (** Start timestamp for the time range (inclusive). Accepts ISO 8601 date strings or Date objects.
 
 Example: [2024-01-01T00:00:00Z]. *)
@@ -24,7 +24,7 @@ Example: [2024-01-01T00:00:00Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?end_time:string -> ?start_time:string -> unit -> t
+  val make : ?end_time:Ptime.t -> ?start_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -97,11 +97,11 @@ Example: [b2c3d4e5-f6g7-8901-bcde-f23456789012]. *)
         (** The generation status of the report.
 
 Example: [scheduled]. *)
-    scheduled_for : string option;
+    scheduled_for : Ptime.t option;
         (** When this report should actually run (execution timestamp)
 
 Example: [2024-01-15T09:00:00Z]. *)
-    scheduled_on : string option;
+    scheduled_on : Ptime.t option;
         (** When this report was scheduled (creation timestamp)
 
 Example: [2024-01-15T08:30:00Z]. *)
@@ -119,8 +119,8 @@ Example: [2024-01-15T08:30:00Z]. *)
     report_id:string ->
     ?report_settings:List_result_item_report_settings.t ->
     report_status:string ->
-    ?scheduled_for:string ->
-    ?scheduled_on:string ->
+    ?scheduled_for:Ptime.t ->
+    ?scheduled_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -129,11 +129,11 @@ end
 (** Time range specification for reports and queries. Used to define the period of data to include in analysis. *)
 module Application_security_report_v1_input_time_range : sig
   type t = {
-    end_time : string option;
+    end_time : Ptime.t option;
         (** End timestamp for the time range (exclusive). Must be after start_time. Accepts ISO 8601 date strings or Date objects.
 
 Example: [2024-01-08T00:00:00Z]. *)
-    start_time : string option;
+    start_time : Ptime.t option;
         (** Start timestamp for the time range (inclusive). Accepts ISO 8601 date strings or Date objects.
 
 Example: [2024-01-01T00:00:00Z]. *)
@@ -142,7 +142,7 @@ Example: [2024-01-01T00:00:00Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?end_time:string -> ?start_time:string -> unit -> t
+  val make : ?end_time:Ptime.t -> ?start_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -431,11 +431,11 @@ Example: [b2c3d4e5-f6g7-8901-bcde-f23456789012]. *)
         (** The generation status of the report.
 
 Example: [scheduled]. *)
-    scheduled_for : string option;
+    scheduled_for : Ptime.t option;
         (** When this report should actually run (execution timestamp)
 
 Example: [2024-01-15T09:00:00Z]. *)
-    scheduled_on : string option;
+    scheduled_on : Ptime.t option;
         (** When this report was scheduled (creation timestamp)
 
 Example: [2024-01-15T08:30:00Z]. *)
@@ -454,8 +454,8 @@ Example: [2024-01-15T08:30:00Z]. *)
     report_id:string ->
     ?report_settings:List_result_item_report_settings.t ->
     report_status:string ->
-    ?scheduled_for:string ->
-    ?scheduled_on:string ->
+    ?scheduled_for:Ptime.t ->
+    ?scheduled_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

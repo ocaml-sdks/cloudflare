@@ -11,9 +11,10 @@
 (** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
-    created_at : string;  (** Date and time the configuration was created. *)
+    created_at : Ptime.t option;
+        (** Date and time the configuration was created. *)
     id : int;  (** ID of the configuration. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** Date and time the configuration was last updated. *)
     user_id : string;
         (** Alpha-numeric ID of the account user who published the configuration. *)
@@ -25,9 +26,9 @@ module List_result_item : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:int ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     user_id:string ->
     description:string ->
     unit ->

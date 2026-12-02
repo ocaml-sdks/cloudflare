@@ -11,7 +11,7 @@
 (** Type of the [members] member of {!Monitor_group.t}. *)
 module Monitor_group_member : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
         (** The timestamp of when the monitor was added to the group
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -29,7 +29,7 @@ Example: [false]. *)
         (** Whether this monitor must be healthy for the pool to be considered healthy
 
 Example: [true]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** The timestamp of when the monitor group member was last updated
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -39,12 +39,12 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     enabled:bool ->
     monitor_id:string ->
     monitoring_only:bool ->
     must_be_healthy:bool ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -53,7 +53,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Monitor_group : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
         (** The timestamp of when the monitor group was created
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -65,7 +65,7 @@ Example: [Primary datacenter monitors]. *)
         (** The ID of the Monitor Group to use for checking the health of origins within this pool. *)
     members : Monitor_group_member.t list;
         (** List of monitors in this group *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** The timestamp of when the monitor group was last updated
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -75,11 +75,11 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     description:string ->
     ?id:string ->
     members:Monitor_group_member.t list ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

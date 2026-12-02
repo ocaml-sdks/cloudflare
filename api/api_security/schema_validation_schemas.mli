@@ -11,7 +11,7 @@
 (** A schema used in schema validation *)
 module Public_schema : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     kind : string;  (** The kind of the schema
 
 Example: [openapi_v3]. *)
@@ -32,7 +32,7 @@ Example: [<schema file contents>]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?kind:string ->
     ?name:string ->
     schema_id:string ->

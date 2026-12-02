@@ -791,7 +791,7 @@ module Load_balancer : sig
         (** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. *)
     country_pools : string list Cloudflare_runtime.String_map.t option;
         (** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. *)
-    created_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     default_pools : string list option;
         [@ocaml.doc
           "A list of pool IDs ordered by their failover priority. Pools \
@@ -812,7 +812,7 @@ Example: [true]. *)
     id : string option;  (** Example: [699d98642c564d2e855e9661899b7252]. *)
     location_strategy : Location_strategy.t option;
         (** Controls location-based steering for non-proxied requests. See [steering_policy] to learn how steering is affected. *)
-    modified_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used.
 
@@ -925,14 +925,14 @@ Example: [30]. *)
   val make :
     ?adaptive_routing:Adaptive_routing.t ->
     ?country_pools:string list Cloudflare_runtime.String_map.t ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?default_pools:string list ->
     ?description:string ->
     ?enabled:bool ->
     ?fallback_pool:string ->
     ?id:string ->
     ?location_strategy:Location_strategy.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     ?networks:string list ->
     ?pool_sets:Pool_set.t list ->

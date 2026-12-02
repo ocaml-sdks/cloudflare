@@ -26,7 +26,7 @@ Example: [Example Account]. *)
         (** Specifies the billing currency code (ISO 4217).
 
 Example: [USD]. *)
-    billing_period_start : string;
+    billing_period_start : Ptime.t option;
         (** Indicates the start of the billing period. There is no [BillingPeriodEnd] counterpart; see the known gaps described on this schema.
 
 Example: [2025-02-01T00:00:00Z]. *)
@@ -41,11 +41,11 @@ Example: [2025-02-01T00:00:00Z]. *)
         (** A human-readable summary of the charge.
 
 Example: [Workers Standard usage measured in Count]. *)
-    charge_period_end : string;
+    charge_period_end : Ptime.t option;
         (** Indicates the end of the charge period.
 
 Example: [2025-02-02T00:00:00Z]. *)
-    charge_period_start : string;
+    charge_period_start : Ptime.t option;
         (** Indicates the start of the charge period.
 
 Example: [2025-02-01T00:00:00Z]. *)
@@ -131,12 +131,12 @@ Example: [example.com]. *)
     billing_account_id:string ->
     ?billing_account_name:string ->
     billing_currency:string ->
-    billing_period_start:string ->
+    ?billing_period_start:Ptime.t ->
     charge_category:string ->
     ?charge_class:string ->
     ?charge_description:string ->
-    charge_period_end:string ->
-    charge_period_start:string ->
+    ?charge_period_end:Ptime.t ->
+    ?charge_period_start:Ptime.t ->
     consumed_quantity:float ->
     consumed_unit:string ->
     contracted_cost:float ->
@@ -187,11 +187,11 @@ end
 (** Type of the [subscriptions] member of {!Get_info_v1_result.t}. *)
 module Get_info_v1_result_subscriptions_item : sig
   type t = {
-    billing_cycle_anchor_timestamp : string;
+    billing_cycle_anchor_timestamp : Ptime.t option;
         (** The subscription billing cycle anchor timestamp.
 
 Example: [2023-01-01T00:00:00Z]. *)
-    end_timestamp : string option;
+    end_timestamp : Ptime.t option;
         (** The subscription end timestamp. Omitted for active subscriptions; present only when the subscription has been cancelled.
 
 Example: [2023-12-31T23:59:59Z]. *)
@@ -199,7 +199,7 @@ Example: [2023-12-31T23:59:59Z]. *)
         (** The identifier for the Cloudflare subscription.
 
 Example: [3F3CD4CQ6N7FXO7IK6NVFJBOYA]. *)
-    start_timestamp : string;
+    start_timestamp : Ptime.t option;
         (** The subscription start timestamp.
 
 Example: [2023-01-01T00:00:00Z]. *)
@@ -209,10 +209,10 @@ Example: [2023-01-01T00:00:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    billing_cycle_anchor_timestamp:string ->
-    ?end_timestamp:string ->
+    ?billing_cycle_anchor_timestamp:Ptime.t ->
+    ?end_timestamp:Ptime.t ->
     id:string ->
-    start_timestamp:string ->
+    ?start_timestamp:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -270,11 +270,11 @@ Example: [My Account]. *)
         (** Currency that a charge was billed in (ISO 4217).
 
 Example: [USD]. *)
-    billing_period_end : string option;
+    billing_period_end : Ptime.t option;
         (** Exclusive end of the billing cycle that contains this usage record.
 
 Example: [2025-06-01T00:00:00Z]. *)
-    billing_period_start : string option;
+    billing_period_start : Ptime.t option;
         (** Inclusive start of the billing cycle that contains this usage record.
 
 Example: [2025-05-01T00:00:00Z]. *)
@@ -294,11 +294,11 @@ Example: [Workers Standard Requests]. *)
           "Indicates how often a charge occurs. Currently only \"Usage-Based\" \
            is supported.\n\n\
            Example: [Usage-Based]."]
-    charge_period_end : string;
+    charge_period_end : Ptime.t option;
         (** Exclusive end of the time interval during which the usage was consumed.
 
 Example: [2025-05-02T00:00:00Z]. *)
-    charge_period_start : string;
+    charge_period_start : Ptime.t option;
         (** Inclusive start of the time interval during which the usage was consumed.
 
 Example: [2025-05-01T00:00:00Z]. *)
@@ -415,14 +415,14 @@ Example: [example.com]. *)
     ?billing_account_id:string ->
     ?billing_account_name:string ->
     ?billing_currency:string ->
-    ?billing_period_end:string ->
-    ?billing_period_start:string ->
+    ?billing_period_end:Ptime.t ->
+    ?billing_period_start:Ptime.t ->
     charge_category:string ->
     ?charge_class:string ->
     charge_description:string ->
     charge_frequency:string ->
-    charge_period_end:string ->
-    charge_period_start:string ->
+    ?charge_period_end:Ptime.t ->
+    ?charge_period_start:Ptime.t ->
     ?consumed_quantity:float ->
     consumed_unit:string ->
     ?contracted_cost:float ->
@@ -579,11 +579,11 @@ end
 (** Charge period to query, i.e. when consumption happened, not when it was billed. [From] is inclusive and [To] is exclusive. [From] and [To] must be supplied together; supplying one without the other is an error. When both are omitted the range defaults to the start of the current month through today. *)
 module V2_time_period : sig
   type t = {
-    from : string option;
+    from : Ptime.t option;
         (** Start of the range (ISO 8601). Required if [To] is set.
 
 Example: [2025-05-01T00:00:00Z]. *)
-    to_ : string option;
+    to_ : Ptime.t option;
         (** End of the range (ISO 8601). Required if [From] is set. Must be after [From] and no more than 31 days after it.
 
 Example: [2025-05-31T00:00:00Z]. *)
@@ -592,7 +592,7 @@ Example: [2025-05-31T00:00:00Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?from:string -> ?to_:string -> unit -> t
+  val make : ?from:Ptime.t -> ?to_:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -783,8 +783,8 @@ end
 
 val get_v1 :
   account_id:string ->
-  ?from:string ->
-  ?to_:string ->
+  ?from:Ptime.date ->
+  ?to_:Ptime.date ->
   unit ->
   Usage_record.t list Cloudflare_runtime.op
 (** Get Account Billable Usage (Version 1, Alpha).
@@ -815,8 +815,8 @@ Returns high-level usage information for the account, including coverage, and su
 
 val get_account_usage_v2 :
   account_id:string ->
-  ?from:string ->
-  ?to_:string ->
+  ?from:Ptime.date ->
+  ?to_:Ptime.date ->
   unit ->
   Cost_and_usage_data.t list Cloudflare_runtime.op
 (** Get Account Usage (Version 2, Alpha, Restricted).
@@ -878,8 +878,8 @@ Requests for [usage] that use [PERIOD] granularity return HTTP 400 when the unde
 
 val get_account_billable_metrics :
   account_id:string ->
-  ?from:string ->
-  ?to_:string ->
+  ?from:Ptime.date ->
+  ?to_:Ptime.date ->
   unit ->
   V2_account_billable_metric.t list Cloudflare_runtime.op
 (** List Account Billable Metrics (Version 2, Alpha, Restricted).
@@ -901,8 +901,8 @@ When [from] and [to] are omitted, the period defaults to the start of the curren
 val get :
   account_id:string ->
   ?metrics:string ->
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   ?time_delta:Get_time_delta.t ->
   ?limit:int ->
   ?filters:string ->

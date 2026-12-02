@@ -277,7 +277,7 @@ Example: [true]. *)
         (** Specify the UUID of the certificate (ID from MTLS certificate store).
 
 Example: [d1b364c5-1311-466e-a194-f0e943e0799f]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -287,7 +287,7 @@ Example: [d1b364c5-1311-466e-a194-f0e943e0799f]. *)
     ?binding_status:string ->
     ?enabled:bool ->
     ?id:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -597,8 +597,8 @@ end
 module Get_result : sig
   type t = {
     settings : Get_result_settings.t option;  (** Specify account settings. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -606,8 +606,8 @@ module Get_result : sig
 
   val make :
     ?settings:Get_result_settings.t ->
-    ?created_at:string ->
-    ?updated_at:string ->
+    ?created_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

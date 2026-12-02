@@ -24,11 +24,11 @@ end
 
 module Cf1_site = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string option;
     id : string option;
     location : Cf1_site_location.t option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string;
   }
 
@@ -36,7 +36,8 @@ module Cf1_site = struct
     Jsont.Object.map ~kind:"Cf1_site"
       (fun created_on description id location modified_on name ->
         { created_on; description; id; location; modified_on; name })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -48,7 +49,8 @@ module Cf1_site = struct
     |> Jsont.Object.mem "location" (Jsont.option Cf1_site_location.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

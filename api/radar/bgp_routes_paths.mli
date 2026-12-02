@@ -26,9 +26,9 @@ end
 (** Type of the [meta] member of {!List_result.t}. *)
 module List_result_meta : sig
   type t = {
-    data_time : string option;  (** Timestamp of the underlying RIB data. *)
+    data_time : Ptime.t option;  (** Timestamp of the underlying RIB data. *)
     effective_collector : string option;
-    query_time : string option;  (** Timestamp when the query was executed. *)
+    query_time : Ptime.t option;  (** Timestamp when the query was executed. *)
     stale : bool;
   }
 
@@ -36,9 +36,9 @@ module List_result_meta : sig
   (** JSON codec. *)
 
   val make :
-    ?data_time:string ->
+    ?data_time:Ptime.t ->
     ?effective_collector:string ->
-    ?query_time:string ->
+    ?query_time:Ptime.t ->
     stale:bool ->
     unit ->
     t

@@ -32,7 +32,7 @@ module Content_list_entry : sig
         (** Specify the CID or content path of content to block.
 
 Example: [QmPZ9gcCEpqKTo6aq61g2nXGUhM4iCL3ewB6LDXZCtioEB]. *)
-    created_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** Specify an optional description of the content list entry.
 
@@ -41,7 +41,7 @@ Example: [this is my content list entry]. *)
         (** Specify the identifier of the hostname.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     type_ : Content_list_entry_type.t option;
         (** Specify the type of content list entry to block.
 
@@ -53,10 +53,10 @@ Example: [cid]. *)
 
   val make :
     ?content:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?type_:Content_list_entry_type.t ->
     unit ->
     t

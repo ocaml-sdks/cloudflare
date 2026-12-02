@@ -83,7 +83,7 @@ Example: [https://slack-files.com/TYJH37DCK-E0238GG6B8-92fd5y5674]. *)
         (** Human-readable name of the asset.
 
 Example: [Public.svg]. *)
-    updated : string option;
+    updated : Ptime.t option;
         (** Timestamp of the asset row version represented by this data.
 
 Example: [2026-09-10T20:15:30.123456Z]. *)
@@ -99,7 +99,7 @@ Example: [2026-09-10T20:15:30.123456Z]. *)
     ?id:string ->
     ?link:string ->
     name:string ->
-    ?updated:string ->
+    ?updated:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -108,11 +108,11 @@ end
 (** DLP context information for a finding. *)
 module Dlp_context : sig
   type t = {
-    created : string;
+    created : Ptime.t option;
         (** When the DLP context was created.
 
 Example: [2025-03-18T17:25:38.695977Z]. *)
-    deleted : string option;
+    deleted : Ptime.t option;
         (** When the DLP context was deleted.
 
 Example: [2025-03-18T17:25:38.695977Z]. *)
@@ -141,7 +141,7 @@ Example: [{}]. *)
         (** DLP Profile ID.
 
 Example: [ab20a60b-21f2-4b13-ac98-24dcee27ac0e]. *)
-    updated : string;
+    updated : Ptime.t option;
         (** When the DLP context was last updated.
 
 Example: [2025-03-18T17:25:38.695977Z]. *)
@@ -151,15 +151,15 @@ Example: [2025-03-18T17:25:38.695977Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
-    ?deleted:string ->
+    ?created:Ptime.t ->
+    ?deleted:Ptime.t ->
     entry_ids:string list ->
     ?id:string ->
     ?match_context_max_extent:int64 ->
     ?match_context_min_extent:int64 ->
     ?match_context_payload:Jsont.json ->
     profile_id:string ->
-    ?updated:string ->
+    ?updated:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -188,7 +188,7 @@ end
 (** Summary information about a remediation job. *)
 module Remediation_job_summary : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** When the remediation job was created.
 
 Example: [2025-03-18T18:30:15.123456Z]. *)
@@ -210,7 +210,7 @@ Example: [pending]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     stale:bool ->
     status:Remediation_job_status_enum.t ->
@@ -240,7 +240,7 @@ end
 (** The most recent webhook job for this webhook configuration. *)
 module Webhook_invocation_summary_latest_job : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** When the webhook job was created.
 
 Example: [2025-03-18T18:30:15.123456Z]. *)
@@ -262,7 +262,7 @@ Example: [pending]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     stale:bool ->
     status:Webhook_invocation_summary_latest_job_status.t ->
@@ -301,7 +301,7 @@ end
 (** A specific instance of a security finding. In the API interface, we refer to the 'finding' table in our DB as finding instances, optimized for the p99 use case. *)
 module Finding_instance : sig
   type t = {
-    affliction_date : string;
+    affliction_date : Ptime.t option;
         (** When this specific instance was identified.
 
 Example: [2025-03-18T17:25:38.700541Z]. *)
@@ -327,7 +327,7 @@ Example: [false]. *)
   (** JSON codec. *)
 
   val make :
-    affliction_date:string ->
+    ?affliction_date:Ptime.t ->
     asset:Asset.t ->
     ?dlp_contexts:Dlp_context.t list ->
     ?id:string ->
@@ -475,11 +475,11 @@ module Finding_instance_export_filter_request : sig
         (** Filter for archived status.
 
 Example: [false]. *)
-    max_affliction_date : string option;
+    max_affliction_date : Ptime.t option;
         (** Filter to view findings that occurred on or before the affliction date. Can be a date-time in ISO 8601 format or an epoch timestamp.
 
 Example: [2024-01-01T00:00:00Z]. *)
-    min_affliction_date : string option;
+    min_affliction_date : Ptime.t option;
         (** Filter to view findings that occurred on or after the affliction date. Can be a date-time in ISO 8601 format or an epoch timestamp.
 
 Example: [2023-01-01T00:00:00Z]. *)
@@ -495,8 +495,8 @@ Example: [sensitive data]. *)
 
   val make :
     ?archived:bool ->
-    ?max_affliction_date:string ->
-    ?min_affliction_date:string ->
+    ?max_affliction_date:Ptime.t ->
+    ?min_affliction_date:Ptime.t ->
     ?orders:Finding_instance_export_order_filter_request.t list ->
     ?search:string ->
     unit ->
@@ -605,8 +605,8 @@ val list :
   ?archived:bool ->
   ?cursor:string ->
   ?direction:List_direction.t ->
-  ?max_affliction_date:string ->
-  ?min_affliction_date:string ->
+  ?max_affliction_date:Ptime.t ->
+  ?min_affliction_date:Ptime.t ->
   ?order:List_order.t ->
   ?page:int ->
   ?per_page:int ->

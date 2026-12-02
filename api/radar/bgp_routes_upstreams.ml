@@ -4,9 +4,9 @@
 
 module Timeseries_result_meta = struct
   type t = {
-    data_time : string option;
+    data_time : Ptime.t option;
     effective_collector : string option;
-    query_time : string option;
+    query_time : Ptime.t option;
     stale : bool;
   }
 
@@ -14,13 +14,17 @@ module Timeseries_result_meta = struct
     Jsont.Object.map ~kind:"Timeseries_result_meta"
       (fun data_time effective_collector query_time stale ->
         { data_time; effective_collector; query_time; stale })
-    |> Jsont.Object.mem "dataTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.data_time)
+    |> Jsont.Object.mem "dataTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.data_time)
     |> Jsont.Object.mem "effectiveCollector" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.effective_collector)
-    |> Jsont.Object.mem "queryTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_time)
+    |> Jsont.Object.mem "queryTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query_time)
     |> Jsont.Object.mem "stale" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.stale)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -30,13 +34,13 @@ module Timeseries_result_meta = struct
 end
 
 module Timeseries_result_serie_0 = struct
-  type t = { timestamps : string list }
+  type t = { timestamps : Ptime.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Timeseries_result_serie_0" (fun timestamps ->
         { timestamps })
     |> Jsont.Object.mem "timestamps"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         (Cloudflare_runtime.lenient [] (Jsont.list Openapi_runtime.date_time))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -98,8 +102,10 @@ let timeseries ~asn ?ip_version ?date_start ?date_end ?limit ?format () =
          [
            Cloudflare_runtime.Query.opt "ipVersion"
              Timeseries_ip_version.to_string ip_version;
-           Cloudflare_runtime.Query.opt "dateStart" Stdlib.Fun.id date_start;
-           Cloudflare_runtime.Query.opt "dateEnd" Stdlib.Fun.id date_end;
+           Cloudflare_runtime.Query.opt "dateStart"
+             Openapi_runtime.date_time_to_string date_start;
+           Cloudflare_runtime.Query.opt "dateEnd"
+             Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "format" Timeseries_format.to_string
              format;

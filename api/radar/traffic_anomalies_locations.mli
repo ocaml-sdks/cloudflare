@@ -83,8 +83,8 @@ end
 val get :
   ?limit:int ->
   ?date_range:string ->
-  ?date_start:string ->
-  ?date_end:string ->
+  ?date_start:Ptime.t ->
+  ?date_end:Ptime.t ->
   ?status:Get_status.t ->
   ?format:Get_format.t ->
   unit ->

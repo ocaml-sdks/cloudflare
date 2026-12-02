@@ -70,7 +70,7 @@ module Submission : sig
     customer_status : Customer_status.t option;
     escalated_as : Optional_submission_disposition.t option;
         (** The disposition a message is submitted to have. *)
-    escalated_at : string option;
+    escalated_at : Ptime.t option;
         (** When the submission was escalated to the security team. *)
     escalated_by : string option;
         (** Email address of the user who escalated the submission. *)
@@ -84,7 +84,8 @@ module Submission : sig
     outcome : string option;  (** Processing outcome of the submission. *)
     outcome_disposition : Optional_submission_disposition.t option;
         (** The disposition a message is submitted to have. *)
-    requested_at : string;  (** When the submission was requested (UTC). *)
+    requested_at : Ptime.t option;
+        (** When the submission was requested (UTC). *)
     requested_by : string option;
         (** Email address of the user who requested the submission. *)
     requested_disposition : Optional_submission_disposition.t option;
@@ -106,7 +107,7 @@ module Submission : sig
   val make :
     ?customer_status:Customer_status.t ->
     ?escalated_as:Optional_submission_disposition.t ->
-    ?escalated_at:string ->
+    ?escalated_at:Ptime.t ->
     ?escalated_by:string ->
     ?escalated_submission_id:string ->
     ?original_disposition:Optional_submission_disposition.t ->
@@ -114,7 +115,7 @@ module Submission : sig
     ?original_postfix_id:string ->
     ?outcome:string ->
     ?outcome_disposition:Optional_submission_disposition.t ->
-    requested_at:string ->
+    ?requested_at:Ptime.t ->
     ?requested_by:string ->
     ?requested_disposition:Optional_submission_disposition.t ->
     ?requested_ts:string ->
@@ -328,8 +329,8 @@ end
 
 val list :
   account_id:string ->
-  ?start:string ->
-  ?end_:string ->
+  ?start:Ptime.t ->
+  ?end_:Ptime.t ->
   ?type_:List_type.t ->
   ?submission_id:string ->
   ?original_disposition:Submission_disposition.t ->

@@ -12,12 +12,12 @@
 module List_item : sig
   type t = {
     cf_api_id : string;
-    created_at : string;
+    created_at : Ptime.t option;
     created_by : string option;
     enabled : bool option;
     id : string;
     legacy : bool option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     modified_by : string option;
     name : string;
   }
@@ -27,12 +27,12 @@ module List_item : sig
 
   val make :
     cf_api_id:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?created_by:string ->
     ?enabled:bool ->
     id:string ->
     ?legacy:bool ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?modified_by:string ->
     name:string ->
     unit ->
@@ -66,12 +66,12 @@ end
 module Create_result : sig
   type t = {
     cf_api_id : string;
-    created_at : string;
+    created_at : Ptime.t option;
     created_by : string option;
     enabled : bool option;
     id : string;
     legacy : bool option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     modified_by : string option;
     name : string;
   }
@@ -81,12 +81,12 @@ module Create_result : sig
 
   val make :
     cf_api_id:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?created_by:string ->
     ?enabled:bool ->
     id:string ->
     ?legacy:bool ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?modified_by:string ->
     name:string ->
     unit ->

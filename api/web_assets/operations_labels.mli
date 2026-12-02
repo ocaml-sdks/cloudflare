@@ -118,12 +118,12 @@ end
 (** Type of the [labels] member of {!Operation_with_labels_only.t}. *)
 module Label : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string;
         (** The description of the label
 
 Example: [All endpoints that deal with logins]. *)
-    last_updated : string;
+    last_updated : Ptime.t option;
     metadata : Jsont.json;
         [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
     name : string;  (** The name of the label
@@ -139,9 +139,9 @@ Example: [login]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     description:string ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     metadata:Jsont.json ->
     name:string ->
     source:Label_source.t ->
@@ -164,7 +164,7 @@ Example: [www.example.com]. *)
         (** The HTTP method used to access the endpoint.
 
 Example: [GET]. *)
-    last_updated : string;
+    last_updated : Ptime.t option;
     operation_id : string;
     labels : Label.t list option;
   }
@@ -176,7 +176,7 @@ Example: [GET]. *)
     endpoint:string ->
     host:string ->
     method_:Method.t ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     operation_id:string ->
     ?labels:Label.t list ->
     unit ->

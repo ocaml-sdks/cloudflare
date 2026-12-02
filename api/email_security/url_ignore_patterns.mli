@@ -15,16 +15,16 @@ module Url_ignore_pattern : sig
         (** Optional note describing the reason for the ignore pattern.
 
 Example: [Trusted internal redirect service]. *)
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
         (** URL ignore pattern identifier.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 {b Deprecated.} *)
-    modified_at : string option;
+    modified_at : Ptime.t option;
     pattern : string;
         (** Regular expression identifying URLs to exempt from rewriting.
 
@@ -36,10 +36,10 @@ Example: [https://example\\.com/.*]. *)
 
   val make :
     ?comments:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     pattern:string ->
     unit ->
     t

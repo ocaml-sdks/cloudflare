@@ -100,7 +100,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Member : sig
   type t = {
-    create_time : string;
+    create_time : Ptime.t option;
     id : string;
         (** Organization Member ID
 
@@ -109,7 +109,7 @@ Example: [a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8]. *)
     policies : Member_policy.t list option;
         (** Direct policies of the membership. Present only for DSR members enrolled in Organization Roles. *)
     status : Member_status.t;
-    update_time : string;
+    update_time : Ptime.t option;
     user : Member_subject_user.t;
   }
 
@@ -117,12 +117,12 @@ Example: [a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8]. *)
   (** JSON codec. *)
 
   val make :
-    create_time:string ->
+    ?create_time:Ptime.t ->
     id:string ->
     meta:Jsont.json Cloudflare_runtime.String_map.t ->
     ?policies:Member_policy.t list ->
     status:Member_status.t ->
-    update_time:string ->
+    ?update_time:Ptime.t ->
     user:Member_subject_user.t ->
     unit ->
     t

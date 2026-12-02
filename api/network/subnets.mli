@@ -55,11 +55,11 @@ module Subnet : sig
         (** An optional description of the subnet.
 
 Example: [example comment]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Timestamp of when the resource was created.
 
 Example: [2021-01-25T18:22:34.317854Z]. *)
-    deleted_at : string option;
+    deleted_at : Ptime.t option;
         (** Timestamp of when the resource was deleted. If [null], the resource has not been deleted.
 
 Example: [2009-11-10T23:00:00Z]. *)
@@ -89,8 +89,8 @@ Example: [cloudflare_source]. *)
   val make :
     ?capacity:Subnet_capacity.t ->
     ?comment:string ->
-    ?created_at:string ->
-    ?deleted_at:string ->
+    ?created_at:Ptime.t ->
+    ?deleted_at:Ptime.t ->
     ?id:string ->
     ?is_default_network:bool ->
     ?name:string ->

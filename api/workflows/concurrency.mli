@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;  (** Stable identifier of the concurrency key. *)
     limit : int64;
         (** Maximum number of steps that may concurrently hold this key. *)
@@ -23,7 +23,7 @@ module List_item : sig
   (** JSON codec. *)
 
   val make :
-    created_on:string -> id:string -> limit:int64 -> name:string -> unit -> t
+    ?created_on:Ptime.t -> id:string -> limit:int64 -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -46,7 +46,7 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;  (** Stable identifier of the concurrency key. *)
     limit : int64;
         (** Maximum number of steps that may concurrently hold this key. *)
@@ -58,7 +58,7 @@ module Create_result : sig
   (** JSON codec. *)
 
   val make :
-    created_on:string -> id:string -> limit:int64 -> name:string -> unit -> t
+    ?created_on:Ptime.t -> id:string -> limit:int64 -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -76,7 +76,7 @@ end
 (** Response of {!val-get}. *)
 module Get_result : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;  (** Stable identifier of the concurrency key. *)
     limit : int64;
         (** Maximum number of steps that may concurrently hold this key. *)
@@ -90,7 +90,7 @@ module Get_result : sig
   (** JSON codec. *)
 
   val make :
-    created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
     limit:int64 ->
     name:string ->

@@ -19,7 +19,7 @@ Example: [258def64c72dae45f3e4c8516e2111f2]. *)
         (** Whether the LOA has been auto-generated for the prefix owner by Cloudflare.
 
 Example: [true]. *)
-    created : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     filename : string option;
         (** Name of LOA document. Max file size 10MB, and supported filetype is pdf.
 
@@ -36,7 +36,7 @@ Example: [444]. *)
         (** Whether the LOA has been verified by Cloudflare staff.
 
 Example: [true]. *)
-    verified_at : string option;
+    verified_at : Ptime.t option;
         (** Timestamp of the moment the LOA was marked as validated. *)
   }
 
@@ -46,12 +46,12 @@ Example: [true]. *)
   val make :
     ?account_id:string ->
     ?auto_generated:bool ->
-    ?created:string ->
+    ?created:Ptime.t ->
     ?filename:string ->
     ?id:string ->
     ?size_bytes:int ->
     ?verified:bool ->
-    ?verified_at:string ->
+    ?verified_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -68,7 +68,7 @@ Example: [258def64c72dae45f3e4c8516e2111f2]. *)
         (** Whether the LOA has been auto-generated for the prefix owner by Cloudflare.
 
 Example: [true]. *)
-    created : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     filename : string option;
         (** Name of LOA document. Max file size 10MB, and supported filetype is pdf.
 
@@ -85,7 +85,7 @@ Example: [444]. *)
         (** Whether the LOA has been verified by Cloudflare staff.
 
 Example: [true]. *)
-    verified_at : string option;
+    verified_at : Ptime.t option;
         (** Timestamp of the moment the LOA was marked as validated. *)
   }
 
@@ -95,12 +95,12 @@ Example: [true]. *)
   val make :
     ?account_id:string ->
     ?auto_generated:bool ->
-    ?created:string ->
+    ?created:Ptime.t ->
     ?filename:string ->
     ?id:string ->
     ?size_bytes:int ->
     ?verified:bool ->
-    ?verified_at:string ->
+    ?verified_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

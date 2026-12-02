@@ -30,12 +30,12 @@ module Tenant_structure : sig
   type t = {
     application : Tenant_structure_application.t;
         (** Platform this structure models. Immutable after creation; determines valid node kinds and identifier formats. *)
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;  (** Server-assigned UUID *)
     import_path : string option;
         (** Optional unique Rego mount path in the form tenant.<application>.<name>. The application segment must match application; omitted when unmounted. *)
     name : string;  (** Human-readable name; unique per account *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -43,11 +43,11 @@ module Tenant_structure : sig
 
   val make :
     application:Tenant_structure_application.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
     ?import_path:string ->
     name:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

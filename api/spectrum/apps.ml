@@ -280,9 +280,9 @@ end
 
 module App_config = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t;
     argo_smart_routing : bool option;
     dns : Dns.t;
     edge_alpn_protocols : string list option;
@@ -345,13 +345,11 @@ module App_config = struct
           traffic_type;
           virtual_network_id;
         })
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+    |> Jsont.Object.mem "created_on" Openapi_runtime.date_time
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+    |> Jsont.Object.mem "modified_on" Openapi_runtime.date_time
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "argo_smart_routing" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -431,9 +429,9 @@ end
 
 module Paygo_app_config = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t;
     dns : Dns.t;
     origin_direct : string list option;
     origin_worker_id : string option;
@@ -469,13 +467,11 @@ module Paygo_app_config = struct
           protocol;
           traffic_type;
         })
-    |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+    |> Jsont.Object.mem "created_on" Openapi_runtime.date_time
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+    |> Jsont.Object.mem "modified_on" Openapi_runtime.date_time
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "dns" Dns.jsont ~enc:(fun (r : t) -> r.dns)
     |> Jsont.Object.mem "origin_direct"

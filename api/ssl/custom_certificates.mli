@@ -95,7 +95,7 @@ end
 (** Type of the [keyless_server] member of {!Custom_certificate.t}. *)
 module Keyless_certificate : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
         (** When the Keyless SSL was created.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -110,7 +110,7 @@ Example: [example.com]. *)
         (** Keyless certificate identifier tag.
 
 Example: [4d2844d2ce78891c34d0b6c0535a291e]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** When the Keyless SSL was last modified.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -138,11 +138,11 @@ Example: [active]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?enabled:bool ->
     host:string ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     ?permissions:string list ->
     port:float ->
@@ -184,7 +184,7 @@ Example: [ubiquitous]. *)
         (** The identifier for the Custom CSR that was used.
 
 Example: [7b163417-1d2b-4c84-a38a-2fb7a0cd7752]. *)
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** When the certificate from the authority expires.
 
 Example: [2016-01-01T05:20:00Z]. *)
@@ -200,7 +200,7 @@ Example: [2458ce5a-0c35-4c7f-82c7-8e9487d3ff60]. *)
 
 Example: [GlobalSign]. *)
     keyless_server : Keyless_certificate.t option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** When the certificate was last modified.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -226,7 +226,7 @@ Example: [SHA256WithRSA]. *)
         (** Status of the zone's custom SSL.
 
 Example: [active]. *)
-    uploaded_on : string option;
+    uploaded_on : Ptime.t option;
         (** When the certificate was uploaded to Cloudflare.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -242,18 +242,18 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   val make :
     ?bundle_method:Bundle_method.t ->
     ?custom_csr_id:string ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?geo_restrictions:Geo_restrictions.t ->
     ?hosts:string list ->
     ?id:string ->
     ?issuer:string ->
     ?keyless_server:Keyless_certificate.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?policy_restrictions:string ->
     ?priority:float ->
     ?signature:string ->
     ?status:Status.t ->
-    ?uploaded_on:string ->
+    ?uploaded_on:Ptime.t ->
     zone_id:string ->
     unit ->
     t

@@ -1375,9 +1375,9 @@ end
 module Page_rule = struct
   type t = {
     actions : Actions_item.t list;
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     priority : int;
     status : Status.t;
     targets : Target.t list;
@@ -1392,12 +1392,14 @@ module Page_rule = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.actions)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "priority" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.priority)
@@ -1408,8 +1410,7 @@ module Page_rule = struct
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~actions ?(created_on = "") ~id ?(modified_on = "") ~priority ~status
-      ~targets () =
+  let make ~actions ?created_on ~id ?modified_on ~priority ~status ~targets () =
     { actions; created_on; id; modified_on; priority; status; targets }
 end
 

@@ -12,13 +12,13 @@
 module Settings_result : sig
   type t = {
     enabled : bool;  (** Example: [true]. *)
-    updated_at : string option;  (** Example: [2026-01-01T00:00:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2026-01-01T00:00:00Z]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : enabled:bool -> ?updated_at:string -> unit -> t
+  val make : enabled:bool -> ?updated_at:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

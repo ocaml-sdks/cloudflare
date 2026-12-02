@@ -508,9 +508,9 @@ end
 module Registration = struct
   type t = {
     auto_renew : bool;
-    created_at : string;
+    created_at : Ptime.t option;
     domain_name : string;
-    expires_at : string option;
+    expires_at : Ptime.t option;
     locked : bool;
     privacy_mode : Registration_privacy_mode.t;
     status : Registration_status.t;
@@ -540,13 +540,16 @@ module Registration = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.auto_renew)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "domain_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.domain_name)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "locked" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.locked)
     |> Jsont.Object.mem "privacy_mode" Registration_privacy_mode.jsont
@@ -555,7 +558,7 @@ module Registration = struct
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~auto_renew ~created_at ~domain_name ?expires_at ~locked
+  let make ~auto_renew ?created_at ~domain_name ?expires_at ~locked
       ~privacy_mode ~status () =
     {
       auto_renew;
@@ -861,11 +864,11 @@ module Workflow_status = struct
   type t = {
     completed : bool;
     context : Jsont.json option;
-    created_at : string;
+    created_at : Ptime.t option;
     error : Workflow_error.t option;
     links : Workflow_links.t;
     state : Workflow_status_state.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -879,7 +882,8 @@ module Workflow_status = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.context)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "error" (Jsont.option Workflow_error.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -889,11 +893,12 @@ module Workflow_status = struct
     |> Jsont.Object.mem "state" Workflow_status_state.jsont ~enc:(fun (r : t) ->
         r.state)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~completed ?context ~created_at ?error ~links ~state ~updated_at () =
+  let make ~completed ?context ?created_at ?error ~links ~state ?updated_at () =
     { completed; context; created_at; error; links; state; updated_at }
 end
 

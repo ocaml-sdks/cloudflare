@@ -68,7 +68,7 @@ module Mitigation_list_item = struct
     entity_id : string;
     entity_type : Mitigated_entity_type.t;
     id : string;
-    scheduled_removal_date : string option;
+    scheduled_removal_date : Ptime.t option;
     status : Mitigation_status.t;
     type_ : string;
   }
@@ -102,7 +102,8 @@ module Mitigation_list_item = struct
          ~enc:(fun (r : t) -> r.entity_type)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "scheduled_removal_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "scheduled_removal_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_removal_date)
     |> Jsont.Object.mem "status" Mitigation_status.jsont ~enc:(fun (r : t) ->

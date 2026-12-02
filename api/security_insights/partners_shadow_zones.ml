@@ -22,7 +22,7 @@ end
 
 module Shadow_zone = struct
   type t = {
-    discovered_at : string;
+    discovered_at : Ptime.t option;
     domain : string;
     shadow_host_count : int64;
   }
@@ -32,7 +32,8 @@ module Shadow_zone = struct
       (fun discovered_at domain shadow_host_count ->
         { discovered_at; domain; shadow_host_count })
     |> Jsont.Object.mem "discovered_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.discovered_at)
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
@@ -41,7 +42,7 @@ module Shadow_zone = struct
          ~enc:(fun (r : t) -> r.shadow_host_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~discovered_at ~domain ~shadow_host_count () =
+  let make ?discovered_at ~domain ~shadow_host_count () =
     { discovered_at; domain; shadow_host_count }
 end
 

@@ -65,7 +65,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Target : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** Date and time at which the target was created
 
 Example: [2019-08-24T14:15:22Z]. *)
@@ -79,7 +79,7 @@ Example: [infra-access-target]. *)
 Example: [0191dce4-9ab4-7fce-b660-8e5dec5172da]. *)
     ip : Ip_info.t;
         (** The IPv4/IPv6 address that identifies where to reach a target *)
-    modified_at : string;
+    modified_at : Ptime.t option;
         (** Date and time at which the target was modified
 
 Example: [2019-08-24T14:15:22Z]. *)
@@ -91,11 +91,11 @@ Example: [2019-08-24T14:15:22Z]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     hostname:string ->
     id:string ->
     ip:Ip_info.t ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?tags:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
@@ -249,10 +249,10 @@ val list :
   ?virtual_network_id:string ->
   ?ip_v4:string ->
   ?ip_v6:string ->
-  ?created_before:string ->
-  ?created_after:string ->
-  ?modified_before:string ->
-  ?modified_after:string ->
+  ?created_before:Ptime.t ->
+  ?created_after:Ptime.t ->
+  ?modified_before:Ptime.t ->
+  ?modified_after:Ptime.t ->
   ?ips:string list ->
   ?target_ids:string list ->
   ?ip_like:string ->

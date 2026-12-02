@@ -30,14 +30,14 @@ module Cost_and_usage_data = struct
     billing_account_id : string option;
     billing_account_name : string option;
     billing_currency : string option;
-    billing_period_end : string option;
-    billing_period_start : string option;
+    billing_period_end : Ptime.t option;
+    billing_period_start : Ptime.t option;
     charge_category : string;
     charge_class : string option;
     charge_description : string;
     charge_frequency : string;
-    charge_period_end : string;
-    charge_period_start : string;
+    charge_period_end : Ptime.t option;
+    charge_period_start : Ptime.t option;
     consumed_quantity : float option;
     consumed_unit : string;
     contracted_cost : float option;
@@ -155,10 +155,12 @@ module Cost_and_usage_data = struct
     |> Jsont.Object.mem "BillingCurrency" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.billing_currency)
-    |> Jsont.Object.mem "BillingPeriodEnd" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "BillingPeriodEnd"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.billing_period_end)
-    |> Jsont.Object.mem "BillingPeriodStart" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "BillingPeriodStart"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.billing_period_start)
     |> Jsont.Object.mem "ChargeCategory"
@@ -174,10 +176,12 @@ module Cost_and_usage_data = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.charge_frequency)
     |> Jsont.Object.mem "ChargePeriodEnd"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.charge_period_end)
     |> Jsont.Object.mem "ChargePeriodStart"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.charge_period_start)
     |> Jsont.Object.mem "ConsumedQuantity" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -258,7 +262,7 @@ module Cost_and_usage_data = struct
   let make ?billed_cost ?billing_account_id ?billing_account_name
       ?billing_currency ?billing_period_end ?billing_period_start
       ~charge_category ?charge_class ~charge_description ~charge_frequency
-      ~charge_period_end ~charge_period_start ?consumed_quantity ~consumed_unit
+      ?charge_period_end ?charge_period_start ?consumed_quantity ~consumed_unit
       ?contracted_cost ?contracted_unit_price ?effective_cost
       ~host_provider_name ~invoice_issuer_name ?list_cost ?list_unit_price
       ?pricing_quantity ?pricing_unit ?region_id ?region_name
@@ -317,8 +321,9 @@ let get ~organization_id ?from ?to_ () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "from" Stdlib.Fun.id from;
-           Cloudflare_runtime.Query.opt "to" Stdlib.Fun.id to_;
+           Cloudflare_runtime.Query.opt "from" Openapi_runtime.date_to_string
+             from;
+           Cloudflare_runtime.Query.opt "to" Openapi_runtime.date_to_string to_;
          ])
     ~response:
       (Cloudflare_runtime.Json

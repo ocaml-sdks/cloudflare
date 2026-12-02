@@ -4,21 +4,23 @@
 
 module Passive_dns_by_ip_reverse_records_item = struct
   type t = {
-    first_seen : string option;
+    first_seen : Ptime.date option;
     hostname : string option;
-    last_seen : string option;
+    last_seen : Ptime.date option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Passive_dns_by_ip_reverse_records_item"
       (fun first_seen hostname last_seen -> { first_seen; hostname; last_seen })
-    |> Jsont.Object.mem "first_seen" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "first_seen"
+         (Cloudflare_runtime.optional Openapi_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_seen)
     |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "last_seen" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_seen"
+         (Cloudflare_runtime.optional Openapi_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -60,15 +62,16 @@ module Passive_dns_by_ip = struct
 end
 
 module Start_end_params = struct
-  type t = { end_ : string option; start : string option }
+  type t = { end_ : Ptime.date option; start : Ptime.date option }
 
   let jsont =
     Jsont.Object.map ~kind:"Start_end_params" (fun end_ start ->
         { end_; start })
-    |> Jsont.Object.mem "end" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "end" (Cloudflare_runtime.optional Openapi_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_)
-    |> Jsont.Object.mem "start" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "start"
+         (Cloudflare_runtime.optional Openapi_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

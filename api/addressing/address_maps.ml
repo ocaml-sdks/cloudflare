@@ -6,12 +6,12 @@ module Address_maps = struct
   type t = {
     can_delete : bool option;
     can_modify_ips : bool option;
-    created_at : string option;
+    created_at : Ptime.t option;
     default_sni : string option;
     description : string option;
     enabled : bool option;
     id : string option;
-    modified_at : string option;
+    modified_at : Ptime.t option;
   }
 
   let jsont =
@@ -42,7 +42,8 @@ module Address_maps = struct
     |> Jsont.Object.mem "can_modify_ips" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.can_modify_ips)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "default_sni" (Jsont.option Jsont.string)
@@ -57,7 +58,8 @@ module Address_maps = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -142,12 +144,13 @@ module Create_body = struct
 end
 
 module Address_maps_ip = struct
-  type t = { created_at : string option; ip : string option }
+  type t = { created_at : Ptime.t option; ip : string option }
 
   let jsont =
     Jsont.Object.map ~kind:"Address_maps_ip" (fun created_at ip ->
         { created_at; ip })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "ip" (Jsont.option Jsont.string)
@@ -161,7 +164,7 @@ end
 module Address_maps_membership = struct
   type t = {
     can_delete : bool option;
-    created_at : string option;
+    created_at : Ptime.t option;
     identifier : string option;
     kind : Kind.t option;
   }
@@ -173,7 +176,8 @@ module Address_maps_membership = struct
     |> Jsont.Object.mem "can_delete" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.can_delete)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "identifier" (Jsont.option Jsont.string)
@@ -192,12 +196,12 @@ module Create_result = struct
   type t = {
     can_delete : bool option;
     can_modify_ips : bool option;
-    created_at : string option;
+    created_at : Ptime.t option;
     default_sni : string option;
     description : string option;
     enabled : bool option;
     id : string option;
-    modified_at : string option;
+    modified_at : Ptime.t option;
     ips : Address_maps_ip.t list option;
     memberships : Address_maps_membership.t list option;
   }
@@ -234,7 +238,8 @@ module Create_result = struct
     |> Jsont.Object.mem "can_modify_ips" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.can_modify_ips)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "default_sni" (Jsont.option Jsont.string)
@@ -249,7 +254,8 @@ module Create_result = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "ips"

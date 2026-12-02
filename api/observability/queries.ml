@@ -807,13 +807,13 @@ end
 module Query = struct
   type t = {
     adhoc : bool;
-    created : string;
+    created : Ptime.t option;
     created_by : string;
     description : string option;
     id : string;
     name : string;
     parameters : Query_parameters.t;
-    updated : string;
+    updated : Ptime.t option;
     updated_by : string;
   }
 
@@ -843,8 +843,10 @@ module Query = struct
         })
     |> Jsont.Object.mem "adhoc" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.adhoc)
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "createdBy" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.created_by)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -855,14 +857,16 @@ module Query = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "parameters" Query_parameters.jsont ~enc:(fun (r : t) ->
         r.parameters)
-    |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.mem "updatedBy" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~adhoc ~created ~created_by ?description ~id ~name ~parameters
-      ~updated ~updated_by () =
+  let make ~adhoc ?created ~created_by ?description ~id ~name ~parameters
+      ?updated ~updated_by () =
     {
       adhoc;
       created;

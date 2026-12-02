@@ -31,7 +31,7 @@ end
 (** Response of {!val-disable_zone}. *)
 module Settings : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** The date and time the settings have been created.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -43,7 +43,7 @@ Example: [true]. *)
         (** Email Routing settings identifier.
 
 Example: [75610dab9e69410a82cf7e400a09ecec]. *)
-    modified : string option;
+    modified : Ptime.t option;
         (** The date and time the settings have been modified.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -74,10 +74,10 @@ Example: [75610dab9e69410a82cf7e400a09ecec].
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?enabled:bool ->
     ?id:string ->
-    ?modified:string ->
+    ?modified:Ptime.t ->
     name:string ->
     ?skip_wizard:bool ->
     ?status:Email_setting_status.t ->

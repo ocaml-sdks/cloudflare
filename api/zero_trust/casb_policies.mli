@@ -86,7 +86,7 @@ module Policy_response : sig
         (** When true, the policy applies to all integrations for the account. When false, it applies only to the specified integration_ids.
 
 Example: [false]. *)
-    created_at : string;
+    created_at : Ptime.t option;
         (** Timestamp when the policy was created.
 
 Example: [2025-03-18T17:25:38.700541Z]. *)
@@ -94,7 +94,7 @@ Example: [2025-03-18T17:25:38.700541Z]. *)
         (** User-set description of what this policy does. Limited to 1000 characters.
 
 Example: [Automatically remove public access from files when detected]. *)
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
         (** Timestamp when the policy was disabled. Omitted from the response when the policy is enabled.
 
 Example: [2025-03-18T17:25:38.700541Z]. *)
@@ -118,11 +118,11 @@ Example: [497f6eca-6276-4993-bfeb-53cbbbba6f08]. *)
         [@ocaml.doc
           "The integrations this policy applies to.\n\n\
            Example: [[\"497f6eca-6276-4993-bfeb-53cbbbba6f08\"]]."]
-    last_triggered_at : string option;
+    last_triggered_at : Ptime.t option;
         (** Timestamp of the most recent successful policy invocation. Omitted from the response when the policy has never been successfully triggered. Only populated on GET responses; absent on responses from create/update endpoints.
 
 Example: [2025-03-18T17:25:38.700541Z]. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** Timestamp when the policy was last updated.
 
 Example: [2025-03-18T17:25:38.700541Z]. *)
@@ -134,16 +134,16 @@ Example: [2025-03-18T17:25:38.700541Z]. *)
   val make :
     actions:Policy_actions_response.t ->
     applies_to_all_integrations:bool ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     description:string ->
-    ?disabled_at:string ->
+    ?disabled_at:Ptime.t ->
     display_name:string ->
     enabled:bool ->
     finding_type_id:string ->
     ?id:string ->
     integration_ids:string list ->
-    ?last_triggered_at:string ->
-    ?updated_at:string ->
+    ?last_triggered_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

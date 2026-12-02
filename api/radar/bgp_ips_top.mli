@@ -26,7 +26,7 @@ end
 (** Response of {!val-ases}. *)
 module Ases_result : sig
   type t = {
-    anchor_ts : string;  (** Example: [2026-04-18T16:00:00Z]. *)
+    anchor_ts : Ptime.t option;  (** Example: [2026-04-18T16:00:00Z]. *)
     asns : Ases_result_asns_item.t list;
     country : string option;  (** Example: [US]. *)
     metric : string;  (** Example: [v4_24s]. *)
@@ -36,7 +36,7 @@ module Ases_result : sig
   (** JSON codec. *)
 
   val make :
-    anchor_ts:string ->
+    ?anchor_ts:Ptime.t ->
     asns:Ases_result_asns_item.t list ->
     ?country:string ->
     metric:string ->
@@ -84,7 +84,7 @@ end
     Each function describes a request; run it with a transport. *)
 
 val ases :
-  ?date:string ->
+  ?date:Ptime.t ->
   ?limit:int ->
   ?metric:Ases_metric.t ->
   ?country:string ->

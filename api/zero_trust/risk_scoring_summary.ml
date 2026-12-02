@@ -29,7 +29,7 @@ module User_risk_info = struct
   type t = {
     email : string;
     event_count : int;
-    last_event : string;
+    last_event : Ptime.t option;
     max_risk_level : Max_risk_level.t;
     name : string;
     user_id : string;
@@ -44,7 +44,8 @@ module User_risk_info = struct
     |> Jsont.Object.mem "event_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.event_count)
     |> Jsont.Object.mem "last_event"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_event)
     |> Jsont.Object.mem "max_risk_level" Max_risk_level.jsont
          ~enc:(fun (r : t) -> r.max_risk_level)
@@ -54,7 +55,7 @@ module User_risk_info = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~email ~event_count ~last_event ~max_risk_level ~name ~user_id () =
+  let make ~email ~event_count ?last_event ~max_risk_level ~name ~user_id () =
     { email; event_count; last_event; max_risk_level; name; user_id }
 end
 

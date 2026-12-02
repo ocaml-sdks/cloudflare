@@ -145,9 +145,9 @@ end
 
 module Label = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string;
-    last_updated : string;
+    last_updated : Ptime.t option;
     metadata : Jsont.json;
     name : string;
     source : Label_source.t;
@@ -158,13 +158,15 @@ module Label = struct
       (fun created_at description last_updated metadata name source ->
         { created_at; description; last_updated; metadata; name; source })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -173,7 +175,7 @@ module Label = struct
         r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~description ~last_updated ~metadata ~name ~source () =
+  let make ?created_at ~description ?last_updated ~metadata ~name ~source () =
     { created_at; description; last_updated; metadata; name; source }
 end
 
@@ -182,7 +184,7 @@ module Operation_with_labels_only = struct
     endpoint : string;
     host : string;
     method_ : Method.t;
-    last_updated : string;
+    last_updated : Ptime.t option;
     operation_id : string;
     labels : Label.t list option;
   }
@@ -197,7 +199,8 @@ module Operation_with_labels_only = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.mem "method" Method.jsont ~enc:(fun (r : t) -> r.method_)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "operation_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -208,7 +211,7 @@ module Operation_with_labels_only = struct
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~endpoint ~host ~method_ ~last_updated ~operation_id ?labels () =
+  let make ~endpoint ~host ~method_ ?last_updated ~operation_id ?labels () =
     { endpoint; host; method_; last_updated; operation_id; labels }
 end
 

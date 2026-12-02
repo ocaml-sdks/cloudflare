@@ -104,13 +104,14 @@ end
 (** An item of the response of {!val-list}. *)
 module Event_subscription : sig
   type t = {
-    created_at : string;  (** When the subscription was created *)
+    created_at : Ptime.t option;  (** When the subscription was created *)
     destination : Event_destination.t;
         (** Destination configuration for the subscription *)
     enabled : bool;  (** Whether the subscription is active *)
     events : string list;  (** List of event types this subscription handles *)
     id : string;  (** Unique identifier for the subscription *)
-    modified_at : string;  (** When the subscription was last modified *)
+    modified_at : Ptime.t option;
+        (** When the subscription was last modified *)
     name : string;  (** Name of the subscription *)
     source : Event_source.t;  (** Source configuration for the subscription *)
   }
@@ -119,12 +120,12 @@ module Event_subscription : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     destination:Event_destination.t ->
     enabled:bool ->
     events:string list ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     source:Event_source.t ->
     unit ->

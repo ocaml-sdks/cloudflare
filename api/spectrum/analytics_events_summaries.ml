@@ -114,9 +114,9 @@ module Query = struct
     filters : string option;
     limit : float option;
     metrics : Metrics_item.t list option;
-    since : string option;
+    since : Ptime.t option;
     sort : string list option;
-    until : string option;
+    until : Ptime.t option;
   }
 
   let jsont =
@@ -137,14 +137,16 @@ module Query = struct
          (Jsont.option (Jsont.list Metrics_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metrics)
-    |> Jsont.Object.mem "since" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "since"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.since)
     |> Jsont.Object.mem "sort"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sort)
-    |> Jsont.Object.mem "until" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "until"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -161,7 +163,7 @@ module Get_result = struct
     min : float Cloudflare_runtime.String_map.t;
     query : Query.t;
     rows : float;
-    time_intervals : string list list option;
+    time_intervals : Ptime.t list list option;
     totals : float Cloudflare_runtime.String_map.t;
   }
 
@@ -189,7 +191,7 @@ module Get_result = struct
     |> Jsont.Object.mem "rows" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.rows)
     |> Jsont.Object.mem "time_intervals"
-         (Jsont.option (Jsont.list (Jsont.list Jsont.string)))
+         (Jsont.option (Jsont.list (Jsont.list Openapi_runtime.date_time)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_intervals)
     |> Jsont.Object.mem "totals"
@@ -218,11 +220,13 @@ let get ~zone_id ?dimensions ?sort ?until ?metrics ?filters ?since () =
            Cloudflare_runtime.Query.opt_list "dimensions"
              Dimensions_item.to_string dimensions;
            Cloudflare_runtime.Query.opt_list "sort" Stdlib.Fun.id sort;
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.opt_list "metrics" Metrics_item.to_string
              metrics;
            Cloudflare_runtime.Query.opt "filters" Stdlib.Fun.id filters;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
          ])
     ~response:
       (Cloudflare_runtime.Json

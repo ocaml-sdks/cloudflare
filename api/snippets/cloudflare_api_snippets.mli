@@ -11,11 +11,11 @@
 (** Define a snippet. *)
 module Snippet : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
         (** Indicates when the snippet was created.
 
 Example: [2000-01-01T00:00:00Z]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Indicates when the snippet was last modified.
 
 Example: [2000-01-01T00:00:00Z]. *)
@@ -28,7 +28,11 @@ Example: [my_snippet]. *)
   (** JSON codec. *)
 
   val make :
-    created_on:string -> ?modified_on:string -> snippet_name:string -> unit -> t
+    ?created_on:Ptime.t ->
+    ?modified_on:Ptime.t ->
+    snippet_name:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

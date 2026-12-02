@@ -47,11 +47,11 @@ end
 
 module Sso_connector = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     email_domain : string option;
     enabled : bool option;
     id : string option;
-    updated_on : string option;
+    updated_on : Ptime.t option;
     use_fedramp_language : bool option;
     verification : Sso_connector_verification_info.t option;
   }
@@ -76,7 +76,8 @@ module Sso_connector = struct
           use_fedramp_language;
           verification;
         })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "email_domain" (Jsont.option Jsont.string)
@@ -88,7 +89,8 @@ module Sso_connector = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_on)
     |> Jsont.Object.mem "use_fedramp_language" (Jsont.option Jsont.bool)

@@ -454,20 +454,24 @@ end
 
 module Stage = struct
   type t = {
-    ended_on : string option;
+    ended_on : Ptime.t option;
     name : Stage_name.t;
-    started_on : string option;
+    started_on : Ptime.t option;
     status : Stage_status.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Stage" (fun ended_on name started_on status ->
         { ended_on; name; started_on; status })
-    |> Jsont.Object.mem "ended_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ended_on)
+    |> Jsont.Object.mem "ended_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ended_on)
     |> Jsont.Object.mem "name" Stage_name.jsont ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "started_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.started_on)
+    |> Jsont.Object.mem "started_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.started_on)
     |> Jsont.Object.mem "status" Stage_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -529,14 +533,14 @@ module Project_canonical_deployment = struct
   type t = {
     aliases : string list option;
     build_config : Build_config.t;
-    created_on : string;
+    created_on : Ptime.t option;
     deployment_trigger : Project_canonical_deployment_deployment_trigger.t;
     env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
     environment : Project_canonical_deployment_environment.t;
     id : string;
     is_skipped : bool;
     latest_stage : Stage.t;
-    modified_on : string;
+    modified_on : Ptime.t option;
     project_id : string;
     project_name : string;
     short_id : string;
@@ -596,7 +600,8 @@ module Project_canonical_deployment = struct
     |> Jsont.Object.mem "build_config" Build_config.jsont ~enc:(fun (r : t) ->
         r.build_config)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "deployment_trigger"
          Project_canonical_deployment_deployment_trigger.jsont
@@ -617,7 +622,8 @@ module Project_canonical_deployment = struct
     |> Jsont.Object.mem "latest_stage" Stage.jsont ~enc:(fun (r : t) ->
         r.latest_stage)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "project_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -643,10 +649,10 @@ module Project_canonical_deployment = struct
          ~enc:(fun (r : t) -> r.uses_functions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?aliases ~build_config ?(created_on = "") ~deployment_trigger
-      ?env_vars ~environment ?(id = "") ?(is_skipped = false) ~latest_stage
-      ?(modified_on = "") ?(project_id = "") ~project_name ?(short_id = "")
-      ?skip_reason ~source ?(stages = []) ?(url = "") ?uses_functions () =
+  let make ?aliases ~build_config ?created_on ~deployment_trigger ?env_vars
+      ~environment ?(id = "") ?(is_skipped = false) ~latest_stage ?modified_on
+      ?(project_id = "") ~project_name ?(short_id = "") ?skip_reason ~source
+      ?(stages = []) ?(url = "") ?uses_functions () =
     {
       aliases;
       build_config;
@@ -1149,14 +1155,14 @@ module Project_latest_deployment = struct
   type t = {
     aliases : string list option;
     build_config : Build_config.t;
-    created_on : string;
+    created_on : Ptime.t option;
     deployment_trigger : Project_canonical_deployment_deployment_trigger.t;
     env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
     environment : Project_canonical_deployment_environment.t;
     id : string;
     is_skipped : bool;
     latest_stage : Stage.t;
-    modified_on : string;
+    modified_on : Ptime.t option;
     project_id : string;
     project_name : string;
     short_id : string;
@@ -1216,7 +1222,8 @@ module Project_latest_deployment = struct
     |> Jsont.Object.mem "build_config" Build_config.jsont ~enc:(fun (r : t) ->
         r.build_config)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "deployment_trigger"
          Project_canonical_deployment_deployment_trigger.jsont
@@ -1237,7 +1244,8 @@ module Project_latest_deployment = struct
     |> Jsont.Object.mem "latest_stage" Stage.jsont ~enc:(fun (r : t) ->
         r.latest_stage)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "project_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -1263,10 +1271,10 @@ module Project_latest_deployment = struct
          ~enc:(fun (r : t) -> r.uses_functions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?aliases ~build_config ?(created_on = "") ~deployment_trigger
-      ?env_vars ~environment ?(id = "") ?(is_skipped = false) ~latest_stage
-      ?(modified_on = "") ?(project_id = "") ~project_name ?(short_id = "")
-      ?skip_reason ~source ?(stages = []) ?(url = "") ?uses_functions () =
+  let make ?aliases ~build_config ?created_on ~deployment_trigger ?env_vars
+      ~environment ?(id = "") ?(is_skipped = false) ~latest_stage ?modified_on
+      ?(project_id = "") ~project_name ?(short_id = "") ?skip_reason ~source
+      ?(stages = []) ?(url = "") ?uses_functions () =
     {
       aliases;
       build_config;
@@ -1294,7 +1302,7 @@ module Project = struct
     build_config : Build_config.t option;
     build_image_auto_upgrade : Project_build_image_auto_upgrade.t option;
     canonical_deployment : Project_canonical_deployment.t;
-    created_on : string;
+    created_on : Ptime.t option;
     deployment_configs : Project_deployment_configs.t;
     domains : string list option;
     framework : string;
@@ -1361,7 +1369,8 @@ module Project = struct
          Project_canonical_deployment.jsont ~enc:(fun (r : t) ->
            r.canonical_deployment)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "deployment_configs" Project_deployment_configs.jsont
          ~enc:(fun (r : t) -> r.deployment_configs)
@@ -1400,7 +1409,7 @@ module Project = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?build_config ?build_image_auto_upgrade ~canonical_deployment
-      ?(created_on = "") ~deployment_configs ?domains ?(framework = "")
+      ?created_on ~deployment_configs ?domains ?(framework = "")
       ?(framework_version = "") ?(id = "") ~latest_deployment ~name
       ?(preview_script_name = "") ~production_branch
       ?(production_script_name = "") ?source ?subdomain ?uses_functions () =

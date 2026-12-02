@@ -152,7 +152,7 @@ end
 (** Type of the [action_log] member of {!Message_details.t}. *)
 module Action_log_entry : sig
   type t = {
-    completed_at : string;  (** Timestamp when action completed. *)
+    completed_at : Ptime.t option;  (** Timestamp when action completed. *)
     completed_timestamp : string option;
         (** Deprecated, use [completed_at] instead. End of life: November 1, 2026.
 
@@ -167,7 +167,7 @@ module Action_log_entry : sig
   (** JSON codec. *)
 
   val make :
-    ?completed_at:string ->
+    ?completed_at:Ptime.t ->
     ?completed_timestamp:string ->
     operation:Action_log_entry_operation.t ->
     ?properties:Action_log_entry_properties.t ->
@@ -451,8 +451,8 @@ Example: [4Njp3P0STMz2c02Q]. *)
     properties : Message_details_properties.t;
         (** Message processing properties. *)
     replyto : string option;
-    scanned_at : string option;  (** When the message was scanned (UTC). *)
-    sent_at : string option;  (** When the message was sent (UTC). *)
+    scanned_at : Ptime.t option;  (** When the message was scanned (UTC). *)
+    sent_at : Ptime.t option;  (** When the message was sent (UTC). *)
     sent_date : string option;
     smtp_helo_server_ip : string option;
     smtp_previous_hop_ip : string option;
@@ -496,8 +496,8 @@ Example: [4Njp3P0STMz2c02Q]. *)
     ?postfix_id_outbound:string ->
     properties:Message_details_properties.t ->
     ?replyto:string ->
-    ?scanned_at:string ->
-    ?sent_at:string ->
+    ?scanned_at:Ptime.t ->
+    ?sent_at:Ptime.t ->
     ?sent_date:string ->
     ?smtp_helo_server_ip:string ->
     ?smtp_previous_hop_ip:string ->
@@ -540,13 +540,13 @@ module Bulk_action_message_detail : sig
     action_params : Bulk_message_action_params.t;
     action_type : Bulk_action_message_detail_action_type.t;
     alert_id : string option;
-    created_at : string;
+    created_at : Ptime.t option;
     email_message_id : string option;
     message : Message_details.t option;
     message_id : string;
     postfix_id : string;
-    processed_at : string option;
-    retry_after : string option;  (** When to retry the action if it failed. *)
+    processed_at : Ptime.t option;
+    retry_after : Ptime.t option;  (** When to retry the action if it failed. *)
     retry_count : int;
     status : Bulk_action_message_status.t;
         (** Status of a message within a bulk action job. *)
@@ -560,13 +560,13 @@ module Bulk_action_message_detail : sig
     action_params:Bulk_message_action_params.t ->
     action_type:Bulk_action_message_detail_action_type.t ->
     ?alert_id:string ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?email_message_id:string ->
     ?message:Message_details.t ->
     message_id:string ->
     postfix_id:string ->
-    ?processed_at:string ->
-    ?retry_after:string ->
+    ?processed_at:Ptime.t ->
+    ?retry_after:Ptime.t ->
     retry_count:int ->
     status:Bulk_action_message_status.t ->
     ?status_message:string ->

@@ -12,7 +12,7 @@
 module Trace_line : sig
   type t = {
     lineno : int option;  (** Line number in the trace log. *)
-    logged_at : string option;
+    logged_at : Ptime.t option;
     message : string option;
     ts : string option;
         (** Deprecated, use [logged_at] instead. End of life: November 1, 2026.
@@ -25,7 +25,7 @@ module Trace_line : sig
 
   val make :
     ?lineno:int ->
-    ?logged_at:string ->
+    ?logged_at:Ptime.t ->
     ?message:string ->
     ?ts:string ->
     unit ->

@@ -62,14 +62,15 @@ end
 module Device_state : sig
   type t = {
     account_id : string;  (** Cloudflare account internal ID. *)
-    created_at : string;  (** When the device state row was created. *)
+    created_at : Ptime.t option;  (** When the device state row was created. *)
     installed_extensions : Installed_extension.t list;
-    observed_at : string;
+    observed_at : Ptime.t option;
         (** When the browser extension took the inventory snapshot. *)
     physical_device_id : string option;
         (** Physical device ID from trusted device identity. *)
     registration_id : string;  (** Browser extension registration ID. *)
-    updated_at : string;  (** When the device state row was last updated. *)
+    updated_at : Ptime.t option;
+        (** When the device state row was last updated. *)
   }
 
   val jsont : t Jsont.t
@@ -77,12 +78,12 @@ module Device_state : sig
 
   val make :
     account_id:string ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     installed_extensions:Installed_extension.t list ->
-    observed_at:string ->
+    ?observed_at:Ptime.t ->
     ?physical_device_id:string ->
     registration_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

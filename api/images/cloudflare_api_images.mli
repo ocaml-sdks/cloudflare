@@ -32,7 +32,7 @@ Example: [107b9558-dd06-4bbd-5fef-9c2c16bb7900]. *)
         (** Indicates whether the image can be a accessed only using it's UID. If set to true, a signed token needs to be generated with a signing key to view the image.
 
 Example: [true]. *)
-    uploaded : string option;
+    uploaded : Ptime.t option;
         (** When the media item was uploaded.
 
 Example: [2014-01-02T02:20:00.123Z]. *)
@@ -49,7 +49,7 @@ Example: [2014-01-02T02:20:00.123Z]. *)
     ?id:string ->
     ?meta:Jsont.json ->
     ?require_signed_ur_ls:bool ->
-    ?uploaded:string ->
+    ?uploaded:Ptime.t ->
     ?variants:string list ->
     unit ->
     t
@@ -225,7 +225,7 @@ module Direct_upload_body : sig
         (** Text part [creator].
 
 Can set the creator field with an internal user ID. *)
-    expiry : string option;
+    expiry : Ptime.t option;
         (** Text part [expiry].
 
 The date after which the upload will not be accepted. Minimum: Now + 2 minutes. Maximum: Now + 6 hours.
@@ -254,7 +254,7 @@ Example: [true]. *)
 
   val make :
     ?creator:string ->
-    ?expiry:string ->
+    ?expiry:Ptime.t ->
     ?id:string ->
     ?metadata:Jsont.json ->
     ?require_signed_ur_ls:bool ->

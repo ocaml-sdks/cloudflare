@@ -14,16 +14,16 @@ module Get_result = struct
     city : string option;
     company : string option;
     country : string option;
-    created_on : string option;
+    created_on : Ptime.t option;
     device_data : string option;
-    edited_on : string option;
+    edited_on : Ptime.t option;
     enterprise_billing_email : string option;
     enterprise_primary_email : string option;
     first_name : string option;
     id : string option;
     is_partner : bool option;
     last_name : string option;
-    next_bill_date : string option;
+    next_bill_date : Ptime.t option;
     payment_address : string option;
     payment_address2 : string option;
     payment_city : string option;
@@ -156,13 +156,15 @@ module Get_result = struct
     |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "device_data" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.device_data)
-    |> Jsont.Object.mem "edited_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "edited_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.edited_on)
     |> Jsont.Object.mem "enterprise_billing_email" (Jsont.option Jsont.string)
@@ -183,7 +185,8 @@ module Get_result = struct
     |> Jsont.Object.mem "last_name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_name)
-    |> Jsont.Object.mem "next_bill_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "next_bill_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_bill_date)
     |> Jsont.Object.mem "payment_address" (Jsont.option Jsont.string)

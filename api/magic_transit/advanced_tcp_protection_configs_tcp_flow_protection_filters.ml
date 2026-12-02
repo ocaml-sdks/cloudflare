@@ -4,11 +4,11 @@
 
 module Expression_filter = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     expression : string;
     id : string;
     mode : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
   }
 
   let jsont =
@@ -16,7 +16,8 @@ module Expression_filter = struct
       (fun created_on expression id mode modified_on ->
         { created_on; expression; id; mode; modified_on })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "expression"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -26,11 +27,12 @@ module Expression_filter = struct
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_on ~expression ~id ~mode ~modified_on () =
+  let make ?created_on ~expression ~id ~mode ?modified_on () =
     { created_on; expression; id; mode; modified_on }
 end
 

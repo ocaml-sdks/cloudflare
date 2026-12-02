@@ -19,7 +19,7 @@ end
 module Bgp_settings = struct
   type t = {
     cloudflare_asn : int;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     redistribute : Bgp_redistribute_sources.t;
   }
 
@@ -30,7 +30,8 @@ module Bgp_settings = struct
     |> Jsont.Object.mem "cloudflare_asn"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.cloudflare_asn)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "redistribute" Bgp_redistribute_sources.jsont

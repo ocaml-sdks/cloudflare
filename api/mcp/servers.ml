@@ -456,7 +456,7 @@ module List_result_item = struct
     auth_config_summary : List_result_item_auth_config_summary.t option;
     auth_type : List_result_item_auth_type.t;
     authentication_status : List_result_item_authentication_status.t option;
-    created_at : string option;
+    created_at : Ptime.t option;
     created_by : string option;
     description : string option;
     error : string option;
@@ -464,13 +464,13 @@ module List_result_item = struct
     hostname : string;
     id : string;
     is_shared_oauth_callback_enabled : bool option;
-    last_successful_sync : string option;
-    last_synced : string option;
-    modified_at : string option;
+    last_successful_sync : Ptime.t option;
+    last_synced : Ptime.t option;
+    modified_at : Ptime.t option;
     modified_by : string option;
     name : string;
     prompts : Jsont.json list;
-    registered_at : string option;
+    registered_at : Ptime.t option;
     secure_web_gateway : bool option;
     status : List_result_item_status.t option;
     tools : Jsont.json list;
@@ -540,7 +540,8 @@ module List_result_item = struct
          (Jsont.option List_result_item_authentication_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authentication_status)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
@@ -564,13 +565,16 @@ module List_result_item = struct
          (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.is_shared_oauth_callback_enabled)
-    |> Jsont.Object.mem "last_successful_sync" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_successful_sync"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_successful_sync)
-    |> Jsont.Object.mem "last_synced" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_synced"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_synced)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "modified_by" (Jsont.option Jsont.string)
@@ -582,7 +586,8 @@ module List_result_item = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.prompts)
-    |> Jsont.Object.mem "registered_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "registered_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.registered_at)
     |> Jsont.Object.mem "secure_web_gateway" (Jsont.option Jsont.bool)
@@ -738,7 +743,7 @@ module Create_result = struct
     auth_config_summary : List_result_item_auth_config_summary.t option;
     auth_type : List_result_item_auth_type.t;
     authentication_status : List_result_item_authentication_status.t option;
-    created_at : string option;
+    created_at : Ptime.t option;
     created_by : string option;
     description : string option;
     error : string option;
@@ -746,13 +751,13 @@ module Create_result = struct
     hostname : string;
     id : string;
     is_shared_oauth_callback_enabled : bool option;
-    last_successful_sync : string option;
-    last_synced : string option;
-    modified_at : string option;
+    last_successful_sync : Ptime.t option;
+    last_synced : Ptime.t option;
+    modified_at : Ptime.t option;
     modified_by : string option;
     name : string;
     prompts : Jsont.json list;
-    registered_at : string option;
+    registered_at : Ptime.t option;
     secure_web_gateway : bool option;
     status : List_result_item_status.t option;
     tools : Jsont.json list;
@@ -822,7 +827,8 @@ module Create_result = struct
          (Jsont.option List_result_item_authentication_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authentication_status)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "created_by" (Jsont.option Jsont.string)
@@ -846,13 +852,16 @@ module Create_result = struct
          (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.is_shared_oauth_callback_enabled)
-    |> Jsont.Object.mem "last_successful_sync" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_successful_sync"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_successful_sync)
-    |> Jsont.Object.mem "last_synced" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_synced"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_synced)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "modified_by" (Jsont.option Jsont.string)
@@ -864,7 +873,8 @@ module Create_result = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.prompts)
-    |> Jsont.Object.mem "registered_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "registered_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.registered_at)
     |> Jsont.Object.mem "secure_web_gateway" (Jsont.option Jsont.bool)

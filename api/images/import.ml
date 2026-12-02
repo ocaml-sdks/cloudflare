@@ -83,8 +83,8 @@ end
 module Sourcingkit_migration = struct
   type t = {
     conflict_behaviour : Sourcingkit_conflict_behaviour.t option;
-    created_at : string option;
-    ended_at : string option;
+    created_at : Ptime.t option;
+    ended_at : Ptime.t option;
     excluded_content_types : Sourcingkit_acceptable_content_type.t list option;
     id : string option;
     images_path_prefix : string option;
@@ -92,7 +92,7 @@ module Sourcingkit_migration = struct
     path_prefix : string option;
     root_directory : string option;
     source_id : string option;
-    started_at : string option;
+    started_at : Ptime.t option;
     status : Sourcingkit_migration_status.t option;
   }
 
@@ -130,10 +130,12 @@ module Sourcingkit_migration = struct
          (Jsont.option Sourcingkit_conflict_behaviour.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.conflict_behaviour)
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createdAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "endedAt" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ended_at)
     |> Jsont.Object.mem "excludedContentTypes"
@@ -158,7 +160,8 @@ module Sourcingkit_migration = struct
     |> Jsont.Object.mem "sourceId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_id)
-    |> Jsont.Object.mem "startedAt" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.mem "status"
@@ -256,7 +259,7 @@ end
 
 module Progress_result = struct
   type t = {
-    ended_at : string option;
+    ended_at : Ptime.t option;
     import_errors_count : int option;
     import_success_count : int option;
     is_accurate : bool option;
@@ -268,7 +271,7 @@ module Progress_result = struct
     skipped_oversize_count : int option;
     skipped_storage_class_count : int option;
     skipped_unsupported_content_type_count : int option;
-    started_at : string option;
+    started_at : Ptime.t option;
     status : Sourcingkit_migration_status.t option;
   }
 
@@ -306,7 +309,8 @@ module Progress_result = struct
           started_at;
           status;
         })
-    |> Jsont.Object.mem "endedAt" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "endedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ended_at)
     |> Jsont.Object.mem "importErrorsCount" (Jsont.option Jsont.int)
@@ -344,7 +348,8 @@ module Progress_result = struct
          (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.skipped_unsupported_content_type_count)
-    |> Jsont.Object.mem "startedAt" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "startedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.mem "status"
@@ -432,7 +437,7 @@ end
 
 module Sourcingkit_migration_log = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     log_type : Sourcingkit_migration_log_type.t option;
     msg : string option;
   }
@@ -440,7 +445,8 @@ module Sourcingkit_migration_log = struct
   let jsont =
     Jsont.Object.map ~kind:"Sourcingkit_migration_log"
       (fun created_at log_type msg -> { created_at; log_type; msg })
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createdAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "logType"

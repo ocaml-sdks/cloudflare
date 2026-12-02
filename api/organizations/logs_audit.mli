@@ -19,7 +19,7 @@ Example: [Add Member]. *)
         (** The result of the action, indicating success or failure.
 
 Example: [success]. *)
-    time : string option;
+    time : Ptime.t option;
         (** A timestamp indicating when the action was logged.
 
 Example: [2024-04-26T17:31:07Z]. *)
@@ -35,7 +35,7 @@ Example: [create]. *)
   val make :
     ?description:string ->
     ?result:string ->
-    ?time:string ->
+    ?time:Ptime.t ->
     ?type_:string ->
     unit ->
     t
@@ -396,8 +396,8 @@ val get :
   ?resource_product_not:string list ->
   ?resource_type_not:string list ->
   ?resource_scope_not:string list ->
-  since:string ->
-  before:string ->
+  since:Ptime.date ->
+  before:Ptime.date ->
   ?direction:Get_direction.t ->
   ?limit:float ->
   ?cursor:string ->
@@ -514,9 +514,9 @@ Gets a list of audit logs for an organization.
 val history :
   organization_id:string ->
   id:string ->
-  action_time:string ->
-  since:string ->
-  before:string ->
+  action_time:Ptime.t ->
+  since:Ptime.date ->
+  before:Ptime.date ->
   ?direction:Get_direction.t ->
   ?limit:float ->
   ?cursor:string ->

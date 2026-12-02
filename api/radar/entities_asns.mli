@@ -575,7 +575,7 @@ val botnet_threat_feed :
   ?limit:int ->
   ?offset:int ->
   ?metric:Botnet_threat_feed_metric.t ->
-  ?date:string ->
+  ?date:Ptime.date ->
   ?compare_date_range:string ->
   ?location:string ->
   ?asn:string list ->

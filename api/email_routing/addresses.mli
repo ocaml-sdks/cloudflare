@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Addresses : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** The date and time the destination address has been created.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -23,7 +23,7 @@ Example: [user@example.com]. *)
         (** Destination address identifier.
 
 Example: [ea95132c15732412d22c1476fa83f27a]. *)
-    modified : string option;
+    modified : Ptime.t option;
         (** The date and time the destination address was last modified.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -33,7 +33,7 @@ Example: [2014-01-02T02:20:00Z]. *)
 Example: [ea95132c15732412d22c1476fa83f27a].
 
 {b Deprecated.} *)
-    verified : string option;
+    verified : Ptime.t option;
         (** The date and time the destination address has been verified. Null means not verified yet.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -43,12 +43,12 @@ Example: [2014-01-02T02:20:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?email:string ->
     ?id:string ->
-    ?modified:string ->
+    ?modified:Ptime.t ->
     ?tag:string ->
-    ?verified:string ->
+    ?verified:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

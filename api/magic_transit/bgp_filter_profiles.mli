@@ -28,7 +28,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Bgp_filter_profile : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string;
         (** Description of the filter profile
 
@@ -41,7 +41,7 @@ Example: [c4a7362d577a6c3019a474fd6f485821]. *)
         (** Action to take when a route matches one of the targets in this profile
 
 Example: [allow]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string;
         (** Friendly name for the filter profile
 
@@ -54,11 +54,11 @@ Example: [Allowed On-Prem Imports]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     description:string ->
     ?id:string ->
     match_action:Bgp_filter_match_action.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     targets:string list ->
     unit ->

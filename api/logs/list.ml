@@ -29,8 +29,8 @@ let get ~account_id ~start ~end_ ~bucket ?prefix ?limit ~r2_access_key_id
     ~query:
       (Stdlib.List.concat
          [
-           [ ("start", Stdlib.Fun.id start) ];
-           [ ("end", Stdlib.Fun.id end_) ];
+           [ ("start", Openapi_runtime.date_time_to_string start) ];
+           [ ("end", Openapi_runtime.date_time_to_string end_) ];
            [ ("bucket", Stdlib.Fun.id bucket) ];
            Cloudflare_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;

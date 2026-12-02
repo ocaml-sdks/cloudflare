@@ -95,14 +95,14 @@ module Dnssec_result_meta_confidence_info_annotations_item : sig
       Dnssec_result_meta_confidence_info_annotations_item_data_source.t;
         (** Data source for annotations. *)
     description : string;  (** Example: [Cable cut in Tonga]. *)
-    end_date : string;
+    end_date : Ptime.t option;
     event_type :
       Dnssec_result_meta_confidence_info_annotations_item_event_type.t;
         (** Event type for annotations. *)
     is_instantaneous : bool;
         (** Whether event is a single point in time or a time range. *)
     linked_url : string;
-    start_date : string;
+    start_date : Ptime.t option;
     tags : string list option;
   }
 
@@ -113,11 +113,11 @@ module Dnssec_result_meta_confidence_info_annotations_item : sig
     data_source:
       Dnssec_result_meta_confidence_info_annotations_item_data_source.t ->
     description:string ->
-    end_date:string ->
+    ?end_date:Ptime.t ->
     event_type:Dnssec_result_meta_confidence_info_annotations_item_event_type.t ->
     is_instantaneous:bool ->
     linked_url:string ->
-    start_date:string ->
+    ?start_date:Ptime.t ->
     ?tags:string list ->
     unit ->
     t
@@ -146,11 +146,11 @@ end
 (** Type of the [dateRange] member of {!Dnssec_result_meta.t}. *)
 module Dnssec_result_meta_date_range_item : sig
   type t = {
-    end_time : string;
+    end_time : Ptime.t option;
         (** Adjusted end of date range.
 
 Example: [2022-09-17T10:22:57.555Z]. *)
-    start_time : string;
+    start_time : Ptime.t option;
         (** Adjusted start of date range.
 
 Example: [2022-09-16T10:22:57.555Z]. *)
@@ -159,7 +159,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : end_time:string -> start_time:string -> unit -> t
+  val make : ?end_time:Ptime.t -> ?start_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -207,7 +207,7 @@ module Dnssec_result_meta : sig
         (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. *)
     confidence_info : Dnssec_result_meta_confidence_info.t;
     date_range : Dnssec_result_meta_date_range_item.t list;
-    last_updated : string;  (** Timestamp of the last dataset update. *)
+    last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
     normalization : Dnssec_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
     units : Dnssec_result_meta_units_item.t list;
@@ -221,7 +221,7 @@ module Dnssec_result_meta : sig
     agg_interval:Dnssec_result_meta_agg_interval.t ->
     confidence_info:Dnssec_result_meta_confidence_info.t ->
     date_range:Dnssec_result_meta_date_range_item.t list ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     normalization:Dnssec_result_meta_normalization.t ->
     units:Dnssec_result_meta_units_item.t list ->
     unit ->
@@ -518,12 +518,12 @@ end
 
 (** Type of the [serie_0] member of {!Query_type_result.t}. *)
 module Query_type_result_serie_0 : sig
-  type t = { timestamps : string list }
+  type t = { timestamps : Ptime.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : timestamps:string list -> unit -> t
+  val make : timestamps:Ptime.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -550,12 +550,12 @@ end
 
 (** Type of the [serie_0] member of {!Response_codes_result.t}. *)
 module Response_codes_result_serie_0 : sig
-  type t = { timestamps : string list }
+  type t = { timestamps : Ptime.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : timestamps:string list -> unit -> t
+  val make : timestamps:Ptime.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -585,8 +585,8 @@ val dnssec :
   ?agg_interval:Dnssec_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
   ?query_type:Dnssec_query_type_item.t option list ->
@@ -633,8 +633,8 @@ val edns :
   ?agg_interval:Dnssec_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
   ?query_type:Dnssec_query_type_item.t option list ->
@@ -681,8 +681,8 @@ val ip_version :
   ?agg_interval:Dnssec_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
   ?query_type:Dnssec_query_type_item.t option list ->
@@ -729,8 +729,8 @@ val protocol :
   ?agg_interval:Dnssec_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
   ?query_type:Dnssec_query_type_item.t option list ->
@@ -774,8 +774,8 @@ val query_type :
   ?agg_interval:Dnssec_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
   ?protocol:Dnssec_protocol_item.t list ->
@@ -845,8 +845,8 @@ val response_codes :
   ?agg_interval:Dnssec_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
-  ?date_start:string list ->
-  ?date_end:string list ->
+  ?date_start:Ptime.t list ->
+  ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
   ?query_type:Dnssec_query_type_item.t option list ->

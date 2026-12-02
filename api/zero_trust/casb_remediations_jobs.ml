@@ -228,14 +228,14 @@ end
 module Remediation_job = struct
   type t = {
     asset : Remediation_job_asset.t;
-    created_at : string;
+    created_at : Ptime.t option;
     finding_id : string;
     finding_instance_id : string;
     finding_type_id : string;
     finding_type_name : string;
     id : string;
     integration_name : string;
-    last_updated : string;
+    last_updated : Ptime.t option;
     remediation_type : string;
     status : Remediation_job_status_enum.t;
     triggered_by_actor : Remediation_job_triggered_by_actor.t option;
@@ -280,7 +280,8 @@ module Remediation_job = struct
     |> Jsont.Object.mem "asset" Remediation_job_asset.jsont ~enc:(fun (r : t) ->
         r.asset)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "finding_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -300,7 +301,8 @@ module Remediation_job = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.integration_name)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "remediation_type"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -319,8 +321,8 @@ module Remediation_job = struct
          ~enc:(fun (r : t) -> r.triggered_by_user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~asset ~created_at ~finding_id ~finding_instance_id ~finding_type_id
-      ~finding_type_name ~id ~integration_name ~last_updated ~remediation_type
+  let make ~asset ?created_at ~finding_id ~finding_instance_id ~finding_type_id
+      ~finding_type_name ~id ~integration_name ?last_updated ~remediation_type
       ~status ?triggered_by_actor ?triggered_by_id ~triggered_by_user () =
     {
       asset;
@@ -527,8 +529,8 @@ end
 module Remediation_jobs_export_filter_request = struct
   type t = {
     integration_id : string list option;
-    max_updated_at : string option;
-    min_updated_at : string option;
+    max_updated_at : Ptime.t option;
+    min_updated_at : Ptime.t option;
     orders : Remediation_jobs_export_order_filter_request.t list option;
     search : string option;
     status : Remediation_job_status_enum.t list option;
@@ -549,10 +551,12 @@ module Remediation_jobs_export_filter_request = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration_id)
-    |> Jsont.Object.mem "max_updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "max_updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_updated_at)
-    |> Jsont.Object.mem "min_updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "min_updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_updated_at)
     |> Jsont.Object.mem "orders"
@@ -700,10 +704,10 @@ let list ~account_id ?cursor ?page ?per_page ?search ?min_updated_at
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt "min_updated_at" Stdlib.Fun.id
-             min_updated_at;
-           Cloudflare_runtime.Query.opt "max_updated_at" Stdlib.Fun.id
-             max_updated_at;
+           Cloudflare_runtime.Query.opt "min_updated_at"
+             Openapi_runtime.date_time_to_string min_updated_at;
+           Cloudflare_runtime.Query.opt "max_updated_at"
+             Openapi_runtime.date_time_to_string max_updated_at;
            Cloudflare_runtime.Query.opt "status"
              Remediation_job_status_enum.to_string status;
            Cloudflare_runtime.Query.opt_csv "triggered_by_actor"

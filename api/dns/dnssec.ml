@@ -44,7 +44,7 @@ module Dnssec = struct
     flags : float option;
     key_tag : float option;
     key_type : string option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     public_key : string option;
     status : Status.t option;
   }
@@ -116,7 +116,8 @@ module Dnssec = struct
     |> Jsont.Object.mem "key_type" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_type)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "public_key" (Jsont.option Jsont.string)

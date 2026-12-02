@@ -11,7 +11,7 @@
 (** Request body of {!val-create}. *)
 module Image_direct_upload_request_v1 : sig
   type t = {
-    expiry : string option;
+    expiry : Ptime.t option;
         (** The date after which the upload will not be accepted. Minimum: Now + 2 minutes. Maximum: Now + 6 hours.
 
 Example: [2021-01-02T02:20:00Z]. *)
@@ -20,7 +20,7 @@ Example: [2021-01-02T02:20:00Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?expiry:string -> unit -> t
+  val make : ?expiry:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

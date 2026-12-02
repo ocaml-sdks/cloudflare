@@ -33,7 +33,8 @@ module User_risk_info : sig
   type t = {
     email : string;  (** Email address of the user. *)
     event_count : int;  (** Number of risk events of the user. *)
-    last_event : string;  (** Time of the most recent risk event of the user. *)
+    last_event : Ptime.t option;
+        (** Time of the most recent risk event of the user. *)
     max_risk_level : Max_risk_level.t;
         (** Highest risk level. The value is unset when no event maps to a configured behavior. *)
     name : string;  (** Name of the user. *)
@@ -46,7 +47,7 @@ module User_risk_info : sig
   val make :
     email:string ->
     event_count:int ->
-    last_event:string ->
+    ?last_event:Ptime.t ->
     max_risk_level:Max_risk_level.t ->
     name:string ->
     user_id:string ->

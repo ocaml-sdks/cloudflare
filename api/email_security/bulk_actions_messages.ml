@@ -220,7 +220,7 @@ end
 
 module Action_log_entry = struct
   type t = {
-    completed_at : string;
+    completed_at : Ptime.t option;
     completed_timestamp : string option;
     operation : Action_log_entry_operation.t;
     properties : Action_log_entry_properties.t option;
@@ -232,7 +232,8 @@ module Action_log_entry = struct
       (fun completed_at completed_timestamp operation properties status ->
         { completed_at; completed_timestamp; operation; properties; status })
     |> Jsont.Object.mem "completed_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completed_at)
     |> Jsont.Object.mem "completed_timestamp" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -248,8 +249,8 @@ module Action_log_entry = struct
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(completed_at = "") ?completed_timestamp ~operation ?properties
-      ?status () =
+  let make ?completed_at ?completed_timestamp ~operation ?properties ?status ()
+      =
     { completed_at; completed_timestamp; operation; properties; status }
 end
 
@@ -674,8 +675,8 @@ module Message_details = struct
     postfix_id_outbound : string option;
     properties : Message_details_properties.t;
     replyto : string option;
-    scanned_at : string option;
-    sent_at : string option;
+    scanned_at : Ptime.t option;
+    sent_at : Ptime.t option;
     sent_date : string option;
     smtp_helo_server_ip : string option;
     smtp_previous_hop_ip : string option;
@@ -841,10 +842,12 @@ module Message_details = struct
     |> Jsont.Object.mem "replyto" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.replyto)
-    |> Jsont.Object.mem "scanned_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "scanned_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scanned_at)
-    |> Jsont.Object.mem "sent_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "sent_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sent_at)
     |> Jsont.Object.mem "sent_date" (Jsont.option Jsont.string)
@@ -967,13 +970,13 @@ module Bulk_action_message_detail = struct
     action_params : Bulk_message_action_params.t;
     action_type : Bulk_action_message_detail_action_type.t;
     alert_id : string option;
-    created_at : string;
+    created_at : Ptime.t option;
     email_message_id : string option;
     message : Message_details.t option;
     message_id : string;
     postfix_id : string;
-    processed_at : string option;
-    retry_after : string option;
+    processed_at : Ptime.t option;
+    retry_after : Ptime.t option;
     retry_count : int;
     status : Bulk_action_message_status.t;
     status_message : string option;
@@ -1020,7 +1023,8 @@ module Bulk_action_message_detail = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.alert_id)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "email_message_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1034,10 +1038,12 @@ module Bulk_action_message_detail = struct
     |> Jsont.Object.mem "postfix_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.postfix_id)
-    |> Jsont.Object.mem "processed_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "processed_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.processed_at)
-    |> Jsont.Object.mem "retry_after" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "retry_after"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_after)
     |> Jsont.Object.mem "retry_count" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -1049,7 +1055,7 @@ module Bulk_action_message_detail = struct
          ~enc:(fun (r : t) -> r.status_message)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action_params ~action_type ?alert_id ~created_at ?email_message_id
+  let make ~action_params ~action_type ?alert_id ?created_at ?email_message_id
       ?message ~message_id ~postfix_id ?processed_at ?retry_after ~retry_count
       ~status ?status_message () =
     {

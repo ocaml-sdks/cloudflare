@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Expression_filter : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
         (** The creation timestamp of the expression filter. *)
     expression : string;
         (** The filter expression.
@@ -20,7 +20,7 @@ Example: [ip.dst in { 192.0.2.0/24 198.51.100.0/24 } and tcp.srcport in { 80 443
     id : string;  (** The unique ID of the expression filter. *)
     mode : string;
         (** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** The last modification timestamp of the expression filter. *)
   }
 
@@ -28,11 +28,11 @@ Example: [ip.dst in { 192.0.2.0/24 198.51.100.0/24 } and tcp.srcport in { 80 443
   (** JSON codec. *)
 
   val make :
-    created_on:string ->
+    ?created_on:Ptime.t ->
     expression:string ->
     id:string ->
     mode:string ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

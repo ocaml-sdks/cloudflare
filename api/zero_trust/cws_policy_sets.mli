@@ -26,7 +26,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Policy_set : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;  (** Optional free-form description. *)
     exclude_workload_ids : string list option;
         (** IDs of workloads that exclude matching requests. Exclusions take precedence. *)
@@ -38,14 +38,14 @@ module Policy_set : sig
         (** Member policies and their per-membership enforcement mode *)
     tags : string Cloudflare_runtime.String_map.t;
         (** Tags attached to this policy set *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     ?exclude_workload_ids:string list ->
     ?id:string ->
@@ -53,7 +53,7 @@ module Policy_set : sig
     name:string ->
     ?policies:Policy_set_policy.t list ->
     tags:string Cloudflare_runtime.String_map.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

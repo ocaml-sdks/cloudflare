@@ -500,7 +500,7 @@ end
 
 module Create_result = struct
   type t = {
-    time : string;
+    time : Ptime.t option;
     url : string;
     uuid : string;
     visibility : Create_result_visibility.t;
@@ -509,8 +509,10 @@ module Create_result = struct
   let jsont =
     Jsont.Object.map ~kind:"Create_result" (fun time url uuid visibility ->
         { time; url; uuid; visibility })
-    |> Jsont.Object.mem "time" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.time)
+    |> Jsont.Object.mem "time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.time)
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -519,7 +521,7 @@ module Create_result = struct
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~time ~url ~uuid ~visibility () = { time; url; uuid; visibility }
+  let make ?time ~url ~uuid ~visibility () = { time; url; uuid; visibility }
 end
 
 let create ~account_id ~body () =

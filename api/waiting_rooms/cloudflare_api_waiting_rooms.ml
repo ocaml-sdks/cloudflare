@@ -455,7 +455,7 @@ module Waitingroom = struct
     additional_routes : Additional_routes_item.t list option;
     cookie_attributes : Cookie_attributes.t option;
     cookie_suffix : string option;
-    created_on : string option;
+    created_on : Ptime.t option;
     custom_page_html : string option;
     default_template_language : Default_template_language.t option;
     description : string option;
@@ -464,7 +464,7 @@ module Waitingroom = struct
     host : string option;
     id : string option;
     json_response_enabled : bool option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string option;
     new_users_per_minute : int64 option;
     next_event_prequeue_start_time : string option;
@@ -549,7 +549,8 @@ module Waitingroom = struct
     |> Jsont.Object.mem "cookie_suffix" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cookie_suffix)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "custom_page_html" (Jsont.option Jsont.string)
@@ -578,7 +579,8 @@ module Waitingroom = struct
     |> Jsont.Object.mem "json_response_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.json_response_enabled)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

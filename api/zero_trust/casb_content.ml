@@ -4,15 +4,15 @@
 
 module Dlp_context = struct
   type t = {
-    created : string;
-    deleted : string option;
+    created : Ptime.t option;
+    deleted : Ptime.t option;
     entry_ids : string list;
     id : string option;
     match_context_max_extent : int64 option;
     match_context_min_extent : int64 option;
     match_context_payload : Jsont.json option;
     profile_id : string;
-    updated : string;
+    updated : Ptime.t option;
   }
 
   let jsont =
@@ -39,9 +39,12 @@ module Dlp_context = struct
           profile_id;
           updated;
         })
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "deleted"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted)
     |> Jsont.Object.mem "entry_ids"
@@ -63,13 +66,14 @@ module Dlp_context = struct
     |> Jsont.Object.mem "profile_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.profile_id)
-    |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created = "") ?deleted ~entry_ids ?id ?match_context_max_extent
-      ?match_context_min_extent ?match_context_payload ~profile_id
-      ?(updated = "") () =
+  let make ?created ?deleted ~entry_ids ?id ?match_context_max_extent
+      ?match_context_min_extent ?match_context_payload ~profile_id ?updated () =
     {
       created;
       deleted;
@@ -259,17 +263,17 @@ end
 
 module Integration_summary = struct
   type t = {
-    created : string;
+    created : Ptime.t option;
     credential_health_status : Credential_health_status_enum.t option;
-    credentials_expiry : string option;
+    credentials_expiry : Ptime.t option;
     id : string option;
     is_paused : bool option;
-    last_hydrated : string;
+    last_hydrated : Ptime.t option;
     name : string;
     permissions : string list;
     policy : Integration_policy.t;
     status : string;
-    updated : string;
+    updated : Ptime.t option;
     upgradable : bool;
     upgrade_dismissed : bool option;
     vendor : Vendor.t;
@@ -312,13 +316,16 @@ module Integration_summary = struct
           vendor;
           zt_enrollments;
         })
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "credential_health_status"
          (Jsont.option Credential_health_status_enum.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.credential_health_status)
-    |> Jsont.Object.mem "credentials_expiry" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "credentials_expiry"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.credentials_expiry)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -328,7 +335,8 @@ module Integration_summary = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_paused)
     |> Jsont.Object.mem "last_hydrated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_hydrated)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -340,8 +348,10 @@ module Integration_summary = struct
         r.policy)
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.mem "upgradable"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.upgradable)
@@ -355,10 +365,10 @@ module Integration_summary = struct
          ~enc:(fun (r : t) -> r.zt_enrollments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created = "") ?credential_health_status ?credentials_expiry ?id
-      ?is_paused ?(last_hydrated = "") ~name ?(permissions = []) ~policy
-      ?(status = "") ?(updated = "") ?(upgradable = false) ?upgrade_dismissed
-      ~vendor ?(zt_enrollments = []) () =
+  let make ?created ?credential_health_status ?credentials_expiry ?id ?is_paused
+      ?last_hydrated ~name ?(permissions = []) ~policy ?(status = "") ?updated
+      ?(upgradable = false) ?upgrade_dismissed ~vendor ?(zt_enrollments = []) ()
+      =
     {
       created;
       credential_health_status;
@@ -386,7 +396,7 @@ module Content_asset = struct
     dlp_profile_count : int;
     dlp_profile_ids : string list;
     integration : Integration_summary.t;
-    latest_affliction_date : string;
+    latest_affliction_date : Ptime.t option;
   }
 
   let jsont =
@@ -428,12 +438,13 @@ module Content_asset = struct
     |> Jsont.Object.mem "integration" Integration_summary.jsont
          ~enc:(fun (r : t) -> r.integration)
     |> Jsont.Object.mem "latest_affliction_date"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.latest_affliction_date)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~asset_id ~asset_name ~dlp_contexts ~dlp_profile_count
-      ~dlp_profile_ids ~integration ~latest_affliction_date () =
+      ~dlp_profile_ids ~integration ?latest_affliction_date () =
     {
       asset_id;
       asset_name;
@@ -640,8 +651,8 @@ module Content_export_request = struct
     dlp_profile_id : string list option;
     dlp_profile_information : Dlp_profile.t list;
     integration_id : string list option;
-    max_affliction_date : string option;
-    min_affliction_date : string option;
+    max_affliction_date : Ptime.t option;
+    min_affliction_date : Ptime.t option;
     orders : Content_order.t list option;
     search : string option;
     vendors : Vendors_enum.t list option;
@@ -681,10 +692,12 @@ module Content_export_request = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration_id)
-    |> Jsont.Object.mem "max_affliction_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "max_affliction_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_affliction_date)
-    |> Jsont.Object.mem "min_affliction_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "min_affliction_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_affliction_date)
     |> Jsont.Object.mem "orders"
@@ -842,10 +855,10 @@ let list ~account_id ?direction ?dlp_profile_id ?integration_id
              dlp_profile_id;
            Cloudflare_runtime.Query.opt "integration_id" Stdlib.Fun.id
              integration_id;
-           Cloudflare_runtime.Query.opt "max_affliction_date" Stdlib.Fun.id
-             max_affliction_date;
-           Cloudflare_runtime.Query.opt "min_affliction_date" Stdlib.Fun.id
-             min_affliction_date;
+           Cloudflare_runtime.Query.opt "max_affliction_date"
+             Openapi_runtime.date_time_to_string max_affliction_date;
+           Cloudflare_runtime.Query.opt "min_affliction_date"
+             Openapi_runtime.date_time_to_string min_affliction_date;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;

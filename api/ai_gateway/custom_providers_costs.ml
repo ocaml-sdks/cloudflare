@@ -29,12 +29,12 @@ module List_result_item = struct
     cost_in : float option;
     cost_out : float option;
     cost_type : string option;
-    created_at : string;
+    created_at : Ptime.t option;
     enable : bool option;
     id : string;
     model : string;
     model_rule : List_result_item_model_rule.t option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     token_pricing : string option;
     weight : int option;
   }
@@ -87,7 +87,8 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cost_type)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -101,7 +102,8 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.model_rule)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "token_pricing" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -112,7 +114,7 @@ module List_result_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~account_provider_id ?changed_by ?cost_in ?cost_out ?cost_type
-      ~created_at ?enable ~id ~model ?model_rule ~modified_at ?token_pricing
+      ?created_at ?enable ~id ~model ?model_rule ?modified_at ?token_pricing
       ?weight () =
     {
       account_provider_id;
@@ -318,12 +320,12 @@ module Create_result = struct
     cost_in : float option;
     cost_out : float option;
     cost_type : string option;
-    created_at : string;
+    created_at : Ptime.t option;
     enable : bool option;
     id : string;
     model : string;
     model_rule : List_result_item_model_rule.t option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     token_pricing : string option;
     weight : int option;
   }
@@ -376,7 +378,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cost_type)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "enable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -390,7 +393,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.model_rule)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "token_pricing" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -401,7 +405,7 @@ module Create_result = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~account_provider_id ?changed_by ?cost_in ?cost_out ?cost_type
-      ~created_at ?enable ~id ~model ?model_rule ~modified_at ?token_pricing
+      ?created_at ?enable ~id ~model ?model_rule ?modified_at ?token_pricing
       ?weight () =
     {
       account_provider_id;

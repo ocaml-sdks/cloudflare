@@ -60,7 +60,7 @@ module Search_result_items_item_Article = struct
   type t = {
     article_id : string;
     feed_id : string;
-    published_at : string option;
+    published_at : Ptime.t option;
     title : string option;
   }
 
@@ -73,8 +73,10 @@ module Search_result_items_item_Article = struct
          ~enc:(fun (r : t) -> r.article_id)
     |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
-    |> Jsont.Object.mem "published_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.published_at)
+    |> Jsont.Object.mem "published_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.published_at)
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

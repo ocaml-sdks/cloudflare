@@ -113,7 +113,7 @@ Example: [false]. *)
         (** If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance, this setting can determine the clearance level to be set
 
 Example: [interactive]. *)
-    created_on : string;
+    created_on : Ptime.t option;
         (** When the widget was created.
 
 Example: [2014-01-01T05:20:00.123123Z]. *)
@@ -136,7 +136,7 @@ Example: [dashboard]. *)
     mode : Widget_mode.t;  (** Widget Mode
 
 Example: [invisible]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** When the widget was modified.
 
 Example: [2014-01-01T05:20:00.123123Z]. *)
@@ -162,13 +162,13 @@ Example: [0x4AAF00AAAABn0R22HWm-YUc]. *)
   val make :
     bot_fight_mode:bool ->
     clearance_level:Clearance_level.t ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?deployed_via:Deployed_via.t ->
     domains:string list ->
     ephemeral_id:bool ->
     ?last_modified_via:Last_modified_via.t ->
     mode:Widget_mode.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     offlabel:bool ->
     region:Region.t ->
@@ -277,7 +277,7 @@ Example: [false]. *)
         (** If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance, this setting can determine the clearance level to be set
 
 Example: [interactive]. *)
-    created_on : string;
+    created_on : Ptime.t option;
         (** When the widget was created.
 
 Example: [2014-01-01T05:20:00.123123Z]. *)
@@ -300,7 +300,7 @@ Example: [dashboard]. *)
     mode : Widget_mode.t;  (** Widget Mode
 
 Example: [invisible]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** When the widget was modified.
 
 Example: [2014-01-01T05:20:00.123123Z]. *)
@@ -330,13 +330,13 @@ Example: [0x4AAF00AAAABn0R22HWm-YUc]. *)
   val make :
     bot_fight_mode:bool ->
     clearance_level:Clearance_level.t ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?deployed_via:Deployed_via.t ->
     domains:string list ->
     ephemeral_id:bool ->
     ?last_modified_via:Last_modified_via.t ->
     mode:Widget_mode.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     offlabel:bool ->
     region:Region.t ->

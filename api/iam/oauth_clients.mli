@@ -189,7 +189,7 @@ Example: [https://example.com/tos]. *)
 Example: [a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4]. *)
     client_uri_verification : Oauth_client_uri_verification.t option;
         (** Client URI domain control verification state. *)
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Timestamp when the OAuth client was created.
 
 Example: [2025-01-01T00:00:00Z]. *)
@@ -197,11 +197,11 @@ Example: [2025-01-01T00:00:00Z]. *)
         (** Indicates whether the client has a rotated secret that has not yet been deleted.
 
 Example: [false]. *)
-    promoted_at : string option;
+    promoted_at : Ptime.t option;
         (** Timestamp when the OAuth client was promoted to public visibility.
 
 Example: [2026-05-13T12:00:00Z]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** Timestamp when the OAuth client was last updated.
 
 Example: [2025-01-01T00:00:00Z]. *)
@@ -230,10 +230,10 @@ Example: [private]. *)
     ?tos_uri:string ->
     ?client_id:string ->
     ?client_uri_verification:Oauth_client_uri_verification.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?has_rotated_secret:bool ->
-    ?promoted_at:string ->
-    ?updated_at:string ->
+    ?promoted_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
     visibility:Oauth_client_visibility.t ->
     unit ->
     t
@@ -399,7 +399,7 @@ Example: [https://example.com/tos]. *)
 Example: [a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4]. *)
     client_uri_verification : Oauth_client_uri_verification.t option;
         (** Client URI domain control verification state. *)
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Timestamp when the OAuth client was created.
 
 Example: [2025-01-01T00:00:00Z]. *)
@@ -407,11 +407,11 @@ Example: [2025-01-01T00:00:00Z]. *)
         (** Indicates whether the client has a rotated secret that has not yet been deleted.
 
 Example: [false]. *)
-    promoted_at : string option;
+    promoted_at : Ptime.t option;
         (** Timestamp when the OAuth client was promoted to public visibility.
 
 Example: [2026-05-13T12:00:00Z]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** Timestamp when the OAuth client was last updated.
 
 Example: [2025-01-01T00:00:00Z]. *)
@@ -444,10 +444,10 @@ Example: [cf-oauth-secret-example]. *)
     ?tos_uri:string ->
     ?client_id:string ->
     ?client_uri_verification:Oauth_client_uri_verification.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?has_rotated_secret:bool ->
-    ?promoted_at:string ->
-    ?updated_at:string ->
+    ?promoted_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
     visibility:Oauth_client_visibility.t ->
     ?client_secret:string ->
     unit ->

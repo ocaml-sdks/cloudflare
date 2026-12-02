@@ -19,7 +19,7 @@ end
 
 module Policy_set = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     exclude_workload_ids : string list option;
     id : string;
@@ -27,7 +27,7 @@ module Policy_set = struct
     name : string;
     policies : Policy_set_policy.t list option;
     tags : string Cloudflare_runtime.String_map.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -55,7 +55,8 @@ module Policy_set = struct
           updated_at;
         })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -82,12 +83,13 @@ module Policy_set = struct
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_at = "") ?description ?exclude_workload_ids ?(id = "")
-      ?include_workload_ids ~name ?policies ~tags ?(updated_at = "") () =
+  let make ?created_at ?description ?exclude_workload_ids ?(id = "")
+      ?include_workload_ids ~name ?policies ~tags ?updated_at () =
     {
       created_at;
       description;

@@ -976,14 +976,14 @@ end
 
 module Groups_2 = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     exclude : Rule.t list option;
     id : string option;
     include_ : Rule.t list option;
     is_default : Rule.t list option;
     name : string option;
     require : Rule.t list option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -999,7 +999,8 @@ module Groups_2 = struct
           require;
           updated_at;
         })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "exclude"
@@ -1024,7 +1025,8 @@ module Groups_2 = struct
          (Jsont.option (Jsont.list Rule.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -44,7 +44,7 @@ Example: [High number of DLP policies triggered]. *)
 
 Example: [85]. *)
     risk_level : Risk_level.t;  (** Risk level of a behavior or an event. *)
-    timestamp : string;
+    timestamp : Ptime.t option;
         (** Time of the event.
 
 Example: [2026-04-08T13:48:01Z]. *)
@@ -59,7 +59,7 @@ Example: [2026-04-08T13:48:01Z]. *)
     name:string ->
     points:int ->
     risk_level:Risk_level.t ->
-    timestamp:string ->
+    ?timestamp:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -73,7 +73,7 @@ module Risk_events : sig
 
 Example: [jdoe@example.com]. *)
     events : Risk_event.t list;  (** Risk events of the user on this page. *)
-    last_reset_time : string option;
+    last_reset_time : Ptime.t option;
         (** Time of the last risk score reset of the user. The value is null when the score was never reset. *)
     name : string;  (** Name of the user.
 
@@ -88,7 +88,7 @@ Example: [John Doe]. *)
   val make :
     email:string ->
     events:Risk_event.t list ->
-    ?last_reset_time:string ->
+    ?last_reset_time:Ptime.t ->
     name:string ->
     ?risk_level:Risk_level.t ->
     unit ->

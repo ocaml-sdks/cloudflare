@@ -75,7 +75,7 @@ Example: [true]. *)
         (** The feature identifier.
 
 Example: [csam_scanner]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** When the setting was last modified. Currently always null as the server does not populate this field. *)
     value : Csam_scanner_value.t option;
         (** The CSAM Scanner feature configuration values. Contains the notification email and scanning enablement settings. *)
@@ -87,7 +87,7 @@ Example: [csam_scanner]. *)
   val make :
     ?editable:bool ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?value:Csam_scanner_value.t ->
     unit ->
     t

@@ -30,7 +30,7 @@ module Scans_result_tasks_item : sig
   type t = {
     country : string;  (** Alpha-2 country code *)
     success : bool;  (** Whether scan was successful or not *)
-    time : string;  (** When scan was submitted (UTC) *)
+    time : Ptime.t option;  (** When scan was submitted (UTC) *)
     url : string;
         (** Scan url (after redirects)
 
@@ -48,7 +48,7 @@ Example: [public]. *)
   val make :
     country:string ->
     success:bool ->
-    time:string ->
+    ?time:Ptime.t ->
     url:string ->
     uuid:string ->
     visibility:Scans_result_tasks_item_visibility.t ->
@@ -1011,8 +1011,8 @@ val scans :
   ?scan_id:string ->
   ?limit:int ->
   ?next_cursor:string ->
-  ?date_start:string ->
-  ?date_end:string ->
+  ?date_start:Ptime.t ->
+  ?date_end:Ptime.t ->
   ?url:string ->
   ?hostname:string ->
   ?path:string ->

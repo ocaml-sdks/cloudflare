@@ -11,7 +11,7 @@
 (** Type of the [liveInputs] member of {!List_result.t}. *)
 module Live_input_object_without_url : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** The date and time the live input was created.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -28,7 +28,7 @@ Example: [true]. *)
           "A user modifiable key-value store used to reference other systems \
            of record for managing live inputs.\n\n\
            Example: [{\"name\":\"test stream 1\"}]."]
-    modified : string option;
+    modified : Ptime.t option;
         (** The date and time the live input was last modified.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -42,11 +42,11 @@ Example: [66be4bf738797e01e1fca35a7bdecdcd]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?delete_recording_after_days:float ->
     ?enabled:bool ->
     ?meta:Jsont.json ->
-    ?modified:string ->
+    ?modified:Ptime.t ->
     ?uid:string ->
     unit ->
     t
@@ -344,7 +344,7 @@ end
 (** Details about a live input. *)
 module Live_input : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** The date and time the live input was created.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -356,7 +356,7 @@ Example: [45]. *)
         (** Indicates whether the live input is enabled and can accept streams.
 
 Example: [true]. *)
-    keys_rotated_at : string option;
+    keys_rotated_at : Ptime.t option;
         (** The date and time the live input keys were last rotated. Omitted for live inputs that have never had their keys rotated.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -365,7 +365,7 @@ Example: [2014-01-02T02:20:00Z]. *)
           "A user modifiable key-value store used to reference other systems \
            of record for managing live inputs.\n\n\
            Example: [{\"name\":\"test stream 1\"}]."]
-    modified : string option;
+    modified : Ptime.t option;
         (** The date and time the live input was last modified.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -407,12 +407,12 @@ Example: [66be4bf738797e01e1fca35a7bdecdcd]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?delete_recording_after_days:float ->
     ?enabled:bool ->
-    ?keys_rotated_at:string ->
+    ?keys_rotated_at:Ptime.t ->
     ?meta:Jsont.json ->
-    ?modified:string ->
+    ?modified:Ptime.t ->
     ?playback:Live_input_playback.t ->
     ?prefer_low_latency:bool ->
     ?recording:Live_input_recording_settings.t ->

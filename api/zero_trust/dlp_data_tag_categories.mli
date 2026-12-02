@@ -11,22 +11,22 @@
 (** Type of the [tags] member of {!Data_tag_category.t}. *)
 module Data_tag : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     id : string;
     name : string;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     id:string ->
     name:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -35,26 +35,26 @@ end
 (** An item of the response of {!val-list}. *)
 module Data_tag_category : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     id : string;
     name : string;
     tags : Data_tag.t list;
     template_id : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     id:string ->
     name:string ->
     tags:Data_tag.t list ->
     ?template_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

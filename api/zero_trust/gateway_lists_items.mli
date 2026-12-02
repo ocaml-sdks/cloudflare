@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** Provide the list item description (optional).
 
@@ -26,7 +26,7 @@ Example: [8GE8721REF]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string -> ?description:string -> ?value:string -> unit -> t
+    ?created_at:Ptime.t -> ?description:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

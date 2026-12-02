@@ -119,13 +119,13 @@ Example: [event==disconnect%20AND%20coloName!=SFO]. *)
            duration99th              | 99th percentile connection duration | \
            1.0                      | Time in milliseconds.\n\n\
            Example: [[\"count\",\"bytesIngress\"]]."]
-    since : string option;
+    since : Ptime.t option;
     sort : string list option;
         [@ocaml.doc
           "The sort order for the result set; sort fields must be included in \
            [metrics] or [dimensions].\n\n\
            Example: [[\"+count\",\"-bytesIngress\"]]."]
-    until : string option;
+    until : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -136,9 +136,9 @@ Example: [event==disconnect%20AND%20coloName!=SFO]. *)
     ?filters:string ->
     ?limit:float ->
     ?metrics:Metrics_item.t list ->
-    ?since:string ->
+    ?since:Ptime.t ->
     ?sort:string list ->
-    ?until:string ->
+    ?until:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -165,7 +165,7 @@ Example: [3]. *)
     rows : float;  (** Total number of rows in the result.
 
 Example: [5]. *)
-    time_intervals : string list list option;
+    time_intervals : Ptime.t list list option;
         (** List of time interval buckets: \[start, end\]. *)
     totals : float Cloudflare_runtime.String_map.t;
         [@ocaml.doc
@@ -183,7 +183,7 @@ Example: [5]. *)
     min:float Cloudflare_runtime.String_map.t ->
     query:Query.t ->
     rows:float ->
-    ?time_intervals:string list list ->
+    ?time_intervals:Ptime.t list list ->
     totals:float Cloudflare_runtime.String_map.t ->
     unit ->
     t
@@ -221,10 +221,10 @@ val get :
   zone_id:string ->
   ?dimensions:Dimensions_item.t list ->
   ?sort:string list ->
-  ?until:string ->
+  ?until:Ptime.t ->
   ?metrics:Metrics_item.t list ->
   ?filters:string ->
-  ?since:string ->
+  ?since:Ptime.t ->
   time_delta:Get_time_delta.t ->
   unit ->
   Get_result.t Cloudflare_runtime.op

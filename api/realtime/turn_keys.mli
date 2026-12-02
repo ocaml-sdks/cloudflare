@@ -11,11 +11,11 @@
 (** An item of the response of {!val-list}. *)
 module Turn_key_object : sig
   type t = {
-    created : string;
+    created : Ptime.t option;
         (** The date and time the item was created.
 
 Example: [2014-01-02T02:20:00Z]. *)
-    modified : string;
+    modified : Ptime.t option;
         (** The date and time the item was last modified.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -33,7 +33,12 @@ Example: [2a95132c15732412d22c1476fa83f27a]. *)
   (** JSON codec. *)
 
   val make :
-    created:string -> modified:string -> name:string -> uid:string -> unit -> t
+    ?created:Ptime.t ->
+    ?modified:Ptime.t ->
+    name:string ->
+    uid:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -56,11 +61,11 @@ end
 (** Response of {!val-create}. *)
 module Turn_key_with_key : sig
   type t = {
-    created : string;
+    created : Ptime.t option;
         (** The date and time the item was created.
 
 Example: [2014-01-02T02:20:00Z]. *)
-    modified : string;
+    modified : Ptime.t option;
         (** The date and time the item was last modified.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -82,8 +87,8 @@ Example: [2a95132c15732412d22c1476fa83f27a]. *)
   (** JSON codec. *)
 
   val make :
-    created:string ->
-    modified:string ->
+    ?created:Ptime.t ->
+    ?modified:Ptime.t ->
     name:string ->
     secret:string ->
     uid:string ->

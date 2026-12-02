@@ -336,15 +336,15 @@ end
 module Hyperdrive_config_response = struct
   type t = {
     caching : Hyperdrive_caching_response.t;
-    created_on : string option;
+    created_on : Ptime.t option;
     id : string;
     integration : Hyperdrive_planet_scale_integration.t option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     mtls : Hyperdrive_mtls.t option;
     name : string;
     origin : Hyperdrive_origin_full.t;
     origin_connection_limit : int option;
-    restarted_on : string option;
+    restarted_on : Ptime.t option;
   }
 
   let jsont =
@@ -375,7 +375,8 @@ module Hyperdrive_config_response = struct
         })
     |> Jsont.Object.mem "caching" Hyperdrive_caching_response.jsont
          ~enc:(fun (r : t) -> r.caching)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -384,7 +385,8 @@ module Hyperdrive_config_response = struct
          (Jsont.option Hyperdrive_planet_scale_integration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "mtls" (Jsont.option Hyperdrive_mtls.jsont)
@@ -397,7 +399,8 @@ module Hyperdrive_config_response = struct
     |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origin_connection_limit)
-    |> Jsont.Object.mem "restarted_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "restarted_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.restarted_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -709,14 +712,14 @@ end
 module Hyperdrive_config = struct
   type t = {
     caching : Hyperdrive_caching.t option;
-    created_on : string option;
+    created_on : Ptime.t option;
     id : string;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     mtls : Hyperdrive_mtls.t option;
     name : string;
     origin : Hyperdrive_origin_full.t;
     origin_connection_limit : int option;
-    restarted_on : string option;
+    restarted_on : Ptime.t option;
   }
 
   let jsont =
@@ -746,7 +749,8 @@ module Hyperdrive_config = struct
     |> Jsont.Object.mem "caching" (Jsont.option Hyperdrive_caching.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.caching)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id"
@@ -754,7 +758,8 @@ module Hyperdrive_config = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "mtls" (Jsont.option Hyperdrive_mtls.jsont)
@@ -767,7 +772,8 @@ module Hyperdrive_config = struct
     |> Jsont.Object.mem "origin_connection_limit" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.origin_connection_limit)
-    |> Jsont.Object.mem "restarted_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "restarted_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.restarted_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

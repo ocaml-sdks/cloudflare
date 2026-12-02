@@ -54,7 +54,7 @@ end
 val get_bookmark :
   account_id:string ->
   database_id:string ->
-  ?timestamp:string ->
+  ?timestamp:Ptime.t ->
   unit ->
   Get_bookmark_result.t Cloudflare_runtime.op
 (** Get D1 database bookmark.
@@ -75,7 +75,7 @@ val restore :
   account_id:string ->
   database_id:string ->
   ?bookmark:string ->
-  ?timestamp:string ->
+  ?timestamp:Ptime.t ->
   unit ->
   Time_travel_restore_response.t Cloudflare_runtime.op
 (** Restore D1 Database to a bookmark or point in time.

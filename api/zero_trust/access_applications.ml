@@ -296,9 +296,9 @@ end
 module App_response_end_user_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allowed_idps : string list option;
     destinations : End_user_destinations_item.t list option;
     domain : string option;
@@ -342,13 +342,15 @@ module App_response_end_user_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allowed_idps"
@@ -2460,7 +2462,7 @@ module App_policy_response = struct
     purpose_justification_prompt : string option;
     purpose_justification_required : bool option;
     session_duration : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     decision : Decision.t option;
     exclude : Rule.t list option;
     id : string option;
@@ -2468,7 +2470,7 @@ module App_policy_response = struct
     name : string option;
     policy_resolution_account_id : string option;
     require : Rule.t list option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     account_id : string option;
     precedence : int option;
   }
@@ -2544,7 +2546,8 @@ module App_policy_response = struct
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "decision" (Jsont.option Decision.jsont)
@@ -2572,7 +2575,8 @@ module App_policy_response = struct
          (Jsont.option (Jsont.list Rule.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
@@ -2614,9 +2618,9 @@ end
 module App_response_self_hosted_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allow_authenticate_via_warp : bool option;
     allow_iframe : bool option;
     allowed_idps : string list option;
@@ -2732,13 +2736,15 @@ module App_response_self_hosted_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
@@ -3034,7 +3040,7 @@ module Saml_saas_app = struct
   type t = {
     auth_type : Saml_saas_app_auth_type.t option;
     consumer_service_url : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     custom_attributes : Saml_saas_app_custom_attributes_item.t list option;
     default_relay_state : string option;
     idp_entity_id : string option;
@@ -3044,7 +3050,7 @@ module Saml_saas_app = struct
     saml_attribute_transform_jsonata : string option;
     sp_entity_id : string option;
     sso_endpoint : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -3085,7 +3091,8 @@ module Saml_saas_app = struct
     |> Jsont.Object.mem "consumer_service_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.consumer_service_url)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "custom_attributes"
@@ -3118,7 +3125,8 @@ module Saml_saas_app = struct
     |> Jsont.Object.mem "sso_endpoint" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sso_endpoint)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -3336,7 +3344,7 @@ module Oidc_saas_app = struct
     auth_type : Oidc_saas_app_auth_type.t option;
     client_id : string option;
     client_secret : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     custom_claims : Oidc_saas_app_custom_claims_item.t list option;
     grant_types : Oidc_saas_app_grant_types_item.t list option;
     group_filter_regex : string option;
@@ -3346,7 +3354,7 @@ module Oidc_saas_app = struct
     redirect_uris : string list option;
     refresh_token_options : Oidc_saas_app_refresh_token_options.t option;
     scopes : Oidc_saas_app_scopes_item.t list option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -3406,7 +3414,8 @@ module Oidc_saas_app = struct
     |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_secret)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "custom_claims"
@@ -3439,7 +3448,8 @@ module Oidc_saas_app = struct
          (Jsont.option (Jsont.list Oidc_saas_app_scopes_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -3599,9 +3609,9 @@ end
 module App_response_saa_s_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allowed_idps : string list option;
     app_launcher_visible : bool option;
     auto_redirect_to_identity : bool option;
@@ -3654,13 +3664,15 @@ module App_response_saa_s_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allowed_idps"
@@ -3789,9 +3801,9 @@ end
 module App_response_browser_ssh_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allow_authenticate_via_warp : bool option;
     allow_iframe : bool option;
     allowed_idps : string list option;
@@ -3907,13 +3919,15 @@ module App_response_browser_ssh_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
@@ -4137,9 +4151,9 @@ end
 module App_response_browser_vnc_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allow_authenticate_via_warp : bool option;
     allow_iframe : bool option;
     allowed_idps : string list option;
@@ -4255,13 +4269,15 @@ module App_response_browser_vnc_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
@@ -4533,9 +4549,9 @@ end
 module App_response_app_launcher_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allowed_idps : string list option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
@@ -4603,13 +4619,15 @@ module App_response_app_launcher_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allowed_idps"
@@ -4760,9 +4778,9 @@ end
 module App_response_device_enrollment_permissions_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allowed_idps : string list option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
@@ -4813,13 +4831,15 @@ module App_response_device_enrollment_permissions_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allowed_idps"
@@ -4943,9 +4963,9 @@ end
 module App_response_browser_isolation_permissions_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allowed_idps : string list option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
@@ -4996,13 +5016,15 @@ module App_response_browser_isolation_permissions_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allowed_idps"
@@ -5126,9 +5148,9 @@ end
 module App_response_gateway_identity_proxy_endpoint_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allowed_idps : string list option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
@@ -5179,13 +5201,15 @@ module App_response_gateway_identity_proxy_endpoint_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allowed_idps"
@@ -5308,9 +5332,9 @@ end
 module App_response_bookmark_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     app_launcher_visible : bool option;
     domain : string option;
     logo_url : string option;
@@ -5351,13 +5375,15 @@ module App_response_bookmark_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
@@ -5551,7 +5577,7 @@ module Infra_policy_resp = struct
   type t = {
     connection_rules : Connection_rules_infra.t option;
     mfa_config : Infra_mfa_config.t option;
-    created_at : string option;
+    created_at : Ptime.t option;
     decision : Decision.t option;
     exclude : Rule.t list option;
     id : string option;
@@ -5559,7 +5585,7 @@ module Infra_policy_resp = struct
     name : string option;
     policy_resolution_account_id : string option;
     require : Rule.t list option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -5597,7 +5623,8 @@ module Infra_policy_resp = struct
     |> Jsont.Object.mem "mfa_config" (Jsont.option Infra_mfa_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mfa_config)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "decision" (Jsont.option Decision.jsont)
@@ -5625,7 +5652,8 @@ module Infra_policy_resp = struct
          (Jsont.option (Jsont.list Rule.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -5650,9 +5678,9 @@ end
 module App_response_infrastructure_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     mfa_config : Infra_mfa_config.t option;
     name : string option;
     session_duration : string option;
@@ -5690,13 +5718,15 @@ module App_response_infrastructure_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Infra_mfa_config.jsont)
@@ -5807,9 +5837,9 @@ end
 module App_response_browser_rdp_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     target_criteria : Target_criteria_self_hosted_app.t list;
     allow_authenticate_via_warp : bool option;
     allow_iframe : bool option;
@@ -5928,13 +5958,15 @@ module App_response_browser_rdp_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "target_criteria"
@@ -6164,9 +6196,9 @@ end
 module App_response_mcp_server_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allow_authenticate_via_warp : bool option;
     allowed_idps : string list option;
     auto_redirect_to_identity : bool option;
@@ -6243,13 +6275,15 @@ module App_response_mcp_server_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)
@@ -6413,9 +6447,9 @@ end
 module App_response_mcp_server_portal_application = struct
   type t = {
     aud : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     allow_authenticate_via_warp : bool option;
     allowed_idps : string list option;
     auto_redirect_to_identity : bool option;
@@ -6495,13 +6529,15 @@ module App_response_mcp_server_portal_application = struct
     |> Jsont.Object.mem "aud" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aud)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "allow_authenticate_via_warp" (Jsont.option Jsont.bool)

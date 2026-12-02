@@ -15,7 +15,7 @@ module Bookmarks : sig
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
     domain : string option;
         (** The domain of the Bookmark application.
 
@@ -30,7 +30,7 @@ Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg
         (** The name of the Bookmark application.
 
 Example: [My Website]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -38,12 +38,12 @@ Example: [My Website]. *)
 
   val make :
     ?app_launcher_visible:bool ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?domain:string ->
     ?id:string ->
     ?logo_url:string ->
     ?name:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

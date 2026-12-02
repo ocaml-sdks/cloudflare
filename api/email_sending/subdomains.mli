@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Sending_subdomain : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** The date and time the destination address has been created.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -27,7 +27,7 @@ Example: [false]. *)
         (** Whether Email Sending is enabled on this subdomain.
 
 Example: [true]. *)
-    modified : string option;
+    modified : Ptime.t option;
         (** The date and time the destination address was last modified.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -53,11 +53,11 @@ Example: [aabbccdd11223344aabbccdd11223344]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?dkim_selector:string ->
     ?drop_suppressed_recipients:bool ->
     ?enabled:bool ->
-    ?modified:string ->
+    ?modified:Ptime.t ->
     name:string ->
     ?preview_enabled:bool ->
     ?return_path_domain:string ->

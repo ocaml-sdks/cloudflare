@@ -34,12 +34,12 @@ module List_result_item : sig
     cost_in : float option;
     cost_out : float option;
     cost_type : string option;
-    created_at : string;
+    created_at : Ptime.t option;
     enable : bool option;
     id : string;
     model : string;
     model_rule : List_result_item_model_rule.t option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     token_pricing : string option;
     weight : int option;
   }
@@ -53,12 +53,12 @@ module List_result_item : sig
     ?cost_in:float ->
     ?cost_out:float ->
     ?cost_type:string ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?enable:bool ->
     id:string ->
     model:string ->
     ?model_rule:List_result_item_model_rule.t ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?token_pricing:string ->
     ?weight:int ->
     unit ->
@@ -143,12 +143,12 @@ module Create_result : sig
     cost_in : float option;
     cost_out : float option;
     cost_type : string option;
-    created_at : string;
+    created_at : Ptime.t option;
     enable : bool option;
     id : string;
     model : string;
     model_rule : List_result_item_model_rule.t option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     token_pricing : string option;
     weight : int option;
   }
@@ -162,12 +162,12 @@ module Create_result : sig
     ?cost_in:float ->
     ?cost_out:float ->
     ?cost_type:string ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?enable:bool ->
     id:string ->
     model:string ->
     ?model_rule:List_result_item_model_rule.t ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?token_pricing:string ->
     ?weight:int ->
     unit ->

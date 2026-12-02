@@ -65,13 +65,13 @@ end
 (** Type of the [meta] member of {!Summary_result.t}. *)
 module Summary_result_meta : sig
   type t = {
-    date : string;
+    date : Ptime.date option;
         (** Date of the returned scan (YYYY-MM-DD). May differ from the requested date if no scan exists for that exact date.
 
 Example: [2026-03-24]. *)
     domain_categories : Summary_result_meta_domain_categories_item.t list;
         (** Available domain sub-categories with their scan counts. Use as filter options for the domainCategory parameter. *)
-    last_updated : string;  (** Timestamp of the last dataset update. *)
+    last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
     normalization : Summary_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
     successful_domains : int;
@@ -85,9 +85,9 @@ Example: [2026-03-24]. *)
   (** JSON codec. *)
 
   val make :
-    date:string ->
+    ?date:Ptime.date ->
     domain_categories:Summary_result_meta_domain_categories_item.t list ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     normalization:Summary_result_meta_normalization.t ->
     successful_domains:int ->
     total_domains:int ->
@@ -141,7 +141,7 @@ end
 
 val summary :
   dimension:string ->
-  ?date:string ->
+  ?date:Ptime.date ->
   ?domain_category:string list ->
   ?name:string list ->
   ?format:Summary_format.t ->

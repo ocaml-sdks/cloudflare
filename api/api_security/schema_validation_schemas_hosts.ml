@@ -4,7 +4,7 @@
 
 module Schema_hosts = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     hosts : string list;
     name : string;
     schema_id : string;
@@ -15,7 +15,8 @@ module Schema_hosts = struct
       (fun created_at hosts name schema_id ->
         { created_at; hosts; name; schema_id })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "hosts"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -27,7 +28,7 @@ module Schema_hosts = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.schema_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?(hosts = []) ?(name = "") ~schema_id () =
+  let make ?created_at ?(hosts = []) ?(name = "") ~schema_id () =
     { created_at; hosts; name; schema_id }
 end
 

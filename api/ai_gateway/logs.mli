@@ -15,7 +15,7 @@ module List_item : sig
     collect_log_payload : bool option;
         (** Whether the request and response bodies were eligible to be stored. False when the request sent [cf-aig-collect-log-payload: false], logging was off, or the gateway does not store bodies for the request. Null for logs written before this field existed. *)
     cost : float option;
-    created_at : string;
+    created_at : Ptime.t option;
     custom_cost : bool option;
     duration : int;
     id : string;
@@ -41,7 +41,7 @@ module List_item : sig
     cached:bool ->
     ?collect_log_payload:bool ->
     ?cost:float ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?custom_cost:bool ->
     duration:int ->
     id:string ->
@@ -259,7 +259,7 @@ module Get_result : sig
     collect_log_payload : bool option;
         (** Whether the request and response bodies were eligible to be stored. False when the request sent [cf-aig-collect-log-payload: false], logging was off, or the gateway does not store bodies for the request. Null for logs written before this field existed. *)
     cost : float option;
-    created_at : string;
+    created_at : Ptime.t option;
     custom_cost : bool option;
     duration : int;
     id : string;
@@ -291,7 +291,7 @@ module Get_result : sig
     cached:bool ->
     ?collect_log_payload:bool ->
     ?cost:float ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?custom_cost:bool ->
     duration:int ->
     id:string ->
@@ -371,8 +371,8 @@ val list :
   ?filters:List_filters_item.t list ->
   ?meta_info:bool ->
   ?direction:List_direction.t ->
-  ?start_date:string ->
-  ?end_date:string ->
+  ?start_date:Ptime.t ->
+  ?end_date:Ptime.t ->
   ?min_cost:float ->
   ?max_cost:float ->
   ?min_tokens_in:float ->

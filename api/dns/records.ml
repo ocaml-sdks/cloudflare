@@ -1035,13 +1035,13 @@ module Dns_record_response = struct
     | Other of Jsont.json
 
   type t = {
-    comment_modified_on : string option;
-    created_on : string;
+    comment_modified_on : Ptime.t option;
+    created_on : Ptime.t option;
     id : string;
     meta : Dns_record_response_meta.t;
-    modified_on : string;
+    modified_on : Ptime.t option;
     proxiable : bool;
-    tags_modified_on : string option;
+    tags_modified_on : Ptime.t option;
     comment : string option;
     name : string;
     proxied : bool;
@@ -1200,23 +1200,27 @@ module Dns_record_response = struct
           ttl;
           type_;
         })
-    |> Jsont.Object.mem "comment_modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "comment_modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment_modified_on)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "meta" Dns_record_response_meta.jsont
          ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "proxiable"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.proxiable)
-    |> Jsont.Object.mem "tags_modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "tags_modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags_modified_on)
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
@@ -1287,7 +1291,7 @@ module Dns_record_response = struct
            ]
     |> Jsont.Object.finish
 
-  let make ?comment_modified_on ?(created_on = "") ~id ~meta ?(modified_on = "")
+  let make ?comment_modified_on ?created_on ~id ~meta ?modified_on
       ?(proxiable = false) ?tags_modified_on ?comment ~name ~proxied ~tags ~ttl
       ~type_ () =
     {

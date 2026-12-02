@@ -56,7 +56,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Devices : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** When the device was created.
 
 Example: [2017-06-14T00:00:00Z]. *)
@@ -76,7 +76,7 @@ Example: [1.1.1.1]. *)
         (** The device's public key.
 
 Example: [yek0SUYoOQ10vMGsIYAevozXUQpQtNFJFfFGqER/BGc=]. *)
-    last_seen : string option;
+    last_seen : Ptime.t option;
         (** When the device last connected to Cloudflare services.
 
 Example: [2017-06-14T00:00:00Z]. *)
@@ -111,7 +111,7 @@ Example: [10.0.0]. *)
         (** Additional operating system version details. For Windows, the UBR (Update Build Revision). For Mac or iOS, the Product Version Extra. For Linux, the distribution name and version.
 
 Example: [(a) or 6889 or Ubuntu 24.04]. *)
-    revoked_at : string option;
+    revoked_at : Ptime.t option;
         (** When the device was revoked.
 
 Example: [2017-06-14T00:00:00Z]. *)
@@ -119,7 +119,7 @@ Example: [2017-06-14T00:00:00Z]. *)
         (** The device serial number.
 
 Example: [EXAMPLEHMD6R]. *)
-    updated : string option;
+    updated : Ptime.t option;
         (** When the device was updated.
 
 Example: [2017-06-14T00:00:00Z]. *)
@@ -133,13 +133,13 @@ Example: [1.0.0]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?deleted:bool ->
     ?device_type:Platform.t ->
     ?id:string ->
     ?ip:string ->
     ?key:string ->
-    ?last_seen:string ->
+    ?last_seen:Ptime.t ->
     ?mac_address:string ->
     ?manufacturer:string ->
     ?model:string ->
@@ -148,9 +148,9 @@ Example: [1.0.0]. *)
     ?os_distro_revision:string ->
     ?os_version:string ->
     ?os_version_extra:string ->
-    ?revoked_at:string ->
+    ?revoked_at:Ptime.t ->
     ?serial_number:string ->
-    ?updated:string ->
+    ?updated:Ptime.t ->
     ?user:User.t ->
     ?version:string ->
     unit ->
@@ -194,7 +194,7 @@ end
 module Device : sig
   type t = {
     account : Account.t option;
-    created : string option;
+    created : Ptime.t option;
         (** When the device was created.
 
 Example: [2017-06-14T00:00:00Z]. *)
@@ -221,7 +221,7 @@ Example: [yek0SUYoOQ10vMGsIYAevozXUQpQtNFJFfFGqER/BGc=]. *)
     key_type : string option;  (** Type of the key.
 
 Example: [curve25519]. *)
-    last_seen : string option;
+    last_seen : Ptime.t option;
         (** When the device last connected to Cloudflare services.
 
 Example: [2017-06-14T00:00:00Z]. *)
@@ -248,7 +248,7 @@ Example: [EXAMPLEHMD6R]. *)
         (** Type of the tunnel connection used.
 
 Example: [masque]. *)
-    updated : string option;
+    updated : Ptime.t option;
         (** When the device was updated.
 
 Example: [2017-06-14T00:00:00Z]. *)
@@ -263,7 +263,7 @@ Example: [1.0.0]. *)
 
   val make :
     ?account:Account.t ->
-    ?created:string ->
+    ?created:Ptime.t ->
     ?deleted:bool ->
     ?device_type:string ->
     ?gateway_device_id:string ->
@@ -271,14 +271,14 @@ Example: [1.0.0]. *)
     ?ip:string ->
     ?key:string ->
     ?key_type:string ->
-    ?last_seen:string ->
+    ?last_seen:Ptime.t ->
     ?mac_address:string ->
     ?model:string ->
     ?name:string ->
     ?os_version:string ->
     ?serial_number:string ->
     ?tunnel_type:string ->
-    ?updated:string ->
+    ?updated:Ptime.t ->
     ?user:User.t ->
     ?version:string ->
     unit ->

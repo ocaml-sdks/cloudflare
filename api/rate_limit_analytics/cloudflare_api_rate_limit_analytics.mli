@@ -91,8 +91,9 @@ module Rate_limit_analytics_timeseries_point : sig
   type t = {
     rules : Rate_limit_analytics_rule_rollup.t Cloudflare_runtime.String_map.t;
         (** Contains rule-level analytics for this time segment. *)
-    since : string;  (** Start of the time segment formatted as RFC 3339. *)
-    until : string;
+    since : Ptime.t option;
+        (** Start of the time segment formatted as RFC 3339. *)
+    until : Ptime.t option;
         (** Exclusive end of the time segment formatted as RFC 3339. *)
   }
 
@@ -101,8 +102,8 @@ module Rate_limit_analytics_timeseries_point : sig
 
   val make :
     rules:Rate_limit_analytics_rule_rollup.t Cloudflare_runtime.String_map.t ->
-    since:string ->
-    until:string ->
+    ?since:Ptime.t ->
+    ?until:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -113,7 +114,7 @@ module Rate_limit_analytics : sig
   type t = {
     labels : string Cloudflare_runtime.String_map.t;
         (** Mapping from rule ID to human-readable description of the rule. *)
-    since : string;
+    since : Ptime.t option;
         (** Start of the queried time period formatted as RFC 3339.
 
 Example: [2024-01-01T00:00:00Z]. *)
@@ -123,7 +124,7 @@ Example: [2024-01-01T00:00:00Z]. *)
 Example: [3600]. *)
     timeseries : Rate_limit_analytics_timeseries_point.t list;
         (** Time series with analytics data for each time segment. *)
-    until : string;
+    until : Ptime.t option;
         (** Exclusive end of the queried time period formatted as RFC 3339.
 
 Example: [2024-01-02T00:00:00Z]. *)
@@ -137,10 +138,10 @@ Example: [123]. *)
 
   val make :
     labels:string Cloudflare_runtime.String_map.t ->
-    since:string ->
+    ?since:Ptime.t ->
     time_delta:int ->
     timeseries:Rate_limit_analytics_timeseries_point.t list ->
-    until:string ->
+    ?until:Ptime.t ->
     ?zone_id:int64 ->
     unit ->
     t
@@ -153,8 +154,8 @@ end
 
 val get :
   zone_id:string ->
-  since:string ->
-  until:string ->
+  since:Ptime.t ->
+  until:Ptime.t ->
   time_delta:int ->
   unit ->
   Rate_limit_analytics.t Cloudflare_runtime.op

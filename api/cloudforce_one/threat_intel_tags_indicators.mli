@@ -53,7 +53,7 @@ end
 (** Type of the [indicators] member of {!List_response.t}. *)
 module List_response_indicators_item : sig
   type t = {
-    created_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     dataset_id : string option;
         (** The dataset ID this indicator belongs to. Included in list responses.
 
@@ -69,7 +69,7 @@ Example: [dataset-uuid-123]. *)
         (** Traffic Light Protocol designation. UPPERCASE. Possible values: CLEAR, GREEN, AMBER, AMBER-STRICT, RED, PURPLE. Null when not set.
 
 Example: [AMBER]. *)
-    updated_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
     value : string;  (** Example: [malicious-domain.com]. *)
   }
@@ -78,14 +78,14 @@ Example: [AMBER]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?dataset_id:string ->
     indicator_type:string ->
     ?related_events:List_response_indicators_item_related_events_item.t list ->
     ?related_events_has_more:bool ->
     ?tags:List_response_indicators_item_tags_item.t list ->
     ?tlp:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     uuid:string ->
     value:string ->
     unit ->

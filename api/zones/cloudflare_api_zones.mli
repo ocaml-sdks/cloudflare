@@ -237,7 +237,7 @@ end
 module Zone : sig
   type t = {
     account : Zone_account.t;  (** The account the zone belongs to. *)
-    activated_on : string option;
+    activated_on : Ptime.t option;
         (** The last time proof of ownership was detected and the zone was made active.
 
 Example: [2014-01-02T00:01:00.12345Z]. *)
@@ -245,7 +245,7 @@ Example: [2014-01-02T00:01:00.12345Z]. *)
         (** Allows the customer to use a custom apex. {e Tenants Only Configuration}.
 
 Example: [cdn.cloudflare.com]. *)
-    created_on : string;
+    created_on : Ptime.t option;
         (** When the zone was created.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -258,7 +258,7 @@ Example: [7200]. *)
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     meta : Zone_meta.t;  (** Metadata about the zone. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** When the zone was last modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -325,13 +325,13 @@ Example: [284344499-1084221259]. *)
 
   val make :
     account:Zone_account.t ->
-    ?activated_on:string ->
+    ?activated_on:Ptime.t ->
     ?cname_suffix:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?development_mode:float ->
     id:string ->
     meta:Zone_meta.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     ?name_servers:string list ->
     ?original_dnshost:string ->

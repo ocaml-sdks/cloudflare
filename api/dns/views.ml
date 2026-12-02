@@ -4,8 +4,8 @@
 
 module Dns_view_response = struct
   type t = {
-    created_time : string;
-    modified_time : string;
+    created_time : Ptime.t option;
+    modified_time : Ptime.t option;
     name : string;
     zones : string list;
     id : string;
@@ -16,10 +16,12 @@ module Dns_view_response = struct
       (fun created_time modified_time name zones id ->
         { created_time; modified_time; name; zones; id })
     |> Jsont.Object.mem "created_time"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_time)
     |> Jsont.Object.mem "modified_time"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_time)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -31,7 +33,7 @@ module Dns_view_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_time = "") ?(modified_time = "") ~name ~zones ~id () =
+  let make ?created_time ?modified_time ~name ~zones ~id () =
     { created_time; modified_time; name; zones; id }
 end
 
@@ -73,8 +75,8 @@ end
 
 module Dns_view_post = struct
   type t = {
-    created_time : string option;
-    modified_time : string option;
+    created_time : Ptime.t option;
+    modified_time : Ptime.t option;
     name : string option;
     zones : string list option;
   }
@@ -83,10 +85,12 @@ module Dns_view_post = struct
     Jsont.Object.map ~kind:"Dns_view_post"
       (fun created_time modified_time name zones ->
         { created_time; modified_time; name; zones })
-    |> Jsont.Object.mem "created_time" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_time)
-    |> Jsont.Object.mem "modified_time" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_time)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -104,8 +108,8 @@ end
 
 module Dns_view_patch = struct
   type t = {
-    created_time : string option;
-    modified_time : string option;
+    created_time : Ptime.t option;
+    modified_time : Ptime.t option;
     name : string option;
     zones : string list option;
   }
@@ -114,10 +118,12 @@ module Dns_view_patch = struct
     Jsont.Object.map ~kind:"Dns_view_patch"
       (fun created_time modified_time name zones ->
         { created_time; modified_time; name; zones })
-    |> Jsont.Object.mem "created_time" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_time)
-    |> Jsont.Object.mem "modified_time" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_time)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

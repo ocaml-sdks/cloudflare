@@ -12,7 +12,7 @@
 module Trusted_domain : sig
   type t = {
     comments : string option;  (** Example: [Trusted partner domain]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string option;
         (** Trusted domain identifier.
 
@@ -29,13 +29,13 @@ Example: [false]. *)
         (** Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     pattern : string option;
         (** The domain pattern to trust, e.g. [example.com].
 
@@ -47,13 +47,13 @@ Example: [example.com]. *)
 
   val make :
     ?comments:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
     ?is_recent:bool ->
     ?is_regex:bool ->
     ?is_similarity:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?pattern:string ->
     unit ->
     t
@@ -101,7 +101,7 @@ module Create_trusted_domain : sig
         (** Example: [Trusted partner domain].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string option;
         (** Trusted domain identifier.
 
@@ -118,13 +118,13 @@ Example: [false]. *)
         (** Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     pattern : string option;
         (** The domain pattern to trust, e.g. [example.com].
 
@@ -136,13 +136,13 @@ Example: [example.com]. *)
 
   val make :
     ?comments:string option ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
     ?is_recent:bool ->
     ?is_regex:bool ->
     ?is_similarity:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?pattern:string ->
     unit ->
     t
@@ -172,7 +172,7 @@ module Bulk_apply_body_patches_item : sig
         (** Example: [Trusted partner domain].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string;
         (** Trusted domain identifier.
 
@@ -189,13 +189,13 @@ Example: [false]. *)
         (** Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     pattern : string option;
         (** The domain pattern to trust, e.g. [example.com].
 
@@ -207,13 +207,13 @@ Example: [example.com]. *)
 
   val make :
     ?comments:string option ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     ?is_recent:bool ->
     ?is_regex:bool ->
     ?is_similarity:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?pattern:string ->
     unit ->
     t
@@ -227,7 +227,7 @@ module Bulk_apply_body_puts_item : sig
         (** Example: [Trusted partner domain].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string;
         (** Trusted domain identifier.
 
@@ -244,13 +244,13 @@ Example: [false]. *)
         (** Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     pattern : string option;
         (** The domain pattern to trust, e.g. [example.com].
 
@@ -262,13 +262,13 @@ Example: [example.com]. *)
 
   val make :
     ?comments:string option ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     ?is_recent:bool ->
     ?is_regex:bool ->
     ?is_similarity:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?pattern:string ->
     unit ->
     t
@@ -346,7 +346,7 @@ module Update_trusted_domain : sig
         (** Example: [Trusted partner domain].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string option;
         (** Trusted domain identifier.
 
@@ -363,13 +363,13 @@ Example: [false]. *)
         (** Select for partner or other approved domains that have similar spelling to your connected domains. Prevents listed domains from triggering a Spoof disposition.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     pattern : string option;
         (** The domain pattern to trust, e.g. [example.com].
 
@@ -381,13 +381,13 @@ Example: [example.com]. *)
 
   val make :
     ?comments:string option ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
     ?is_recent:bool ->
     ?is_regex:bool ->
     ?is_similarity:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?pattern:string ->
     unit ->
     t

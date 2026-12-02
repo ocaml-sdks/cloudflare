@@ -58,12 +58,12 @@ module Lifecycle_age_condition_2 = struct
 end
 
 module Lifecycle_date_condition = struct
-  type t = { date : string }
+  type t = { date : Ptime.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Lifecycle_date_condition" (fun date -> { date })
-    |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
+    |> Jsont.Object.mem "date" Openapi_runtime.date_time ~enc:(fun (r : t) ->
+        r.date)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~date () = { date }

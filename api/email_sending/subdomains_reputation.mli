@@ -31,8 +31,8 @@ end
 val get_complaints :
   zone_id:string ->
   subdomain_id:string ->
-  start_at:string ->
-  end_at:string ->
+  start_at:Ptime.t ->
+  end_at:Ptime.t ->
   unit ->
   Sending_subdomain_reputation_complaints.t Cloudflare_runtime.op
 (** Get sending subdomain complaint count.

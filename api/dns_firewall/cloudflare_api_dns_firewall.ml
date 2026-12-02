@@ -35,7 +35,7 @@ module Dns_firewall_cluster_response = struct
     upstream_ips : string list;
     dns_firewall_ips : string list;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
   }
 
   let jsont =
@@ -106,13 +106,14 @@ module Dns_firewall_cluster_response = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?attack_mitigation ~deprecate_any_requests ~ecs_fallback
       ~maximum_cache_ttl ~minimum_cache_ttl ~name ?negative_cache_ttl ?ratelimit
-      ~retries ~upstream_ips ~dns_firewall_ips ~id ~modified_on () =
+      ~retries ~upstream_ips ~dns_firewall_ips ~id ?modified_on () =
     {
       attack_mitigation;
       deprecate_any_requests;

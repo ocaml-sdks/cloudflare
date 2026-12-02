@@ -54,7 +54,7 @@ module Asset = struct
     id : string option;
     link : string option;
     name : string;
-    updated : string option;
+    updated : Ptime.t option;
   }
 
   let jsont =
@@ -78,7 +78,8 @@ module Asset = struct
          ~enc:(fun (r : t) -> r.link)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -89,15 +90,15 @@ end
 
 module Dlp_context = struct
   type t = {
-    created : string;
-    deleted : string option;
+    created : Ptime.t option;
+    deleted : Ptime.t option;
     entry_ids : string list;
     id : string option;
     match_context_max_extent : int64 option;
     match_context_min_extent : int64 option;
     match_context_payload : Jsont.json option;
     profile_id : string;
-    updated : string;
+    updated : Ptime.t option;
   }
 
   let jsont =
@@ -124,9 +125,12 @@ module Dlp_context = struct
           profile_id;
           updated;
         })
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "deleted"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted)
     |> Jsont.Object.mem "entry_ids"
@@ -148,13 +152,14 @@ module Dlp_context = struct
     |> Jsont.Object.mem "profile_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.profile_id)
-    |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created = "") ?deleted ~entry_ids ?id ?match_context_max_extent
-      ?match_context_min_extent ?match_context_payload ~profile_id
-      ?(updated = "") () =
+  let make ?created ?deleted ~entry_ids ?id ?match_context_max_extent
+      ?match_context_min_extent ?match_context_payload ~profile_id ?updated () =
     {
       created;
       deleted;
@@ -200,7 +205,7 @@ end
 
 module Remediation_job_summary = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
     stale : bool;
     status : Remediation_job_status_enum.t;
@@ -210,7 +215,8 @@ module Remediation_job_summary = struct
     Jsont.Object.map ~kind:"Remediation_job_summary"
       (fun created_at id stale status -> { created_at; id; stale; status })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -220,7 +226,7 @@ module Remediation_job_summary = struct
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~id ~stale ~status () = { created_at; id; stale; status }
+  let make ?created_at ~id ~stale ~status () = { created_at; id; stale; status }
 end
 
 module Webhook_invocation_summary_latest_job_status = struct
@@ -245,7 +251,7 @@ end
 
 module Webhook_invocation_summary_latest_job = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
     stale : bool;
     status : Webhook_invocation_summary_latest_job_status.t;
@@ -255,7 +261,8 @@ module Webhook_invocation_summary_latest_job = struct
     Jsont.Object.map ~kind:"Webhook_invocation_summary_latest_job"
       (fun created_at id stale status -> { created_at; id; stale; status })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -266,7 +273,7 @@ module Webhook_invocation_summary_latest_job = struct
            r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~id ~stale ~status () = { created_at; id; stale; status }
+  let make ?created_at ~id ~stale ~status () = { created_at; id; stale; status }
 end
 
 module Webhook_invocation_summary = struct
@@ -296,7 +303,7 @@ end
 
 module Finding_instance = struct
   type t = {
-    affliction_date : string;
+    affliction_date : Ptime.t option;
     asset : Asset.t;
     dlp_contexts : Dlp_context.t list;
     id : string option;
@@ -326,7 +333,8 @@ module Finding_instance = struct
           webhooks;
         })
     |> Jsont.Object.mem "affliction_date"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.affliction_date)
     |> Jsont.Object.mem "asset" Asset.jsont ~enc:(fun (r : t) -> r.asset)
     |> Jsont.Object.mem "dlp_contexts"
@@ -351,7 +359,7 @@ module Finding_instance = struct
          ~enc:(fun (r : t) -> r.webhooks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~affliction_date ~asset ?(dlp_contexts = []) ?id ?is_archived
+  let make ?affliction_date ~asset ?(dlp_contexts = []) ?id ?is_archived
       ~remediations ~webhooks () =
     {
       affliction_date;
@@ -491,8 +499,8 @@ end
 module Finding_instance_export_filter_request = struct
   type t = {
     archived : bool option;
-    max_affliction_date : string option;
-    min_affliction_date : string option;
+    max_affliction_date : Ptime.t option;
+    min_affliction_date : Ptime.t option;
     orders : Finding_instance_export_order_filter_request.t list option;
     search : string option;
   }
@@ -504,10 +512,12 @@ module Finding_instance_export_filter_request = struct
     |> Jsont.Object.mem "archived" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.archived)
-    |> Jsont.Object.mem "max_affliction_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "max_affliction_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_affliction_date)
-    |> Jsont.Object.mem "min_affliction_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "min_affliction_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_affliction_date)
     |> Jsont.Object.mem "orders"
@@ -654,10 +664,10 @@ let list ~account_id ~finding_id ?archived ?cursor ?direction
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "max_affliction_date" Stdlib.Fun.id
-             max_affliction_date;
-           Cloudflare_runtime.Query.opt "min_affliction_date" Stdlib.Fun.id
-             min_affliction_date;
+           Cloudflare_runtime.Query.opt "max_affliction_date"
+             Openapi_runtime.date_time_to_string max_affliction_date;
+           Cloudflare_runtime.Query.opt "min_affliction_date"
+             Openapi_runtime.date_time_to_string min_affliction_date;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;

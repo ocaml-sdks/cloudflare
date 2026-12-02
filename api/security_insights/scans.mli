@@ -52,7 +52,7 @@ module Scan_status_response : sig
         (** An opaque identifier for the scan.
 
 Example: [d5e94e48-504f-4a7f-a8c4-e0dc2e05e5f2]. *)
-    started_at : string;
+    started_at : Ptime.t option;
         (** The time at which the scan was started, in RFC 3339 format.
 
 Example: [2026-04-13T23:59:59Z]. *)
@@ -65,7 +65,7 @@ Example: [2026-04-13T23:59:59Z]. *)
 
   val make :
     scan_id:string ->
-    started_at:string ->
+    ?started_at:Ptime.t ->
     status:Scan_status_response_status.t ->
     unit ->
     t

@@ -25,7 +25,7 @@ end
 
 module Nameserver_set_standard_response = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
     ip_set : int64;
     name : string;
@@ -38,7 +38,8 @@ module Nameserver_set_standard_response = struct
       (fun created_on id ip_set name advanced nameservers ->
         { created_on; id; ip_set; name; advanced; nameservers })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -55,7 +56,7 @@ module Nameserver_set_standard_response = struct
          ~enc:(fun (r : t) -> r.nameservers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_on = "") ~id ~ip_set ~name ~advanced ~nameservers () =
+  let make ?created_on ~id ~ip_set ~name ~advanced ~nameservers () =
     { created_on; id; ip_set; name; advanced; nameservers }
 end
 
@@ -112,7 +113,7 @@ end
 
 module Nameserver_set_advanced_response = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
     ip_set : int64;
     name : string;
@@ -125,7 +126,8 @@ module Nameserver_set_advanced_response = struct
       (fun created_on id ip_set name advanced nameservers ->
         { created_on; id; ip_set; name; advanced; nameservers })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -142,7 +144,7 @@ module Nameserver_set_advanced_response = struct
          ~enc:(fun (r : t) -> r.nameservers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_on = "") ~id ~ip_set ~name ~advanced ~nameservers () =
+  let make ?created_on ~id ~ip_set ~name ~advanced ~nameservers () =
     { created_on; id; ip_set; name; advanced; nameservers }
 end
 

@@ -39,7 +39,7 @@ end
 (** Response of {!val-create}. *)
 module Rule : sig
   type t = {
-    created : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     host : string option;
         (** The hostname the rule will be applied to.
 
@@ -66,7 +66,7 @@ Example: [false]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?host:string ->
     ?id:string ->
     ?inclusive:bool ->

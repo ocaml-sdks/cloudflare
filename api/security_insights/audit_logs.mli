@@ -28,7 +28,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Audit_log : sig
   type t = {
-    changed_at : string option;  (** The timestamp when the change occurred. *)
+    changed_at : Ptime.t option;  (** The timestamp when the change occurred. *)
     changed_by : string option;
         (** The actor that made the change. 'system' for automated changes, or a user identifier.
 
@@ -55,7 +55,7 @@ Example: [019b0000-0000-7000-8000-000000000001]. *)
   (** JSON codec. *)
 
   val make :
-    ?changed_at:string ->
+    ?changed_at:Ptime.t ->
     ?changed_by:string ->
     ?current_value:string ->
     ?field_changed:Audit_log_field_changed.t ->
@@ -131,8 +131,8 @@ val list :
   ?cursor:string ->
   ?field_changed:List_field_changed.t ->
   ?changed_by:string ->
-  ?since:string ->
-  ?before:string ->
+  ?since:Ptime.t ->
+  ?before:Ptime.t ->
   ?order:List_order.t ->
   unit ->
   Audit_log.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -168,8 +168,8 @@ val get :
   ?cursor:string ->
   ?field_changed:List_field_changed.t ->
   ?changed_by:string ->
-  ?since:string ->
-  ?before:string ->
+  ?since:Ptime.t ->
+  ?before:Ptime.t ->
   ?order:List_order.t ->
   unit ->
   Audit_log.t Cloudflare_runtime.page Cloudflare_runtime.op

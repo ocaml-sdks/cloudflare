@@ -90,7 +90,7 @@ end
 (** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     enable : bool;
     filters : List_result_item_filters_item.t list;
     gateway_id : string;
@@ -98,7 +98,7 @@ module List_result_item : sig
 
 Example: [my-gateway]. *)
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
   }
 
@@ -106,12 +106,12 @@ Example: [my-gateway]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     enable:bool ->
     filters:List_result_item_filters_item.t list ->
     gateway_id:string ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     unit ->
     t
@@ -141,7 +141,7 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     enable : bool;
     filters : List_result_item_filters_item.t list;
     gateway_id : string;
@@ -149,7 +149,7 @@ module Create_result : sig
 
 Example: [my-gateway]. *)
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
   }
 
@@ -157,12 +157,12 @@ Example: [my-gateway]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     enable:bool ->
     filters:List_result_item_filters_item.t list ->
     gateway_id:string ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     unit ->
     t

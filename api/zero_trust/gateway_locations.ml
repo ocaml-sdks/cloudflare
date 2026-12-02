@@ -172,7 +172,7 @@ end
 module Locations = struct
   type t = {
     client_default : bool option;
-    created_at : string option;
+    created_at : Ptime.t option;
     dns64_enabled : bool option;
     dns_destination_ips_id : string option;
     dns_destination_ipv6_block_id : string option;
@@ -186,7 +186,7 @@ module Locations = struct
     max_ttl : Max_ttl.t option;
     name : string option;
     networks : Ipv4_network.t list option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -230,7 +230,8 @@ module Locations = struct
     |> Jsont.Object.mem "client_default" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_default)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "dns64_enabled" (Jsont.option Jsont.bool)
@@ -274,7 +275,8 @@ module Locations = struct
          (Jsont.option (Jsont.list Ipv4_network.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.networks)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -359,7 +359,7 @@ end
 module Create_result = struct
   type t = {
     columns : Create_result_columns_item.t list;
-    created_at : string;
+    created_at : Ptime.t option;
     created_by : string;
     description : string option;
     id : string;
@@ -368,7 +368,7 @@ module Create_result = struct
     project_id : string option;
     status : Create_result_status.t;
     tags : string list option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -405,7 +405,8 @@ module Create_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.columns)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "created_by"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -429,12 +430,13 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~columns ~created_at ~created_by ?description ~id ~item_count ~name
-      ?project_id ~status ?tags ~updated_at () =
+  let make ~columns ?created_at ~created_by ?description ~id ~item_count ~name
+      ?project_id ~status ?tags ?updated_at () =
     {
       columns;
       created_at;

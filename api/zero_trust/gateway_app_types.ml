@@ -5,7 +5,7 @@
 module Application = struct
   type t = {
     application_type_id : int option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : int option;
     name : string option;
   }
@@ -17,7 +17,8 @@ module Application = struct
     |> Jsont.Object.mem "application_type_id" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.application_type_id)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.int)
@@ -34,7 +35,7 @@ end
 
 module Application_type = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
     id : int option;
     name : string option;
@@ -44,7 +45,8 @@ module Application_type = struct
     Jsont.Object.map ~kind:"Application_type"
       (fun created_at description id name ->
         { created_at; description; id; name })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)

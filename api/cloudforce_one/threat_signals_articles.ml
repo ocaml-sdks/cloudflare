@@ -1277,14 +1277,14 @@ let list ~account_id ?cursor ?per_page ?feed_id ?article_id ?read ?tag_id
            Cloudflare_runtime.Query.opt "include_total" Stdlib.string_of_bool
              include_total;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt "published_after" Stdlib.Fun.id
-             published_after;
-           Cloudflare_runtime.Query.opt "published_before" Stdlib.Fun.id
-             published_before;
-           Cloudflare_runtime.Query.opt "fetched_after" Stdlib.Fun.id
-             fetched_after;
-           Cloudflare_runtime.Query.opt "fetched_before" Stdlib.Fun.id
-             fetched_before;
+           Cloudflare_runtime.Query.opt "published_after"
+             Openapi_runtime.date_time_to_string published_after;
+           Cloudflare_runtime.Query.opt "published_before"
+             Openapi_runtime.date_time_to_string published_before;
+           Cloudflare_runtime.Query.opt "fetched_after"
+             Openapi_runtime.date_time_to_string fetched_after;
+           Cloudflare_runtime.Query.opt "fetched_before"
+             Openapi_runtime.date_time_to_string fetched_before;
            Cloudflare_runtime.Query.opt "feed_category" Stdlib.Fun.id
              feed_category;
            Cloudflare_runtime.Query.opt_list "feed_category_id"
@@ -1333,10 +1333,10 @@ let aggregate_relevance ~account_id ?published_after ?published_before ?read ()
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "published_after" Stdlib.Fun.id
-             published_after;
-           Cloudflare_runtime.Query.opt "published_before" Stdlib.Fun.id
-             published_before;
+           Cloudflare_runtime.Query.opt "published_after"
+             Openapi_runtime.date_time_to_string published_after;
+           Cloudflare_runtime.Query.opt "published_before"
+             Openapi_runtime.date_time_to_string published_before;
            Cloudflare_runtime.Query.opt "read" Stdlib.string_of_bool read;
          ])
     ~response:
@@ -1357,10 +1357,10 @@ let aggregate_severity ~account_id ?published_after ?published_before ?read
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "published_after" Stdlib.Fun.id
-             published_after;
-           Cloudflare_runtime.Query.opt "published_before" Stdlib.Fun.id
-             published_before;
+           Cloudflare_runtime.Query.opt "published_after"
+             Openapi_runtime.date_time_to_string published_after;
+           Cloudflare_runtime.Query.opt "published_before"
+             Openapi_runtime.date_time_to_string published_before;
            Cloudflare_runtime.Query.opt "read" Stdlib.string_of_bool read;
            Cloudflare_runtime.Query.opt "pir_id" Stdlib.Fun.id pir_id;
            Cloudflare_runtime.Query.opt "min_relevance"

@@ -11,14 +11,14 @@
 (** Response of {!val-get}. *)
 module Get_result : sig
   type t = {
-    anniversary_date : string;
+    anniversary_date : Ptime.t option;
     annual_allocation : int;
     annual_remaining : int;
         (** Informational annual allocation remaining; quarterly remaining controls usage *)
     annual_used : int;
         (** Tokens used during the current account anniversary year *)
-    quarter_end : string;
-    quarter_start : string;
+    quarter_end : Ptime.t option;
+    quarter_start : Ptime.t option;
     quota : int;  (** Quarterly token allocation *)
     remaining : int;
     used : int;
@@ -28,12 +28,12 @@ module Get_result : sig
   (** JSON codec. *)
 
   val make :
-    anniversary_date:string ->
+    ?anniversary_date:Ptime.t ->
     annual_allocation:int ->
     annual_remaining:int ->
     annual_used:int ->
-    quarter_end:string ->
-    quarter_start:string ->
+    ?quarter_end:Ptime.t ->
+    ?quarter_start:Ptime.t ->
     quota:int ->
     remaining:int ->
     used:int ->

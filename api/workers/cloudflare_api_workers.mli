@@ -747,8 +747,8 @@ end
 (** An item of the response of {!val-list}. *)
 module Worker : sig
   type t = {
-    created_on : string;  (** When the Worker was created. *)
-    deployed_on : string option;
+    created_on : Ptime.t option;  (** When the Worker was created. *)
+    deployed_on : Ptime.t option;
         (** When the Worker's most recent deployment was created. [null] if the Worker has never been deployed. *)
     id : string;
         (** Immutable ID of the Worker.
@@ -771,15 +771,16 @@ Example: [my-worker]. *)
            Example: [[\"my-team\",\"my-public-api\"]]."]
     tail_consumers : Previews_base_config_tail_consumers_item.t list;
         (** Other Workers that should consume logs from the Worker. *)
-    updated_on : string;  (** When the Worker was most recently updated. *)
+    updated_on : Ptime.t option;
+        (** When the Worker was most recently updated. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
-    ?deployed_on:string ->
+    ?created_on:Ptime.t ->
+    ?deployed_on:Ptime.t ->
     ?id:string ->
     logpush:bool ->
     name:string ->
@@ -789,7 +790,7 @@ Example: [my-worker]. *)
     subdomain:Worker_subdomain.t ->
     tags:string list ->
     tail_consumers:Previews_base_config_tail_consumers_item.t list ->
-    ?updated_on:string ->
+    ?updated_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -834,8 +835,8 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    created_on : string;  (** When the Worker was created. *)
-    deployed_on : string option;
+    created_on : Ptime.t option;  (** When the Worker was created. *)
+    deployed_on : Ptime.t option;
         (** When the Worker's most recent deployment was created. [null] if the Worker has never been deployed. *)
     id : string;
         (** Immutable ID of the Worker.
@@ -858,15 +859,16 @@ Example: [my-worker]. *)
            Example: [[\"my-team\",\"my-public-api\"]]."]
     tail_consumers : Previews_base_config_tail_consumers_item.t list;
         (** Other Workers that should consume logs from the Worker. *)
-    updated_on : string;  (** When the Worker was most recently updated. *)
+    updated_on : Ptime.t option;
+        (** When the Worker was most recently updated. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
-    ?deployed_on:string ->
+    ?created_on:Ptime.t ->
+    ?deployed_on:Ptime.t ->
     ?id:string ->
     logpush:bool ->
     name:string ->
@@ -876,7 +878,7 @@ Example: [my-worker]. *)
     subdomain:Worker_subdomain.t ->
     tags:string list ->
     tail_consumers:Previews_base_config_tail_consumers_item.t list ->
-    ?updated_on:string ->
+    ?updated_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -888,8 +890,8 @@ module Update_body = Create_body
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
   type t = {
-    created_on : string;  (** When the Worker was created. *)
-    deployed_on : string option;
+    created_on : Ptime.t option;  (** When the Worker was created. *)
+    deployed_on : Ptime.t option;
         (** When the Worker's most recent deployment was created. [null] if the Worker has never been deployed. *)
     id : string;
         (** Immutable ID of the Worker.
@@ -912,15 +914,16 @@ Example: [my-worker]. *)
            Example: [[\"my-team\",\"my-public-api\"]]."]
     tail_consumers : Previews_base_config_tail_consumers_item.t list;
         (** Other Workers that should consume logs from the Worker. *)
-    updated_on : string;  (** When the Worker was most recently updated. *)
+    updated_on : Ptime.t option;
+        (** When the Worker was most recently updated. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
-    ?deployed_on:string ->
+    ?created_on:Ptime.t ->
+    ?deployed_on:Ptime.t ->
     ?id:string ->
     logpush:bool ->
     name:string ->
@@ -930,7 +933,7 @@ Example: [my-worker]. *)
     subdomain:Worker_subdomain.t ->
     tags:string list ->
     tail_consumers:Previews_base_config_tail_consumers_item.t list ->
-    ?updated_on:string ->
+    ?updated_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

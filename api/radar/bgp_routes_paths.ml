@@ -21,9 +21,9 @@ end
 
 module List_result_meta = struct
   type t = {
-    data_time : string option;
+    data_time : Ptime.t option;
     effective_collector : string option;
-    query_time : string option;
+    query_time : Ptime.t option;
     stale : bool;
   }
 
@@ -31,13 +31,17 @@ module List_result_meta = struct
     Jsont.Object.map ~kind:"List_result_meta"
       (fun data_time effective_collector query_time stale ->
         { data_time; effective_collector; query_time; stale })
-    |> Jsont.Object.mem "dataTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.data_time)
+    |> Jsont.Object.mem "dataTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.data_time)
     |> Jsont.Object.mem "effectiveCollector" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.effective_collector)
-    |> Jsont.Object.mem "queryTime" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_time)
+    |> Jsont.Object.mem "queryTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query_time)
     |> Jsont.Object.mem "stale" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.stale)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

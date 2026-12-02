@@ -65,7 +65,7 @@ module Policy_current_state_enforcement = struct
     delivery_status : Policy_current_state_enforcement_delivery_status.t;
     desired_generation : int64;
     desired_state : Policy_current_state_enforcement_desired_state.t;
-    expires_at : string option;
+    expires_at : Ptime.t option;
   }
 
   let jsont =
@@ -96,8 +96,10 @@ module Policy_current_state_enforcement = struct
     |> Jsont.Object.mem "desired_state"
          Policy_current_state_enforcement_desired_state.jsont
          ~enc:(fun (r : t) -> r.desired_state)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~applied_generation ~delivery_status ~desired_generation
@@ -144,10 +146,10 @@ end
 module Policy_current_state = struct
   type t = {
     balance_cents : int64 option;
-    billing_period_end : string option;
-    billing_period_start : string option;
+    billing_period_end : Ptime.t option;
+    billing_period_start : Ptime.t option;
     enforcement : Policy_current_state_enforcement.t option;
-    evaluated_at : string;
+    evaluated_at : Ptime.t option;
     status : Policy_current_state_status.t;
   }
 
@@ -171,24 +173,27 @@ module Policy_current_state = struct
         })
     |> Jsont.Object.mem "balance_cents" (Jsont.option Jsont.int64)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.balance_cents)
-    |> Jsont.Object.mem "billing_period_end" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.billing_period_end)
-    |> Jsont.Object.mem "billing_period_start" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.billing_period_start)
+    |> Jsont.Object.mem "billing_period_end"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.billing_period_end)
+    |> Jsont.Object.mem "billing_period_start"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.billing_period_start)
     |> Jsont.Object.mem "enforcement"
          (Jsont.option Policy_current_state_enforcement.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.enforcement)
     |> Jsont.Object.mem "evaluated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.evaluated_at)
     |> Jsont.Object.mem "status" Policy_current_state_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?balance_cents ?billing_period_end ?billing_period_start ?enforcement
-      ~evaluated_at ~status () =
+      ?evaluated_at ~status () =
     {
       balance_cents;
       billing_period_end;

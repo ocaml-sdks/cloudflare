@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** Detailed description of the PAC file.
 
@@ -24,7 +24,7 @@ Example: [Devops team]. *)
         (** URL-friendly version of the PAC file name.
 
 Example: [pac_devops]. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     url : string option;
         (** Unique URL to download the PAC file.
 
@@ -35,12 +35,12 @@ Example: [https://pac.cloudflare-gateway.com/699d98642c564d2e855e9661899b7252/pa
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     ?id:string ->
     ?name:string ->
     ?slug:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?url:string ->
     unit ->
     t
@@ -89,7 +89,7 @@ module Pacfile : sig
           "Actual contents of the PAC file\n\n\
            Example: [function FindProxyForURL(url, host) { return \"DIRECT\"; \
            }]."]
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** Detailed description of the PAC file.
 
@@ -102,7 +102,7 @@ Example: [Devops team]. *)
         (** URL-friendly version of the PAC file name.
 
 Example: [pac_devops]. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     url : string option;
         (** Unique URL to download the PAC file.
 
@@ -114,12 +114,12 @@ Example: [https://pac.cloudflare-gateway.com/699d98642c564d2e855e9661899b7252/pa
 
   val make :
     ?contents:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     ?id:string ->
     ?name:string ->
     ?slug:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?url:string ->
     unit ->
     t

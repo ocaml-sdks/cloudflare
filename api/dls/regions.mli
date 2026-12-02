@@ -11,26 +11,26 @@
 (** An item of the response of {!val-list}. *)
 module Region_public : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     region_key : string;
     version : int;
-    version_created_on : string;
+    version_created_on : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     region_key:string ->
     version:int ->
-    version_created_on:string ->
+    ?version_created_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

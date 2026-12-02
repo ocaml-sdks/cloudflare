@@ -736,7 +736,7 @@ module Application_rollout = struct
     last_updated_at : string;
     percentage : int option;
     progress : Application_rollout_progress.t option;
-    started_at : string option;
+    started_at : Ptime.t option;
     status : Application_rollout_status.t;
     steps : Rollout_step.t list option;
     strategy : Application_rollout_strategy.t;
@@ -813,7 +813,8 @@ module Application_rollout = struct
          (Jsont.option Application_rollout_progress.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.progress)
-    |> Jsont.Object.mem "started_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "started_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.mem "status" Application_rollout_status.jsont

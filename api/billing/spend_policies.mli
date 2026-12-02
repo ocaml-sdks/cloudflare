@@ -68,7 +68,7 @@ module Policy_current_state_enforcement : sig
     delivery_status : Policy_current_state_enforcement_delivery_status.t;
     desired_generation : int64;
     desired_state : Policy_current_state_enforcement_desired_state.t;
-    expires_at : string option;
+    expires_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -79,7 +79,7 @@ module Policy_current_state_enforcement : sig
     delivery_status:Policy_current_state_enforcement_delivery_status.t ->
     desired_generation:int64 ->
     desired_state:Policy_current_state_enforcement_desired_state.t ->
-    ?expires_at:string ->
+    ?expires_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -109,11 +109,11 @@ end
 module Policy_current_state : sig
   type t = {
     balance_cents : int64 option;
-    billing_period_end : string option;
-    billing_period_start : string option;
+    billing_period_end : Ptime.t option;
+    billing_period_start : Ptime.t option;
     enforcement : Policy_current_state_enforcement.t option;
         (** Durable desired cap and delivery bookkeeping for this policy, or null if no owned effect exists. Separate from threshold evaluation: pending/leased/retry can lag the new billing period. Succeeded with equal generations means delivery completed, not an EWC readback. *)
-    evaluated_at : string;
+    evaluated_at : Ptime.t option;
         (** Evaluation time; not the timestamp of the latest usage event. *)
     status : Policy_current_state_status.t;
         (** Threshold evaluation, not proof of an edge cap. No current active period yields no_current_period for enabled policies; failed aggregate reads yield unavailable for enabled policies. Disabled policies report disabled. Neither no_current_period nor unavailable implies a zero balance or below-limit state. Operators may disable current-state reads, in which case current_state is omitted. *)
@@ -124,10 +124,10 @@ module Policy_current_state : sig
 
   val make :
     ?balance_cents:int64 ->
-    ?billing_period_end:string ->
-    ?billing_period_start:string ->
+    ?billing_period_end:Ptime.t ->
+    ?billing_period_start:Ptime.t ->
     ?enforcement:Policy_current_state_enforcement.t ->
-    evaluated_at:string ->
+    ?evaluated_at:Ptime.t ->
     status:Policy_current_state_status.t ->
     unit ->
     t

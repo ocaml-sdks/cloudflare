@@ -28,8 +28,8 @@ end
 
 module Scim_meta = struct
   type t = {
-    created : string option;
-    last_modified : string option;
+    created : Ptime.t option;
+    last_modified : Ptime.t option;
     location : string option;
     resource_type : string option;
     version : string option;
@@ -39,10 +39,12 @@ module Scim_meta = struct
     Jsont.Object.map ~kind:"Scim_meta"
       (fun created last_modified location resource_type version ->
         { created; last_modified; location; resource_type; version })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "lastModified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "lastModified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
     |> Jsont.Object.mem "location" (Jsont.option Jsont.string)

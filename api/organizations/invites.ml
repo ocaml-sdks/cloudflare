@@ -84,11 +84,11 @@ end
 
 module Organization_invite_member = struct
   type t = {
-    create_time : string;
+    create_time : Ptime.t option;
     id : string;
     meta : Jsont.json Cloudflare_runtime.String_map.t option;
     status : Organization_invite_member_status.t;
-    update_time : string;
+    update_time : Ptime.t option;
     user : Member_subject_user.t;
   }
 
@@ -97,7 +97,8 @@ module Organization_invite_member = struct
       (fun create_time id meta status update_time user ->
         { create_time; id; meta; status; update_time; user })
     |> Jsont.Object.mem "create_time"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_time)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -108,13 +109,14 @@ module Organization_invite_member = struct
     |> Jsont.Object.mem "status" Organization_invite_member_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "update_time"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_time)
     |> Jsont.Object.mem "user" Member_subject_user.jsont ~enc:(fun (r : t) ->
         r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~create_time ~id ?meta ~status ~update_time ~user () =
+  let make ?create_time ~id ?meta ~status ?update_time ~user () =
     { create_time; id; meta; status; update_time; user }
 end
 

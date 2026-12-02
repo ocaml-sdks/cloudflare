@@ -74,7 +74,7 @@ end
 
 module Table_compaction_config = struct
   type t = {
-    next_eligible_at : string option;
+    next_eligible_at : Ptime.t option;
     next_eligible_reason : Next_eligible_reason.t option;
     state : Catalog_maintenance_state.t;
     target_size_mb : Catalog_target_file_size.t;
@@ -84,7 +84,8 @@ module Table_compaction_config = struct
     Jsont.Object.map ~kind:"Table_compaction_config"
       (fun next_eligible_at next_eligible_reason state target_size_mb ->
         { next_eligible_at; next_eligible_reason; state; target_size_mb })
-    |> Jsont.Object.mem "next_eligible_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "next_eligible_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_eligible_at)
     |> Jsont.Object.mem "next_eligible_reason"
@@ -105,7 +106,7 @@ module Table_snapshot_expiration_config = struct
   type t = {
     max_snapshot_age : string;
     min_snapshots_to_keep : int64;
-    next_eligible_at : string option;
+    next_eligible_at : Ptime.t option;
     next_eligible_reason : Next_eligible_reason.t option;
     state : Catalog_maintenance_state.t;
   }
@@ -132,7 +133,8 @@ module Table_snapshot_expiration_config = struct
     |> Jsont.Object.mem "min_snapshots_to_keep"
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.min_snapshots_to_keep)
-    |> Jsont.Object.mem "next_eligible_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "next_eligible_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_eligible_at)
     |> Jsont.Object.mem "next_eligible_reason"

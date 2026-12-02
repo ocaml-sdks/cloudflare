@@ -230,7 +230,7 @@ module Bulk_search_params = struct
     delivery_status : Message_delivery_status.t option option;
     detections_only : bool option;
     domain : string option option;
-    end_ : string option;
+    end_ : Ptime.t option;
     exact_subject : string option option;
     final_disposition : Disposition_label.t option option;
     message_action : Bulk_search_params_message_action.t option option;
@@ -240,7 +240,7 @@ module Bulk_search_params = struct
     recipient : string option option;
     sender : string option option;
     smtp_helo_ip : string option option;
-    start : string option;
+    start : Ptime.t option;
     subject : string option option;
     submissions : bool option;
   }
@@ -303,7 +303,8 @@ module Bulk_search_params = struct
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "end" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "end"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_)
     |> Jsont.Object.mem "exact_subject"
@@ -337,7 +338,8 @@ module Bulk_search_params = struct
          (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.smtp_helo_ip)
-    |> Jsont.Object.mem "start" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "start"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start)
     |> Jsont.Object.mem "subject" (Cloudflare_runtime.nullable Jsont.string)
@@ -410,8 +412,8 @@ module Bulk_job_detail = struct
     action_params : Bulk_job_action_params.t;
     action_type : Bulk_job_detail_action_type.t;
     comment : string option;
-    completed_at : string option;
-    created_at : string;
+    completed_at : Ptime.t option;
+    created_at : Ptime.t option;
     job_id : string;
     messages_cancelled : int;
     messages_failed : int;
@@ -419,7 +421,7 @@ module Bulk_job_detail = struct
     messages_skipped : int;
     messages_successful : int;
     search_params : Bulk_search_params.t;
-    started_at : string option;
+    started_at : Ptime.t option;
     status : Bulk_job_status.t;
     status_message : string option;
     total_messages_discovered : int;
@@ -470,11 +472,13 @@ module Bulk_job_detail = struct
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "completed_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "completed_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completed_at)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "job_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.job_id)
@@ -495,7 +499,8 @@ module Bulk_job_detail = struct
          ~enc:(fun (r : t) -> r.messages_successful)
     |> Jsont.Object.mem "search_params" Bulk_search_params.jsont
          ~enc:(fun (r : t) -> r.search_params)
-    |> Jsont.Object.mem "started_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "started_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.mem "status" Bulk_job_status.jsont ~enc:(fun (r : t) ->
@@ -508,7 +513,7 @@ module Bulk_job_detail = struct
          ~enc:(fun (r : t) -> r.total_messages_discovered)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action_params ~action_type ?comment ?completed_at ~created_at
+  let make ~action_params ~action_type ?comment ?completed_at ?created_at
       ~job_id ~messages_cancelled ~messages_failed ~messages_pending
       ~messages_skipped ~messages_successful ~search_params ?started_at ~status
       ?status_message ~total_messages_discovered () =

@@ -11,11 +11,11 @@
 (** Validity window of the participant authentication token. The window is \[not_before, expires_on) and cannot be longer than 100 days. Defaults to a token valid from now for 100 days. *)
 module Participant_token_validity : sig
   type t = {
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** RFC 3339 timestamp with a timezone at or after which the token cannot be used. Must be in the future. Defaults to not_before plus 100 days.
 
 Example: [2026-10-01T11:00:00Z]. *)
-    not_before : string option;
+    not_before : Ptime.t option;
         (** RFC 3339 timestamp with a timezone before which the token cannot be used. Defaults to the current time. May be in the past.
 
 Example: [2026-10-01T09:00:00Z]. *)
@@ -24,7 +24,7 @@ Example: [2026-10-01T09:00:00Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?expires_on:string -> ?not_before:string -> unit -> t
+  val make : ?expires_on:Ptime.t -> ?not_before:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

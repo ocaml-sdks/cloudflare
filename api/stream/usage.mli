@@ -74,8 +74,8 @@ val get :
   account_or_zone:Get_account_or_zone.t ->
   account_or_zone_id:string ->
   ?metrics:string ->
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   ?time_delta:Get_time_delta.t ->
   ?limit:int ->
   ?filters:string ->

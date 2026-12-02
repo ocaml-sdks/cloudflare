@@ -209,7 +209,7 @@ module Finding_type : sig
 Example: [GoogleWorkspaceFile]. *)
     asset_vendor : Finding_type_asset_vendor.t option;
     category : Finding_type_category.t;
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Timestamp when the finding type was created.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -241,7 +241,7 @@ Example: [Slack File Publicly Accessible]. *)
     quarantined : bool option;
         (** Whether evaluation of this finding type is suspended by an operator. Present only when true. *)
     severity : Finding_type_severity.t;
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** Timestamp when the finding type was last updated.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -263,7 +263,7 @@ Example: [Google Workspace]. *)
     ?asset_class:string ->
     ?asset_vendor:Finding_type_asset_vendor.t ->
     category:Finding_type_category.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     ?expression:string ->
     ?id:string ->
@@ -273,7 +273,7 @@ Example: [Google Workspace]. *)
     ?origin:Finding_type_origin.t ->
     ?quarantined:bool ->
     severity:Finding_type_severity.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?vendor:string ->
     ?version:int ->
     ?remediation:Finding_remediation.t ->
@@ -429,7 +429,7 @@ end
 (** Summary information about an integration. *)
 module Integration_summary : sig
   type t = {
-    created : string;
+    created : Ptime.t option;
         (** When entity was created.
 
 Example: [2021-08-10T20:16:11.851451Z]. *)
@@ -437,7 +437,7 @@ Example: [2021-08-10T20:16:11.851451Z]. *)
         (** Health status of integration credentials.
 
 Example: [Healthy]. *)
-    credentials_expiry : string option;
+    credentials_expiry : Ptime.t option;
         (** The date and time when the integration credentials will expire.
 
 Example: [2025-03-18T17:25:38.697902Z]. *)
@@ -449,7 +449,7 @@ Example: [c416bc38-75dc-425f-ae25-c37b5df5c37f]. *)
         (** Whether the given integration is paused by the user.
 
 Example: [false]. *)
-    last_hydrated : string;
+    last_hydrated : Ptime.t option;
         (** When were the integration credentials last updated.
 
 Example: [2025-03-18T17:25:38.697894Z]. *)
@@ -467,7 +467,7 @@ Example: [Example integration]. *)
         (** Current status of the integration.
 
 Example: [Healthy]. *)
-    updated : string;
+    updated : Ptime.t option;
         (** Last entity was updated.
 
 Example: [2021-08-10T20:16:11.851451Z]. *)
@@ -488,17 +488,17 @@ Example: [false]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?credential_health_status:Credential_health_status_enum.t ->
-    ?credentials_expiry:string ->
+    ?credentials_expiry:Ptime.t ->
     ?id:string ->
     ?is_paused:bool ->
-    ?last_hydrated:string ->
+    ?last_hydrated:Ptime.t ->
     name:string ->
     ?permissions:string list ->
     policy:Integration_policy.t ->
     ?status:string ->
-    ?updated:string ->
+    ?updated:Ptime.t ->
     ?upgradable:bool ->
     ?upgrade_dismissed:bool ->
     vendor:Vendor.t ->
@@ -573,7 +573,7 @@ Example: [false]. *)
 Example: [7]. *)
     integration : Integration_summary.t;
         (** Summary information about an integration. *)
-    latest_affliction_date : string;
+    latest_affliction_date : Ptime.t option;
         (** Timestamp of the latest affliction date of an active finding.
 
 Example: [2025-03-18T17:25:38.700131Z]. *)
@@ -594,7 +594,7 @@ Example: [2025-03-18T17:25:38.700131Z]. *)
     ?ignored:bool ->
     ?instance_count:int ->
     integration:Integration_summary.t ->
-    ?latest_affliction_date:string ->
+    ?latest_affliction_date:Ptime.t ->
     ?severity_override:Finding_severity_override.t ->
     unit ->
     t
@@ -848,11 +848,11 @@ Example: [true]. *)
         [@ocaml.doc
           "Filter by multiple integration IDs.\n\n\
            Example: [[\"55d7337e-1d0a-49fc-9826-925ba40df035\"]]."]
-    max_affliction_date : string option;
+    max_affliction_date : Ptime.t option;
         (** Filter to view findings that occurred on or before the affliction date. Can be a date-time in ISO 8601 format or an epoch timestamp.
 
 Example: [2019-08-24T14:15:22Z]. *)
-    min_affliction_date : string option;
+    min_affliction_date : Ptime.t option;
         (** Filter to view findings that occurred on or after the affliction date. Can be a date-time in ISO 8601 format or an epoch timestamp.
 
 Example: [2018-08-24T14:15:22Z]. *)
@@ -877,8 +877,8 @@ Example: [public access]. *)
   val make :
     ?ignored:bool ->
     ?integration_id:string list ->
-    ?max_affliction_date:string ->
-    ?min_affliction_date:string ->
+    ?max_affliction_date:Ptime.t ->
+    ?min_affliction_date:Ptime.t ->
     ?orders:Finding_export_order_filter_request.t list ->
     ?product:Finding_export_filter_request_product.t ->
     ?search:string ->
@@ -1021,8 +1021,8 @@ val list :
   ?direction:List_direction.t ->
   ?ignored:bool ->
   ?integration_id:string ->
-  ?max_affliction_date:string ->
-  ?min_affliction_date:string ->
+  ?max_affliction_date:Ptime.t ->
+  ?min_affliction_date:Ptime.t ->
   ?observation:List_observation.t ->
   ?order:List_order.t ->
   ?page:int ->

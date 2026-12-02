@@ -132,7 +132,7 @@ val list :
   ?limit:int ->
   ?offset:int ->
   ?dataset_type:List_dataset_type.t ->
-  ?date:string ->
+  ?date:Ptime.date ->
   ?format:List_format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op

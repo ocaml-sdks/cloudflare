@@ -78,7 +78,7 @@ module Automatic_platform_optimization_response : sig
         (** ID of the zone setting.
 
 Example: [automatic_platform_optimization]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -95,7 +95,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val make :
     ?editable:bool ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?value:Automatic_platform_optimization_value.t ->
     unit ->
     t

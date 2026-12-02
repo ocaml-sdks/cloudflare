@@ -11,7 +11,7 @@
 (** Response of {!val-get}. *)
 module Event_details_result : sig
   type t = {
-    created_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     custom_page_html : string option;
     description : string option;
         (** A note that you can use to add more details about the event.
@@ -27,7 +27,7 @@ Example: [2021-09-28T17:00:00Z]. *)
 
 Example: [2021-09-28T15:30:00Z]. *)
     id : string option;  (** Example: [25756b2dfe6e378a06b033b670413757]. *)
-    modified_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed.
 
@@ -50,14 +50,14 @@ Example: [2021-09-28T15:00:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?custom_page_html:string ->
     ?description:string ->
     ?disable_session_renewal:bool ->
     ?event_end_time:string ->
     ?event_start_time:string ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     ?new_users_per_minute:int ->
     ?prequeue_start_time:string ->

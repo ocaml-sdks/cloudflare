@@ -15,7 +15,7 @@ module Get_result : sig
         (** Advertisement status of the prefix. If [true], the BGP route for the prefix is advertised to the Internet. If [false], the BGP route is withdrawn.
 
 Example: [true]. *)
-    advertised_modified_at : string option;
+    advertised_modified_at : Ptime.t option;
         (** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -24,7 +24,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?advertised:bool -> ?advertised_modified_at:string -> unit -> t
+  val make : ?advertised:bool -> ?advertised_modified_at:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

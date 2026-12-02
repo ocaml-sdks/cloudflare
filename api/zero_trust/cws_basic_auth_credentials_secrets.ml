@@ -3,22 +3,28 @@
 [@@@warning "-30"]
 
 module Basic_auth_secret_response = struct
-  type t = { created_at : string; expires_at : string option; id : string }
+  type t = {
+    created_at : Ptime.t option;
+    expires_at : Ptime.t option;
+    id : string;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Basic_auth_secret_response"
       (fun created_at expires_at id -> { created_at; expires_at; id })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_at = "") ?expires_at ?(id = "") () =
+  let make ?created_at ?expires_at ?(id = "") () =
     { created_at; expires_at; id }
 end
 
@@ -33,12 +39,13 @@ module List_direction = struct
 end
 
 module Create_basic_auth_secret_body = struct
-  type t = { expires_at : string option option; password : string }
+  type t = { expires_at : Ptime.t option option; password : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_basic_auth_secret_body"
       (fun expires_at password -> { expires_at; password })
-    |> Jsont.Object.mem "expires_at" (Cloudflare_runtime.nullable Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "password" (Cloudflare_runtime.lenient "" Jsont.string)

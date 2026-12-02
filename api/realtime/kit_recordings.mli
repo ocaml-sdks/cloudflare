@@ -460,8 +460,8 @@ val list :
   ?search:string ->
   ?sort_by:string ->
   ?sort_order:List_sort_order.t ->
-  ?start_time:string ->
-  ?end_time:string ->
+  ?start_time:Ptime.t ->
+  ?end_time:Ptime.t ->
   ?status:List_status_item.t list ->
   unit ->
   unit Cloudflare_runtime.op

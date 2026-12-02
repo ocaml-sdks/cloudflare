@@ -5,7 +5,7 @@
 module Hostname_record = struct
   type t = {
     canonical : bool;
-    created_at : string;
+    created_at : Ptime.t option;
     hostname : string;
     id : string;
     tunnel_id : string;
@@ -19,7 +19,8 @@ module Hostname_record = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.canonical)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
@@ -29,7 +30,7 @@ module Hostname_record = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~canonical ?(created_at = "") ~hostname ~id ~tunnel_id () =
+  let make ~canonical ?created_at ~hostname ~id ~tunnel_id () =
     { canonical; created_at; hostname; id; tunnel_id }
 end
 

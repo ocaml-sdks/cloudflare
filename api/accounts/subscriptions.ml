@@ -202,8 +202,8 @@ module Subscription_v2 = struct
     app : Subscription_v2_app.t option;
     component_values : Component_value.t list option;
     currency : string option;
-    current_period_end : string option;
-    current_period_start : string option;
+    current_period_end : Ptime.t option;
+    current_period_start : Ptime.t option;
     frequency : Frequency.t option;
     id : string option;
     price : float option;
@@ -250,10 +250,12 @@ module Subscription_v2 = struct
     |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "current_period_end" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "current_period_end"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.current_period_end)
-    |> Jsont.Object.mem "current_period_start" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "current_period_start"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.current_period_start)
     |> Jsont.Object.mem "frequency" (Jsont.option Frequency.jsont)
@@ -329,8 +331,8 @@ module Subscription = struct
     app : Subscription_v2_app.t option;
     component_values : Component_value.t list option;
     currency : string option;
-    current_period_end : string option;
-    current_period_start : string option;
+    current_period_end : Ptime.t option;
+    current_period_start : Ptime.t option;
     frequency : Frequency.t option;
     id : string option;
     price : float option;
@@ -377,10 +379,12 @@ module Subscription = struct
     |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "current_period_end" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "current_period_end"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.current_period_end)
-    |> Jsont.Object.mem "current_period_start" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "current_period_start"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.current_period_start)
     |> Jsont.Object.mem "frequency" (Jsont.option Frequency.jsont)
@@ -498,7 +502,7 @@ module Cancel_reason = struct
     id : string option;
     other : string option;
     reason_code : string list option;
-    submitted : string option;
+    submitted : Ptime.t option;
     subscription_id : string option;
   }
 
@@ -516,7 +520,8 @@ module Cancel_reason = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reason_code)
-    |> Jsont.Object.mem "submitted" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "submitted"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.submitted)
     |> Jsont.Object.mem "subscription_id" (Jsont.option Jsont.string)

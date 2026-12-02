@@ -19,7 +19,7 @@ end
 
 module Request_asset_item = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     description : string option;
     file_type : string option;
     id : int;
@@ -30,7 +30,8 @@ module Request_asset_item = struct
     Jsont.Object.map ~kind:"Request_asset_item"
       (fun created description file_type id name ->
         { created; description; file_type; id; name })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)

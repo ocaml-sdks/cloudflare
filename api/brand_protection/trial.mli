@@ -25,7 +25,7 @@ module Create_response_matches_item : sig
     confidence : float;
     domain : string;
     domain_id : int;
-    first_seen : string;
+    first_seen : Ptime.t option;
     reason : string;
   }
 
@@ -36,7 +36,7 @@ module Create_response_matches_item : sig
     confidence:float ->
     domain:string ->
     domain_id:int ->
-    first_seen:string ->
+    ?first_seen:Ptime.t ->
     reason:string ->
     unit ->
     t

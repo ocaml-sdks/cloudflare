@@ -13,7 +13,7 @@ module Category_version_summary = struct
     bundle_format : string;
     bundle_hash : string;
     category_count : int64;
-    created_at : string;
+    created_at : Ptime.t option;
     definition_count : int64;
     group_count : int64;
     id : string;
@@ -55,7 +55,8 @@ module Category_version_summary = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.category_count)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "definition_count"
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
@@ -75,7 +76,7 @@ module Category_version_summary = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?(bundle_format = "") ?(bundle_hash = "") ?(category_count = 0L)
-      ?(created_at = "") ?(definition_count = 0L) ?(group_count = 0L) ?(id = "")
+      ?created_at ?(definition_count = 0L) ?(group_count = 0L) ?(id = "")
       ?(metadata = Cloudflare_runtime.String_map.empty) ?(version = "") () =
     {
       bundle_format;
@@ -290,7 +291,7 @@ module Category_version = struct
     bundle_format : string;
     bundle_hash : string;
     category_count : int64;
-    created_at : string;
+    created_at : Ptime.t option;
     definition_count : int64;
     group_count : int64;
     id : string;
@@ -336,7 +337,8 @@ module Category_version = struct
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.category_count)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "definition_count"
          (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
@@ -356,7 +358,7 @@ module Category_version = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~bundle ?(bundle_format = "") ?(bundle_hash = "")
-      ?(category_count = 0L) ?(created_at = "") ?(definition_count = 0L)
+      ?(category_count = 0L) ?created_at ?(definition_count = 0L)
       ?(group_count = 0L) ?(id = "")
       ?(metadata = Cloudflare_runtime.String_map.empty) ?(version = "") () =
     {

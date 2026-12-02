@@ -784,7 +784,8 @@ let botnet_threat_feed ?limit ?offset ?metric ?date ?compare_date_range
            Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
            Cloudflare_runtime.Query.opt "metric"
              Botnet_threat_feed_metric.to_string metric;
-           Cloudflare_runtime.Query.opt "date" Stdlib.Fun.id date;
+           Cloudflare_runtime.Query.opt "date" Openapi_runtime.date_to_string
+             date;
            Cloudflare_runtime.Query.opt "compareDateRange" Stdlib.Fun.id
              compare_date_range;
            Cloudflare_runtime.Query.opt "location" Stdlib.Fun.id location;

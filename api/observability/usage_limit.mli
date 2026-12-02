@@ -87,7 +87,7 @@ module Usage_limit : sig
     limit : Usage_limit_limit.t;  (** The plan's daily limit. *)
     plan : Usage_limit_plan.t;
         (** free: the account has no Workers Paid or Enterprise plan. paid: it has one of them. *)
-    resets_at : string option;
+    resets_at : Ptime.t option;
         (** When a limited free account starts keeping events again, at the daily limit reset. null otherwise, including for paid accounts, which are brought back in stages.
 
 Example: [2026-10-30T00:00:00Z]. *)
@@ -110,7 +110,7 @@ Example: [0.01]. *)
   val make :
     limit:Usage_limit_limit.t ->
     plan:Usage_limit_plan.t ->
-    ?resets_at:string ->
+    ?resets_at:Ptime.t ->
     sample_rate:float ->
     status:Usage_limit_status.t ->
     unit ->

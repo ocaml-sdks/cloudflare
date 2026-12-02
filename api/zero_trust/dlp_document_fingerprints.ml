@@ -37,7 +37,7 @@ end
 
 module Document_fingerprint = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string;
     entry_id : string;
     file_name : string option;
@@ -45,7 +45,7 @@ module Document_fingerprint = struct
     match_percent : int;
     name : string;
     status : Dataset_upload_status.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
     version : int64 option;
   }
 
@@ -76,7 +76,8 @@ module Document_fingerprint = struct
           version;
         })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -95,15 +96,16 @@ module Document_fingerprint = struct
     |> Jsont.Object.mem "status" Dataset_upload_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "version" (Jsont.option Jsont.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~description ~entry_id ?file_name ~id ~match_percent
-      ~name ~status ~updated_at ?version () =
+  let make ?created_at ~description ~entry_id ?file_name ~id ~match_percent
+      ~name ~status ?updated_at ?version () =
     {
       created_at;
       description;
@@ -166,7 +168,7 @@ end
 
 module Document_fingerprint_upload = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string;
     entry_id : string;
     file_name : string;
@@ -174,7 +176,7 @@ module Document_fingerprint_upload = struct
     match_percent : int;
     name : string;
     status : Dataset_upload_status.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
     version : int64;
   }
 
@@ -205,7 +207,8 @@ module Document_fingerprint_upload = struct
           version;
         })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -223,14 +226,15 @@ module Document_fingerprint_upload = struct
     |> Jsont.Object.mem "status" Dataset_upload_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0L Jsont.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~description ~entry_id ~file_name ~id ~match_percent
-      ~name ~status ~updated_at ~version () =
+  let make ?created_at ~description ~entry_id ~file_name ~id ~match_percent
+      ~name ~status ?updated_at ~version () =
     {
       created_at;
       description;

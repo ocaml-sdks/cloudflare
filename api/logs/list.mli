@@ -28,8 +28,8 @@ end
 
 val get :
   account_id:string ->
-  start:string ->
-  end_:string ->
+  start:Ptime.t ->
+  end_:Ptime.t ->
   bucket:string ->
   ?prefix:string ->
   ?limit:int ->

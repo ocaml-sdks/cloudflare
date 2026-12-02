@@ -3415,7 +3415,7 @@ module Create_body = struct
     exposed_credential_check : Rule_exposed_credential_check.t option;
     expression : string option;
     id : string option;
-    last_updated : string;
+    last_updated : Ptime.t option;
     logging : Rule_logging.t option;
     ratelimit : Rule_ratelimit.t option;
     ref : string option;
@@ -3594,9 +3594,8 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -3676,8 +3675,7 @@ module Create_body = struct
     |> Jsont.Object.finish
 
   let make ?position ?categories ?enabled ?exposed_credential_check ?expression
-      ?id ?(last_updated = "") ?logging ?ratelimit ?ref ?(version = "") ~action
-      () =
+      ?id ?last_updated ?logging ?ratelimit ?ref ?(version = "") ~action () =
     {
       position;
       categories;
@@ -3836,7 +3834,7 @@ module Response_rule = struct
     ref : string;
     categories : string list option;
     exposed_credential_check : Rule_exposed_credential_check.t option;
-    last_updated : string;
+    last_updated : Ptime.t option;
     logging : Rule_logging.t option;
     ratelimit : Rule_ratelimit.t option;
     version : string;
@@ -4009,7 +4007,8 @@ module Response_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exposed_credential_check)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "logging" (Jsont.option Rule_logging.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -4083,7 +4082,7 @@ module Response_rule = struct
     |> Jsont.Object.finish
 
   let make ~enabled ~expression ~id ~ref ?categories ?exposed_credential_check
-      ?(last_updated = "") ?logging ?ratelimit ?(version = "") ~action () =
+      ?last_updated ?logging ?ratelimit ?(version = "") ~action () =
     {
       enabled;
       expression;
@@ -4103,7 +4102,7 @@ module Create_result_with_id = struct
   type t = {
     description : string option;
     id : string;
-    last_updated : string;
+    last_updated : Ptime.t option;
     name : string;
     version : string;
     kind : Ruleset_kind.t;
@@ -4121,7 +4120,8 @@ module Create_result_with_id = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -4136,8 +4136,8 @@ module Create_result_with_id = struct
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ~id ?(last_updated = "") ~name ?(version = "") ~kind
-      ~phase ~rules () =
+  let make ?description ~id ?last_updated ~name ?(version = "") ~kind ~phase
+      ~rules () =
     { description; id; last_updated; name; version; kind; phase; rules }
 end
 

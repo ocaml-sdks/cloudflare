@@ -1042,7 +1042,7 @@ Example: [true]. *)
         (** The amount of time that tokens issued for the application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
 Example: [24h]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     decision : Decision.t option;
         (** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
 
@@ -1063,7 +1063,7 @@ Example: [Allow devs]. *)
         (** The account ID used to resolve policy resources and identity for cross-account WARP authentication. The account must be trusted by the account that owns this policy. *)
     require : Rule.t list option;
         (** Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     account_id : string option;
         (** Identifier.
 
@@ -1087,7 +1087,7 @@ Example: [2]. *)
     ?purpose_justification_prompt:string ->
     ?purpose_justification_required:bool ->
     ?session_duration:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?decision:Decision.t ->
     ?exclude:Rule.t list ->
     ?id:string ->
@@ -1095,7 +1095,7 @@ Example: [2]. *)
     ?name:string ->
     ?policy_resolution_account_id:string ->
     ?require:Rule.t list ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?account_id:string ->
     ?app_count:int ->
     ?reusable:bool ->

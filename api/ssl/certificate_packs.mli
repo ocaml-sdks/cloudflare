@@ -66,7 +66,7 @@ module Certificate_pack_certificate : sig
         (** Certificate bundle method.
 
 Example: [ubiquitous]. *)
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** When the certificate from the authority expires.
 
 Example: [2024-01-01T00:00:00Z]. *)
@@ -84,7 +84,7 @@ Example: [7e7b8deba8538af625850b7b2530034c]. *)
         (** The certificate authority that issued the certificate.
 
 Example: [Let's Encrypt]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** When the certificate was last modified.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -97,7 +97,7 @@ Example: [ECDSAWithSHA256]. *)
     status : string;  (** Certificate status.
 
 Example: [active]. *)
-    uploaded_on : string option;
+    uploaded_on : Ptime.t option;
         (** When the certificate was uploaded to Cloudflare.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -112,16 +112,16 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val make :
     ?bundle_method:string ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?geo_restrictions:Certificate_pack_certificate_geo_restrictions.t ->
     hosts:string list ->
     id:string ->
     ?issuer:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?priority:float ->
     ?signature:string ->
     status:string ->
-    ?uploaded_on:string ->
+    ?uploaded_on:Ptime.t ->
     ?zone_id:string ->
     unit ->
     t

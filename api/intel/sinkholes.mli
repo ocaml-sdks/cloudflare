@@ -13,10 +13,10 @@ module Sinkhole_item : sig
   type t = {
     account_tag : string option;
         (** The account tag that owns this sinkhole. *)
-    created_on : string option;
+    created_on : Ptime.t option;
         (** The date and time when the sinkhole was created. *)
     id : string option;  (** The unique identifier for the sinkhole. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** The date and time when the sinkhole was last modified. *)
     name : string option;  (** The name of the sinkhole. *)
     r2_bucket : string option;
@@ -29,9 +29,9 @@ module Sinkhole_item : sig
 
   val make :
     ?account_tag:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     ?r2_bucket:string ->
     ?r2_id:string ->

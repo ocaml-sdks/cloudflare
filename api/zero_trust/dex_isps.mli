@@ -119,7 +119,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** The specific test result.
 
 Example: [a1b2c3d4-e5f6-7890-abcd-ef1234567890]. *)
-    time_start : string;
+    time_start : Ptime.t option;
         (** Timestamp of when the ISP was observed.
 
 Example: [2024-06-01T12:00:00Z]. *)
@@ -132,7 +132,7 @@ Example: [2024-06-01T12:00:00Z]. *)
     ?ip:Ip_info.t ->
     test_id:string ->
     test_result_id:string ->
-    time_start:string ->
+    ?time_start:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -178,8 +178,8 @@ val list :
   ?cursor:string ->
   ?sort_by:string ->
   ?sort_order:List_sort_order.t ->
-  ?from:string ->
-  ?to_:string ->
+  ?from:Ptime.t ->
+  ?to_:Ptime.t ->
   unit ->
   Device_isps_response.t Cloudflare_runtime.op
 (** List device ISPs.

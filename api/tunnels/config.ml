@@ -235,7 +235,7 @@ module Configuration = struct
   type t = {
     account_id : string option;
     config : Config.t option;
-    created_at : string option;
+    created_at : Ptime.t option;
     source : Config_src_2.t option;
     tunnel_id : string option;
     version : int option;
@@ -251,7 +251,8 @@ module Configuration = struct
     |> Jsont.Object.mem "config" (Jsont.option Config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "source" (Jsont.option Config_src_2.jsont)

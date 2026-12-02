@@ -78,7 +78,7 @@ module Changes_result_changes_item : sig
   type t = {
     customers_added : int;  (** Number of new ASPA objects created. *)
     customers_removed : int;  (** Number of ASPA objects deleted. *)
-    date : string;  (** Date of the changes in ISO 8601 format. *)
+    date : Ptime.t option;  (** Date of the changes in ISO 8601 format. *)
     entries : Changes_result_changes_item_entries_item.t list;
     providers_added : int;
         (** Number of providers added to existing objects. *)
@@ -94,7 +94,7 @@ module Changes_result_changes_item : sig
   val make :
     customers_added:int ->
     customers_removed:int ->
-    date:string ->
+    ?date:Ptime.t ->
     entries:Changes_result_changes_item_entries_item.t list ->
     providers_added:int ->
     providers_removed:int ->
@@ -107,14 +107,14 @@ end
 (** Type of the [meta] member of {!Changes_result.t}. *)
 module Changes_result_meta : sig
   type t = {
-    data_time : string;  (** Timestamp of the underlying data. *)
-    query_time : string;  (** Timestamp when the query was executed. *)
+    data_time : Ptime.t option;  (** Timestamp of the underlying data. *)
+    query_time : Ptime.t option;  (** Timestamp when the query was executed. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : data_time:string -> query_time:string -> unit -> t
+  val make : ?data_time:Ptime.t -> ?query_time:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -172,8 +172,8 @@ end
 (** Type of the [meta] member of {!Snapshot_result.t}. *)
 module Snapshot_result_meta : sig
   type t = {
-    data_time : string;  (** Timestamp of the underlying data. *)
-    query_time : string;  (** Timestamp when the query was executed. *)
+    data_time : Ptime.t option;  (** Timestamp of the underlying data. *)
+    query_time : Ptime.t option;  (** Timestamp when the query was executed. *)
     total_count : int;  (** Total number of ASPA objects. *)
   }
 
@@ -181,7 +181,7 @@ module Snapshot_result_meta : sig
   (** JSON codec. *)
 
   val make :
-    data_time:string -> query_time:string -> total_count:int -> unit -> t
+    ?data_time:Ptime.t -> ?query_time:Ptime.t -> total_count:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -207,12 +207,12 @@ end
 
 (** Type of the [serie_0] member of {!Timeseries_result.t}. *)
 module Timeseries_result_serie_0 : sig
-  type t = { timestamps : string list; values : string list }
+  type t = { timestamps : Ptime.t list; values : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : timestamps:string list -> values:string list -> unit -> t
+  val make : timestamps:Ptime.t list -> values:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -259,8 +259,8 @@ end
     Each function describes a request; run it with a transport. *)
 
 val changes :
-  ?date_start:string ->
-  ?date_end:string ->
+  ?date_start:Ptime.t ->
+  ?date_end:Ptime.t ->
   ?asn:int ->
   ?include_asn_info:bool ->
   ?format:Changes_format.t ->
@@ -289,7 +289,7 @@ Retrieves ASPA (Autonomous System Provider Authorization) changes over time. Ret
 val snapshot :
   ?customer_asn:int ->
   ?provider_asn:int ->
-  ?date:string ->
+  ?date:Ptime.t ->
   ?include_asn_info:bool ->
   ?format:Changes_format.t ->
   unit ->
@@ -315,8 +315,8 @@ Retrieves current or historical ASPA (Autonomous System Provider Authorization) 
 @param format Format in which results will be returned. *)
 
 val timeseries :
-  ?date_start:string ->
-  ?date_end:string ->
+  ?date_start:Ptime.t ->
+  ?date_end:Ptime.t ->
   ?name:string list ->
   ?rir:Timeseries_rir_item.t list ->
   ?location:string list ->

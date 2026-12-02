@@ -37,10 +37,10 @@ end
 module Phish_guard_report_fields : sig
   type t = {
     from : string option;
-    occurred_at : string option;
+    occurred_at : Ptime.t option;
     postfix_id : string option;
     to_ : string list;
-    ts : string option;
+    ts : Ptime.t option;
         (** Deprecated, use [occurred_at] instead.
 
 {b Deprecated.} *)
@@ -51,10 +51,10 @@ module Phish_guard_report_fields : sig
 
   val make :
     ?from:string ->
-    ?occurred_at:string ->
+    ?occurred_at:Ptime.t ->
     ?postfix_id:string ->
     to_:string list ->
-    ?ts:string ->
+    ?ts:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -75,7 +75,7 @@ end
 module Phish_guard_report : sig
   type t = {
     content : string;
-    created_at : string option;
+    created_at : Ptime.t option;
     disposition : Disposition_label.t;
         (** The verdict Email Security assigns to a message. *)
     fields : Phish_guard_report_fields.t;
@@ -83,11 +83,11 @@ module Phish_guard_report : sig
     priority : string;
     tags : Phish_guard_report_tag.t list option;
     title : string;
-    ts : string option;
+    ts : Ptime.t option;
         (** Deprecated, use [created_at] instead.
 
 {b Deprecated.} *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -95,15 +95,15 @@ module Phish_guard_report : sig
 
   val make :
     content:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     disposition:Disposition_label.t ->
     fields:Phish_guard_report_fields.t ->
     id:int ->
     priority:string ->
     ?tags:Phish_guard_report_tag.t list ->
     title:string ->
-    ?ts:string ->
-    ?updated_at:string ->
+    ?ts:Ptime.t ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -115,10 +115,10 @@ end
 
 val list :
   account_id:string ->
-  ?start:string ->
-  ?end_:string ->
-  ?from_date:string ->
-  ?to_date:string ->
+  ?start:Ptime.t ->
+  ?end_:Ptime.t ->
+  ?from_date:Ptime.date ->
+  ?to_date:Ptime.date ->
   ?page:int ->
   ?per_page:int ->
   unit ->

@@ -5,13 +5,13 @@
 module Trusted_domain = struct
   type t = {
     comments : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
     is_recent : bool option;
     is_regex : bool option;
     is_similarity : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     pattern : string option;
   }
 
@@ -42,7 +42,8 @@ module Trusted_domain = struct
     |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -57,10 +58,12 @@ module Trusted_domain = struct
     |> Jsont.Object.mem "is_similarity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_similarity)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
@@ -113,13 +116,13 @@ end
 module Create_trusted_domain = struct
   type t = {
     comments : string option option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
     is_recent : bool option;
     is_regex : bool option;
     is_similarity : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     pattern : string option;
   }
 
@@ -150,7 +153,8 @@ module Create_trusted_domain = struct
     |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -165,10 +169,12 @@ module Create_trusted_domain = struct
     |> Jsont.Object.mem "is_similarity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_similarity)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
@@ -206,13 +212,13 @@ end
 module Bulk_apply_body_patches_item = struct
   type t = {
     comments : string option option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string;
     is_recent : bool option;
     is_regex : bool option;
     is_similarity : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     pattern : string option;
   }
 
@@ -243,7 +249,8 @@ module Bulk_apply_body_patches_item = struct
     |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -257,10 +264,12 @@ module Bulk_apply_body_patches_item = struct
     |> Jsont.Object.mem "is_similarity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_similarity)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
@@ -286,13 +295,13 @@ end
 module Bulk_apply_body_puts_item = struct
   type t = {
     comments : string option option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string;
     is_recent : bool option;
     is_regex : bool option;
     is_similarity : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     pattern : string option;
   }
 
@@ -323,7 +332,8 @@ module Bulk_apply_body_puts_item = struct
     |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -337,10 +347,12 @@ module Bulk_apply_body_puts_item = struct
     |> Jsont.Object.mem "is_similarity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_similarity)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
@@ -446,13 +458,13 @@ end
 module Update_trusted_domain = struct
   type t = {
     comments : string option option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
     is_recent : bool option;
     is_regex : bool option;
     is_similarity : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     pattern : string option;
   }
 
@@ -483,7 +495,8 @@ module Update_trusted_domain = struct
     |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -498,10 +511,12 @@ module Update_trusted_domain = struct
     |> Jsont.Object.mem "is_similarity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_similarity)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)

@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Tenant_structure_node : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;  (** Server-assigned UUID *)
     name : string option;
         (** Display name (e.g. an OU or account name), mutable. Optional; empty by default. *)
@@ -21,20 +21,20 @@ module Tenant_structure_node : sig
         (** Position in the tree. Legal values depend on the structure's application (aws: root/ou/account; cloudflare: org/account/zone). At most one root per structure. Immutable after create. *)
     parent : string option;
         (** Native ID of this node's parent. Required for non-root nodes and omitted for the root. The parent must be in the same structure and able to contain this node kind. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
     ?name:string ->
     native_id:string ->
     node_kind:string ->
     ?parent:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -111,9 +111,9 @@ end
 (** Type of the [passkeys] member of {!Get_result.t}. *)
 module Get_result_passkeys_item : sig
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;  (** Authenticator ID used to delete the passkey. *)
-    last_used_at : string option;
+    last_used_at : Ptime.t option;
     name : string option;
   }
 
@@ -121,9 +121,9 @@ module Get_result_passkeys_item : sig
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?last_used_at:string ->
+    ?last_used_at:Ptime.t ->
     ?name:string ->
     unit ->
     t

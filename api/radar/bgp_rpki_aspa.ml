@@ -87,7 +87,7 @@ module Changes_result_changes_item = struct
   type t = {
     customers_added : int;
     customers_removed : int;
-    date : string;
+    date : Ptime.t option;
     entries : Changes_result_changes_item_entries_item.t list;
     providers_added : int;
     providers_removed : int;
@@ -120,8 +120,10 @@ module Changes_result_changes_item = struct
     |> Jsont.Object.mem "customersRemoved"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.customers_removed)
-    |> Jsont.Object.mem "date" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
+    |> Jsont.Object.mem "date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.date)
     |> Jsont.Object.mem "entries"
          (Cloudflare_runtime.lenient []
             (Jsont.list Changes_result_changes_item_entries_item.jsont))
@@ -137,7 +139,7 @@ module Changes_result_changes_item = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~customers_added ~customers_removed ~date ~entries ~providers_added
+  let make ~customers_added ~customers_removed ?date ~entries ~providers_added
       ~providers_removed ~total_count () =
     {
       customers_added;
@@ -151,18 +153,22 @@ module Changes_result_changes_item = struct
 end
 
 module Changes_result_meta = struct
-  type t = { data_time : string; query_time : string }
+  type t = { data_time : Ptime.t option; query_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Changes_result_meta" (fun data_time query_time ->
         { data_time; query_time })
-    |> Jsont.Object.mem "dataTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.data_time)
-    |> Jsont.Object.mem "queryTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.query_time)
+    |> Jsont.Object.mem "dataTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.data_time)
+    |> Jsont.Object.mem "queryTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~data_time ~query_time () = { data_time; query_time }
+  let make ?data_time ?query_time () = { data_time; query_time }
 end
 
 module Changes_result = struct
@@ -217,21 +223,29 @@ module Snapshot_result_aspa_objects_item = struct
 end
 
 module Snapshot_result_meta = struct
-  type t = { data_time : string; query_time : string; total_count : int }
+  type t = {
+    data_time : Ptime.t option;
+    query_time : Ptime.t option;
+    total_count : int;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Snapshot_result_meta"
       (fun data_time query_time total_count ->
         { data_time; query_time; total_count })
-    |> Jsont.Object.mem "dataTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.data_time)
-    |> Jsont.Object.mem "queryTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.query_time)
+    |> Jsont.Object.mem "dataTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.data_time)
+    |> Jsont.Object.mem "queryTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.query_time)
     |> Jsont.Object.mem "totalCount" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~data_time ~query_time ~total_count () =
+  let make ?data_time ?query_time ~total_count () =
     { data_time; query_time; total_count }
 end
 
@@ -260,13 +274,13 @@ module Snapshot_result = struct
 end
 
 module Timeseries_result_serie_0 = struct
-  type t = { timestamps : string list; values : string list }
+  type t = { timestamps : Ptime.t list; values : string list }
 
   let jsont =
     Jsont.Object.map ~kind:"Timeseries_result_serie_0" (fun timestamps values ->
         { timestamps; values })
     |> Jsont.Object.mem "timestamps"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         (Cloudflare_runtime.lenient [] (Jsont.list Openapi_runtime.date_time))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.mem "values"
@@ -326,8 +340,10 @@ let changes ?date_start ?date_end ?asn ?include_asn_info ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "dateStart" Stdlib.Fun.id date_start;
-           Cloudflare_runtime.Query.opt "dateEnd" Stdlib.Fun.id date_end;
+           Cloudflare_runtime.Query.opt "dateStart"
+             Openapi_runtime.date_time_to_string date_start;
+           Cloudflare_runtime.Query.opt "dateEnd"
+             Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt "asn" Stdlib.string_of_int asn;
            Cloudflare_runtime.Query.opt "includeAsnInfo" Stdlib.string_of_bool
              include_asn_info;
@@ -348,7 +364,8 @@ let snapshot ?customer_asn ?provider_asn ?date ?include_asn_info ?format () =
              customer_asn;
            Cloudflare_runtime.Query.opt "providerAsn" Stdlib.string_of_int
              provider_asn;
-           Cloudflare_runtime.Query.opt "date" Stdlib.Fun.id date;
+           Cloudflare_runtime.Query.opt "date"
+             Openapi_runtime.date_time_to_string date;
            Cloudflare_runtime.Query.opt "includeAsnInfo" Stdlib.string_of_bool
              include_asn_info;
            Cloudflare_runtime.Query.opt "format" Changes_format.to_string format;
@@ -364,8 +381,10 @@ let timeseries ?date_start ?date_end ?name ?rir ?location ?format () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "dateStart" Stdlib.Fun.id date_start;
-           Cloudflare_runtime.Query.opt "dateEnd" Stdlib.Fun.id date_end;
+           Cloudflare_runtime.Query.opt "dateStart"
+             Openapi_runtime.date_time_to_string date_start;
+           Cloudflare_runtime.Query.opt "dateEnd"
+             Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "rir" Timeseries_rir_item.to_string
              rir;

@@ -3,7 +3,7 @@
 [@@@warning "-30"]
 
 module Get_commands_quota_response = struct
-  type t = { quota : float; quota_usage : float; reset_time : string }
+  type t = { quota : float; quota_usage : float; reset_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_commands_quota_response"
@@ -14,11 +14,12 @@ module Get_commands_quota_response = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.quota_usage)
     |> Jsont.Object.mem "reset_time"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reset_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~quota ~quota_usage ~reset_time () =
+  let make ~quota ~quota_usage ?reset_time () =
     { quota; quota_usage; reset_time }
 end
 

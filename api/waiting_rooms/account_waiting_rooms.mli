@@ -218,7 +218,7 @@ module Waitingroom : sig
            \"abcd\", the cookie name will be [__cf_waitingroom_abcd]. This \
            field is required if using [additional_routes].\n\n\
            Example: [abcd]."]
-    created_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     custom_page_html : string option;
         (** Only available for the Waiting Room Advanced subscription. This is a template html file that will be rendered at the edge. If no custom_page_html is provided, the default waiting room will be used. The template is based on mustache ( https://mustache.github.io/ ). There are several variables that are evaluated by the Cloudflare edge:
 
@@ -419,7 +419,7 @@ Example: [shop.example.com]. *)
            }\n\
            ]}\n\n\
            Example: [false]."]
-    modified_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** A unique name to identify the waiting room. Only alphanumeric characters, hyphens and underscores are allowed.
 
@@ -475,7 +475,7 @@ Example: [202]. *)
     ?additional_routes:Additional_routes_item.t list ->
     ?cookie_attributes:Cookie_attributes.t ->
     ?cookie_suffix:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?custom_page_html:string ->
     ?default_template_language:Default_template_language.t ->
     ?description:string ->
@@ -484,7 +484,7 @@ Example: [202]. *)
     ?host:string ->
     ?id:string ->
     ?json_response_enabled:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     ?new_users_per_minute:int64 ->
     ?next_event_prequeue_start_time:string ->

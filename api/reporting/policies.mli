@@ -31,11 +31,11 @@ Example: [Weekly Security Report]. *)
         (** Cron expression for scheduling (format: minute hour day month weekday). Example: '0 9 * * 1' runs every Monday at 9:00 AM
 
 Example: [0 9 * * 1]. *)
-    valid_from : string option;
+    valid_from : Ptime.t option;
         (** Start date when this policy version becomes effective
 
 Example: [2024-01-01T00:00:00Z]. *)
-    valid_to : string option;
+    valid_to : Ptime.t option;
         (** End date when this policy version expires (omitted for active policies)
 
 Example: [2024-12-31T23:59:59Z]. *)
@@ -54,8 +54,8 @@ Example: [1]. *)
     policy_id:string ->
     policy_name:string ->
     policy_schedule:string ->
-    ?valid_from:string ->
-    ?valid_to:string ->
+    ?valid_from:Ptime.t ->
+    ?valid_to:Ptime.t ->
     version:int ->
     unit ->
     t
@@ -85,11 +85,11 @@ Example: [Weekly Security Report]. *)
         (** Cron expression for scheduling (format: minute hour day month weekday). Example: '0 9 * * 1' runs every Monday at 9:00 AM
 
 Example: [0 9 * * 1]. *)
-    valid_from : string option;
+    valid_from : Ptime.t option;
         (** Start date when this policy version becomes effective
 
 Example: [2024-01-01T00:00:00Z]. *)
-    valid_to : string option;
+    valid_to : Ptime.t option;
         (** End date when this policy version expires (omitted for active policies)
 
 Example: [2024-12-31T23:59:59Z]. *)
@@ -108,8 +108,8 @@ Example: [1]. *)
     policy_id:string ->
     policy_name:string ->
     policy_schedule:string ->
-    ?valid_from:string ->
-    ?valid_to:string ->
+    ?valid_from:Ptime.t ->
+    ?valid_to:Ptime.t ->
     version:int ->
     unit ->
     t

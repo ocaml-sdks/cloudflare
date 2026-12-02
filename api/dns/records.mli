@@ -963,11 +963,11 @@ module Dns_record_response : sig
             object's members other than the common ones, [type] included. *)
 
   type t = {
-    comment_modified_on : string option;
+    comment_modified_on : Ptime.t option;
         (** When the record comment was last modified. Omitted if there is no comment.
 
 Example: [2024-01-01T05:20:00.12345Z]. *)
-    created_on : string;
+    created_on : Ptime.t option;
         (** When the record was created.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -977,7 +977,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     meta : Dns_record_response_meta.t;
         (** Extra Cloudflare-specific metadata about the record. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** When the record was last modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -985,7 +985,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
         (** Whether the record can be proxied by Cloudflare or not.
 
 Example: [true]. *)
-    tags_modified_on : string option;
+    tags_modified_on : Ptime.t option;
         (** When the record tags were last modified. Omitted if there are no tags.
 
 Example: [2025-01-01T05:20:00.12345Z]. *)
@@ -1014,13 +1014,13 @@ Example: [3600]. *)
   (** JSON codec. *)
 
   val make :
-    ?comment_modified_on:string ->
-    ?created_on:string ->
+    ?comment_modified_on:Ptime.t ->
+    ?created_on:Ptime.t ->
     id:string ->
     meta:Dns_record_response_meta.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?proxiable:bool ->
-    ?tags_modified_on:string ->
+    ?tags_modified_on:Ptime.t ->
     ?comment:string ->
     name:string ->
     proxied:bool ->

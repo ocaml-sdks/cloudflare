@@ -16,7 +16,7 @@ module Auto_origin_tls_kex_result : sig
 
 Example: [true]. *)
     id : string;  (** Example: [auto_origin_tls_kex]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -25,7 +25,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool -> ?id:string -> ?modified_on:string -> unit -> t
+  val make : ?enabled:bool -> ?id:string -> ?modified_on:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

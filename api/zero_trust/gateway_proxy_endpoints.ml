@@ -20,11 +20,11 @@ module Proxy_endpoints = struct
   type case = Ip of Proxy_endpoint_ip.t | Identity | Other of Jsont.json
 
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
     name : string;
     subdomain : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     kind : case;
   }
 
@@ -52,7 +52,8 @@ module Proxy_endpoints = struct
     Jsont.Object.map ~kind:"Proxy_endpoints"
       (fun created_at id name subdomain updated_at kind ->
         { created_at; id; name; subdomain; updated_at; kind })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -63,7 +64,8 @@ module Proxy_endpoints = struct
     |> Jsont.Object.mem "subdomain" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subdomain)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.case_mem "kind"

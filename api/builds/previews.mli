@@ -44,7 +44,7 @@ end
 (** Type of the [environment_variables] member of {!Worker_build_settings.t}. *)
 module Environment_variables_response_value : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     is_secret : bool;
         (** Whether to hide the value after it is saved. Secret values remain available to builds but appear as [null] when you list variables; non-secret values remain visible.
 
@@ -55,7 +55,7 @@ Example: [false]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : created_on:string -> is_secret:bool -> ?value:string -> unit -> t
+  val make : ?created_on:Ptime.t -> is_secret:bool -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -397,8 +397,8 @@ end
 (** Type of the [pull_request] member of {!Build_response.t}. *)
 module Build_response_pull_request : sig
   type t = {
-    closed_on : string option;
-    created_on : string option;
+    closed_on : Ptime.t option;
+    created_on : Ptime.t option;
     pull_request_url : string option;
         (** Example: [https://github.com/cloudflare/workers-sdk/pull/123]. *)
   }
@@ -407,8 +407,8 @@ module Build_response_pull_request : sig
   (** JSON codec. *)
 
   val make :
-    ?closed_on:string ->
-    ?created_on:string ->
+    ?closed_on:Ptime.t ->
+    ?created_on:Ptime.t ->
     ?pull_request_url:string ->
     unit ->
     t
@@ -437,9 +437,9 @@ end
 (** Type of the [repo_connection] member of {!Build_response_trigger.t}. *)
 module Upsert_repo_connection_response : sig
   type t = {
-    created_on : string option;
-    deleted_on : string option;
-    modified_on : string option;
+    created_on : Ptime.t option;
+    deleted_on : Ptime.t option;
+    modified_on : Ptime.t option;
     provider_account_id : string option;
         (** Provider-specific identifier of the account or namespace that owns the repository.
 
@@ -467,9 +467,9 @@ Example: [workers-sdk]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
-    ?deleted_on:string ->
-    ?modified_on:string ->
+    ?created_on:Ptime.t ->
+    ?deleted_on:Ptime.t ->
+    ?modified_on:Ptime.t ->
     ?provider_account_id:string ->
     ?provider_account_name:string ->
     ?provider_type:Scm_provider_type.t ->
@@ -499,8 +499,8 @@ Example: [false]. *)
         (** Command to build the Worker.
 
 Example: [npm run build]. *)
-    created_on : string option;
-    deleted_on : string option;
+    created_on : Ptime.t option;
+    deleted_on : Ptime.t option;
     deploy_command : string option;
         (** Command to deploy the Worker.
 
@@ -509,7 +509,7 @@ Example: [npx wrangler deploy]. *)
         (** System-generated tag of the Worker. This is not the Worker name.
 
 Example: [0123456789abcdef0123456789abcdef]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
     path_excludes : string list option;
         [@ocaml.doc
           "Path patterns that must not start builds.\n\nExample: [[\"*.md\"]]."]
@@ -536,11 +536,11 @@ Example: [Production Deploy]. *)
     ?branch_includes:string list ->
     ?build_caching_enabled:bool ->
     ?build_command:string ->
-    ?created_on:string ->
-    ?deleted_on:string ->
+    ?created_on:Ptime.t ->
+    ?deleted_on:Ptime.t ->
     ?deploy_command:string ->
     ?external_script_id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?path_excludes:string list ->
     ?path_includes:string list ->
     ?repo_connection:Upsert_repo_connection_response.t ->
@@ -558,18 +558,18 @@ module Build_response : sig
     build_outcome : Build_outcome.t option;  (** Example: [success]. *)
     build_trigger_metadata : Build_trigger_metadata_response.t option;
     build_uuid : string option;  (** Build UUID. *)
-    created_on : string option;
+    created_on : Ptime.t option;
     deploy_hook : Build_response_deploy_hook.t option;
-    initializing_on : string option;
-    modified_on : string option;
+    initializing_on : Ptime.t option;
+    modified_on : Ptime.t option;
     preview_url : string option;
         (** URL serving the Worker version this build deployed. Only returned by Get build by UUID, and only once the build has produced a preview artifact.
 
 Example: [https://abc123-my-worker.my-subdomain.workers.dev]. *)
     pull_request : Build_response_pull_request.t option;
-    running_on : string option;
+    running_on : Ptime.t option;
     status : Build_status.t option;  (** Example: [running]. *)
-    stopped_on : string option;
+    stopped_on : Ptime.t option;
     trigger : Build_response_trigger.t option;
         (** Trigger information without build_token_uuid *)
   }
@@ -581,15 +581,15 @@ Example: [https://abc123-my-worker.my-subdomain.workers.dev]. *)
     ?build_outcome:Build_outcome.t ->
     ?build_trigger_metadata:Build_trigger_metadata_response.t ->
     ?build_uuid:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?deploy_hook:Build_response_deploy_hook.t ->
-    ?initializing_on:string ->
-    ?modified_on:string ->
+    ?initializing_on:Ptime.t ->
+    ?modified_on:Ptime.t ->
     ?preview_url:string ->
     ?pull_request:Build_response_pull_request.t ->
-    ?running_on:string ->
+    ?running_on:Ptime.t ->
     ?status:Build_status.t ->
-    ?stopped_on:string ->
+    ?stopped_on:Ptime.t ->
     ?trigger:Build_response_trigger.t ->
     unit ->
     t

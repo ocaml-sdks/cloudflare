@@ -3,13 +3,18 @@
 [@@@warning "-30"]
 
 module Environment_variables_response_value = struct
-  type t = { created_on : string; is_secret : bool; value : string option }
+  type t = {
+    created_on : Ptime.t option;
+    is_secret : bool;
+    value : string option;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Environment_variables_response_value"
       (fun created_on is_secret value -> { created_on; is_secret; value })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "is_secret"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
@@ -19,7 +24,7 @@ module Environment_variables_response_value = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_on ~is_secret ?value () = { created_on; is_secret; value }
+  let make ?created_on ~is_secret ?value () = { created_on; is_secret; value }
 end
 
 module Environment_variables_request_value = struct

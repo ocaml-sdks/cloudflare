@@ -11,7 +11,7 @@
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    as_of : string option;
+    as_of : Ptime.t option;
     backtest_days : int option;
     candidate_limit : int option;
     dataset_ids : string list option;
@@ -27,7 +27,7 @@ module Create_body : sig
   (** JSON codec. *)
 
   val make :
-    ?as_of:string ->
+    ?as_of:Ptime.t ->
     ?backtest_days:int ->
     ?candidate_limit:int ->
     ?dataset_ids:string list ->

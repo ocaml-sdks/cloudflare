@@ -55,7 +55,7 @@ module List_result_certificate_logs_item : sig
         (** A brief description of the certificate log.
 
 Example: [Google 'Argon2024' log]. *)
-    end_exclusive : string;
+    end_exclusive : Ptime.t option;
         (** The end date and time for when the log will stop accepting certificates.
 
 Example: [2025-01-01T00:00:00Z]. *)
@@ -67,13 +67,13 @@ Example: [Google]. *)
         (** A URL-friendly, kebab-case identifier for the certificate log.
 
 Example: [argon2024]. *)
-    start_inclusive : string;
+    start_inclusive : Ptime.t option;
         (** The start date and time for when the log starts accepting certificates.
 
 Example: [2024-01-01T00:00:00Z]. *)
     state : List_result_certificate_logs_item_state.t;
         (** The current state of the certificate log. More details about log states can be found here: https://googlechrome.github.io/CertificateTransparency/log_states.html *)
-    state_timestamp : string;
+    state_timestamp : Ptime.t option;
         (** Timestamp of when the log state was last updated.
 
 Example: [2025-02-01T08:53:20Z]. *)
@@ -89,12 +89,12 @@ Example: [https://ct.googleapis.com/logs/us1/argon2024/]. *)
   val make :
     api:List_result_certificate_logs_item_api.t ->
     description:string ->
-    end_exclusive:string ->
+    ?end_exclusive:Ptime.t ->
     operator:string ->
     slug:string ->
-    start_inclusive:string ->
+    ?start_inclusive:Ptime.t ->
     state:List_result_certificate_logs_item_state.t ->
-    state_timestamp:string ->
+    ?state_timestamp:Ptime.t ->
     url:string ->
     unit ->
     t
@@ -200,7 +200,7 @@ module Get_result_certificate_log_related_item : sig
         (** A brief description of the certificate log.
 
 Example: [Google 'Argon2024' log]. *)
-    end_exclusive : string;
+    end_exclusive : Ptime.t option;
         (** The end date and time for when the log will stop accepting certificates.
 
 Example: [2025-01-01T00:00:00Z]. *)
@@ -208,7 +208,7 @@ Example: [2025-01-01T00:00:00Z]. *)
         (** A URL-friendly, kebab-case identifier for the certificate log.
 
 Example: [argon2024]. *)
-    start_inclusive : string;
+    start_inclusive : Ptime.t option;
         (** The start date and time for when the log starts accepting certificates.
 
 Example: [2024-01-01T00:00:00Z]. *)
@@ -221,9 +221,9 @@ Example: [2024-01-01T00:00:00Z]. *)
 
   val make :
     description:string ->
-    end_exclusive:string ->
+    ?end_exclusive:Ptime.t ->
     slug:string ->
-    start_inclusive:string ->
+    ?start_inclusive:Ptime.t ->
     state:List_result_certificate_logs_item_state.t ->
     unit ->
     t
@@ -241,11 +241,11 @@ module Get_result_certificate_log : sig
         (** A brief description of the certificate log.
 
 Example: [Google 'Argon2024' log]. *)
-    end_exclusive : string;
+    end_exclusive : Ptime.t option;
         (** The end date and time for when the log will stop accepting certificates.
 
 Example: [2025-01-01T00:00:00Z]. *)
-    last_update : string;
+    last_update : Ptime.t option;
         (** Timestamp of the most recent update to the CT log.
 
 Example: [2025-01-01T00:00:00Z]. *)
@@ -261,13 +261,13 @@ Example: [Google]. *)
         (** A URL-friendly, kebab-case identifier for the certificate log.
 
 Example: [argon2024]. *)
-    start_inclusive : string;
+    start_inclusive : Ptime.t option;
         (** The start date and time for when the log starts accepting certificates.
 
 Example: [2024-01-01T00:00:00Z]. *)
     state : List_result_certificate_logs_item_state.t;
         (** The current state of the certificate log. More details about log states can be found here: https://googlechrome.github.io/CertificateTransparency/log_states.html *)
-    state_timestamp : string;
+    state_timestamp : Ptime.t option;
         (** Timestamp of when the log state was last updated.
 
 Example: [2025-02-01T08:53:20Z]. *)
@@ -292,15 +292,15 @@ Example: [https://ct.googleapis.com/logs/us1/argon2024/]. *)
     api:List_result_certificate_logs_item_api.t ->
     avg_throughput:float ->
     description:string ->
-    end_exclusive:string ->
-    last_update:string ->
+    ?end_exclusive:Ptime.t ->
+    ?last_update:Ptime.t ->
     operator:string ->
     ?performance:Get_result_certificate_log_performance.t ->
     related:Get_result_certificate_log_related_item.t list ->
     slug:string ->
-    start_inclusive:string ->
+    ?start_inclusive:Ptime.t ->
     state:List_result_certificate_logs_item_state.t ->
-    state_timestamp:string ->
+    ?state_timestamp:Ptime.t ->
     ?submittable_cert_count:string ->
     ?submitted_cert_count:string ->
     url:string ->

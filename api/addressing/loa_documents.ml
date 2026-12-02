@@ -6,12 +6,12 @@ module Loa_document = struct
   type t = {
     account_id : string option;
     auto_generated : bool option;
-    created : string option;
+    created : Ptime.t option;
     filename : string option;
     id : string option;
     size_bytes : int option;
     verified : bool option;
-    verified_at : string option;
+    verified_at : Ptime.t option;
   }
 
   let jsont =
@@ -42,7 +42,8 @@ module Loa_document = struct
     |> Jsont.Object.mem "auto_generated" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_generated)
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
@@ -57,7 +58,8 @@ module Loa_document = struct
     |> Jsont.Object.mem "verified" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verified)
-    |> Jsont.Object.mem "verified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "verified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -80,12 +82,12 @@ module Create_result = struct
   type t = {
     account_id : string option;
     auto_generated : bool option;
-    created : string option;
+    created : Ptime.t option;
     filename : string option;
     id : string option;
     size_bytes : int option;
     verified : bool option;
-    verified_at : string option;
+    verified_at : Ptime.t option;
   }
 
   let jsont =
@@ -116,7 +118,8 @@ module Create_result = struct
     |> Jsont.Object.mem "auto_generated" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_generated)
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "filename" (Jsont.option Jsont.string)
@@ -131,7 +134,8 @@ module Create_result = struct
     |> Jsont.Object.mem "verified" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verified)
-    |> Jsont.Object.mem "verified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "verified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verified_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

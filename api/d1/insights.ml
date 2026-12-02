@@ -228,18 +228,22 @@ module Insights_recommendation_priority = struct
 end
 
 module Insights_recommendation_query_window = struct
-  type t = { from : string; to_ : string }
+  type t = { from : Ptime.t option; to_ : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Insights_recommendation_query_window"
       (fun from to_ -> { from; to_ })
-    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
+    |> Jsont.Object.mem "from"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.from)
+    |> Jsont.Object.mem "to"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~from ~to_ () = { from; to_ }
+  let make ?from ?to_ () = { from; to_ }
 end
 
 module Insights_recommendation_suggestions_item = struct
@@ -261,7 +265,7 @@ module Insights_recommendation = struct
   type t = {
     database_id : string;
     database_name : string;
-    generated_at : string;
+    generated_at : Ptime.t option;
     id : string;
     impacted_queries : Insights_recommendation_impacted_queries_item.t list;
     priority : Insights_recommendation_priority.t;
@@ -307,7 +311,8 @@ module Insights_recommendation = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.database_name)
     |> Jsont.Object.mem "generated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.generated_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -334,7 +339,7 @@ module Insights_recommendation = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(database_id = "") ~database_name ~generated_at ~id
+  let make ?(database_id = "") ~database_name ?generated_at ~id
       ~impacted_queries ~priority ~query_window ~reasoning ~suggestions ~summary
       ~type_ () =
     {
@@ -400,8 +405,10 @@ let databases ~account_id ?order_by ?database_name ?exact ?since ?until ?limit
            Cloudflare_runtime.Query.opt "database_name" Stdlib.Fun.id
              database_name;
            Cloudflare_runtime.Query.opt "exact" Stdlib.string_of_bool exact;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
          ])
     ~paging:
@@ -431,8 +438,10 @@ let queries ~account_id ?order_by ?database_id ?since ?until ?limit () =
            Cloudflare_runtime.Query.opt "order_by" Queries_order_by.to_string
              order_by;
            Cloudflare_runtime.Query.opt "database_id" Stdlib.Fun.id database_id;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
          ])
     ~paging:

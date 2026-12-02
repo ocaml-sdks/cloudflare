@@ -15,12 +15,12 @@ module Dns_protection_rule : sig
         (** Whether to block DNS ANY queries. Defaults to true. *)
     burst_sensitivity : string;
         (** The burst sensitivity. Must be one of 'low', 'medium', 'high'. *)
-    created_on : string;
+    created_on : Ptime.t option;
         (** The creation timestamp of the DNS Protection rule. *)
     id : string;  (** The unique ID of the DNS Protection rule. *)
     mode : string;
         (** The mode for DNS Protection. Must be one of 'enabled', 'disabled', 'monitoring'. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** The last modification timestamp of the DNS Protection rule. *)
     name : string;
         (** The name of the DNS Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. *)
@@ -38,10 +38,10 @@ module Dns_protection_rule : sig
   val make :
     block_any_queries:bool ->
     burst_sensitivity:string ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
     mode:string ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     profile_sensitivity:string ->
     rate_sensitivity:string ->

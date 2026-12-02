@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Watermarks : sig
   type t = {
-    created : string option;
+    created : Ptime.t option;
         (** The date and a time a watermark profile was created.
 
 Example: [2014-01-02T02:20:00Z]. *)
@@ -55,7 +55,7 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
   (** JSON codec. *)
 
   val make :
-    ?created:string ->
+    ?created:Ptime.t ->
     ?downloaded_from:string ->
     ?height:int ->
     ?name:string ->

@@ -36,7 +36,7 @@ module Permission_group_meta : sig
         (** Additional information about the permission group. *)
     editable : string option;
         (** Indicates whether the permission group can be edited. *)
-    eol_at : string option;
+    eol_at : Ptime.t option;
         (** The planned end-of-life date and time, when provided. *)
     label : string option;  (** A label identifying the permission group. *)
     scopes : string option;
@@ -53,7 +53,7 @@ module Permission_group_meta : sig
     ?deprecated:string ->
     ?description:string ->
     ?editable:string ->
-    ?eol_at:string ->
+    ?eol_at:Ptime.t ->
     ?label:string ->
     ?scopes:string ->
     ?visibility:string ->

@@ -39,12 +39,12 @@ end
 (** An item of the response of {!val-list}. *)
 module K2_subscription : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
         (** Specifies the ID of the subscription.
 
 Example: [7c1e9b2a4d6f4e8a9b0c1d2e3f4a5b6c]. *)
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     start_at : K2_subscription_start_at.t;
   }
@@ -53,9 +53,9 @@ Example: [7c1e9b2a4d6f4e8a9b0c1d2e3f4a5b6c]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     start_at:K2_subscription_start_at.t ->
     unit ->

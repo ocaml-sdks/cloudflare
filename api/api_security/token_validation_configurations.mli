@@ -174,12 +174,12 @@ end
 (** An item of the response of {!val-list}. *)
 module Token_configuration : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     credentials : Credentials.t;
     description : string;
         (** Example: [Long description for Token Validation Configuration]. *)
     id : string;
-    last_updated : string;
+    last_updated : Ptime.t option;
     title : string;  (** Example: [Example Token Validation Configuration]. *)
     token_sources : string list;
         [@ocaml.doc
@@ -192,11 +192,11 @@ module Token_configuration : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     credentials:Credentials.t ->
     description:string ->
     id:string ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     title:string ->
     token_sources:string list ->
     token_type:string ->

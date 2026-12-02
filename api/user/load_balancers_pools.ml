@@ -221,7 +221,7 @@ end
 module Origin = struct
   type t = {
     address : string option;
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
     enabled : bool option;
     flatten_cname : bool option;
     header : Schemas_header.t option;
@@ -258,7 +258,8 @@ module Origin = struct
     |> Jsont.Object.mem "address" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "disabled_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "disabled_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled_at)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -302,9 +303,9 @@ end
 module Pool = struct
   type t = {
     check_regions : Check_regions_item.t list option;
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string option;
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
     enabled : bool option;
     health_sources : Health_sources_item.t list option;
     id : string option;
@@ -312,7 +313,7 @@ module Pool = struct
     load_shedding : Load_shedding.t option;
     longitude : float option;
     minimum_origins : int option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     monitor : string option;
     monitor_group : string option;
     name : string option;
@@ -373,13 +374,15 @@ module Pool = struct
          (Jsont.option (Jsont.list Check_regions_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.check_regions)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disabled_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "disabled_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled_at)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -404,7 +407,8 @@ module Pool = struct
     |> Jsont.Object.mem "minimum_origins" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.minimum_origins)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "monitor" (Jsont.option Jsont.string)
@@ -620,7 +624,7 @@ module Update_body = struct
   type t = {
     check_regions : Check_regions_item.t list option option;
     description : string option;
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
     enabled : bool option;
     health_sources : Health_sources_item.t list option option;
     latitude : float option;
@@ -684,7 +688,8 @@ module Update_body = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disabled_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "disabled_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled_at)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -765,7 +770,7 @@ module Edit_body = struct
   type t = {
     check_regions : Check_regions_item.t list option option;
     description : string option;
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
     enabled : bool option;
     health_sources : Health_sources_item.t list option option;
     latitude : float option;
@@ -829,7 +834,8 @@ module Edit_body = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disabled_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "disabled_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled_at)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)

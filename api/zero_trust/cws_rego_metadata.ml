@@ -16,12 +16,12 @@ end
 
 module Rego_metadata = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     data : Json_document.t;
     id : string;
     import_path : string;
     name : string;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -29,7 +29,8 @@ module Rego_metadata = struct
       (fun created_at data id import_path name updated_at ->
         { created_at; data; id; import_path; name; updated_at })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "data" Json_document.jsont ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -40,12 +41,12 @@ module Rego_metadata = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_at = "") ~data ?(id = "") ~import_path ~name
-      ?(updated_at = "") () =
+  let make ?created_at ~data ?(id = "") ~import_path ~name ?updated_at () =
     { created_at; data; id; import_path; name; updated_at }
 end
 

@@ -40,7 +40,7 @@ Example: [100]. *)
         [@ocaml.doc
           "Array of metric names.\n\n\
            Example: [[\"queryCount\",\"responseTimeAvg\"]]."]
-    since : string;
+    since : Ptime.t option;
         (** Start date and time of requesting data period in ISO 8601 format.
 
 Example: [2023-11-11T12:00:00Z]. *)
@@ -49,7 +49,7 @@ Example: [2023-11-11T12:00:00Z]. *)
           "Array of dimensions to sort by, where each dimension may be \
            prefixed by - (descending) or + (ascending).\n\n\
            Example: [[\"+responseCode\",\"-queryName\"]]."]
-    until : string;
+    until : Ptime.t option;
         (** End date and time of requesting data period in ISO 8601 format.
 
 Example: [2023-11-11T13:00:00Z]. *)
@@ -63,9 +63,9 @@ Example: [2023-11-11T13:00:00Z]. *)
     ?filters:string ->
     limit:int ->
     metrics:string list ->
-    since:string ->
+    ?since:Ptime.t ->
     ?sort:string list ->
-    until:string ->
+    ?until:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -115,8 +115,8 @@ val get :
   zone_id:string ->
   ?metrics:string ->
   ?dimensions:string ->
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   ?limit:int ->
   ?sort:string ->
   ?filters:string ->

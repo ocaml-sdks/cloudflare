@@ -65,7 +65,7 @@ Example: [100]. *)
         [@ocaml.doc
           "Array of metric names.\n\n\
            Example: [[\"queryCount\",\"responseTimeAvg\"]]."]
-    since : string;
+    since : Ptime.t option;
         (** Start date and time of requesting data period in ISO 8601 format.
 
 Example: [2023-11-11T12:00:00Z]. *)
@@ -74,7 +74,7 @@ Example: [2023-11-11T12:00:00Z]. *)
           "Array of dimensions to sort by, where each dimension may be \
            prefixed by - (descending) or + (ascending).\n\n\
            Example: [[\"+responseCode\",\"-queryName\"]]."]
-    until : string;
+    until : Ptime.t option;
         (** End date and time of requesting data period in ISO 8601 format.
 
 Example: [2023-11-11T13:00:00Z]. *)
@@ -92,9 +92,9 @@ Example: [hour]. *)
     ?filters:string ->
     limit:int ->
     metrics:string list ->
-    since:string ->
+    ?since:Ptime.t ->
     ?sort:string list ->
-    until:string ->
+    ?until:Ptime.t ->
     time_delta:Time_delta.t ->
     unit ->
     t
@@ -119,7 +119,7 @@ Example: [60]. *)
 Example: [100]. *)
     totals : Jsont.json;
         (** Total results for metrics across all data (object mapping metric names to values). *)
-    time_intervals : string list list;
+    time_intervals : Ptime.t list list;
         (** Array of time intervals in the response data. Each interval is represented as an array containing two values: the start time, and the end time. *)
   }
 
@@ -134,7 +134,7 @@ Example: [100]. *)
     query:Report_bytime_query.t ->
     rows:float ->
     totals:Jsont.json ->
-    time_intervals:string list list ->
+    time_intervals:Ptime.t list list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -149,8 +149,8 @@ val get :
   dns_firewall_id:string ->
   ?metrics:string ->
   ?dimensions:string ->
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   ?limit:int ->
   ?sort:string ->
   ?filters:string ->

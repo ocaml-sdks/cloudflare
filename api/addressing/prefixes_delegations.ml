@@ -5,10 +5,10 @@
 module Ipam_delegations = struct
   type t = {
     cidr : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     delegated_account_id : string option;
     id : string option;
-    modified_at : string option;
+    modified_at : Ptime.t option;
     parent_prefix_id : string option;
   }
 
@@ -27,7 +27,8 @@ module Ipam_delegations = struct
     |> Jsont.Object.mem "cidr" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cidr)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "delegated_account_id" (Jsont.option Jsont.string)
@@ -36,7 +37,8 @@ module Ipam_delegations = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "parent_prefix_id" (Jsont.option Jsont.string)

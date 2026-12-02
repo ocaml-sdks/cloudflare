@@ -741,7 +741,7 @@ Example: [2021-01-01T00:00:00Z]. *)
            runtime. Used to enable upcoming features or opt in or out of \
            specific changes not included in a [compatibility_date].\n\n\
            Example: [[\"nodejs_compat\"]]."]
-    created_on : string option;
+    created_on : Ptime.t option;
         (** When the script was created.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -779,7 +779,7 @@ Example: [false]. *)
         (** The tag of the Durable Object migration that was most recently applied for this Worker.
 
 Example: [v1]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** When the script was last modified.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -814,7 +814,7 @@ Example: [standard]. *)
     ?cache_options:Cache_options.t ->
     ?compatibility_date:string ->
     ?compatibility_flags:string list ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?etag:string ->
     ?exports:Export_config.t Cloudflare_runtime.String_map.t ->
     ?handlers:string list ->
@@ -824,7 +824,7 @@ Example: [standard]. *)
     ?last_deployed_from:string ->
     ?logpush:bool ->
     ?migration_tag:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?named_handlers:Script_response_named_handlers_item.t list ->
     ?observability:Observability_2.t ->
     ?placement:Placement_info.t ->
@@ -842,7 +842,7 @@ end
 (** Details about a worker uploaded to a Workers for Platforms namespace. *)
 module Namespace_script_response : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
         (** When the script was created.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -850,7 +850,7 @@ Example: [2017-01-01T00:00:00Z]. *)
         (** Name of the Workers for Platforms dispatch namespace.
 
 Example: [my-dispatch-namespace]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** When the script was last modified.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -861,9 +861,9 @@ Example: [2017-01-01T00:00:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?dispatch_namespace:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?script:Script_response.t ->
     unit ->
     t
@@ -921,7 +921,7 @@ Example: [2021-01-01T00:00:00Z]. *)
            runtime. Used to enable upcoming features or opt in or out of \
            specific changes not included in a [compatibility_date].\n\n\
            Example: [[\"nodejs_compat\"]]."]
-    created_on : string option;
+    created_on : Ptime.t option;
         (** When the script was created.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -959,7 +959,7 @@ Example: [false]. *)
         (** The tag of the Durable Object migration that was most recently applied for this Worker.
 
 Example: [v1]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** When the script was last modified.
 
 Example: [2017-01-01T00:00:00Z]. *)
@@ -999,7 +999,7 @@ Example: [index.js]. *)
     ?cache_options:Cache_options.t ->
     ?compatibility_date:string ->
     ?compatibility_flags:string list ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?etag:string ->
     ?exports:Export_config.t Cloudflare_runtime.String_map.t ->
     ?handlers:string list ->
@@ -1009,7 +1009,7 @@ Example: [index.js]. *)
     ?last_deployed_from:string ->
     ?logpush:bool ->
     ?migration_tag:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?named_handlers:Script_response_named_handlers_item.t list ->
     ?observability:Observability_2.t ->
     ?placement:Placement_info.t ->

@@ -69,9 +69,9 @@ end
 (** Response of {!val-replace}. *)
 module Upsert_repo_connection_response : sig
   type t = {
-    created_on : string option;
-    deleted_on : string option;
-    modified_on : string option;
+    created_on : Ptime.t option;
+    deleted_on : Ptime.t option;
+    modified_on : Ptime.t option;
     provider_account_id : string option;
         (** Provider-specific identifier of the account or namespace that owns the repository.
 
@@ -99,9 +99,9 @@ Example: [workers-sdk]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
-    ?deleted_on:string ->
-    ?modified_on:string ->
+    ?created_on:Ptime.t ->
+    ?deleted_on:Ptime.t ->
+    ?modified_on:Ptime.t ->
     ?provider_account_id:string ->
     ?provider_account_name:string ->
     ?provider_type:Scm_provider_type.t ->

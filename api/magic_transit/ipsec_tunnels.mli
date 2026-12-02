@@ -83,7 +83,7 @@ module Bgp_status_with_state : sig
     customer_speaker_port : int option;
     state : Bgp_status_with_state_state.t;
     tcp_established : bool;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
@@ -97,7 +97,7 @@ module Bgp_status_with_state : sig
     ?customer_speaker_port:int ->
     state:Bgp_status_with_state_state.t ->
     tcp_established:bool ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -245,7 +245,7 @@ end
 (** The PSK metadata that includes when the PSK was generated. *)
 module Psk_metadata : sig
   type t = {
-    last_generated_on : string option;
+    last_generated_on : Ptime.t option;
         (** The date and time the tunnel was last modified.
 
 Example: [2017-06-14T05:20:00Z]. *)
@@ -254,7 +254,7 @@ Example: [2017-06-14T05:20:00Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?last_generated_on:string -> unit -> t
+  val make : ?last_generated_on:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -275,7 +275,7 @@ Example: [true]. *)
         (** The IP address assigned to the Cloudflare side of the IPsec tunnel.
 
 Example: [203.0.113.1]. *)
-    created_on : string option;
+    created_on : Ptime.t option;
         (** The date and time the tunnel was created.
 
 Example: [2017-06-14T00:00:00Z]. *)
@@ -301,7 +301,7 @@ Example: [192.0.2.0/31]. *)
         (** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127
 
 Example: [2606:54c1:7:0:a9fe:12d2:1:200/127]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** The date and time the tunnel was last modified.
 
 Example: [2017-06-14T05:20:00Z]. *)
@@ -326,7 +326,7 @@ Example: [false]. *)
     ?bgp:Bgp_config.t ->
     ?bgp_status:Bgp_status_with_state.t ->
     cloudflare_endpoint:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?custom_remote_identities:Custom_remote_identities.t ->
     ?customer_endpoint:string ->
     ?description:string ->
@@ -334,7 +334,7 @@ Example: [false]. *)
     ?id:string ->
     interface_address:string ->
     ?interface_address6:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     ?psk_metadata:Psk_metadata.t ->
     ?replay_protection:bool ->

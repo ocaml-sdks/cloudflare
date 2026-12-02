@@ -222,7 +222,7 @@ end
 (** Type of the [reports] member of {!List_submitted_result.t}. *)
 module Submitted_abuse_report_list_item : sig
   type t = {
-    cdate : string;  (** Time the report was submitted. *)
+    cdate : Ptime.t option;  (** Time the report was submitted. *)
     denial_reason : Submitted_abuse_report_denial_reason.t option;
         (** Submitter-safe reason for a denied report. Null when unavailable. *)
     domain : string;  (** Domain identified in the report. *)
@@ -238,7 +238,7 @@ module Submitted_abuse_report_list_item : sig
   (** JSON codec. *)
 
   val make :
-    cdate:string ->
+    ?cdate:Ptime.t ->
     ?denial_reason:Submitted_abuse_report_denial_reason.t ->
     domain:string ->
     id:string ->
@@ -369,7 +369,7 @@ end
 (** Response of {!val-get_submitted}. *)
 module Submitted_abuse_report_detail : sig
   type t = {
-    cdate : string;  (** Time the report was submitted. *)
+    cdate : Ptime.t option;  (** Time the report was submitted. *)
     denial_reason : Submitted_abuse_report_denial_reason.t option;
         (** Submitter-safe reason for a denied report. Null when unavailable. *)
     domain : string;  (** Domain identified in the report. *)
@@ -430,7 +430,7 @@ module Submitted_abuse_report_detail : sig
   (** JSON codec. *)
 
   val make :
-    cdate:string ->
+    ?cdate:Ptime.t ->
     ?denial_reason:Submitted_abuse_report_denial_reason.t ->
     domain:string ->
     id:string ->
@@ -902,8 +902,8 @@ val list_submitted :
   ?sort:string ->
   ?id:string ->
   ?domain:string list ->
-  ?created_before:string ->
-  ?created_after:string ->
+  ?created_before:Ptime.t ->
+  ?created_after:Ptime.t ->
   ?status:Submitted_abuse_report_status.t list ->
   ?type_:Report_type.t list ->
   unit ->

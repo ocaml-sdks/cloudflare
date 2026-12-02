@@ -68,7 +68,7 @@ end
 (** Configures compaction settings for table optimization. *)
 module Table_compaction_config : sig
   type t = {
-    next_eligible_at : string option;
+    next_eligible_at : Ptime.t option;
         (** Earliest time when the scheduler can claim this operation. Null when disabled. *)
     next_eligible_reason : Next_eligible_reason.t option;
         (** Why the operation is not eligible to run before next_eligible_at. Returned by the per-table GET only, and absent from the update response. [held_after_user_error] means a customer-caused failure holds the lease until it expires. *)
@@ -87,7 +87,7 @@ Example: [enabled]. *)
   (** JSON codec. *)
 
   val make :
-    ?next_eligible_at:string ->
+    ?next_eligible_at:Ptime.t ->
     ?next_eligible_reason:Next_eligible_reason.t ->
     state:Catalog_maintenance_state.t ->
     target_size_mb:Catalog_target_file_size.t ->
@@ -107,7 +107,7 @@ Example: [7d]. *)
         (** Specifies the minimum number of snapshots to retain. Defaults to 100.
 
 Example: [100]. *)
-    next_eligible_at : string option;
+    next_eligible_at : Ptime.t option;
         (** Earliest time when the scheduler can claim this operation. Null when disabled. *)
     next_eligible_reason : Next_eligible_reason.t option;
         (** Why the operation is not eligible to run before next_eligible_at. Returned by the per-table GET only, and absent from the update response. [held_after_user_error] means a customer-caused failure holds the lease until it expires. *)
@@ -123,7 +123,7 @@ Example: [enabled]. *)
   val make :
     max_snapshot_age:string ->
     min_snapshots_to_keep:int64 ->
-    ?next_eligible_at:string ->
+    ?next_eligible_at:Ptime.t ->
     ?next_eligible_reason:Next_eligible_reason.t ->
     state:Catalog_maintenance_state.t ->
     unit ->

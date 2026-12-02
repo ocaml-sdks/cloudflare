@@ -22,28 +22,28 @@ end
 (** An item of the response of {!val-list}. *)
 module Data_class : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     data_tags : string list;
     description : string option;
     expression : string;
     id : string;
     name : string;
     sensitivity_levels : Sensitivity_level_ref.t list;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     data_tags:string list ->
     ?description:string ->
     expression:string ->
     id:string ->
     name:string ->
     sensitivity_levels:Sensitivity_level_ref.t list ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -27,7 +27,7 @@ Example: [df7e2w5f-02b7-4d9d-af26-8d1988fca630]. *)
         (** The IdP-generated Id of the SCIM resource.
 
 Example: [all_employees]. *)
-    logged_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    logged_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     request_body : string option;
         (** The JSON-encoded string body of the SCIM request.
 
@@ -62,7 +62,7 @@ Example: [FAILURE]. *)
     ?error_description:string ->
     ?idp_id:string ->
     ?idp_resource_id:string ->
-    ?logged_at:string ->
+    ?logged_at:Ptime.t ->
     ?request_body:string ->
     ?request_method:string ->
     ?resource_group_name:string ->
@@ -152,8 +152,8 @@ val list :
   account_id:string ->
   ?limit:int ->
   ?direction:Direction.t ->
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   idp_id:string list ->
   ?status:Status_2_item.t list ->
   ?resource_type:Resource_type_item.t list ->

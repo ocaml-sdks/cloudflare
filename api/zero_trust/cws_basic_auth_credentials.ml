@@ -4,9 +4,9 @@
 
 module Basic_auth_credential = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
-    updated_at : string;
+    updated_at : Ptime.t option;
     username : string;
   }
 
@@ -15,18 +15,20 @@ module Basic_auth_credential = struct
       (fun created_at id updated_at username ->
         { created_at; id; updated_at; username })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "username" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.username)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_at = "") ?(id = "") ?(updated_at = "") ~username () =
+  let make ?created_at ?(id = "") ?updated_at ~username () =
     { created_at; id; updated_at; username }
 end
 

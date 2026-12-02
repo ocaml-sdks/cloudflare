@@ -48,7 +48,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Web3_hostname : sig
   type t = {
-    created_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** Specify an optional description of the hostname.
 
@@ -61,7 +61,7 @@ Example: [/ipns/onboarding.ipfs.cloudflare.com]. *)
         (** Specify the identifier of the hostname.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** Specify the hostname that points to the target gateway via CNAME.
 
@@ -80,11 +80,11 @@ Example: [ipfs]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
     ?dnslink:string ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?name:string ->
     ?status:Status.t ->
     ?target:Target.t ->

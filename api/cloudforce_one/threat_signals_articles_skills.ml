@@ -45,7 +45,7 @@ end
 module List_result_skills_item = struct
   type t = {
     name : string;
-    output_saved_at : string option;
+    output_saved_at : Ptime.t option;
     output_status : List_result_skills_item_output_status.t;
     output_validation_status :
       List_result_skills_item_output_validation_status.t option;
@@ -65,8 +65,10 @@ module List_result_skills_item = struct
         })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "output_saved_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.output_saved_at)
+    |> Jsont.Object.mem "output_saved_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.output_saved_at)
     |> Jsont.Object.mem "output_status"
          List_result_skills_item_output_status.jsont ~enc:(fun (r : t) ->
            r.output_status)

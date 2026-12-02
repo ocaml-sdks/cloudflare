@@ -30,7 +30,7 @@ module M0rtt : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -41,7 +41,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:M0rtt_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:M0rtt_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -67,7 +67,7 @@ module Advanced_ddos : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -80,7 +80,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Advanced_ddos_value.t ->
     unit ->
     t
@@ -107,7 +107,7 @@ end
 (** Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses. *)
 module Cache_rules_aegis : sig
   type t = {
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -118,7 +118,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?modified_on:string -> ?value:Cache_rules_aegis_value.t -> unit -> t
+    ?modified_on:Ptime.t -> ?value:Cache_rules_aegis_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -144,7 +144,7 @@ module Always_online : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -156,7 +156,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Always_online_value.t ->
     unit ->
     t
@@ -184,7 +184,7 @@ module Always_use_https_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -196,7 +196,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Always_use_https_value.t ->
     unit ->
     t
@@ -229,7 +229,7 @@ module Automatic_https_rewrites_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -242,7 +242,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Automatic_https_rewrites_value.t ->
     unit ->
     t
@@ -271,7 +271,7 @@ module Brotli : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -282,7 +282,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:Brotli_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:Brotli_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -291,7 +291,7 @@ module Browser_cache_ttl_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -308,7 +308,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?editable:bool -> ?modified_on:string -> value:int -> unit -> t
+  val make : ?editable:bool -> ?modified_on:Ptime.t -> value:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -334,7 +334,7 @@ module Browser_check_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -346,7 +346,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Browser_check_value.t ->
     unit ->
     t
@@ -376,7 +376,7 @@ module Cache_level_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -388,7 +388,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Cache_level_value.t ->
     unit ->
     t
@@ -400,7 +400,7 @@ module Challenge_ttl : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -410,7 +410,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?editable:bool -> ?modified_on:string -> value:float -> unit -> t
+  val make : ?editable:bool -> ?modified_on:Ptime.t -> value:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -419,7 +419,7 @@ module Ciphers : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -433,7 +433,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:string list -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -459,7 +459,7 @@ module Content_converter : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -471,7 +471,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Content_converter_value.t ->
     unit ->
     t
@@ -500,7 +500,7 @@ module Cname_flattening : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -515,7 +515,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Cname_flattening_value.t ->
     unit ->
     t
@@ -544,7 +544,7 @@ module Development_mode : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -560,7 +560,7 @@ Example: [3600]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Development_mode_value.t ->
     ?time_remaining:float ->
     unit ->
@@ -590,7 +590,7 @@ module Early_hints : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -602,7 +602,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Early_hints_value.t ->
     unit ->
     t
@@ -614,7 +614,7 @@ module Edge_cache_ttl_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -625,7 +625,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?editable:bool -> ?modified_on:string -> value:float -> unit -> t
+  val make : ?editable:bool -> ?modified_on:Ptime.t -> value:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -651,7 +651,7 @@ module Email_obfuscation_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -663,7 +663,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Email_obfuscation_value.t ->
     unit ->
     t
@@ -693,7 +693,7 @@ module H2_prioritization : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -705,7 +705,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:H2_prioritization_value.t ->
     unit ->
     t
@@ -734,7 +734,7 @@ module Hotlink_protection : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -746,7 +746,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Hotlink_protection_value.t ->
     unit ->
     t
@@ -775,7 +775,7 @@ module Http2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -786,7 +786,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:Http2_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:Http2_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -812,7 +812,7 @@ module Http3 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -823,7 +823,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:Http3_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:Http3_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -850,7 +850,7 @@ module Image_resizing : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -863,7 +863,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Image_resizing_value.t ->
     unit ->
     t
@@ -892,7 +892,7 @@ module Ip_geolocation_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -904,7 +904,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Ip_geolocation_value.t ->
     unit ->
     t
@@ -933,7 +933,7 @@ module Ipv6 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -944,7 +944,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:Ipv6_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:Ipv6_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -953,7 +953,7 @@ module Max_upload : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -964,7 +964,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?editable:bool -> ?modified_on:string -> value:int -> unit -> t
+  val make : ?editable:bool -> ?modified_on:Ptime.t -> value:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -992,7 +992,7 @@ module Min_tls_version : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1004,7 +1004,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Min_tls_version_value.t ->
     unit ->
     t
@@ -1033,7 +1033,7 @@ module Mirage_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1046,7 +1046,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:Mirage_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:Mirage_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1066,7 +1066,7 @@ module Nel : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1077,7 +1077,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:Nel_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:Nel_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1103,7 +1103,7 @@ module Opportunistic_encryption_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1116,7 +1116,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Opportunistic_encryption_value.t ->
     unit ->
     t
@@ -1145,7 +1145,7 @@ module Opportunistic_onion : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1158,7 +1158,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Opportunistic_onion_value.t ->
     unit ->
     t
@@ -1187,7 +1187,7 @@ module Orange_to_orange : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1202,7 +1202,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Orange_to_orange_value.t ->
     unit ->
     t
@@ -1231,7 +1231,7 @@ module Origin_error_page_pass_thru_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1244,7 +1244,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Origin_error_page_pass_thru_value.t ->
     unit ->
     t
@@ -1254,7 +1254,7 @@ end
 (** Origin H2 Max Streams configures the max number of concurrent requests that Cloudflare will send within the same connection when communicating with the origin server, if the origin supports it. Note that if your origin does not support H2 multiplexing, 5xx errors may be observed, particularly 520s. Also note that the default value is [100] for all plan types except Enterprise where it is [1]. [1] means that H2 multiplexing is disabled. *)
 module Cache_rules_origin_h2_max_streams : sig
   type t = {
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1267,7 +1267,7 @@ Example: [50]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?modified_on:string -> ?value:int -> unit -> t
+  val make : ?modified_on:Ptime.t -> ?value:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1290,7 +1290,7 @@ end
 
 module Cache_rules_origin_max_http_version : sig
   type t = {
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1302,7 +1302,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?value:Cache_rules_origin_max_http_version_value.t ->
     unit ->
     t
@@ -1339,7 +1339,7 @@ module Polish_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1350,7 +1350,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:Polish_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:Polish_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1376,7 +1376,7 @@ module Prefetch_preload : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1388,7 +1388,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Prefetch_preload_value.t ->
     unit ->
     t
@@ -1417,7 +1417,7 @@ module Pre_render : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1429,7 +1429,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Pre_render_value.t ->
     unit ->
     t
@@ -1458,7 +1458,7 @@ module Privacy_pass : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1473,7 +1473,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Privacy_pass_value.t ->
     unit ->
     t
@@ -1496,7 +1496,7 @@ module Proxy_read_timeout : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1509,7 +1509,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Proxy_read_timeout_value.t ->
     unit ->
     t
@@ -1539,7 +1539,7 @@ module Pseudo_ipv4 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1551,7 +1551,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Pseudo_ipv4_value.t ->
     unit ->
     t
@@ -1580,7 +1580,7 @@ module Redirects_for_ai_training : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1592,7 +1592,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Redirects_for_ai_training_value.t ->
     unit ->
     t
@@ -1621,7 +1621,7 @@ module Replace_insecure_js : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1633,7 +1633,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Replace_insecure_js_value.t ->
     unit ->
     t
@@ -1662,7 +1662,7 @@ module Response_buffering_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1674,7 +1674,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Response_buffering_value.t ->
     unit ->
     t
@@ -1703,7 +1703,7 @@ module Rocket_loader_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1715,7 +1715,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Rocket_loader_value.t ->
     unit ->
     t
@@ -1773,7 +1773,7 @@ module Schemas_automatic_platform_optimization : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1785,7 +1785,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Automatic_platform_optimization.t ->
     unit ->
     t
@@ -1814,7 +1814,7 @@ module Search_for_agents : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1826,7 +1826,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Search_for_agents_value.t ->
     unit ->
     t
@@ -1895,7 +1895,7 @@ module Security_header : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1907,7 +1907,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Security_header_value.t ->
     unit ->
     t
@@ -1940,7 +1940,7 @@ module Security_level_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1952,7 +1952,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Security_level_value.t ->
     unit ->
     t
@@ -1981,7 +1981,7 @@ module Server_side_exclude : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -1993,7 +1993,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Server_side_exclude_value.t ->
     unit ->
     t
@@ -2022,7 +2022,7 @@ module Sha1_support : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2034,7 +2034,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Sha1_support_value.t ->
     unit ->
     t
@@ -2063,7 +2063,7 @@ module Sort_query_string_for_cache_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2076,7 +2076,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Sort_query_string_for_cache_value.t ->
     unit ->
     t
@@ -2107,7 +2107,7 @@ module Ssl_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2119,7 +2119,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:Ssl_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:Ssl_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2157,7 +2157,7 @@ module Tls_1_2_only : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2169,7 +2169,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Tls_1_2_only_value.t ->
     unit ->
     t
@@ -2199,7 +2199,7 @@ module Tls_1_3 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2211,7 +2211,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:Tls_1_3_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:Tls_1_3_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2237,7 +2237,7 @@ module Tls_client_auth : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2249,7 +2249,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Tls_client_auth_value.t ->
     unit ->
     t
@@ -2261,7 +2261,7 @@ module Transformations : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2274,7 +2274,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Image_resizing_value.t ->
     unit ->
     t
@@ -2286,7 +2286,7 @@ module Transformations_allowed_origins : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2297,7 +2297,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?editable:bool -> ?modified_on:string -> value:string -> unit -> t
+  val make : ?editable:bool -> ?modified_on:Ptime.t -> value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2323,7 +2323,7 @@ module True_client_ip_header_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2335,7 +2335,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:True_client_ip_header_value.t ->
     unit ->
     t
@@ -2364,7 +2364,7 @@ module Waf_2 : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2375,7 +2375,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:Waf_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:Waf_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2401,7 +2401,7 @@ module Webmcp_enabled : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2413,7 +2413,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Webmcp_enabled_value.t ->
     unit ->
     t
@@ -2425,7 +2425,7 @@ module Webmcp_mcp_url : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2443,7 +2443,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?editable:bool -> ?modified_on:string -> value:string -> unit -> t
+  val make : ?editable:bool -> ?modified_on:Ptime.t -> value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2452,7 +2452,7 @@ module Webmcp_packs : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2467,7 +2467,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?editable:bool -> ?modified_on:string -> value:string -> unit -> t
+  val make : ?editable:bool -> ?modified_on:Ptime.t -> value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2493,7 +2493,7 @@ module Webp : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2504,7 +2504,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:Webp_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:Webp_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2530,7 +2530,7 @@ module Avif : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2541,7 +2541,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    ?editable:bool -> ?modified_on:string -> value:Avif_value.t -> unit -> t
+    ?editable:bool -> ?modified_on:Ptime.t -> value:Avif_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2567,7 +2567,7 @@ module Websockets : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2579,7 +2579,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Websockets_value.t ->
     unit ->
     t
@@ -2692,7 +2692,7 @@ module China_network_enabled : sig
   type t = {
     editable : bool option;
         (** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -2704,7 +2704,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?editable:bool ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:China_network_enabled_value.t ->
     unit ->
     t

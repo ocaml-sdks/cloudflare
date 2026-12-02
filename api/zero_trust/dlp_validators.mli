@@ -166,13 +166,13 @@ module Validator : sig
             object's members other than the common ones, [kind] included. *)
 
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
     referenced_by : Validator_references.t;
         (** What currently uses a validator. Deleting a validator that is still in use returns [409], so check this first.
 
 Read-only. A validator is attached or detached by updating the detection entry that uses it, not by writing this back. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
     kind : case;  (** The member [kind] selects the case. *)
   }
 
@@ -180,10 +180,10 @@ Read-only. A validator is attached or detached by updating the detection entry t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     referenced_by:Validator_references.t ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     kind:case ->
     unit ->
     t

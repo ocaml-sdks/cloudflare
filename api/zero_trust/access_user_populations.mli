@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module User_population : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;  (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
@@ -19,17 +19,17 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** The name of the user population. Leading and trailing whitespace is trimmed before validation. After trimming, the name must contain at least one non-whitespace character and must not exceed 128 UTF-8 bytes.
 
 Example: [Employees]. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     name:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

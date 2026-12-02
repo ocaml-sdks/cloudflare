@@ -37,11 +37,11 @@ end
 module Ppu_zone_can_be_enabled = struct
   type t = {
     can_be_enabled : bool;
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
     enabled : bool;
-    expires_at : string option;
+    expires_at : Ptime.t option;
     id : string;
-    non_billable_since : string option;
+    non_billable_since : Ptime.t option;
   }
 
   let jsont =
@@ -59,17 +59,22 @@ module Ppu_zone_can_be_enabled = struct
     |> Jsont.Object.mem "can_be_enabled"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.can_be_enabled)
-    |> Jsont.Object.mem "disabled_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.disabled_at)
+    |> Jsont.Object.mem "disabled_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disabled_at)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "non_billable_since" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.non_billable_since)
+    |> Jsont.Object.mem "non_billable_since"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.non_billable_since)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~can_be_enabled ?disabled_at ~enabled ?expires_at ~id
@@ -80,10 +85,10 @@ end
 module Ppu_zone_configuration_result = struct
   type t = {
     can_be_enabled : bool;
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
     enabled : bool;
-    expires_at : string option;
-    non_billable_since : string option;
+    expires_at : Ptime.t option;
+    non_billable_since : Ptime.t option;
   }
 
   let jsont =
@@ -93,15 +98,20 @@ module Ppu_zone_configuration_result = struct
     |> Jsont.Object.mem "can_be_enabled"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.can_be_enabled)
-    |> Jsont.Object.mem "disabled_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.disabled_at)
+    |> Jsont.Object.mem "disabled_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disabled_at)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "non_billable_since" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.non_billable_since)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_at)
+    |> Jsont.Object.mem "non_billable_since"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.non_billable_since)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~can_be_enabled ?disabled_at ~enabled ?expires_at ?non_billable_since
@@ -126,9 +136,9 @@ end
 module Ppu_zone_configuration = struct
   type t = {
     can_be_enabled : bool;
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
     enabled : bool;
-    expires_at : string option;
+    expires_at : Ptime.t option;
   }
 
   let jsont =
@@ -138,12 +148,16 @@ module Ppu_zone_configuration = struct
     |> Jsont.Object.mem "can_be_enabled"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.can_be_enabled)
-    |> Jsont.Object.mem "disabled_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.disabled_at)
+    |> Jsont.Object.mem "disabled_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disabled_at)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.expires_at)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~can_be_enabled ?disabled_at ~enabled ?expires_at () =

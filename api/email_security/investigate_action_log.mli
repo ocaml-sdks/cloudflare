@@ -56,10 +56,11 @@ end
 (** An item of the response of {!val-list}. *)
 module Action_entry : sig
   type t = {
-    completed_at : string option;  (** Timestamp when the action completed. *)
+    completed_at : Ptime.t option;  (** Timestamp when the action completed. *)
     operation : Action_entry_operation.t;
     properties : Action_entry_properties.t option;
-    started_at : string option;  (** Timestamp when the action was initiated. *)
+    started_at : Ptime.t option;
+        (** Timestamp when the action was initiated. *)
     status : string option;
     success : bool option;
   }
@@ -68,10 +69,10 @@ module Action_entry : sig
   (** JSON codec. *)
 
   val make :
-    ?completed_at:string ->
+    ?completed_at:Ptime.t ->
     operation:Action_entry_operation.t ->
     ?properties:Action_entry_properties.t ->
-    ?started_at:string ->
+    ?started_at:Ptime.t ->
     ?status:string ->
     ?success:bool ->
     unit ->

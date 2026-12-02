@@ -51,14 +51,14 @@ end
 
 module Custom_entry = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     enabled : bool;
     id : string;
     name : string;
     pattern : Pattern.t;
     profile_id : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
     validator_ids : string list option;
   }
 
@@ -87,7 +87,8 @@ module Custom_entry = struct
           validator_ids;
         })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -103,7 +104,8 @@ module Custom_entry = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "validator_ids"
          (Jsont.option (Jsont.list Jsont.string))
@@ -111,8 +113,8 @@ module Custom_entry = struct
          ~enc:(fun (r : t) -> r.validator_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?description ~enabled ~id ~name ~pattern ?profile_id
-      ~updated_at ?validator_ids () =
+  let make ?created_at ?description ~enabled ~id ~name ~pattern ?profile_id
+      ?updated_at ?validator_ids () =
     {
       created_at;
       description;

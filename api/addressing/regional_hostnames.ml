@@ -4,7 +4,7 @@
 
 module Regional_hostname_response = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     hostname : string;
     region_key : string;
     routing : string;
@@ -15,7 +15,8 @@ module Regional_hostname_response = struct
       (fun created_on hostname region_key routing ->
         { created_on; hostname; region_key; routing })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
@@ -26,7 +27,7 @@ module Regional_hostname_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.routing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_on ~hostname ~region_key ~routing () =
+  let make ?created_on ~hostname ~region_key ~routing () =
     { created_on; hostname; region_key; routing }
 end
 

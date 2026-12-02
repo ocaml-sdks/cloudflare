@@ -3,13 +3,14 @@
 [@@@warning "-30"]
 
 module Idp_federation_grant = struct
-  type t = { created_at : string; id : string; idp_id : string }
+  type t = { created_at : Ptime.t option; id : string; idp_id : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Idp_federation_grant" (fun created_at id idp_id ->
         { created_at; id; idp_id })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -17,7 +18,7 @@ module Idp_federation_grant = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.idp_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ?(id = "") ~idp_id () = { created_at; id; idp_id }
+  let make ?created_at ?(id = "") ~idp_id () = { created_at; id; idp_id }
 end
 
 module Idp_federation_grant_create_request = struct

@@ -212,11 +212,11 @@ end
 (** The window of query usage the recommendation is based on, in UTC. [from] is inclusive, [to] is exclusive. *)
 module Insights_recommendation_query_window : sig
   type t = {
-    from : string;
+    from : Ptime.t option;
         (** Start of the window (inclusive).
 
 Example: [2026-11-19T10:00:00Z]. *)
-    to_ : string;
+    to_ : Ptime.t option;
         (** End of the window (exclusive).
 
 Example: [2026-11-20T10:00:00Z]. *)
@@ -225,7 +225,7 @@ Example: [2026-11-20T10:00:00Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : from:string -> to_:string -> unit -> t
+  val make : ?from:Ptime.t -> ?to_:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -257,7 +257,7 @@ Example: [xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx]. *)
         (** The current name of the database.
 
 Example: [orders-prod]. *)
-    generated_at : string;
+    generated_at : Ptime.t option;
         (** When D1 generated the recommendation.
 
 Example: [2026-11-20T10:32:00Z]. *)
@@ -290,7 +290,7 @@ Example: [Create an index on OrderDetail.OrderId]. *)
   val make :
     ?database_id:string ->
     database_name:string ->
-    generated_at:string ->
+    ?generated_at:Ptime.t ->
     id:string ->
     impacted_queries:Insights_recommendation_impacted_queries_item.t list ->
     priority:Insights_recommendation_priority.t ->
@@ -342,8 +342,8 @@ val databases :
   ?order_by:Databases_order_by.t ->
   ?database_name:string ->
   ?exact:bool ->
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   ?limit:int ->
   unit ->
   Insights_database_usage.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -379,8 +379,8 @@ val queries :
   account_id:string ->
   ?order_by:Queries_order_by.t ->
   ?database_id:string ->
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   ?limit:int ->
   unit ->
   Insights_query_usage.t Cloudflare_runtime.page Cloudflare_runtime.op

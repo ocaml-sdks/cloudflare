@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Lease : sig
   type t = {
-    active_from : string option;
+    active_from : Ptime.t option;
         (** Timestamp of the moment the lease was created.
 
 Example: [2020-01-01T00:00:00Z]. *)
@@ -19,13 +19,13 @@ Example: [2020-01-01T00:00:00Z]. *)
         [@ocaml.doc
           "CIDRs attached to the lease\n\n\
            Example: [[\"192.0.2.100/32\",\"192.0.2.101/32\"]]."]
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Timestamp of the moment the object was created. *)
     id : string option;
         (** Identifier for the lease
 
 Example: [8fee4b6fd361283a72381ccfda355471]. *)
-    modified_at : string option;
+    modified_at : Ptime.t option;
         (** Timestamp of the moment the object was modified. *)
     owner_id : string option;
         (** Cloudflare account ID of the account owning the lease.
@@ -41,11 +41,11 @@ Example: [Spectrum Static IPs]. *)
   (** JSON codec. *)
 
   val make :
-    ?active_from:string ->
+    ?active_from:Ptime.t ->
     ?cidrs:string list ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?owner_id:string ->
     ?purpose:string ->
     unit ->

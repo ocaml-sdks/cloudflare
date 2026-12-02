@@ -34,9 +34,9 @@ end
 
 module K2_subscription = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     start_at : K2_subscription_start_at.t;
   }
@@ -46,12 +46,14 @@ module K2_subscription = struct
       (fun created_at id modified_at name start_at ->
         { created_at; id; modified_at; name; start_at })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -59,7 +61,7 @@ module K2_subscription = struct
          ~enc:(fun (r : t) -> r.start_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~id ~modified_at ~name ~start_at () =
+  let make ?created_at ~id ?modified_at ~name ~start_at () =
     { created_at; id; modified_at; name; start_at }
 end
 

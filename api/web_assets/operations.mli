@@ -39,7 +39,8 @@ module Operation_feature_thresholds_thresholds : sig
         (** The total number of auth-ids seen across this calculation. *)
     data_points : int option;
         (** The number of data points used for the threshold suggestion calculation. *)
-    last_updated : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    last_updated : Ptime.t option;
+        (** Example: [2014-01-01T05:20:00.12345Z]. *)
     p50 : int option;  (** The p50 quantile of requests (in period_seconds). *)
     p90 : int option;  (** The p90 quantile of requests (in period_seconds). *)
     p99 : int option;  (** The p99 quantile of requests (in period_seconds). *)
@@ -57,7 +58,7 @@ module Operation_feature_thresholds_thresholds : sig
   val make :
     ?auth_id_tokens:int ->
     ?data_points:int ->
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     ?p50:int ->
     ?p90:int ->
     ?p99:int ->
@@ -99,7 +100,8 @@ end
 (** Type of the [parameter_schemas] member of {!Operation_feature_parameter_schemas.t}. *)
 module Operation_feature_parameter_schemas_parameter_schemas : sig
   type t = {
-    last_updated : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    last_updated : Ptime.t option;
+        (** Example: [2014-01-01T05:20:00.12345Z]. *)
     parameter_schemas : Parameter_schemas_definition.t option;
         (** An operation schema object containing a response. *)
   }
@@ -108,7 +110,7 @@ module Operation_feature_parameter_schemas_parameter_schemas : sig
   (** JSON codec. *)
 
   val make :
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     ?parameter_schemas:Parameter_schemas_definition.t ->
     unit ->
     t
@@ -134,7 +136,8 @@ end
 (** API Routing settings on endpoint. *)
 module Operation_feature_api_routing_api_routing : sig
   type t = {
-    last_updated : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    last_updated : Ptime.t option;
+        (** Example: [2014-01-01T05:20:00.12345Z]. *)
     route : string option;
         (** Target route.
 
@@ -144,7 +147,7 @@ Example: [https://api.example.com/api/service]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?last_updated:string -> ?route:string -> unit -> t
+  val make : ?last_updated:Ptime.t -> ?route:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -236,7 +239,8 @@ end
 (** Type of the [confidence_intervals] member of {!Operation_feature_confidence_intervals.t}. *)
 module Operation_feature_confidence_intervals_confidence_intervals : sig
   type t = {
-    last_updated : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    last_updated : Ptime.t option;
+        (** Example: [2014-01-01T05:20:00.12345Z]. *)
     suggested_threshold :
       Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold
       .t
@@ -247,7 +251,7 @@ module Operation_feature_confidence_intervals_confidence_intervals : sig
   (** JSON codec. *)
 
   val make :
-    ?last_updated:string ->
+    ?last_updated:Ptime.t ->
     ?suggested_threshold:
       Operation_feature_confidence_intervals_confidence_intervals_suggested_threshold
       .t ->
@@ -277,7 +281,7 @@ end
 (** Schema active on endpoint. *)
 module Operation_feature_schema_info_schema_info_active_schema : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string option;
     name : string option;
         (** Schema file name.
@@ -288,7 +292,7 @@ Example: [api-endpoints-8694824bf5c04d019edcbf399c03c103-api-discovery.example.c
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?created_at:string -> ?id:string -> ?name:string -> unit -> t
+  val make : ?created_at:Ptime.t -> ?id:string -> ?name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -377,7 +381,7 @@ Example: [www.example.com]. *)
         (** The HTTP method used to access the endpoint.
 
 Example: [GET]. *)
-    last_updated : string;
+    last_updated : Ptime.t option;
     operation_id : string;
     features : Operation_features.t option;
   }
@@ -389,7 +393,7 @@ Example: [GET]. *)
     endpoint:string ->
     host:string ->
     method_:Method.t ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     operation_id:string ->
     ?features:Operation_features.t ->
     unit ->
@@ -537,7 +541,7 @@ Example: [www.example.com]. *)
         (** The HTTP method used to access the endpoint.
 
 Example: [GET]. *)
-    last_updated : string;
+    last_updated : Ptime.t option;
     operation_id : string;
     features : Operation_features.t option;
     schemas : Operation_schemas.t option;
@@ -551,7 +555,7 @@ Example: [GET]. *)
     endpoint:string ->
     host:string ->
     method_:Method.t ->
-    last_updated:string ->
+    ?last_updated:Ptime.t ->
     operation_id:string ->
     ?features:Operation_features.t ->
     ?schemas:Operation_schemas.t ->

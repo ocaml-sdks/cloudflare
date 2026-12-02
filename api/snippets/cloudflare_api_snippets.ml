@@ -4,8 +4,8 @@
 
 module Snippet = struct
   type t = {
-    created_on : string;
-    modified_on : string option;
+    created_on : Ptime.t option;
+    modified_on : Ptime.t option;
     snippet_name : string;
   }
 
@@ -13,9 +13,11 @@ module Snippet = struct
     Jsont.Object.map ~kind:"Snippet" (fun created_on modified_on snippet_name ->
         { created_on; modified_on; snippet_name })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "snippet_name"
@@ -23,7 +25,7 @@ module Snippet = struct
          ~enc:(fun (r : t) -> r.snippet_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_on ?modified_on ~snippet_name () =
+  let make ?created_on ?modified_on ~snippet_name () =
     { created_on; modified_on; snippet_name }
 end
 

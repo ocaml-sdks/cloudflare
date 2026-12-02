@@ -30,22 +30,22 @@ end
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     jurisdiction : List_item_jurisdiction.t;
     namespace : string;
     repo_count : int64;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     jurisdiction:List_item_jurisdiction.t ->
     namespace:string ->
     repo_count:int64 ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -88,22 +88,22 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     jurisdiction : List_item_jurisdiction.t;
     namespace : string;
     repo_count : int64;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     jurisdiction:List_item_jurisdiction.t ->
     namespace:string ->
     repo_count:int64 ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

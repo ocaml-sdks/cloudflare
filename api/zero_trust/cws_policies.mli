@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Policy : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;  (** Optional free-form description. *)
     entrypoint : string;
         (** Non-function rule declared in rego_source. Evaluation uses data.<package_path>.<entrypoint>. *)
@@ -27,14 +27,14 @@ module Policy : sig
            Maximum 16384 UTF-8 bytes."]
     tags : string Cloudflare_runtime.String_map.t;
         (** Tags attached to this policy *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     entrypoint:string ->
     filter:string ->
@@ -43,7 +43,7 @@ module Policy : sig
     ?package_path:string ->
     rego_source:string ->
     tags:string Cloudflare_runtime.String_map.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

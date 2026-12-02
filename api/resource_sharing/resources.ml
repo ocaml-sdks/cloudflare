@@ -58,10 +58,10 @@ end
 
 module Share_resource_object = struct
   type t = {
-    created : string;
+    created : Ptime.t option;
     id : string;
     meta : Jsont.json;
-    modified : string;
+    modified : Ptime.t option;
     resource_account_id : string;
     resource_id : string;
     resource_type : Resource_type.t;
@@ -93,13 +93,17 @@ module Share_resource_object = struct
           resource_version;
           status;
         })
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "meta" Jsont.json ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "modified" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.modified)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "resource_account_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.resource_account_id)
@@ -115,7 +119,7 @@ module Share_resource_object = struct
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created ~id ~meta ~modified ~resource_account_id ~resource_id
+  let make ?created ~id ~meta ?modified ~resource_account_id ~resource_id
       ~resource_type ~resource_version ~status () =
     {
       created;

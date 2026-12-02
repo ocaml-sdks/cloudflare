@@ -34,7 +34,7 @@ end
 module Certificate_object_2 : sig
   type t = {
     certificate : string option;  (** The hostname certificate. *)
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** The date when the certificate expires.
 
 Example: [2100-01-01T05:20:00Z]. *)
@@ -58,7 +58,7 @@ Example: [SHA256WithRSA]. *)
         (** Status of the certificate or the association.
 
 Example: [active]. *)
-    uploaded_on : string option;
+    uploaded_on : Ptime.t option;
         (** The time when the certificate was uploaded.
 
 Example: [2019-10-28T18:11:23.37411Z]. *)
@@ -69,13 +69,13 @@ Example: [2019-10-28T18:11:23.37411Z]. *)
 
   val make :
     ?certificate:string ->
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?id:string ->
     ?issuer:string ->
     ?serial_number:string ->
     ?signature:string ->
     ?status:Status_9.t ->
-    ?uploaded_on:string ->
+    ?uploaded_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

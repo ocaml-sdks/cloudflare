@@ -201,7 +201,7 @@ module Configuration : sig
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     config : Config.t option;
         (** The tunnel configuration and ingress rules. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     source : Config_src_2.t option;
         (** Indicates if this is a locally or remotely configured tunnel. If [local], manage the tunnel using a YAML file on the origin machine. If [cloudflare], manage the tunnel's configuration on the Zero Trust dashboard.
 
@@ -219,7 +219,7 @@ Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
   val make :
     ?account_id:string ->
     ?config:Config.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?source:Config_src_2.t ->
     ?tunnel_id:string ->
     ?version:int ->

@@ -37,13 +37,13 @@ end
 module Custom_trust_store = struct
   type t = {
     certificate : string;
-    expires_on : string;
+    expires_on : Ptime.t option;
     id : string;
     issuer : string;
     signature : string;
     status : Status_7.t;
-    updated_at : string option;
-    uploaded_on : string;
+    updated_at : Ptime.t option;
+    uploaded_on : Ptime.t option;
   }
 
   let jsont =
@@ -72,7 +72,8 @@ module Custom_trust_store = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.certificate)
     |> Jsont.Object.mem "expires_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -81,16 +82,18 @@ module Custom_trust_store = struct
     |> Jsont.Object.mem "signature" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.signature)
     |> Jsont.Object.mem "status" Status_7.jsont ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "uploaded_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~certificate ?(expires_on = "") ?(id = "") ?(issuer = "")
-      ?(signature = "") ~status ?updated_at ?(uploaded_on = "") () =
+  let make ~certificate ?expires_on ?(id = "") ?(issuer = "") ?(signature = "")
+      ~status ?updated_at ?uploaded_on () =
     {
       certificate;
       expires_on;

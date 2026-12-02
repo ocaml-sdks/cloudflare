@@ -72,7 +72,7 @@ module Webhook : sig
         (** Type of authentication used for the webhook.
 
 Example: [HMAC-Signing]. *)
-    created_at : string;
+    created_at : Ptime.t option;
         (** Timestamp when the webhook configuration was created.
 
 Example: [2024-01-15T10:30:00Z]. *)
@@ -94,7 +94,7 @@ Example: [Send to Gmail]. *)
         (** Current status of the webhook configuration. If disabled, data cannot be sent through this configuration.
 
 Example: [enabled]. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** Timestamp when the webhook configuration was last updated.
 
 Example: [2024-01-20T14:45:00Z]. *)
@@ -108,13 +108,13 @@ Example: [1]. *)
 
   val make :
     authentication_type:Webhook_authentication_type.t ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     destination_url:string ->
     ?headers:Webhook_headers_item.t list ->
     ?id:string ->
     label:string ->
     status:Webhook_status.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?version:int ->
     unit ->
     t

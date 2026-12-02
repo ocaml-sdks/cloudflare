@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Idp_federation_grant : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
         (** UID of the IdP federation grant.
 
@@ -25,7 +25,7 @@ Example: [a79de439-0e7f-4ebb-8a02-222222222222]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : created_at:string -> ?id:string -> idp_id:string -> unit -> t
+  val make : ?created_at:Ptime.t -> ?id:string -> idp_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

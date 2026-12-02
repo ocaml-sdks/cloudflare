@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Regional_hostname_response : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     hostname : string;
         (** DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g [*.example.com]
 
@@ -29,7 +29,7 @@ Example: [dns]. *)
   (** JSON codec. *)
 
   val make :
-    created_on:string ->
+    ?created_on:Ptime.t ->
     hostname:string ->
     region_key:string ->
     routing:string ->

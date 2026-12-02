@@ -31,15 +31,15 @@ end
 module Impersonation_registry = struct
   type t = {
     comments : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     directory_id : int option;
     directory_node_id : int option;
     email : string option;
     external_directory_node_id : string option;
     id : string option;
     is_email_regex : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     name : string option;
     provenance : Provenance.t option;
   }
@@ -77,7 +77,8 @@ module Impersonation_registry = struct
     |> Jsont.Object.mem "comments" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "directory_id" (Jsont.option Jsont.int)
@@ -98,10 +99,12 @@ module Impersonation_registry = struct
     |> Jsont.Object.mem "is_email_regex" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_email_regex)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -163,15 +166,15 @@ end
 module Create_impersonation_registry = struct
   type t = {
     comments : string option option;
-    created_at : string option;
+    created_at : Ptime.t option;
     directory_id : int option option;
     directory_node_id : int option option;
     email : string option;
     external_directory_node_id : string option option;
     id : string option;
     is_email_regex : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     name : string option;
     provenance : Provenance.t option option;
   }
@@ -209,7 +212,8 @@ module Create_impersonation_registry = struct
     |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "directory_id" (Cloudflare_runtime.nullable Jsont.int)
@@ -232,10 +236,12 @@ module Create_impersonation_registry = struct
     |> Jsont.Object.mem "is_email_regex" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_email_regex)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -269,15 +275,15 @@ end
 module Update_impersonation_registry = struct
   type t = {
     comments : string option option;
-    created_at : string option;
+    created_at : Ptime.t option;
     directory_id : int option option;
     directory_node_id : int option option;
     email : string option;
     external_directory_node_id : string option option;
     id : string option;
     is_email_regex : bool option;
-    last_modified : string option;
-    modified_at : string option;
+    last_modified : Ptime.t option;
+    modified_at : Ptime.t option;
     name : string option;
     provenance : Provenance.t option option;
   }
@@ -315,7 +321,8 @@ module Update_impersonation_registry = struct
     |> Jsont.Object.mem "comments" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "directory_id" (Cloudflare_runtime.nullable Jsont.int)
@@ -338,10 +345,12 @@ module Update_impersonation_registry = struct
     |> Jsont.Object.mem "is_email_regex" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_email_regex)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

@@ -68,10 +68,10 @@ end
 
 module Setting_object = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     hostname : string option;
     status : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     value : Value.t option;
   }
 
@@ -79,7 +79,8 @@ module Setting_object = struct
     Jsont.Object.map ~kind:"Setting_object"
       (fun created_at hostname status updated_at value ->
         { created_at; hostname; status; updated_at; value })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
@@ -88,7 +89,8 @@ module Setting_object = struct
     |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "value" (Jsont.option Value.jsont)

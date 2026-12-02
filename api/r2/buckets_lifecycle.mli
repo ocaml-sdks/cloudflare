@@ -60,12 +60,12 @@ end
 
 (** Condition for lifecycle transitions to apply on a specific date. *)
 module Lifecycle_date_condition : sig
-  type t = { date : string }
+  type t = { date : Ptime.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : date:string -> unit -> t
+  val make : date:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

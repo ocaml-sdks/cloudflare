@@ -13,7 +13,7 @@ module Account_billing_history = struct
     hosted_invoice_url : string option;
     id : string option;
     invoice_id : string option;
-    occurred_at : string option;
+    occurred_at : Ptime.t option;
     receipt_id : string option;
     source : string option;
     source_invoice_id : string option;
@@ -84,7 +84,8 @@ module Account_billing_history = struct
     |> Jsont.Object.mem "invoice_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.invoice_id)
-    |> Jsont.Object.mem "occurred_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "occurred_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.occurred_at)
     |> Jsont.Object.mem "receipt_id" (Jsont.option Jsont.string)
@@ -166,9 +167,9 @@ module Get_credits_result = struct
     has_record : bool option;
     original_amount_cents : int64 option;
     percent_consumed : float option;
-    projected_depletion_date : string option;
-    valid_from : string option;
-    valid_to : string option;
+    projected_depletion_date : Ptime.t option;
+    valid_from : Ptime.t option;
+    valid_to : Ptime.t option;
   }
 
   let jsont =
@@ -218,13 +219,16 @@ module Get_credits_result = struct
     |> Jsont.Object.mem "percent_consumed" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.percent_consumed)
-    |> Jsont.Object.mem "projected_depletion_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "projected_depletion_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.projected_depletion_date)
-    |> Jsont.Object.mem "valid_from" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "valid_from"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.valid_from)
-    |> Jsont.Object.mem "valid_to" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "valid_to"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.valid_to)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

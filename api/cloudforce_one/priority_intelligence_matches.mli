@@ -347,9 +347,9 @@ module Series_response : sig
     days : Series_response_days_item.t list;
         (** Every UTC day overlapping the range, oldest first, including days with no matches. *)
     interval : string;
-    since : string;  (** Start of the range, inclusive. *)
+    since : Ptime.t option;  (** Start of the range, inclusive. *)
     total : int;  (** Matches in the range; the sum of [days[].count]. *)
-    until : string;  (** End of the range, exclusive. *)
+    until : Ptime.t option;  (** End of the range, exclusive. *)
     without_created_at : int;
         (** Matches that pass the other filters but have no record of when their event was added, so they are on no day. Not limited to the range. *)
   }
@@ -360,9 +360,9 @@ module Series_response : sig
   val make :
     days:Series_response_days_item.t list ->
     interval:string ->
-    since:string ->
+    ?since:Ptime.t ->
     total:int ->
-    until:string ->
+    ?until:Ptime.t ->
     without_created_at:int ->
     unit ->
     t
@@ -377,7 +377,7 @@ val aggregate_all :
   account_id:string ->
   aggregate_by:string ->
   ?limit:int ->
-  ?since:string ->
+  ?since:Ptime.t ->
   ?triage_state:Aggregate_all_triage_state.t ->
   ?include_backfill:Aggregate_all_include_backfill.t ->
   unit ->
@@ -441,7 +441,7 @@ val aggregate :
   priority_id:string ->
   aggregate_by:string ->
   ?limit:int ->
-  ?since:string ->
+  ?since:Ptime.t ->
   ?triage_state:Aggregate_all_triage_state.t ->
   ?include_backfill:Aggregate_all_include_backfill.t ->
   unit ->
@@ -467,8 +467,8 @@ Counts the PIR's matches by tag, attacker, attacker country, target industry, pr
 val series :
   account_id:string ->
   priority_id:string ->
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   ?triage_state:Aggregate_all_triage_state.t ->
   ?include_backfill:Aggregate_all_include_backfill.t ->
   unit ->

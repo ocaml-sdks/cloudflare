@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Workload : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;  (** Optional free-form description. *)
     filter : string;
         (** Filter expression selecting the requests this workload matches. Maximum 4096 UTF-8 bytes. *)
@@ -19,20 +19,20 @@ module Workload : sig
     name : string;  (** Human-readable handle; unique per account. *)
     tags : string Cloudflare_runtime.String_map.t;
         (** Tags attached to this workload *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     filter:string ->
     ?id:string ->
     name:string ->
     tags:string Cloudflare_runtime.String_map.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

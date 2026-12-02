@@ -129,7 +129,7 @@ module Consumer_response : sig
         (** A Resource identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    created_on : string option;
+    created_on : Ptime.t option;
     dead_letter_queue : string option;
         (** Name of the dead letter queue, or empty string if not configured *)
     queue_name : string option;  (** Example: [example-queue]. *)
@@ -141,7 +141,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val make :
     ?consumer_id:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?dead_letter_queue:string ->
     ?queue_name:string ->
     type_:case ->

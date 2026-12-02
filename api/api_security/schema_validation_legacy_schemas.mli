@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Old_public_schema : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     kind : string;  (** Kind of schema
 
 Example: [openapi_v3]. *)
@@ -31,7 +31,7 @@ Example: [<schema file bytes>]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     kind:string ->
     name:string ->
     schema_id:string ->

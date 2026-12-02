@@ -65,7 +65,7 @@ Example: [328578533902268680212849205732770752308931942346]. *)
         (** The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates.
 
 Example: [5475]. *)
-    revoked_at : string option;
+    revoked_at : Ptime.t option;
         (** When the certificate was revoked.
 
 Example: [2024-09-06T18:43:47.928893Z]. *)
@@ -82,7 +82,7 @@ Example: [2024-09-06T18:43:47.928893Z]. *)
     ?id:string ->
     ?request_type:Request_type.t ->
     ?requested_validity:float ->
-    ?revoked_at:string ->
+    ?revoked_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -142,7 +142,7 @@ module Certificate_revoke_response_result : sig
         (** The x509 serial number of the Origin CA certificate.
 
 Example: [328578533902268680212849205732770752308931942346]. *)
-    revoked_at : string option;
+    revoked_at : Ptime.t option;
         (** When the certificate was revoked.
 
 Example: [2024-09-06T18:43:47.928893Z]. *)
@@ -151,7 +151,7 @@ Example: [2024-09-06T18:43:47.928893Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?id:string -> ?revoked_at:string -> unit -> t
+  val make : ?id:string -> ?revoked_at:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

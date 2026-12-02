@@ -33,7 +33,7 @@ Example: [1bedc50d-42b3-473c-b108-ff3d10c0d925]. *)
 Example: [false].
 
 {b Deprecated.} *)
-    opened_at : string option;
+    opened_at : Ptime.t option;
         (** Timestamp of when the connection was established.
 
 Example: [2021-01-25T18:22:34.317854Z]. *)
@@ -56,7 +56,7 @@ Example: [1bedc50d-42b3-473c-b108-ff3d10c0d925]. *)
     ?colo_name:string ->
     ?id:string ->
     ?is_pending_reconnect:bool ->
-    ?opened_at:string ->
+    ?opened_at:Ptime.t ->
     ?origin_ip:string ->
     ?uuid:string ->
     unit ->
@@ -116,19 +116,19 @@ Example: [699d98642c564d2e855e9661899b7252]. *)
         (** The Cloudflare Tunnel connections between your origin and Cloudflare's edge.
 
 {b Deprecated.} *)
-    conns_active_at : string option;
+    conns_active_at : Ptime.t option;
         (** Timestamp of when the tunnel established at least one connection to Cloudflare's edge. If [null], the tunnel is inactive.
 
 Example: [2009-11-10T23:00:00Z]. *)
-    conns_inactive_at : string option;
+    conns_inactive_at : Ptime.t option;
         (** Timestamp of when the tunnel became inactive (no connections to Cloudflare's edge). If [null], the tunnel is active.
 
 Example: [2009-11-10T23:00:00Z]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
         (** Timestamp of when the resource was created.
 
 Example: [2021-01-25T18:22:34.317854Z]. *)
-    deleted_at : string option;
+    deleted_at : Ptime.t option;
         (** Timestamp of when the resource was deleted. If [null], the resource has not been deleted.
 
 Example: [2009-11-10T23:00:00Z]. *)
@@ -160,10 +160,10 @@ Example: [cfd_tunnel]. *)
   val make :
     ?account_tag:string ->
     ?connections:Schemas_connection.t list ->
-    ?conns_active_at:string ->
-    ?conns_inactive_at:string ->
-    ?created_at:string ->
-    ?deleted_at:string ->
+    ?conns_active_at:Ptime.t ->
+    ?conns_inactive_at:Ptime.t ->
+    ?created_at:Ptime.t ->
+    ?deleted_at:Ptime.t ->
     ?id:string ->
     ?metadata:Jsont.json ->
     ?name:string ->
@@ -237,8 +237,8 @@ val list :
   ?is_deleted:bool ->
   ?existed_at:string ->
   ?uuid:string ->
-  ?was_active_at:string ->
-  ?was_inactive_at:string ->
+  ?was_active_at:Ptime.t ->
+  ?was_inactive_at:Ptime.t ->
   ?include_prefix:string ->
   ?exclude_prefix:string ->
   ?status:Status.t ->

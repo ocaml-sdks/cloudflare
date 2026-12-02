@@ -11,33 +11,33 @@
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     default_branch : string;
         (** Default branch name. Must not contain '..' and must not end with '/' or '.'. *)
     description : string option;
     id : string;
-    last_push_at : string option;
+    last_push_at : Ptime.t option;
     name : string;
     read_only : bool;
     remote : string;
     source : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     default_branch:string ->
     ?description:string ->
     id:string ->
-    ?last_push_at:string ->
+    ?last_push_at:Ptime.t ->
     name:string ->
     read_only:bool ->
     remote:string ->
     ?source:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -131,33 +131,33 @@ end
 (** Response of {!val-get}. *)
 module Get_result : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     default_branch : string;
         (** Default branch name. Must not contain '..' and must not end with '/' or '.'. *)
     description : string option;
     id : string;
-    last_push_at : string option;
+    last_push_at : Ptime.t option;
     name : string;
     read_only : bool;
     remote : string;
     source : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     default_branch:string ->
     ?description:string ->
     id:string ->
-    ?last_push_at:string ->
+    ?last_push_at:Ptime.t ->
     name:string ->
     read_only:bool ->
     remote:string ->
     ?source:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -38,7 +38,7 @@ end
 
 module Create_result = struct
   type t = {
-    expires_at : string;
+    expires_at : Ptime.t option;
     id : string;
     plaintext : string;
     scope : Create_body_scope.t;
@@ -48,7 +48,8 @@ module Create_result = struct
     Jsont.Object.map ~kind:"Create_result" (fun expires_at id plaintext scope ->
         { expires_at; id; plaintext; scope })
     |> Jsont.Object.mem "expires_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -58,7 +59,7 @@ module Create_result = struct
         r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~expires_at ~id ~plaintext ~scope () =
+  let make ?expires_at ~id ~plaintext ~scope () =
     { expires_at; id; plaintext; scope }
 end
 

@@ -59,7 +59,7 @@ end
 
 module Client_notification = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
     message : string;
     outcome_counts : Notification_outcome_counts.t option;
@@ -95,7 +95,8 @@ module Client_notification = struct
           title;
         })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -119,7 +120,7 @@ module Client_notification = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~id ~message ?outcome_counts ?recipient_count ~scope
+  let make ?created_at ~id ~message ?outcome_counts ?recipient_count ~scope
       ~status ?support_url ~title () =
     {
       created_at;
@@ -229,8 +230,10 @@ let list ~account_id ?page ?per_page ?search ?from ?to_ ?scope ?status () =
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt "from" Stdlib.Fun.id from;
-           Cloudflare_runtime.Query.opt "to" Stdlib.Fun.id to_;
+           Cloudflare_runtime.Query.opt "from"
+             Openapi_runtime.date_time_to_string from;
+           Cloudflare_runtime.Query.opt "to" Openapi_runtime.date_time_to_string
+             to_;
            Cloudflare_runtime.Query.opt "scope" List_scope.to_string scope;
            Cloudflare_runtime.Query.opt "status" List_status.to_string status;
          ])

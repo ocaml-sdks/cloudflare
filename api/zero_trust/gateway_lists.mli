@@ -11,7 +11,7 @@
 (** Type of the [items] member of {!Lists.t}. *)
 module Items_item : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** Provide the list item description (optional).
 
@@ -26,7 +26,7 @@ Example: [8GE8721REF]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string -> ?description:string -> ?value:string -> unit -> t
+    ?created_at:Ptime.t -> ?description:string -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -61,7 +61,7 @@ module Lists : sig
         (** Indicate the number of items in the list.
 
 Example: [20]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** Provide the list description.
 
@@ -78,7 +78,7 @@ Example: [Admin Serial Numbers]. *)
     type_ : Type_2.t option;  (** Specify the list type.
 
 Example: [SERIAL]. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -86,13 +86,13 @@ Example: [SERIAL]. *)
 
   val make :
     ?count:float ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     ?id:string ->
     ?items:Items_item.t list ->
     ?name:string ->
     ?type_:Type_2.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -187,7 +187,7 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** Provide the list description.
 
@@ -204,20 +204,20 @@ Example: [Admin Serial Numbers]. *)
     type_ : Type_2.t option;  (** Specify the list type.
 
 Example: [SERIAL]. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     ?id:string ->
     ?items:Items_item.t list ->
     ?name:string ->
     ?type_:Type_2.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -270,7 +270,7 @@ end
 (** Response of {!val-upload}. *)
 module Csv_operation : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     data : Csv_operation_data.t option;
     id : string option;
         (** Identify the API resource with a UUID.
@@ -288,21 +288,21 @@ Example: [create_list]. *)
         (** The status of the operation.
 
 Example: [pending]. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?data:Csv_operation_data.t ->
     ?id:string ->
     ?operation_type:string ->
     ?processing_error:string ->
     ?result:string ->
     ?status:Csv_operation_status.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

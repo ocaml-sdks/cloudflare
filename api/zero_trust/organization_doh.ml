@@ -5,18 +5,18 @@
 module Get_result = struct
   type t = {
     client_id : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     duration : string option;
     enabled : bool option;
-    expires_at : string option;
+    expires_at : Ptime.t option;
     id : string option;
-    last_seen_at : string option;
+    last_seen_at : Ptime.t option;
     leak_report_url : string option;
-    leak_reported_at : string option;
+    leak_reported_at : Ptime.t option;
     leak_reporter : string option;
     name : string option;
     tags : string Cloudflare_runtime.String_map.t option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     doh_jwt_duration : string option;
   }
 
@@ -57,7 +57,8 @@ module Get_result = struct
     |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "duration" (Jsont.option Jsont.string)
@@ -66,19 +67,22 @@ module Get_result = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_seen_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_seen_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen_at)
     |> Jsont.Object.mem "leak_report_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.leak_report_url)
-    |> Jsont.Object.mem "leak_reported_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "leak_reported_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.leak_reported_at)
     |> Jsont.Object.mem "leak_reporter" (Jsont.option Jsont.string)
@@ -91,7 +95,8 @@ module Get_result = struct
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "doh_jwt_duration" (Jsont.option Jsont.string)
@@ -145,18 +150,18 @@ end
 module Update_result = struct
   type t = {
     client_id : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     duration : string option;
     enabled : bool option;
-    expires_at : string option;
+    expires_at : Ptime.t option;
     id : string option;
-    last_seen_at : string option;
+    last_seen_at : Ptime.t option;
     leak_report_url : string option;
-    leak_reported_at : string option;
+    leak_reported_at : Ptime.t option;
     leak_reporter : string option;
     name : string option;
     tags : string Cloudflare_runtime.String_map.t option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     doh_jwt_duration : string option;
   }
 
@@ -197,7 +202,8 @@ module Update_result = struct
     |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "duration" (Jsont.option Jsont.string)
@@ -206,19 +212,22 @@ module Update_result = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_seen_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_seen_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_seen_at)
     |> Jsont.Object.mem "leak_report_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.leak_report_url)
-    |> Jsont.Object.mem "leak_reported_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "leak_reported_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.leak_reported_at)
     |> Jsont.Object.mem "leak_reporter" (Jsont.option Jsont.string)
@@ -231,7 +240,8 @@ module Update_result = struct
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "doh_jwt_duration" (Jsont.option Jsont.string)

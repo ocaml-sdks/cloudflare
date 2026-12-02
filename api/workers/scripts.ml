@@ -4,11 +4,11 @@
 
 module Search_item = struct
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     environment_is_default : bool option;
     environment_name : string option;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     script_name : string;
     service_name : string option;
   }
@@ -34,7 +34,8 @@ module Search_item = struct
           service_name;
         })
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "environment_is_default" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -45,7 +46,8 @@ module Search_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "script_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -55,8 +57,8 @@ module Search_item = struct
          ~enc:(fun (r : t) -> r.service_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created_on = "") ?environment_is_default ?environment_name ~id
-      ?(modified_on = "") ~script_name ?service_name () =
+  let make ?created_on ?environment_is_default ?environment_name ~id
+      ?modified_on ~script_name ?service_name () =
     {
       created_on;
       environment_is_default;

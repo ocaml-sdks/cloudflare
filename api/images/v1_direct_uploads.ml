@@ -3,12 +3,13 @@
 [@@@warning "-30"]
 
 module Image_direct_upload_request_v1 = struct
-  type t = { expiry : string option }
+  type t = { expiry : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Image_direct_upload_request_v1" (fun expiry ->
         { expiry })
-    |> Jsont.Object.mem "expiry" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expiry"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expiry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

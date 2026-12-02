@@ -37,7 +37,7 @@ module Hostname_assoc_object : sig
         (** Certificate identifier tag.
 
 Example: [2458ce5a-0c35-4c7f-82c7-8e9487d3ff60]. *)
-    created_at : string option;
+    created_at : Ptime.t option;
         (** The time when the certificate was created.
 
 Example: [2100-01-01T05:20:00Z]. *)
@@ -53,7 +53,7 @@ Example: [app.example.com]. *)
         (** Status of the certificate or the association.
 
 Example: [active]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
         (** The time when the certificate was updated.
 
 Example: [2100-01-01T05:20:00Z]. *)
@@ -64,11 +64,11 @@ Example: [2100-01-01T05:20:00Z]. *)
 
   val make :
     ?cert_id:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?enabled:bool ->
     ?hostname:string ->
     ?status:Status_9.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

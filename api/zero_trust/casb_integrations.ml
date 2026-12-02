@@ -79,12 +79,12 @@ module Integration_v2_list_item = struct
     application : string option Cloudflare_runtime.String_map.t;
     auth_method : Integration_v2_list_item_auth_method.t option;
     config : Integration_config.t;
-    created : string;
+    created : Ptime.t option;
     id : string;
     is_paused : bool;
     name : string;
     status : string;
-    updated : string;
+    updated : Ptime.t option;
     use_cases : string list;
   }
 
@@ -124,8 +124,10 @@ module Integration_v2_list_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.auth_method)
     |> Jsont.Object.mem "config" Integration_config.jsont ~enc:(fun (r : t) ->
         r.config)
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "is_paused"
@@ -135,8 +137,10 @@ module Integration_v2_list_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.mem "use_cases"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -144,8 +148,8 @@ module Integration_v2_list_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?(application = Cloudflare_runtime.String_map.empty) ?auth_method
-      ~config ?(created = "") ?(id = "") ?(is_paused = false) ?(name = "")
-      ~status ?(updated = "") ?(use_cases = []) () =
+      ~config ?created ?(id = "") ?(is_paused = false) ?(name = "") ~status
+      ?updated ?(use_cases = []) () =
     {
       application;
       auth_method;
@@ -385,16 +389,16 @@ module Integration_v2_detail = struct
     auth_method : string Cloudflare_runtime.String_map.t option;
     authorization_link : Integration_v2_detail_authorization_link.t option;
     config : Integration_config.t;
-    created : string;
-    credentials_expiry : string;
+    created : Ptime.t option;
+    credentials_expiry : Ptime.t option;
     dlp_profiles : string list;
     health_details : Jsont.json list;
     id : string;
     is_paused : bool;
-    last_hydrated : string;
+    last_hydrated : Ptime.t option;
     name : string;
     status : string;
-    updated : string;
+    updated : Ptime.t option;
     use_cases : Jsont.json list;
   }
 
@@ -449,10 +453,13 @@ module Integration_v2_detail = struct
            r.authorization_link)
     |> Jsont.Object.mem "config" Integration_config.jsont ~enc:(fun (r : t) ->
         r.config)
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "credentials_expiry"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.credentials_expiry)
     |> Jsont.Object.mem "dlp_profiles"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -468,14 +475,17 @@ module Integration_v2_detail = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.is_paused)
     |> Jsont.Object.mem "last_hydrated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_hydrated)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.mem "use_cases"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
          ~dec_absent:[]
@@ -483,10 +493,10 @@ module Integration_v2_detail = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?(application = Cloudflare_runtime.String_map.empty) ?auth_method
-      ?authorization_link ~config ?(created = "") ?(credentials_expiry = "")
+      ?authorization_link ~config ?created ?credentials_expiry
       ?(dlp_profiles = []) ?(health_details = []) ?(id = "")
-      ?(is_paused = false) ?(last_hydrated = "") ?(name = "") ~status
-      ?(updated = "") ?(use_cases = []) () =
+      ?(is_paused = false) ?last_hydrated ?(name = "") ~status ?updated
+      ?(use_cases = []) () =
     {
       application;
       auth_method;

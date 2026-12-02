@@ -100,7 +100,7 @@ end
 module Saml_certificate = struct
   type t = {
     is_current : bool;
-    not_after : string;
+    not_after : Ptime.t;
     public_certificate : string;
     uid : string;
   }
@@ -112,8 +112,8 @@ module Saml_certificate = struct
     |> Jsont.Object.mem "is_current"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.is_current)
-    |> Jsont.Object.mem "not_after" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.not_after)
+    |> Jsont.Object.mem "not_after" Openapi_runtime.date_time
+         ~enc:(fun (r : t) -> r.not_after)
     |> Jsont.Object.mem "public_certificate"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.public_certificate)
@@ -127,11 +127,11 @@ end
 
 module Saml_certificate_set = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t;
     current_certificate : Saml_certificate.t option;
     previous_certificate : Jsont.json option option;
     uid : string;
-    updated_at : string;
+    updated_at : Ptime.t;
   }
 
   let jsont =
@@ -144,8 +144,7 @@ module Saml_certificate_set = struct
           uid;
           updated_at;
         })
-    |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+    |> Jsont.Object.mem "created_at" Openapi_runtime.date_time
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "current_certificate"
          (Jsont.option Saml_certificate.jsont)
@@ -157,8 +156,7 @@ module Saml_certificate_set = struct
          ~enc:(fun (r : t) -> r.previous_certificate)
     |> Jsont.Object.mem "uid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
-    |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+    |> Jsont.Object.mem "updated_at" Openapi_runtime.date_time
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

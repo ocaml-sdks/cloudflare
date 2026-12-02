@@ -52,7 +52,7 @@ module Shadow_host : sig
         (** The partner-provided criticality, or [unknown] when unavailable or unrecognized.
 
 Example: [high]. *)
-    discovered_at : string;
+    discovered_at : Ptime.t option;
         (** When the partner first discovered the host.
 
 Example: [2026-09-16T10:30:00.123Z]. *)
@@ -76,7 +76,7 @@ Example: [4]. *)
 
   val make :
     criticality:Shadow_host_criticality.t ->
-    discovered_at:string ->
+    ?discovered_at:Ptime.t ->
     hosting_provider:string ->
     hostname:string ->
     ip_address:string ->

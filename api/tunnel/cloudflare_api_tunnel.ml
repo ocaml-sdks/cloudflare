@@ -26,7 +26,7 @@ module Schemas_connection = struct
     colo_name : string option;
     id : string option;
     is_pending_reconnect : bool option;
-    opened_at : string option;
+    opened_at : Ptime.t option;
     origin_ip : string option;
     uuid : string option;
   }
@@ -68,7 +68,8 @@ module Schemas_connection = struct
     |> Jsont.Object.mem "is_pending_reconnect" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_pending_reconnect)
-    |> Jsont.Object.mem "opened_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "opened_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.opened_at)
     |> Jsont.Object.mem "origin_ip" (Jsont.option Jsont.string)
@@ -154,10 +155,10 @@ module Cfd_tunnel = struct
     account_tag : string option;
     config_src : Config_src.t option;
     connections : Schemas_connection.t list option;
-    conns_active_at : string option;
-    conns_inactive_at : string option;
-    created_at : string option;
-    deleted_at : string option;
+    conns_active_at : Ptime.t option;
+    conns_inactive_at : Ptime.t option;
+    created_at : Ptime.t option;
+    deleted_at : Ptime.t option;
     id : string option;
     metadata : Jsont.json option;
     name : string option;
@@ -208,16 +209,20 @@ module Cfd_tunnel = struct
          (Jsont.option (Jsont.list Schemas_connection.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.connections)
-    |> Jsont.Object.mem "conns_active_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "conns_active_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.conns_active_at)
-    |> Jsont.Object.mem "conns_inactive_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "conns_inactive_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.conns_inactive_at)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "deleted_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleted_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -279,10 +284,10 @@ let list ~account_id ?name ?is_deleted ?existed_at ?uuid ?was_active_at
              is_deleted;
            Cloudflare_runtime.Query.opt "existed_at" Stdlib.Fun.id existed_at;
            Cloudflare_runtime.Query.opt "uuid" Stdlib.Fun.id uuid;
-           Cloudflare_runtime.Query.opt "was_active_at" Stdlib.Fun.id
-             was_active_at;
-           Cloudflare_runtime.Query.opt "was_inactive_at" Stdlib.Fun.id
-             was_inactive_at;
+           Cloudflare_runtime.Query.opt "was_active_at"
+             Openapi_runtime.date_time_to_string was_active_at;
+           Cloudflare_runtime.Query.opt "was_inactive_at"
+             Openapi_runtime.date_time_to_string was_inactive_at;
            Cloudflare_runtime.Query.opt "include_prefix" Stdlib.Fun.id
              include_prefix;
            Cloudflare_runtime.Query.opt "exclude_prefix" Stdlib.Fun.id

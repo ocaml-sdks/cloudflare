@@ -27,7 +27,7 @@ end
 (** Response of {!val-create}. *)
 module Route : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
         (** When the route was created.
 
 Example: [2017-06-14T00:00:00Z]. *)
@@ -39,7 +39,7 @@ Example: [New route for new prefix 203.0.113.1]. *)
         (** Identifier
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** When the route was last modified.
 
 Example: [2017-06-14T05:20:00Z]. *)
@@ -60,10 +60,10 @@ Example: [192.0.2.0/24]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     nexthop:string ->
     prefix:string ->
     priority:int ->

@@ -274,8 +274,10 @@ let list ?page ?per_page ?event_id ?hijacker_asn ?victim_asn ?involved_asn
            Cloudflare_runtime.Query.opt "maxConfidence" Stdlib.string_of_int
              max_confidence;
            Cloudflare_runtime.Query.opt "dateRange" Stdlib.Fun.id date_range;
-           Cloudflare_runtime.Query.opt "dateStart" Stdlib.Fun.id date_start;
-           Cloudflare_runtime.Query.opt "dateEnd" Stdlib.Fun.id date_end;
+           Cloudflare_runtime.Query.opt "dateStart"
+             Openapi_runtime.date_time_to_string date_start;
+           Cloudflare_runtime.Query.opt "dateEnd"
+             Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt "sortBy" List_sort_by.to_string sort_by;
            Cloudflare_runtime.Query.opt "sortOrder" List_sort_order.to_string
              sort_order;

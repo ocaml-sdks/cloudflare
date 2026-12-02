@@ -16,11 +16,11 @@ end
 module Sourcingkit_source = struct
   type t = {
     bucket : string option;
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
     name : string option;
     region : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     vendor : Sourcingkit_vendor.t option;
   }
 
@@ -31,7 +31,8 @@ module Sourcingkit_source = struct
     |> Jsont.Object.mem "bucket" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "createdAt" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "createdAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -43,7 +44,8 @@ module Sourcingkit_source = struct
     |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updatedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "vendor" (Jsont.option Sourcingkit_vendor.jsont)

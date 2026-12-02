@@ -35,7 +35,7 @@ end
 (** An item of the response of {!val-list}. *)
 module Cf1_site : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string option;
         (** A human-provided description of the CF1 Site.
 
@@ -45,7 +45,7 @@ Example: [Launch Pad 34]. *)
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     location : Cf1_site_location.t option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string;
         (** A human-provided name describing the CF1 Site that should be unique within the account.
 
@@ -56,11 +56,11 @@ Example: [Pad 34]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?description:string ->
     ?id:string ->
     ?location:Cf1_site_location.t ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     unit ->
     t

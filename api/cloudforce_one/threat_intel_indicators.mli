@@ -185,7 +185,7 @@ end
 (** Response of {!val-create}. *)
 module Create_response : sig
   type t = {
-    created_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     dataset_id : string option;
         (** The dataset ID this indicator belongs to. Included in list responses.
 
@@ -200,7 +200,7 @@ Example: [dataset-uuid-123]. *)
         (** Traffic Light Protocol designation. UPPERCASE. Possible values: CLEAR, GREEN, AMBER, AMBER-STRICT, RED, PURPLE. Null when not set.
 
 Example: [AMBER]. *)
-    updated_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
     value : string;  (** Example: [malicious-domain.com]. *)
   }
@@ -209,14 +209,14 @@ Example: [AMBER]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?dataset_id:string ->
     indicator_type:string ->
     ?related_events:Create_response_related_events_item.t list ->
     ?related_events_has_more:bool ->
     ?tags:Create_response_tags_item.t list ->
     ?tlp:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     uuid:string ->
     value:string ->
     unit ->
@@ -451,7 +451,7 @@ end
 (** Type of the [items] member of {!List_response_properties_indicators.t}. *)
 module List_response_properties_indicators_items : sig
   type t = {
-    created_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     dataset_id : string option;
         (** The dataset ID this indicator belongs to. Included in list responses.
 
@@ -468,7 +468,7 @@ Example: [dataset-uuid-123]. *)
         (** Traffic Light Protocol designation. UPPERCASE. Possible values: CLEAR, GREEN, AMBER, AMBER-STRICT, RED, PURPLE. Null when not set.
 
 Example: [AMBER]. *)
-    updated_at : string;  (** Example: [2022-04-01T00:00:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
     value : string;  (** Example: [malicious-domain.com]. *)
   }
@@ -477,7 +477,7 @@ Example: [AMBER]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?dataset_id:string ->
     indicator_type:string ->
     ?related_events:Create_response_related_events_item.t list ->
@@ -485,7 +485,7 @@ Example: [AMBER]. *)
     sources:List_response_properties_indicators_items_sources_item.t list ->
     ?tags:Create_response_tags_item.t list ->
     ?tlp:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     uuid:string ->
     value:string ->
     unit ->
@@ -1014,8 +1014,8 @@ val list :
   ?related_events:string list ->
   ?tags:string list ->
   ?tag_search:List_tag_search_item.t list ->
-  ?created_after:string ->
-  ?created_before:string ->
+  ?created_after:Ptime.t ->
+  ?created_before:Ptime.t ->
   ?related_events_limit:float ->
   ?include_tags:bool ->
   ?include_total_count:bool ->

@@ -266,13 +266,13 @@ end
 module Zone = struct
   type t = {
     account : Zone_account.t;
-    activated_on : string option;
+    activated_on : Ptime.t option;
     cname_suffix : string option;
-    created_on : string;
+    created_on : Ptime.t option;
     development_mode : float;
     id : string;
     meta : Zone_meta.t;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     name_servers : string list;
     original_dnshost : string option;
@@ -344,13 +344,16 @@ module Zone = struct
         })
     |> Jsont.Object.mem "account" Zone_account.jsont ~enc:(fun (r : t) ->
         r.account)
-    |> Jsont.Object.mem "activated_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.activated_on)
+    |> Jsont.Object.mem "activated_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.activated_on)
     |> Jsont.Object.mem "cname_suffix" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cname_suffix)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "development_mode"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -359,7 +362,8 @@ module Zone = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "meta" Zone_meta.jsont ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -406,11 +410,11 @@ module Zone = struct
          ~enc:(fun (r : t) -> r.verification_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~account ?activated_on ?cname_suffix ?(created_on = "")
-      ?(development_mode = 0.) ~id ~meta ?(modified_on = "") ~name
-      ?(name_servers = []) ?original_dnshost ?original_name_servers
-      ?original_registrar ~owner ?paused ?permissions ~plan ?status ?tenant
-      ?tenant_unit ?type_ ?vanity_name_servers ?verification_key () =
+  let make ~account ?activated_on ?cname_suffix ?created_on
+      ?(development_mode = 0.) ~id ~meta ?modified_on ~name ?(name_servers = [])
+      ?original_dnshost ?original_name_servers ?original_registrar ~owner
+      ?paused ?permissions ~plan ?status ?tenant ?tenant_unit ?type_
+      ?vanity_name_servers ?verification_key () =
     {
       account;
       activated_on;

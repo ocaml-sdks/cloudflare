@@ -92,7 +92,7 @@ module List_result_item_datasets_item : sig
   type t = {
     account_id : string;
     account_tag : string;
-    created_at : string;
+    created_at : Ptime.t option;
     enable : bool;
     filters : List_result_item_datasets_item_filters_item.t list;
     gateway_id : string;
@@ -100,7 +100,7 @@ module List_result_item_datasets_item : sig
 
 Example: [my-gateway]. *)
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
   }
 
@@ -110,12 +110,12 @@ Example: [my-gateway]. *)
   val make :
     account_id:string ->
     account_tag:string ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     enable:bool ->
     filters:List_result_item_datasets_item_filters_item.t list ->
     gateway_id:string ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     unit ->
     t
@@ -125,11 +125,11 @@ end
 (** Type of the [results] member of {!List_result_item.t}. *)
 module List_result_item_results_item : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     evaluation_id : string;
     evaluation_type_id : string;
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     result : string;
     status : float;
     status_description : string;
@@ -140,11 +140,11 @@ module List_result_item_results_item : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     evaluation_id:string ->
     evaluation_type_id:string ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     result:string ->
     status:float ->
     status_description:string ->
@@ -157,14 +157,14 @@ end
 (** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     datasets : List_result_item_datasets_item.t list;
     gateway_id : string;
         (** Unique identifier of the AI Gateway within the account.
 
 Example: [my-gateway]. *)
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     processed : bool;
     results : List_result_item_results_item.t list;
@@ -175,11 +175,11 @@ Example: [my-gateway]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     datasets:List_result_item_datasets_item.t list ->
     gateway_id:string ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     processed:bool ->
     results:List_result_item_results_item.t list ->
@@ -212,14 +212,14 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     datasets : List_result_item_datasets_item.t list;
     gateway_id : string;
         (** Unique identifier of the AI Gateway within the account.
 
 Example: [my-gateway]. *)
     id : string;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     processed : bool;
     results : List_result_item_results_item.t list;
@@ -230,11 +230,11 @@ Example: [my-gateway]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     datasets:List_result_item_datasets_item.t list ->
     gateway_id:string ->
     id:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     processed:bool ->
     results:List_result_item_results_item.t list ->

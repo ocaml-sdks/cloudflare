@@ -10,12 +10,12 @@
 
 (** Response of {!val-get}. *)
 module Get_result : sig
-  type t = { schemas : Jsont.json list; timestamp : string }
+  type t = { schemas : Jsont.json list; timestamp : Ptime.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : schemas:Jsont.json list -> timestamp:string -> unit -> t
+  val make : schemas:Jsont.json list -> ?timestamp:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

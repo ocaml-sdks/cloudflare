@@ -68,7 +68,7 @@ end
 (** Type of the [resources] member of {!Share_object.t}. *)
 module Share_resource_object : sig
   type t = {
-    created : string;
+    created : Ptime.t option;
         (** When the object was created.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -77,7 +77,7 @@ Example: [2023-09-21T18:56:32.624632Z]. *)
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     meta : Jsont.json;  (** Resource Metadata. *)
-    modified : string;
+    modified : Ptime.t option;
         (** When the object was last modified.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -98,10 +98,10 @@ Example: [0a679032-bbb2-4b7e-9acc-dd5c5cb27a17]. *)
   (** JSON codec. *)
 
   val make :
-    created:string ->
+    ?created:Ptime.t ->
     id:string ->
     meta:Jsont.json ->
-    modified:string ->
+    ?modified:Ptime.t ->
     resource_account_id:string ->
     resource_id:string ->
     resource_type:Resource_type.t ->
@@ -166,7 +166,7 @@ Example: [10]. *)
         (** The number of recipients in the 'associating' state. This field is only included when requested via the 'include_recipient_counts' parameter.
 
 Example: [1]. *)
-    created : string;
+    created : Ptime.t option;
         (** When the object was created.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -183,7 +183,7 @@ Example: [0]. *)
 
 Example: [3fd85f74b32742f1bff64a85009dda07]. *)
     kind : Share_kind.t option;
-    modified : string;
+    modified : Ptime.t option;
         (** When the object was last modified.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -211,12 +211,12 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     account_name:string ->
     ?associated_recipient_count:int ->
     ?associating_recipient_count:int ->
-    created:string ->
+    ?created:Ptime.t ->
     ?disassociated_recipient_count:int ->
     ?disassociating_recipient_count:int ->
     id:string ->
     ?kind:Share_kind.t ->
-    modified:string ->
+    ?modified:Ptime.t ->
     name:string ->
     organization_id:string ->
     ?resources:Share_resource_object.t list ->

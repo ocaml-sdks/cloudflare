@@ -162,7 +162,7 @@ end
 (** An alternative of {!Service_config.t}. *)
 module Http_service_config : sig
   type t = {
-    created_at : string option;  (** Example: [2024-01-15T09:30:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2024-01-15T09:30:00Z]. *)
     host : Service_host.t;
     name : string;  (** Example: [web-server]. *)
     service_id : string option;
@@ -172,7 +172,7 @@ module Http_service_config : sig
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     type_ : Service_type.t;
-    updated_at : string option;  (** Example: [2024-01-15T10:45:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2024-01-15T10:45:00Z]. *)
     http_port : int option option;
         (** Example: [8080].
 
@@ -187,13 +187,13 @@ module Http_service_config : sig
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     host:Service_host.t ->
     name:string ->
     ?service_id:string ->
     ?tls_settings:Api_tls_settings.t option ->
     type_:Service_type.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?http_port:int option ->
     ?https_port:int option ->
     unit ->
@@ -221,7 +221,7 @@ end
 (** An alternative of {!Service_config.t}. *)
 module Tcp_service_config : sig
   type t = {
-    created_at : string option;  (** Example: [2024-01-15T09:30:00Z]. *)
+    created_at : Ptime.t option;  (** Example: [2024-01-15T09:30:00Z]. *)
     host : Service_host.t;
     name : string;  (** Example: [web-server]. *)
     service_id : string option;
@@ -231,7 +231,7 @@ module Tcp_service_config : sig
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     type_ : Service_type.t;
-    updated_at : string option;  (** Example: [2024-01-15T10:45:00Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2024-01-15T10:45:00Z]. *)
     app_protocol : Tcp_service_config_app_protocol.t option option;
         (** Example: [postgresql].
 
@@ -246,13 +246,13 @@ module Tcp_service_config : sig
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     host:Service_host.t ->
     name:string ->
     ?service_id:string ->
     ?tls_settings:Api_tls_settings.t option ->
     type_:Service_type.t ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     ?app_protocol:Tcp_service_config_app_protocol.t option ->
     ?tcp_port:int option ->
     unit ->

@@ -31,7 +31,7 @@ end
 module Account_settings : sig
   type t = {
     abuse_contact_email : string option;
-    access_approval_expiry : string option;
+    access_approval_expiry : Ptime.t option;
     api_access_enabled : bool option;
     default_nameservers : string option;
         (** Use {{:https://developers.cloudflare.com/api/operations/dns-settings-for-an-account-list-dns-settings} DNS Settings} instead. Deprecated.
@@ -49,7 +49,7 @@ module Account_settings : sig
 
   val make :
     ?abuse_contact_email:string ->
-    ?access_approval_expiry:string ->
+    ?access_approval_expiry:Ptime.t ->
     ?api_access_enabled:bool ->
     ?default_nameservers:string ->
     ?enforce_twofactor:bool ->
@@ -79,7 +79,7 @@ end
 (** An alternative of {!List_item.t}. *)
 module Account : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
     enterprise_provisioning_status :
       Account_enterprise_provisioning_status.t option;
     id : string;
@@ -95,7 +95,7 @@ module Account : sig
   (** JSON codec. *)
 
   val make :
-    created_on:string ->
+    ?created_on:Ptime.t ->
     ?enterprise_provisioning_status:Account_enterprise_provisioning_status.t ->
     id:string ->
     ?name:string ->
@@ -111,7 +111,7 @@ end
 (** Type of the [settings] member of {!Legacy_account.t}. *)
 module Legacy_account_settings : sig
   type t = {
-    access_approval_expiry : string option;
+    access_approval_expiry : Ptime.t option;
     api_access_enabled : bool;
     enforce_two_factor : bool;
     use_account_custom_ns_by_default : bool;
@@ -121,7 +121,7 @@ module Legacy_account_settings : sig
   (** JSON codec. *)
 
   val make :
-    ?access_approval_expiry:string ->
+    ?access_approval_expiry:Ptime.t ->
     api_access_enabled:bool ->
     enforce_two_factor:bool ->
     use_account_custom_ns_by_default:bool ->
@@ -136,7 +136,7 @@ module Legacy_account : sig
     account_pubname : string option;
     account_tag : string;
     account_type : Account_type.t;
-    created_on : string;
+    created_on : Ptime.t option;
     settings : Legacy_account_settings.t;
   }
 
@@ -147,7 +147,7 @@ module Legacy_account : sig
     ?account_pubname:string ->
     account_tag:string ->
     account_type:Account_type.t ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     settings:Legacy_account_settings.t ->
     unit ->
     t

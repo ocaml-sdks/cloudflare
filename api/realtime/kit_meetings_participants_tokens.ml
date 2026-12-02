@@ -3,15 +3,17 @@
 [@@@warning "-30"]
 
 module Participant_token_validity = struct
-  type t = { expires_on : string option; not_before : string option }
+  type t = { expires_on : Ptime.t option; not_before : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Participant_token_validity"
       (fun expires_on not_before -> { expires_on; not_before })
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
-    |> Jsont.Object.mem "not_before" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "not_before"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.not_before)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

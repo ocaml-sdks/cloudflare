@@ -27,7 +27,7 @@ Example: [DFW]. *)
         (** UUID of the Cloudflare Tunnel connection.
 
 Example: [1bedc50d-42b3-473c-b108-ff3d10c0d925]. *)
-    opened_at : string option;
+    opened_at : Ptime.t option;
         (** Timestamp of when the connection was established.
 
 Example: [2021-01-25T18:22:34.317854Z]. *)
@@ -45,7 +45,7 @@ Example: [10.1.0.137]. *)
     ?client_version:string ->
     ?colo_name:string ->
     ?id:string ->
-    ?opened_at:string ->
+    ?opened_at:Ptime.t ->
     ?origin_ip:string ->
     unit ->
     t
@@ -87,7 +87,7 @@ Example: [linux_amd64]. *)
         (** UUID of the Cloudflare Tunnel connector.
 
 Example: [1bedc50d-42b3-473c-b108-ff3d10c0d925]. *)
-    run_at : string option;
+    run_at : Ptime.t option;
         (** Timestamp of when the tunnel connection was started.
 
 Example: [2009-11-10T23:00:00Z]. *)
@@ -106,7 +106,7 @@ Example: [2022.7.1]. *)
     ?features:string list ->
     ?ha_status:Ha_status.t ->
     ?id:string ->
-    ?run_at:string ->
+    ?run_at:Ptime.t ->
     ?version:string ->
     unit ->
     t

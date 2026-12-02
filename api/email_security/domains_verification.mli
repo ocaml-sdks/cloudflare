@@ -30,7 +30,7 @@ end
 (** Response of {!val-get}. *)
 module Domain_verification_info : sig
   type t = {
-    last_checked_at : string option;
+    last_checked_at : Ptime.t option;
         (** When the last DNS TXT check was attempted, if any. *)
     status : Domain_status.t option;
     txt_record_name : string option;
@@ -43,7 +43,7 @@ module Domain_verification_info : sig
   (** JSON codec. *)
 
   val make :
-    ?last_checked_at:string ->
+    ?last_checked_at:Ptime.t ->
     ?status:Domain_status.t ->
     ?txt_record_name:string ->
     ?txt_record_value:string ->

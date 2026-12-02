@@ -2659,7 +2659,7 @@ module Version = struct
     compatibility_date : string option;
     compatibility_flags : string list option;
     containers : Container_item.t list option;
-    created_on : string;
+    created_on : Ptime.t option;
     env : Env_binding_item.t Cloudflare_runtime.String_map.t option;
     exports : Export_config.t Cloudflare_runtime.String_map.t option;
     exports_reconciliation : Exports_reconciliation_result.t option;
@@ -2767,7 +2767,8 @@ module Version = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.containers)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "env"
          (Jsont.option (Jsont.Object.as_string_map Env_binding_item.jsont))
@@ -2826,8 +2827,8 @@ module Version = struct
 
   let make ?annotations ?assets ?author_email ?author_id ?bindings
       ?cache_options ?compatibility_date ?compatibility_flags ?containers
-      ?(created_on = "") ?env ?exports ?exports_reconciliation ?(id = "")
-      ?limits ?main_module ?migration_tag ?migrations ?modules ?(number = 0)
+      ?created_on ?env ?exports ?exports_reconciliation ?(id = "") ?limits
+      ?main_module ?migration_tag ?migrations ?modules ?(number = 0)
       ?package_dependencies ?placement ?source ?startup_time_ms ?(urls = [])
       ?usage_model () =
     {
@@ -2888,7 +2889,7 @@ module Edit_body = struct
     compatibility_date : string option;
     compatibility_flags : string list option;
     containers : Container_item.t list option;
-    created_on : string;
+    created_on : Ptime.t option;
     env : Env_binding_item.t Cloudflare_runtime.String_map.t option;
     exports : Export_config.t Cloudflare_runtime.String_map.t option;
     exports_reconciliation : Exports_reconciliation_result.t option;
@@ -2996,9 +2997,8 @@ module Edit_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.containers)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "env"
          (Jsont.option (Jsont.Object.as_string_map Env_binding_item.jsont))
@@ -3064,8 +3064,8 @@ module Edit_body = struct
 
   let make ?annotations ?assets ?author_email ?author_id ?bindings
       ?cache_options ?compatibility_date ?compatibility_flags ?containers
-      ?(created_on = "") ?env ?exports ?exports_reconciliation ?(id = "")
-      ?limits ?main_module ?migration_tag ?migrations ?modules ?(number = 0)
+      ?created_on ?env ?exports ?exports_reconciliation ?(id = "") ?limits
+      ?main_module ?migration_tag ?migrations ?modules ?(number = 0)
       ?package_dependencies ?placement ?source ?startup_time_ms ?(urls = [])
       ?usage_model () =
     {

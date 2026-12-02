@@ -78,8 +78,10 @@ let get ?limit ?date_range ?date_start ?date_end ?status ?format () =
          [
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "dateRange" Stdlib.Fun.id date_range;
-           Cloudflare_runtime.Query.opt "dateStart" Stdlib.Fun.id date_start;
-           Cloudflare_runtime.Query.opt "dateEnd" Stdlib.Fun.id date_end;
+           Cloudflare_runtime.Query.opt "dateStart"
+             Openapi_runtime.date_time_to_string date_start;
+           Cloudflare_runtime.Query.opt "dateEnd"
+             Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt "status" Get_status.to_string status;
            Cloudflare_runtime.Query.opt "format" Get_format.to_string format;
          ])

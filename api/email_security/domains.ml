@@ -29,7 +29,7 @@ module Domain_authorization = struct
   type t = {
     authorized : bool;
     status_message : string option;
-    timestamp : string;
+    timestamp : Ptime.t option;
   }
 
   let jsont =
@@ -42,11 +42,13 @@ module Domain_authorization = struct
     |> Jsont.Object.mem "status_message" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status_message)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~authorized ?status_message ?(timestamp = "") () =
+  let make ~authorized ?status_message ?timestamp () =
     { authorized; status_message; timestamp }
 end
 
@@ -116,7 +118,7 @@ end
 
 module Emails_processed = struct
   type t = {
-    timestamp : string;
+    timestamp : Ptime.t option;
     total_emails_processed : int;
     total_emails_processed_previous : int;
   }
@@ -125,8 +127,10 @@ module Emails_processed = struct
     Jsont.Object.map ~kind:"Emails_processed"
       (fun timestamp total_emails_processed total_emails_processed_previous ->
         { timestamp; total_emails_processed; total_emails_processed_previous })
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.mem "total_emails_processed"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.total_emails_processed)
@@ -135,8 +139,8 @@ module Emails_processed = struct
          ~enc:(fun (r : t) -> r.total_emails_processed_previous)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(timestamp = "") ~total_emails_processed
-      ~total_emails_processed_previous () =
+  let make ?timestamp ~total_emails_processed ~total_emails_processed_previous
+      () =
     { timestamp; total_emails_processed; total_emails_processed_previous }
 end
 
@@ -247,7 +251,7 @@ module Domain = struct
   type t = {
     allowed_delivery_modes : Delivery_mode.t list option;
     authorization : Domain_authorization.t option;
-    created_at : string option;
+    created_at : Ptime.t option;
     dmarc_status : Dmarc_status.t option;
     domain : string option;
     drop_dispositions : Disposition_label.t list option;
@@ -257,9 +261,9 @@ module Domain = struct
     inbox_provider : Domain_inbox_provider.t option;
     integration_id : string option;
     ip_restrictions : string list option;
-    last_modified : string option;
+    last_modified : Ptime.t option;
     lookback_hops : int option;
-    modified_at : string option;
+    modified_at : Ptime.t option;
     o365_tenant_id : string option;
     regions : Region.t list option;
     require_tls_inbound : bool option;
@@ -327,7 +331,8 @@ module Domain = struct
          (Jsont.option Domain_authorization.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authorization)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "dmarc_status" (Jsont.option Dmarc_status.jsont)
@@ -360,13 +365,15 @@ module Domain = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ip_restrictions)
-    |> Jsont.Object.mem "last_modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_modified)
     |> Jsont.Object.mem "lookback_hops" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.lookback_hops)
-    |> Jsont.Object.mem "modified_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "o365_tenant_id" (Jsont.option Jsont.string)

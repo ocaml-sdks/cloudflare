@@ -32,7 +32,7 @@ module Get_result : sig
     id : string;  (** ID of the zone setting.
 
 Example: [cache_reserve]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -46,7 +46,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val make :
     editable:bool ->
     id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     value:Cache_reserve_value.t ->
     unit ->
     t
@@ -94,15 +94,15 @@ module Status_result : sig
         (** ID of the zone setting.
 
 Example: [cache_reserve_clear]. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
-    end_ts : string option;
+    end_ts : Ptime.t option;
         (** The time that the latest Cache Reserve Clear operation completed.
 
 Example: [2023-10-02T12:00:00.12345Z]. *)
-    start_ts : string;
+    start_ts : Ptime.t option;
         (** The time that the latest Cache Reserve Clear operation started.
 
 Example: [2023-10-02T10:00:00.12345Z]. *)
@@ -117,9 +117,9 @@ Example: [In-progress]. *)
 
   val make :
     id:string ->
-    ?modified_on:string ->
-    ?end_ts:string ->
-    start_ts:string ->
+    ?modified_on:Ptime.t ->
+    ?end_ts:Ptime.t ->
+    ?start_ts:Ptime.t ->
     state:Cache_reserve_clear_state.t ->
     unit ->
     t

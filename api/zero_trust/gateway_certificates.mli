@@ -50,8 +50,8 @@ module Certificates : sig
     binding_status : Binding_status.t option;
         (** Indicate the read-only deployment status of the certificate on Cloudflare's edge. Gateway TLS interception can use certificates in the 'available' (previously called 'active') state. *)
     certificate : string option;  (** Provide the CA certificate (read-only). *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    expires_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    expires_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     fingerprint : string option;
         (** Provide the SHA256 fingerprint of the certificate (read-only).
 
@@ -78,8 +78,8 @@ Example: [wnam]. *)
         (** Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.
 
 Example: [gateway_managed]. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
-    uploaded_on : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    uploaded_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -88,8 +88,8 @@ Example: [gateway_managed]. *)
   val make :
     ?binding_status:Binding_status.t ->
     ?certificate:string ->
-    ?created_at:string ->
-    ?expires_on:string ->
+    ?created_at:Ptime.t ->
+    ?expires_on:Ptime.t ->
     ?fingerprint:string ->
     ?id:string ->
     ?in_use:bool ->
@@ -97,8 +97,8 @@ Example: [gateway_managed]. *)
     ?issuer_raw:string ->
     ?region:string ->
     ?type_:Type.t ->
-    ?updated_at:string ->
-    ?uploaded_on:string ->
+    ?updated_at:Ptime.t ->
+    ?uploaded_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

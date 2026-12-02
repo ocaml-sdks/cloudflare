@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list_namespaces}. *)
 module List_namespaces_item : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** Time the namespace was created.
 
 Example: [2025-09-21T14:30:00Z]. *)
@@ -22,7 +22,7 @@ Example: [01JSGCEXAMP1E0000000000000]. *)
     name : string;  (** Namespace name.
 
 Example: [support-agent]. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** Time the namespace was last updated.
 
 Example: [2025-09-21T14:30:00Z]. *)
@@ -32,10 +32,10 @@ Example: [2025-09-21T14:30:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     name:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -91,7 +91,7 @@ end
 (** Response of {!val-create_namespace}. *)
 module Create_namespace_result : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** Time the namespace was created.
 
 Example: [2025-09-21T14:30:00Z]. *)
@@ -102,7 +102,7 @@ Example: [01JSGCEXAMP1E0000000000000]. *)
     name : string;  (** Namespace name.
 
 Example: [support-agent]. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** Time the namespace was last updated.
 
 Example: [2025-09-21T14:30:00Z]. *)
@@ -112,10 +112,10 @@ Example: [2025-09-21T14:30:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     name:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -127,7 +127,7 @@ module Get_namespace_result = Create_namespace_result
 (** An item of the response of {!val-list_profiles}. *)
 module List_profiles_item : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** Time the profile was first recorded in the namespace index.
 
 Example: [2025-09-21T14:30:00Z]. *)
@@ -139,7 +139,7 @@ Example: [my-profile]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : created_at:string -> name:string -> unit -> t
+  val make : ?created_at:Ptime.t -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -236,7 +236,7 @@ end
 (** An item of the response of {!val-list_memories}. *)
 module List_memories_item : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** Time the memory was created.
 
 Example: [2025-09-21T14:30:00Z]. *)
@@ -256,7 +256,7 @@ Example: [User prefers dark mode in the dashboard.]. *)
         (** Classification of a memory: 'fact', 'event', 'instruction', or 'task'.
 
 Example: [fact]. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** Time the memory was last updated.
 
 Example: [2025-09-21T14:30:00Z]. *)
@@ -266,12 +266,12 @@ Example: [2025-09-21T14:30:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     ?session_id:string ->
     summary:string ->
     type_:List_memories_item_type.t ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -303,7 +303,7 @@ module Get_memory_result : sig
         (** Full memory content extracted from the conversation.
 
 Example: [The user said they prefer dark mode and find the light theme too bright.]. *)
-    created_at : string;
+    created_at : Ptime.t option;
         (** Time the memory was created.
 
 Example: [2025-09-21T14:30:00Z]. *)
@@ -323,7 +323,7 @@ Example: [User prefers dark mode in the dashboard.]. *)
         (** Classification of a memory: 'fact', 'event', 'instruction', or 'task'.
 
 Example: [fact]. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
         (** Time the memory was last updated.
 
 Example: [2025-09-21T14:30:00Z]. *)
@@ -334,12 +334,12 @@ Example: [2025-09-21T14:30:00Z]. *)
 
   val make :
     content:string ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     ?session_id:string ->
     summary:string ->
     type_:List_memories_item_type.t ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

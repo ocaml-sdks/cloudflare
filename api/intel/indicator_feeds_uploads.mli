@@ -33,7 +33,7 @@ end
 module Upload_status : sig
   type t = {
     attempts : int;
-    created_at : string option;
+    created_at : Ptime.t option;
     error : string option;
         (** Sanitized terminal error; omitted for non-error states. *)
     feed_id : int;  (** Indicator feed ID
@@ -48,7 +48,7 @@ Example: [12]. *)
         (** [Unifying] while work is queued or active, optionally with attempt progress; [Unified] or [Error] when terminal.
 
 Example: [Unifying (attempt 2/3)]. *)
-    updated_at : string option;
+    updated_at : Ptime.t option;
     upload_id : int64;
   }
 
@@ -57,14 +57,14 @@ Example: [Unifying (attempt 2/3)]. *)
 
   val make :
     attempts:int ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?error:string ->
     feed_id:int ->
     filename:string ->
     poll_after_seconds:int ->
     ?stage:Upload_status_stage.t ->
     status:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     upload_id:int64 ->
     unit ->
     t

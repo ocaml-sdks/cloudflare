@@ -226,7 +226,7 @@ end
 (** Type of the [tests] member of {!List_result_item.t}. *)
 module Page_test : sig
   type t = {
-    date : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    date : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     desktop_report : Lighthouse_report.t option;  (** The Lighthouse report. *)
     id : string option;
         (** UUID.
@@ -247,7 +247,7 @@ Example: [example.com]. *)
   (** JSON codec. *)
 
   val make :
-    ?date:string ->
+    ?date:Ptime.t ->
     ?desktop_report:Lighthouse_report.t ->
     ?id:string ->
     ?mobile_report:Lighthouse_report.t ->
@@ -340,8 +340,8 @@ val trend :
   url:string ->
   region:Region.t ->
   device_type:Device_type.t ->
-  start:string ->
-  ?end_:string ->
+  start:Ptime.t ->
+  ?end_:Ptime.t ->
   tz:string ->
   metrics:string ->
   unit ->

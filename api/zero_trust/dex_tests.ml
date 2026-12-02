@@ -63,7 +63,7 @@ end
 
 module Device_dex_test_schemas_http = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     data : Device_dex_test_schemas_data.t;
     description : string option;
     enabled : bool;
@@ -72,7 +72,7 @@ module Device_dex_test_schemas_http = struct
     target_policies : Dex_target_policy.t list option;
     targeted : bool option;
     test_id : string option;
-    updated : string option;
+    updated : Ptime.t option;
   }
 
   let jsont =
@@ -101,7 +101,8 @@ module Device_dex_test_schemas_http = struct
           test_id;
           updated;
         })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "data" Device_dex_test_schemas_data.jsont
@@ -125,7 +126,8 @@ module Device_dex_test_schemas_http = struct
     |> Jsont.Object.mem "test_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.test_id)
-    |> Jsont.Object.mem "updated" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

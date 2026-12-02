@@ -15,7 +15,7 @@ module Store_object : sig
         (** Account Identifier.
 
 Example: [985e105f4ecef8ad9ca31a8372d0c353]. *)
-    created : string;
+    created : Ptime.t option;
         (** When the secret was created.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -23,7 +23,7 @@ Example: [2023-09-21T18:56:32.624632Z]. *)
         (** Store Identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified : string;
+    modified : Ptime.t option;
         (** When the secret was modified.
 
 Example: [2023-09-21T18:56:32.624632Z]. *)
@@ -37,9 +37,9 @@ Example: [service_x_keys]. *)
 
   val make :
     ?account_id:string ->
-    ?created:string ->
+    ?created:Ptime.t ->
     ?id:string ->
-    ?modified:string ->
+    ?modified:Ptime.t ->
     name:string ->
     unit ->
     t

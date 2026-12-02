@@ -11,28 +11,28 @@
 (** An item of the response of {!val-list}. *)
 module Custom_prompt_topic : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     description : string option;
     enabled : bool;  (** {b Deprecated.} *)
     id : string;
     name : string;
     profile_id : string option;  (** {b Deprecated.} *)
     topic : string;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?description:string ->
     enabled:bool ->
     id:string ->
     name:string ->
     ?profile_id:string ->
     topic:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

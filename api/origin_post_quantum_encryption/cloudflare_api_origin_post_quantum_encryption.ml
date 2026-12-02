@@ -26,7 +26,7 @@ module Get_result = struct
   type t = {
     editable : bool;
     id : string;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     value : Origin_post_quantum_encryption_value.t;
   }
 
@@ -37,7 +37,8 @@ module Get_result = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.editable)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Origin_post_quantum_encryption_value.jsont

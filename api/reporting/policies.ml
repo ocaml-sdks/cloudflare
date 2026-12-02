@@ -9,8 +9,8 @@ module List_result_item = struct
     policy_id : string;
     policy_name : string;
     policy_schedule : string;
-    valid_from : string option;
-    valid_to : string option;
+    valid_from : Ptime.t option;
+    valid_to : Ptime.t option;
     version : int;
   }
 
@@ -49,9 +49,12 @@ module List_result_item = struct
     |> Jsont.Object.mem "policy_schedule"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.policy_schedule)
-    |> Jsont.Object.mem "valid_from" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.valid_from)
-    |> Jsont.Object.mem "valid_to" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "valid_from"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.valid_from)
+    |> Jsont.Object.mem "valid_to"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.valid_to)
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -79,8 +82,8 @@ module Get_result = struct
     policy_id : string;
     policy_name : string;
     policy_schedule : string;
-    valid_from : string option;
-    valid_to : string option;
+    valid_from : Ptime.t option;
+    valid_to : Ptime.t option;
     version : int;
   }
 
@@ -119,9 +122,12 @@ module Get_result = struct
     |> Jsont.Object.mem "policy_schedule"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.policy_schedule)
-    |> Jsont.Object.mem "valid_from" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.valid_from)
-    |> Jsont.Object.mem "valid_to" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "valid_from"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.valid_from)
+    |> Jsont.Object.mem "valid_to"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.valid_to)
     |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0 Jsont.int)

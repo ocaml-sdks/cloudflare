@@ -32,8 +32,8 @@ module Jit_request_log = struct
     app_hostname : string option;
     approvals_received : int option;
     approver_emails : string list option;
-    created_at : string option;
-    expires_at : string option;
+    created_at : Ptime.t option;
+    expires_at : Ptime.t option;
     knock_request_id : string option;
     purpose_justification : string option;
     requester_email : string option;
@@ -79,10 +79,12 @@ module Jit_request_log = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.approver_emails)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "knock_request_id" (Jsont.option Jsont.string)
@@ -158,7 +160,7 @@ module Jit_request_event = struct
     ray_id : string option;
     session_duration_seconds : int option;
     success : bool option;
-    timestamp : string option;
+    timestamp : Ptime.t option;
     type_ : Jit_request_event_type.t option;
   }
 
@@ -207,7 +209,8 @@ module Jit_request_event = struct
     |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.mem "type" (Jsont.option Jit_request_event_type.jsont)
@@ -236,8 +239,8 @@ module Jit_request_log_detail = struct
     app_hostname : string option;
     approvals_received : int option;
     approver_emails : string list option;
-    created_at : string option;
-    expires_at : string option;
+    created_at : Ptime.t option;
+    expires_at : Ptime.t option;
     knock_request_id : string option;
     purpose_justification : string option;
     requester_email : string option;
@@ -286,10 +289,12 @@ module Jit_request_log_detail = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.approver_emails)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "knock_request_id" (Jsont.option Jsont.string)
@@ -345,8 +350,10 @@ let list ~account_id ?page ?per_page ?status ?search ?since ?until () =
            Cloudflare_runtime.Query.opt "status" Jit_request_status.to_string
              status;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
          ])
     ~paging:
       {

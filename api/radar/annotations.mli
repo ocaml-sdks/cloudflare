@@ -418,7 +418,7 @@ module Get_result_annotation : sig
     asns_details : List_result_annotations_item_asns_details_item.t list;
     data_source : string;  (** Example: [ALL]. *)
     description : string option;  (** Example: [example]. *)
-    end_date : string option;
+    end_date : Ptime.t option;
     entities : List_result_annotations_item_entities_item.t list;
     event_type : string;  (** Example: [OUTAGE]. *)
     geo_ids : string list;
@@ -431,7 +431,7 @@ module Get_result_annotation : sig
     origins_details : List_result_annotations_item_origins_details_item.t list;
     outage : List_result_annotations_item_outage.t option;
     scope : string option;  (** Example: [Colima, Michoacán, México]. *)
-    start_date : string;
+    start_date : Ptime.t option;
     tags : string list;
   }
 
@@ -443,7 +443,7 @@ module Get_result_annotation : sig
     asns_details:List_result_annotations_item_asns_details_item.t list ->
     data_source:string ->
     ?description:string ->
-    ?end_date:string ->
+    ?end_date:Ptime.t ->
     entities:List_result_annotations_item_entities_item.t list ->
     event_type:string ->
     geo_ids:string list ->
@@ -455,7 +455,7 @@ module Get_result_annotation : sig
     origins_details:List_result_annotations_item_origins_details_item.t list ->
     ?outage:List_result_annotations_item_outage.t ->
     ?scope:string ->
-    start_date:string ->
+    ?start_date:Ptime.t ->
     tags:string list ->
     unit ->
     t
@@ -481,8 +481,8 @@ val list :
   ?limit:int ->
   ?offset:int ->
   ?date_range:string ->
-  ?date_start:string ->
-  ?date_end:string ->
+  ?date_start:Ptime.t ->
+  ?date_end:Ptime.t ->
   ?data_source:List_data_source.t ->
   ?event_type:List_event_type.t ->
   ?outage_type:List_outage_type.t ->

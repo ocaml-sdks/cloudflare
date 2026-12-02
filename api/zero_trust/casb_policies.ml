@@ -78,16 +78,16 @@ module Policy_response = struct
   type t = {
     actions : Policy_actions_response.t;
     applies_to_all_integrations : bool;
-    created_at : string;
+    created_at : Ptime.t option;
     description : string;
-    disabled_at : string option;
+    disabled_at : Ptime.t option;
     display_name : string;
     enabled : bool;
     finding_type_id : string;
     id : string;
     integration_ids : string list;
-    last_triggered_at : string option;
-    updated_at : string;
+    last_triggered_at : Ptime.t option;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -126,12 +126,14 @@ module Policy_response = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.applies_to_all_integrations)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disabled_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "disabled_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled_at)
     |> Jsont.Object.mem "display_name"
@@ -148,17 +150,19 @@ module Policy_response = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.integration_ids)
-    |> Jsont.Object.mem "last_triggered_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_triggered_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_triggered_at)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~actions ~applies_to_all_integrations ?(created_at = "") ~description
+  let make ~actions ~applies_to_all_integrations ?created_at ~description
       ?disabled_at ~display_name ~enabled ~finding_type_id ?(id = "")
-      ~integration_ids ?last_triggered_at ?(updated_at = "") () =
+      ~integration_ids ?last_triggered_at ?updated_at () =
     {
       actions;
       applies_to_all_integrations;

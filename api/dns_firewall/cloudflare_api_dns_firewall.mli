@@ -84,7 +84,7 @@ Example: [2]. *)
         (** Identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** Last modification of DNS Firewall cluster
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -106,7 +106,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
     upstream_ips:string list ->
     dns_firewall_ips:string list ->
     id:string ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

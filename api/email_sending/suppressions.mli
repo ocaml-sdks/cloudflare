@@ -46,7 +46,7 @@ end
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** When the suppression was created.
 
 Example: [2026-01-02T02:20:00Z]. *)
@@ -54,7 +54,7 @@ Example: [2026-01-02T02:20:00Z]. *)
         (** The suppressed email address.
 
 Example: [user@example.com]. *)
-    expires_at : string option;
+    expires_at : Ptime.t option;
         (** When the suppression expires. Null for a permanent suppression.
 
 Example: [2027-01-01T00:00:00Z]. *)
@@ -87,9 +87,9 @@ Example: [hard_bounce]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     email:string ->
-    ?expires_at:string ->
+    ?expires_at:Ptime.t ->
     id:string ->
     ?note:string ->
     read_only:bool ->
@@ -181,7 +181,7 @@ module Create_body : sig
         (** The email address to suppress.
 
 Example: [user@example.com]. *)
-    expires_at : string option option;
+    expires_at : Ptime.t option option;
         (** Expiration timestamp for the suppression. Omit or set to null for a permanent suppression that never expires.
 
 Example: [2027-01-01T00:00:00Z].
@@ -205,7 +205,7 @@ Example: [Imported from CRM]. *)
 
   val make :
     email:string ->
-    ?expires_at:string option ->
+    ?expires_at:Ptime.t option ->
     ?note:string ->
     ?scope:Create_body_scope.t ->
     unit ->
@@ -243,7 +243,7 @@ module Import_body_items_item : sig
         (** The email address to suppress.
 
 Example: [user@example.com]. *)
-    expires_at : string option option;
+    expires_at : Ptime.t option option;
         (** Expiration timestamp for the suppression. Omit or set to null for a permanent suppression that never expires.
 
 Example: [2027-01-01T00:00:00Z].
@@ -267,7 +267,7 @@ Example: [Imported from CRM]. *)
 
   val make :
     email:string ->
-    ?expires_at:string option ->
+    ?expires_at:Ptime.t option ->
     ?note:string ->
     ?scope:Create_body_scope.t ->
     unit ->
@@ -405,7 +405,7 @@ end
 (** Response of {!val-get}. *)
 module Get_result : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
         (** When the suppression was created.
 
 Example: [2026-01-02T02:20:00Z]. *)
@@ -413,7 +413,7 @@ Example: [2026-01-02T02:20:00Z]. *)
         (** The suppressed email address.
 
 Example: [user@example.com]. *)
-    expires_at : string option;
+    expires_at : Ptime.t option;
         (** When the suppression expires. Null for a permanent suppression.
 
 Example: [2027-01-01T00:00:00Z]. *)
@@ -446,9 +446,9 @@ Example: [hard_bounce]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     email:string ->
-    ?expires_at:string ->
+    ?expires_at:Ptime.t ->
     id:string ->
     ?note:string ->
     read_only:bool ->
@@ -462,7 +462,7 @@ end
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
   type t = {
-    expires_at : string option option;
+    expires_at : Ptime.t option option;
         (** New expiry. Send [null] to make the suppression permanent; omit to leave it unchanged.
 
 Example: [2027-01-01T00:00:00Z].
@@ -484,7 +484,7 @@ Example: [Customer re-confirmed opt-in]. *)
   (** JSON codec. *)
 
   val make :
-    ?expires_at:string option -> ?note:string -> ?scope:Jsont.json -> unit -> t
+    ?expires_at:Ptime.t option -> ?note:string -> ?scope:Jsont.json -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

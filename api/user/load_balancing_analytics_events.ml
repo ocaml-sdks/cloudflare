@@ -49,7 +49,7 @@ module Analytics = struct
     id : int option;
     origins : Origin_analytics.t list option;
     pool : Jsont.json option;
-    timestamp : string option;
+    timestamp : Ptime.t option;
   }
 
   let jsont =
@@ -65,7 +65,8 @@ module Analytics = struct
     |> Jsont.Object.mem "pool" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pool)
-    |> Jsont.Object.mem "timestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -80,12 +81,14 @@ let list ?until ?pool_name ?origin_healthy ?pool_id ?since ?origin_name
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.opt "pool_name" Stdlib.Fun.id pool_name;
            Cloudflare_runtime.Query.opt "origin_healthy" Stdlib.string_of_bool
              origin_healthy;
            Cloudflare_runtime.Query.opt "pool_id" Stdlib.Fun.id pool_id;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
            Cloudflare_runtime.Query.opt "origin_name" Stdlib.Fun.id origin_name;
            Cloudflare_runtime.Query.opt "pool_healthy" Stdlib.string_of_bool
              pool_healthy;

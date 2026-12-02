@@ -32,7 +32,7 @@ module Proxy_endpoints : sig
             object's members other than the common ones, [kind] included. *)
 
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string option;  (** Example: [ed35569b41ce4d1facfe683550f54086]. *)
     name : string;
         (** Specify the name of the proxy endpoint.
@@ -42,7 +42,7 @@ Example: [Devops team]. *)
         (** Specify the subdomain to use as the destination in the proxy client.
 
 Example: [oli3n9zkz5.proxy.cloudflare-gateway.com]. *)
-    updated_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     kind : case;  (** The member [kind] selects the case. *)
   }
 
@@ -50,11 +50,11 @@ Example: [oli3n9zkz5.proxy.cloudflare-gateway.com]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?id:string ->
     name:string ->
     ?subdomain:string ->
-    ?updated_at:string ->
+    ?updated_at:Ptime.t ->
     kind:case ->
     unit ->
     t

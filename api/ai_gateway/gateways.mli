@@ -491,7 +491,7 @@ module List_result_item : sig
     cache_invalidate_on_update : bool;
     cache_ttl : int option;
     collect_logs : bool;
-    created_at : string;
+    created_at : Ptime.t option;
     dlp : List_result_item_dlp.t option;
     fedramp_level : List_result_item_fedramp_level.t option;
         (** FedRAMP compliance level: fedramp-medium or fedramp-high. *)
@@ -512,7 +512,7 @@ Example: [my-gateway]. *)
     log_management_strategy : List_result_item_log_management_strategy.t option;
     logpush : bool option;
     logpush_public_key : string option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     multiprovider_enabled : bool option;
         (** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. *)
     otel : List_result_item_otel_item.t list option;
@@ -543,7 +543,7 @@ Example: [my-gateway]. *)
     cache_invalidate_on_update:bool ->
     ?cache_ttl:int ->
     collect_logs:bool ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?dlp:List_result_item_dlp.t ->
     ?fedramp_level:List_result_item_fedramp_level.t ->
     ?fedramp_mode:List_result_item_fedramp_mode.t ->
@@ -556,7 +556,7 @@ Example: [my-gateway]. *)
     ?log_management_strategy:List_result_item_log_management_strategy.t ->
     ?logpush:bool ->
     ?logpush_public_key:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?multiprovider_enabled:bool ->
     ?otel:List_result_item_otel_item.t list ->
     ?rate_limiting_interval:int ->
@@ -680,7 +680,7 @@ module Create_result : sig
     cache_invalidate_on_update : bool;
     cache_ttl : int option;
     collect_logs : bool;
-    created_at : string;
+    created_at : Ptime.t option;
     dlp : List_result_item_dlp.t option;
     fedramp_level : List_result_item_fedramp_level.t option;
         (** FedRAMP compliance level: fedramp-medium or fedramp-high. *)
@@ -701,7 +701,7 @@ Example: [my-gateway]. *)
     log_management_strategy : List_result_item_log_management_strategy.t option;
     logpush : bool option;
     logpush_public_key : string option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     multiprovider_enabled : bool option;
         (** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. *)
     otel : List_result_item_otel_item.t list option;
@@ -732,7 +732,7 @@ Example: [my-gateway]. *)
     cache_invalidate_on_update:bool ->
     ?cache_ttl:int ->
     collect_logs:bool ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?dlp:List_result_item_dlp.t ->
     ?fedramp_level:List_result_item_fedramp_level.t ->
     ?fedramp_mode:List_result_item_fedramp_mode.t ->
@@ -745,7 +745,7 @@ Example: [my-gateway]. *)
     ?log_management_strategy:List_result_item_log_management_strategy.t ->
     ?logpush:bool ->
     ?logpush_public_key:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?multiprovider_enabled:bool ->
     ?otel:List_result_item_otel_item.t list ->
     ?rate_limiting_interval:int ->

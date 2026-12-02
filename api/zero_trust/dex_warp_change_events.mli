@@ -48,7 +48,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415].
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     serial_number : string option;
         (** The serial number of the machine the event is from. *)
-    timestamp : string option;
+    timestamp : Ptime.t option;
         (** The event time.
 
 Example: [2023-10-11T00:00:00Z]. *)
@@ -68,7 +68,7 @@ Example: [2023-10-11T00:00:00Z]. *)
     ?hostname:string ->
     ?registration_id:string ->
     ?serial_number:string ->
-    ?timestamp:string ->
+    ?timestamp:Ptime.t ->
     ?toggle:Warp_toggle_change_event_toggle.t ->
     ?user_email:string ->
     unit ->
@@ -122,7 +122,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415].
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     serial_number : string option;
         (** The serial number of the machine the event is from. *)
-    timestamp : string option;
+    timestamp : Ptime.t option;
         (** The event time.
 
 Example: [2023-10-11T00:00:00Z]. *)
@@ -141,7 +141,7 @@ Example: [2023-10-11T00:00:00Z]. *)
     ?hostname:string ->
     ?registration_id:string ->
     ?serial_number:string ->
-    ?timestamp:string ->
+    ?timestamp:Ptime.t ->
     ?to_:Warp_config_details.t ->
     ?user_email:string ->
     unit ->

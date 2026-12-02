@@ -19,7 +19,7 @@ Example: [true]. *)
         (** If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for Cloudflare-managed maps.
 
 Example: [true]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     default_sni : string option;
         (** If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Cloudflare receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account.
 
@@ -36,7 +36,7 @@ Example: [true]. *)
         (** Identifier of an Address Map.
 
 Example: [055817b111884e0227e1be16a0be6ee0]. *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -45,12 +45,12 @@ Example: [055817b111884e0227e1be16a0be6ee0]. *)
   val make :
     ?can_delete:bool ->
     ?can_modify_ips:bool ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?default_sni:string ->
     ?description:string ->
     ?enabled:bool ->
     ?id:string ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -132,7 +132,7 @@ end
 (** Type of the [ips] member of {!Create_result.t}. *)
 module Address_maps_ip : sig
   type t = {
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     ip : string option;  (** An IPv4 or IPv6 address.
 
 Example: [192.0.2.1]. *)
@@ -141,7 +141,7 @@ Example: [192.0.2.1]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?created_at:string -> ?ip:string -> unit -> t
+  val make : ?created_at:Ptime.t -> ?ip:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -152,7 +152,7 @@ module Address_maps_membership : sig
         (** Controls whether the membership can be deleted via the API or not.
 
 Example: [true]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     identifier : string option;
         (** The identifier for the membership (eg. a zone or account tag).
 
@@ -167,7 +167,7 @@ Example: [zone]. *)
 
   val make :
     ?can_delete:bool ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?identifier:string ->
     ?kind:Kind.t ->
     unit ->
@@ -186,7 +186,7 @@ Example: [true]. *)
         (** If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for Cloudflare-managed maps.
 
 Example: [true]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     default_sni : string option;
         (** If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Cloudflare receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account.
 
@@ -203,7 +203,7 @@ Example: [true]. *)
         (** Identifier of an Address Map.
 
 Example: [055817b111884e0227e1be16a0be6ee0]. *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     ips : Address_maps_ip.t list option;
         (** The set of IPs on the Address Map. *)
     memberships : Address_maps_membership.t list option;
@@ -216,12 +216,12 @@ Example: [055817b111884e0227e1be16a0be6ee0]. *)
   val make :
     ?can_delete:bool ->
     ?can_modify_ips:bool ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?default_sni:string ->
     ?description:string ->
     ?enabled:bool ->
     ?id:string ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?ips:Address_maps_ip.t list ->
     ?memberships:Address_maps_membership.t list ->
     unit ->

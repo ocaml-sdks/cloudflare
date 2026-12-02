@@ -11,7 +11,7 @@
 (** Response of {!val-create}. *)
 module Ppu_agreement : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     price_usd_microcents : int64 option;
         (** Offered price per use in USD microcents, or null when no price is agreed yet. *)
     publisher_id : string;
@@ -24,7 +24,7 @@ module Ppu_agreement : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?price_usd_microcents:int64 ->
     publisher_id:string ->
     publisher_name:string ->

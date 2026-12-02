@@ -149,7 +149,7 @@ module Consumer_response = struct
 
   type t = {
     consumer_id : string option;
-    created_on : string option;
+    created_on : Ptime.t option;
     dead_letter_queue : string option;
     queue_name : string option;
     type_ : case;
@@ -180,7 +180,8 @@ module Consumer_response = struct
     |> Jsont.Object.mem "consumer_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.consumer_id)
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "dead_letter_queue" (Jsont.option Jsont.string)

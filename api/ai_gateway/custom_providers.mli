@@ -13,7 +13,7 @@ module List_result_item : sig
   type t = {
     base_url : string;
     beta : bool option;
-    created_at : string;
+    created_at : Ptime.t option;
     curl_example : string option;
     description : string option;
     enable : bool option;
@@ -23,7 +23,7 @@ module List_result_item : sig
     js_example : string option;
     link : string option;
     logo : string option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     position : int option;
     slug : string;
@@ -35,7 +35,7 @@ module List_result_item : sig
   val make :
     base_url:string ->
     ?beta:bool ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?curl_example:string ->
     ?description:string ->
     ?enable:bool ->
@@ -44,7 +44,7 @@ module List_result_item : sig
     ?js_example:string ->
     ?link:string ->
     ?logo:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     ?position:int ->
     slug:string ->
@@ -95,7 +95,7 @@ module Create_result : sig
   type t = {
     base_url : string;
     beta : bool option;
-    created_at : string;
+    created_at : Ptime.t option;
     curl_example : string option;
     description : string option;
     enable : bool option;
@@ -105,7 +105,7 @@ module Create_result : sig
     js_example : string option;
     link : string option;
     logo : string option;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     position : int option;
     slug : string;
@@ -117,7 +117,7 @@ module Create_result : sig
   val make :
     base_url:string ->
     ?beta:bool ->
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?curl_example:string ->
     ?description:string ->
     ?enable:bool ->
@@ -126,7 +126,7 @@ module Create_result : sig
     ?js_example:string ->
     ?link:string ->
     ?logo:string ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     ?position:int ->
     slug:string ->

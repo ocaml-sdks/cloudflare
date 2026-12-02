@@ -7,7 +7,7 @@ module List_item = struct
     cached : bool;
     collect_log_payload : bool option;
     cost : float option;
-    created_at : string;
+    created_at : Ptime.t option;
     custom_cost : bool option;
     duration : int;
     id : string;
@@ -81,7 +81,8 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cost)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "custom_cost" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -125,7 +126,7 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tokens_out)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~cached ?collect_log_payload ?cost ~created_at ?custom_cost ~duration
+  let make ~cached ?collect_log_payload ?cost ?created_at ?custom_cost ~duration
       ~id ?metadata ~model ?model_type ~path ~provider ?request_content_type
       ?request_type ?response_content_type ?status_code ?step ~success
       ?tokens_in ?tokens_out () =
@@ -433,7 +434,7 @@ module Get_result = struct
     cached : bool;
     collect_log_payload : bool option;
     cost : float option;
-    created_at : string;
+    created_at : Ptime.t option;
     custom_cost : bool option;
     duration : int;
     id : string;
@@ -525,7 +526,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cost)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "custom_cost" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -587,7 +589,7 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tokens_out)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~cached ?collect_log_payload ?cost ~created_at ?custom_cost ~duration
+  let make ~cached ?collect_log_payload ?cost ?created_at ?custom_cost ~duration
       ~id ?metadata ~model ?model_type ~path ~provider ?request_content_type
       ?request_head ?request_head_complete ?request_size ?request_type
       ?response_content_type ?response_head ?response_head_complete
@@ -711,8 +713,10 @@ let list ~account_id ~gateway_id ?search ?page ?per_page ?order_by
              meta_info;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "start_date" Stdlib.Fun.id start_date;
-           Cloudflare_runtime.Query.opt "end_date" Stdlib.Fun.id end_date;
+           Cloudflare_runtime.Query.opt "start_date"
+             Openapi_runtime.date_time_to_string start_date;
+           Cloudflare_runtime.Query.opt "end_date"
+             Openapi_runtime.date_time_to_string end_date;
            Cloudflare_runtime.Query.opt "min_cost"
              Cloudflare_runtime.Query.float min_cost;
            Cloudflare_runtime.Query.opt "max_cost"

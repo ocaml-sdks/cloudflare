@@ -73,10 +73,10 @@ end
 (** An item of the response of {!val-list}. *)
 module K2_monitored_subscription : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
     lag : K2_consumer_lag.t;
-    modified_at : string;
+    modified_at : Ptime.t option;
     name : string;
     start_at : K2_monitored_subscription_start_at.t;
   }
@@ -85,10 +85,10 @@ module K2_monitored_subscription : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     id:string ->
     lag:K2_consumer_lag.t ->
-    modified_at:string ->
+    ?modified_at:Ptime.t ->
     name:string ->
     start_at:K2_monitored_subscription_start_at.t ->
     unit ->

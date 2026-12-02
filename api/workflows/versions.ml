@@ -69,13 +69,13 @@ module List_item = struct
   type t = {
     class_name : string;
     concurrency : List_item_concurrency.t option;
-    created_on : string;
+    created_on : Ptime.t option;
     default_retention : List_item_default_retention.t option;
     has_dag : bool;
     id : string;
     language : List_item_language.t;
     limits : List_item_limits.t option;
-    modified_on : string;
+    modified_on : Ptime.t option;
     workflow_id : string;
   }
 
@@ -112,7 +112,8 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.concurrency)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "default_retention"
          (Jsont.option List_item_default_retention.jsont)
@@ -128,15 +129,16 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.limits)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "workflow_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.workflow_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~class_name ?concurrency ~created_on ?default_retention ~has_dag ~id
-      ~language ?limits ~modified_on ~workflow_id () =
+  let make ~class_name ?concurrency ?created_on ?default_retention ~has_dag ~id
+      ~language ?limits ?modified_on ~workflow_id () =
     {
       class_name;
       concurrency;
@@ -155,13 +157,13 @@ module Get_result = struct
   type t = {
     class_name : string;
     concurrency : List_item_concurrency.t option;
-    created_on : string;
+    created_on : Ptime.t option;
     default_retention : List_item_default_retention.t option;
     has_dag : bool;
     id : string;
     language : List_item_language.t;
     limits : List_item_limits.t option;
-    modified_on : string;
+    modified_on : Ptime.t option;
     workflow_id : string;
   }
 
@@ -198,7 +200,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.concurrency)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "default_retention"
          (Jsont.option List_item_default_retention.jsont)
@@ -214,15 +217,16 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.limits)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "workflow_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.workflow_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~class_name ?concurrency ~created_on ?default_retention ~has_dag ~id
-      ~language ?limits ~modified_on ~workflow_id () =
+  let make ~class_name ?concurrency ?created_on ?default_retention ~has_dag ~id
+      ~language ?limits ?modified_on ~workflow_id () =
     {
       class_name;
       concurrency;
@@ -240,10 +244,10 @@ end
 module Dag_result = struct
   type t = {
     class_name : string;
-    created_on : string;
+    created_on : Ptime.t option;
     dag : Jsont.json option;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     workflow_id : string;
   }
 
@@ -255,21 +259,23 @@ module Dag_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.class_name)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "dag" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dag)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "workflow_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.workflow_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~class_name ~created_on ?dag ~id ~modified_on ~workflow_id () =
+  let make ~class_name ?created_on ?dag ~id ?modified_on ~workflow_id () =
     { class_name; created_on; dag; id; modified_on; workflow_id }
 end
 
@@ -1250,10 +1256,10 @@ end
 module Graph_result = struct
   type t = {
     class_name : string;
-    created_on : string;
+    created_on : Ptime.t option;
     graph : Graph_result_graph.t option;
     id : string;
-    modified_on : string;
+    modified_on : Ptime.t option;
     workflow_id : string;
   }
 
@@ -1265,21 +1271,23 @@ module Graph_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.class_name)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "graph" (Jsont.option Graph_result_graph.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.graph)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "workflow_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.workflow_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~class_name ~created_on ?graph ~id ~modified_on ~workflow_id () =
+  let make ~class_name ?created_on ?graph ~id ?modified_on ~workflow_id () =
     { class_name; created_on; graph; id; modified_on; workflow_id }
 end
 

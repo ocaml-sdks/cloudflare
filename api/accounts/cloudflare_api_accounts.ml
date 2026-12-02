@@ -121,7 +121,7 @@ end
 
 module Account = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     id : string;
     legacy_flags : Account_legacy_flags.t option;
     managed_by : Account_managed_by.t option;
@@ -134,7 +134,8 @@ module Account = struct
     Jsont.Object.map ~kind:"Account"
       (fun created_on id legacy_flags managed_by name settings type_ ->
         { created_on; id; legacy_flags; managed_by; name; settings; type_ })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -209,7 +210,7 @@ end
 
 module Components_schemas_account = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     id : string;
     legacy_flags : Account_legacy_flags.t option;
     managed_by : Account_managed_by.t option;
@@ -222,7 +223,8 @@ module Components_schemas_account = struct
     Jsont.Object.map ~kind:"Components_schemas_account"
       (fun created_on id legacy_flags managed_by name settings type_ ->
         { created_on; id; legacy_flags; managed_by; name; settings; type_ })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)

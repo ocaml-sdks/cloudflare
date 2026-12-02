@@ -41,16 +41,16 @@ end
 module List_item = struct
   type t = {
     class_name : string;
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
     instances : float Cloudflare_runtime.String_map.t;
     jurisdiction : List_item_jurisdiction.t option;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     schedules : List_item_schedules_item.t list option;
     script_deleted : bool option;
     script_name : string;
-    triggered_on : string option;
+    triggered_on : Ptime.t option;
   }
 
   let jsont =
@@ -85,7 +85,8 @@ module List_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.class_name)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -99,7 +100,8 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -113,11 +115,13 @@ module List_item = struct
     |> Jsont.Object.mem "script_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.script_name)
-    |> Jsont.Object.mem "triggered_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.triggered_on)
+    |> Jsont.Object.mem "triggered_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.triggered_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~class_name ~created_on ~id ~instances ?jurisdiction ~modified_on
+  let make ~class_name ?created_on ~id ~instances ?jurisdiction ?modified_on
       ~name ?schedules ?script_deleted ~script_name ?triggered_on () =
     {
       class_name;
@@ -137,16 +141,16 @@ end
 module Get_result = struct
   type t = {
     class_name : string;
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
     instances : float Cloudflare_runtime.String_map.t;
     jurisdiction : List_item_jurisdiction.t option;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     schedules : List_item_schedules_item.t list option;
     script_deleted : bool option;
     script_name : string;
-    triggered_on : string option;
+    triggered_on : Ptime.t option;
   }
 
   let jsont =
@@ -181,7 +185,8 @@ module Get_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.class_name)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -195,7 +200,8 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -209,11 +215,13 @@ module Get_result = struct
     |> Jsont.Object.mem "script_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.script_name)
-    |> Jsont.Object.mem "triggered_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.triggered_on)
+    |> Jsont.Object.mem "triggered_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.triggered_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~class_name ~created_on ~id ~instances ?jurisdiction ~modified_on
+  let make ~class_name ?created_on ~id ~instances ?jurisdiction ?modified_on
       ~name ?schedules ?script_deleted ~script_name ?triggered_on () =
     {
       class_name;
@@ -409,15 +417,15 @@ end
 module Update_result = struct
   type t = {
     class_name : string;
-    created_on : string;
+    created_on : Ptime.t option;
     id : string;
     is_deleted : float;
     jurisdiction : List_item_jurisdiction.t option;
-    modified_on : string;
+    modified_on : Ptime.t option;
     name : string;
     script_name : string;
     terminator_running : float;
-    triggered_on : string option;
+    triggered_on : Ptime.t option;
     version_id : string;
   }
 
@@ -453,7 +461,8 @@ module Update_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.class_name)
     |> Jsont.Object.mem "created_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -465,7 +474,8 @@ module Update_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -475,14 +485,16 @@ module Update_result = struct
     |> Jsont.Object.mem "terminator_running"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.terminator_running)
-    |> Jsont.Object.mem "triggered_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.triggered_on)
+    |> Jsont.Object.mem "triggered_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.triggered_on)
     |> Jsont.Object.mem "version_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.version_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~class_name ~created_on ~id ~is_deleted ?jurisdiction ~modified_on
+  let make ~class_name ?created_on ~id ~is_deleted ?jurisdiction ?modified_on
       ~name ~script_name ~terminator_running ?triggered_on ~version_id () =
     {
       class_name;

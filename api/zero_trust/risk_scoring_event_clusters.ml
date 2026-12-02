@@ -30,7 +30,7 @@ module Risk_event = struct
     name : string;
     points : int;
     risk_level : Risk_level.t;
-    timestamp : string;
+    timestamp : Ptime.t option;
   }
 
   let jsont =
@@ -48,11 +48,13 @@ module Risk_event = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.points)
     |> Jsont.Object.mem "risk_level" Risk_level.jsont ~enc:(fun (r : t) ->
         r.risk_level)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?event_details ~id ~name ~points ~risk_level ~timestamp () =
+  let make ?event_details ~id ~name ~points ~risk_level ?timestamp () =
     { event_details; id; name; points; risk_level; timestamp }
 end
 
@@ -81,14 +83,14 @@ end
 
 module Risk_event_cluster = struct
   type t = {
-    end_time : string;
+    end_time : Ptime.t option;
     event_count : int;
     events : Risk_event.t list;
-    first_event_time : string;
+    first_event_time : Ptime.t option;
     highest_risk_level : Max_risk_level.t;
-    last_event_time : string;
+    last_event_time : Ptime.t option;
     points : int;
-    start_time : string;
+    start_time : Ptime.t option;
   }
 
   let jsont =
@@ -113,8 +115,10 @@ module Risk_event_cluster = struct
           points;
           start_time;
         })
-    |> Jsont.Object.mem "end_time" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.end_time)
+    |> Jsont.Object.mem "end_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_time)
     |> Jsont.Object.mem "event_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.event_count)
     |> Jsont.Object.mem "events"
@@ -122,22 +126,25 @@ module Risk_event_cluster = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.events)
     |> Jsont.Object.mem "first_event_time"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.first_event_time)
     |> Jsont.Object.mem "highest_risk_level" Max_risk_level.jsont
          ~enc:(fun (r : t) -> r.highest_risk_level)
     |> Jsont.Object.mem "last_event_time"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_event_time)
     |> Jsont.Object.mem "points" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.points)
     |> Jsont.Object.mem "start_time"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~end_time ~event_count ~events ~first_event_time ~highest_risk_level
-      ~last_event_time ~points ~start_time () =
+  let make ?end_time ~event_count ~events ?first_event_time ~highest_risk_level
+      ?last_event_time ~points ?start_time () =
     {
       end_time;
       event_count;
@@ -154,7 +161,7 @@ module Risk_event_clusters = struct
   type t = {
     clusters : Risk_event_cluster.t list;
     email : string;
-    last_reset_time : string option;
+    last_reset_time : Ptime.t option;
     name : string;
     range_event_count : int;
     risk_level : Risk_level.t option;
@@ -177,8 +184,10 @@ module Risk_event_clusters = struct
          ~enc:(fun (r : t) -> r.clusters)
     |> Jsont.Object.mem "email" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "last_reset_time" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_reset_time)
+    |> Jsont.Object.mem "last_reset_time"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_reset_time)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "range_event_count"

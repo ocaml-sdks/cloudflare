@@ -79,7 +79,7 @@ end
 (** A customer Worker registered as a validator. *)
 module Worker_validator : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     default : Worker_default.t option;
     id : string;
     name : string;
@@ -94,20 +94,20 @@ Read-only. A validator is attached or detached by updating the detection entry t
         (** The public script tag of the customer's Worker that scores matches.
 
 Example: [0123456789abcdef0123456789abcdef]. *)
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     ?default:Worker_default.t ->
     id:string ->
     name:string ->
     referenced_by:Validator_references.t ->
     script_tag:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

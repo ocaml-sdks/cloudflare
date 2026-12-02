@@ -172,8 +172,10 @@ let list ~account_id ?since ?until ?integration_id ?policy_name ?page ?per_page
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "until" Stdlib.Fun.id until;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "until"
+             Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.opt "integration_id" Stdlib.Fun.id
              integration_id;
            Cloudflare_runtime.Query.opt "policy_name" Stdlib.Fun.id policy_name;

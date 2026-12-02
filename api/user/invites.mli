@@ -30,7 +30,7 @@ end
 (** An item of the response of {!val-list}. *)
 module User_invite : sig
   type t = {
-    expires_on : string option;
+    expires_on : Ptime.t option;
         (** When the invite is no longer active.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -50,7 +50,7 @@ Example: [user@example.com]. *)
         (** ID of the user to add to the organization.
 
 Example: [5a7805061c76ada191ed06f989cc3dac]. *)
-    invited_on : string option;
+    invited_on : Ptime.t option;
         (** When the invite was sent.
 
 Example: [2014-01-01T05:20:00Z]. *)
@@ -75,12 +75,12 @@ Example: [accepted]. *)
   (** JSON codec. *)
 
   val make :
-    ?expires_on:string ->
+    ?expires_on:Ptime.t ->
     ?id:string ->
     ?invited_by:string ->
     ?invited_member_email:string ->
     ?invited_member_id:string ->
-    ?invited_on:string ->
+    ?invited_on:Ptime.t ->
     ?organization_id:string ->
     ?organization_is_enforcing_twofactor:bool ->
     ?organization_name:string ->

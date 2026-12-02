@@ -132,7 +132,7 @@ Example: [false]. *)
     resolve_link : string option;
     resolve_text : string option;
     severity : Issue_severity.t option;
-    since : string option;
+    since : Ptime.t option;
     source : Source.t option;
         (** Who generated the insight. [cloudflare] for Cloudflare-generated insights, otherwise the partner.
 
@@ -142,7 +142,7 @@ Example: [cloudflare]. *)
 
 Example: [active]. *)
     subject : string option;  (** Example: [example.com]. *)
-    timestamp : string option;
+    timestamp : Ptime.t option;
     user_classification : User_classification.t option;
         (** User-defined classification for the insight. Can be 'false_positive', 'accept_risk', 'other', or null.
 
@@ -162,11 +162,11 @@ Example: [false_positive]. *)
     ?resolve_link:string ->
     ?resolve_text:string ->
     ?severity:Issue_severity.t ->
-    ?since:string ->
+    ?since:Ptime.t ->
     ?source:Source.t ->
     ?status:Issue_status.t ->
     ?subject:string ->
-    ?timestamp:string ->
+    ?timestamp:Ptime.t ->
     ?user_classification:User_classification.t ->
     unit ->
     t

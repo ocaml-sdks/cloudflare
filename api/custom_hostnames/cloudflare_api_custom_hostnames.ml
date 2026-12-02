@@ -329,7 +329,7 @@ module Ssl = struct
     certificate_authority : Certificate_authority.t option;
     custom_csr_id : string option;
     dcv_delegation_records : Validation_record.t list option;
-    expires_on : string option;
+    expires_on : Ptime.t option;
     hosts : string list option;
     id : string option;
     issuer : string option;
@@ -338,7 +338,7 @@ module Ssl = struct
     settings : Sslsettings.t option;
     signature : string option;
     status : Ssl_status.t option;
-    uploaded_on : string option;
+    uploaded_on : Ptime.t option;
     validation_errors : Ssl_validation_errors_item.t list option;
     validation_records : Validation_record.t list option;
     wildcard : bool option;
@@ -417,7 +417,8 @@ module Ssl = struct
          (Jsont.option (Jsont.list Validation_record.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dcv_delegation_records)
-    |> Jsont.Object.mem "expires_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "expires_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_on)
     |> Jsont.Object.mem "hosts"
@@ -445,7 +446,8 @@ module Ssl = struct
     |> Jsont.Object.mem "status" (Jsont.option Ssl_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "uploaded_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "uploaded_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.uploaded_on)
     |> Jsont.Object.mem "validation_errors"
@@ -650,7 +652,7 @@ module Custom_hostname = struct
     hostname : string;
     id : string;
     ssl : Ssl.t option;
-    created_at : string option;
+    created_at : Ptime.t option;
     custom_metadata : string Cloudflare_runtime.String_map.t option;
     custom_origin_server : string option;
     custom_origin_sni : string option;
@@ -695,7 +697,8 @@ module Custom_hostname = struct
     |> Jsont.Object.mem "ssl" (Jsont.option Ssl.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ssl)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "custom_metadata"

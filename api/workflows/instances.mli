@@ -55,11 +55,11 @@ end
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
-    created_on : string;
-    ended_on : string option;
+    created_on : Ptime.t option;
+    ended_on : Ptime.t option;
     id : string;
-    modified_on : string;
-    started_on : string option;
+    modified_on : Ptime.t option;
+    started_on : Ptime.t option;
     status : List_item_status.t;
     trigger_source : List_item_trigger_source.t option;
     version_id : string;
@@ -70,11 +70,11 @@ module List_item : sig
   (** JSON codec. *)
 
   val make :
-    created_on:string ->
-    ?ended_on:string ->
+    ?created_on:Ptime.t ->
+    ?ended_on:Ptime.t ->
     id:string ->
-    modified_on:string ->
-    ?started_on:string ->
+    ?modified_on:Ptime.t ->
+    ?started_on:Ptime.t ->
     status:List_item_status.t ->
     ?trigger_source:List_item_trigger_source.t ->
     version_id:string ->
@@ -289,9 +289,9 @@ end
 (** Type of the [attempts] member of {!Get_result_steps_item_with_attempts.t}. *)
 module Get_result_steps_item_with_attempts_attempts_item : sig
   type t = {
-    end_ : string option;
+    end_ : Ptime.t option;
     error : Get_result_error.t option;
-    start : string;
+    start : Ptime.t option;
     success : bool option;
   }
 
@@ -299,9 +299,9 @@ module Get_result_steps_item_with_attempts_attempts_item : sig
   (** JSON codec. *)
 
   val make :
-    ?end_:string ->
+    ?end_:Ptime.t ->
     ?error:Get_result_error.t ->
-    start:string ->
+    ?start:Ptime.t ->
     ?success:bool ->
     unit ->
     t
@@ -414,10 +414,10 @@ module Get_result_steps_item_with_attempts : sig
   type t = {
     attempts : Get_result_steps_item_with_attempts_attempts_item.t list;
     config : Get_result_steps_item_with_attempts_config.t;
-    end_ : string option;
+    end_ : Ptime.t option;
     name : string;
     output : string option;
-    start : string;
+    start : Ptime.t option;
     success : bool option;
     type_ : Get_result_steps_item_with_attempts_type.t;
   }
@@ -428,10 +428,10 @@ module Get_result_steps_item_with_attempts : sig
   val make :
     attempts:Get_result_steps_item_with_attempts_attempts_item.t list ->
     config:Get_result_steps_item_with_attempts_config.t ->
-    ?end_:string ->
+    ?end_:Ptime.t ->
     name:string ->
     ?output:string ->
-    start:string ->
+    ?start:Ptime.t ->
     ?success:bool ->
     type_:Get_result_steps_item_with_attempts_type.t ->
     unit ->
@@ -442,11 +442,11 @@ end
 (** An alternative of {!Get_result_steps_item.t}. *)
 module Get_result_steps_item_2 : sig
   type t = {
-    end_ : string;
+    end_ : Ptime.t option;
     error : Get_result_error.t option;
     finished : bool;
     name : string;
-    start : string;
+    start : Ptime.t option;
     type_ : string;
   }
 
@@ -454,11 +454,11 @@ module Get_result_steps_item_2 : sig
   (** JSON codec. *)
 
   val make :
-    end_:string ->
+    ?end_:Ptime.t ->
     ?error:Get_result_error.t ->
     finished:bool ->
     name:string ->
-    start:string ->
+    ?start:Ptime.t ->
     type_:string ->
     unit ->
     t
@@ -497,13 +497,13 @@ end
 (** An alternative of {!Get_result_steps_item.t}. *)
 module Get_result_steps_item_with_event_type : sig
   type t = {
-    end_ : string option;
+    end_ : Ptime.t option;
     error : Get_result_error.t option;
     event_type : string option;
     finished : bool;
     name : string;
     output : string option;
-    start : string;
+    start : Ptime.t option;
     type_ : string;
   }
 
@@ -511,13 +511,13 @@ module Get_result_steps_item_with_event_type : sig
   (** JSON codec. *)
 
   val make :
-    ?end_:string ->
+    ?end_:Ptime.t ->
     ?error:Get_result_error.t ->
     ?event_type:string ->
     finished:bool ->
     name:string ->
     ?output:string ->
-    start:string ->
+    ?start:Ptime.t ->
     type_:string ->
     unit ->
     t
@@ -551,14 +551,14 @@ end
 (** Response of {!val-get}. *)
 module Get_result : sig
   type t = {
-    end_ : string option;
+    end_ : Ptime.t option;
     error : Get_result_error.t option;
     output : Get_result_output.t;
     params : Jsont.json;
-    queued : string;
+    queued : Ptime.t option;
     rollback : Get_result_rollback.t option;
     schedule : Get_result_schedule.t option;
-    start : string option;
+    start : Ptime.t option;
     status : List_item_status.t;
     step_count : int64;
     steps : Get_result_steps_item.t list;
@@ -571,14 +571,14 @@ module Get_result : sig
   (** JSON codec. *)
 
   val make :
-    ?end_:string ->
+    ?end_:Ptime.t ->
     ?error:Get_result_error.t ->
     output:Get_result_output.t ->
     params:Jsont.json ->
-    queued:string ->
+    ?queued:Ptime.t ->
     ?rollback:Get_result_rollback.t ->
     ?schedule:Get_result_schedule.t ->
-    ?start:string ->
+    ?start:Ptime.t ->
     status:List_item_status.t ->
     step_count:int64 ->
     steps:Get_result_steps_item.t list ->
@@ -628,14 +628,14 @@ end
 module Delete_result : sig
   type t = {
     instance_id : string;
-    timestamp : string;
+    timestamp : Ptime.t option;
         (** Accepts ISO 8601 with no timezone offsets and in UTC. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : instance_id:string -> timestamp:string -> unit -> t
+  val make : instance_id:string -> ?timestamp:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -662,8 +662,8 @@ val list :
   ?cursor:string ->
   ?direction:List_direction.t ->
   ?status:List_item_status.t ->
-  ?date_start:string ->
-  ?date_end:string ->
+  ?date_start:Ptime.t ->
+  ?date_end:Ptime.t ->
   unit ->
   List_item.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List of workflow instances.

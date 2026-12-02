@@ -22,7 +22,7 @@ end
 
 module Audit_log = struct
   type t = {
-    changed_at : string option;
+    changed_at : Ptime.t option;
     changed_by : string option;
     current_value : string option;
     field_changed : Audit_log_field_changed.t option;
@@ -57,7 +57,8 @@ module Audit_log = struct
           rationale;
           zone_id;
         })
-    |> Jsont.Object.mem "changed_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "changed_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.changed_at)
     |> Jsont.Object.mem "changed_by" (Jsont.option Jsont.string)
@@ -169,8 +170,10 @@ let list ~account_or_zone ~account_or_zone_id ?per_page ?cursor ?field_changed
            Cloudflare_runtime.Query.opt "field_changed"
              List_field_changed.to_string field_changed;
            Cloudflare_runtime.Query.opt "changed_by" Stdlib.Fun.id changed_by;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "before" Stdlib.Fun.id before;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "before"
+             Openapi_runtime.date_time_to_string before;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
          ])
     ~paging:
@@ -207,8 +210,10 @@ let get ~account_or_zone ~account_or_zone_id ~issue_id ?per_page ?cursor
            Cloudflare_runtime.Query.opt "field_changed"
              List_field_changed.to_string field_changed;
            Cloudflare_runtime.Query.opt "changed_by" Stdlib.Fun.id changed_by;
-           Cloudflare_runtime.Query.opt "since" Stdlib.Fun.id since;
-           Cloudflare_runtime.Query.opt "before" Stdlib.Fun.id before;
+           Cloudflare_runtime.Query.opt "since"
+             Openapi_runtime.date_time_to_string since;
+           Cloudflare_runtime.Query.opt "before"
+             Openapi_runtime.date_time_to_string before;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
          ])
     ~paging:

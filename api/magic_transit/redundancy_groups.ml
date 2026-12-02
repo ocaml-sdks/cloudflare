@@ -38,10 +38,10 @@ end
 
 module Redundancy_group_with_members = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string option;
     id : string option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string option;
     member_data : Redundancy_member_data.t list option;
   }
@@ -50,7 +50,8 @@ module Redundancy_group_with_members = struct
     Jsont.Object.map ~kind:"Redundancy_group_with_members"
       (fun created_on description id modified_on name member_data ->
         { created_on; description; id; modified_on; name; member_data })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -59,7 +60,8 @@ module Redundancy_group_with_members = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -151,10 +153,10 @@ end
 
 module Redundancy_group = struct
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
     description : string option;
     id : string option;
-    modified_on : string option;
+    modified_on : Ptime.t option;
     name : string option;
   }
 
@@ -162,7 +164,8 @@ module Redundancy_group = struct
     Jsont.Object.map ~kind:"Redundancy_group"
       (fun created_on description id modified_on name ->
         { created_on; description; id; modified_on; name })
-    |> Jsont.Object.mem "created_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -171,7 +174,8 @@ module Redundancy_group = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "modified_on" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified_on"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

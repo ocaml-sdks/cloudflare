@@ -54,7 +54,7 @@ end
 
 module Action_log_entry = struct
   type t = {
-    completed_at : string;
+    completed_at : Ptime.t option;
     completed_timestamp : string option;
     operation : Action_log_entry_operation.t;
     properties : Action_log_entry_properties.t option;
@@ -66,7 +66,8 @@ module Action_log_entry = struct
       (fun completed_at completed_timestamp operation properties status ->
         { completed_at; completed_timestamp; operation; properties; status })
     |> Jsont.Object.mem "completed_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completed_at)
     |> Jsont.Object.mem "completed_timestamp" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -82,8 +83,8 @@ module Action_log_entry = struct
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(completed_at = "") ?completed_timestamp ~operation ?properties
-      ?status () =
+  let make ?completed_at ?completed_timestamp ~operation ?properties ?status ()
+      =
     { completed_at; completed_timestamp; operation; properties; status }
 end
 
@@ -553,8 +554,8 @@ module Message_details = struct
     postfix_id_outbound : string option;
     properties : Message_details_properties.t;
     replyto : string option;
-    scanned_at : string option;
-    sent_at : string option;
+    scanned_at : Ptime.t option;
+    sent_at : Ptime.t option;
     sent_date : string option;
     smtp_helo_server_ip : string option;
     smtp_previous_hop_ip : string option;
@@ -720,10 +721,12 @@ module Message_details = struct
     |> Jsont.Object.mem "replyto" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.replyto)
-    |> Jsont.Object.mem "scanned_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "scanned_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scanned_at)
-    |> Jsont.Object.mem "sent_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "sent_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sent_at)
     |> Jsont.Object.mem "sent_date" (Jsont.option Jsont.string)
@@ -925,8 +928,8 @@ end
 
 module Move_response_item = struct
   type t = {
-    completed_at : string option;
-    completed_timestamp : string option;
+    completed_at : Ptime.t option;
+    completed_timestamp : Ptime.t option;
     destination : string option;
     item_count : int option;
     message_id : string option;
@@ -960,10 +963,12 @@ module Move_response_item = struct
           status;
           success;
         })
-    |> Jsont.Object.mem "completed_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "completed_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completed_at)
-    |> Jsont.Object.mem "completed_timestamp" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "completed_timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.completed_timestamp)
     |> Jsont.Object.mem "destination" (Jsont.option Jsont.string)
@@ -1067,8 +1072,10 @@ let list ~account_id ?start ?end_ ?query ?detections_only ?final_disposition
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "start" Stdlib.Fun.id start;
-           Cloudflare_runtime.Query.opt "end" Stdlib.Fun.id end_;
+           Cloudflare_runtime.Query.opt "start"
+             Openapi_runtime.date_time_to_string start;
+           Cloudflare_runtime.Query.opt "end"
+             Openapi_runtime.date_time_to_string end_;
            Cloudflare_runtime.Query.opt "query" Stdlib.Fun.id query;
            Cloudflare_runtime.Query.opt "detections_only" Stdlib.string_of_bool
              detections_only;

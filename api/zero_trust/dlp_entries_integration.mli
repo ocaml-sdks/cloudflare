@@ -32,24 +32,24 @@ end
 (** Response of {!val-create}. *)
 module Integration_entry : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     enabled : bool;
     id : string;
     name : string;
     profile_id : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     enabled:bool ->
     id:string ->
     name:string ->
     ?profile_id:string ->
-    updated_at:string ->
+    ?updated_at:Ptime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

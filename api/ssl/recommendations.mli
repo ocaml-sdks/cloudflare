@@ -30,11 +30,11 @@ module Result : sig
   type t = {
     editable : bool;  (** Whether this setting can be updated or not. *)
     id : string;  (** Example: [ssl_automatic_mode]. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
-    next_scheduled_scan : string option;
+    next_scheduled_scan : Ptime.t option;
         (** Next time this zone will be scanned by the Automatic SSL/TLS.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
@@ -50,8 +50,8 @@ Example: [auto]. *)
   val make :
     ?editable:bool ->
     ?id:string ->
-    ?modified_on:string ->
-    ?next_scheduled_scan:string ->
+    ?modified_on:Ptime.t ->
+    ?next_scheduled_scan:Ptime.t ->
     value:Result_value.t ->
     unit ->
     t

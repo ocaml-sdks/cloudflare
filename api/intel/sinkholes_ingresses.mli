@@ -26,10 +26,10 @@ end
 module Ingress_item : sig
   type t = {
     cidr : string option;  (** The CIDR block for the ingress rule. *)
-    created_on : string option;
+    created_on : Ptime.t option;
         (** The date and time when the ingress rule was created. *)
     id : string option;  (** The unique identifier for the ingress rule. *)
-    modified_on : string option;
+    modified_on : Ptime.t option;
         (** The date and time when the ingress rule was last modified. *)
     sinkhole_id : string option;
         (** The sinkhole this ingress rule belongs to. *)
@@ -42,9 +42,9 @@ module Ingress_item : sig
 
   val make :
     ?cidr:string ->
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     ?id:string ->
-    ?modified_on:string ->
+    ?modified_on:Ptime.t ->
     ?sinkhole_id:string ->
     ?zone_tag:string ->
     unit ->

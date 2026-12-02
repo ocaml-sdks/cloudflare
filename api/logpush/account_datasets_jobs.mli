@@ -225,9 +225,9 @@ Example: [high].
         (** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset).
 
 Example: []. *)
-    last_complete : string option;
+    last_complete : Ptime.t option;
         (** Records the last time for which logs have been successfully pushed. If the last successful push was for logs range 2018-07-23T10:00:00Z to 2018-07-23T10:01:00Z then the value of this field will be 2018-07-23T10:01:00Z. If the job has never run or has just been enabled and hasn't run yet then the field will be empty. *)
-    last_error : string option;
+    last_error : Ptime.t option;
         (** Records the last time the job failed. If not null, the job is currently. failing. If null, the job has either never failed or has run successfully at least once since last failure. See also the error_message field. *)
     logpull_options : string option;
         (** This field is deprecated. Use [output_options] instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately.
@@ -268,8 +268,8 @@ Example: [example.com]. *)
     ?frequency:Frequency.t ->
     ?id:int ->
     ?kind:Kind.t ->
-    ?last_complete:string ->
-    ?last_error:string ->
+    ?last_complete:Ptime.t ->
+    ?last_error:Ptime.t ->
     ?logpull_options:string ->
     ?max_upload_bytes:int ->
     ?max_upload_interval_seconds:int ->

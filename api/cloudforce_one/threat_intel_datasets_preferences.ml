@@ -7,7 +7,7 @@ module Get_response_account = struct
     dataset_ids : string list;
     mixes_dataset_kinds : bool;
     unresolvable_dataset_ids : string list;
-    updated_at : string;
+    updated_at : Ptime.t option;
     updated_by : string option;
   }
 
@@ -38,14 +38,16 @@ module Get_response_account = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.unresolvable_dataset_ids)
-    |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "updatedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "updatedBy" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~dataset_ids ~mixes_dataset_kinds ~unresolvable_dataset_ids
-      ~updated_at ?updated_by () =
+      ?updated_at ?updated_by () =
     {
       dataset_ids;
       mixes_dataset_kinds;
@@ -104,7 +106,7 @@ module Get_response_user = struct
     dataset_ids : string list;
     mixes_dataset_kinds : bool;
     unresolvable_dataset_ids : string list;
-    updated_at : string;
+    updated_at : Ptime.t option;
     updated_by : string option;
   }
 
@@ -135,14 +137,16 @@ module Get_response_user = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.unresolvable_dataset_ids)
-    |> Jsont.Object.mem "updatedAt" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "updatedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "updatedBy" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~dataset_ids ~mixes_dataset_kinds ~unresolvable_dataset_ids
-      ~updated_at ?updated_by () =
+      ?updated_at ?updated_by () =
     {
       dataset_ids;
       mixes_dataset_kinds;

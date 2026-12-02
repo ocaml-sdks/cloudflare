@@ -917,13 +917,13 @@ module Policies = struct
   type t = {
     alert_interval : string option;
     alert_type : Alert_type.t option;
-    created : string option;
+    created : Ptime.t option;
     description : string option;
     enabled : bool option;
     filters : Filters.t option;
     id : string option;
     mechanisms : Mechanisms.t option;
-    modified : string option;
+    modified : Ptime.t option;
     name : string option;
   }
 
@@ -959,7 +959,8 @@ module Policies = struct
     |> Jsont.Object.mem "alert_type" (Jsont.option Alert_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.alert_type)
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -977,7 +978,8 @@ module Policies = struct
     |> Jsont.Object.mem "mechanisms" (Jsont.option Mechanisms.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mechanisms)
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

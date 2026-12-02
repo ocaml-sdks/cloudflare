@@ -16,8 +16,8 @@ module Result = struct
   type t = {
     editable : bool;
     id : string;
-    modified_on : string;
-    next_scheduled_scan : string option;
+    modified_on : Ptime.t option;
+    next_scheduled_scan : Ptime.t option;
     value : Result_value.t;
   }
 
@@ -30,16 +30,18 @@ module Result = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "modified_on"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "next_scheduled_scan" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "next_scheduled_scan"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_scheduled_scan)
     |> Jsont.Object.mem "value" Result_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(editable = false) ?(id = "") ?(modified_on = "")
-      ?next_scheduled_scan ~value () =
+  let make ?(editable = false) ?(id = "") ?modified_on ?next_scheduled_scan
+      ~value () =
     { editable; id; modified_on; next_scheduled_scan; value }
 end
 

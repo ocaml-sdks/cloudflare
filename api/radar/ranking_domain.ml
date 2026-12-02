@@ -76,18 +76,22 @@ module Get_result_details_0 = struct
 end
 
 module Get_result_meta_date_range_item = struct
-  type t = { end_time : string; start_time : string }
+  type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_result_meta_date_range_item"
       (fun end_time start_time -> { end_time; start_time })
-    |> Jsont.Object.mem "endTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.end_time)
-    |> Jsont.Object.mem "startTime" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.start_time)
+    |> Jsont.Object.mem "endTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.end_time)
+    |> Jsont.Object.mem "startTime"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.start_time)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~end_time ~start_time () = { end_time; start_time }
+  let make ?end_time ?start_time () = { end_time; start_time }
 end
 
 module Get_result_meta = struct
@@ -168,7 +172,8 @@ let get ~domain ?limit ?ranking_type ?name ?include_top_locations ?date ?format
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt "includeTopLocations"
              Stdlib.string_of_bool include_top_locations;
-           Cloudflare_runtime.Query.opt_list "date" Stdlib.Fun.id date;
+           Cloudflare_runtime.Query.opt_list "date"
+             Openapi_runtime.date_to_string date;
            Cloudflare_runtime.Query.opt "format" Get_format.to_string format;
          ])
     ~response:

@@ -175,10 +175,10 @@ module Validator = struct
     | Other of Jsont.json
 
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     id : string;
     referenced_by : Validator_references.t;
-    updated_at : string;
+    updated_at : Ptime.t option;
     kind : case;
   }
 
@@ -205,14 +205,16 @@ module Validator = struct
       (fun created_at id referenced_by updated_at kind ->
         { created_at; id; referenced_by; updated_at; kind })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "referenced_by" Validator_references.jsont
          ~enc:(fun (r : t) -> r.referenced_by)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.case_mem "kind"
          (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
@@ -228,7 +230,7 @@ module Validator = struct
            [ make case_Proximity_words; make case_Worker; make case_other ]
     |> Jsont.Object.finish
 
-  let make ~created_at ~id ~referenced_by ~updated_at ~kind () =
+  let make ?created_at ~id ~referenced_by ?updated_at ~kind () =
     { created_at; id; referenced_by; updated_at; kind }
 end
 

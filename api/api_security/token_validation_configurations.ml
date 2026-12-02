@@ -228,11 +228,11 @@ end
 
 module Token_configuration = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     credentials : Credentials.t;
     description : string;
     id : string;
-    last_updated : string;
+    last_updated : Ptime.t option;
     title : string;
     token_sources : string list;
     token_type : string;
@@ -261,7 +261,8 @@ module Token_configuration = struct
           token_type;
         })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "credentials" Credentials.jsont ~enc:(fun (r : t) ->
         r.credentials)
@@ -271,7 +272,8 @@ module Token_configuration = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "last_updated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "title" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
@@ -284,7 +286,7 @@ module Token_configuration = struct
          ~enc:(fun (r : t) -> r.token_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~credentials ~description ~id ~last_updated ~title
+  let make ?created_at ~credentials ~description ~id ?last_updated ~title
       ~token_sources ~token_type () =
     {
       created_at;

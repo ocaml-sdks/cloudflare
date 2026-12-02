@@ -46,8 +46,8 @@ end
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
-    created_at : string;
-    expires_at : string;
+    created_at : Ptime.t option;
+    expires_at : Ptime.t option;
     id : string;
     scope : List_item_scope.t;
     state : List_item_state.t;
@@ -57,8 +57,8 @@ module List_item : sig
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
-    expires_at:string ->
+    ?created_at:Ptime.t ->
+    ?expires_at:Ptime.t ->
     id:string ->
     scope:List_item_scope.t ->
     state:List_item_state.t ->

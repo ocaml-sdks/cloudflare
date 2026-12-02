@@ -28,8 +28,8 @@ module Domain_history_categorizations_item : sig
     categories :
       Domain_history_categorizations_item_categories_item.t list option;
         [@ocaml.doc "Example: [[{\"id\":155,\"name\":\"Technology\"}]]."]
-    end_ : string option;  (** Example: [2021-04-30]. *)
-    start : string option;  (** Example: [2021-04-01]. *)
+    end_ : Ptime.date option;  (** Example: [2021-04-30]. *)
+    start : Ptime.date option;  (** Example: [2021-04-01]. *)
   }
 
   val jsont : t Jsont.t
@@ -37,8 +37,8 @@ module Domain_history_categorizations_item : sig
 
   val make :
     ?categories:Domain_history_categorizations_item_categories_item.t list ->
-    ?end_:string ->
-    ?start:string ->
+    ?end_:Ptime.date ->
+    ?start:Ptime.date ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

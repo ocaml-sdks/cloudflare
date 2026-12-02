@@ -11,7 +11,7 @@
 (** An item of the response of {!val-list}. *)
 module Old_response_user_schemas_hosts : sig
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     hosts : string list;  (** Hosts serving the schema, e.g zone.host.com *)
     name : string;  (** Name of the schema
 
@@ -23,7 +23,7 @@ Example: [petstore schema]. *)
   (** JSON codec. *)
 
   val make :
-    created_at:string ->
+    ?created_at:Ptime.t ->
     hosts:string list ->
     name:string ->
     schema_id:string ->

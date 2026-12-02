@@ -78,7 +78,7 @@ module Device_isp = struct
     ip : Ip_info.t option;
     test_id : string;
     test_result_id : string;
-    time_start : string;
+    time_start : Ptime.t option;
   }
 
   let jsont =
@@ -94,11 +94,12 @@ module Device_isp = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.test_result_id)
     |> Jsont.Object.mem "time_start"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.time_start)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ip ~test_id ~test_result_id ~time_start () =
+  let make ?ip ~test_id ~test_result_id ?time_start () =
     { ip; test_id; test_result_id; time_start }
 end
 
@@ -147,8 +148,10 @@ let list ~account_id ~device_id ?page ~per_page ?cursor ?sort_by ?sort_order
            Cloudflare_runtime.Query.opt "sort_by" Stdlib.Fun.id sort_by;
            Cloudflare_runtime.Query.opt "sort_order" List_sort_order.to_string
              sort_order;
-           Cloudflare_runtime.Query.opt "from" Stdlib.Fun.id from;
-           Cloudflare_runtime.Query.opt "to" Stdlib.Fun.id to_;
+           Cloudflare_runtime.Query.opt "from"
+             Openapi_runtime.date_time_to_string from;
+           Cloudflare_runtime.Query.opt "to" Openapi_runtime.date_time_to_string
+             to_;
          ])
     ~response:
       (Cloudflare_runtime.Json

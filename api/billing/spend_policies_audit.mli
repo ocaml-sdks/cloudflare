@@ -53,15 +53,15 @@ Example: [notification]. *)
         (** The account's balance for the product at evaluation time, in US cents.
 
 Example: [104]. *)
-    billing_period_end : string;
+    billing_period_end : Ptime.t option;
         (** Exclusive end of the billing period that was evaluated.
 
 Example: [2026-11-01T00:00:00Z]. *)
-    billing_period_start : string;
+    billing_period_start : Ptime.t option;
         (** Inclusive start of the billing period that was evaluated.
 
 Example: [2026-10-01T00:00:00Z]. *)
-    created_at : string;
+    created_at : Ptime.t option;
         (** When the entry was recorded.
 
 Example: [2026-10-14T12:34:56Z]. *)
@@ -93,9 +93,9 @@ Example: [limit_reached]. *)
   val make :
     action:Policy_action.t ->
     balance_cents:int64 ->
-    billing_period_end:string ->
-    billing_period_start:string ->
-    created_at:string ->
+    ?billing_period_end:Ptime.t ->
+    ?billing_period_start:Ptime.t ->
+    ?created_at:Ptime.t ->
     policy_version:int64 ->
     reason:string ->
     source:Policy_audit_entry_source.t ->

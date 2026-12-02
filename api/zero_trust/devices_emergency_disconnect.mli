@@ -15,7 +15,7 @@ module Global_warp_override : sig
         (** Disconnects all devices on the account using Global WARP override.
 
 Example: [false]. *)
-    timestamp : string option;
+    timestamp : Ptime.t option;
         (** When the Global WARP override state was updated.
 
 Example: [1970-01-01T00:00:00Z]. *)
@@ -24,7 +24,7 @@ Example: [1970-01-01T00:00:00Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?disconnect:bool -> ?timestamp:string -> unit -> t
+  val make : ?disconnect:bool -> ?timestamp:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

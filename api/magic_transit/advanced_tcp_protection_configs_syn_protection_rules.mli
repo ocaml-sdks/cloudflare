@@ -13,14 +13,14 @@ module Syn_protection_rule : sig
   type t = {
     burst_sensitivity : string;
         (** The burst sensitivity. Must be one of 'low', 'medium', 'high'. *)
-    created_on : string;
+    created_on : Ptime.t option;
         (** The creation timestamp of the SYN Protection rule. *)
     id : string;  (** The unique ID of the SYN Protection rule. *)
     mitigation_type : string;
         (** The type of mitigation for SYN Protection. Must be one of 'challenge' or 'retransmit'. *)
     mode : string;
         (** The mode for SYN Protection. Must be one of 'enabled', 'disabled', 'monitoring'. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** The last modification timestamp of the SYN Protection rule. *)
     name : string;
         (** The name of the SYN Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. *)
@@ -35,11 +35,11 @@ module Syn_protection_rule : sig
 
   val make :
     burst_sensitivity:string ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
     mitigation_type:string ->
     mode:string ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     rate_sensitivity:string ->
     scope:string ->

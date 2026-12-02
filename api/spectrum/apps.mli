@@ -260,12 +260,12 @@ end
 (** An alternative of {!List_item.t}. *)
 module App_config : sig
   type t = {
-    created_on : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_on : Ptime.t;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string;
         (** Identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified_on : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_on : Ptime.t;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     argo_smart_routing : bool option;
         [@ocaml.doc
           "Enables Argo Smart Routing for this application. Notes: Only \
@@ -352,9 +352,9 @@ Example: [aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee]. *)
   (** JSON codec. *)
 
   val make :
-    created_on:string ->
+    created_on:Ptime.t ->
     id:string ->
-    modified_on:string ->
+    modified_on:Ptime.t ->
     ?argo_smart_routing:bool ->
     dns:Dns.t ->
     ?edge_alpn_protocols:string list ->
@@ -379,12 +379,12 @@ end
 (** An alternative of {!List_item.t}. *)
 module Paygo_app_config : sig
   type t = {
-    created_on : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_on : Ptime.t;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string;
         (** Identifier.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    modified_on : string;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_on : Ptime.t;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     dns : Dns.t;
         (** The name and type of DNS record for the Spectrum application. *)
     origin_direct : string list option;
@@ -423,9 +423,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** JSON codec. *)
 
   val make :
-    created_on:string ->
+    created_on:Ptime.t ->
     id:string ->
-    modified_on:string ->
+    modified_on:Ptime.t ->
     dns:Dns.t ->
     ?origin_direct:string list ->
     ?origin_worker_id:string ->

@@ -11,13 +11,13 @@
 (** Type of the [reverse_records] member of {!Passive_dns_by_ip.t}. *)
 module Passive_dns_by_ip_reverse_records_item : sig
   type t = {
-    first_seen : string option;
+    first_seen : Ptime.date option;
         (** First seen date of the DNS record during the time period.
 
 Example: [2021-04-01]. *)
     hostname : string option;
         (** Hostname that the IP was observed resolving to. *)
-    last_seen : string option;
+    last_seen : Ptime.date option;
         (** Last seen date of the DNS record during the time period.
 
 Example: [2021-04-30]. *)
@@ -27,7 +27,11 @@ Example: [2021-04-30]. *)
   (** JSON codec. *)
 
   val make :
-    ?first_seen:string -> ?hostname:string -> ?last_seen:string -> unit -> t
+    ?first_seen:Ptime.date ->
+    ?hostname:string ->
+    ?last_seen:Ptime.date ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -66,11 +70,11 @@ end
 (** Type of the [start_end_params] parameter of {!val-list}. *)
 module Start_end_params : sig
   type t = {
-    end_ : string option;
+    end_ : Ptime.date option;
         (** Defaults to the current date.
 
 Example: [2021-04-30]. *)
-    start : string option;
+    start : Ptime.date option;
         (** Defaults to 30 days before the end parameter value.
 
 Example: [2021-04-01]. *)
@@ -79,7 +83,7 @@ Example: [2021-04-01]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?end_:string -> ?start:string -> unit -> t
+  val make : ?end_:Ptime.date -> ?start:Ptime.date -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

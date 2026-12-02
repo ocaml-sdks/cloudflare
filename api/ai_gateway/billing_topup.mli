@@ -373,7 +373,7 @@ module Get_topup_eligibility_v2_result : sig
         (** Response contract version. Always [2].
 
 Example: [2]. *)
-    evaluated_at : string;
+    evaluated_at : Ptime.t option;
         (** When eligibility was evaluated, as an ISO 8601 timestamp.
 
 Example: [2026-11-18T12:00:00Z]. *)
@@ -398,7 +398,7 @@ Example: [ready]. *)
   val make :
     auto_topup:Get_topup_eligibility_v2_result_auto_topup.t ->
     contract_version:float ->
-    evaluated_at:string ->
+    ?evaluated_at:Ptime.t ->
     manual_topup:Get_topup_eligibility_v2_result_manual_topup.t ->
     payment_methods:Get_topup_eligibility_v2_result_payment_methods_item.t list ->
     reason:Get_topup_eligibility_v2_result_reason.t ->

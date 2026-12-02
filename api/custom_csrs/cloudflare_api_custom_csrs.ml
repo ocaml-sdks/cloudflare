@@ -25,7 +25,7 @@ module Custom_csr_2 = struct
     account_tag : string option;
     common_name : string option;
     country : string option;
-    created_at : string;
+    created_at : Ptime.t option;
     csr : string option;
     description : string option;
     id : string;
@@ -82,7 +82,8 @@ module Custom_csr_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.country)
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "csr" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -115,9 +116,9 @@ module Custom_csr_2 = struct
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?account_tag ?common_name ?country ?(created_at = "") ?csr
-      ?description ?(id = "") ~key_type ?locality ?name ?organization
-      ?organizational_unit ?sans ?state () =
+  let make ?account_tag ?common_name ?country ?created_at ?csr ?description
+      ?(id = "") ~key_type ?locality ?name ?organization ?organizational_unit
+      ?sans ?state () =
     {
       account_tag;
       common_name;

@@ -4,11 +4,11 @@
 
 module Live_input_object_without_url = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     delete_recording_after_days : float option;
     enabled : bool option;
     meta : Jsont.json option;
-    modified : string option;
+    modified : Ptime.t option;
     uid : string option;
   }
 
@@ -16,7 +16,8 @@ module Live_input_object_without_url = struct
     Jsont.Object.map ~kind:"Live_input_object_without_url"
       (fun created delete_recording_after_days enabled meta modified uid ->
         { created; delete_recording_after_days; enabled; meta; modified; uid })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "deleteRecordingAfterDays" (Jsont.option Jsont.number)
@@ -28,7 +29,8 @@ module Live_input_object_without_url = struct
     |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "uid" (Jsont.option Jsont.string)
@@ -362,12 +364,12 @@ end
 
 module Live_input = struct
   type t = {
-    created : string option;
+    created : Ptime.t option;
     delete_recording_after_days : float option;
     enabled : bool option;
-    keys_rotated_at : string option;
+    keys_rotated_at : Ptime.t option;
     meta : Jsont.json option;
-    modified : string option;
+    modified : Ptime.t option;
     playback : Live_input_playback.t option;
     prefer_low_latency : bool option;
     recording : Live_input_recording_settings.t option;
@@ -421,7 +423,8 @@ module Live_input = struct
           web_rtc;
           web_rtc_playback;
         })
-    |> Jsont.Object.mem "created" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "deleteRecordingAfterDays" (Jsont.option Jsont.number)
@@ -430,13 +433,15 @@ module Live_input = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "keysRotatedAt" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "keysRotatedAt"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keys_rotated_at)
     |> Jsont.Object.mem "meta" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.meta)
-    |> Jsont.Object.mem "modified" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "modified"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "playback" (Jsont.option Live_input_playback.jsont)

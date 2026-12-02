@@ -4,16 +4,16 @@
 
 module List_item = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     default_branch : string;
     description : string option;
     id : string;
-    last_push_at : string option;
+    last_push_at : Ptime.t option;
     name : string;
     read_only : bool;
     remote : string;
     source : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -43,7 +43,8 @@ module List_item = struct
           updated_at;
         })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "default_branch"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -52,8 +53,10 @@ module List_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_push_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_push_at)
+    |> Jsont.Object.mem "last_push_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_push_at)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "read_only"
@@ -64,12 +67,13 @@ module List_item = struct
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~default_branch ?description ~id ?last_push_at ~name
-      ~read_only ~remote ?source ~updated_at () =
+  let make ?created_at ~default_branch ?description ~id ?last_push_at ~name
+      ~read_only ~remote ?source ?updated_at () =
     {
       created_at;
       default_branch;
@@ -179,16 +183,16 @@ end
 
 module Get_result = struct
   type t = {
-    created_at : string;
+    created_at : Ptime.t option;
     default_branch : string;
     description : string option;
     id : string;
-    last_push_at : string option;
+    last_push_at : Ptime.t option;
     name : string;
     read_only : bool;
     remote : string;
     source : string option;
-    updated_at : string;
+    updated_at : Ptime.t option;
   }
 
   let jsont =
@@ -218,7 +222,8 @@ module Get_result = struct
           updated_at;
         })
     |> Jsont.Object.mem "created_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "default_branch"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -227,8 +232,10 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_push_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_push_at)
+    |> Jsont.Object.mem "last_push_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_push_at)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "read_only"
@@ -239,12 +246,13 @@ module Get_result = struct
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "updated_at"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~created_at ~default_branch ?description ~id ?last_push_at ~name
-      ~read_only ~remote ?source ~updated_at () =
+  let make ?created_at ~default_branch ?description ~id ?last_push_at ~name
+      ~read_only ~remote ?source ?updated_at () =
     {
       created_at;
       default_branch;

@@ -69,8 +69,8 @@ module Subnet = struct
   type t = {
     capacity : Subnet_capacity.t option;
     comment : string option;
-    created_at : string option;
-    deleted_at : string option;
+    created_at : Ptime.t option;
+    deleted_at : Ptime.t option;
     id : string option;
     is_default_network : bool option;
     name : string option;
@@ -108,10 +108,12 @@ module Subnet = struct
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "deleted_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleted_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -175,8 +177,8 @@ module Delete_result = struct
   type t = {
     capacity : Subnet_capacity.t option;
     comment : string option;
-    created_at : string option;
-    deleted_at : string option;
+    created_at : Ptime.t option;
+    deleted_at : Ptime.t option;
     id : string option;
     is_default_network : bool option;
     name : string option;
@@ -214,10 +216,12 @@ module Delete_result = struct
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "deleted_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "deleted_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deleted_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)

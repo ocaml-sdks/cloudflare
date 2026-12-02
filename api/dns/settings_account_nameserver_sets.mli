@@ -29,7 +29,7 @@ end
 (** An alternative of {!Nameserver_set_response.t}. *)
 module Nameserver_set_standard_response : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
         (** When the nameserver set was created.
 
 Example: [2026-09-01T12:00:00Z]. *)
@@ -56,7 +56,7 @@ Example: [false]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
     ip_set:int64 ->
     name:string ->
@@ -117,7 +117,7 @@ end
 (** An alternative of {!Nameserver_set_response.t}. *)
 module Nameserver_set_advanced_response : sig
   type t = {
-    created_on : string;
+    created_on : Ptime.t option;
         (** When the nameserver set was created.
 
 Example: [2026-09-01T12:00:00Z]. *)
@@ -144,7 +144,7 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
     ip_set:int64 ->
     name:string ->

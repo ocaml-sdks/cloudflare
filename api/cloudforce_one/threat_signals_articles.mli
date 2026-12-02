@@ -859,10 +859,10 @@ val list :
   ?tag_category:string ->
   ?include_total:bool ->
   ?search:string ->
-  ?published_after:string ->
-  ?published_before:string ->
-  ?fetched_after:string ->
-  ?fetched_before:string ->
+  ?published_after:Ptime.t ->
+  ?published_before:Ptime.t ->
+  ?fetched_after:Ptime.t ->
+  ?fetched_before:Ptime.t ->
   ?feed_category:string ->
   ?feed_category_id:List_feed_category_id_item.t list ->
   ?source_type:List_source_type.t ->
@@ -942,8 +942,8 @@ Marks up to 50 Threat Signals articles as read or unread.
 
 val aggregate_relevance :
   account_id:string ->
-  ?published_after:string ->
-  ?published_before:string ->
+  ?published_after:Ptime.t ->
+  ?published_before:Ptime.t ->
   ?read:bool ->
   unit ->
   Aggregate_relevance_result.t Cloudflare_runtime.op
@@ -963,8 +963,8 @@ Beta. Counts the account's Threat Signals articles in each relevance band, for e
 
 val aggregate_severity :
   account_id:string ->
-  ?published_after:string ->
-  ?published_before:string ->
+  ?published_after:Ptime.t ->
+  ?published_before:Ptime.t ->
   ?read:bool ->
   ?pir_id:string ->
   ?min_relevance:Aggregate_severity_min_relevance.t ->

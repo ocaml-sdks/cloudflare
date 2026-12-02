@@ -3,7 +3,7 @@
 [@@@warning "-30"]
 
 module Get_result = struct
-  type t = { schemas : Jsont.json list; timestamp : string }
+  type t = { schemas : Jsont.json list; timestamp : Ptime.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_result" (fun schemas timestamp ->
@@ -12,11 +12,13 @@ module Get_result = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.json))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.schemas)
-    |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.timestamp)
+    |> Jsont.Object.mem "timestamp"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~schemas ~timestamp () = { schemas; timestamp }
+  let make ~schemas ?timestamp () = { schemas; timestamp }
 end
 
 let get ~zone_id () =

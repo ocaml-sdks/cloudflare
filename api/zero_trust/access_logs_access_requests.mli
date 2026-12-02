@@ -28,7 +28,7 @@ Example: [df7e2w5f-02b7-4d9d-af26-8d1988fca630]. *)
         (** The IdP used to authenticate.
 
 Example: [saml]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     ip_address : string option;
         (** The IP address of the authenticating user.
 
@@ -52,7 +52,7 @@ Example: [user@example.com]. *)
     ?app_domain:string ->
     ?app_uid:string ->
     ?connection:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?ip_address:string ->
     ?ray_id:string ->
     ?user_email:string ->
@@ -121,8 +121,8 @@ val list :
   account_id:string ->
   ?limit:int ->
   ?direction:List_direction.t ->
-  ?since:string ->
-  ?until:string ->
+  ?since:Ptime.t ->
+  ?until:Ptime.t ->
   ?page:int ->
   ?per_page:int ->
   ?email:string ->

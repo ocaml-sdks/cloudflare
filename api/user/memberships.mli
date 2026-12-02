@@ -187,7 +187,7 @@ end
 (** Type of the [account] member of {!Membership.t}. *)
 module Schemas_account : sig
   type t = {
-    created_on : string option;
+    created_on : Ptime.t option;
         (** Timestamp for the creation of the account
 
 Example: [2014-03-01T12:21:02Z]. *)
@@ -211,7 +211,7 @@ Example: [Demo Account]. *)
   (** JSON codec. *)
 
   val make :
-    ?created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
     ?legacy_flags:Schemas_account_legacy_flags.t ->
     ?managed_by:Schemas_account_managed_by.t ->
@@ -400,7 +400,7 @@ module Permission_group_meta : sig
         (** Additional information about the permission group. *)
     editable : string option;
         (** Indicates whether the permission group can be edited. *)
-    eol_at : string option;
+    eol_at : Ptime.t option;
         (** The planned end-of-life date and time, when provided. *)
     label : string option;  (** A label identifying the permission group. *)
     scopes : string option;
@@ -417,7 +417,7 @@ module Permission_group_meta : sig
     ?deprecated:string ->
     ?description:string ->
     ?editable:string ->
-    ?eol_at:string ->
+    ?eol_at:Ptime.t ->
     ?label:string ->
     ?scopes:string ->
     ?visibility:string ->

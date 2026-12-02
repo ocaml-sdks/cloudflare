@@ -183,9 +183,9 @@ end
 
 module Get_result_passkeys_item = struct
   type t = {
-    created_at : string option;
+    created_at : Ptime.t option;
     id : string option;
-    last_used_at : string option;
+    last_used_at : Ptime.t option;
     name : string option;
   }
 
@@ -193,13 +193,15 @@ module Get_result_passkeys_item = struct
     Jsont.Object.map ~kind:"Get_result_passkeys_item"
       (fun created_at id last_used_at name ->
         { created_at; id; last_used_at; name })
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "last_used_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "last_used_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_used_at)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)

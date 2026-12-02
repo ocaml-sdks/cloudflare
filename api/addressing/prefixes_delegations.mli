@@ -15,7 +15,7 @@ module Ipam_delegations : sig
         (** IP Prefix in Classless Inter-Domain Routing format.
 
 Example: [192.0.2.0/24]. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     delegated_account_id : string option;
         (** Account identifier for the account to which prefix is being delegated.
 
@@ -24,7 +24,7 @@ Example: [b1946ac92492d2347c6235b4d2611184]. *)
         (** Identifier of a Delegation.
 
 Example: [d933b1530bc56c9953cf8ce166da8004]. *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     parent_prefix_id : string option;
         (** Identifier of an IP Prefix.
 
@@ -36,10 +36,10 @@ Example: [2af39739cc4e3b5910c918468bb89828]. *)
 
   val make :
     ?cidr:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?delegated_account_id:string ->
     ?id:string ->
-    ?modified_at:string ->
+    ?modified_at:Ptime.t ->
     ?parent_prefix_id:string ->
     unit ->
     t

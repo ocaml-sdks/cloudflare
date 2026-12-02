@@ -215,7 +215,7 @@ module Finding_type = struct
     asset_class : string option;
     asset_vendor : Finding_type_asset_vendor.t option;
     category : Finding_type_category.t;
-    created_at : string option;
+    created_at : Ptime.t option;
     description : string option;
     expression : string option;
     id : string;
@@ -225,7 +225,7 @@ module Finding_type = struct
     origin : Finding_type_origin.t option;
     quarantined : bool option;
     severity : Finding_type_severity.t;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     vendor : string;
     version : int option;
     remediation : Finding_remediation.t option;
@@ -285,7 +285,8 @@ module Finding_type = struct
          ~enc:(fun (r : t) -> r.asset_vendor)
     |> Jsont.Object.mem "category" Finding_type_category.jsont
          ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -313,7 +314,8 @@ module Finding_type = struct
          ~enc:(fun (r : t) -> r.quarantined)
     |> Jsont.Object.mem "severity" Finding_type_severity.jsont
          ~enc:(fun (r : t) -> r.severity)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "vendor" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -527,17 +529,17 @@ end
 
 module Integration_summary = struct
   type t = {
-    created : string;
+    created : Ptime.t option;
     credential_health_status : Credential_health_status_enum.t option;
-    credentials_expiry : string option;
+    credentials_expiry : Ptime.t option;
     id : string option;
     is_paused : bool option;
-    last_hydrated : string;
+    last_hydrated : Ptime.t option;
     name : string;
     permissions : string list;
     policy : Integration_policy.t;
     status : string;
-    updated : string;
+    updated : Ptime.t option;
     upgradable : bool;
     upgrade_dismissed : bool option;
     vendor : Vendor.t;
@@ -580,13 +582,16 @@ module Integration_summary = struct
           vendor;
           zt_enrollments;
         })
-    |> Jsont.Object.mem "created" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "created"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "credential_health_status"
          (Jsont.option Credential_health_status_enum.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.credential_health_status)
-    |> Jsont.Object.mem "credentials_expiry" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "credentials_expiry"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.credentials_expiry)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -596,7 +601,8 @@ module Integration_summary = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_paused)
     |> Jsont.Object.mem "last_hydrated"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_hydrated)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -608,8 +614,10 @@ module Integration_summary = struct
         r.policy)
     |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
+    |> Jsont.Object.mem "updated"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.mem "upgradable"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.upgradable)
@@ -623,10 +631,10 @@ module Integration_summary = struct
          ~enc:(fun (r : t) -> r.zt_enrollments)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(created = "") ?credential_health_status ?credentials_expiry ?id
-      ?is_paused ?(last_hydrated = "") ~name ?(permissions = []) ~policy
-      ?(status = "") ?(updated = "") ?(upgradable = false) ?upgrade_dismissed
-      ~vendor ?(zt_enrollments = []) () =
+  let make ?created ?credential_health_status ?credentials_expiry ?id ?is_paused
+      ?last_hydrated ~name ?(permissions = []) ~policy ?(status = "") ?updated
+      ?(upgradable = false) ?upgrade_dismissed ~vendor ?(zt_enrollments = []) ()
+      =
     {
       created;
       credential_health_status;
@@ -692,7 +700,7 @@ module Finding = struct
     ignored : bool;
     instance_count : int;
     integration : Integration_summary.t;
-    latest_affliction_date : string;
+    latest_affliction_date : Ptime.t option;
     severity_override : Finding_severity_override.t option;
   }
 
@@ -737,7 +745,8 @@ module Finding = struct
     |> Jsont.Object.mem "integration" Integration_summary.jsont
          ~enc:(fun (r : t) -> r.integration)
     |> Jsont.Object.mem "latest_affliction_date"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.latest_affliction_date)
     |> Jsont.Object.mem "severity_override"
          (Jsont.option Finding_severity_override.jsont)
@@ -747,7 +756,7 @@ module Finding = struct
 
   let make ?(active_count = 0) ?(archived_count = 0) ~finding ?(id = "")
       ?(ignored = false) ?(instance_count = 0) ~integration
-      ?(latest_affliction_date = "") ?severity_override () =
+      ?latest_affliction_date ?severity_override () =
     {
       active_count;
       archived_count;
@@ -1027,8 +1036,8 @@ module Finding_export_filter_request = struct
   type t = {
     ignored : bool option;
     integration_id : string list option;
-    max_affliction_date : string option;
-    min_affliction_date : string option;
+    max_affliction_date : Ptime.t option;
+    min_affliction_date : Ptime.t option;
     orders : Finding_export_order_filter_request.t list option;
     product : Finding_export_filter_request_product.t option;
     search : string option;
@@ -1067,10 +1076,12 @@ module Finding_export_filter_request = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.integration_id)
-    |> Jsont.Object.mem "max_affliction_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "max_affliction_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_affliction_date)
-    |> Jsont.Object.mem "min_affliction_date" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "min_affliction_date"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_affliction_date)
     |> Jsont.Object.mem "orders"
@@ -1265,10 +1276,10 @@ let list ~account_id ?cursor ?direction ?ignored ?integration_id
            Cloudflare_runtime.Query.opt "ignored" Stdlib.string_of_bool ignored;
            Cloudflare_runtime.Query.opt "integration_id" Stdlib.Fun.id
              integration_id;
-           Cloudflare_runtime.Query.opt "max_affliction_date" Stdlib.Fun.id
-             max_affliction_date;
-           Cloudflare_runtime.Query.opt "min_affliction_date" Stdlib.Fun.id
-             min_affliction_date;
+           Cloudflare_runtime.Query.opt "max_affliction_date"
+             Openapi_runtime.date_time_to_string max_affliction_date;
+           Cloudflare_runtime.Query.opt "min_affliction_date"
+             Openapi_runtime.date_time_to_string min_affliction_date;
            Cloudflare_runtime.Query.opt "observation" List_observation.to_string
              observation;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;

@@ -31,7 +31,7 @@ end
 module Impersonation_registry : sig
   type t = {
     comments : string option;  (** Optional note describing the entry. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     directory_id : int option;
         (** Identifier of the directory the entry was synced from, when directory-synced. *)
     directory_node_id : int option;
@@ -52,13 +52,13 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Whether [email] is a regular expression instead of a literal address.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** Display name of the protected identity.
 
@@ -71,15 +71,15 @@ Example: [John Doe]. *)
 
   val make :
     ?comments:string ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?directory_id:int ->
     ?directory_node_id:int ->
     ?email:string ->
     ?external_directory_node_id:string ->
     ?id:string ->
     ?is_email_regex:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?name:string ->
     ?provenance:Provenance.t ->
     unit ->
@@ -129,7 +129,7 @@ module Create_impersonation_registry : sig
         (** Optional note describing the entry.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     directory_id : int option option;
         (** Identifier of the directory the entry was synced from, when directory-synced.
 
@@ -156,13 +156,13 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Whether [email] is a regular expression instead of a literal address.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** Display name of the protected identity.
 
@@ -178,15 +178,15 @@ Example: [John Doe]. *)
 
   val make :
     ?comments:string option ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?directory_id:int option ->
     ?directory_node_id:int option ->
     ?email:string ->
     ?external_directory_node_id:string option ->
     ?id:string ->
     ?is_email_regex:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?name:string ->
     ?provenance:Provenance.t option ->
     unit ->
@@ -201,7 +201,7 @@ module Update_impersonation_registry : sig
         (** Optional note describing the entry.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    created_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     directory_id : int option option;
         (** Identifier of the directory the entry was synced from, when directory-synced.
 
@@ -228,13 +228,13 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Whether [email] is a regular expression instead of a literal address.
 
 Example: [false]. *)
-    last_modified : string option;
+    last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
 Example: [2014-01-01T05:20:00.12345Z].
 
 {b Deprecated.} *)
-    modified_at : string option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
+    modified_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** Display name of the protected identity.
 
@@ -250,15 +250,15 @@ Example: [John Doe]. *)
 
   val make :
     ?comments:string option ->
-    ?created_at:string ->
+    ?created_at:Ptime.t ->
     ?directory_id:int option ->
     ?directory_node_id:int option ->
     ?email:string ->
     ?external_directory_node_id:string option ->
     ?id:string ->
     ?is_email_regex:bool ->
-    ?last_modified:string ->
-    ?modified_at:string ->
+    ?last_modified:Ptime.t ->
+    ?modified_at:Ptime.t ->
     ?name:string ->
     ?provenance:Provenance.t option ->
     unit ->

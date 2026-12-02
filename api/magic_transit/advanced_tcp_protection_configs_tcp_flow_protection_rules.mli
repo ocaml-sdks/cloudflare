@@ -13,12 +13,12 @@ module Tcp_flow_protection_rule : sig
   type t = {
     burst_sensitivity : string;
         (** The burst sensitivity. Must be one of 'low', 'medium', 'high'. *)
-    created_on : string;
+    created_on : Ptime.t option;
         (** The creation timestamp of the TCP Flow Protection rule. *)
     id : string;  (** The unique ID of the TCP Flow Protection rule. *)
     mode : string;
         (** The mode for TCP Flow Protection. Must be one of 'enabled', 'disabled', 'monitoring'. *)
-    modified_on : string;
+    modified_on : Ptime.t option;
         (** The last modification timestamp of the TCP Flow Protection rule. *)
     name : string;
         (** The name of the TCP Flow Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. *)
@@ -33,10 +33,10 @@ module Tcp_flow_protection_rule : sig
 
   val make :
     burst_sensitivity:string ->
-    created_on:string ->
+    ?created_on:Ptime.t ->
     id:string ->
     mode:string ->
-    modified_on:string ->
+    ?modified_on:Ptime.t ->
     name:string ->
     rate_sensitivity:string ->
     scope:string ->

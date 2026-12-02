@@ -5,7 +5,7 @@
 module Trace_line = struct
   type t = {
     lineno : int option;
-    logged_at : string option;
+    logged_at : Ptime.t option;
     message : string option;
     ts : string option;
   }
@@ -16,7 +16,8 @@ module Trace_line = struct
     |> Jsont.Object.mem "lineno" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.lineno)
-    |> Jsont.Object.mem "logged_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "logged_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logged_at)
     |> Jsont.Object.mem "message" (Jsont.option Jsont.string)

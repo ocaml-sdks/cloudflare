@@ -118,14 +118,14 @@ end
 module Edit_result : sig
   type t = {
     status : Edit_result_status.t;
-    timestamp : string;
+    timestamp : Ptime.t option;
         (** Accepts ISO 8601 with no timezone offsets and in UTC. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : status:Edit_result_status.t -> timestamp:string -> unit -> t
+  val make : status:Edit_result_status.t -> ?timestamp:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

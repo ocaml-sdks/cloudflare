@@ -294,7 +294,7 @@ module Get_result = struct
     allow_authenticate_via_warp : bool option;
     auth_domain : string option;
     auto_redirect_to_identity : bool option;
-    created_at : string option;
+    created_at : Ptime.t option;
     custom_pages : Custom_pages.t option;
     deny_unmatched_requests : bool option;
     deny_unmatched_requests_exempted_zone_names : string list option;
@@ -309,7 +309,7 @@ module Get_result = struct
     session_duration : string option;
     strict_service_token_auth : bool option;
     ui_read_only_toggle_reason : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     user_seat_expiration_inactive_time : string option;
     warp_auth_non_browser_401 : bool option;
     warp_auth_session_duration : string option;
@@ -377,7 +377,8 @@ module Get_result = struct
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "custom_pages" (Jsont.option Custom_pages.jsont)
@@ -426,7 +427,8 @@ module Get_result = struct
     |> Jsont.Object.mem "ui_read_only_toggle_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ui_read_only_toggle_reason)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "user_seat_expiration_inactive_time"
@@ -665,7 +667,7 @@ module Organizations = struct
     allow_authenticate_via_warp : bool option;
     auth_domain : string option;
     auto_redirect_to_identity : bool option;
-    created_at : string option;
+    created_at : Ptime.t option;
     custom_pages : Custom_pages.t option;
     deny_unmatched_requests : bool option;
     deny_unmatched_requests_exempted_zone_names : string list option;
@@ -680,7 +682,7 @@ module Organizations = struct
     session_duration : string option;
     strict_service_token_auth : bool option;
     ui_read_only_toggle_reason : string option;
-    updated_at : string option;
+    updated_at : Ptime.t option;
     user_seat_expiration_inactive_time : string option;
     warp_auth_non_browser_401 : bool option;
     warp_auth_session_duration : string option;
@@ -745,7 +747,8 @@ module Organizations = struct
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "custom_pages" (Jsont.option Custom_pages.jsont)
@@ -794,7 +797,8 @@ module Organizations = struct
     |> Jsont.Object.mem "ui_read_only_toggle_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ui_read_only_toggle_reason)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "user_seat_expiration_inactive_time"
