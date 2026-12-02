@@ -119,4 +119,8 @@ module Api = struct
 
   (* Cloudflare documents no pacing beyond its rate limits. *)
   let pacing = Pacing.none
+
+  (* Credentials go in headers; the default list keeps presigned URLs'
+     signatures (R2) out of the logs, should they go through a runner. *)
+  let log_redact = Log.default_redact
 end

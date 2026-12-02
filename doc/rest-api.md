@@ -191,7 +191,8 @@ let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
 - **Logging:** pass `~log` to a runner function or a client to receive
   every request, response (status, duration, and rate-limit headers and
   request ids), redirect, retry and failure, as `Cloudflare_runtime.Log.event`s
-  (request headers, and so credentials, are never included). `Cloudflare_runtime.Log.to_stderr` prints them.
+  (request headers, and so credentials, are never included; secrets in
+  query parameters are replaced, `Api.log_redact`). `Cloudflare_runtime.Log.to_stderr` prints them.
   - Without `~log`, `CLOUDFLARE_LOG=debug` prints every event on stderr,
     and `CLOUDFLARE_LOG=info` only retries and failures.
 

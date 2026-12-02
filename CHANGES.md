@@ -128,6 +128,10 @@ First release.
   its own pacing (`Client.of_config` and `Client.config` unchanged);
   `Status` errors have `code`, `param` and `details`.
 
+- From openapi-gen: `Api.log_redact` (`Log.default_redact`: secrets in
+  query parameters are replaced in log events); a response body cut short
+  is a transport error with the cohttp and Eio runners too.
+
 ### Services
 
 - `cloudflare-services`: KV, R2, D1, Queues and Workers AI, each with one
