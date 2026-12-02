@@ -54,4 +54,6 @@ let t : Profile.t =
         | _ -> "other");
     (* Each group has its own copy of the schemas it uses. *)
     external_schema = (fun _ -> None);
+    (* date-time and date as Ptime values (Openapi_runtime.date_time...). *)
+    formats = Profile.date_formats;
   }

@@ -82,21 +82,24 @@ let () =
   print_endline ("  " ^ Result.get_ok (Jsont_bytesrw.encode_string Dns_record_post.jsont r))
 
 let () =
-  print_endline "== lenient decoding: required string null, required bool absent";
+  print_endline "== lenient decoding: required string null, required bool absent, empty date-time";
   let s =
     {|{"success":true,"errors":[],"messages":[],"result":{"id":"i","name":null,"type":"A",
        "content":"192.0.2.1","proxiable":false,"ttl":1,"settings":{},"meta":{},"comment":null,
-       "tags":[],"created_on":"t","modified_on":"t"}}|}
+       "tags":[],"created_on":"2014-01-01T05:20:00.12345Z","modified_on":""}}|}
   in
   match decode (get ~zone_id:"z" ~dns_record_id:"i" ()) s with
-  | Ok r -> Printf.printf "  name=%S proxied=%b comment=%s\n" r.name r.proxied
-      (match r.comment with None -> "None" | Some c -> c)
+  | Ok r ->
+      Printf.printf "  name=%S proxied=%b comment=%s created_on=%s modified_on=%s\n" r.name r.proxied
+        (match r.comment with None -> "None" | Some c -> c)
+        (match r.created_on with Some t -> Cloudflare_runtime.date_time_to_string t | None -> "None")
+        (match r.modified_on with Some t -> Cloudflare_runtime.date_time_to_string t | None -> "None")
   | Error e -> print_endline ("  ERROR: " ^ e)
 
 let () =
   print_endline "== unknown record type: decode, then encode back";
   let s =
-    {|{"id":"i","name":"new.example.com","type":"NEWTYPE","content":"something","proxiable":false,"proxied":false,"ttl":1,"settings":{},"meta":{},"comment":null,"tags":[],"created_on":"t","modified_on":"t"}|}
+    {|{"id":"i","name":"new.example.com","type":"NEWTYPE","content":"something","proxiable":false,"proxied":false,"ttl":1,"settings":{},"meta":{},"comment":null,"tags":[],"created_on":"2014-01-01T05:20:00.12345+01:00","modified_on":"2014-01-01T05:20:00Z"}|}
   in
   match Jsont_bytesrw.decode_string Dns_record_response.jsont s with
   | Ok r -> print_endline ("  " ^ Result.get_ok (Jsont_bytesrw.encode_string Dns_record_response.jsont r))

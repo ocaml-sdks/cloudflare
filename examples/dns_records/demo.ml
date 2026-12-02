@@ -17,7 +17,12 @@ let describe (r : Dns.Dns_record_response.t) =
     | TXT x -> ("TXT", x.content)
     | _ -> ("other", None)
   in
-  Printf.sprintf "%-6s %-24s %s" kind r.name (Option.value ~default:"" content)
+  Printf.sprintf "%-6s %-24s %-24s %s" kind r.name
+    (Option.value ~default:"" content)
+    (* A date-time, a Ptime.t *)
+    (match r.modified_on with
+    | Some t -> "modified " ^ R.date_time_to_string t
+    | None -> "")
 
 (* Look a zone up by name, then list its records, [per_page] at a time.
    Errors are Lwt failures (exception Cloudflare_lwt.Error). *)

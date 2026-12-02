@@ -16,7 +16,7 @@
   Text
 == encode an unknown-type record (Other)
   {"type":"","name":"x.example.com","content":"z"}
-== lenient decoding: required string null, required bool absent
-  name="" proxied=false comment=None
+== lenient decoding: required string null, required bool absent, empty date-time
+  name="" proxied=false comment=None created_on=2014-01-01T05:20:00.12345Z modified_on=None
 == unknown record type: decode, then encode back
-  {"type":"NEWTYPE","created_on":"t","id":"i","meta":{},"modified_on":"t","proxiable":false,"comment":null,"name":"new.example.com","proxied":false,"tags":[],"ttl":1,"content":"something","settings":{}}
+  {"type":"NEWTYPE","created_on":"2014-01-01T04:20:00.12345Z","id":"i","meta":{},"modified_on":"2014-01-01T05:20:00Z","proxiable":false,"comment":null,"name":"new.example.com","proxied":false,"tags":[],"ttl":1,"content":"something","settings":{}}
