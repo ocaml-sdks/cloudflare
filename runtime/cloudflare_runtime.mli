@@ -53,7 +53,7 @@ end
 (** {1 Transports} *)
 
 val to_http : ?base_url:string -> ?user_agent:string -> auth:auth -> 'a op -> http_request
-(** The HTTP request for an operation. [base_url] defaults to {!base_url}.
+(** The HTTP request for an operation. [base_url] defaults to {!val-base_url}.
     The [User-Agent] is {!default_user_agent}, after [user_agent] if given
     (an application's name and version), unless the operation sets one. *)
 
