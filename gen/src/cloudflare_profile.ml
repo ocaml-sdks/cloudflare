@@ -52,4 +52,6 @@ let t : Profile.t =
         | _ :: "zones" :: _ -> "zone"
         | _ :: "user" :: _ -> "user"
         | _ -> "other");
+    (* Each group has its own copy of the schemas it uses. *)
+    external_schema = (fun _ -> None);
   }
