@@ -64,11 +64,16 @@ Decided 2026-12-02 (Jérôme): `date-time` is `Ptime.t` and `date` is
 - [ ] Port the gcloud branch's `formats` hook (`formats : typ:string ->
   format:string -> scalar option`, `scalar = { ocaml; codec; to_text;
   zero }`, `Prim (Scalar _)`), same names and meaning.
-- [ ] Codecs in openapi-runtime (a `ptime` dependency): RFC 3339 with
-  fractional seconds up to nanoseconds, `date`, and their text forms for
-  query, path and header parameters; take gcloud's self-contained module if
-  it exists. Leniency: `""` is absent for optional fields; a malformed
-  required value fails decoding.
+- [ ] Codecs in openapi-runtime (a `ptime` dependency; gcloud will use
+  ours, it has none): decode RFC 3339 with any UTC offset and 0 to 9
+  fractional digits, precision kept; encode in UTC with `Z` and only the
+  fractional digits needed (at most 9); `date` likewise; text forms (the
+  scalar's `to_text`) for query, path and header parameters, the same
+  format as the JSON string; `zero = None` (timestamp members stay
+  options); named values gcloud can refer to (e.g. `Openapi_runtime.date_time`
+  and its text conversion; it maps Google's `google-datetime` to them).
+  Leniency: `""` is absent for optional fields; a malformed required value
+  fails decoding.
 - [ ] Cloudflare: check that its timestamps parse (the spec's examples, the
   live checks), regenerate `api/`, update the examples and docs; CHANGES.
 - [ ] Round-trip tests compare instants, not text (`…23.5Z` re-encodes as
