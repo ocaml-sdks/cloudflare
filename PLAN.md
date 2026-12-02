@@ -41,6 +41,70 @@ runtime and the runners). Updated 2026-12-02.
   computes) fails to decode on that status. Type the response per status,
   or fall back to `Jsont.json`.
 
+### Rate limits and HTTP behaviour
+
+From GitHub's REST best practices and rate-limit pages (2026-03-10), checked
+against the runtime (2026-12-02):
+
+- [ ] **Rate-limited 403s are not recognised.** GitHub answers 403 (or
+  429) with `x-ratelimit-remaining: 0` (primary limit) or a message saying
+  a secondary limit was hit; 403 is never retried today. Retry decisions
+  only see the status (`Retry.t.retryable : int -> bool`): they need the
+  headers and the body too (as the gcloud branch's `body_delay`). Per API.
+- [ ] **`x-ratelimit-reset` is ignored**: with `remaining: 0`, wait until
+  the reset (epoch seconds), or fail at once with the reset time when it is
+  further than `max_retry_after`.
+- [ ] **Backoff far too short for secondary limits**: without `retry-after`,
+  GitHub says wait at least a minute, then back off exponentially; ours is
+  0.5 s doubling up to 8 s, 2 retries. Retrying sooner risks a ban.
+- [ ] **Non-idempotent requests are retried** (POST, PATCH after a 5xx or
+  a transport error): creating an issue twice on GitHub. Retry only
+  idempotent methods by default, or send an idempotency key where the API
+  takes one (Stripe's `Idempotency-Key`, which its SDKs set on every POST).
+- [ ] **409 is retried** (as in Cloudflare's SDKs); for GitHub (and Google)
+  it is a conflict (a merge, an empty repository). Per API.
+- [ ] **No pacing**: GitHub wants serial requests (at most 100 concurrent
+  across REST and GraphQL, 900 points per minute for REST, 2,000 for
+  GraphQL, 80 content-creating requests per minute) and at least 1 s
+  between mutations. A per-client queue in the runners (they have `sleep`):
+  a concurrency cap and a minimum interval between mutations, per API
+  (`API`), before the transport's per-host policies exist.
+- [ ] **Errors lose the headers**: a rate-limit error should carry them
+  (`x-ratelimit-*`, `retry-after`, `x-github-request-id`), and successful
+  responses should be able to report them (a log event or a hook), since
+  GitHub says to pace on `x-ratelimit-remaining`.
+- [ ] **Redirects are not followed** (backends use `followlocation false`
+  and `redirect: "manual"`): GitHub says to follow 301, 302 and 307 for any
+  request (a renamed repository answers 301). Follow them, keeping
+  credentials on the same host only; the operations that only redirect
+  keep returning the raw response.
+- [ ] **Conditional requests**: a 304 does not count against GitHub's
+  primary limit. An opt-in cache in the client (ETag or Last-Modified per
+  URL, `If-None-Match`, the cached body on 304); 304 is an error today.
+- [ ] `x-poll-interval` (polling notifications or events): expose it.
+- [ ] Repeated 4xx and 5xx must not be ignored (GitHub may suspend an app):
+  nothing to do in the runtime beyond reporting them, but say so in the
+  docs. A private resource without access may be a 404, not a 403.
+
+### GraphQL (GitHub)
+
+Not OpenAPI: `POST https://api.github.com/graphql` with
+`{"query", "variables"}`, answering `{"data", "errors"}`, HTTP 200 even
+with errors (including a primary rate limit, with `x-ratelimit-remaining:
+0`); a secondary limit may be 200 or 403. Costs are points (a query's
+`rateLimit { cost remaining resetAt }`), connections need `first` or
+`last` (1 to 100, at most 500,000 nodes), and pages are cursors (`pageInfo
+{ hasNextPage endCursor }`, `after:`). Requests over 10 s are cut (502 or
+504) and cost extra points.
+
+- [ ] A small GraphQL client on the runtime: an op from a query, variables
+  and a jsont codec for `data` (`'a op`, so every runner and retry policy
+  applies); `errors` decoded (a partial result with errors, or an error);
+  rate limits recognised in a 200 (`RATE_LIMITED`, `remaining: 0`);
+  `fold_connection` for cursor pages.
+- [ ] Later, maybe: typed queries from GitHub's GraphQL schema (generated
+  codecs, or graphql_ppx).
+
 ### Runtime and runners
 
 - [ ] **HTTP transport** (notes: `ocaml_cloud_sdk_http_transport_architecture.md`):
