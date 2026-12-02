@@ -65,6 +65,7 @@ Record literals work too (constructors and fields are found from the expected ty
 {- [run], [fold_pages] and [all] take [?timeout], [?retry] (e.g. [Cloudflare_lwt.no_retry]) and [?on_retry].}
 {- All methods are retried, POST included, as in the official SDKs: a request that timed out on the client's side may still have been performed, so a retried D1 [INSERT] or queue send can happen twice. Pass [~idempotent:false] (or [~retry:Cloudflare_lwt.no_retry]) where that matters: a rate-limited request (429), which was not performed, is still retried.}
 {- No runner reuses connections: each request (each page of [all]) opens its own, TLS handshake included.}
+{- Redirects are followed (301, 302, 307, 308; 303 as a [GET]), up to 5, credentials kept only on the same origin, except for operations that only redirect (whose response is [Raw]); [~follow_redirects] says otherwise (see openapi-gen's [Openapi_runtime.Redirect]). Requests are not paced ([Api.pacing] is [Pacing.none]).}
 {- [Cloudflare_runtime.Retry.make] builds a policy: number of retries, delays, and the longest delay waited for; which statuses are retried is the API's ([Api.retry_rules]).}
 {- openapi-gen's [checks/robust] checks all this against a fault-injection server, with every runner (curl, cohttp, fetch in node, Eio, Async); [checks/robust_check] here checks Cloudflare's instances (envelope, [CLOUDFLARE_*] settings, services through a client), natively and in Workers.}}}
 {- {b Streaming large bodies:} [Cloudflare_lwt.download] streams a raw response body as a [string Lwt_stream.t], and [Cloudflare_lwt.upload] streams a request body from one (with or without a length). Neither holds the body in memory.
@@ -95,7 +96,7 @@ let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
 
 {ul
 {- Both take [?getenv]: in a Worker, [~getenv:(Cloudflare_worker.var env)] reads the Worker's variables and secrets.}}}
-{- {b Logging:} pass [~log] to a runner function or a client to receive every request, response (status, duration, and rate-limit headers and request ids), retry and failure, as [Cloudflare_runtime.Log.event]s (request headers, and so credentials, are never included). [Cloudflare_runtime.Log.to_stderr] prints them.
+{- {b Logging:} pass [~log] to a runner function or a client to receive every request, response (status, duration, and rate-limit headers and request ids), redirect, retry and failure, as [Cloudflare_runtime.Log.event]s (request headers, and so credentials, are never included). [Cloudflare_runtime.Log.to_stderr] prints them.
 
 {ul
 {- Without [~log], [CLOUDFLARE_LOG=debug] prints every event on stderr, and [CLOUDFLARE_LOG=info] only retries and failures.}}

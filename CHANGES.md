@@ -117,6 +117,11 @@ First release.
   `exchange`, `sleep` and `now`; `Log.Response` has the rate-limit
   headers.
 
+- From openapi-gen: redirects are followed (a new `Log.Redirect` event),
+  `?follow_redirects`; `Api.pacing` (none, unchanged); `Client.t` holds
+  its own pacing (`Client.of_config` and `Client.config` unchanged);
+  `Status` errors have `code`, `param` and `details`.
+
 ### Services
 
 - `cloudflare-services`: KV, R2, D1, Queues and Workers AI, each with one

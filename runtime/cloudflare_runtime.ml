@@ -116,4 +116,7 @@ module Api = struct
 
   (* As Cloudflare's official SDKs: 409 retried, and every method. *)
   let retry_rules = { Retry.default_rules with classify = Retry.classify ~conflict:true; retry_all_methods = true }
+
+  (* Cloudflare documents no pacing beyond its rate limits. *)
+  let pacing = Pacing.none
 end
