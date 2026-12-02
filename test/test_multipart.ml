@@ -20,13 +20,13 @@ let show body =
   String.concat "" (List.map (fun l -> "  | " ^ esc l ^ "\n") lines)
 
 let is_hex_boundary b =
-  String.length b = 49
-  && String.starts_with ~prefix:"ocaml-cloudflare-" b
+  String.length b = 46
+  && String.starts_with ~prefix:"ocaml-openapi-" b
   && String.for_all
        (fun c -> (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))
-       (String.sub b 17 32)
+       (String.sub b 14 32)
 
-let boundary_placeholder = "ocaml-cloudflare-00000000000000000000000000000000"
+let boundary_placeholder = "ocaml-openapi-00000000000000000000000000000000"
 
 let normalize_boundary ~ct body =
   let prefix = "multipart/form-data; boundary=" in

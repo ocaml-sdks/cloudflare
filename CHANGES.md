@@ -137,6 +137,12 @@ First release.
   query parameters are replaced in log events); a response body cut short
   is a transport error with the cohttp and Eio runners too.
 
+- From openapi-gen's review fixes: multipart boundaries start with
+  `ocaml-openapi-` (tests updated); redirects only to http(s), libcurl
+  limited to HTTP and HTTPS; `Cloudflare_eio.Error` and
+  `Cloudflare_async.Error` (as `Cloudflare_lwt.Error`); uploads with a
+  failing or wrong-length source fail at once; several `Link` headers.
+
 ### Services
 
 - `cloudflare-services`: KV, R2, D1, Queues and Workers AI, each with one

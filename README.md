@@ -114,11 +114,11 @@ More in [Writing Workers](doc/workers.md) and the [examples](examples/).
 |---|---|
 | `cloudflare-api` | `Cloudflare_runtime`, plus one library per area of the API: `cloudflare-api.dns` (`Cloudflare_api_dns`), `cloudflare-api.zones`, … (144 areas, 3,686 operations) |
 | `cloudflare-api-lwt` | `Cloudflare_lwt`: `run`, `fold_pages`, `all`, … (`openapi-lwt` for Cloudflare's API). Link one of the three backends below |
-| `openapi-lwt-curl` | Native backend: libcurl (ocurl) in Lwt's thread pool (from openapi-gen) |
+| `openapi-lwt-curl` | Native backend: libcurl (ocurl), each transfer in a thread of its own (from openapi-gen) |
 | `openapi-lwt-cohttp` | Native backend: cohttp-lwt-unix. With OpenSSL 4, needs ssl ≥ 0.8.1 (from openapi-gen) |
 | `openapi-lwt-js` | `fetch` backend, for js_of_ocaml and wasm_of_ocaml (from openapi-gen) |
 | `cloudflare-api-eio` | `Cloudflare_eio`: the same with Eio, natively (`openapi-eio`: cohttp-eio, TLS from tls-eio) |
-| `cloudflare-api-async` | `Cloudflare_async`: the same with Async (`openapi-async`: libcurl in Async's thread pool) |
+| `cloudflare-api-async` | `Cloudflare_async`: the same with Async (`openapi-async`: libcurl, each transfer in a thread of its own) |
 | `cloudflare-services-lwt` | `Cloudflare_services_lwt`: KV, R2, D1, Queues and Workers AI over the REST API, with Lwt (natively and in Workers) |
 | `cloudflare-services-eio` | `Cloudflare_services_eio`: KV, R2, D1, Queues and Workers AI over the REST API, with Eio |
 | `cloudflare-services-async` | `Cloudflare_services_async`: the same with Async |
