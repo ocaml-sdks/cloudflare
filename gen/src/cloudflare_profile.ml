@@ -61,4 +61,8 @@ let t : Profile.t =
     (* Integers without format are OCaml ints (63 bits natively, 31 with
        wasm_of_ocaml). *)
     integer = `Int;
+    (* All of Cloudflare's operations are under one base URL. *)
+    base_url = (fun ~spec:_ _ -> None);
+    (* allowReserved would change the encoding of R2's object keys. *)
+    reserved_paths = false;
   }
