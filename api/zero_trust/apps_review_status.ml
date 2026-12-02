@@ -22,7 +22,7 @@ module Applications_review_status_response_content = struct
           updated_at;
         })
     |> Jsont.Object.mem "approved_apps"
-         (Jsont.option (Jsont.list Jsont.int64))
+         (Jsont.option (Jsont.list Cloudflare_runtime.int64))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.approved_apps)
     |> Jsont.Object.mem "created_at"
@@ -30,11 +30,11 @@ module Applications_review_status_response_content = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "in_review_apps"
-         (Jsont.option (Jsont.list Jsont.int64))
+         (Jsont.option (Jsont.list Cloudflare_runtime.int64))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.in_review_apps)
     |> Jsont.Object.mem "unapproved_apps"
-         (Jsont.option (Jsont.list Jsont.int64))
+         (Jsont.option (Jsont.list Cloudflare_runtime.int64))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unapproved_apps)
     |> Jsont.Object.mem "updated_at"
@@ -60,15 +60,15 @@ module Update_body = struct
       (fun approved_apps in_review_apps unapproved_apps ->
         { approved_apps; in_review_apps; unapproved_apps })
     |> Jsont.Object.mem "approved_apps"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int64))
+         (Cloudflare_runtime.lenient [] (Jsont.list Cloudflare_runtime.int64))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.approved_apps)
     |> Jsont.Object.mem "in_review_apps"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int64))
+         (Cloudflare_runtime.lenient [] (Jsont.list Cloudflare_runtime.int64))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.in_review_apps)
     |> Jsont.Object.mem "unapproved_apps"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int64))
+         (Cloudflare_runtime.lenient [] (Jsont.list Cloudflare_runtime.int64))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.unapproved_apps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

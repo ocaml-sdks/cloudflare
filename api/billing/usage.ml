@@ -846,34 +846,42 @@ module Billing_usage_data_point = struct
           workers_kv_reads;
           workers_requests;
         })
-    |> Jsont.Object.mem "argoAcceleratedBytes" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "argoAcceleratedBytes"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.argo_accelerated_bytes)
-    |> Jsont.Object.mem "imageResizingRequests" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "imageResizingRequests"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.image_resizing_requests)
-    |> Jsont.Object.mem "loadBalancingQueries" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "loadBalancingQueries"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.load_balancing_queries)
-    |> Jsont.Object.mem "mediaUniqueTransformations" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "mediaUniqueTransformations"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.media_unique_transformations)
-    |> Jsont.Object.mem "rateLimitingRequestsAllowed" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "rateLimitingRequestsAllowed"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rate_limiting_requests_allowed)
-    |> Jsont.Object.mem "spectrumBytesTransferred" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "spectrumBytesTransferred"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spectrum_bytes_transferred)
-    |> Jsont.Object.mem "streamMinutesViewed" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "streamMinutesViewed"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stream_minutes_viewed)
-    |> Jsont.Object.mem "ts" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "ts" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ts)
-    |> Jsont.Object.mem "workersKVReads" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "workersKVReads" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.workers_kv_reads)
-    |> Jsont.Object.mem "workersRequests" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "workersRequests"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.workers_requests)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

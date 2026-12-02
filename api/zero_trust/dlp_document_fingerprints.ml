@@ -99,7 +99,7 @@ module Document_fingerprint = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "version" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -229,8 +229,9 @@ module Document_fingerprint_upload = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.mem "version"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?created_at ~description ~entry_id ~file_name ~id ~match_percent

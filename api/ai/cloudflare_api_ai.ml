@@ -462,7 +462,7 @@ module Run_model_body_prompt = struct
          (Jsont.option Run_model_body_prompt_response_format.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.response_format)
-    |> Jsont.Object.mem "seed" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "seed" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.seed)
     |> Jsont.Object.mem "stream" (Jsont.option Jsont.bool)
@@ -854,7 +854,7 @@ module Run_model_body_messages = struct
          (Jsont.option Run_model_body_prompt_response_format.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.response_format)
-    |> Jsont.Object.mem "seed" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "seed" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.seed)
     |> Jsont.Object.mem "stream" (Jsont.option Jsont.bool)

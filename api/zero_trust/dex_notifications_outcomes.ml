@@ -35,7 +35,7 @@ module Notification_outcome = struct
       (fun duration_ms registration_id status timestamp ->
         { duration_ms; registration_id; status; timestamp })
     |> Jsont.Object.mem "duration_ms"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.duration_ms)
     |> Jsont.Object.mem "registration_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""

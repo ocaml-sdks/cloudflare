@@ -22,7 +22,7 @@ end
 (** Response of {!val-get}. *)
 module Bgp_settings : sig
   type t = {
-    cloudflare_asn : int;
+    cloudflare_asn : Openapi_runtime.Uint32.t;
         (** Route advertisements from Cloudflare to ramps in this account will use this ASN.
 
 Example: [13335]. *)
@@ -35,7 +35,7 @@ Example: [13335]. *)
   (** JSON codec. *)
 
   val make :
-    cloudflare_asn:int ->
+    cloudflare_asn:Openapi_runtime.Uint32.t ->
     ?modified_on:Ptime.t ->
     redistribute:Bgp_redistribute_sources.t ->
     unit ->
@@ -59,7 +59,7 @@ end
 (** Request body of {!val-update}. *)
 module Update_bgp_settings_request : sig
   type t = {
-    cloudflare_asn : int option;
+    cloudflare_asn : Openapi_runtime.Uint32.t option;
         (** Route advertisements from Cloudflare to ramps in this account will use this ASN.
 
 Example: [13335]. *)
@@ -71,7 +71,7 @@ Example: [13335]. *)
   (** JSON codec. *)
 
   val make :
-    ?cloudflare_asn:int ->
+    ?cloudflare_asn:Openapi_runtime.Uint32.t ->
     ?redistribute:Update_bgp_settings_redistribute_sources.t ->
     unit ->
     t

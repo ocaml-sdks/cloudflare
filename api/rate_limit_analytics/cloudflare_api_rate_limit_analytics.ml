@@ -14,19 +14,19 @@ module Rate_limit_analytics_action_counters = struct
   let jsont =
     Jsont.Object.map ~kind:"Rate_limit_analytics_action_counters"
       (fun all allow ban error simulate -> { all; allow; ban; error; simulate })
-    |> Jsont.Object.mem "all" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "all" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.all)
-    |> Jsont.Object.mem "allow" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "allow" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow)
-    |> Jsont.Object.mem "ban" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "ban" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ban)
-    |> Jsont.Object.mem "error" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "error" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.mem "simulate" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "simulate" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.simulate)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -134,7 +134,7 @@ module Rate_limit_analytics = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.until)
-    |> Jsont.Object.mem "zone_id" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "zone_id" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

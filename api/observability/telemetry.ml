@@ -1147,10 +1147,12 @@ module Query_body_timeframe = struct
   let jsont =
     Jsont.Object.map ~kind:"Query_body_timeframe" (fun from to_ ->
         { from; to_ })
-    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.to_)
+    |> Jsont.Object.mem "from"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.from)
+    |> Jsont.Object.mem "to"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~from ~to_ () = { from; to_ }
@@ -3345,10 +3347,12 @@ module Query_run_timeframe = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Query_run_timeframe" (fun from to_ -> { from; to_ })
-    |> Jsont.Object.mem "from" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "to" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.to_)
+    |> Jsont.Object.mem "from"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.from)
+    |> Jsont.Object.mem "to"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~from ~to_ () = { from; to_ }

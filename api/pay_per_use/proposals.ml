@@ -18,8 +18,9 @@ module Ppu_proposal = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "price_id" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.price_id)
+    |> Jsont.Object.mem "price_id"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.price_id)
     |> Jsont.Object.mem "price_usd_microcents"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.price_usd_microcents)
@@ -76,8 +77,9 @@ module Ppu_operator_proposal_action_request = struct
     |> Jsont.Object.mem "action"
          Ppu_operator_proposal_action_request_action.jsont ~enc:(fun (r : t) ->
            r.action)
-    |> Jsont.Object.mem "price_id" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.price_id)
+    |> Jsont.Object.mem "price_id"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.price_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~action ~price_id () = { action; price_id }

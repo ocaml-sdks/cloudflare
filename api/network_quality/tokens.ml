@@ -12,8 +12,9 @@ module Token_request = struct
   let jsont =
     Jsont.Object.map ~kind:"Token_request" (fun bytes eyeball_id source_ips ->
         { bytes; eyeball_id; source_ips })
-    |> Jsont.Object.mem "bytes" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.bytes)
+    |> Jsont.Object.mem "bytes"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.bytes)
     |> Jsont.Object.mem "eyeball_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.eyeball_id)

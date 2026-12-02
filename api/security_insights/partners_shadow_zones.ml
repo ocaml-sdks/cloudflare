@@ -38,7 +38,7 @@ module Shadow_zone = struct
     |> Jsont.Object.mem "domain" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.domain)
     |> Jsont.Object.mem "shadow_host_count"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.shadow_host_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -68,7 +68,7 @@ module List_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.mem "total_count"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

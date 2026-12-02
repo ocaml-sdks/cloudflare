@@ -100,8 +100,9 @@ module Upload_status = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "upload_id" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.upload_id)
+    |> Jsont.Object.mem "upload_id"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.upload_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~attempts ?created_at ?error ~feed_id ~filename ~poll_after_seconds

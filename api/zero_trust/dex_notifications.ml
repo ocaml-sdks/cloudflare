@@ -8,12 +8,15 @@ module Notification_outcome_counts = struct
   let jsont =
     Jsont.Object.map ~kind:"Notification_outcome_counts"
       (fun delivered expired failed -> { delivered; expired; failed })
-    |> Jsont.Object.mem "delivered" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.delivered)
-    |> Jsont.Object.mem "expired" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.expired)
-    |> Jsont.Object.mem "failed" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.failed)
+    |> Jsont.Object.mem "delivered"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.delivered)
+    |> Jsont.Object.mem "expired"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.expired)
+    |> Jsont.Object.mem "failed"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.failed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~delivered ~expired ~failed () = { delivered; expired; failed }

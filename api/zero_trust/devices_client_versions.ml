@@ -15,7 +15,7 @@ module Client_version = struct
     Jsont.Object.map ~kind:"Client_version"
       (fun package_size package_url release_date release_notes version ->
         { package_size; package_url; release_date; release_notes; version })
-    |> Jsont.Object.mem "package_size" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "package_size" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.package_size)
     |> Jsont.Object.mem "package_url" (Jsont.option Jsont.string)

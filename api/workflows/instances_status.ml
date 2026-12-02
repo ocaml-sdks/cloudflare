@@ -45,7 +45,7 @@ module Edit_body_Restart_from = struct
   let jsont =
     Jsont.Object.map ~kind:"Edit_body_Restart_from" (fun count name type_ ->
         { count; name; type_ })
-    |> Jsont.Object.mem "count" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "count" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)

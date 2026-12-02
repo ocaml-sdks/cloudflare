@@ -83,7 +83,7 @@ module Audit_log = struct
     |> Jsont.Object.mem "rationale" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rationale)
-    |> Jsont.Object.mem "zone_id" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "zone_id" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -98,7 +98,8 @@ Example: [enabled]. *)
         (** Timestamp when the webhook configuration was last updated.
 
 Example: [2024-01-20T14:45:00Z]. *)
-    version : int;  (** Version number of the configuration.
+    version : Openapi_runtime.Uint32.t;
+        (** Version number of the configuration.
 
 Example: [1]. *)
   }
@@ -115,7 +116,7 @@ Example: [1]. *)
     label:string ->
     status:Webhook_status.t ->
     ?updated_at:Ptime.t ->
-    ?version:int ->
+    ?version:Openapi_runtime.Uint32.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

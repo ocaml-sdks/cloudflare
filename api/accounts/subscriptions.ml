@@ -310,7 +310,8 @@ module Create_bulk_body = struct
     |> Jsont.Object.mem "coupon_code" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.coupon_code)
-    |> Jsont.Object.mem "payment_hold_id" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "payment_hold_id"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.payment_hold_id)
     |> Jsont.Object.mem "subscriptions"

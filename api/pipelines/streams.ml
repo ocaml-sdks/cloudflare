@@ -103,7 +103,7 @@ module Format_Parquet = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.compression)
     |> Jsont.Object.mem "row_group_bytes"
-         (Cloudflare_runtime.nullable Jsont.int64)
+         (Cloudflare_runtime.nullable Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.row_group_bytes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

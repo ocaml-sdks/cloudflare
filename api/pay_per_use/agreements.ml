@@ -25,9 +25,9 @@ module Ppu_agreement = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "price_usd_microcents" (Jsont.option Jsont.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.price_usd_microcents)
+    |> Jsont.Object.mem "price_usd_microcents"
+         (Jsont.option Cloudflare_runtime.int64) ~dec_absent:Stdlib.Option.None
+         ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.mem "publisher_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.publisher_id)
@@ -65,7 +65,7 @@ module Ppu_agreement_request = struct
       (fun price_usd_microcents publisher_id ->
         { price_usd_microcents; publisher_id })
     |> Jsont.Object.mem "price_usd_microcents"
-         (Cloudflare_runtime.nullable Jsont.int64)
+         (Cloudflare_runtime.nullable Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.mem "publisher_id"

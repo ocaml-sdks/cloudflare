@@ -201,7 +201,8 @@ module Create_body = struct
     |> Jsont.Object.mem "afterInactivitySeconds" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.after_inactivity_seconds)
-    |> Jsont.Object.mem "afterOccurrences" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "afterOccurrences"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.after_occurrences)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)

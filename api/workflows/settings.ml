@@ -9,10 +9,12 @@ module Get_result_default_retention = struct
     Jsont.Object.map ~kind:"Get_result_default_retention"
       (fun error_retention success_retention ->
         { error_retention; success_retention })
-    |> Jsont.Object.mem "error_retention" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "error_retention"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_retention)
-    |> Jsont.Object.mem "success_retention" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "success_retention"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.success_retention)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

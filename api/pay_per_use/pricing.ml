@@ -140,7 +140,7 @@ module Ppu_publisher_price_propose_request = struct
     Jsont.Object.map ~kind:"Ppu_publisher_price_propose_request"
       (fun price_usd_microcents -> { price_usd_microcents })
     |> Jsont.Object.mem "price_usd_microcents"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.price_usd_microcents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

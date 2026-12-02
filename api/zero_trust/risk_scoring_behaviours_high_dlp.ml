@@ -9,10 +9,11 @@ module Dlp_behavior_config = struct
     Jsont.Object.map ~kind:"Dlp_behavior_config" (fun duration_secs hits ->
         { duration_secs; hits })
     |> Jsont.Object.mem "duration_secs"
-         (Cloudflare_runtime.lenient 0L Jsont.int64) ~dec_absent:0L
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.duration_secs)
-    |> Jsont.Object.mem "hits" (Cloudflare_runtime.lenient 0L Jsont.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.hits)
+    |> Jsont.Object.mem "hits"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.hits)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~duration_secs ~hits () = { duration_secs; hits }

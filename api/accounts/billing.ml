@@ -198,13 +198,14 @@ module Get_credits_result = struct
           valid_from;
           valid_to;
         })
-    |> Jsont.Object.mem "confirmed_balance_cents" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "confirmed_balance_cents"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.confirmed_balance_cents)
     |> Jsont.Object.mem "currency" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.currency)
-    |> Jsont.Object.mem "days_remaining" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "days_remaining" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.days_remaining)
     |> Jsont.Object.mem "eligible" (Jsont.option Jsont.bool)
@@ -213,7 +214,8 @@ module Get_credits_result = struct
     |> Jsont.Object.mem "has_record" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.has_record)
-    |> Jsont.Object.mem "original_amount_cents" (Jsont.option Jsont.int64)
+    |> Jsont.Object.mem "original_amount_cents"
+         (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.original_amount_cents)
     |> Jsont.Object.mem "percent_consumed" (Jsont.option Jsont.number)
