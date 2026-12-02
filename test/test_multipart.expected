@@ -1,89 +1,89 @@
 == workers_upload
 PUT https://api.cloudflare.com/client/v4/accounts/0123abcd/workers/scripts/my-worker
 Authorization: Bearer TOKEN
-Content-Type: multipart/form-data; boundary=ocaml-cloudflare-00000000000000000000000000000000
-body (981 bytes, lines ending with CRLF):
-  | --ocaml-cloudflare-00000000000000000000000000000000
+Content-Type: multipart/form-data; boundary=ocaml-openapi-00000000000000000000000000000000
+body (966 bytes, lines ending with CRLF):
+  | --ocaml-openapi-00000000000000000000000000000000
   | Content-Disposition: form-data; name="metadata"
   | Content-Type: application/json
   | 
   | {"bindings":[{"type":"plain_text","name":"GREETING","text":"Hello"}],"compatibility_date":"2026-11-01","main_module":"worker.js"}
-  | --ocaml-cloudflare-00000000000000000000000000000000
+  | --ocaml-openapi-00000000000000000000000000000000
   | Content-Disposition: form-data; name="worker.js"; filename="worker.js"
   | Content-Type: application/javascript+module
   | 
   | import { greet } from "./lib/greet.js";
   | export default { fetch: () => new Response(greet()) };
-  | --ocaml-cloudflare-00000000000000000000000000000000
+  | --ocaml-openapi-00000000000000000000000000000000
   | Content-Disposition: form-data; name="lib/greet.js"; filename="lib/greet.js"
   | Content-Type: application/javascript+module
   | 
   | export const greet = () => "Hello";\x0a
-  | --ocaml-cloudflare-00000000000000000000000000000000
+  | --ocaml-openapi-00000000000000000000000000000000
   | Content-Disposition: form-data; name="add.wasm"; filename="add.wasm"
   | Content-Type: application/wasm
   | 
   | \x00asm\x01\x00\x00\x00
   | --
   | \xff
-  | --ocaml-cloudflare-00000000000000000000000000000000--
+  | --ocaml-openapi-00000000000000000000000000000000--
   | 
 == images_create
 POST https://api.cloudflare.com/client/v4/accounts/0123abcd/images/v1
 Authorization: Bearer TOKEN
-Content-Type: multipart/form-data; boundary=ocaml-cloudflare-00000000000000000000000000000000
-body (601 bytes, lines ending with CRLF):
-  | --ocaml-cloudflare-00000000000000000000000000000000
+Content-Type: multipart/form-data; boundary=ocaml-openapi-00000000000000000000000000000000
+body (586 bytes, lines ending with CRLF):
+  | --ocaml-openapi-00000000000000000000000000000000
   | Content-Disposition: form-data; name="id"
   | 
   | logos/v2
-  | --ocaml-cloudflare-00000000000000000000000000000000
+  | --ocaml-openapi-00000000000000000000000000000000
   | Content-Disposition: form-data; name="metadata"
   | Content-Type: application/json
   | 
   | {"team":"web"}
-  | --ocaml-cloudflare-00000000000000000000000000000000
+  | --ocaml-openapi-00000000000000000000000000000000
   | Content-Disposition: form-data; name="requireSignedURLs"
   | 
   | true
-  | --ocaml-cloudflare-00000000000000000000000000000000
+  | --ocaml-openapi-00000000000000000000000000000000
   | Content-Disposition: form-data; name="file"; filename="logo %22v2%22.png"
   | Content-Type: image/png
   | 
   | \x89PNG
   | \x1a\x0a\x00\x00
-  | --ocaml-cloudflare-00000000000000000000000000000000--
+  | --ocaml-openapi-00000000000000000000000000000000--
   | 
 == dns_import
 POST https://api.cloudflare.com/client/v4/zones/z/dns_records/import
 Authorization: Bearer TOKEN
-Content-Type: multipart/form-data; boundary=ocaml-cloudflare-00000000000000000000000000000000
-body (323 bytes, lines ending with CRLF):
-  | --ocaml-cloudflare-00000000000000000000000000000000
+Content-Type: multipart/form-data; boundary=ocaml-openapi-00000000000000000000000000000000
+body (314 bytes, lines ending with CRLF):
+  | --ocaml-openapi-00000000000000000000000000000000
   | Content-Disposition: form-data; name="proxied"
   | 
   | true
-  | --ocaml-cloudflare-00000000000000000000000000000000
+  | --ocaml-openapi-00000000000000000000000000000000
   | Content-Disposition: form-data; name="file"; filename="zone.txt"
   | 
   | www.example.com. 300 IN A 192.0.2.1\x0a
-  | --ocaml-cloudflare-00000000000000000000000000000000--
+  | --ocaml-openapi-00000000000000000000000000000000--
   | 
 == ai_to_markdown
 POST https://api.cloudflare.com/client/v4/accounts/0123abcd/ai/tomarkdown
 Authorization: Bearer TOKEN
-Content-Type: multipart/form-data; boundary=ocaml-cloudflare-00000000000000000000000000000000
-body (339 bytes, lines ending with CRLF):
-  | --ocaml-cloudflare-00000000000000000000000000000000
+Content-Type: multipart/form-data; boundary=ocaml-openapi-00000000000000000000000000000000
+body (330 bytes, lines ending with CRLF):
+  | --ocaml-openapi-00000000000000000000000000000000
   | Content-Disposition: form-data; name="files"; filename="a.html"
   | Content-Type: text/html
   | 
   | <p>A</p>
-  | --ocaml-cloudflare-00000000000000000000000000000000
+  | --ocaml-openapi-00000000000000000000000000000000
   | Content-Disposition: form-data; name="files"; filename="b.csv"
   | 
   | x,y\x0a1,2\x0a
-  | --ocaml-cloudflare-00000000000000000000000000000000--
+  | --ocaml-openapi-00000000000000000000000000000000--
   | 
 == boundary
 valid: true; distinct: true; 2 occurrences of it

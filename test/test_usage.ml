@@ -8,7 +8,7 @@ let auth = R.Token "t"
 let show name op =
   let r = R.to_http ~auth op in
   Printf.printf "%s: %s %s\n" name r.meth r.url;
-  let boundary = Str.regexp "ocaml-cloudflare-[0-9a-f]+" in
+  let boundary = Str.regexp "ocaml-openapi-[0-9a-f]+" in
   Option.iter (fun b -> Printf.printf "  %s\n" (Str.global_replace boundary "BOUNDARY" b)) r.body
 
 module Dns = Cloudflare_api_dns.Records
