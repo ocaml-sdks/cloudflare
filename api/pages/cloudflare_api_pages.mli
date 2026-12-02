@@ -1694,7 +1694,7 @@ List the Cloudflare Pages projects in an account.
 
 @param page Page number of results to return.
 
-@param per_page Number of results to return per page. *)
+@param per_page Number of results to return per page (maximum 10). *)
 
 val create :
   account_id:string ->

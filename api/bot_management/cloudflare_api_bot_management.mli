@@ -274,6 +274,10 @@ Example: [false]. *)
         (** Whether to use JavaScript Detection results submitted through the API for this zone.
 
 Example: [true]. *)
+    site_insights_sharing_enabled : bool option;
+        (** Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
+
+Example: [true]. *)
     using_latest_model : bool option;
         (** A read-only field that indicates whether the zone currently is running the latest ML model.
 
@@ -304,6 +308,7 @@ Example: [true]. *)
     ?enable_js:bool ->
     ?is_robots_txt_managed:bool ->
     ?jsd_api_results_enabled:bool ->
+    ?site_insights_sharing_enabled:bool ->
     ?using_latest_model:bool ->
     ?fight_mode:bool ->
     ?stale_zone_configuration:Bot_fight_mode_config_stale_zone_configuration.t ->
@@ -416,6 +421,10 @@ Example: [false]. *)
         (** Whether to use JavaScript Detection results submitted through the API for this zone.
 
 Example: [true]. *)
+    site_insights_sharing_enabled : bool option;
+        (** Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
+
+Example: [true]. *)
     using_latest_model : bool option;
         (** A read-only field that indicates whether the zone currently is running the latest ML model.
 
@@ -458,6 +467,7 @@ Example: [allow]. *)
     ?enable_js:bool ->
     ?is_robots_txt_managed:bool ->
     ?jsd_api_results_enabled:bool ->
+    ?site_insights_sharing_enabled:bool ->
     ?using_latest_model:bool ->
     ?optimize_wordpress:bool ->
     ?sbfm_definitely_automated:Sbfm_definitely_automated.t ->
@@ -554,6 +564,10 @@ Example: [false]. *)
         (** Whether to use JavaScript Detection results submitted through the API for this zone.
 
 Example: [true]. *)
+    site_insights_sharing_enabled : bool option;
+        (** Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
+
+Example: [true]. *)
     using_latest_model : bool option;
         (** A read-only field that indicates whether the zone currently is running the latest ML model.
 
@@ -600,6 +614,7 @@ Example: [allow]. *)
     ?enable_js:bool ->
     ?is_robots_txt_managed:bool ->
     ?jsd_api_results_enabled:bool ->
+    ?site_insights_sharing_enabled:bool ->
     ?using_latest_model:bool ->
     ?optimize_wordpress:bool ->
     ?sbfm_definitely_automated:Sbfm_definitely_automated.t ->
@@ -697,6 +712,10 @@ Example: [false]. *)
         (** Whether to use JavaScript Detection results submitted through the API for this zone.
 
 Example: [true]. *)
+    site_insights_sharing_enabled : bool option;
+        (** Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
+
+Example: [true]. *)
     using_latest_model : bool option;
         (** A read-only field that indicates whether the zone currently is running the latest ML model.
 
@@ -735,6 +754,7 @@ Example: [false]. *)
     ?enable_js:bool ->
     ?is_robots_txt_managed:bool ->
     ?jsd_api_results_enabled:bool ->
+    ?site_insights_sharing_enabled:bool ->
     ?using_latest_model:bool ->
     ?auto_update_model:bool ->
     ?bm_cookie_enabled:bool ->

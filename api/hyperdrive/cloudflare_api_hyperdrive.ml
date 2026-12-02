@@ -1106,3 +1106,8 @@ let create_database_signature ~account_id () =
          (Cloudflare_runtime.result_jsont
             Hyperdrive_database_signature_response.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Mtls = Mtls
+(** Group [hyperdrive.mtls]. *)
