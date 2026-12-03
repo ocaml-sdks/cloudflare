@@ -35,9 +35,11 @@ start () {
     *) echo "unknown mode $2"; exit 2 ;;
   esac
   LOG=$TMP/$1-$2.log
+  # Created first: the loop below may read it before wrangler's shell has.
+  : > "$LOG"
   # shellcheck disable=SC2086
   WRANGLER_SEND_METRICS=false $WRANGLER dev "$script" -c examples/$1/wrangler.toml --port $PORT --ip 127.0.0.1 \
-    --persist-to "$TMP/state-$1-$2" > "$LOG" 2>&1 &
+    --persist-to "$TMP/state-$1-$2" >> "$LOG" 2>&1 &
   WR=$!
   for _ in $(seq 1 120); do grep -q "Ready on" "$LOG" && break; sleep 0.5; done
   grep -q "Ready on" "$LOG" || { echo "wrangler dev did not start:"; cat "$LOG"; exit 1; }
