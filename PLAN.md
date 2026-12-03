@@ -1,7 +1,7 @@
 # Plan
 
 What remains to be done, for this repository and for
-[openapi-gen](https://github.com/vouillon/openapi-gen) (the generator, the
+[openapi-gen](https://github.com/ocaml-sdks/openapi-gen) (the generator, the
 runtime and the runners). Updated 2026-12-03.
 
 ## Now

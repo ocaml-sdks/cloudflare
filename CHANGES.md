@@ -48,7 +48,7 @@ First release.
   line, with the path of the bad value (`Expected string but found number
   (at .notes[1].title)`), fit for a 400 response. Example `chat_room`.
 - The generator, the runtime and the runners are
-  [openapi-gen](https://github.com/vouillon/openapi-gen), for any OpenAPI
+  [openapi-gen](https://github.com/ocaml-sdks/openapi-gen), for any OpenAPI
   specification (3.0 and 3.1; tried on Anthropic's and GitHub's):
   packages `openapi-gen`, `openapi-runtime`, `openapi-lwt` (with
   `openapi-lwt-curl`, `openapi-lwt-cohttp`, `openapi-lwt-js`, which replace

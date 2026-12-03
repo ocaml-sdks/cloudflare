@@ -1,6 +1,6 @@
 {0 The generator}
 
-How the REST API bindings are generated from Cloudflare's OpenAPI specification, with {{:https://github.com/vouillon/openapi-gen} openapi-gen} (its documentation, [doc/generator.md], describes how schemas, operations, forms and pages are generated).
+How the REST API bindings are generated from Cloudflare's OpenAPI specification, with {{:https://github.com/ocaml-sdks/openapi-gen} openapi-gen} (its documentation, [doc/generator.md], describes how schemas, operations, forms and pages are generated).
 
 [gen/gen-api.sh] regenerates [api/] from [gen/spec/openapi.json] (pinned, see [gen/spec/VERSION]) and [gen/overrides.json]. The output is committed, so building the packages needs neither. CI checks that regenerating changes nothing.
 

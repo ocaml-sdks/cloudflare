@@ -1,7 +1,7 @@
 # The generator
 
 How the REST API bindings are generated from Cloudflare's OpenAPI
-specification, with [openapi-gen](https://github.com/vouillon/openapi-gen)
+specification, with [openapi-gen](https://github.com/ocaml-sdks/openapi-gen)
 (its documentation, `doc/generator.md`, describes how schemas, operations,
 forms and pages are generated).
 

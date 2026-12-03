@@ -21,7 +21,7 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git#8c9140e3bb43a7d3a9b3a6a977ac21f112908e6d
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#8c9140e3bb43a7d3a9b3a6a977ac21f112908e6d
       - run: >
           opam install --deps-only --with-test ./cloudflare-api.opam
           ./cloudflare-api-lwt.opam ./cloudflare-api-eio.opam
@@ -94,7 +94,7 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git#8c9140e3bb43a7d3a9b3a6a977ac21f112908e6d
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#8c9140e3bb43a7d3a9b3a6a977ac21f112908e6d
       - run: >
           opam install ./cloudflare-api.opam ./cloudflare-api-lwt.opam
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
@@ -119,7 +119,7 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git#8c9140e3bb43a7d3a9b3a6a977ac21f112908e6d
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#8c9140e3bb43a7d3a9b3a6a977ac21f112908e6d
       - run: >
           opam install --deps-only ./cloudflare-api.opam ./cloudflare-api-lwt.opam
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
@@ -148,7 +148,7 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/vouillon/openapi-gen.git#8c9140e3bb43a7d3a9b3a6a977ac21f112908e6d
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#8c9140e3bb43a7d3a9b3a6a977ac21f112908e6d
       - run: |
           for p in js_of_ocaml-compiler js_of_ocaml js_of_ocaml-ppx js_of_ocaml-lwt wasm_of_ocaml-compiler; do
             opam pin add -n "$p" "git+https://github.com/ocsigen/js_of_ocaml.git#master"

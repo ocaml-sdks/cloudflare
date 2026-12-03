@@ -18,14 +18,14 @@
 ## Getting started
 
 The packages are not released yet: pin them from this repository and from
-[openapi-gen](https://github.com/vouillon/openapi-gen) (the generator, the
+[openapi-gen](https://github.com/ocaml-sdks/openapi-gen) (the generator, the
 runtime and the runners, for any OpenAPI specification). Workers built
 with wasm_of_ocaml need js_of_ocaml and wasm_of_ocaml from master for now
 (the `--effects=double-translation` mode, see below).
 
 ```sh
-opam pin add -n git+https://github.com/vouillon/openapi-gen.git
-opam pin add -n git+https://github.com/vouillon/cloudflare.git
+opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git
+opam pin add -n git+https://github.com/ocaml-sdks/cloudflare.git
 opam install openapi-lwt-curl          # the REST API, natively
 # Workers:
 for p in js_of_ocaml-compiler js_of_ocaml js_of_ocaml-ppx js_of_ocaml-lwt wasm_of_ocaml-compiler; do
@@ -236,13 +236,13 @@ the REST API's, converted from the OpenAPI specification. The guides:
 ## Development
 
 The generator, the runtime and the runners are in
-[openapi-gen](https://github.com/vouillon/openapi-gen): pin it (as in
+[openapi-gen](https://github.com/ocaml-sdks/openapi-gen): pin it (as in
 Getting started), or, to work on both, put a checkout of it in this
 directory (it is ignored by git), e.g. a symbolic link to a sibling
 checkout, which dune then builds with the rest:
 
 ```sh
-git clone https://github.com/vouillon/openapi-gen.git ../openapi-gen
+git clone https://github.com/ocaml-sdks/openapi-gen.git ../openapi-gen
 ln -s ../openapi-gen openapi-gen
 ```
 

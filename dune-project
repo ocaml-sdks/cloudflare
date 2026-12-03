@@ -5,7 +5,7 @@
 (license ISC)
 (authors "Jérôme Vouillon")
 (maintainers "Jérôme Vouillon <jerome.vouillon@gmail.com>")
-(source (github vouillon/cloudflare))
+(source (github ocaml-sdks/cloudflare))
 (maintenance_intent "(latest)")
 
 (package

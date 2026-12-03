@@ -7,8 +7,8 @@ description:
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
-homepage: "https://github.com/vouillon/cloudflare"
-bug-reports: "https://github.com/vouillon/cloudflare/issues"
+homepage: "https://github.com/ocaml-sdks/cloudflare"
+bug-reports: "https://github.com/ocaml-sdks/cloudflare/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
@@ -35,5 +35,5 @@ build: [
     "@doc" {with-doc}
   ]
 ]
-dev-repo: "git+https://github.com/vouillon/cloudflare.git"
+dev-repo: "git+https://github.com/ocaml-sdks/cloudflare.git"
 x-maintenance-intent: ["(latest)"]
