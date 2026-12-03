@@ -38,11 +38,14 @@ REST and GraphQL APIs pass.
   `created[gt]`, a rejected request; all decoded. Found: `has_more` read in
   the last item (fixed in 30f43e0). Programs in
   `~/tmp/openapi-scratch/stripe-mock/` (`live-run.txt`).
-- [ ] Stripe's generated names and types: the enum value `""` is a
-  constructor `M` (`Empty`?), `deleted_customer` is `Customer_2`, an
-  `anyOf` with one alternative stays a variant, `metadata`/`address`
-  accept `String of string` where only `""` is allowed, some docs come out
-  as `[@@ocaml.doc]` attributes. After the shared schemas.
+- [x] Stripe's generated names and types (2026-12-03, 07bf08a): `""` is
+  `Empty`, component names keep their first word with every built-in
+  profile (`Deleted_customer`, Anthropic's `Bash_tool_20250124`), a union
+  of one `$ref` where it is used is that type (a component union of one
+  `$ref` is an alias; tagged unions declared as such stay unions), a
+  single-string alternative is a constant constructor, docs with balanced
+  quotes are doc comments (Cloudflare: 2,415 attributes → 12). Left:
+  `"*"`/`"0"` become `M`/`M0`.
 - [ ] README: building `ocurl` against libcurl's GnuTLS flavour
   (`libcurl4-gnutls-dev`) cannot verify Stripe's certificate chain (2026
   DigiCert cross-signs); use `libcurl4-openssl-dev` (OpenSSL), as CI does.
@@ -148,8 +151,16 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   applies); `errors` decoded (a partial result with errors, or an error);
   rate limits recognised in a 200 (`RATE_LIMITED`, `remaining: 0`);
   `fold_connection` for cursor pages.
-- [ ] Later, maybe: typed queries from GitHub's GraphQL schema (generated
-  codecs, or graphql_ppx).
+- [x] Typed queries, milestone 1 of "GitHub GraphQL SDK for OCaml
+  design.md" (2026-12-03): packages `graphql-select` (selections, printer,
+  decoding, errors routed by path, scalars; jsont and ptime only; nothing
+  of GitHub's: error codes from `extensions.code` then `type`, a compact
+  printer) and `graphql-select-openapi` (the transport, formerly
+  `openapi-runtime.graphql`; rate-limit codes `RATE_LIMITED`,
+  `RATELIMITED`, `THROTTLED`). Checked live against GitHub (9 requests).
+- [ ] Milestone 2: the generator from GitHub's schema (`Node` support
+  only where the schema has it, `@oneOf` inputs as variants), then the
+  executor with a provider policy (milestone 4).
 
 ### Integers on js_of_ocaml and wasm_of_ocaml
 
@@ -161,7 +172,7 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
 
 ### Runtime and runners
 
-- [ ] **HTTP transport** (notes: `ocaml_cloud_sdk_http_transport_architecture.md`):
+- [x] **HTTP transport** (notes: `ocaml_cloud_sdk_http_transport_architecture.md`):
   today every request opens a connection (TLS handshake included), there
   is no HTTP/2 and no per-host concurrency cap (GitHub's secondary limits).
   1. [x] Measure what connection reuse would save (2026-12-03,
@@ -180,15 +191,23 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
      cancellation, per-host policies.
   3. Port the current backends to it, unchanged in behaviour (fetch stays
      as it is: no curl in JavaScript).
-  4. A `Curl.Multi` worker-thread backend (pooling, HTTP/2, opt-in HTTP/3),
-     with thin Lwt, Eio and Async bridges. The sketch in the notes is not
-     compiled: check its `ocurl` calls against the version used.
+  4. [x] (2026-12-03) The curl backends (Lwt, Async) share one libcurl
+     multi handle per process, driven by a worker thread: 1 connection
+     instead of 12 for 12 pages, HTTP/2 multiplexing, ~10× less CPU; a
+     request that may not be resent (the runtime's idempotence rule) gets
+     a fresh connection. Left: Eio and cohttp keep `Connection: close`
+     (a per-host keep-alive pool would save 2 RTT + ~17 ms a request);
+     TLS handshakes are serialised in the worker (a cold HTTP/1.1 fan-out
+     may be slower); Async uses `Async_kernel_scheduler.Private`. Steps 2,
+     3 and 5 are shelved: not justified by the measurements.
   5. Maybe later: a pure-OCaml `httpun` + `h2` backend.
-- [ ] Default API headers (`API.headers`) can override the body's
-  `Content-Type` and the `User-Agent` (they are applied as credentials):
-  apply them after those.
-- [ ] `NAME_BASE_URL` is only read by `Client.from_env`, while `NAME_LOG`
-  applies everywhere: decide, and document.
+- [x] Default API headers no longer override the body's `Content-Type`
+  or the `User-Agent`; `NAME_BASE_URL` applies wherever the API's base URL
+  is used (2026-12-03, openapi-gen 17fadcd, bae27f9).
+- [x] OCaml ≥ 4.14 for the Lwt side (runtime, generator, generated code,
+  graphql-select, openapi-lwt and its backends; Async and Eio stay ≥ 5.1),
+  with a 4.14 CI job (2026-12-03). `Openapi_runtime.rng` is
+  `unit -> Random.State.t`.
 - [ ] Credentials the generated `Api` cannot express: HTTP basic, API keys
   in the query or a cookie, requirements made of several schemes (they fall
   back to `NAME_TOKEN`).
@@ -217,9 +236,8 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   users, and API keys in URLs are in the keys in clear. Google's Logging
   confirms `path_reserved`'s semantics (`a%2Fb` sent as `a%252Fb`, as
   Google's Go client).
-- [ ] `path_reserved` keeps only `/` unencoded, while its doc cites RFC
-  6570's `{+name}` (which keeps all reserved characters): fix the doc or
-  the behaviour.
+- [x] `path_reserved`'s docs (fd38a15): RFC 3986's pchar and `/`, not
+  RFC 6570's `{+name}`.
 
 ### Release
 
