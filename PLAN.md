@@ -151,8 +151,8 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   applies); `errors` decoded (a partial result with errors, or an error);
   rate limits recognised in a 200 (`RATE_LIMITED`, `remaining: 0`);
   `fold_connection` for cursor pages.
-- [x] Typed queries, milestone 1 of "GitHub GraphQL SDK for OCaml
-  design.md" (2026-12-03): packages `graphql-select` (selections, printer,
+- [x] Typed queries, milestone 1 of openapi-gen's
+  `doc/graphql-select-design.md` (2026-12-03): packages `graphql-select` (selections, printer,
   decoding, errors routed by path, scalars; jsont and ptime only; nothing
   of GitHub's: error codes from `extensions.code` then `type`, a compact
   printer) and `graphql-select-openapi` (the transport, formerly
