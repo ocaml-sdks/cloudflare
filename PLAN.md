@@ -164,7 +164,17 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
 - [ ] **HTTP transport** (notes: `ocaml_cloud_sdk_http_transport_architecture.md`):
   today every request opens a connection (TLS handshake included), there
   is no HTTP/2 and no per-host concurrency cap (GitHub's secondary limits).
-  1. Measure what connection reuse would save (e.g. a paginated listing).
+  1. [x] Measure what connection reuse would save (2026-12-03,
+     `~/tmp/openapi-scratch/conn-reuse/results.md`): Cloudflare's server
+     time (~250 ms a page) dominates; a new connection costs ~195 ms with
+     libcurl here (Ubuntu's `libupki_openssl` revocation check: ~150 ms of
+     CPU per handshake), ~55 ms with Eio's TLS, ~30 ms with plain OpenSSL.
+     A 20-page listing: 41% faster pooled with lwt-curl, 25% with Eio. The
+     curl backends already negotiate HTTP/2 but use one easy handle per
+     request; cohttp and Eio send `Connection: close`. HTTP/2 only helps a
+     cold fan-out. So: pool the curl backends first (reuse easy handles or
+     a share handle), then a per-host pool in Eio and cohttp; the full
+     transport interface and a pure-OCaml HTTP/2 can wait.
   2. A transport interface below the runners (which keep retries, logs,
      pages): a client handle owning the pool, streaming bodies,
      cancellation, per-host policies.
