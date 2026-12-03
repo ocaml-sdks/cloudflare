@@ -5,7 +5,7 @@ First release.
 ### The REST API
 
 - `cloudflare-api` covers the whole Cloudflare REST API: 144 areas and
-  3,686 operations, generated from Cloudflare's OpenAPI specification,
+  3,687 operations, generated from Cloudflare's OpenAPI specification,
   with their documentation. No operation is skipped. Decoding is lenient,
   like that of Cloudflare's Go SDK, and `gen/overrides.json` corrects the
   specification where the live API differs from it.
@@ -26,7 +26,7 @@ First release.
   625 operation parameters. In JSON, they are RFC 3339 strings with any
   offset, and are encoded in UTC (`Cloudflare_runtime.date_time`). Their
   members are options even when required: `null`, absent and `""` are
-  `None`.
+  `None`. Checked live on DNS records' `modified_on`.
 - Integers that an OCaml `int` cannot hold under wasm_of_ocaml (31 bits)
   or js_of_ocaml (32 bits) have their own types. The 7 `uint32` members,
   such as `cloudflare_asn`, are `Openapi_runtime.Uint32.t`, a private
@@ -62,10 +62,12 @@ First release.
 
 - The generator, the runtime and the runners are a separate project,
   [openapi-gen](https://github.com/ocaml-sdks/openapi-gen), which works
-  with any OpenAPI specification, 3.0 or 3.1. Its packages are
-  `openapi-gen`, `openapi-runtime`, `openapi-lwt` with the backends
-  `openapi-lwt-curl`, `openapi-lwt-cohttp` and `openapi-lwt-js`,
-  `openapi-eio` and `openapi-async`.
+  with any OpenAPI specification, 3.0 or 3.1. It was also tried on
+  Anthropic's and GitHub's. Its packages are `openapi-gen`,
+  `openapi-runtime`, `openapi-lwt` with the backends `openapi-lwt-curl`,
+  `openapi-lwt-cohttp` and `openapi-lwt-js`, `openapi-eio` and
+  `openapi-async`. The backends replace the packages
+  `cloudflare-api-lwt-curl` and so on.
 - `Cloudflare_runtime` is `Openapi_runtime` with Cloudflare's base URL,
   envelope, credentials, settings and logs. `Cloudflare_lwt`,
   `Cloudflare_eio` and `Cloudflare_async` run operations with Lwt, Eio
@@ -83,7 +85,7 @@ First release.
   `next_page_token`. It also handles backward paging
   (`paging.backward`), integer cursors, and lists paginated by the `Link`
   header (`Link_page`), whether the body is the list or an object holding
-  it. Operations paged in their request body raise an error rather than
+  it, and whether there are one or several `Link` headers. Operations paged in their request body raise an error rather than
   return only the first page.
 - Retries follow the API's rules (`Cloudflare_runtime.Api.retry_rules`).
   As in Cloudflare's SDKs, 409 is retried, and requests are retried
@@ -100,7 +102,8 @@ First release.
   not retried. A response body cut short is a transport error with every
   runner.
 - Redirects are followed, to `http` and `https` URLs only, and logged
-  (`Log.Redirect`). `?follow_redirects` turns this off.
+  (`Log.Redirect`). `?follow_redirects` turns this off. libcurl is
+  limited to HTTP and HTTPS.
 - Errors are `Cloudflare_runtime.Error`, also available as
   `Cloudflare_lwt.Error`, `Cloudflare_eio.Error` and
   `Cloudflare_async.Error`. Uncaught, it prints as `API error: ...`. Error

@@ -44,13 +44,13 @@ What has been checked, how, and when. The programs are in `checks/`,
 
 ## The REST API, live
 
-These checks ran on 2026-11-27, with read-only or test resources: the
-zone `vouillon.org`, the KV namespace `ocaml-cloudflare-kv-check`, the R2
-bucket `ocaml-cloudflare-r2-check`, the D1 database
-`ocaml-cloudflare-d1-check` and the queue `ocaml-cloudflare-queue-check`.
-Their names then started with `cfgen-`.
+The checks used read-only or test resources: the zone `vouillon.org`,
+the KV namespace `ocaml-cloudflare-kv-check`, the R2 bucket
+`ocaml-cloudflare-r2-check`, the D1 database `ocaml-cloudflare-d1-check`
+and the queue `ocaml-cloudflare-queue-check`. On 2026-11-27, their names
+started with `cfgen-`.
 
-- **Natively, with Lwt:** DNS records with offset and cursor pagination;
+- **Natively, with Lwt** (2026-11-27): DNS records with offset and cursor pagination;
   error decoding (404, 9106); TLS rejection of bad certificates, on
   badssl.com, with both the curl and cohttp backends
   (`checks/client_check`); the KV, R2 and D1 scenarios.
@@ -83,23 +83,24 @@ Their names then started with `cfgen-`.
 ## Workers, locally
 
 These ran in local workerd, through `wrangler dev`, under both
-js_of_ocaml and wasm_of_ocaml, on 2026-11-28 unless stated otherwise.
+js_of_ocaml and wasm_of_ocaml.
 
-- **Services through bindings:** the KV, R2 and D1 scenarios, and
-  streaming 25 MB. The same scenarios over REST from a Worker.
-- **R2's extras** (`r2_extra_check`): multipart uploads, ranges,
+- **Services through bindings** (2026-11-27): the KV, R2 and D1
+  scenarios, and streaming 25 MB. The same scenarios over REST from a
+  Worker.
+- **R2's extras** (`r2_extra_check`, 2026-11-28): multipart uploads, ranges,
   preconditions and checksums. wrangler's simulation enforces checksums,
   preconditions (including `"*"` etags) and the minimum part size, and
   rejects ranges that start past the end. It leaves the storage class
   empty.
 - **Queues** (`queue_check`): the Worker producer and consumer with text,
   JSON, bytes, a batch and a retry.
-- **Durable Objects** (`do_check`): isolation between objects,
+- **Durable Objects** (`do_check`, 2026-11-28): isolation between objects,
   persistence across requests, ids, a value of 2^40+1 (exact under
   wasm), an exception raised in the object, `fetch`, storage listing,
   SQL including a rolled-back transaction and an SQL error, and an alarm
   firing.
-- **Service bindings and the Cache API** (`svc_check`): a Worker bound to
+- **Service bindings and the Cache API** (`svc_check`, 2026-11-28): a Worker bound to
   itself; `fetch`, methods (including 2^40+1, and an exception raised by
   a method), calls from JavaScript, an unknown method, and the Cache API.
 - **Typed RPC to TypeScript** (`rpc_check`, an OCaml Worker and a
@@ -115,8 +116,8 @@ js_of_ocaml and wasm_of_ocaml, on 2026-11-28 unless stated otherwise.
   server): the first request starts the container, a GET reaches its
   port 8080, `exec` returns stdout, stderr and an exit code of 3, and
   `inspect` and `destroy` work.
-- **WebSockets** (`ws_check`, with `client.mjs` run by Node): text and
-  binary echo, closing with a code, a chat room broadcasting to two
+- **WebSockets** (`ws_check`, with `client.mjs` run by Node, 2026-11-28):
+  text and binary echo, closing with a code, a chat room broadcasting to two
   clients, the auto-response, tags and attachments, a client leaving, an
   OCaml client through a stub, and hibernation itself: after 15 s idle,
   workerd answers with a new instance, and the attachment survived.
@@ -136,7 +137,7 @@ js_of_ocaml and wasm_of_ocaml, on 2026-11-28 unless stated otherwise.
   and structured arguments. wrangler dev reports no exceptions, an `ok`
   outcome even when the producer throws, and no script name, so those
   fields are unchecked.
-- **TCP sockets** (`socket_check`; `run.sh` starts `echo_server.py` on
+- **TCP sockets** (`socket_check`, 2026-11-28; `run.sh` starts `echo_server.py` on
   port 8821 and wrangler dev on port 8822): writing in pieces,
   half-closing, reading the echo and the server's trailer, the end of the
   stream, and closing; all 256 byte values, and 256 KiB arriving in
@@ -149,7 +150,7 @@ js_of_ocaml and wasm_of_ocaml, on 2026-11-28 unless stated otherwise.
   Hyperdrive configuration pointing to the echo server. With
   `sslmode=disable`, the default, wrangler dev then connects directly,
   without its proxy.
-- **Analytics Engine and rate limiting** (`ai_check`, with
+- **Analytics Engine and rate limiting** (`ai_check`, 2026-11-28, with
   `wrangler-local.toml`, the configuration without the AI binding): the
   limiter allows 3 calls per key, then refuses. The local Analytics
   Engine accepts everything, even invalid points.
@@ -160,7 +161,7 @@ js_of_ocaml and wasm_of_ocaml, on 2026-11-28 unless stated otherwise.
   through local bindings; Vectorize and Workflows against JavaScript
   mocks shaped as documented, which check the encoding of arguments and
   the decoding of results, including `Float32Array` vectors.
-- **Initialisation failures** (`init_check`). Under wasm_of_ocaml, an
+- **Initialisation failures** (`init_check`, 2026-11-28). Under wasm_of_ocaml, an
   exception gives `Fatal error: exception Failure("…")`, then "Top-level
   await in module is unsettled". Under js_of_ocaml, it gives
   `OCamlException: OCaml exception during initialisation:

@@ -127,7 +127,7 @@ A body can be read only once, and [Cache.put] reads it: cache a clone, and send 
 
 {1 Streams}
 
-A {b stream} is a JavaScript [ReadableStream] of bytes, wrapped as a [Cloudflare_stream.t]. A stream can go from a source to a response without its bytes entering OCaml's memory. This handler serves an R2 object that way:
+A {b stream} is a JavaScript [ReadableStream] of bytes, wrapped as a [Cloudflare_stream.t], from the library [cloudflare-worker.stream]. A stream can go from a source to a response without its bytes entering OCaml's memory. This handler serves an R2 object that way:
 
 {@ocaml[
 let serve_file req env _ctx =
@@ -253,9 +253,9 @@ let () =
       else Lwt.map ignore (Cloudflare_email.forward msg "me@example.com"))
 ]}
 
-Call [handle] before [Cloudflare_worker.run]. Messages are [Cloudflare_worker_bindings.Incoming_email.t]s, a {{!page-generated_bindings} generated binding}. They also have [reply], and [raw] for the whole message as a stream.
+Call [handle] before [Cloudflare_worker.run]. Messages are [Cloudflare_worker_bindings.Incoming_email.t]s, a {{!page-generated_bindings} generated binding}, from the library [cloudflare-worker.bindings]. They also have [reply], and [raw] for the whole message as a stream.
 
-To send email, use a [send_email] binding. The message is a raw RFC 5322 message, made with [Cloudflare_email_message.make]:
+To send email, use a [send_email] binding. The message is a raw RFC 5322 message, made with [Cloudflare_email_message.make], from the library [cloudflare-worker.email-message]:
 
 {@ocaml[
 let notify env text =
@@ -271,7 +271,7 @@ let notify env text =
 
 {1 Tail Workers}
 
-A {b tail Worker} receives, after each invocation of other Workers, what happened during it: the event, the logs, uncaught exceptions and the outcome. The Workers to watch name it in their [tail_consumers]. This one prints the exceptions:
+A {b tail Worker} receives, after each invocation of other Workers, what happened during it: the event, the logs, uncaught exceptions and the outcome. The Workers to watch name it in their [tail_consumers]. [Cloudflare_tail] (library [cloudflare-worker.tail]) registers its handler. This one prints the exceptions:
 
 {@ocaml[
 let () =

@@ -3,7 +3,7 @@
 This repository lets you use Cloudflare from OCaml, in two ways:
 
 - **Call Cloudflare's REST API**, from a native program or from a Worker.
-  All of it is covered: 144 areas and 3,686 operations, generated from
+  All of it is covered: 144 areas and 3,687 operations, generated from
   Cloudflare's OpenAPI specification, with their documentation. You send
   the requests with Lwt, Eio or Async.
 - **Write Cloudflare Workers in OCaml**, compiled to JavaScript with

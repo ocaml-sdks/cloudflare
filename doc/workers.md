@@ -178,7 +178,7 @@ other.
 ## Streams
 
 A **stream** is a JavaScript `ReadableStream` of bytes, wrapped as a
-`Cloudflare_stream.t`. A stream can go from a source to a response
+`Cloudflare_stream.t`, from the library `cloudflare-worker.stream`. A stream can go from a source to a response
 without its bytes entering OCaml's memory. This handler serves an R2
 object that way:
 
@@ -356,11 +356,13 @@ let () =
 
 Call `handle` before `Cloudflare_worker.run`. Messages are
 `Cloudflare_worker_bindings.Incoming_email.t`s, a
-[generated binding](generated-bindings.md). They also have `reply`, and
+[generated binding](generated-bindings.md), from the library
+`cloudflare-worker.bindings`. They also have `reply`, and
 `raw` for the whole message as a stream.
 
 To send email, use a `send_email` binding. The message is a raw RFC 5322
-message, made with `Cloudflare_email_message.make`:
+message, made with `Cloudflare_email_message.make`, from the library
+`cloudflare-worker.email-message`:
 
 ```ocaml
 let notify env text =
@@ -378,8 +380,9 @@ let notify env text =
 
 A **tail Worker** receives, after each invocation of other Workers, what
 happened during it: the event, the logs, uncaught exceptions and the
-outcome. The Workers to watch name it in their `tail_consumers`. This
-one prints the exceptions:
+outcome. The Workers to watch name it in their `tail_consumers`.
+`Cloudflare_tail` (library `cloudflare-worker.tail`) registers its
+handler. This one prints the exceptions:
 
 ```ocaml
 let () =

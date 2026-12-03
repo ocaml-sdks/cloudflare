@@ -13,8 +13,9 @@ the interface runs in a Worker and natively alike.
 | Queues | `Cloudflare_queues.Producer` | `Cloudflare_worker.Queues` | `Cloudflare_services_lwt.Queues` |
 | Workers AI | `Cloudflare_ai.S` | `Cloudflare_worker.Ai` | `Cloudflare_services_lwt.Ai` |
 
-The interfaces are in the `cloudflare-services` package, and the
-bindings in `cloudflare-worker`. The REST implementations with Lwt are
+The interfaces are in the `cloudflare-services` package, as the
+libraries `cloudflare-services.kv`, `.r2`, `.d1`, `.queues` and `.ai`.
+The bindings are in `cloudflare-worker`. The REST implementations with Lwt are
 in `cloudflare-services-lwt`, and work wherever `Cloudflare_lwt` does,
 natively and in Workers. `Cloudflare_services_eio` and
 `Cloudflare_services_async` have the same modules, for Eio and Async.

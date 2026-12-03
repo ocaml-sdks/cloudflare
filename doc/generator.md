@@ -35,15 +35,16 @@ fetches the specification from Cloudflare's
 [api-schemas](https://github.com/cloudflare/api-schemas) repository, at
 its latest commit or at `REV`, regenerates `api/`, and prints what
 changed in the OCaml interfaces: the groups, operations and types
-removed or added. With `-v`, it also lists their names. Review the
+removed or added. `dev/tools/api_diff -v OLD NEW`, which the script runs without `-v`,
+lists their names. Review the
 changes with `git diff`, then commit `gen/spec/` and `api/` together.
 
 A weekly workflow, `.github/workflows/spec-update.yml`, does this on its
 own. It pushes the result to the branch `spec-update`, opens or updates
 a pull request with the summary, and starts CI on it.
 
-Names are stable across updates: a type is renamed only when Cloudflare
-renames or changes its schema.
+Names are stable across updates: a type is renamed when Cloudflare
+renames or changes its schema, and very rarely otherwise.
 
 ## Correcting the specification
 
@@ -102,8 +103,12 @@ let zone_rulesets ~zone_id =
 The other two, the NEL settings, get their group from `gen/groups.json`.
 Their function names come from the HTTP method and the path, as in
 Cloudflare's SDKs: `list`, `get`, `create`, `update`, `edit`, `delete`,
-or the name of an action. In all, 3,686 operations are generated, and
-none is skipped.
+or the name of an action.
+
+None of the other operations is skipped. An operation that takes either
+a JSON or a multipart body gets two functions, such as `update` and
+`update_multipart`: there are 6 of them, so the generator reports 3,687
+operations.
 
 ## The Workers bindings
 
