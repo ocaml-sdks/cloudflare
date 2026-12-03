@@ -245,7 +245,15 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   appending signature and structure items to a schema module (recursive
   groups included); (2) an IR type naming another type than a module's
   `t` (e.g. `Named_ty of string * string` with its codec) instead of a
-  `Profile.scalar`. After the runtime split (same files).
+  `Profile.scalar`. Decided instead (the user, 2026-12-03): merge-patch
+  constructors in openapi-gen itself, after the runtime split: a profile
+  predicate `merge_patch : operation -> bool` (default: the body's content
+  type is `application/merge-patch+json`; Cloudflare's 6 Workers edit
+  operations), the four items (`type patch = private Jsont.json`,
+  `patch_jsont`, `patch`, `patch_of`) in the schemas reachable from such
+  bodies through object members, the operation's body as `M.patch`, and
+  gcloud's `Patch.value`/`Patch.diff` (RFC 7396) in openapi-runtime;
+  ported from gcloud's implementation and tests, with that session.
 - [x] `path_reserved`'s docs (fd38a15): RFC 3986's pchar and `/`, not
   RFC 6570's `{+name}`.
 
