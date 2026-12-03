@@ -1,81 +1,109 @@
 {0 Generated Worker bindings}
 
-Bindings to Workers runtime APIs, generated from the runtime's TypeScript declarations.
+Besides KV, R2, D1, Queues and Workers AI, a Worker can be bound to many other Cloudflare products: Vectorize indexes, Hyperdrive databases, Images, AI Search, and more. Their OCaml bindings are generated from the TypeScript declarations of the Workers runtime, with the documentation of each function. They are the library [cloudflare-worker.bindings], module [Cloudflare_worker_bindings].
 
-[cloudflare-gen-workers] ([gen/gen-workers.sh]) generates bindings from the Workers runtime's TypeScript declarations ([gen/workers/types/runtime.d.ts], extracted to JSON by [gen/workers/extract/extract.mjs]). [gen/workers/bindings.json] lists the modules; they are committed in [worker/generated/] ([cloudflare-worker.bindings]). There are 19 of them:
+{1 Using a generated binding}
+
+This handler searches a Vectorize index for the three vectors nearest to a query vector:
+
+{@ocaml[
+module V = Cloudflare_worker_bindings.Vectorize
+
+let nearest env vector =
+  let open Lwt.Syntax in
+  let+ found = V.query (Env.vectors env) vector ~options:(V.Query_options.make ~top_k:3. ()) in
+  Cloudflare_worker.Response.text
+    (String.concat "\n" (List.map (fun (m : V.Match.t) -> Printf.sprintf "%s %.3f" m.id m.score) found.matches))
+]}
+
+Each binding module has an [of_env] function, like [Cloudflare_worker.Kv], and [cloudflare-gen-env] gives each binding of the wrangler configuration its type in [Env]: here [Env.vectors env] is a [V.t].
+
+The modules follow the TypeScript declarations:
+
+{ul
+{- A class becomes an abstract type [t], with functions for its methods and its properties.}
+{- A method that returns a promise returns an Lwt promise.}
+{- An optional parameter becomes an optional argument, such as [~options] above.}
+{- An interface becomes a record, with a jsont codec and a [make] function, such as [V.Query_options.make].}
+{- A union becomes a variant, and [T | null] an option.}
+{- Numbers are floats, and byte arrays, such as [ArrayBuffer] or [Uint8Array], are OCaml strings.}}
+
+Values cross into JavaScript through their JSON encoding. Typed arrays of numbers, such as Vectorize's [Float32Array] vectors, are therefore [float list]s.
+
+Where TypeScript has several signatures for one method, each gets its own function. For example, Browser Rendering's [quickAction(action: "pdf", …)] becomes [pdf], alongside [screenshot] and the other actions.
+
+Other bindings are simpler. A Secrets Store secret has one function:
+
+{@ocaml[
+let api_key env = Cloudflare_worker_bindings.Secrets_store.get (Env.api_key env)
+]}
+
+and [Hyperdrive.connect] opens a {{!page-workers} TCP socket} to the database, through Hyperdrive's connection pool:
+
+{@ocaml[
+let database env = Cloudflare_worker_bindings.Hyperdrive.connect (Env.hyperdrive env)
+]}
+
+{1 The bindings}
 
 {t
-| Module | Binding |
+| Module of [Cloudflare_worker_bindings] | Product |
 |---|---|
-| [Cloudflare_worker_bindings.Vectorize] | Vectorize |
-| [Cloudflare_worker_bindings.Hyperdrive] | Hyperdrive |
-| [Cloudflare_worker_bindings.Workflow] ([Instance]) | Workflows |
-| [Cloudflare_worker_bindings.Secrets_store] | Secrets Store |
-| [Cloudflare_worker_bindings.Send_email] | Email (sending) |
-| [Cloudflare_worker_bindings.Images] ([Hosted], [Handle], [Transformer], [Transformation_result]) | Images |
-| [Cloudflare_worker_bindings.Browser_run] | Browser Rendering |
-| [Cloudflare_worker_bindings.Dispatch_namespace] | Workers for Platforms |
-| [Cloudflare_worker_bindings.Ai_search] ([Instance], [Items], [Item], [Jobs], [Job]) | AI Search |
-| [Cloudflare_worker_bindings.Media] ([Transformer], [Generator], [Result]) | Media Transformations |
-| [Cloudflare_worker_bindings.Stream] ([Videos], [Video_handle], [Captions], [Downloads], [Watermarks]) | Stream |
-| [Cloudflare_worker_bindings.Artifacts] ([Repo]) | Artifacts |
-| [Cloudflare_worker_bindings.Agent_memory] ([Profile]) | Agent Memory |
-| [Cloudflare_worker_bindings.Analytics_sql] | Analytics Engine SQL |
-| [Cloudflare_worker_bindings.Pipeline] | Pipelines |
-| [Cloudflare_worker_bindings.Hello_world] | the runtime's example binding |
-| [Cloudflare_worker_bindings.Container] ([Exec_process]) | Containers ([Cloudflare_durable_object.State.container]) |
-| [Cloudflare_worker_bindings.Incoming_email] | a received email ([Cloudflare_email.handle]) |
-| [Cloudflare_worker_bindings.Trace_item] | what a tail Worker receives ([Cloudflare_tail.handle]) |
+| [Vectorize] | Vectorize |
+| [Hyperdrive] | Hyperdrive |
+| [Workflow], with [Instance] | Workflows |
+| [Secrets_store] | Secrets Store |
+| [Send_email] | Email, sending |
+| [Images], with [Hosted], [Handle], [Transformer], [Transformation_result] | Images |
+| [Browser_run] | Browser Rendering |
+| [Dispatch_namespace] | Workers for Platforms |
+| [Ai_search], with [Instance], [Items], [Item], [Jobs], [Job] | AI Search |
+| [Media], with [Transformer], [Generator], [Result] | Media Transformations |
+| [Stream], with [Videos], [Video_handle], [Captions], [Downloads], [Watermarks] | Stream |
+| [Artifacts], with [Repo] | Artifacts |
+| [Agent_memory], with [Profile] | Agent Memory |
+| [Analytics_sql] | Analytics Engine SQL |
+| [Pipeline] | Pipelines |
+| [Hello_world] | The runtime's example binding |
+| [Container], with [Exec_process] | Containers, from [Cloudflare_durable_object.State.container] |
+| [Incoming_email] | A received email, from [Cloudflare_email.handle] |
+| [Trace_item] | What a tail Worker receives, from [Cloudflare_tail.handle] |
 }
 
-[cloudflare-gen-env] reads [bindings.json] too, so every generated binding (including submodules, e.g. [Cloudflare_worker_bindings.Ai_search.Instance] for an [ai_search] binding) gets its OCaml type in [env.mli].
+Some modules have submodules for the other classes they return, such as [Workflow.Instance] for a Workflow's instances. Objects that are not part of a listed class, and types that the generator cannot translate, are raw JavaScript values.
+
+Types that already have OCaml bindings are used as they are: a [Fetcher] is a [Cloudflare_worker.Service.t], a [ReadableStream] a [Cloudflare_stream.t], and a [Socket] a [Cloudflare_socket.t].
+
+With Eio, [Cloudflare_worker_eio_bindings] has the same modules in direct style (see {{!page-workers_eio} Workers with Eio}).
+
+KV, R2, D1, Queues, Durable Objects and Workers AI stay hand-written. Their TypeScript methods are overloaded on literal arguments or generic, so that none of KV's five methods translates as it is. Their bindings also share interfaces with the REST implementations (see {{!page-services} Services}).
+
+{1 Adding or updating a binding}
+
+[gen/workers/bindings.json] lists the bindings to generate. The entry of Vectorize reads:
+
+{[
+{
+  "module": "vectorize",
+  "class": "Vectorize",
+  "prefix": "Vectorize",
+  "title": "Vectorize: vector search indexes, through a [vectorize] binding.",
+  "overrides": {
+    "VectorizeIndexInfo.processedUpToDatetime": { "kw": "string" },
+    "VectorizeIndexInfo.processedUpToMutation": { "kw": "string" }
+  }
+}
+]}
 
 {ul
-{- {b Data types:} [Ts_schema] converts TypeScript types to JSON Schema, and the REST API's normaliser and emitter turn them into OCaml types with jsont codecs. This handles interfaces, type literals, intersections, [Partial]/[Pick]/[Omit], [Exclude], [Record], generics (instantiated in place), and unions (tagged, untagged, or enums).
+{- [module] names the OCaml module, and [class] the TypeScript class it binds. The types that the class uses become submodules, named after their TypeScript names without [prefix].}
+{- [handles] lists the other classes that become submodules with functions, such as [{"WorkflowInstance": "Instance"}].}
+{- [overloads] names each signature of an overloaded method, or skips it with [null].}
+{- [overrides] corrects the declarations, as [gen/overrides.json] does for the REST API. Vectorize declares these two members as numbers, but they are a date and an identifier: TypeScript never checks declarations at run time, so such errors go unnoticed there.}
+{- [externals], at the top of the file, maps TypeScript types to existing OCaml modules.}}
 
-{ul
-{- Values cross the JS boundary through their JSON encoding, so typed arrays become [float list]. [Cloudflare_js.decode] turns typed arrays into arrays.}}}
-{- {b Classes:} each listed class becomes an abstract type [t], with its properties as getters and its methods as functions. A promise becomes [Lwt.t], an optional parameter becomes [?label], and [T | null] becomes [option].
+[gen/gen-workers.sh] then regenerates [worker/generated/] from [bindings.json] and the runtime's declarations, [gen/workers/types/runtime.d.ts]. These come from [wrangler types --include-env=false]. The script reads them with the TypeScript compiler, so it needs [npm ci --prefix gen/workers/extract] first. The output is committed, and CI checks that it is what the script produces.
 
-{ul
-{- Other listed classes become submodules (e.g. [Cloudflare_worker_bindings.Workflow.Instance]).}
-{- Other objects with methods are raw JS values.}
-{- Submodules come in dependency order. A cyclic reference, or one from a submodule to the main class, is a raw JS value.}}}
-{- {b Externals:} types that already have OCaml bindings are used as is: [Fetcher] ([Cloudflare_worker.Service]), [Response], [Request] ([Cloudflare_worker]), [ReadableStream] ([Cloudflare_stream]), [EmailMessage] ([Cloudflare_email_message]), and [Socket] ([Cloudflare_socket], e.g. for [Cloudflare_worker_bindings.Hyperdrive.connect]).}
-{- {b Overloads:} ["overloads"] gives each signature of a method a name, or skips it ([null]). For example, Browser Rendering's [quickAction(action: "pdf", …)] becomes [pdf], [screenshot], ….
+Methods with rest parameters or callbacks are not generated, and neither are overloads that [bindings.json] does not name. Each module's documentation lists what it leaves out; currently, nothing is left out.
 
-{ul
-{- A parameter whose type is a single string literal is passed as a constant, not exposed.}
-{- [SendEmail.send] exposes both the builder form ([send]) and the raw [Cloudflare_email_message.t] form ([send_message], constructed with [Cloudflare_email_message.make]).}}}
-{- {b Bytes:} [ArrayBuffer], [ArrayBufferView] and [Uint8Array] values are OCaml strings ([Cloudflare_js.bytes_jsont]): [decode] accepts [ArrayBuffer]s, typed arrays and [DataView]s, and [encode] produces a JS [Uint8Array].}
-{- {b Promise-typed properties} (e.g. [ExecProcess.exitCode]) are Lwt getters.}
-{- {b Getters:} objects of runtime classes often keep their properties as getters on the prototype, which [JSON.stringify] skips: a container exec's [exitCode] decoded as 0 through lenient decoding. So [Cloudflare_js.decode] copies prototype getters into plain objects first.}
-{- {b Inherited members} ([extends]) are included.}
-{- {b Unions of object types} (e.g. Email's "at least one of [to], [cc], [bcc]") have all their properties, required where every alternative requires them.}
-{- {b Docs} come from the JSDoc comments, including [@param], [@returns] and [{@link}], which odoc would otherwise read as a code block.}
-{- {b Not generated:} methods with rest or callback parameters, and overloads with no name in [bindings.json]. Each module's documentation lists them. Currently, all methods are generated.}
-{- [checks/gen_check] checks, under both compilers in local workerd:
-
-{ul
-{- Hyperdrive and Secrets Store through local bindings;}
-{- also through local bindings (route [/more]):
-
-{ul
-{- Hello World: set, then get;}
-{- Email: send;}
-{- Pipelines: send;}
-{- Artifacts: create, get, info, list and delete;}
-{- Stream: list videos and watermarks;}
-{- Images: [info] of a PNG;}}}
-{- Vectorize and Workflows against JS mocks shaped as documented. Real ones need account resources (a Vectorize index), or a Workflow class, which [checks/wf_check] provides. The mocks check argument encoding and result decoding, including [Float32Array] vectors.}}}
-{- {b Corrections:} ["overrides"] in [gen/workers/bindings.json] map [Decl.member] to a corrected type, as [gen/overrides.json] does for the OpenAPI spec. The first one came from the live Vectorize check: [VectorizeIndexInfo.processedUpToDatetime] and [processedUpToMutation] are declared as [number], but they are an ISO 8601 date and a UUID. TypeScript never checks declarations at run time, so errors like this go unnoticed there.}
-{- {b Vectorize, live} ([checks/vec_check], 2026-11-28): a 32-dimension index (Vectorize's minimum), created for the check and deleted after. Under both compilers, through [wrangler dev]'s remote binding:
-
-{ul
-{- upsert, then describe;}
-{- query (with values and metadata, and filtered on an indexed metadata field);}
-{- [query_by_id], [get_by_ids] (with a missing id), and delete.}
-{- Mutations apply asynchronously, and [describe] can show them before queries do.}
-{- [wrangler types] calls every Vectorize binding [VectorizeIndex] (the beta API), so [cloudflare-gen-env] maps that to the v2 binding too.}}}
-{- {b CI} checks that [worker/generated/] is what [gen/gen-workers.sh] produces. It extracts [runtime.json] again with the TypeScript compiler ([npm ci --prefix gen/workers/extract]).}
-{- {b Hand-written bindings stay:} the KV, R2, D1, Queues, Durable Object and AI bindings are overloaded or generic in TypeScript (KV: 0 of 5 methods translate as is). They also share interfaces with their REST implementations.}}
+After adding or removing a binding, update the Eio wrappers as well: [dune build @worker/eio/bindings/runtest] fails, and [dune promote] updates their rules.

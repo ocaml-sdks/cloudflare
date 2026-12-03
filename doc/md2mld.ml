@@ -8,7 +8,7 @@ let pages =
   List.map
     (fun (md, page) -> (md, ("cloudflare-api", page)))
     [ ("rest-api", "rest_api"); ("generator", "generator"); ("checks", "checks"); ("services", "services");
-      ("workers", "workers"); ("durable-objects", "durable_objects"); ("generated-bindings", "generated_bindings") ]
+      ("workers", "workers"); ("workers-eio", "workers_eio"); ("durable-objects", "durable_objects"); ("generated-bindings", "generated_bindings") ]
 
 let () =
   match Sys.argv with
