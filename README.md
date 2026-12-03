@@ -155,8 +155,8 @@ the REST API's, converted from the OpenAPI specification. The guides:
 ## Layout
 
 - `api/`: the generated REST API, one directory and library per area.
-- `runtime/`: `Cloudflare_runtime` (`Openapi_runtime` with Cloudflare's
-  base URL, envelope, credentials, settings and logs); `runtime/lwt/`,
+- `runtime/`: `Cloudflare_runtime` (`Openapi_runtime` and `Openapi_runner`
+  with Cloudflare's base URL, envelope, credentials, settings and logs); `runtime/lwt/`,
   `runtime/eio/`, `runtime/async/`: `Cloudflare_lwt`, `Cloudflare_eio`
   and `Cloudflare_async`, the instances of openapi-gen's runners for
   Cloudflare's API.

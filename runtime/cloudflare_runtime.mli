@@ -6,11 +6,17 @@
     {!of_http} decodes the HTTP response. [Cloudflare_lwt] (native and
     Workers), [Cloudflare_eio] and [Cloudflare_async] are such runners.
 
-    This module is [Openapi_runtime] with Cloudflare's base URL, response
-    envelopes, credentials, settings and logs. *)
+    This module is [Openapi_runtime] (what generated code needs) and
+    [Openapi_runner] (what the runners share: errors, credentials,
+    retries...), with Cloudflare's base URL, response envelopes,
+    credentials, settings and logs. *)
 
 include module type of struct
   include Openapi_runtime
+end
+
+include module type of struct
+  include Openapi_runner
 end
 
 val base_url : string

@@ -97,7 +97,7 @@ let print_records ~zone_name =
 - **Retries and timeouts:** as in Cloudflare's official SDKs, requests are
   retried on transport errors and on HTTP 408, 409, 429 and 5xx
   (`Cloudflare_runtime.Api.retry_rules`; see openapi-gen's
-  `Openapi_runtime.Retry`).
+  `Openapi_runner.Retry`).
   - By default there are 2 retries, with exponential backoff and jitter,
     from 0.5 s up to 8 s.
   - The delay the server asks for is honoured: `retry-after-ms`, or
@@ -119,7 +119,7 @@ let print_records ~zone_name =
   - Redirects are followed (301, 302, 307, 308; 303 as a `GET`), up to 5,
     credentials kept only on the same origin, except for operations that
     only redirect (whose response is `Raw`); `~follow_redirects` says
-    otherwise (see openapi-gen's `Openapi_runtime.Redirect`). Requests are
+    otherwise (see openapi-gen's `Openapi_runner.Redirect`). Requests are
     not paced (`Api.pacing` is `Pacing.none`).
   - `Cloudflare_runtime.Retry.make` builds a policy: number of retries,
     delays, and the longest delay waited for; which statuses are retried is

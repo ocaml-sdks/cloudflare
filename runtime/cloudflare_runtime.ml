@@ -1,8 +1,9 @@
-(* Cloudflare's API on top of Openapi_runtime: its base URL, response
-   envelope, credentials, errors, transport helpers, retries, logs and
-   settings. *)
+(* Cloudflare's API on top of Openapi_runtime and Openapi_runner: its base
+   URL, response envelope, credentials, errors, transport helpers,
+   retries, logs and settings. *)
 
 include Openapi_runtime
+include Openapi_runner
 
 let base_url = "https://api.cloudflare.com/client/v4"
 
@@ -66,7 +67,7 @@ let version =
 let default_user_agent = Printf.sprintf "cloudflare-ocaml/%s (OCaml %s)" version Sys.ocaml_version
 
 let to_http ?(base_url = base_url) ?user_agent ~auth op =
-  Openapi_runtime.to_http ~base_url ~agent:default_user_agent ?user_agent ~auth op
+  Openapi_runner.to_http ~base_url ~agent:default_user_agent ?user_agent ~auth op
 
 module Auth = struct
   let from_env ?(getenv = Sys.getenv_opt) () =

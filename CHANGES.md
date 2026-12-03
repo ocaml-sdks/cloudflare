@@ -60,7 +60,7 @@ First release.
   same interfaces. Credentials are `Token`, `Headers`, or
   `Cloudflare_runtime.key ~email ~key` and `service_key` (the legacy global
   key and user service keys, as headers). An uncaught error prints as
-  `API error: ...` (it is `Openapi_runtime.Error`, the same exception as
+  `API error: ...` (it is `Openapi_runner.Error`, the same exception as
   `Cloudflare_lwt.Error`). Errors have a `Status` case for
   error bodies of the form `{"error": {"type", "message"}}`.
   `Openapi_runtime.Sse` parses server-sent events (Workers AI's streams
