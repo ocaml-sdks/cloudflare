@@ -224,7 +224,7 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   (resumable chunks); 403s classified as rate limits are wrong for Google
   (per-API rules). Done: `Emit`'s global refs (an `Emit.env`, c52d97b),
   403s as rate limits only with GitHub's rules (a6cb80b, e185029).
-- [ ] From the gcloud session (2026-12-03, its notes in
+- [x] From the gcloud session (2026-12-03, its notes in
   `~/tmp/gcloud/dev/notes/generator-pass-2.md`): (1) odoc 3.2.1 cannot
   resolve `{!Gcloud_runtime.Error}` in a runtime including
   `Openapi_runtime` (two `Error` exceptions for odoc): the split of
@@ -235,8 +235,9 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   doc: MD5 does not resist chosen collisions in a store shared between
   users, and API keys in URLs are in the keys in clear. Google's Logging
   confirms `path_reserved`'s semantics (`a%2Fb` sent as `a%252Fb`, as
-  Google's Go client).
-- [ ] From the gcloud session (2026-12-03, its notes in
+  Google's Go client). Done in openapi-gen 8c9140e: `Openapi_runner`
+  (`openapi-runtime.runner`), `Profile.param_formats`, the `Cache.key` doc.
+- [x] From the gcloud session (2026-12-03, its notes in
   `~/tmp/gcloud/dev/notes/patch-constructors.md`): gcloud generates
   merge-patch constructors (`type patch`, `patch_jsont`, `patch`,
   `patch_of`) for 227 schema modules by editing our output as text. Two
@@ -254,6 +255,13 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   bodies through object members, the operation's body as `M.patch`, and
   gcloud's `Patch.value`/`Patch.diff` (RFC 7396) in openapi-runtime;
   ported from gcloud's implementation and tests, with that session.
+  Done in openapi-gen 4bf4c75: `Profile.merge_patch` (default
+  `Profile.content_type_merge_patch`), `Openapi_runtime.Patch`, gcloud's 25
+  test bodies byte-identical (gen/test/patch). Here (9b27b923): the 6
+  Workers edit operations take `M.patch` (31 modules gained patch items,
+  +0.13%). Also fixed there: a JSON body whose operation does not list
+  `application/json` is sent with its declared type (our 6 SCIM
+  operations: `application/scim+json`).
 - [x] `path_reserved`'s docs (fd38a15): RFC 3986's pchar and `/`, not
   RFC 6570's `{+name}`.
 
