@@ -145,6 +145,22 @@ module Secret_patch_request : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?secrets:Secret.t option Cloudflare_runtime.String_map.t option ->
+    ?version_tags:Jsont.json option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Cloudflare_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. *)
 end
 
 (** {1 Operations}
@@ -198,7 +214,7 @@ val bulk_edit :
   account_id:string ->
   dispatch_namespace:string ->
   script_name:string ->
-  body:Secret_patch_request.t ->
+  body:Secret_patch_request.patch ->
   unit ->
   Secret.t Cloudflare_runtime.String_map.t Cloudflare_runtime.op
 (** Patch multiple Workers for Platforms script secrets.
@@ -215,6 +231,8 @@ Usage:
 {b Request:} [PATCH /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets-bulk]
 
 {b Accepted API token permissions} (at least one required){b :} Workers Scripts Write, Workers Admin, Workers Editor, Workers Namespace Admin, Workers Namespace Editor.
+
+{b Merge patch:} [body] says what changes ([Secret_patch_request.patch], or [Secret_patch_request.patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]: some servers ignore it, or clear a member only with its zero value), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 @param account_id Identifier.
 

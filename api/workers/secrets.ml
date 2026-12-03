@@ -174,6 +174,19 @@ module Secret_patch_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?secrets ?version_tags () = { secrets; version_tags }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?secrets ?version_tags () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.map "secrets" Secret.jsont secrets;
+        Cloudflare_runtime.Patch.value "version_tags" Jsont.json version_tags;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 let list ~account_id ~script_name () =
@@ -219,7 +232,8 @@ let bulk_edit ~account_id ~script_name ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id script_name);
            "/secrets-bulk";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Secret_patch_request.jsont, body))
+    ~body:
+      (Cloudflare_runtime.Json_body (Secret_patch_request.patch_jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont

@@ -327,6 +327,8 @@ let create ~account_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/scim/v2/Groups";
          ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Content-Type", "application/scim+json") ] ])
     ~body:(Cloudflare_runtime.Json_body (Scim_group_create_request.jsont, body))
     ~response:(Cloudflare_runtime.Json Scim_group.jsont) ()
 
@@ -352,6 +354,8 @@ let update ~account_id ~group_id ~body () =
            "/scim/v2/Groups/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id group_id);
          ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Content-Type", "application/scim+json") ] ])
     ~body:
       (Cloudflare_runtime.Json_body (Scim_group_replace_request.jsont, body))
     ~response:(Cloudflare_runtime.Json Scim_group.jsont) ()
@@ -366,6 +370,8 @@ let edit ~account_id ~group_id ~body () =
            "/scim/v2/Groups/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id group_id);
          ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Content-Type", "application/scim+json") ] ])
     ~body:
       (Cloudflare_runtime.Json_body (Scim_group_patch_op_request.jsont, body))
     ~response:(Cloudflare_runtime.Json Scim_group.jsont) ()

@@ -26,6 +26,21 @@ module Worker_observability_agents = struct
 
   let make ?enabled ?head_sampling_rate ?persist () =
     { enabled; head_sampling_rate; persist }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enabled ?head_sampling_rate ?persist () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
+          head_sampling_rate;
+        Cloudflare_runtime.Patch.value "persist" Jsont.bool persist;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Worker_observability_issues = struct
@@ -40,6 +55,16 @@ module Worker_observability_issues = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enabled () = { enabled }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enabled () =
+    Cloudflare_runtime.Patch.make
+      [ Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Worker_observability_logs = struct
@@ -76,6 +101,26 @@ module Worker_observability_logs = struct
   let make ?destinations ?enabled ?head_sampling_rate ?invocation_logs ?persist
       () =
     { destinations; enabled; head_sampling_rate; invocation_logs; persist }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?destinations ?enabled ?head_sampling_rate ?invocation_logs ?persist
+      () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "destinations" (Jsont.list Jsont.string)
+          destinations;
+        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
+          head_sampling_rate;
+        Cloudflare_runtime.Patch.value "invocation_logs" Jsont.bool
+          invocation_logs;
+        Cloudflare_runtime.Patch.value "persist" Jsont.bool persist;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Worker_observability_traces_propagation_policy = struct
@@ -139,6 +184,27 @@ module Worker_observability_traces = struct
   let make ?destinations ?enabled ?head_sampling_rate ?persist
       ?propagation_policy () =
     { destinations; enabled; head_sampling_rate; persist; propagation_policy }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?destinations ?enabled ?head_sampling_rate ?persist
+      ?propagation_policy () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "destinations" (Jsont.list Jsont.string)
+          destinations;
+        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
+          head_sampling_rate;
+        Cloudflare_runtime.Patch.value "persist" Jsont.bool persist;
+        Cloudflare_runtime.Patch.value "propagation_policy"
+          Worker_observability_traces_propagation_policy.jsont
+          propagation_policy;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Worker_observability = struct
@@ -209,6 +275,31 @@ module Worker_observability = struct
       redact_query_string;
       traces;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?agents ?enabled ?head_sampling_rate ?issues ?logs
+      ?redact_query_string ?traces () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "agents"
+          Worker_observability_agents.patch_jsont agents;
+        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
+          head_sampling_rate;
+        Cloudflare_runtime.Patch.value "issues"
+          Worker_observability_issues.patch_jsont issues;
+        Cloudflare_runtime.Patch.value "logs"
+          Worker_observability_logs.patch_jsont logs;
+        Cloudflare_runtime.Patch.value "redact_query_string" Jsont.bool
+          redact_query_string;
+        Cloudflare_runtime.Patch.value "traces"
+          Worker_observability_traces.patch_jsont traces;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Cache_options = struct
@@ -225,6 +316,20 @@ module Cache_options = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cross_version_cache ~enabled () = { cross_version_cache; enabled }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?cross_version_cache ?enabled () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "cross_version_cache" Jsont.bool
+          cross_version_cache;
+        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Env_binding_item = struct
@@ -254,6 +359,19 @@ module Limits = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cpu_ms ?subrequests () = { cpu_ms; subrequests }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?cpu_ms ?subrequests () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "cpu_ms" Jsont.int cpu_ms;
+        Cloudflare_runtime.Patch.value "subrequests" Jsont.int subrequests;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Observability = struct
@@ -324,6 +442,31 @@ module Observability = struct
       redact_query_string;
       traces;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?agents ?enabled ?head_sampling_rate ?issues ?logs
+      ?redact_query_string ?traces () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "agents"
+          Worker_observability_agents.patch_jsont agents;
+        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
+          head_sampling_rate;
+        Cloudflare_runtime.Patch.value "issues"
+          Worker_observability_issues.patch_jsont issues;
+        Cloudflare_runtime.Patch.value "logs"
+          Worker_observability_logs.patch_jsont logs;
+        Cloudflare_runtime.Patch.value "redact_query_string" Jsont.bool
+          redact_query_string;
+        Cloudflare_runtime.Patch.value "traces"
+          Worker_observability_traces.patch_jsont traces;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Placement_info_no_status_with_mode = struct
@@ -686,6 +829,30 @@ module Previews_base_config = struct
       placement;
       tail_consumers;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?cache_options ?env ?limits ?logpush ?observability ?placement
+      ?tail_consumers () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "cache_options" Cache_options.patch_jsont
+          cache_options;
+        Cloudflare_runtime.Patch.map "env" Env_binding_item.jsont env;
+        Cloudflare_runtime.Patch.value "limits" Limits.patch_jsont limits;
+        Cloudflare_runtime.Patch.value "logpush" Jsont.bool logpush;
+        Cloudflare_runtime.Patch.value "observability" Observability.patch_jsont
+          observability;
+        Cloudflare_runtime.Patch.value "placement"
+          Placement_info_no_status.jsont placement;
+        Cloudflare_runtime.Patch.value "tail_consumers"
+          (Jsont.list Previews_base_config_tail_consumers_item.jsont)
+          tail_consumers;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Worker_references_dispatch_namespace_outbounds_item = struct
@@ -898,6 +1065,20 @@ module Worker_subdomain = struct
 
   let make ?enabled ?preview_url_suffix ?previews_enabled ?url () =
     { enabled; preview_url_suffix; previews_enabled; url }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enabled ?previews_enabled () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Cloudflare_runtime.Patch.value "previews_enabled" Jsont.bool
+          previews_enabled;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Worker = struct
@@ -1249,6 +1430,30 @@ module Edit_body = struct
       tail_consumers;
       updated_on;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?logpush ?name ?observability ?previews_base_config ?subdomain ?tags
+      ?tail_consumers () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "logpush" Jsont.bool logpush;
+        Cloudflare_runtime.Patch.value "name" Jsont.string name;
+        Cloudflare_runtime.Patch.value "observability"
+          Worker_observability.patch_jsont observability;
+        Cloudflare_runtime.Patch.value "previews_base_config"
+          Previews_base_config.patch_jsont previews_base_config;
+        Cloudflare_runtime.Patch.value "subdomain" Worker_subdomain.patch_jsont
+          subdomain;
+        Cloudflare_runtime.Patch.value "tags" (Jsont.list Jsont.string) tags;
+        Cloudflare_runtime.Patch.value "tail_consumers"
+          (Jsont.list Previews_base_config_tail_consumers_item.jsont)
+          tail_consumers;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 let list ~account_id ?page ?per_page ?order_by ?order () =
@@ -1333,7 +1538,7 @@ let edit ~account_id ~worker_id ~body () =
            "/workers/workers/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id worker_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.patch_jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Worker.jsont))
     ()

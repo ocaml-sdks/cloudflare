@@ -60,6 +60,27 @@ Example: [create_preview_deployment_api]. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?workers_commit_sha:string option ->
+    ?workers_message:string option ->
+    ?workers_pull_request_number:string option ->
+    ?workers_pull_request_title:string option ->
+    ?workers_pull_request_url:string option ->
+    ?workers_repository_url:string option ->
+    ?workers_tag:string option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Cloudflare_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. *)
 end
 
 (** Determines the redirects and rewrites of requests for HTML content. *)
@@ -148,6 +169,24 @@ Example: [404-page]. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?base_path:string option ->
+    ?html_handling:Assets_config_html_handling.t option ->
+    ?not_found_handling:Assets_config_not_found_handling.t option ->
+    ?run_worker_first:Assets_config_run_worker_first.t option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Cloudflare_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. *)
 end
 
 (** Configuration for assets within a Worker.
@@ -166,6 +205,19 @@ module Assets : sig
 
   val make : ?config:Assets_config.t -> ?jwt:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?config:Assets_config.patch option -> ?jwt:string option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Cloudflare_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. *)
 end
 
 (** Members specific to [type = "ai"] in {!Binding_item.t}. *)
@@ -1257,6 +1309,19 @@ Example: [true]. *)
 
   val make : ?cross_version_cache:bool -> enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?cross_version_cache:bool option -> ?enabled:bool option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Cloudflare_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. *)
 end
 
 (** Container configuration for a Worker. *)
@@ -1492,6 +1557,18 @@ Example: [1000]. *)
 
   val make : ?cpu_ms:int -> ?subrequests:int -> unit -> t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch : ?cpu_ms:int option -> ?subrequests:int option -> unit -> patch
+  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Cloudflare_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. *)
 end
 
 (** Type of the [renamed_classes] member of {!Single_step_migrations.t}. *)
@@ -2251,6 +2328,35 @@ Source maps use content type [application/source-map]. Responses include them on
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+
+  type patch = private Jsont.json
+  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
+
+  val patch_jsont : patch Jsont.t
+  (** JSON codec of patches. *)
+
+  val patch :
+    ?annotations:Preview_deployment_annotations.patch option ->
+    ?assets:Assets.patch option ->
+    ?bindings:Binding_item.t list option ->
+    ?cache_options:Cache_options.patch option ->
+    ?compatibility_date:string option ->
+    ?compatibility_flags:string list option ->
+    ?containers:Container_item.t list option ->
+    ?env:Env_binding_item.t option Cloudflare_runtime.String_map.t option ->
+    ?exports:Export_config.t option Cloudflare_runtime.String_map.t option ->
+    ?limits:Preview_deployment_limits.patch option ->
+    ?main_module:string option ->
+    ?migrations:Preview_deployment_migrations.t option ->
+    ?placement:Placement_info_no_status.t option ->
+    ?usage_model:Preview_deployment_usage_model.t option ->
+    ?modules:Preview_deployment_modules_item.t list option ->
+    unit ->
+    patch
+  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. *)
+
+  val patch_of : ?before:t -> t -> patch
+  (** [patch_of ~before after]: the patch turning [before] into [after] ([Cloudflare_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. *)
 end
 
 (** Optional properties to include in the response. [modules] includes the [modules] property, which contains code and may add several megabytes to the response size. [modules,sourcemaps] also includes the deployment's source maps in [modules]. *)
@@ -2489,7 +2595,7 @@ val edit :
   account_id:string ->
   worker_id:string ->
   preview_id:string ->
-  body:Preview_deployment_request.t ->
+  body:Preview_deployment_request.patch ->
   unit ->
   Preview_deployment.t Cloudflare_runtime.op
 (** Patch Latest Preview Deployment.
@@ -2497,6 +2603,8 @@ val edit :
 Only [/deployments/latest] is supported. Creates a new preview deployment by applying a JSON Merge Patch (RFC 7396) to the latest deployment. Patching a specific deployment ID is not supported. Omitted fields are inherited from the latest deployment. Preview base config is used for the first deployment.
 
 {b Request:} [PATCH /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/latest]
+
+{b Merge patch:} [body] says what changes ([Preview_deployment_request.patch], or [Preview_deployment_request.patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]: some servers ignore it, or clear a member only with its zero value), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 
 @param account_id Identifier.
 

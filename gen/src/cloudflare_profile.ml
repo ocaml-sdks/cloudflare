@@ -68,4 +68,6 @@ let t : Profile.t =
     base_url = (fun ~spec:_ _ -> None);
     (* allowReserved would change the encoding of R2's object keys. *)
     reserved_paths = false;
+    (* Bodies that can be application/merge-patch+json (Workers' edits). *)
+    merge_patch = Profile.content_type_merge_patch;
   }

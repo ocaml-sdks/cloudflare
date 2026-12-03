@@ -26,6 +26,21 @@ module Preview_observability_agents = struct
 
   let make ?enabled ?head_sampling_rate ?persist () =
     { enabled; head_sampling_rate; persist }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enabled ?head_sampling_rate ?persist () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
+          head_sampling_rate;
+        Cloudflare_runtime.Patch.value "persist" Jsont.bool persist;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Preview_observability_issues = struct
@@ -40,6 +55,16 @@ module Preview_observability_issues = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enabled () = { enabled }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?enabled () =
+    Cloudflare_runtime.Patch.make
+      [ Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Preview_observability_logs = struct
@@ -76,6 +101,26 @@ module Preview_observability_logs = struct
   let make ?destinations ?enabled ?head_sampling_rate ?invocation_logs ?persist
       () =
     { destinations; enabled; head_sampling_rate; invocation_logs; persist }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?destinations ?enabled ?head_sampling_rate ?invocation_logs ?persist
+      () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "destinations" (Jsont.list Jsont.string)
+          destinations;
+        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
+          head_sampling_rate;
+        Cloudflare_runtime.Patch.value "invocation_logs" Jsont.bool
+          invocation_logs;
+        Cloudflare_runtime.Patch.value "persist" Jsont.bool persist;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Preview_observability_traces = struct
@@ -107,6 +152,23 @@ module Preview_observability_traces = struct
 
   let make ?destinations ?enabled ?head_sampling_rate ?persist () =
     { destinations; enabled; head_sampling_rate; persist }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?destinations ?enabled ?head_sampling_rate ?persist () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "destinations" (Jsont.list Jsont.string)
+          destinations;
+        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
+          head_sampling_rate;
+        Cloudflare_runtime.Patch.value "persist" Jsont.bool persist;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Preview_observability = struct
@@ -177,6 +239,31 @@ module Preview_observability = struct
       redact_query_string;
       traces;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?agents ?enabled ?head_sampling_rate ?issues ?logs
+      ?redact_query_string ?traces () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "agents"
+          Preview_observability_agents.patch_jsont agents;
+        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
+        Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
+          head_sampling_rate;
+        Cloudflare_runtime.Patch.value "issues"
+          Preview_observability_issues.patch_jsont issues;
+        Cloudflare_runtime.Patch.value "logs"
+          Preview_observability_logs.patch_jsont logs;
+        Cloudflare_runtime.Patch.value "redact_query_string" Jsont.bool
+          redact_query_string;
+        Cloudflare_runtime.Patch.value "traces"
+          Preview_observability_traces.patch_jsont traces;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Preview_tail_consumers_item = struct
@@ -535,6 +622,25 @@ module Edit_body = struct
       updated_on;
       urls;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?logpush ?name ?observability ?tags ?tail_consumers () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "logpush" Jsont.bool logpush;
+        Cloudflare_runtime.Patch.value "name" Jsont.string name;
+        Cloudflare_runtime.Patch.value "observability"
+          Preview_observability.patch_jsont observability;
+        Cloudflare_runtime.Patch.value "tags" (Jsont.list Jsont.string) tags;
+        Cloudflare_runtime.Patch.value "tail_consumers"
+          (Jsont.list Preview_tail_consumers_item.jsont)
+          tail_consumers;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 let list ~account_id ~worker_id ?page ?per_page ?order_by ?order ?slug ?name ()
@@ -644,7 +750,7 @@ let edit ~account_id ~worker_id ~preview_id ~body () =
            "/previews/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id preview_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.patch_jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Preview.jsont))
     ()

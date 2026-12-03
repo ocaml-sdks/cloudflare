@@ -76,6 +76,32 @@ module Preview_deployment_annotations = struct
       workers_tag;
       workers_triggered_by;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?workers_commit_sha ?workers_message ?workers_pull_request_number
+      ?workers_pull_request_title ?workers_pull_request_url
+      ?workers_repository_url ?workers_tag () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "workers/commit_sha" Jsont.string
+          workers_commit_sha;
+        Cloudflare_runtime.Patch.value "workers/message" Jsont.string
+          workers_message;
+        Cloudflare_runtime.Patch.value "workers/pull_request_number"
+          Jsont.string workers_pull_request_number;
+        Cloudflare_runtime.Patch.value "workers/pull_request_title" Jsont.string
+          workers_pull_request_title;
+        Cloudflare_runtime.Patch.value "workers/pull_request_url" Jsont.string
+          workers_pull_request_url;
+        Cloudflare_runtime.Patch.value "workers/repository_url" Jsont.string
+          workers_repository_url;
+        Cloudflare_runtime.Patch.value "workers/tag" Jsont.string workers_tag;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Assets_config_html_handling = struct
@@ -178,6 +204,24 @@ module Assets_config = struct
 
   let make ?base_path ?html_handling ?not_found_handling ?run_worker_first () =
     { base_path; html_handling; not_found_handling; run_worker_first }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?base_path ?html_handling ?not_found_handling ?run_worker_first () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "base_path" Jsont.string base_path;
+        Cloudflare_runtime.Patch.value "html_handling"
+          Assets_config_html_handling.jsont html_handling;
+        Cloudflare_runtime.Patch.value "not_found_handling"
+          Assets_config_not_found_handling.jsont not_found_handling;
+        Cloudflare_runtime.Patch.value "run_worker_first"
+          Assets_config_run_worker_first.jsont run_worker_first;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Assets = struct
@@ -194,6 +238,19 @@ module Assets = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?config ?jwt () = { config; jwt }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?config ?jwt () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "config" Assets_config.patch_jsont config;
+        Cloudflare_runtime.Patch.value "jwt" Jsont.string jwt;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Binding_kind_ai = struct
@@ -1489,6 +1546,20 @@ module Cache_options = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cross_version_cache ~enabled () = { cross_version_cache; enabled }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?cross_version_cache ?enabled () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "cross_version_cache" Jsont.bool
+          cross_version_cache;
+        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Container_item = struct
@@ -1768,6 +1839,19 @@ module Preview_deployment_limits = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cpu_ms ?subrequests () = { cpu_ms; subrequests }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?cpu_ms ?subrequests () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "cpu_ms" Jsont.int cpu_ms;
+        Cloudflare_runtime.Patch.value "subrequests" Jsont.int subrequests;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Single_step_migrations_renamed_classes_item = struct
@@ -3010,6 +3094,48 @@ module Preview_deployment_request = struct
       usage_model;
       modules;
     }
+
+  type patch = Jsont.json
+
+  let patch_jsont = Jsont.json
+
+  let patch ?annotations ?assets ?bindings ?cache_options ?compatibility_date
+      ?compatibility_flags ?containers ?env ?exports ?limits ?main_module
+      ?migrations ?placement ?usage_model ?modules () =
+    Cloudflare_runtime.Patch.make
+      [
+        Cloudflare_runtime.Patch.value "annotations"
+          Preview_deployment_annotations.patch_jsont annotations;
+        Cloudflare_runtime.Patch.value "assets" Assets.patch_jsont assets;
+        Cloudflare_runtime.Patch.value "bindings"
+          (Jsont.list Binding_item.jsont)
+          bindings;
+        Cloudflare_runtime.Patch.value "cache_options" Cache_options.patch_jsont
+          cache_options;
+        Cloudflare_runtime.Patch.value "compatibility_date" Jsont.string
+          compatibility_date;
+        Cloudflare_runtime.Patch.value "compatibility_flags"
+          (Jsont.list Jsont.string) compatibility_flags;
+        Cloudflare_runtime.Patch.value "containers"
+          (Jsont.list Container_item.jsont)
+          containers;
+        Cloudflare_runtime.Patch.map "env" Env_binding_item.jsont env;
+        Cloudflare_runtime.Patch.map "exports" Export_config.jsont exports;
+        Cloudflare_runtime.Patch.value "limits"
+          Preview_deployment_limits.patch_jsont limits;
+        Cloudflare_runtime.Patch.value "main_module" Jsont.string main_module;
+        Cloudflare_runtime.Patch.value "migrations"
+          Preview_deployment_migrations.jsont migrations;
+        Cloudflare_runtime.Patch.value "placement"
+          Placement_info_no_status.jsont placement;
+        Cloudflare_runtime.Patch.value "usage_model"
+          Preview_deployment_usage_model.jsont usage_model;
+        Cloudflare_runtime.Patch.value "modules"
+          (Jsont.list Preview_deployment_modules_item.jsont)
+          modules;
+      ]
+
+  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
 module Get_include = struct
@@ -3300,7 +3426,8 @@ let edit ~account_id ~worker_id ~preview_id ~body () =
            "/deployments/latest";
          ])
     ~body:
-      (Cloudflare_runtime.Json_body (Preview_deployment_request.jsont, body))
+      (Cloudflare_runtime.Json_body
+         (Preview_deployment_request.patch_jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Preview_deployment.jsont))
