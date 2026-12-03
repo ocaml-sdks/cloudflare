@@ -2,7 +2,7 @@
 
 What remains to be done, for this repository and for
 [openapi-gen](https://github.com/vouillon/openapi-gen) (the generator, the
-runtime and the runners). Updated 2026-12-02.
+runtime and the runners). Updated 2026-12-03.
 
 ## Now
 
@@ -18,6 +18,14 @@ URLs, reserved paths, enum docs, custom responses, `x-zero-default`,
 `Openapi_gen.Shared`). This repository's CI now pins openapi-gen to a
 commit: bump it in `.github/workflows/{ci,spec-update}.yml` with the code
 that needs it (a floating pin let an openapi-gen push break a run here).
+
+Done on 2026-12-03 and pushed (openapi-gen e185029; Cloudflare 859d9447,
+pinned to f7cace6): GitHub support (the `github` profile, conditional
+requests, per-call headers, a response hook, responses by status, GraphQL
+in `openapi-runtime.graphql`), the review's fixes (REVIEW.md, the gcloud
+SDK's review), and `Retry.forbidden_rate_limits` (GitHub's 403 rate limits
+as a wrapper; `Retry.github_classify` is gone). Live checks of GitHub's
+REST and GraphQL APIs pass.
 
 ## openapi-gen
 
@@ -43,14 +51,23 @@ that needs it (a floating pin let an openapi-gen push break a run here).
   maybe `STRIPE_API_KEY`, `Stripe-Version`, backward pages
   (`ending_before`, the first item's id), and the `people`/`persons` name
   collision in Accounts (`get_people_2`).
-- [ ] **GitHub**: a `github` profile sending `X-GitHub-Api-Version` and
-  `Accept: application/vnd.github+json`; a way to set `Accept` per call
-  (dated stargazers). Stargazers need credentials: check them live with a
-  token.
-- [ ] A 2xx response with a schema other than the chosen one (9 GitHub
+- [x] **GitHub** (2026-12-03): the `github` profile (`X-GitHub-Api-Version`,
+  `Accept: application/vnd.github+json`, GitHub's retry rules and pacing,
+  `int64` integers), `Accept` per call. Live, 7 checks in
+  `~/tmp/openapi-scratch/github-live/` (8 requests): a 304 decoded from the
+  cache and not counted against the primary limit, stargazers with and
+  without `application/vnd.github.star+json` over two `Link` pages,
+  `x-poll-interval`, raw contents (`download`), rate-limit headers in the
+  log. Stargazer lists are now limited to a repository's admins and
+  collaborators (GitHub, 2026): check them on an own repository
+  (`GITHUB_LIVE_STARGAZERS=owner/repo`) with a token that may act as its
+  admin (a fine-grained token with public read-only access gets a 403,
+  correctly not retried).
+- [x] **GitHub GraphQL, live** (2026-12-03): `viewer`, 187 dune releases
+  over cursor pages, an error with its path.
+- [x] A 2xx response with a schema other than the chosen one (9 GitHub
   operations, e.g. `get_contributors_stats` answering 202 `{}` while it
-  computes) fails to decode on that status. Type the response per status,
-  or fall back to `Jsont.json`.
+  computes): responses typed per status (6bd528a).
 
 ### Dates and times
 
@@ -106,10 +123,11 @@ redirects, pacing, Stripe's error fields.
   request (a renamed repository answers 301). Follow them, keeping
   credentials on the same host only; the operations that only redirect
   keep returning the raw response.
-- [ ] **Conditional requests**: a 304 does not count against GitHub's
+- [x] **Conditional requests** (af46400, `Cache`): a 304 does not count against GitHub's
   primary limit. An opt-in cache in the client (ETag or Last-Modified per
   URL, `If-None-Match`, the cached body on 304); 304 is an error today.
-- [ ] `x-poll-interval` (polling notifications or events): expose it.
+- [x] `x-poll-interval` (polling notifications or events): the response
+  hook (`?on_response`) exposes it.
 - [ ] Repeated 4xx and 5xx must not be ignored (GitHub may suspend an app):
   nothing to do in the runtime beyond reporting them, but say so in the
   docs. A private resource without access may be a 404, not a 403.
@@ -125,7 +143,7 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
 { hasNextPage endCursor }`, `after:`). Requests over 10 s are cut (502 or
 504) and cost extra points.
 
-- [ ] A small GraphQL client on the runtime: an op from a query, variables
+- [x] A small GraphQL client on the runtime (64ec21d, `Openapi_graphql`): an op from a query, variables
   and a jsont codec for `data` (`'a op`, so every runner and retry policy
   applies); `errors` decoded (a partial result with errors, or an error);
   rate limits recognised in a 200 (`RATE_LIMITED`, `remaining: 0`);
@@ -175,7 +193,8 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   `Emit`'s global refs (`rt`, `canonical`) as parameters; a `.ocamlformat`
   so contributions can be formatted; `exchange`'s doc on idempotence
   (resumable chunks); 403s classified as rate limits are wrong for Google
-  (per-API rules).
+  (per-API rules). Done: `Emit`'s global refs (an `Emit.env`, c52d97b),
+  403s as rate limits only with GitHub's rules (a6cb80b, e185029).
 - [ ] `path_reserved` keeps only `/` unencoded, while its doc cites RFC
   6570's `{+name}` (which keeps all reserved characters): fix the doc or
   the behaviour.
