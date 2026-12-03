@@ -305,6 +305,14 @@ session before changing `Profile.t`, the normalise IR, `Emit.generate`,
   repositories.
 - [ ] `checks/robust_check`'s Worker variant (fetch in workerd) is not run
   by CI.
+- [ ] From gcloud (2026-12-03): `checks/robust` runs over plain HTTP only.
+  Add a TLS run (fault server with a self-signed certificate, each runner
+  given its CA), which would also cover logs at debug level over TLS. With
+  openapi-eio, `tls`'s `tls.tracing` source dumps decrypted records
+  (tokens, bodies) at debug level: documented, not filtered by the runner.
+  openapi-gen a3214d6 removed cohttp-lwt-unix's logging IO (as ec58257 did
+  for Eio); 75cae67: `patch_of` leaves out read-only members (gcloud's
+  review).
 - [ ] Host policies for Cloudflare's endpoints once the transport has them
   (REST: HTTP/2; R2: HTTP/1.1 pools).
 - [ ] From the README's "Not done yet":
