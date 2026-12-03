@@ -7,6 +7,7 @@ maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
 homepage: "https://github.com/ocaml-sdks/cloudflare"
+doc: "https://ocaml-sdks.github.io/cloudflare/"
 bug-reports: "https://github.com/ocaml-sdks/cloudflare/issues"
 depends: [
   "ocaml" {>= "5.1"}

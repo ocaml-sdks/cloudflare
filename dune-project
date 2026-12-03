@@ -6,6 +6,7 @@
 (authors "Jérôme Vouillon")
 (maintainers "Jérôme Vouillon <jerome.vouillon@gmail.com>")
 (source (github ocaml-sdks/cloudflare))
+(documentation https://ocaml-sdks.github.io/cloudflare/)
 (maintenance_intent "(latest)")
 
 (package

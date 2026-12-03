@@ -134,7 +134,8 @@ the first release with `Js_of_ocaml.Fetch`, `Js_of_ocaml.Promise` and
 
 ## Documentation
 
-The API documentation comes from the code (`dune build @doc`), including
+[The API documentation](https://ocaml-sdks.github.io/cloudflare/) comes
+from the code (`dune build @doc`, published from `main` by CI), including
 the REST API's, converted from the OpenAPI specification. The guides:
 
 - [The REST API](doc/rest-api.md): running operations, retries, streaming,
