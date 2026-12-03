@@ -1,6 +1,6 @@
-(* Cloudflare_runtime's additions to Openapi_runtime (tested in openapi/):
-   the base URL and User-Agent, credentials (from the environment too),
-   settings, logs, and the envelope in errors. *)
+(* Cloudflare_runtime's additions to Openapi_runtime and Openapi_runner
+   (tested in openapi/): the base URL and User-Agent, credentials (from
+   the environment too), settings, logs, and the envelope in errors. *)
 
 module R = Cloudflare_runtime
 

@@ -59,6 +59,8 @@ let t : Profile.t =
     (* date-time and date as Ptime values (Openapi_runtime.date_time...),
        uint32 as Openapi_runtime.Uint32.t. *)
     formats = Profile.standard_formats;
+    (* Parameters' formats are members'. *)
+    param_formats = (fun ~typ:_ ~format:_ -> None);
     (* Integers without format are OCaml ints (63 bits natively, 31 with
        wasm_of_ocaml). *)
     integer = `Int;
