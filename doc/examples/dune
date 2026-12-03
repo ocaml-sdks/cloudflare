@@ -12,26 +12,26 @@
  (wrapped false)
  (modules env)
  (modes byte)
- (enabled_if (= %{profile} dev))
+ (enabled_if (and (= %{profile} dev) %{bin-available:ocaml-mdx}))
  (libraries cloudflare-worker cloudflare-worker.bindings cloudflare-worker.durable-object))
 
 (rule
- (enabled_if (= %{profile} dev))
+ (enabled_if (and (= %{profile} dev) %{bin-available:ocaml-mdx}))
  (action (with-stdout-to workers_md.ml (run ocaml-mdx pp %{dep:../workers.md}))))
 
 (rule
- (enabled_if (= %{profile} dev))
+ (enabled_if (and (= %{profile} dev) %{bin-available:ocaml-mdx}))
  (action (with-stdout-to durable_objects_md.ml (run ocaml-mdx pp %{dep:../durable-objects.md}))))
 
 (rule
- (enabled_if (= %{profile} dev))
+ (enabled_if (and (= %{profile} dev) %{bin-available:ocaml-mdx}))
  (action (with-stdout-to generated_bindings_md.ml (run ocaml-mdx pp %{dep:../generated-bindings.md}))))
 
 (library
  (name doc_worker_examples)
  (modules workers_md durable_objects_md generated_bindings_md)
  (modes byte)
- (enabled_if (= %{profile} dev))
+ (enabled_if (and (= %{profile} dev) %{bin-available:ocaml-mdx}))
  (libraries doc_examples_env cloudflare-worker cloudflare-worker.bindings cloudflare-worker.html-rewriter
   cloudflare-worker.email cloudflare-worker.email-message cloudflare-worker.tail cloudflare-worker.socket
   cloudflare-worker.stream cloudflare-worker.rpc cloudflare-worker.durable-object cloudflare-worker.workflow
@@ -39,7 +39,7 @@
 
 (rule
  (alias runtest)
- (enabled_if (= %{profile} dev))
+ (enabled_if (and (= %{profile} dev) %{bin-available:ocaml-mdx}))
  (deps doc_worker_examples.cma)
  (action (progn)))
 
@@ -47,7 +47,7 @@
 ; cloudflare-worker.eio.
 
 (rule
- (enabled_if (= %{profile} dev))
+ (enabled_if (and (= %{profile} dev) %{bin-available:ocaml-mdx}))
  (action (with-stdout-to workers_eio_md.ml (run ocaml-mdx pp %{dep:../workers-eio.md}))))
 
 (library
@@ -55,12 +55,12 @@
  (modules workers_eio_md)
  (modes byte)
  (optional)
- (enabled_if (= %{profile} dev))
+ (enabled_if (and (= %{profile} dev) %{bin-available:ocaml-mdx}))
  (libraries doc_examples_env cloudflare-worker cloudflare-worker.eio cloudflare-worker.eio.durable-object
   cloudflare-api-lwt openapi-lwt-js eio jsont))
 
 (rule
  (alias runtest)
- (enabled_if (and (= %{profile} dev) %{lib-available:cloudflare-worker.eio}))
+ (enabled_if (and (= %{profile} dev) %{bin-available:ocaml-mdx} %{lib-available:cloudflare-worker.eio}))
  (deps doc_worker_eio_examples.cma)
  (action (progn)))
